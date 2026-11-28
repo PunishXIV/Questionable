@@ -23,14 +23,14 @@ public sealed class CraftTests
     public void PartsOwned_NeedsOnlyFinal()
     {
         var needed = Craft.Demand([IngotCraft(owned: 12), ScytheCraft()]);
-        Assert.False(needed.ContainsKey(Ore));
+        Assert.Equal(0, needed.GetValueOrDefault(Ore));
         Assert.Equal(6, needed[Log]);
     }
 
     [Fact]
     public void FinalDone_NeedsNothing()
     {
-        Assert.Empty(Craft.Demand([IngotCraft(), ScytheCraft(owned: 6)]));
+        Assert.All(Craft.Demand([IngotCraft(), ScytheCraft(owned: 6)]).Values, x => Assert.Equal(0, x));
         Assert.True(Craft.PartDone([IngotCraft(), ScytheCraft(owned: 6)]));
     }
 

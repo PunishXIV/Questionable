@@ -60,11 +60,9 @@ internal static class Craft
         {
             Need craft = crafts[i];
             int wanted = needed.TryGetValue(craft.ItemId, out int later) ? Math.Min(craft.Count, later) : craft.Count;
-            int missing = wanted - craft.Owned;
-            if (missing <= 0)
-                continue;
-
+            int missing = Math.Max(0, wanted - craft.Owned);
             int perCraft = Math.Max(1, craft.Yield);
+            // A zero entry still marks the part as used, so a finished item needs none of it.
             int runs = (missing + perCraft - 1) / perCraft;
             foreach (var (itemId, amount) in craft.Ingredients.Where(x => x.ItemId != 0 && x.Amount > 0))
                 needed[itemId] = needed.GetValueOrDefault(itemId) + runs * amount;
