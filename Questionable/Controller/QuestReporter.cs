@@ -119,6 +119,27 @@ internal sealed class QuestReporter
         return true;
     }
 
+    public bool SendFor(Quest quest, EProblemKind? kind)
+    {
+        if (Build(quest, null, null, kind, []) is not { } body)
+            return false;
+
+        if (kind != null)
+            _problemSent.Add(quest.Id);
+        Send(body);
+        return true;
+    }
+
+    internal static (EProblemKind? Kind, string Label)[] Choices() =>
+    [
+        (null, _L("It worked")),
+        (EProblemKind.Stuck, _L("Got stuck")),
+        (EProblemKind.WrongTarget, _L("Wrong target or NPC")),
+        (EProblemKind.QuestBattle, _L("Quest battle failed")),
+        (EProblemKind.MissingPath, _L("A step is missing")),
+        (EProblemKind.Other, _L("Something else")),
+    ];
+
     public ReportStatus StatusFor(Quest quest)
     {
         if (!_configuration.Reports.ShowCounts)

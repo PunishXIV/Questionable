@@ -17,7 +17,9 @@ internal sealed class QuestJournalUtils
     QuestReportsWindow questReportsWindow,
     QuestSimWindow questSimWindow,
     RedoUtil redoUtil,
-    DraftQuestPathService draftQuestPathService)
+    DraftQuestPathService draftQuestPathService,
+    QuestReporter questReporter,
+    IChatGui chatGui)
 {
     public void ShowContextMenu(IQuestInfo questInfo, Quest? quest, string source)
     {
@@ -170,6 +172,24 @@ internal sealed class QuestJournalUtils
             {
                 configuration.Stop.QuestsToStopWhenAccepted.Add(questInfo.QuestId);
                 pluginInterface.SavePluginConfig(configuration);
+            }
+        }
+
+        using (ImRaii.Disabled(quest == null))
+        {
+            using var menu = ImRaii.Menu(_L("Report this quest's path"));
+            if (quest is { } reportable && (bool)menu)
+            {
+                foreach ((EProblemKind? kind, string label) in QuestReporter.Choices())
+                {
+                    if (!ImGui.MenuItem(label))
+                        continue;
+
+                    chatGui.Print(questReporter.SendFor(reportable, kind)
+                            ? _L("Thanks, your report was sent.")
+                            : _L("This quest can't be reported: its path isn't from Questionable's published path data."),
+                        CommandHandler.MessageTag, CommandHandler.TagColor);
+                }
             }
         }
 

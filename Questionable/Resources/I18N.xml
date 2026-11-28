@@ -9767,4 +9767,9 @@ Right click: Copy without .json</Value>
     <Key>Nothing to do right now.</Key>
     <Value lang="en">Nothing to do right now.</Value>
   </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/JournalComponents/QuestJournalUtils.cs -->
+    <Key>Report this quest's path</Key>
+    <Value lang="en">Report this quest's path</Value>
+  </Entry>
 </I18N>

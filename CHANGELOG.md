@@ -3,3 +3,4 @@
 - Bug fix: Crafting delivery quests no longer gather or craft parts when you already have the finished item -Kage
 - Bug fix: When a fight breaks a teleport or route, Questionable now finishes the fight and travels again instead of stopping -Kage
 - Bug fix: With Boss Mod Reborn also installed, fights no longer fail with 'BossMod is unavailable' after Questionable switches Reborn off; Boss Mod is reloaded once so it answers again -Kage
+- Feature: Quests can be reported from the journal's right-click menu too, also after they're done -Kage

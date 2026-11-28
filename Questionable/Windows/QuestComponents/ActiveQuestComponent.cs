@@ -118,16 +118,7 @@ internal sealed partial class ActiveQuestComponent
 
         ImGui.TextColored(QstTheme.TextMuted, _L("How did this quest's path go?"));
         ImGui.Separator();
-        (EProblemKind? Kind, string Label)[] choices =
-        [
-            (null, _L("It worked")),
-            (EProblemKind.Stuck, _L("Got stuck")),
-            (EProblemKind.WrongTarget, _L("Wrong target or NPC")),
-            (EProblemKind.QuestBattle, _L("Quest battle failed")),
-            (EProblemKind.MissingPath, _L("A step is missing")),
-            (EProblemKind.Other, _L("Something else")),
-        ];
-        foreach ((EProblemKind? kind, string label) in choices)
+        foreach ((EProblemKind? kind, string label) in QuestReporter.Choices())
         {
             if (!ImGui.MenuItem(label))
                 continue;

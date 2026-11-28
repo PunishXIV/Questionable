@@ -134,6 +134,19 @@ public sealed class QuestReporterTests
     }
 
     [Fact]
+    public void Journal_ReportsWithoutStep()
+    {
+        QuestReporter reporter = Reporter();
+
+        Assert.True(reporter.SendFor(MakeQuest(), null));
+        Assert.True(reporter.SendFor(MakeQuest(), EProblemKind.Stuck));
+        Assert.False(reporter.SendFor(MakeQuest(Quest.ESource.UserDirectory), null));
+
+        Assert.Equal(["worked", "problem"], _sent.Select(x => x.Outcome));
+        Assert.Equal(("stuck", (byte?)null, (int?)null), (_sent[1].Kind, _sent[1].Sequence, _sent[1].Step));
+    }
+
+    [Fact]
     public void Completed_AfterProblem_NotWorked()
     {
         _configuration.Reports.Share = true;
