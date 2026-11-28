@@ -16,6 +16,7 @@ internal sealed class PluginSwitch : IDisposable
     private readonly ILogger<PluginSwitch> _logger;
     private readonly Target[] _targets;
     private DateTime _idleSince = DateTime.MinValue;
+    private EReload _reload;
 
     public PluginSwitch(QuestController questController, Configuration configuration,
         IDalamudPluginInterface pluginInterface, ICommandManager commandManager, IFramework framework,
@@ -45,6 +46,13 @@ internal sealed class PluginSwitch : IDisposable
     {
         if (!EzThrottler.Throttle("PluginSwitch", 500))
             return;
+
+        (_reload, string? command) = Reload(_reload, IsLoaded("BossModReborn"), IsLoaded("BossMod"));
+        if (command != null)
+        {
+            _logger.LogInformation("Reloading Boss Mod after Boss Mod Reborn: {Command}", command);
+            _commandManager.ProcessCommand(command);
+        }
 
         bool running = _questController.IsRunning ||
                        _questController.AutomationType != QuestController.EAutomationType.Manual;
@@ -80,8 +88,26 @@ internal sealed class PluginSwitch : IDisposable
             _logger.LogInformation("Switched {Plugin} off while Questionable runs", target.InternalName);
             _chatGui.Print(target.Message(), CommandHandler.MessageTag, CommandHandler.TagColor);
             Remember(target, Environment.ProcessId);
+            if (target.InternalName == "BossModReborn")
+                _reload = EReload.Pending;
         }
     }
+
+    internal enum EReload
+    {
+        None,
+        Pending,
+        Disabled,
+    }
+
+    // Reborn answers Boss Mod's IPC names, so its unload removes Boss Mod's IPC too until Boss Mod loads again.
+    internal static (EReload Next, string? Command) Reload(EReload state, bool rebornLoaded, bool bossModLoaded) => state switch
+    {
+        EReload.Pending when !rebornLoaded && bossModLoaded => (EReload.Disabled, "/xldisableplugintemp \"BossMod\""),
+        EReload.Pending when !rebornLoaded => (EReload.None, null),
+        EReload.Disabled when !bossModLoaded => (EReload.None, "/xlenableplugintemp \"BossMod\""),
+        _ => (state, null),
+    };
 
     private void SwitchBackOn()
     {

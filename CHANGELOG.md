@@ -2,3 +2,4 @@
 - Bug fix: Turning in a quest when your scrips are full no longer gets stuck on the game's question; Questionable stops, or goes on if 'Allow overcap' is on -Kage
 - Bug fix: Crafting delivery quests no longer gather or craft parts when you already have the finished item -Kage
 - Bug fix: When a fight breaks a teleport or route, Questionable now finishes the fight and travels again instead of stopping -Kage
+- Bug fix: With Boss Mod Reborn also installed, fights no longer fail with 'BossMod is unavailable' after Questionable switches Reborn off; Boss Mod is reloaded once so it answers again -Kage
