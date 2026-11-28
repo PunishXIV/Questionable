@@ -627,7 +627,8 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
                 ExecuteNextStep();
                 return true;
             case StuckWatch.EResult.Stop:
-                _stopPolicy.ReportStuckLimit(current.Quest, maxTries);
+                _stopPolicy.ReportStuckLimit(current.Quest, maxTries,
+                    _taskQueue.CurrentTaskExecutor is Steps.Movement.Travel.Executor);
                 _reports.Problem(EProblemKind.Stuck);
                 _stuckWatch.Reset();
                 if (TryDailyFailure("Stuck after retries"))

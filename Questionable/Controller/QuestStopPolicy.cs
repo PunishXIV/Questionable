@@ -340,11 +340,12 @@ internal sealed class QuestStopPolicy
         Print(_LF("No progress for {0} s, retrying the step ({1}/{2}).", seconds, attempt, maxTries));
     }
 
-    public void ReportStuckLimit(Quest quest, int retries)
+    // Stuck while travelling means MappingTheRealm's route never moved or failed, so the zip goes with its problems.
+    public void ReportStuckLimit(Quest quest, int retries, bool traveling = false)
     {
         _logger.LogWarning("Still stuck after {Retries} retries (quest: {QuestId})", retries, quest.Id);
         PrintError(_LF("Stopped: still stuck on '{0}' after {1} retries. Report it with Stuck? if it keeps happening.",
-            quest.Info.Name, retries), EErrorKind.Step);
+            quest.Info.Name, retries), traveling ? EErrorKind.MappingTheRealm : EErrorKind.Step);
     }
 
     public void ReportDeathLimit(int deaths) =>
