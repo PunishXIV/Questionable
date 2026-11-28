@@ -1,4 +1,5 @@
 using ECommons.ExcelServices;
+using Lumina.Excel.Sheets;
 
 namespace Questionable.Data;
 
@@ -76,16 +77,9 @@ internal static class JobExtensions
 
     public static bool IsGatherer(this Job classJob) => classJob.IsDol();
 
-    public static string ToFriendlyString(this Job classJob)
-    {
-        return classJob switch
-        {
-            Job.WHM => _L("White Mage"),
-            Job.BLM => _L("Black Mage"),
-            Job.DRK => _L("Dark Knight"),
-            Job.RDM => _L("Red Mage"),
-            Job.BLU => _L("Blue Mage"),
-            var _ => classJob.ToString()
-        };
-    }
+    // The game's own name in the client language; the sheet writes English names in lower case.
+    public static string ToFriendlyString(this Job classJob) =>
+        Svc.Data.GetExcelSheet<ClassJob>().GetRowOrDefault((uint)classJob)?.Name.ExtractText() is { Length: > 0 } name
+            ? CultureInfo.CurrentCulture.TextInfo.ToTitleCase(name)
+            : classJob.ToString();
 }

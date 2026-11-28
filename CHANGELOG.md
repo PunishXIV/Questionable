@@ -1,17 +1,1 @@
-- Change: The Plugins page now links MappingTheRealm and Knightshopper to their own GitHub pages -Kage
-- Change: Questionable now handles Boss Mod presets like AutoDuty: it turns other presets off while it fights and leaves them all off afterwards, instead of refusing when several are on -Kage
-- Change: With Rotation Solver Reborn or Wrath Combo, Boss Mod now handles movement in fights through a passive preset, so Boss Mod is required for every combat choice -Kage
-- Bug fix: If another plugin switches Boss Mod's preset during a fight, Questionable switches its own back once instead of stopping -Kage
-- Change: Boss Mod's old AI mode is now switched off when Questionable fights and stays off -Kage
-- Bug fix: Beastmaster captures now wait for lower HP, which raises the capture chance, without killing the target first, and try up to 20 times -Kage
-- Change: Before a craft, Questionable now checks that the crystals are in your bags and stops with a clear message saying which ones are missing -Kage
-- Feature: Character lists can stop at duties without Duty Support, like Thornmarch: each character stops there and the list moves on, so you can run them together later (Profiles page) -Kage
-- Bug fix: Crafting delivery quests no longer gather materials again for parts you already crafted (HQ parts count too) -Kage
-- Bug fix: On a rank-up day, Do dailies now takes the day's set first; the new rank's dailies are only offered after that -Kage
-- Change: Crafting delivery quests no longer switch jobs before gathering; Gather & Chill and Artisan pick the right job themselves -Kage
-- Feature: Do dailies has a Preview button on the Allied Societies page that shows what it would do right now, without starting -Kage
-- Feature: Other plugins can now mark quests as accept only, read the result or a preview of Do dailies, and set, read or temporarily use settings profiles -Kage
-- Bug fix: Using a quest item on something no longer fails when Questionable had to mount up to get close enough first -Kage
-- Bug fix: Questionable no longer stops when a fight starts right before it travels; it finishes the fight, then sets off -Kage
-- Change: Crafting quests now say clearly when Artisan is missing or not responding -Kage
-- Bug fix: In a character list, the next character no longer shows the previous character's set-aside quests -Kage
+- Change: Job names in the quest battle settings are now all written out in full, in your game's language -Kage
