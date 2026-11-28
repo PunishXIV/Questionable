@@ -29,12 +29,11 @@ public sealed class CraftTests
     }
 
     [Theory]
-    [InlineData(EAlliedSociety.YokHuy, true, true, true)]
-    [InlineData(EAlliedSociety.None, true, true, false)]
-    [InlineData(EAlliedSociety.YokHuy, false, true, false)]
-    [InlineData(EAlliedSociety.YokHuy, true, false, false)]
-    public void HqMiss_RetriesSocietyRecipes(EAlliedSociety society, bool needsHq, bool fromRecipe, bool expected) =>
-        Assert.Equal(expected, Craft.RetriesHq(society, needsHq, fromRecipe));
+    [InlineData(EAlliedSociety.YokHuy, true, true)]
+    [InlineData(EAlliedSociety.None, true, false)]
+    [InlineData(EAlliedSociety.YokHuy, false, false)]
+    public void ShortCraft_RetriesSocietyRecipes(EAlliedSociety society, bool fromRecipe, bool expected) =>
+        Assert.Equal(expected, Craft.RetriesCraft(society, fromRecipe));
 
     [Fact]
     public void NothingCrafted_NeedsAll()

@@ -34,7 +34,7 @@ internal static class Craft
         }
     }
 
-    internal const int MaxHqRetries = 10;
+    internal const int MaxRetries = 10;
 
     // Society crafts: the NPC that handed out the quest's materials hands them out again (Yok Huy 5348).
     internal static QuestStep? MaterialsGiver(Quest quest, byte craftSequence) =>
@@ -43,8 +43,8 @@ internal static class Craft
             .SelectMany(x => x.Steps)
             .LastOrDefault(x => x is { InteractionType: EInteractionType.Interact, DataId: not null });
 
-    internal static bool RetriesHq(EAlliedSociety society, bool needsHq, bool fromRecipe) =>
-        society != EAlliedSociety.None && needsHq && fromRecipe;
+    internal static bool RetriesCraft(EAlliedSociety society, bool fromRecipe) =>
+        society != EAlliedSociety.None && fromRecipe;
 
     internal sealed record Need(uint ItemId, int Count, int Owned, int Yield, (uint ItemId, int Amount)[] Ingredients);
 
@@ -387,7 +387,7 @@ internal static class Craft
                             throw new TaskException($"Recipe {recipeId} does not exist");
             _recipe = recipe;
             if (Task.Try > 0 && MaterialCount(recipe) == 0)
-                throw new TaskException($"Got no new materials for {ItemName()} from the quest NPC; craft a high-quality one by hand, then restart Questionable.");
+                throw new TaskException($"Got no new materials for {ItemName()} from the quest NPC; craft it by hand, then restart Questionable.");
             CraftingItem target = _itemTargets.Single();
             int startingItemCount = _previousCounts[0];
             int crafts;
@@ -454,10 +454,9 @@ internal static class Craft
             {
                 finished = _progress.Update(status, IsObjectiveMet(), _elapsed.Elapsed);
             }
-            catch (TaskException) when (_progress.StoppedShort && RetriesHq(Task.Quest.Info.AlliedSociety,
-                                                       _itemTargets.Any(x => x.Quality == EItemQuality.HQ), _recipe != null))
+            catch (TaskException) when (_progress.StoppedShort && RetriesCraft(Task.Quest.Info.AlliedSociety, _recipe != null))
             {
-                return RetryHq();
+                return RetryCraft();
             }
 
             if (finished)
@@ -475,23 +474,29 @@ internal static class Craft
 
         public void StopNow() => state.Abandon(_operationId);
 
-        private ETaskResult RetryHq()
+        private ETaskResult RetryCraft()
         {
             string name = ItemName();
-            if (Task.Try >= MaxHqRetries)
-                throw new TaskException(string.Create(CultureInfo.InvariantCulture,
-                    $"Couldn't make a high-quality {name} in {Task.Try + 1} tries; this quest needs one. Better gear, food or Artisan's solver settings help, or craft it by hand."));
+            bool hq = _itemTargets.Any(x => x.Quality == EItemQuality.HQ);
+            if (Task.Try >= MaxRetries)
+                throw new TaskException(hq
+                    ? string.Create(CultureInfo.InvariantCulture, $"Couldn't make a high-quality {name} in {Task.Try + 1} tries; this quest needs one. Better gear, food or Artisan's solver settings help, or craft it by hand.")
+                    : string.Create(CultureInfo.InvariantCulture, $"Couldn't make enough {name} in {Task.Try + 1} tries; craft the rest by hand, then restart Questionable."));
 
             _giver = MaterialCount(_recipe!.Value) > 0 ? null : MaterialsGiver(Task.Quest, Task.Sequence);
             if (_giver == null && MaterialCount(_recipe.Value) == 0)
-                throw new TaskException($"Couldn't make a high-quality {name}, and there are no materials for another try; this quest needs one, craft it by hand.");
+                throw new TaskException(hq
+                    ? $"Couldn't make a high-quality {name}, and there are no materials for another try; this quest needs one, craft it by hand."
+                    : $"Couldn't make enough {name}, and there are no materials for another try; craft the rest by hand.");
 
             CloseCraftingLog();
             if (!state.TryComplete(_operationId))
                 state.Abandon(_operationId);
-            logger.LogInformation("{Item} wasn't HQ, crafting again (try {Try} of {Max}, new materials from {Giver})",
-                name, Task.Try + 2, MaxHqRetries + 1, _giver?.DataId);
-            chatGui.Print(_LF("{0} wasn't high quality; crafting it again (try {1} of {2}).", name, Task.Try + 2, MaxHqRetries + 1),
+            logger.LogInformation("{Item} came out short (HQ needed: {Hq}), crafting again (try {Try} of {Max}, new materials from {Giver})",
+                name, hq, Task.Try + 2, MaxRetries + 1, _giver?.DataId);
+            chatGui.Print(hq
+                    ? _LF("{0} wasn't high quality; crafting it again (try {1} of {2}).", name, Task.Try + 2, MaxRetries + 1)
+                    : _LF("Artisan made too few {0}; crafting again (try {1} of {2}).", name, Task.Try + 2, MaxRetries + 1),
                 CommandHandler.MessageTag, CommandHandler.TagColor);
             return ETaskResult.CreateNewTasks;
         }

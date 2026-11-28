@@ -1,3 +1,3 @@
 - Change: When every step of a quest part is done but the game didn't move on, Questionable now redoes that part after a short wait, also with 'Retry the current step when stuck' off -Kage
 - Bug fix: Facewear you already have is no longer redeemed again and again; any item the game refuses is skipped until you get more of it -Kage
-- Feature: Allied society quests that need a high-quality craft now get new materials and craft again until it's high quality (up to 10 more tries) -Kage
+- Feature: When an allied society quest's craft isn't high quality or comes out short, Questionable gets new materials and crafts again (up to 10 more tries) -Kage

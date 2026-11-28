@@ -9787,4 +9787,9 @@ Right click: Copy without .json</Value>
     <Key>{0} wasn't high quality; crafting it again (try {1} of {2}).</Key>
     <Value lang="en">{0} wasn't high quality; crafting it again (try {1} of {2}).</Value>
   </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Shared/Craft.cs -->
+    <Key>Artisan made too few {0}; crafting again (try {1} of {2}).</Key>
+    <Value lang="en">Artisan made too few {0}; crafting again (try {1} of {2}).</Value>
+  </Entry>
 </I18N>
