@@ -1,8 +1,1 @@
-- Bug fix: For Every Child a Star (3242) and Appreciated Value (4967) are only offered once every quest they need is done -Kage
-- Bug fix: 32 quests the game only offers after an earlier quest now wait for it too, so they're no longer picked too early -Kage
-- Bug fix: If the path data can't be downloaded right after a plugin update, Questionable keeps trying every 10 minutes instead of waiting for a restart -Kage
-- Bug fix: A mail, repair or other side trip that gets stuck is now skipped instead of stopping questing -Kage
-- Bug fix: The path editor no longer loses unsaved changes when a quest is opened from the validation window, and 'Save first' stays on the quest if saving fails -Kage
-- Change: 'Replace' on the Priority Quests tab needs CTRL held, and a job quests list you added to no longer resets when you change jobs -Kage
-- Change: The item blacklist search no longer slows the game while you type -Kage
-- Change: The quest journal is faster, especially with a search open -Kage
+- Change: When every step of a quest part is done but the game didn't move on, Questionable now redoes that part after a short wait, also with 'Retry the current step when stuck' off -Kage

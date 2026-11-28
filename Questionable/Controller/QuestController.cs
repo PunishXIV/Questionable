@@ -600,7 +600,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         // After the last step the queue is empty, so IsRunning alone would never redo a sequence the game didn't count.
         bool redoSequence = CurrentQuest is { Step: CompletedStep } finished && task == null &&
                             StuckWatch.CanRedoSequence(finished.FindSequence());
-        if (!general.AutoStepRefreshEnabled || AutomationType != EAutomationType.Automatic ||
+        if (!(general.AutoStepRefreshEnabled || redoSequence) || AutomationType != EAutomationType.Automatic ||
             !(IsRunning || redoSequence) || CurrentQuest is not { } current || _objectTable[0] is not { } player)
         {
             _stuckWatch.Reset();
@@ -609,7 +609,8 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
         int delay = Math.Clamp(general.AutoStepRefreshDelaySeconds, 30, 180);
         int maxTries = _dailies != null ? 1 : Math.Clamp(general.AutoStepRefreshMaxTries, 1, 10);
-        bool paused = IsStuckPaused() || !(redoSequence || StuckWatch.CanRetry(current.FindStep()?.InteractionType, task));
+        bool paused = IsStuckPaused() || !StuckWatch.Acts(general.AutoStepRefreshEnabled, redoSequence,
+            StuckWatch.CanRetry(current.FindStep()?.InteractionType, task));
         StuckWatch.EResult result = _stuckWatch.Update((current.Quest.Id, current.Sequence, current.Step),
             task, player.Position, paused, TimeSpan.FromSeconds(delay), maxTries);
         switch (result)

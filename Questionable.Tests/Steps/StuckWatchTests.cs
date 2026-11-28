@@ -11,6 +11,14 @@ namespace Questionable.Tests.Steps;
 
 public sealed class StuckWatchTests
 {
+    [Theory]
+    [InlineData(false, true, false, true)]
+    [InlineData(false, false, true, false)]
+    [InlineData(true, false, true, true)]
+    [InlineData(true, false, false, false)]
+    public void Redo_RunsWithoutStepRetry(bool stepRetry, bool redo, bool canRetry, bool expected) =>
+        Assert.Equal(expected, StuckWatch.Acts(stepRetry, redo, canRetry));
+
     private static readonly TimeSpan Delay = TimeSpan.FromSeconds(30);
     private static readonly (ElementId, byte, int) StepA = (new QuestId(1), 1, 0);
     private static readonly (ElementId, byte, int) StepB = (new QuestId(1), 1, 1);

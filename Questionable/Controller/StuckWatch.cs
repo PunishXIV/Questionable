@@ -56,6 +56,10 @@ internal sealed class StuckWatch(TimeProvider? timeProvider = null)
     internal static bool CanRedoSequence(QuestSequence? sequence) =>
         sequence is { Steps.Count: > 0 } && sequence.Steps.All(x => SafeSteps.Contains(x.InteractionType));
 
+    // The redo can't interrupt anything (every step already ran), so it doesn't wait for the opt-in step retry.
+    internal static bool Acts(bool stepRetry, bool redoSequence, bool canRetryStep) =>
+        redoSequence || (stepRetry && canRetryStep);
+
     private static readonly HashSet<EInteractionType> SafeSteps =
     [
         EInteractionType.Interact, EInteractionType.WalkTo, EInteractionType.AcceptQuest,
