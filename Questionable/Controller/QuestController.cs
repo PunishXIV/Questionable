@@ -1409,6 +1409,13 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
             return;
         }
 
+        if (_taskQueue.CurrentTaskExecutor?.CurrentTask is Duty.GroupStopTask)
+        {
+            _movementController.Stop();
+            StopFinished("Duty without Duty Support");
+            return;
+        }
+
         if (StopBeforeTeleport)
         {
             _taskQueue.TryPeek(out ITask? nextTask);

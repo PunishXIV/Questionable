@@ -23,6 +23,8 @@ internal static class Duty
     // AutoDuty would wait forever on a Duty Support queue the duty doesn't have.
     internal static bool NeedsDutyFinder(Mode mode, bool hasSupport) => mode == Mode.Support && !hasSupport;
 
+    internal static bool StopsInList(bool listRun, bool enabled, bool hasSupport) => listRun && enabled && !hasSupport;
+
     internal const int MinLevelGap = 10;
     internal const int MaxLevelGap = 30;
 
@@ -30,7 +32,7 @@ internal static class Duty
         playerLevel - Math.Clamp(gap, MinLevelGap, MaxLevelGap) >= syncLevel;
 
     internal sealed class Factory(AutoDutyProvider autoDuty, TerritoryData territoryData, Configuration configuration,
-        StoryCatchUp storyCatchUp) : ITaskFactory
+        StoryCatchUp storyCatchUp, QuestStopPolicy stopPolicy) : ITaskFactory
     {
         public IEnumerable<ITask> CreateAllTasks(Quest quest, QuestSequence sequence, QuestStep step)
         {
@@ -41,6 +43,13 @@ internal static class Duty
                 throw new ArgumentException($"{nameof(step.DutyOptions)} is missing", nameof(step));
 
             bool variant = quest.Id is QuestId { Value: 4646 or 4733 or 4789 or 5441 };
+            if (!variant && StopsInList(stopPolicy.IsListRun, configuration.Characters.StopAtGroupDuties,
+                    territoryData.HasDutySupport(step.DutyOptions.ContentFinderConditionId)))
+            {
+                yield return new GroupStopTask(step.DutyOptions.ContentFinderConditionId);
+                yield break;
+            }
+
             if (!autoDuty.CanRunDuty(step.DutyOptions))
             {
                 if (variant)
@@ -268,6 +277,29 @@ internal static class Duty
         }
 
         public override ETaskResult Update() => ETaskResult.TaskComplete;
+
+        public override bool ShouldInterruptOnDamage() => false;
+    }
+
+    internal sealed record GroupStopTask(uint CfcId) : ITask
+    {
+        public override string ToString() => $"GroupStop({CfcId})";
+    }
+
+    // QuestController ends the run while this task is current, as a finished stop so the list moves on.
+    internal sealed class GroupStopExecutor(TerritoryData territoryData, IChatGui chatGui, ILogger<GroupStopExecutor> logger)
+        : TaskExecutor<GroupStopTask>
+    {
+        protected override bool Start()
+        {
+            string duty = territoryData.GetCfc(Task.CfcId)?.Name ?? Task.CfcId.ToString(CultureInfo.InvariantCulture);
+            logger.LogInformation("Stopping at {Duty}, it has no Duty Support", duty);
+            chatGui.Print(_LF("Stopped at '{0}': it has no Duty Support, so the list moves on.", duty),
+                CommandHandler.MessageTag, CommandHandler.TagColor);
+            return true;
+        }
+
+        public override ETaskResult Update() => ETaskResult.StillRunning;
 
         public override bool ShouldInterruptOnDamage() => false;
     }

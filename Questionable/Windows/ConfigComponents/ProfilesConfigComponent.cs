@@ -168,6 +168,14 @@ internal sealed class ProfilesConfigComponent
         using (ImRaii.TextWrapPos(ImGui.GetCursorPosX() + ImGui.GetContentRegionAvail().X - ImGui.GetFrameHeight() - ImGui.GetStyle().ItemSpacing.X))
             ImGui.TextUnformatted(_L("Tick characters to quest on them in a row. Start on a ticked one; when its run ends, Questionable moves to the next. Each uses its own profile and stop conditions."));
         ImGuiComponents.HelpMarker(_L("The run-end commands on the Stopping page run for every character; logging out or closing the game only happens after the last one."));
+        bool groupDuties = Configuration.Characters.StopAtGroupDuties;
+        if (ImGui.Checkbox(_L("Stop at duties without Duty Support"), ref groupDuties))
+        {
+            Configuration.Characters.StopAtGroupDuties = groupDuties;
+            Save();
+        }
+
+        ImGuiComponents.HelpMarker(_L("Only in a list run. For duties such as Thornmarch: each character stops there and the list moves on to the next, so you can run them together later. Applies even if the duty could be run unsynced."));
         DrawRun();
         DrawTable([.. _characters.Select(x => (x.ContentId.ToString(CultureInfo.InvariantCulture), $"{x.Name}@{x.World}"))],
             canTick: true);

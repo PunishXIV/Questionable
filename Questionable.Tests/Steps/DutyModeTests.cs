@@ -22,6 +22,14 @@ public sealed class DutyModeTests
         Assert.False(Duty.NeedsDutyFinder(Duty.Mode.Variant, hasSupport: false));
 
     [Theory]
+    [InlineData(true, true, false, true)]
+    [InlineData(true, true, true, false)]
+    [InlineData(true, false, false, false)]
+    [InlineData(false, true, false, false)]
+    public void GroupDuty_StopsOnlyInList(bool listRun, bool enabled, bool hasSupport, bool expected) =>
+        Assert.Equal(expected, Duty.StopsInList(listRun, enabled, hasSupport));
+
+    [Theory]
     [InlineData(65, 50, 15, true)]
     [InlineData(64, 50, 15, false)]
     [InlineData(60, 50, 10, true)]

@@ -5,3 +5,4 @@
 - Change: Boss Mod's old AI mode is now switched off when Questionable fights and stays off -Kage
 - Bug fix: Beastmaster captures now wait for lower HP, which raises the capture chance, without killing the target first, and try up to 20 times -Kage
 - Change: Before a craft, Questionable now checks that the crystals are in your bags and stops with a clear message saying which ones are missing -Kage
+- Feature: Character lists can stop at duties without Duty Support, like Thornmarch: each character stops there and the list moves on, so you can run them together later (Profiles page) -Kage

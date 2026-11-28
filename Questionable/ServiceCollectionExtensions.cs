@@ -112,6 +112,7 @@ internal static class ServiceCollectionExtensions
         serviceCollection.AddTaskExecutor<Duty.StartAutoDutyTask, Duty.StartAutoDutyExecutor>();
         serviceCollection.AddTaskExecutor<Duty.OpenVariantDFTask, Duty.OpenVariantDFExecutor>();
         serviceCollection.AddTaskExecutor<Duty.SetAsideTask, Duty.SetAsideExecutor>();
+        serviceCollection.AddTaskExecutor<Duty.GroupStopTask, Duty.GroupStopExecutor>();
         serviceCollection.AddTaskExecutor<StoryCatchUp.Replan, StoryCatchUp.ReplanExecutor>();
         serviceCollection.AddTaskFactory<Emote.Factory>();
         serviceCollection.AddTaskExecutor<Emote.UseOnObject, Emote.UseOnObjectExecutor>();

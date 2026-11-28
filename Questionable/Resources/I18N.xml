@@ -9882,4 +9882,19 @@ Right click: Copy without .json</Value>
     <Key>Boss Mod Reborn is switched off while Questionable runs; it comes back on when Questionable stops.</Key>
     <Value lang="en">Boss Mod Reborn is switched off while Questionable runs; it comes back on when Questionable stops.</Value>
   </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
+    <Key>Stop at duties without Duty Support</Key>
+    <Value lang="en">Stop at duties without Duty Support</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
+    <Key>Only in a list run. For duties such as Thornmarch: each character stops there and the list moves on to the next, so you can run them together later. Applies even if the duty could be run unsynced.</Key>
+    <Value lang="en">Only in a list run. For duties such as Thornmarch: each character stops there and the list moves on to the next, so you can run them together later. Applies even if the duty could be run unsynced.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Interactions/Duty.cs -->
+    <Key>Stopped at '{0}': it has no Duty Support, so the list moves on.</Key>
+    <Value lang="en">Stopped at '{0}': it has no Duty Support, so the list moves on.</Value>
+  </Entry>
 </I18N>
