@@ -17,6 +17,8 @@ internal sealed class AlliedSocietyComponent
 {
     private readonly Dictionary<EAlliedSociety, EType?> _types = [];
     private readonly DragOrder<EAlliedSociety> _dailiesDrag = new();
+    private DailiesPlan.Outlook? _preview;
+    private Dictionary<EAlliedSociety, string> _previewReasons = [];
     uint _needsAttention;
     uint _incomplete;
 
@@ -76,6 +78,21 @@ internal sealed class AlliedSocietyComponent
                 : _L("Does today's dailies for the ticked societies. Higher on the list gets your allowances first; unlocks and rank-ups go first.") +
                   "\n" + _L("A Realm Reborn societies take only as many as the number next to them."));
 
+        ImGui.SameLine();
+        using (ImRaii.Disabled(societies.Count == 0))
+        {
+            if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Eye, _preview == null ? _L("Preview") : _L("Hide preview")))
+            {
+                _previewReasons = [];
+                _preview = _preview == null ? dailiesController.Preview(societies, _previewReasons) : null;
+            }
+        }
+
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+            QstWidgets.Tooltip(_L("Shows what Do dailies would do right now, without starting it."));
+
+        DrawPreview();
+
         using var disabled = ImRaii.Disabled(questController.IsRunning);
         for (int i = 0; i < societies.Count; i++)
         {
@@ -86,6 +103,42 @@ internal sealed class AlliedSocietyComponent
 
         if (_dailiesDrag.End(societies))
             pluginInterface.SavePluginConfig(configuration);
+    }
+
+    private void DrawPreview()
+    {
+        if (_preview is not { } preview)
+            return;
+
+        using var card = QstWidgets.TitledCard(_L("Do dailies preview"));
+        if (preview.StopReason != null)
+        {
+            using (ImRaii.PushColor(ImGuiCol.Text, QstTheme.Amber))
+                ImGui.TextWrapped(preview.StopReason);
+        }
+
+        DrawPreviewList(_L("Unlocks and rank-ups"), preview.RankUps);
+        DrawPreviewList(_L("Dailies it would take"), preview.Dailies);
+        using (ImRaii.PushColor(ImGuiCol.Text, QstTheme.TextMuted))
+        {
+            foreach ((QuestId id, string reason) in preview.Unfinished.Concat(preview.NotAccepted))
+                ImGui.TextWrapped(_LF("Not accepted - {0}: {1}", questData.GetQuestInfo(id).Name, reason));
+            foreach ((EAlliedSociety society, string reason) in _previewReasons)
+                ImGui.TextWrapped(_LF("{0}: {1}", society, reason));
+            if (preview.StopReason == null && preview.RankUps.Count == 0 && preview.Dailies.Count == 0 &&
+                preview.Unfinished.Count == 0 && preview.NotAccepted.Count == 0 && _previewReasons.Count == 0)
+                ImGui.TextUnformatted(_L("Nothing to do right now."));
+        }
+    }
+
+    private void DrawPreviewList(string title, List<QuestId> ids)
+    {
+        if (ids.Count == 0)
+            return;
+
+        ImGui.TextUnformatted(title);
+        for (int i = 0; i < ids.Count; i++)
+            ImGui.TextUnformatted($"  {i + 1}. {questData.GetQuestInfo(ids[i]).Name}");
     }
 
     internal static Vector4? HeaderColor(bool debug, bool showReports, bool missing, EReportState state, bool incomplete) =>

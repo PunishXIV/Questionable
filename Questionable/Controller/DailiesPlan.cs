@@ -1,3 +1,5 @@
+using Newtonsoft.Json;
+
 namespace Questionable.Controller;
 
 internal sealed class DailiesPlan(IReadOnlyList<EAlliedSociety> societies,
@@ -60,11 +62,8 @@ internal sealed class DailiesPlan(IReadOnlyList<EAlliedSociety> societies,
             return Pick(story);
         }
 
-        List<QuestId> planned = DailiesController.Plan(societies,
-            society => available.Where(x => x.Society == society && x.Daily && !x.Accepted && x.Ready && x.BlockReason == null)
-                // The giver offers the new rank's dailies only once the day's set is accepted.
-                .Select(x => (x.Id, x.Later ? EAlliedSocietyRank.None : x.Rank)), _ => true, allowances,
-            society => DailiesController.Room(society, _accepted.Count(x => _societyOf.GetValueOrDefault(x) == society), arrLimits));
+        List<QuestId> planned = PlanDailies(available, allowances,
+            society => _accepted.Count(x => _societyOf.GetValueOrDefault(x) == society));
         List<Entry> work = [.. available.Where(x => x.Daily && (x.Accepted || planned.Contains(x.Id)))];
         foreach (Entry blocked in work.Where(x => x.BlockReason != null).ToList())
         {
@@ -94,6 +93,60 @@ internal sealed class DailiesPlan(IReadOnlyList<EAlliedSociety> societies,
             : stages.GroupBy(x => x.Territory).OrderByDescending(x => x.Count()).First().Key;
         return Pick(Travel(stages.Where(x => x.Territory == zone), territory, position).First());
     }
+
+    private List<QuestId> PlanDailies(List<Entry> available, int allowances, Func<EAlliedSociety, int> accepted) =>
+        DailiesController.Plan(societies,
+            society => available.Where(x => x.Society == society && x.Daily && !x.Accepted && x.Ready && x.BlockReason == null)
+                // The giver offers the new rank's dailies only once the day's set is accepted.
+                .Select(x => (x.Id, x.Later ? EAlliedSocietyRank.None : x.Rank)), _ => true, allowances,
+            society => DailiesController.Room(society, accepted(society), arrLimits));
+
+    internal sealed record Outlook(List<QuestId> RankUps, List<QuestId> Dailies, Dictionary<QuestId, string> Unfinished,
+        Dictionary<QuestId, string> NotAccepted, string? StopReason);
+
+    // Mirrors Choose: a blocked unlock or rank-up quest ends the run, and which others come first depends on travel.
+    // Dailies are the planned set; the run picks their order by travel.
+    public Outlook Preview(IReadOnlyList<Entry> entries, int allowances)
+    {
+        List<Entry> available = [.. entries.Where(x => societies.Contains(x.Society) && (x.Accepted || x.Ready || x.BlockReason != null))];
+        List<Entry> stories = [.. available.Where(x => !x.Daily && (x.Accepted || x.Ready))];
+        string? stop = stories.FirstOrDefault(x => x.BlockReason != null)?.BlockReason;
+        List<QuestId> dailies = stop != null
+            ? []
+            : [.. available.Where(x => x.Daily && x.Accepted && x.BlockReason == null).Select(x => x.Id),
+                .. PlanDailies(available, allowances, society => available.Count(x => x.Society == society && x.Accepted))];
+        return new(
+            stop != null ? [] : [.. stories.Where(x => x.BlockReason == null).Select(x => x.Id)],
+            dailies,
+            available.Where(x => x.Daily && x.Accepted && x.BlockReason != null).ToDictionary(x => x.Id, x => x.BlockReason!),
+            available.Where(x => !x.Accepted && x.BlockReason != null && !stories.Contains(x)).ToDictionary(x => x.Id, x => x.BlockReason!),
+            stop);
+    }
+
+    internal static string PreviewJson(Outlook outlook, IReadOnlyDictionary<EAlliedSociety, string> societyReasons) =>
+        JsonConvert.SerializeObject(new
+        {
+            outlook.StopReason,
+            RankUps = outlook.RankUps.Select(x => x.ToString()),
+            Planned = outlook.Dailies.Select(x => x.ToString()),
+            Unfinished = outlook.Unfinished.ToDictionary(x => x.Key.ToString(), x => x.Value),
+            NotAccepted = outlook.NotAccepted.ToDictionary(x => x.Key.ToString(), x => x.Value),
+            Societies = societyReasons.ToDictionary(x => x.Key.ToString(), x => x.Value),
+        });
+
+    public string Result(bool finished, IReadOnlyDictionary<EAlliedSociety, string> societyReasons) =>
+        JsonConvert.SerializeObject(new
+        {
+            Finished = finished,
+            StopReason,
+            Done = Completed.Where(x => !_stories.Contains(x)).Select(x => x.ToString()),
+            RankUps = Completed.Where(_stories.Contains).Select(x => x.ToString()),
+            Unfinished = _accepted.Where(x => !Completed.Contains(x))
+                .ToDictionary(x => x.ToString(), x => Skipped.GetValueOrDefault(x, "")),
+            NotAccepted = Blocked.Concat(Skipped.Where(x => !_accepted.Contains(x.Key) && !Blocked.ContainsKey(x.Key)))
+                .ToDictionary(x => x.Key.ToString(), x => x.Value),
+            Societies = societyReasons.ToDictionary(x => x.Key.ToString(), x => x.Value),
+        });
 
     private IEnumerable<Entry> Travel(IEnumerable<Entry> entries, uint territory, Vector3? position) =>
         entries.OrderBy(x => x.Territory == territory ? 0 : 1)

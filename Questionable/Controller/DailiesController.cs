@@ -55,6 +55,7 @@ internal sealed class DailiesController(
 
         _societies = [.. societies.Distinct()];
         _societyReasons.Clear();
+        LastResult = "";
         _plan = new(_societies, configuration.Dailies.ArrLimits);
         if (!questController.BeginDailies(this))
         {
@@ -77,15 +78,26 @@ internal sealed class DailiesController(
     {
         if (_plan == null)
             return null;
+        List<DailiesPlan.Entry> entries = Entries(_societies, current, _societyReasons);
+        DailiesPlan.Entry? next = _plan.Choose(entries, (int)questFunctions.SocietyAllowances,
+            gameState.TerritoryType, objectTable.LocalPlayer?.Position, current?.Quest.Id);
+        if (next == null && _plan.StopReason is { } reason)
+            chatGui.Print(reason, CommandHandler.MessageTag, CommandHandler.TagColor);
+        return next != null && questRegistry.TryGetQuest(next.Id, out Quest? chosen) ? chosen : null;
+    }
+
+    private List<DailiesPlan.Entry> Entries(IEnumerable<EAlliedSociety> societies, QuestController.QuestProgress? current,
+        Dictionary<EAlliedSociety, string> societyReasons)
+    {
         List<DailiesPlan.Entry> entries = [];
-        foreach (EAlliedSociety society in _societies)
+        foreach (EAlliedSociety society in societies)
         {
-            _societyReasons.Remove(society);
+            societyReasons.Remove(society);
             ushort unlock = AlliedSocietyQuestFunctions.UnlockQuests.GetValueOrDefault(society);
             bool locked = questFunctions.GetRankAndReputation(society).Item1 == EAlliedSocietyRank.None;
             if (locked && (unlock == 0 || questFunctions.IsQuestComplete(new QuestId(unlock))))
             {
-                _societyReasons[society] = _L("Society is not unlocked.");
+                societyReasons[society] = _L("Society is not unlocked.");
                 continue;
             }
 
@@ -103,7 +115,7 @@ internal sealed class DailiesController(
                         : null;
                 if (chainBlock != null)
                 {
-                    _societyReasons[society] = chainBlock;
+                    societyReasons[society] = chainBlock;
                     continue;
                 }
 
@@ -163,14 +175,23 @@ internal sealed class DailiesController(
             }
 
             if (locked && entries.Count == added && lockedReason != null)
-                _societyReasons[society] = lockedReason;
+                societyReasons[society] = lockedReason;
         }
-        DailiesPlan.Entry? next = _plan.Choose(entries, (int)questFunctions.SocietyAllowances,
-            gameState.TerritoryType, objectTable.LocalPlayer?.Position, current?.Quest.Id);
-        if (next == null && _plan.StopReason is { } reason)
-            chatGui.Print(reason, CommandHandler.MessageTag, CommandHandler.TagColor);
-        return next != null && questRegistry.TryGetQuest(next.Id, out Quest? chosen) ? chosen : null;
+
+        return entries;
     }
+
+    public DailiesPlan.Outlook? Preview(IReadOnlyList<EAlliedSociety> societies, Dictionary<EAlliedSociety, string> societyReasons)
+    {
+        if (!clientState.IsLoggedIn || societies.Count == 0)
+            return null;
+
+        List<EAlliedSociety> distinct = [.. societies.Distinct()];
+        return new DailiesPlan(distinct, configuration.Dailies.ArrLimits)
+            .Preview(Entries(distinct, null, societyReasons), (int)questFunctions.SocietyAllowances);
+    }
+
+    public string LastResult { get; private set; } = "";
 
     public void Accepted(ElementId id) => _plan?.Accepted(id);
     public void Completed(ElementId id) => _plan?.Complete(id);
@@ -207,6 +228,7 @@ internal sealed class DailiesController(
         _plan = null;
         if (plan == null)
             return;
+        LastResult = plan.Result(completed, _societyReasons);
         string status = completed ? _L("finished") : _L("stopped");
         chatGui.Print(_LF("Do dailies {0}: {1} dailies and {2} unlock or rank-up quests completed; {3} left unfinished; {4} not accepted.",
             status, plan.FinishedDailies, plan.FinishedStories, plan.Unfinished, plan.Blocked.Count),

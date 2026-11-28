@@ -112,6 +112,23 @@ export async function postZip(request: Request, env: Env, url: URL,
   return json({ error: "internal error" }, 500);
 }
 
+// Dotted versions compare part by part, so 16.0.0.10 is newer than 16.0.0.9.
+export function atLeast(version: string, min: string): boolean {
+  const have = version.split(".").map(Number);
+  const want = min.split(".").map(Number);
+  if (have.some(Number.isNaN)) {
+    return false;
+  }
+  for (let i = 0; i < Math.max(have.length, want.length); i++) {
+    const a = have[i] ?? 0;
+    const b = want[i] ?? 0;
+    if (a !== b) {
+      return a > b;
+    }
+  }
+  return true;
+}
+
 export async function listZips(env: Env, params: URLSearchParams): Promise<Response> {
   const columns = "code, quest_id, kind, version, size, created_at";
   const code = params.get("code");
@@ -137,6 +154,21 @@ export async function listZips(env: Env, params: URLSearchParams): Promise<Respo
     }
     where.push("kind = ?");
     binds.push(kind);
+  }
+  // "from" keeps zips from this QST version or newer; D1 can't compare dotted versions, so the matching ones are listed first.
+  const from = params.get("from");
+  if (from !== null) {
+    if (!/^\d{1,5}(\.\d{1,5}){0,3}$/.test(from)) {
+      return json({ error: "invalid parameters" }, 400);
+    }
+    const { results: versions } = await env.DB.prepare("SELECT DISTINCT version FROM zips WHERE version IS NOT NULL")
+      .all<{ version: string }>();
+    const newer = versions.map(x => x.version).filter(x => atLeast(x, from));
+    if (newer.length === 0) {
+      return json({ zips: [], next: null });
+    }
+    where.push(`version IN (${newer.map(() => "?").join(", ")})`);
+    binds.push(...newer);
   }
   // created_at:code of the last zip on the previous page; the code keeps zips from the same millisecond apart.
   const before = params.get("before");

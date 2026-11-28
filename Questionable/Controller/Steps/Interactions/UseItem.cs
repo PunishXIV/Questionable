@@ -88,6 +88,10 @@ internal static class UseItem
 
         protected abstract bool Use();
 
+        protected bool IsMounted => condition[ConditionFlag.Mounted];
+
+        protected virtual bool Approaching() => false;
+
         private static string GetItemName(IDataManager dataManager, uint itemId)
         {
             string? name = itemId >= 2_000_000
@@ -153,7 +157,7 @@ internal static class UseItem
                     return ETaskResult.TaskComplete;
             }
 
-            if (DateTime.Now <= _continueAt)
+            if (DateTime.Now <= _continueAt || Approaching())
                 return ETaskResult.StillRunning;
 
             if (_refusals >= MaxRefusals)
@@ -262,6 +266,20 @@ internal static class UseItem
             logger.LogInformation("Too far away to use item {ItemId} on {DataId}, moving closer ({Attempt}/{Max})",
                 ItemId, Task.DataId, _approaches, MaxApproaches);
             movementController.NavigateTo(EMovementType.Quest, target.BaseId, target.Position, new() { StopDistance = 2f });
+            return true;
+        }
+
+        // MappingTheRealm may mount for the walk, and the game refuses items while mounted.
+        protected override bool Approaching()
+        {
+            if (_approaches == 0)
+                return false;
+            if (movementController.IsPathRunning)
+                return true;
+            if (!IsMounted)
+                return false;
+
+            gameFunctions.Unmount();
             return true;
         }
     }

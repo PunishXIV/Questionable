@@ -6,6 +6,58 @@ namespace Questionable.Tests.Serialization;
 
 public sealed class ConfigurationProfileTests
 {
+    [Theory]
+    [InlineData("not json")]
+    [InlineData("[]")]
+    [InlineData("{\"Nope\": {}}")]
+    [InlineData("{\"General\": {\"NoSuchSetting\": true}}")]
+    [InlineData("{\"General\": {\"SummonChocobo\": \"often\"}}")]
+    [InlineData("{\"General\": true}")]
+    [InlineData("{\"Stop\": {\"QuestsToStopWhenAccepted\": null}}")]
+    public void BadPatch_IsRejected(string json)
+    {
+        Configuration configuration = new();
+        Assert.False(configuration.SetProfile("Ipc", json));
+        Assert.False(configuration.Profiles.ContainsKey("Ipc"));
+    }
+
+    [Theory]
+    [InlineData("Plugin", true)]
+    [InlineData("", false)]
+    [InlineData(" Plugin", false)]
+    [InlineData("default", false)]
+    public void ProfileName_FollowsProfilesPage(string name, bool expected) =>
+        Assert.Equal(expected, Questionable.Controller.ProfileController.IsValidName(name));
+
+    [Fact]
+    public void SessionProfile_FollowsRenameAndDelete()
+    {
+        Configuration configuration = new();
+        configuration.CreateProfile("Temp");
+        configuration.SessionProfile = "Temp";
+
+        configuration.RenameProfile("Temp", "New");
+        Assert.Equal("New", configuration.SessionProfile);
+        configuration.DeleteProfile("New");
+        Assert.Null(configuration.SessionProfile);
+    }
+
+    [Fact]
+    public void ActiveProfile_TakesNewPatches()
+    {
+        Configuration configuration = new();
+        configuration.CreateProfile("Ipc");
+        configuration.ActivateProfile("Ipc");
+        Assert.False(configuration.General.SummonChocobo);
+
+        Assert.True(configuration.SetProfile("Ipc", "{\"General\": {\"SummonChocobo\": true}}"));
+
+        Assert.True(configuration.General.SummonChocobo);
+        Assert.Contains("SummonChocobo", configuration.GetProfileJson("Ipc"), StringComparison.Ordinal);
+        configuration.ClearActiveProfile();
+        Assert.False(configuration.General.SummonChocobo);
+    }
+
     [Fact]
     public void ProfilePreset_RemovalSticks()
     {

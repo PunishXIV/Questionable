@@ -9,14 +9,16 @@ internal sealed unsafe class ProfileController : IDisposable
     private readonly IFramework _framework;
     private readonly Configuration _configuration;
     private readonly ILogger<ProfileController> _logger;
+    private readonly IDalamudPluginInterface _pluginInterface;
     private string? _loggedProfile;
 
     public ProfileController(IClientState clientState, IFramework framework, Configuration configuration,
-        ILogger<ProfileController> logger)
+        IDalamudPluginInterface pluginInterface, ILogger<ProfileController> logger)
     {
         _clientState = clientState;
         _framework = framework;
         _configuration = configuration;
+        _pluginInterface = pluginInterface;
         _logger = logger;
 
         _clientState.Login += OnLogin;
@@ -36,10 +38,59 @@ internal sealed unsafe class ProfileController : IDisposable
         }
     }
 
+    public bool SetSessionProfile(string profileName)
+    {
+        if (!_configuration.Profiles.ContainsKey(profileName))
+            return false;
+
+        _configuration.SessionProfile = profileName;
+        ActivateCharacterProfile();
+        return true;
+    }
+
+    public bool ClearSessionProfile()
+    {
+        if (_configuration.SessionProfile == null)
+            return false;
+
+        _configuration.SessionProfile = null;
+        ActivateCharacterProfile();
+        return true;
+    }
+
+    // The profiles page treats "Default" as no profile and trims names.
+    internal static bool IsValidName(string profileName) =>
+        profileName.Length > 0 && profileName == profileName.Trim() &&
+        !string.Equals(profileName, "Default", StringComparison.OrdinalIgnoreCase) && profileName != _L("Default");
+
+    public bool SetProfile(string profileName, string patchesJson)
+    {
+        if (!IsValidName(profileName) || !_configuration.SetProfile(profileName, patchesJson))
+            return false;
+
+        _pluginInterface.SavePluginConfig(_configuration);
+        return true;
+    }
+
+    public bool RemoveProfile(string profileName)
+    {
+        if (!_configuration.Profiles.ContainsKey(profileName))
+            return false;
+
+        bool active = _configuration.ActiveProfileName == profileName;
+        _configuration.DeleteProfile(profileName);
+        if (active)
+            ActivateCharacterProfile();
+        _pluginInterface.SavePluginConfig(_configuration);
+        return true;
+    }
+
     public void ActivateCharacterProfile()
     {
         string? contentId = CurrentContentId;
-        if (contentId == null)
+        if (_configuration.SessionProfile is { } session && _configuration.Profiles.ContainsKey(session))
+            _configuration.ActivateProfile(session);
+        else if (contentId == null)
             _configuration.ClearActiveProfile();
         else
             _configuration.ActivateForCharacter(contentId);
@@ -52,7 +103,11 @@ internal sealed unsafe class ProfileController : IDisposable
 
     private void OnLogin() => _framework.RunOnFrameworkThread(ActivateCharacterProfile);
 
-    private void OnLogout(int type, int code) => _configuration.ClearActiveProfile();
+    private void OnLogout(int type, int code)
+    {
+        _configuration.SessionProfile = null;
+        _configuration.ClearActiveProfile();
+    }
 
     public void Dispose()
     {

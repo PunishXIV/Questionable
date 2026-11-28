@@ -9897,4 +9897,39 @@ Right click: Copy without .json</Value>
     <Key>Stopped at '{0}': it has no Duty Support, so the list moves on.</Key>
     <Value lang="en">Stopped at '{0}': it has no Duty Support, so the list moves on.</Value>
   </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
+    <Key>Preview</Key>
+    <Value lang="en">Preview</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
+    <Key>Hide preview</Key>
+    <Value lang="en">Hide preview</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
+    <Key>Shows what Do dailies would do right now, without starting it.</Key>
+    <Value lang="en">Shows what Do dailies would do right now, without starting it.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
+    <Key>Do dailies preview</Key>
+    <Value lang="en">Do dailies preview</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
+    <Key>Unlocks and rank-ups</Key>
+    <Value lang="en">Unlocks and rank-ups</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
+    <Key>Dailies it would take</Key>
+    <Value lang="en">Dailies it would take</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
+    <Key>Nothing to do right now.</Key>
+    <Value lang="en">Nothing to do right now.</Value>
+  </Entry>
 </I18N>

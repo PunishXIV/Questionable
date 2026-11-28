@@ -15,6 +15,51 @@ public sealed class DailiesPlanTests
         new(new(id), society, true, accepted, !accepted, EAlliedSocietyRank.Neutral,
             accepted ? sequence : (byte)0, zone, new Vector3(x, 0, 0));
 
+    [Fact]
+    public void Preview_ListsWhatItWouldDo()
+    {
+        var plan = new DailiesPlan([EAlliedSociety.Pelupelu]);
+        var accepted = Daily(1, EAlliedSociety.Pelupelu, accepted: true);
+        var next = Daily(2, EAlliedSociety.Pelupelu);
+        var story = Daily(3, EAlliedSociety.Pelupelu) with { Daily = false };
+        var blocked = Daily(4, EAlliedSociety.Pelupelu) with { BlockReason = "missing path" };
+
+        DailiesPlan.Outlook outlook = plan.Preview([accepted, next, story, blocked], 12);
+
+        Assert.Equal([story.Id], outlook.RankUps);
+        Assert.Equal([accepted.Id, next.Id], outlook.Dailies);
+        Assert.Equal("missing path", outlook.NotAccepted[blocked.Id]);
+        Assert.Null(outlook.StopReason);
+    }
+
+    [Fact]
+    public void Preview_BlockedRankUpStopsDailies()
+    {
+        var plan = new DailiesPlan([EAlliedSociety.Pelupelu]);
+        var story = Daily(3, EAlliedSociety.Pelupelu, accepted: true) with { Daily = false, BlockReason = "quest battle" };
+
+        DailiesPlan.Outlook outlook = plan.Preview([story, Daily(2, EAlliedSociety.Pelupelu)], 12);
+
+        Assert.Equal("quest battle", outlook.StopReason);
+        Assert.Empty(outlook.RankUps);
+        Assert.Empty(outlook.Dailies);
+        Assert.Empty(outlook.NotAccepted);
+    }
+
+    [Fact]
+    public void Result_SplitsDoneAndUnfinished()
+    {
+        var plan = new DailiesPlan([EAlliedSociety.Pelupelu]);
+        plan.Choose([Daily(1, EAlliedSociety.Pelupelu, accepted: true), Daily(2, EAlliedSociety.Pelupelu, accepted: true)], 12, 154, Vector3.Zero);
+        plan.Complete(new QuestId(1));
+
+        string json = plan.Result(true, new Dictionary<EAlliedSociety, string> { [EAlliedSociety.Ixal] = "locked" });
+
+        Assert.Contains("\"Done\":[\"1\"]", json, StringComparison.Ordinal);
+        Assert.Contains("\"Unfinished\":{\"2\":\"\"}", json, StringComparison.Ordinal);
+        Assert.Contains("\"Ixal\":\"locked\"", json, StringComparison.Ordinal);
+    }
+
     [Theory]
     [InlineData(1)]
     [InlineData(12)]

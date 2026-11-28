@@ -1,7 +1,7 @@
 import { env, exports } from "cloudflare:workers";
 import { beforeEach, describe, expect, it } from "vitest";
 import { prune } from "../src/index";
-import { hasReportTxt, MAX_ZIP_BYTES } from "../src/logs";
+import { atLeast, hasReportTxt, MAX_ZIP_BYTES } from "../src/logs";
 
 const CHARACTER = "c".repeat(64);
 const DAY = 24 * 60 * 60 * 1000;
@@ -165,6 +165,23 @@ describe("zip admin", () => {
     expect(none.zips).toHaveLength(50);
     expect((await admin("/v2/admin/logs?kind=stuck", viewer)).status).toBe(400);
     expect((await admin("/v2/admin/logs?before=oops", viewer)).status).toBe(400);
+  });
+
+  it("filters by QST version from a given one up", async () => {
+    const viewer = await token("knightmore", "viewer");
+    const rows = ["16.0.0.3", "16.0.0.4", "16.0.0.10", null].map((version, i) =>
+      env.DB.prepare("INSERT INTO zips (code, character, quest_id, kind, version, size, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)")
+        .bind(`V0000${i}`, "c", "1130", "mtr", version, 1, 1000 + i));
+    await env.DB.batch(rows);
+
+    const newer = await (await admin("/v2/admin/logs?from=16.0.0.4&kind=mtr", viewer)).json<{ zips: { version: string }[] }>();
+    expect(newer.zips.map(x => x.version)).toEqual(["16.0.0.10", "16.0.0.4"]);
+    const none = await (await admin("/v2/admin/logs?from=17", viewer)).json<{ zips: unknown[] }>();
+    expect(none.zips).toHaveLength(0);
+    expect((await admin("/v2/admin/logs?from=latest", viewer)).status).toBe(400);
+    expect(atLeast("16.0.0.10", "16.0.0.9")).toBe(true);
+    expect(atLeast("16.0.0", "16.0.0.1")).toBe(false);
+    expect(atLeast("beta", "1")).toBe(false);
   });
 
   it("lets admins, not viewers, delete a zip", async () => {

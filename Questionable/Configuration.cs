@@ -134,6 +134,9 @@ internal sealed class Configuration : IPluginConfiguration
 
     [JsonIgnore] internal string? ActiveProfileName { get; private set; }
 
+    // Another plugin's profile for this session; it follows renames and ends with a delete.
+    [JsonIgnore] internal string? SessionProfile { get; set; }
+
     private void ApplyPatches(string profileName, Dictionary<string, JObject> patches)
     {
         string previousLanguage = General.Language;
@@ -148,20 +151,82 @@ internal sealed class Configuration : IPluginConfiguration
         NotifyLanguageChanged(previousLanguage);
     }
 
+    private static readonly JsonMergeSettings PatchMerge = new()
+    {
+        MergeArrayHandling = MergeArrayHandling.Replace,
+        MergeNullValueHandling = MergeNullValueHandling.Merge,
+    };
+
     private static T MergeSection<T>(T @base, Dictionary<string, JObject> patches, string sectionKey)
         where T : class
     {
         var merged = JObject.FromObject(@base);
         if (patches.TryGetValue(sectionKey, out var patch))
-        {
-            merged.Merge(patch, new JsonMergeSettings
-            {
-                MergeArrayHandling = MergeArrayHandling.Replace,
-                MergeNullValueHandling = MergeNullValueHandling.Merge,
-            });
-        }
+            merged.Merge(patch, PatchMerge);
 
         return merged.ToObject<T>()!;
+    }
+
+    // A bad patch would break every later load of this profile, so it is checked against the settings first.
+    internal Dictionary<string, JObject>? ParsePatches(string json)
+    {
+        Dictionary<string, object> sections = new()
+        {
+            ["General"] = _general,
+            ["Stop"] = _stop,
+            ["Duties"] = _duties,
+            ["SinglePlayerDuties"] = _singlePlayerDuties,
+            ["Notifications"] = _notifications,
+            ["Advanced"] = _advanced,
+        };
+        try
+        {
+            if (JToken.Parse(json) is not JObject root)
+                return null;
+
+            Dictionary<string, JObject> patches = [];
+            foreach (JProperty section in root.Properties())
+            {
+                if (!sections.TryGetValue(section.Name, out object? @base) || section.Value is not JObject patch)
+                    return null;
+
+                JObject merged = JObject.FromObject(@base);
+                // A null over a list or object setting would load fine and crash quest selection later.
+                if (patch.Properties().Any(x => merged.Property(x.Name, StringComparison.Ordinal) is not { } setting ||
+                                                (x.Value.Type == JTokenType.Null && setting.Value.Type != JTokenType.Null)))
+                    return null;
+                merged.Merge(patch, PatchMerge);
+                _ = merged.ToObject(@base.GetType());
+                patches[section.Name] = patch;
+            }
+
+            return patches;
+        }
+        catch (Exception e) when (e is JsonException or ArgumentException or FormatException or InvalidCastException or OverflowException)
+        {
+            return null;
+        }
+    }
+
+    internal bool SetProfile(string profileName, string patchesJson)
+    {
+        if (string.IsNullOrWhiteSpace(profileName) || ParsePatches(patchesJson) is not { } patches)
+            return false;
+
+        bool active = ActiveProfileName == profileName;
+        // Otherwise re-applying it first saves the old settings over the new patches.
+        if (active)
+            ActiveProfileName = null;
+        Profiles[profileName] = patches;
+        if (active)
+            ApplyPatches(profileName, patches);
+        return true;
+    }
+
+    internal string? GetProfileJson(string profileName)
+    {
+        CaptureActiveProfile();
+        return Profiles.TryGetValue(profileName, out var patches) ? JsonConvert.SerializeObject(patches) : null;
     }
 
     [OnSerializing]
@@ -214,6 +279,8 @@ internal sealed class Configuration : IPluginConfiguration
         foreach (var charId in toRemove)
             CharacterProfiles.Remove(charId);
 
+        if (SessionProfile == profileName)
+            SessionProfile = null;
         if (ActiveProfileName == profileName)
             ClearActiveProfile();
     }
@@ -229,6 +296,8 @@ internal sealed class Configuration : IPluginConfiguration
 
         if (ActiveProfileName == oldName)
             ActiveProfileName = newName;
+        if (SessionProfile == oldName)
+            SessionProfile = newName;
         return true;
     }
 

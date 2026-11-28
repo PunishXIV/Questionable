@@ -52,6 +52,8 @@ public sealed class QuestionableIpcTests
     [InlineData("AddQuestPriority", "9999")]
     [InlineData("InsertQuestPriority", "abc")]
     [InlineData("InsertQuestPriority", "9999")]
+    [InlineData("MarkAcceptOnly", "abc")]
+    [InlineData("MarkAcceptOnly", "9999")]
     public void UnknownQuest_IsNotAdded(string method, string questId)
     {
         var registry = (QuestRegistry)RuntimeHelpers.GetUninitializedObject(typeof(QuestRegistry));
@@ -60,7 +62,7 @@ public sealed class QuestionableIpcTests
         SetField(ipc, "_logger", NullLogger<QuestionableIpc>.Instance);
         SetField(ipc, "_questRegistry", registry);
 
-        object?[] args = method == "AddQuestPriority" ? [questId] : [0, questId];
+        object?[] args = method == "InsertQuestPriority" ? [0, questId] : [questId];
         object? result = typeof(QuestionableIpc).GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic)!
             .Invoke(ipc, args);
 

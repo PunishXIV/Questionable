@@ -38,6 +38,26 @@ internal sealed class QuestionableIpc : IDisposable
     private const string IpcStopped = "Questionable.Stopped";
     private const string IpcQuestCompleted = "Questionable.QuestCompleted";
     private const string IpcStepChanged = "Questionable.StepChanged";
+    private const string IpcMarkAcceptOnly = "Questionable.MarkAcceptOnly";
+    private const string IpcClearAcceptOnly = "Questionable.ClearAcceptOnly";
+    private const string IpcGetDailiesResult = "Questionable.GetDailiesResult";
+    private const string IpcPreviewDailies = "Questionable.PreviewDailies";
+    private const string IpcSetProfile = "Questionable.SetProfile";
+    private const string IpcRemoveProfile = "Questionable.RemoveProfile";
+    private const string IpcGetProfile = "Questionable.GetProfile";
+    private const string IpcGetActiveProfile = "Questionable.GetActiveProfile";
+    private const string IpcSetSessionProfile = "Questionable.SetSessionProfile";
+    private const string IpcClearSessionProfile = "Questionable.ClearSessionProfile";
+    private readonly ICallGateProvider<string, bool> _markAcceptOnly;
+    private readonly ICallGateProvider<string, bool> _clearAcceptOnly;
+    private readonly ICallGateProvider<string> _getDailiesResult;
+    private readonly ICallGateProvider<List<string>, string> _previewDailies;
+    private readonly ICallGateProvider<string, string, bool> _setProfile;
+    private readonly ICallGateProvider<string, bool> _removeProfile;
+    private readonly ICallGateProvider<string, string> _getProfile;
+    private readonly ICallGateProvider<string> _getActiveProfile;
+    private readonly ICallGateProvider<string, bool> _setSessionProfile;
+    private readonly ICallGateProvider<bool> _clearSessionProfile;
     private readonly ICallGateProvider<string> _getStopKind;
     private readonly ICallGateProvider<bool> _isWaitingOnPlayer;
     private readonly ICallGateProvider<string, bool> _hasQuestPath;
@@ -94,6 +114,8 @@ internal sealed class QuestionableIpc : IDisposable
         RedoUtil redoUtil,
         RetainerPass retainerPass,
         DailiesController dailies,
+        ProfileController profiles,
+        Configuration configuration,
         IFramework framework,
         ILogger<QuestionableIpc> logger,
         IDalamudPluginInterface pluginInterface)
@@ -203,6 +225,36 @@ internal sealed class QuestionableIpc : IDisposable
         _startDailies = pluginInterface.GetIpcProvider<List<string>, bool>(IpcStartDailies);
         _startDailies.RegisterFunc(StartDailies);
 
+        _markAcceptOnly = pluginInterface.GetIpcProvider<string, bool>(IpcMarkAcceptOnly);
+        _markAcceptOnly.RegisterFunc(MarkAcceptOnly);
+
+        _clearAcceptOnly = pluginInterface.GetIpcProvider<string, bool>(IpcClearAcceptOnly);
+        _clearAcceptOnly.RegisterFunc(ClearAcceptOnly);
+
+        _getDailiesResult = pluginInterface.GetIpcProvider<string>(IpcGetDailiesResult);
+        _getDailiesResult.RegisterFunc(() => dailies.LastResult);
+
+        _previewDailies = pluginInterface.GetIpcProvider<List<string>, string>(IpcPreviewDailies);
+        _previewDailies.RegisterFunc(PreviewDailies);
+
+        _setProfile = pluginInterface.GetIpcProvider<string, string, bool>(IpcSetProfile);
+        _setProfile.RegisterFunc(profiles.SetProfile);
+
+        _removeProfile = pluginInterface.GetIpcProvider<string, bool>(IpcRemoveProfile);
+        _removeProfile.RegisterFunc(profiles.RemoveProfile);
+
+        _getProfile = pluginInterface.GetIpcProvider<string, string>(IpcGetProfile);
+        _getProfile.RegisterFunc(name => configuration.GetProfileJson(name) ?? "");
+
+        _getActiveProfile = pluginInterface.GetIpcProvider<string>(IpcGetActiveProfile);
+        _getActiveProfile.RegisterFunc(() => configuration.ActiveProfileName ?? "");
+
+        _setSessionProfile = pluginInterface.GetIpcProvider<string, bool>(IpcSetSessionProfile);
+        _setSessionProfile.RegisterFunc(profiles.SetSessionProfile);
+
+        _clearSessionProfile = pluginInterface.GetIpcProvider<bool>(IpcClearSessionProfile);
+        _clearSessionProfile.RegisterFunc(profiles.ClearSessionProfile);
+
         _stopped = pluginInterface.GetIpcProvider<string, string, object>(IpcStopped);
         _questCompleted = pluginInterface.GetIpcProvider<string, object>(IpcQuestCompleted);
         _stepChanged = pluginInterface.GetIpcProvider<string, byte, int, object>(IpcStepChanged);
@@ -247,6 +299,37 @@ internal sealed class QuestionableIpc : IDisposable
 
         MarkPassRun();
         return _dailies.Start(parsed);
+    }
+
+    private string PreviewDailies(List<string> societies)
+    {
+        _logger.LogDebug("PreviewDailies({Societies})", string.Join(',', societies));
+        Dictionary<EAlliedSociety, string> reasons = [];
+        return ParseSocieties(societies) is { Count: > 0 } parsed && _dailies.Preview(parsed, reasons) is { } outlook
+            ? DailiesPlan.PreviewJson(outlook, reasons)
+            : "";
+    }
+
+    private bool MarkAcceptOnly(string questId)
+    {
+        _logger.LogDebug("MarkAcceptOnly({QuestId})", questId);
+        if (!ElementId.TryFromString(questId, out ElementId? elementId) || elementId == null ||
+            !_questRegistry.IsKnownQuest(elementId))
+            return false;
+
+        _questController.PriorityManager.MarkAcceptOnly(elementId);
+        return _questController.PriorityManager.IsAcceptOnly(elementId);
+    }
+
+    private bool ClearAcceptOnly(string questId)
+    {
+        _logger.LogDebug("ClearAcceptOnly({QuestId})", questId);
+        if (!ElementId.TryFromString(questId, out ElementId? elementId) || elementId == null ||
+            !_questController.PriorityManager.IsAcceptOnly(elementId))
+            return false;
+
+        _questController.PriorityManager.ClearAcceptOnly(elementId);
+        return true;
     }
 
     // Unknown names fail the whole call, so a typo doesn't quietly drop a society.
@@ -296,6 +379,16 @@ internal sealed class QuestionableIpc : IDisposable
         _getCurrentTask.UnregisterFunc();
         _getRemainingTasks.UnregisterFunc();
         _startDailies.UnregisterFunc();
+        _markAcceptOnly.UnregisterFunc();
+        _clearAcceptOnly.UnregisterFunc();
+        _getDailiesResult.UnregisterFunc();
+        _previewDailies.UnregisterFunc();
+        _setProfile.UnregisterFunc();
+        _removeProfile.UnregisterFunc();
+        _getProfile.UnregisterFunc();
+        _getActiveProfile.UnregisterFunc();
+        _setSessionProfile.UnregisterFunc();
+        _clearSessionProfile.UnregisterFunc();
         _questController.Stopped -= OnStopped;
         _questController.QuestCompleted -= OnQuestCompleted;
         _framework.Update -= OnUpdate;

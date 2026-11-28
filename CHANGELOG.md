@@ -9,3 +9,6 @@
 - Bug fix: Crafting delivery quests no longer gather materials again for parts you already crafted (HQ parts count too) -Kage
 - Bug fix: On a rank-up day, Do dailies now takes the day's set first; the new rank's dailies are only offered after that -Kage
 - Change: Crafting delivery quests no longer switch jobs before gathering; Gather & Chill and Artisan pick the right job themselves -Kage
+- Feature: Do dailies has a Preview button on the Allied Societies page that shows what it would do right now, without starting -Kage
+- Feature: Other plugins can now mark quests as accept only, read the result or a preview of Do dailies, and set, read or temporarily use settings profiles -Kage
+- Bug fix: Using a quest item on something no longer fails when Questionable had to mount up to get close enough first -Kage
