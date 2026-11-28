@@ -5,7 +5,7 @@ internal sealed class DailiesPlan(IReadOnlyList<EAlliedSociety> societies,
 {
     internal sealed record Entry(QuestId Id, EAlliedSociety Society, bool Daily, bool Accepted, bool Ready,
         EAlliedSocietyRank Rank, byte Sequence, uint Territory, Vector3? Position, bool CraftReady = false,
-        string? BlockReason = null, bool KeepCurrent = false);
+        string? BlockReason = null, bool KeepCurrent = false, bool Later = false);
 
     private readonly EAlliedSociety[] _order = [.. societies];
     private readonly Dictionary<QuestId, int> _attempts = [];
@@ -62,7 +62,8 @@ internal sealed class DailiesPlan(IReadOnlyList<EAlliedSociety> societies,
 
         List<QuestId> planned = DailiesController.Plan(societies,
             society => available.Where(x => x.Society == society && x.Daily && !x.Accepted && x.Ready && x.BlockReason == null)
-                .Select(x => (x.Id, x.Rank)), _ => true, allowances,
+                // The giver offers the new rank's dailies only once the day's set is accepted.
+                .Select(x => (x.Id, x.Later ? EAlliedSocietyRank.None : x.Rank)), _ => true, allowances,
             society => DailiesController.Room(society, _accepted.Count(x => _societyOf.GetValueOrDefault(x) == society), arrLimits));
         List<Entry> work = [.. available.Where(x => x.Daily && (x.Accepted || planned.Contains(x.Id)))];
         foreach (Entry blocked in work.Where(x => x.BlockReason != null).ToList())
@@ -81,7 +82,8 @@ internal sealed class DailiesPlan(IReadOnlyList<EAlliedSociety> societies,
         if (_society == null || !work.Any(x => x.Society == _society))
             _society = Travel(work, territory, position).First().Society;
         List<Entry> batch = [.. work.Where(x => x.Society == _society)];
-        Entry? accept = Travel(batch.Where(x => !x.Accepted), territory, position).FirstOrDefault();
+        Entry? accept = Travel(batch.Where(x => !x.Accepted && !x.Later), territory, position).FirstOrDefault() ??
+                        Travel(batch.Where(x => !x.Accepted), territory, position).FirstOrDefault();
         if (accept != null)
             return Pick(accept);
 

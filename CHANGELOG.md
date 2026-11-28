@@ -7,3 +7,4 @@
 - Change: Before a craft, Questionable now checks that the crystals are in your bags and stops with a clear message saying which ones are missing -Kage
 - Feature: Character lists can stop at duties without Duty Support, like Thornmarch: each character stops there and the list moves on, so you can run them together later (Profiles page) -Kage
 - Bug fix: Crafting delivery quests no longer gather materials again for parts you already crafted (HQ parts count too) -Kage
+- Bug fix: On a rank-up day, Do dailies now takes the day's set first; the new rank's dailies are only offered after that -Kage

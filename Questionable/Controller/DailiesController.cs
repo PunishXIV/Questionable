@@ -14,6 +14,7 @@ internal sealed class DailiesController(
     IQuestGameState gameState,
     IObjectTable objectTable,
     BossModIpc bossMod,
+    AlliedSocietyQuestFunctions societyQuests,
     IChatGui chatGui,
     ILogger<DailiesController> logger)
     : IDailiesRun
@@ -113,6 +114,7 @@ internal sealed class DailiesController(
 
             int added = entries.Count;
             string? lockedReason = null;
+            EAlliedSocietyRank? newRank = locked ? null : societyQuests.NewRankToday(society);
             foreach (QuestInfo info in quests)
             {
                 QuestId id = (QuestId)info.QuestId;
@@ -156,7 +158,8 @@ internal sealed class DailiesController(
                     blocked = _LF("Do dailies stopped: the rank-up quest {0} has a quest battle that cannot run automatically. Complete it manually, then start dailies again.", info.Name);
                 entries.Add(new(id, society, info.IsRepeatable, accepted, ready && hasJob, info.AlliedSocietyRank,
                     sequence, target?.TerritoryId ?? 0, target?.Position, craftReady, blocked,
-                    current?.Quest.Id == id && accepted && quest != null && questFunctions.KeepDaily(quest, sequence)));
+                    current?.Quest.Id == id && accepted && quest != null && questFunctions.KeepDaily(quest, sequence),
+                    info.IsRepeatable && info.AlliedSocietyRank == newRank));
             }
 
             if (locked && entries.Count == added && lockedReason != null)

@@ -15,6 +15,18 @@ public sealed class DailiesPlanTests
         new(new(id), society, true, accepted, !accepted, EAlliedSocietyRank.Neutral,
             accepted ? sequence : (byte)0, zone, new Vector3(x, 0, 0));
 
+    [Theory]
+    [InlineData(1)]
+    [InlineData(12)]
+    public void RankUpDay_DaySetFirst(int allowances)
+    {
+        var plan = new DailiesPlan([EAlliedSociety.Pelupelu]);
+        var daySet = Daily(1, EAlliedSociety.Pelupelu, x: 5);
+        var newRank = Daily(2, EAlliedSociety.Pelupelu) with { Rank = EAlliedSocietyRank.Friendly, Later = true };
+
+        Assert.Equal(daySet, plan.Choose([newRank, daySet], allowances, 154, Vector3.Zero));
+    }
+
     [Fact]
     public void LowLevelStory_DoesNotStopDailies()
     {
