@@ -214,7 +214,7 @@ def strip_routing(text: str) -> tuple[str, dict]:
 
 # --- v2 ----------------------------------------------------------------------------------------------------
 
-SCHEMA_V2 = "https://raw.githubusercontent.com/PunishXIV/Questionable/new-main/QuestPaths/quest-v2.json"
+SCHEMA_V2 = "https://qstxiv.github.io/schema/quest-v2.json"
 
 
 def is_vector(value) -> bool:

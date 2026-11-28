@@ -4,6 +4,8 @@ using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using Lumina.Excel.Sheets;
+using Questionable.Controller.Steps.Interactions;
+using Questionable.Controller.Steps.Movement;
 using Quest = Questionable.Domain.Quest;
 
 namespace Questionable.Controller.Steps.Shared;
@@ -31,6 +33,18 @@ internal static class Craft
             ];
         }
     }
+
+    internal const int MaxHqRetries = 10;
+
+    // Society crafts: the NPC that handed out the quest's materials hands them out again (Yok Huy 5348).
+    internal static QuestStep? MaterialsGiver(Quest quest, byte craftSequence) =>
+        quest.AllSequences()
+            .Where(x => x.Sequence < craftSequence)
+            .SelectMany(x => x.Steps)
+            .LastOrDefault(x => x is { InteractionType: EInteractionType.Interact, DataId: not null });
+
+    internal static bool RetriesHq(EAlliedSociety society, bool needsHq, bool fromRecipe) =>
+        society != EAlliedSociety.None && needsHq && fromRecipe;
 
     internal sealed record Need(uint ItemId, int Count, int Owned, int Yield, (uint ItemId, int Amount)[] Ingredients);
 
@@ -157,7 +171,8 @@ internal static class Craft
     (
         Quest Quest,
         byte Sequence,
-        QuestStep Step) : ITask
+        QuestStep Step,
+        int Try = 0) : ITask
     {
         public uint? ItemId => Step.ItemId;
         public int? ItemCount => Step.ItemCount;
@@ -246,6 +261,8 @@ internal static class Craft
         private bool _observedBusy = initialStatus == ArtisanStatus.Busy;
         private TimeSpan? _idleSince;
 
+        public bool StoppedShort { get; private set; }
+
         public bool Update(ArtisanStatus status, bool objectiveMet, TimeSpan elapsed)
         {
             ThrowIfHeld(status);
@@ -271,7 +288,10 @@ internal static class Craft
             if (requireObjective ? objectiveMet : _observedBusy)
                 return true;
             if (_observedBusy)
+            {
+                StoppedShort = true;
                 throw new TaskException("Artisan stopped without meeting the craft count/quality or quest objective");
+            }
             if (elapsed >= StartTimeout)
                 throw new TaskException("Artisan did not start within 15 seconds and the craft objective is unmet; check for queued work before restarting");
             return false;
@@ -284,8 +304,11 @@ internal static class Craft
         ArtisanIpc artisanIpc,
         ILogger<Executor> logger,
         QuestFunctions questFunctions,
-        CraftingState state) : TaskExecutor<Task>, ITaskExecutor.IStoppable
+        CraftingState state,
+        IChatGui chatGui) : TaskExecutor<Task>, ITaskExecutor.IStoppable, ITaskExecutor.IExtraTaskCreator
     {
+        private Recipe? _recipe;
+        private QuestStep? _giver;
         private bool _requireObjective;
         private IReadOnlyList<CraftingItem> _itemTargets = [];
         private int[] _previousCounts = [];
@@ -362,6 +385,9 @@ internal static class Craft
 
             Recipe recipe = dataManager.GetExcelSheet<Recipe>().GetRowOrDefault(recipeId) ??
                             throw new TaskException($"Recipe {recipeId} does not exist");
+            _recipe = recipe;
+            if (Task.Try > 0 && MaterialCount(recipe) == 0)
+                throw new TaskException($"Got no new materials for {ItemName()} from the quest NPC; craft a high-quality one by hand, then restart Questionable.");
             CraftingItem target = _itemTargets.Single();
             int startingItemCount = _previousCounts[0];
             int crafts;
@@ -423,7 +449,18 @@ internal static class Craft
                 }
             }
 
-            if (_progress.Update(status, IsObjectiveMet(), _elapsed.Elapsed))
+            bool finished;
+            try
+            {
+                finished = _progress.Update(status, IsObjectiveMet(), _elapsed.Elapsed);
+            }
+            catch (TaskException) when (_progress.StoppedShort && RetriesHq(Task.Quest.Info.AlliedSociety,
+                                                       _itemTargets.Any(x => x.Quality == EItemQuality.HQ), _recipe != null))
+            {
+                return RetryHq();
+            }
+
+            if (finished)
             {
                 if (_requireObjective)
                     logger.LogInformation("Craft objective met for {QuestId}, closing crafting window", Task.Quest.Id);
@@ -437,6 +474,47 @@ internal static class Craft
         }
 
         public void StopNow() => state.Abandon(_operationId);
+
+        private ETaskResult RetryHq()
+        {
+            string name = ItemName();
+            if (Task.Try >= MaxHqRetries)
+                throw new TaskException(string.Create(CultureInfo.InvariantCulture,
+                    $"Couldn't make a high-quality {name} in {Task.Try + 1} tries; this quest needs one. Better gear, food or Artisan's solver settings help, or craft it by hand."));
+
+            _giver = MaterialCount(_recipe!.Value) > 0 ? null : MaterialsGiver(Task.Quest, Task.Sequence);
+            if (_giver == null && MaterialCount(_recipe.Value) == 0)
+                throw new TaskException($"Couldn't make a high-quality {name}, and there are no materials for another try; this quest needs one, craft it by hand.");
+
+            CloseCraftingLog();
+            if (!state.TryComplete(_operationId))
+                state.Abandon(_operationId);
+            logger.LogInformation("{Item} wasn't HQ, crafting again (try {Try} of {Max}, new materials from {Giver})",
+                name, Task.Try + 2, MaxHqRetries + 1, _giver?.DataId);
+            chatGui.Print(_LF("{0} wasn't high quality; crafting it again (try {1} of {2}).", name, Task.Try + 2, MaxHqRetries + 1),
+                CommandHandler.MessageTag, CommandHandler.TagColor);
+            return ETaskResult.CreateNewTasks;
+        }
+
+        public IEnumerable<ITask> CreateExtraTasks()
+        {
+            Task next = Task with { Try = Task.Try + 1 };
+            if (_giver is not { DataId: { } npc } giver)
+                return [new WaitTask(), next];
+
+            return
+            [
+                new Travel.Task(giver.TerritoryId, giver.Position, npc),
+                new Interact.Task(npc, Task.Quest, EInteractionType.None, SkipMarkerCheck: true),
+                new MountStep.UnmountTask(),
+                new WaitTask(),
+                next,
+            ];
+        }
+
+        private string ItemName() =>
+            dataManager.GetExcelSheet<Item>().GetRowOrDefault(Task.ItemId!.Value)?.Name.ExtractText() ??
+            Task.ItemId!.Value.ToString(CultureInfo.InvariantCulture);
 
         private static unsafe bool CloseCraftingLog()
         {
@@ -493,7 +571,12 @@ internal static class Craft
             throw new NeedsPlayerException($"Crafting {target} needs {names} more. Bring them, for example from your retainers, then restart Questionable.");
         }
 
-        private static unsafe int MaterialCrafts(Recipe recipe)
+        private static int MaterialCrafts(Recipe recipe) =>
+            MaterialCount(recipe) is > 0 and var crafts
+                ? crafts
+                : throw new TaskException("The quest's craft materials are gone; check your inventory before restarting");
+
+        private static unsafe int MaterialCount(Recipe recipe)
         {
             int crafts = int.MaxValue;
             for (int i = 0; i < 6; i++)
@@ -508,9 +591,7 @@ internal static class Craft
                 crafts = Math.Min(crafts, owned / amount);
             }
 
-            return crafts == int.MaxValue || crafts == 0
-                ? throw new TaskException("The quest's craft materials are gone; check your inventory before restarting")
-                : crafts;
+            return crafts == int.MaxValue ? 0 : crafts;
         }
 
         private static unsafe int CountInInventory(CraftingItem item)

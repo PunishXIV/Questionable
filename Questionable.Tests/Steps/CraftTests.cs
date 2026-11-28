@@ -1,4 +1,8 @@
 using Questionable.Controller.Steps.Shared;
+using Questionable.Domain;
+using Questionable.Model.Common;
+using Questionable.Model.Questing;
+using Questionable.Tests.TestData;
 using Xunit;
 
 namespace Questionable.Tests.Steps;
@@ -10,6 +14,27 @@ public sealed class CraftTests
     private static Craft.Need IngotCraft(int owned = 0) => new(Ingot, 12, owned, 1, [(Ore, 3), (Log, 1)]);
 
     private static Craft.Need ScytheCraft(int owned = 0) => new(Scythe, 6, owned, 1, [(Ingot, 2), (Log, 1)]);
+
+    [Fact]
+    public void HqMiss_TalksToMaterialsNpc()
+    {
+        QuestStep giver = new(EInteractionType.Interact, 1054676, null, 1187);
+        Quest quest = QuestTestData.CreateQuest(new QuestId(5348),
+            QuestTestData.Seq(0, new QuestStep(EInteractionType.AcceptQuest, 1054635, null, 1187)),
+            QuestTestData.Seq(1, new QuestStep(EInteractionType.WalkTo, 1054676, null, 1187), giver),
+            QuestTestData.Seq(255, new QuestStep(EInteractionType.Craft, null, null, 1187)));
+
+        Assert.Same(giver, Craft.MaterialsGiver(quest, 255));
+        Assert.Null(Craft.MaterialsGiver(quest, 1));
+    }
+
+    [Theory]
+    [InlineData(EAlliedSociety.YokHuy, true, true, true)]
+    [InlineData(EAlliedSociety.None, true, true, false)]
+    [InlineData(EAlliedSociety.YokHuy, false, true, false)]
+    [InlineData(EAlliedSociety.YokHuy, true, false, false)]
+    public void HqMiss_RetriesSocietyRecipes(EAlliedSociety society, bool needsHq, bool fromRecipe, bool expected) =>
+        Assert.Equal(expected, Craft.RetriesHq(society, needsHq, fromRecipe));
 
     [Fact]
     public void NothingCrafted_NeedsAll()
