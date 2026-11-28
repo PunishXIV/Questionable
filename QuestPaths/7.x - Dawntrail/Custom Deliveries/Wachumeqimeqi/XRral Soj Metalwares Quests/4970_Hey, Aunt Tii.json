@@ -21,11 +21,6 @@
       "TerritoryId": 1185,
       "Steps": [
         {
-          "InteractionType": "SwitchClass",
-          "TargetClass": "Miner",
-          "SkipConditions": { "StepIf": { "ExtraCondition": "NewGamePlus" } }
-        },
-        {
           "InteractionType": "Gather",
           "ItemsToGather": [
             {
@@ -53,11 +48,6 @@
               "ItemCount": 6
             }
           ],
-          "SkipConditions": { "StepIf": { "ExtraCondition": "NewGamePlus" } }
-        },
-        {
-          "InteractionType": "SwitchClass",
-          "TargetClass": "QuestStartJob",
           "SkipConditions": { "StepIf": { "ExtraCondition": "NewGamePlus" } }
         },
         {

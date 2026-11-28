@@ -21,11 +21,6 @@
       "TerritoryId": 962,
       "Steps": [
         {
-          "InteractionType": "SwitchClass",
-          "TargetClass": "Botanist",
-          "SkipConditions": { "StepIf": { "ExtraCondition": "NewGamePlus" } }
-        },
-        {
           "InteractionType": "Gather",
           "ItemsToGather": [
             {
@@ -41,11 +36,6 @@
               "ItemCount": 6
             }
           ],
-          "SkipConditions": { "StepIf": { "ExtraCondition": "NewGamePlus" } }
-        },
-        {
-          "InteractionType": "SwitchClass",
-          "TargetClass": "QuestStartJob",
           "SkipConditions": { "StepIf": { "ExtraCondition": "NewGamePlus" } }
         },
         {

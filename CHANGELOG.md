@@ -8,3 +8,4 @@
 - Feature: Character lists can stop at duties without Duty Support, like Thornmarch: each character stops there and the list moves on, so you can run them together later (Profiles page) -Kage
 - Bug fix: Crafting delivery quests no longer gather materials again for parts you already crafted (HQ parts count too) -Kage
 - Bug fix: On a rank-up day, Do dailies now takes the day's set first; the new rank's dailies are only offered after that -Kage
+- Change: Crafting delivery quests no longer switch jobs before gathering; Gather & Chill and Artisan pick the right job themselves -Kage

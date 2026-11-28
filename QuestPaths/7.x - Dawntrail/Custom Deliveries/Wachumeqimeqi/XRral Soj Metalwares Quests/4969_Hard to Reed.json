@@ -21,11 +21,6 @@
       "TerritoryId": 1185,
       "Steps": [
         {
-          "InteractionType": "SwitchClass",
-          "TargetClass": "Miner",
-          "SkipConditions": { "StepIf": { "ExtraCondition": "NewGamePlus" } }
-        },
-        {
           "InteractionType": "Gather",
           "ItemsToGather": [
             {
@@ -44,11 +39,6 @@
           "SkipConditions": { "StepIf": { "ExtraCondition": "NewGamePlus" } }
         },
         {
-          "InteractionType": "SwitchClass",
-          "TargetClass": "Botanist",
-          "SkipConditions": { "StepIf": { "ExtraCondition": "NewGamePlus" } }
-        },
-        {
           "InteractionType": "Gather",
           "ItemsToGather": [
             {
@@ -56,11 +46,6 @@
               "ItemCount": 30
             }
           ],
-          "SkipConditions": { "StepIf": { "ExtraCondition": "NewGamePlus" } }
-        },
-        {
-          "InteractionType": "SwitchClass",
-          "TargetClass": "QuestStartJob",
           "SkipConditions": { "StepIf": { "ExtraCondition": "NewGamePlus" } }
         },
         {
