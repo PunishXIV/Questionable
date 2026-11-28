@@ -1,9 +1,2 @@
-- Change: Job names in the quest battle settings are now all written out in full, in your game's language -Kage
-- Bug fix: Turning in a quest when your scrips are full no longer gets stuck on the game's question; Questionable stops, or goes on if 'Allow overcap' is on -Kage
-- Bug fix: Crafting delivery quests no longer gather or craft parts when you already have the finished item -Kage
-- Bug fix: When a fight breaks a teleport or route, Questionable now finishes the fight and travels again instead of stopping -Kage
-- Bug fix: With Boss Mod Reborn also installed, fights no longer fail with 'BossMod is unavailable' after Questionable switches Reborn off; Boss Mod is reloaded once so it answers again -Kage
-- Feature: Quests can be reported from the journal's right-click menu too, also after they're done -Kage
-- Bug fix: Path data updates no longer fail for players with Scholar picked as the Arcanist job -Kage
-- Bug fix: Allied society quests that lost their quest mount go back to the NPC to get it again -Kage
-- Bug fix: Quest mount steps with a target up in the air fly there instead of using the action out of range -Kage
+- Bug fix: For Every Child a Star (3242) and Appreciated Value (4967) are only offered once every quest they need is done -Kage
+- Bug fix: 32 quests the game only offers after an earlier quest now wait for it too, so they're no longer picked too early -Kage

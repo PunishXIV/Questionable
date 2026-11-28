@@ -352,6 +352,54 @@ internal sealed class QuestData
         AddPreviousQuest(new(5001), new(4912));
         AddPreviousQuest(new(5443), new(434));
         AddPreviousQuest(new(3242), new(3654));
+        AddPreviousQuest(new(3242), new(3229)); // Facet of Forging
+        AddPreviousQuest(new(3242), new(3232)); // Facet of Crafting
+        AddPreviousQuest(new(3242), new(3235)); // Facet of Nourishing
+        AddPreviousQuest(new(3242), new(3238)); // Facet of Gathering
+        AddPreviousQuest(new(3242), new(3241)); // Facet of Fishing
+        AddPreviousQuest(new(4967), new(4995)); // Shunye's Apothecary
+        AddPreviousQuest(new(4967), new(5002)); // Fish Fancies Donuhanu
+        AddPreviousQuest(new(4967), new(5250)); // Crossroads
+
+        // Required in game but missing from the sheet (checked against the wiki 2026-11-28).
+        AddPreviousQuest(new(359), new(1140));
+        AddPreviousQuest(new(417), new(411));
+        AddPreviousQuest(new(1092), new(857));
+        AddPreviousQuest(new(1095), new(519));
+        AddPreviousQuest(new(1576), new(1570));
+        AddPreviousQuest(new(1577), new(1570));
+        AddPreviousQuest(new(1557), new(1556));
+        AddPreviousQuest(new(2387), new(1557));
+        AddPreviousQuest(new(2388), new(2387));
+        AddPreviousQuest(new(1882), new(792));
+        AddPreviousQuest(new(2343), new(859));
+        AddPreviousQuest(new(2343), new(861));
+        AddPreviousQuest(new(2382), new(2260));
+        AddPreviousQuest(new(2382), new(2225));
+        AddPreviousQuest(new(2382), new(2327));
+        AddPreviousQuest(new(3077), new(2113));
+        AddPreviousQuest(new(3629), new(3654));
+        AddPreviousQuest(new(4156), new(4400));
+        AddPreviousQuest(new(4166), new(4464));
+        AddPreviousQuest(new(4166), new(2088));
+        AddPreviousQuest(new(4175), new(4378));
+        AddPreviousQuest(new(4176), new(3600));
+        AddPreviousQuest(new(4177), new(4396));
+        AddPreviousQuest(new(4178), new(4452));
+        AddPreviousQuest(new(4579), new(4464));
+        AddPreviousQuest(new(4579), new(4131));
+        AddPreviousQuest(new(4579), new(4125));
+        AddPreviousQuest(new(4846), new(4912));
+        AddPreviousQuest(new(4973), new(4922));
+        AddPreviousQuest(new(5002), new(4939));
+        AddPreviousQuest(new(5003), new(4170));
+        AddPreviousQuest(new(5007), new(4933));
+        AddPreviousQuest(new(5009), new(4179));
+        AddPreviousQuest(new(5010), new(4897));
+        AddPreviousQuest(new(5011), new(4948));
+        AddPreviousQuest(new(5295), new(5250));
+        AddPreviousQuest(new(5459), new(5441));
+        AddPreviousQuest(new(5506), new(5518));
         AddPreviousQuest(new(3153), new(3141));
 
         AddPreviousQuest(new(1465), new(1221)); // amaljaa

@@ -64,7 +64,8 @@
         {
           "DataId": 1047135,
           "Position": [180.407, -13.9926, 1.98725],
-          "InteractionType": "CompleteQuest"
+          "InteractionType": "CompleteQuest",
+          "NextQuestId": 4967
         }
       ]
     }

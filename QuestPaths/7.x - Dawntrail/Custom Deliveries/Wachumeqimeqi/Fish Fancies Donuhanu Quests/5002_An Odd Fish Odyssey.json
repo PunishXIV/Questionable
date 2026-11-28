@@ -67,6 +67,7 @@
           "DataId": 1047096,
           "Position": [190.615, -14, 12.4277],
           "InteractionType": "CompleteQuest",
+          "NextQuestId": 4967,
           "DialogueChoices": [
             {
               "Prompt": "TEXT_KINGLA507_05002_Q2_000_000",

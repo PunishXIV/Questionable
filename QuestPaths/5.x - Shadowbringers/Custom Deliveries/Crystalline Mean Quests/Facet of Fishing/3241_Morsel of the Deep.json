@@ -92,7 +92,8 @@
         {
           "DataId": 1029869,
           "Position": [-3.7995605, -7.264316E-07, -63.70642],
-          "InteractionType": "Interact"
+          "InteractionType": "Interact",
+          "NextQuestId": 3242
         }
       ]
     },
