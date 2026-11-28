@@ -153,13 +153,13 @@ internal static class Combat
         }
     }
 
-    internal sealed record CheckAfterInterruption : ITask
+    internal sealed record Recheck : ITask
     {
         public override string ToString() => "Check combat after interruption";
     }
 
-    internal sealed class CheckAfterInterruptionExecutor(ICondition condition)
-        : TaskExecutor<CheckAfterInterruption>, ITaskExecutor.IExtraTaskCreator
+    internal sealed class RecheckExecutor(ICondition condition)
+        : TaskExecutor<Recheck>, ITaskExecutor.IExtraTaskCreator
     {
         protected override bool Start() => true;
 

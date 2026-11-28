@@ -128,8 +128,7 @@ export async function prune(env: Env, now: number): Promise<void> {
     env.DB.prepare("DELETE FROM reports WHERE created_at < ?").bind(now - RETENTION_DAYS * DAY_MS),
     env.DB.prepare("DELETE FROM report_events WHERE created_at < ?").bind(now - RETENTION_DAYS * DAY_MS),
     env.DB.prepare("DELETE FROM verifications WHERE verified_at < ?").bind(now - RETENTION_DAYS * DAY_MS),
-    // A path counts as replaced once a newer path has been around long enough and it gets no reports itself any more.
-    // reports goes last: the other two read it to see whether the path is still in use.
+    // reports goes last: the other two read it to see whether a replaced path is still in use.
     ...["report_events", "verifications", "reports"].map(table => env.DB.prepare(`
       DELETE FROM ${table} WHERE EXISTS (
         SELECT 1 FROM paths old JOIN paths newer

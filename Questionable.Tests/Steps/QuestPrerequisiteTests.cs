@@ -45,7 +45,7 @@ public sealed class QuestPrerequisiteTests
     }
 
     [Fact]
-    public void UnlockLinkMustBeUnlocked()
+    public void UnlockLink_MustBeUnlocked()
     {
         var prerequisite = new UnlockLinkPrerequisite(113);
 
@@ -68,7 +68,7 @@ public sealed class QuestPrerequisiteTests
     }
 
     [Fact]
-    public void PreviousQuestReasonNamesTheMissingQuests()
+    public void PreviousQuestReason_NamesMissing()
     {
         Assert.Equal("Needs quest: Wise Guides", PreviousQuestReason.Format(anyOf: false, ["Wise Guides"]));
         Assert.Equal("Needs quests: A, B", PreviousQuestReason.Format(anyOf: false, ["A", "B"]));

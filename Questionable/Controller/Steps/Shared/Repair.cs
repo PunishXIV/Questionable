@@ -15,7 +15,6 @@ internal static class Repair
     private const float ConditionPerPercent = 300f;
     private static readonly BetweenQuests.Backoff Retry = new();
 
-    // Quest dialogue and yes/no handling stay out of the repair window while this is set.
     internal static bool Active { get; private set; }
 
     internal sealed record Mender(uint NpcId, uint TerritoryId, Vector3 Position);

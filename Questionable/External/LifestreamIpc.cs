@@ -1,4 +1,3 @@
-using static Questionable.External.IPCUtils;
 namespace Questionable.External;
 
 [RegisterSingleton]
@@ -43,8 +42,7 @@ internal sealed class LifestreamIpc : Ipc, IDisposable
     }
 
     public override string InternalName => "Lifestream";
-    public override Version? GetVersion() => IPCSubscriber.Version(InternalName);
-    public override bool IsReady() => IpcInvoke.SafeFunc(() => GetVersion() != null && !_isBusy(), fallback: false);
+    public override bool IsReady() => IpcInvoke.SafeFunc(() => IsLoaded() && !_isBusy(), fallback: false);
 
     public bool IsBusy => IpcInvoke.SafeFunc(() => _isBusy(), fallback: false);
 
@@ -103,5 +101,5 @@ internal sealed class LifestreamIpc : Ipc, IDisposable
         };
     }
 
-    public void Dispose() => IPCSubscriber.DisposeAll(_disposalTokens);
+    public void Dispose() => DisposeAll(_disposalTokens);
 }

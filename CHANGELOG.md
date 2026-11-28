@@ -1,1 +1,3 @@
 - Change: Job names in the quest battle settings are now all written out in full, in your game's language -Kage
+- Bug fix: Turning in a quest when your scrips are full no longer gets stuck on the game's question; Questionable stops, or goes on if 'Allow overcap' is on -Kage
+- Bug fix: Crafting delivery quests no longer gather or craft parts when you already have the finished item -Kage

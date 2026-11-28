@@ -1,9 +1,7 @@
 // Authored with LLM assistance, changes must be reviewed and owned by a human.
 // Initial version reviewed and owned by @alydevs
 
-using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
 using System.Text.Json;
 using Questionable.Domain;
 using Questionable.Model.Questing;
@@ -23,7 +21,7 @@ public sealed class QuestPathsSemanticValidationTests
 
     [Theory]
     [ClassData(typeof(EmbeddedQuestLoader))]
-    public void QuestShouldPassSemanticValidators(EmbeddedQuest embedded)
+    public void Quest_PassesSemanticValidators(EmbeddedQuest embedded)
     {
         ElementId questId = ExtractQuestId(embedded)
             ?? throw new Xunit.Sdk.XunitException(

@@ -1,6 +1,5 @@
 using System.IO.Compression;
 using Dalamud.Game.ClientState.Objects.SubKinds;
-using Questionable.Controller.Steps.Shared;
 namespace Questionable.Windows.QuestComponents;
 
 [RegisterSingleton]

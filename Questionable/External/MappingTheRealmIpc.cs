@@ -1,5 +1,3 @@
-using static Questionable.External.IPCUtils;
-
 namespace Questionable.External;
 
 [RegisterSingleton]
@@ -26,7 +24,6 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     }
 
     public override string InternalName => "MappingTheRealm";
-    public override Version? GetVersion() => IPCSubscriber.Version(InternalName);
     public override bool IsReady() => IpcInvoke.SafeFunc<int?>(() => _apiVersion(), null) != null;
 
     // Any plugin's route, not only ours.
@@ -67,5 +64,5 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     // Only cancels a route Questionable started.
     public void Stop() => IpcInvoke.SafeAction(() => _stop(), _logger, "Could not stop MappingTheRealm");
 
-    public void Dispose() => IPCSubscriber.DisposeAll(_disposalTokens);
+    public void Dispose() => DisposeAll(_disposalTokens);
 }

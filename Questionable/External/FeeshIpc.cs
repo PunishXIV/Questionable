@@ -1,5 +1,4 @@
 using Questionable.Controller.Steps.Shared;
-using static Questionable.External.IPCUtils;
 
 namespace Questionable.External;
 
@@ -34,7 +33,6 @@ internal sealed class FeeshIpc : Ipc, IDisposable
     }
 
     public override string InternalName => "WahTools";
-    public override Version? GetVersion() => IPCSubscriber.Version(InternalName);
     public override bool IsReady() => IsAvailable();
     public bool IsAvailable() => ReadStatus() != null;
     public bool? GetBusy() => Read(_isBusy);
@@ -243,7 +241,7 @@ internal sealed class FeeshIpc : Ipc, IDisposable
     public void Dispose()
     {
         _framework.Update -= OnFrameworkUpdate;
-        IPCSubscriber.DisposeAll(_disposalTokens);
+        DisposeAll(_disposalTokens);
         IpcInvoke.TryOnFrameworkThread(_framework, () => RetryRelease(force: true), _logger);
 
         // Framework unloading can skip both the final retry and the controller's cancellation.

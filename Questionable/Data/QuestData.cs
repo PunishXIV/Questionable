@@ -373,21 +373,6 @@ internal sealed class QuestData
         AddPreviousQuest(new(1467), new(1493)); // ixal
 
         // "In order to proceed with this quest" [...]
-        /* my little chocobo
-        AddPreviousQuest(new QuestId(1036), new QuestId());
-        AddPreviousQuest(new QuestId(1663), new QuestId());
-        AddPreviousQuest(new QuestId(3771), new QuestId());
-        AddPreviousQuest(new QuestId(4521), new QuestId());
-        */
-        /* only applicable for fishers
-        const int spearfishing = 2922;
-        AddPreviousQuest(new QuestId(3811), new QuestId(spearfishing));
-        AddPreviousQuest(new QuestId(3812), new QuestId(spearfishing));
-        AddPreviousQuest(new QuestId(3817), new QuestId(spearfishing));
-        AddPreviousQuest(new QuestId(3818), new QuestId(spearfishing));
-        AddPreviousQuest(new QuestId(3821), new QuestId(spearfishing));
-        AddPreviousQuest(new QuestId(3833), new QuestId(spearfishing));
-        */
 
         AddPreviousQuest(new(3629), new(3248));
         AddPreviousQuest(new(3629), new(3272));
@@ -401,12 +386,11 @@ internal sealed class QuestData
         AddPreviousQuest(new(3986), new(2395));
         AddPreviousQuest(new(3986), new(3985));
 
-        // Picking up the Torch has half the quests in the sheets(??)
+        // Picking up the Torch lists half the quests in the sheets
         AddPreviousQuest(new(5188), new(4841));
         AddPreviousQuest(new(5188), new(4847));
         AddPreviousQuest(new(5188), new(4959));
 
-        // unclear if 470 can be started as the required quest isn't available anymore
         ushort[] limsaSideQuests =
             [107, 111, 112, 122, 663, 475, 472, 476, 470, 473, 474, 477, 486, 478, 479, 59, 400, 401, 693, 405];
         foreach (ushort questId in limsaSideQuests)

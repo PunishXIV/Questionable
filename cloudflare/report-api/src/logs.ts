@@ -1,15 +1,15 @@
 import { CHARACTER, QUEST } from "./validate";
 
 export const MAX_ZIP_BYTES = 10 * 1024 * 1024;
-export const ZIP_RETENTION_DAYS = 30;
+const ZIP_RETENTION_DAYS = 30;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const LIST_LIMIT = 100;
 // No 0/O, 1/I/L: players read the code off the chat and type it into Discord.
 const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const VERSION = /^\d{1,5}(\.\d{1,5}){1,3}$/;
-export const ZIP_KINDS = ["path", "mtr", "death", "step", "other"] as const;
+const ZIP_KINDS = ["path", "mtr", "death", "step", "other"] as const;
 
-export interface ZipRow {
+interface ZipRow {
   code: string;
   quest_id: string | null;
   kind: string | null;
@@ -22,7 +22,7 @@ function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 }
 
-export function newCode(): string {
+function newCode(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(6));
   return [...bytes].map(b => CODE_ALPHABET[b % CODE_ALPHABET.length]).join("");
 }

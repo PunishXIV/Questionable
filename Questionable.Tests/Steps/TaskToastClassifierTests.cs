@@ -19,7 +19,7 @@ public sealed class TaskToastClassifierTests
         var classifier = new TaskToastClassifier("Event canceled.", new Regex("^Action canceled\\.$"),
             "<italic>Commande impossible – état anormal.</italic>");
 
-        Assert.Equal(expected, classifier.IsEventOrStatusCancellation(text));
+        Assert.Equal(expected, classifier.IsBlockedOrCancelled(text));
     }
 
     [Theory]
@@ -34,7 +34,7 @@ public sealed class TaskToastClassifierTests
     {
         var classifier = new TaskToastClassifier(null, new Regex("^Action canceled\\.$"), null);
 
-        Assert.False(classifier.IsEventOrStatusCancellation("anything"));
+        Assert.False(classifier.IsBlockedOrCancelled("anything"));
         Assert.True(classifier.IsActionCancellation("Action canceled."));
     }
 

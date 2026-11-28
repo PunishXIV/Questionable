@@ -1,6 +1,4 @@
-﻿using Dalamud.Memory;
-using FFXIVClientStructs.FFXIV.Client.Game;
-using FFXIVClientStructs.FFXIV.Client.UI.Agent;
+﻿using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using Lumina.Excel.Sheets;
 using Lumina.Text.ReadOnly;
@@ -11,7 +9,6 @@ namespace Questionable.Windows.Utils;
 internal unsafe sealed class RedoUtil
 {
     internal readonly Dictionary<Sheets.QuestRedoChapterUI, RedoCache> Chapters = [];
-    internal readonly AgentInterface* QuestRedoHud;
     private readonly GameGuiAdapter _gameGui;
     private readonly QuestFunctions _questFunctions;
     private readonly QuestRegistry _questRegistry;
@@ -54,7 +51,6 @@ internal unsafe sealed class RedoUtil
         _questFunctions = questFunctions;
         _questRegistry = questRegistry;
         _logger = logger;
-        QuestRedoHud = AgentModule.Instance()->GetAgentByInternalId(AgentId.QuestRedoHud);
         Chapters = [];
         Generate();
     }
@@ -97,35 +93,22 @@ internal unsafe sealed class RedoUtil
         return new(chapter, index);
     }
 
-    // Overwrites the chapter index to 0 when NG+ is active, turning it off; callers run it again. Intended. -alydev
-    internal void SendCommand(int? chapterIndex = null, RedoChapter? redoChapter = null, QuestRedoChapterUI? questRedoChapter = null)
+    // While NG+ is active this sends 0, which turns it off; callers then send the chapter again.
+    internal void SendCommand(QuestRedoChapterUI? questRedoChapter = null)
     {
-        if (chapterIndex == null)
-        {
-            if (redoChapter != null)
-                chapterIndex = (int)redoChapter;
-            else if (questRedoChapter != null)
-                chapterIndex = (int)questRedoChapter.Value.RowId;
-        }
-        if (IsActive())
-            chapterIndex = 0;
+        int chapterIndex = IsActive() ? 0 : (int)(questRedoChapter?.RowId ?? 0);
         if (!IsLocked)
-            GameMain.ExecuteCommand((int)GameCommand.QuestRedo, chapterIndex ?? 0);
+            GameMain.ExecuteCommand((int)GameCommand.QuestRedo, chapterIndex);
         else
             _logger.LogWarning("Cowardly refusing to execute QuestRedo, UnlockQuest may not be complete");
     }
 
-    internal bool IsActive() => QuestRedoHud != null && QuestRedoHud->IsAgentActive() && TryGetActiveChapter(out var _);
+    internal bool IsActive() => TryGetActiveChapter(out var _);
 
     internal bool TryGetActiveChapter(out QuestRedoChapterUI? chapter)
     {
-        if (_gameGui.TryGetAddonByName<AtkUnitBase>("QuestRedoHud", out AtkUnitBase* addon) &&
-                    addon->AtkValuesCount == 4 &&
-                    // 0 active, 1 paused, 2 before e.g. 'Alzadaal's Legacy', 3 /ng+ open while active, 4 suspended or just turned in.
-                    addon->AtkValues[0].UInt is 0 or 2 or 3 or 4)
+        if (GameQuestState.ReadRedoHud(_gameGui, 44) is { } chapterId)
         {
-            // redoHud+44 is the chapter, +46 the quest.
-            ushort chapterId = MemoryHelper.Read<ushort>((nint)QuestRedoHud + 44);
             chapter = Chapters.Where(kvp => kvp.Key.RowId == chapterId).Select(kvp => kvp.Value.Chapter).FirstOrDefault();
             return true;
         }
@@ -133,3 +116,5 @@ internal unsafe sealed class RedoUtil
         return false;
     }
 }
+
+internal sealed record RedoCache(Sheets.QuestRedoChapterUI Chapter, List<Sheets.Quest> Quests);

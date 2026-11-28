@@ -63,7 +63,7 @@ public sealed class PandorasBoxSuppressionTests
     }
 
     [Fact]
-    public void FailedRestoreIsKeptAndRetried()
+    public void FailedRestore_IsKeptAndRetried()
     {
         var suppression = Create();
         Update(suppression, active: true);

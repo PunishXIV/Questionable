@@ -280,51 +280,6 @@
     <!--<Value lang="ko">마운트에 타고 있지 않습니다.</Value>-->
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Data/JobExtensions.cs -->
-    <Key>White Mage</Key>
-    <Value lang="en">White Mage</Value>
-    <Value lang="ja-jp">白魔道士</Value>
-    <Value lang="zh-cn">白魔法师</Value>
-    <Value lang="zh-tw">白魔道士</Value>
-    <!--<Value lang="ko">백마도사</Value>-->
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Data/JobExtensions.cs -->
-    <Key>Black Mage</Key>
-    <Value lang="en">Black Mage</Value>
-    <Value lang="ja-jp">黒魔道士</Value>
-    <Value lang="zh-cn">黑魔法师</Value>
-    <Value lang="zh-tw">黑魔道士</Value>
-    <!--<Value lang="ko">흑마도사</Value>-->
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Data/JobExtensions.cs -->
-    <Key>Dark Knight</Key>
-    <Value lang="en">Dark Knight</Value>
-    <Value lang="ja-jp">暗黒騎士</Value>
-    <Value lang="zh-cn">暗黑骑士</Value>
-    <Value lang="zh-tw">暗黑騎士</Value>
-    <!--<Value lang="ko">흑기사</Value>-->
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Data/JobExtensions.cs -->
-    <Key>Red Mage</Key>
-    <Value lang="en">Red Mage</Value>
-    <Value lang="ja-jp">赤魔道士</Value>
-    <Value lang="zh-cn">赤魔法师</Value>
-    <Value lang="zh-tw">赤魔道士</Value>
-    <!--<Value lang="ko">적마도사</Value>-->
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Data/JobExtensions.cs -->
-    <Key>Blue Mage</Key>
-    <Value lang="en">Blue Mage</Value>
-    <Value lang="ja-jp">青魔道士</Value>
-    <Value lang="zh-cn">青魔法师</Value>
-    <Value lang="zh-tw">青魔道士</Value>
-    <!--<Value lang="ko">청마도사</Value>-->
-  </Entry>
-  <Entry>
     <!-- Found in: ../Questionable/Data/JournalData.cs -->
     <Key>Starting in Limsa Lominsa</Key>
     <Value lang="en">Starting in Limsa Lominsa</Value>
@@ -1729,15 +1684,6 @@
     <Value lang="zh-cn">由于缺少必要插件，Questionable 将无法正常工作。</Value>
     <Value lang="zh-tw">由於缺少必要外掛，Questionable 將無法正常工作。</Value>
     <Value lang="ko">요구되는 플러그인이 설치되어 있지 않습니다, Questionable이 제대로 작동하지 않을 수 있습니다.</Value>
-  </Entry>
-  <Entry>
-    <!-- DEPRECATED -->
-    <Key>Open settings</Key>
-    <Value lang="en">Open settings</Value>
-    <Value lang="ja-jp">設定を開く</Value>
-    <Value lang="zh-cn">打开配置</Value>
-    <Value lang="zh-tw">開啟設定</Value>
-    <!--<Value lang="ko">설정을 열기</Value>-->
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
@@ -6351,14 +6297,6 @@
     <Value lang="zh-tw">任務之間，商店開放且裝備優於目前裝備時，領取80、89、99級免費職業裝備（黑風海、舊薩雷安、圖萊尤拉），再裝備最佳裝備。每角色每職業一次。</Value>
   </Entry>
   <Entry>
-    <!-- DEPRECATED -->
-    <Key>Between quests, goes to a delivery moogle and has Mogmail claim waiting Mog Station and reward mail. Mogmail's Auto Pop decides whether items get used. Needs Mogmail.</Key>
-    <Value lang="en">Between quests, goes to a delivery moogle and has Mogmail claim waiting Mog Station and reward mail. Mogmail's Auto Pop decides whether items get used. Needs Mogmail.</Value>
-    <Value lang="ja-jp">クエストの合間にレターモーグリへ移動し、Mogmailでモグステーションや報酬メールを受け取ります。アイテムの使用はMogmailのAuto Pop設定に従います。Mogmailが必要です。</Value>
-    <Value lang="zh-cn">任务之间前往邮差莫古力，由 Mogmail 领取莫古站和奖励邮件。是否使用物品由 Mogmail 的 Auto Pop 决定。需要 Mogmail。</Value>
-    <Value lang="zh-tw">任務之間前往郵差莫古力，由 Mogmail 領取莫古站和獎勵郵件。是否使用物品由 Mogmail 的 Auto Pop 決定。需要 Mogmail。</Value>
-  </Entry>
-  <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Summons your chocobo companion in the field with Gysahl Greens when it isn't summoned or has under 5 minutes left (needs 'My Feisty Little Chocobo'). Knightshopper buys 99 more when you run out. Pandora's Box auto-summon pauses while Questionable runs.</Key>
     <Value lang="en">Summons your chocobo companion in the field with Gysahl Greens when it isn't summoned or has under 5 minutes left (needs 'My Feisty Little Chocobo'). Knightshopper buys 99 more when you run out. Pandora's Box auto-summon pauses while Questionable runs.</Value>
@@ -6677,16 +6615,6 @@
     <Value lang="ja-jp">クエスト中</Value>
     <Value lang="zh-cn">执行任务时</Value>
     <Value lang="zh-tw">執行任務時</Value>
-  </Entry>
-  <Entry>
-    <!-- DEPRECATED -->
-    <Key>Send retainers and submersibles out between quests</Key>
-    <Value lang="en">Send retainers and submersibles out between quests</Value>
-  </Entry>
-  <Entry>
-    <!-- DEPRECATED -->
-    <Key>Between quests, when a retainer or submersible is back on any of AutoRetainer's multi-mode characters, AutoRetainer does one multi-mode pass over those characters, following its own multi-mode settings. Questionable then logs back in to this character and keeps questing. Needs AutoRetainer and Lifestream.</Key>
-    <Value lang="en">Between quests, when a retainer or submersible is back on any of AutoRetainer's multi-mode characters, AutoRetainer does one multi-mode pass over those characters, following its own multi-mode settings. Questionable then logs back in to this character and keeps questing. Needs AutoRetainer and Lifestream.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigWindow.cs -->
@@ -7155,14 +7083,6 @@
     <Value lang="ja-jp">このクエストは未対応です。</Value>
     <Value lang="zh-cn">尚不支持此任务。</Value>
     <Value lang="zh-tw">尚不支援此任務。</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/QuestBattleConfigComponent.cs -->
-    <Key>{0} ※ {1}</Key>
-    <Value lang="en">{0} ※ {1}</Value>
-    <Value lang="ja-jp">{0} ※ {1}</Value>
-    <Value lang="zh-cn">{0} ※ {1}</Value>
-    <Value lang="zh-tw">{0} ※ {1}</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/StopConditionComponent.cs -->
@@ -7841,14 +7761,6 @@
     <Value lang="ja-jp">クエストまたはグループを右クリックすると、優先クエストに追加できます。</Value>
     <Value lang="zh-cn">右键点击任务或分组可将其添加到优先任务。</Value>
     <Value lang="zh-tw">右鍵點擊任務或群組可將其新增至優先任務。</Value>
-  </Entry>
-  <Entry>
-    <!-- DEPRECATED -->
-    <Key>Add highest rank to Priority Quests</Key>
-    <Value lang="en">Add highest rank to Priority Quests</Value>
-    <Value lang="ja-jp">最高ランクを優先クエストに追加</Value>
-    <Value lang="zh-cn">将最高等级添加到优先任务</Value>
-    <Value lang="zh-tw">將最高等級新增至優先任務</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/JournalComponents/QuestJournalUtils.cs -->
@@ -8589,19 +8501,6 @@ Turns back on when the plugin restarts.</Value>
     <Value lang="zh-tw">讓 Satisfy 為日誌進度中「老主顧交易」頁面已勾選的 NPC 執行本週交易。等同於 /qst deliveries。</Value>
   </Entry>
   <Entry>
-    <!-- DEPRECATED -->
-    <Key>Left click: Copy troubleshooting information to clipboard
-Right click: Copy list of completed quests to clipboard</Key>
-    <Value lang="en">Left click: Copy troubleshooting information to clipboard
-Right click: Copy list of completed quests to clipboard</Value>
-    <Value lang="ja-jp">左クリック：トラブルシューティング情報をクリップボードにコピー
-右クリック：完了済みクエストの一覧をクリップボードにコピー</Value>
-    <Value lang="zh-cn">左键：将故障排查信息复制到剪贴板
-右键：将已完成任务列表复制到剪贴板</Value>
-    <Value lang="zh-tw">左鍵：將疑難排解資訊複製到剪貼簿
-右鍵：將已完成任務清單複製到剪貼簿</Value>
-  </Entry>
-  <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
     <Key>Opens reward items in your inventory now (mounts, minions, orchestrion rolls...), except ones set to never open. Same as /qst redeem.</Key>
     <Value lang="en">Opens reward items in your inventory now (mounts, minions, orchestrion rolls...), except ones set to never open. Same as /qst redeem.</Value>
@@ -9127,28 +9026,12 @@ Right click: Copy without .json</Value>
     <Value lang="zh-tw">陸行鳥搬運</Value>
   </Entry>
   <Entry>
-    <!-- DEPRECATED -->
-    <Key>Clean up</Key>
-    <Value lang="en">Clean up</Value>
-    <Value lang="ja-jp">整理</Value>
-    <Value lang="zh-cn">整理</Value>
-    <Value lang="zh-tw">整理</Value>
-  </Entry>
-  <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
     <Key>Data version {0}</Key>
     <Value lang="en">Data version {0}</Value>
     <Value lang="ja-jp">データバージョン {0}</Value>
     <Value lang="zh-cn">数据版本 {0}</Value>
     <Value lang="zh-tw">資料版本 {0}</Value>
-  </Entry>
-  <Entry>
-    <!-- DEPRECATED -->
-    <Key>Dive</Key>
-    <Value lang="en">Dive</Value>
-    <Value lang="ja-jp">潜水</Value>
-    <Value lang="zh-cn">潜水</Value>
-    <Value lang="zh-tw">潛水</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
@@ -9213,14 +9096,6 @@ Right click: Copy without .json</Value>
     <Value lang="ja-jp">ジャンプ</Value>
     <Value lang="zh-cn">跳跃</Value>
     <Value lang="zh-tw">跳躍</Value>
-  </Entry>
-  <Entry>
-    <!-- DEPRECATED -->
-    <Key>Macro</Key>
-    <Value lang="en">Macro</Value>
-    <Value lang="ja-jp">マクロ</Value>
-    <Value lang="zh-cn">宏</Value>
-    <Value lang="zh-tw">巨集</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
@@ -9345,11 +9220,6 @@ Right click: Copy without .json</Value>
     <Value lang="en">Boss Mod Reborn is loaded. Questionable doesn't work with it, so combat and quest battles can fail. Disable Boss Mod Reborn and use Boss Mod instead.</Value>
   </Entry>
   <Entry>
-    <!-- DEPRECATED -->
-    <Key>WigglyQuest is loaded. It controls your character and quests too, so Questionable won't do anything while it's loaded. Disable WigglyQuest to use Questionable.</Key>
-    <Value lang="en">WigglyQuest is loaded. It controls your character and quests too, so Questionable won't do anything while it's loaded. Disable WigglyQuest to use Questionable.</Value>
-  </Entry>
-  <Entry>
     <!-- Found in: ../Questionable/Functions/QuestFunctions.cs -->
     <Key>This quest uses the White Wolf Gate, which requires that you unlock all aethernet shards in Gridania.\n</Key>
   </Entry>
@@ -9398,26 +9268,6 @@ Right click: Copy without .json</Value>
     <!-- Found in: ../Questionable/Windows/QuestWindow.cs -->
     <Key>Required plugins are missing: {0}. Install them on the Plugins page in settings.</Key>
     <Value lang="en">Required plugins are missing: {0}. Install them on the Plugins page in settings.</Value>
-  </Entry>
-  <Entry>
-    <!-- DEPRECATED -->
-    <Key>What to send</Key>
-    <Value lang="en">What to send</Value>
-  </Entry>
-  <Entry>
-    <!-- DEPRECATED -->
-    <Key>AutoRetainer's own setting</Key>
-    <Value lang="en">AutoRetainer's own setting</Value>
-  </Entry>
-  <Entry>
-    <!-- DEPRECATED -->
-    <Key>Retainers only</Key>
-    <Value lang="en">Retainers only</Value>
-  </Entry>
-  <Entry>
-    <!-- DEPRECATED -->
-    <Key>Submersibles only</Key>
-    <Value lang="en">Submersibles only</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
@@ -9473,21 +9323,6 @@ Right click: Copy without .json</Value>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>AutoRetainer</Key>
     <Value lang="en">AutoRetainer</Value>
-  </Entry>
-  <Entry>
-    <!-- DEPRECATED -->
-    <Key>Send them out when you start questing</Key>
-    <Value lang="en">Send them out when you start questing</Value>
-  </Entry>
-  <Entry>
-    <!-- DEPRECATED -->
-    <Key>This character's retainers, at a summoning bell</Key>
-    <Value lang="en">This character's retainers, at a summoning bell</Value>
-  </Entry>
-  <Entry>
-    <!-- DEPRECATED -->
-    <Key>The summoning bell choice sends only the character you're playing: Questionable walks to a bell in this zone, or travels to the one in your grand company's city, and AutoRetainer sends the retainers there. No character switching and no submersibles.</Key>
-    <Value lang="en">The summoning bell choice sends only the character you're playing: Questionable walks to a bell in this zone, or travels to the one in your grand company's city, and AutoRetainer sends the retainers there. No character switching and no submersibles.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Common/SummoningBell.cs -->

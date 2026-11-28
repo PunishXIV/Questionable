@@ -46,7 +46,7 @@ internal sealed class RedoComponent
         {
             if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Stop, _L("Stop NG+")))
                 if (!redoUtil.IsLocked)
-                    redoUtil.SendCommand(redoChapter: RedoChapter.Off);
+                    redoUtil.SendCommand();
         }
         if (configuration.Advanced.Debug)
         {
@@ -196,14 +196,14 @@ internal sealed class RedoComponent
                 {
                     if (!redoUtil.IsLocked)
                         if (redoActive)
-                            redoUtil.SendCommand(redoChapter: RedoChapter.Off);
+                            redoUtil.SendCommand();
                         else
                             redoUtil.SendCommand(questRedoChapter: redoCache.Chapter);
                 }
             }
             if (redoActive && ImGui.MenuItem(_L("Stop NG+")))
                 if (!redoUtil.IsLocked)
-                    redoUtil.SendCommand(redoChapter: RedoChapter.Off);
+                    redoUtil.SendCommand();
         }
 
     }

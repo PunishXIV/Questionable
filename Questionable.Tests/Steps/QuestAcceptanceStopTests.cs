@@ -44,7 +44,7 @@ public sealed class QuestAcceptanceStopTests
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public void AnUnacceptedQuestDoesNotStop(bool configured)
+    public void UnacceptedQuest_DoesNotStop(bool configured)
     {
         QuestId nextQuest = new(2881);
         _configuration.Stop.Enabled = configured;
@@ -87,7 +87,7 @@ public sealed class QuestAcceptanceStopTests
     }
 
     [Fact]
-    public void ManualModeDoesNotApplyAcceptanceStops()
+    public void ManualMode_SkipsAcceptanceStops()
     {
         _acceptance.StopAfterNextAccept = true;
         _configuration.Stop.Enabled = true;
@@ -121,7 +121,7 @@ public sealed class QuestAcceptanceWiringTests : IDisposable
     }
 
     [Fact]
-    public void StopEndsBothExpectationsAndTheToggle()
+    public void Stop_EndsExpectationsAndToggle()
     {
         var quest = QuestTestData.CreateQuest(new QuestId(2881));
         _controller.SelectNextQuest(quest, isAccepted: false);

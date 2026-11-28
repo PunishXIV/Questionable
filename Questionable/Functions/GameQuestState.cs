@@ -236,25 +236,22 @@ internal sealed unsafe class GameQuestState(
         return new(EScenarioGuideState.Ready, scenarioTree->Data->MainScenarioQuestIds[0]);
     }
 
-    public ushort? NewGamePlusQuestId
+    public ushort? NewGamePlusQuestId => ReadRedoHud(gameGui, 46);
+
+    // redoHud+44 is the chapter, +46 the quest.
+    internal static ushort? ReadRedoHud(GameGuiAdapter gameGui, int offset)
     {
-        get
-        {
-            AgentInterface* questRedoHud = AgentModule.Instance()->GetAgentByInternalId(AgentId.QuestRedoHud);
-            if (questRedoHud == null || !questRedoHud->IsAgentActive())
-                return null;
-
-            if (gameGui.TryGetAddonByName<AtkUnitBase>("QuestRedoHud", out AtkUnitBase* addon) &&
-                addon->AtkValuesCount == 4 &&
-                // 0 active, 1 paused, 2 before e.g. 'Alzadaal's Legacy', 3 /ng+ open while active, 4 suspended or just turned in.
-                addon->AtkValues[0].UInt is 0 or 2 or 3 or 4)
-            {
-                // redoHud+44 is the chapter, +46 the quest.
-                return MemoryHelper.Read<ushort>((nint)questRedoHud + 46);
-            }
-
+        AgentInterface* questRedoHud = AgentModule.Instance()->GetAgentByInternalId(AgentId.QuestRedoHud);
+        if (questRedoHud == null || !questRedoHud->IsAgentActive())
             return null;
-        }
+
+        if (gameGui.TryGetAddonByName<AtkUnitBase>("QuestRedoHud", out AtkUnitBase* addon) &&
+            addon->AtkValuesCount == 4 &&
+            // 0 active, 1 paused, 2 before e.g. 'Alzadaal's Legacy', 3 /ng+ open while active, 4 suspended or just turned in.
+            addon->AtkValues[0].UInt is 0 or 2 or 3 or 4)
+            return MemoryHelper.Read<ushort>((nint)questRedoHud + offset);
+
+        return null;
     }
 
     public byte ChocoboRacingRank => RaceChocoboManager.Instance()->Rank;

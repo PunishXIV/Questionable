@@ -20,7 +20,6 @@ internal sealed class RotationSolverRebornIpc : Ipc
     }
 
     public override string InternalName => "RotationSolver";
-    public override Version? GetVersion() => IPCUtils.IPCSubscriber.Version(InternalName);
     public bool IsEnabled => _configuration.General.CombatModule == ECombatModule.RotationSolverReborn && IsReady();
 
     public override bool IsReady() => IpcInvoke.SafeFunc(() => _changeMode.HasAction, fallback: false);

@@ -1,5 +1,4 @@
 using Questionable.Controller.Steps.Interactions;
-using static Questionable.External.IPCUtils;
 
 namespace Questionable.External;
 
@@ -19,7 +18,6 @@ internal sealed class AutoDutyIpc : Ipc, IDisposable
     public AutoDutyIpc() => _disposalTokens = EzIPC.Init(this, InternalName, SafeWrapper.None);
 
     public override string InternalName => "AutoDuty";
-    public override Version? GetVersion() => IPCSubscriber.Version(InternalName);
     public override bool IsReady() => GetStopped() != null;
 
     public bool IsAvailable()
@@ -46,7 +44,7 @@ internal sealed class AutoDutyIpc : Ipc, IDisposable
         catch (Exception) { return null; }
     }
 
-    public void Dispose() => IPCSubscriber.DisposeAll(_disposalTokens);
+    public void Dispose() => DisposeAll(_disposalTokens);
 }
 
 [RegisterSingleton]

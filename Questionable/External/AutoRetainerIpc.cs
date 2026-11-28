@@ -1,5 +1,4 @@
 using Newtonsoft.Json;
-using static Questionable.External.IPCUtils;
 namespace Questionable.External;
 
 [RegisterSingleton]
@@ -38,8 +37,7 @@ internal sealed class AutoRetainerIpc : Ipc, IDisposable
     }
 
     public override string InternalName => "AutoRetainer";
-    public override Version? GetVersion() => IPCSubscriber.Version(InternalName);
-    public override bool IsReady() => GetVersion() != null;
+    public override bool IsReady() => IsLoaded();
 
     public IReadOnlyList<Character> GetCharacters() => IpcInvoke.SafeFunc<IReadOnlyList<Character>>(
         () => _getCharacterIds()
@@ -88,7 +86,7 @@ internal sealed class AutoRetainerIpc : Ipc, IDisposable
             list[QuestionableSlot] = false;
     }
 
-    public void Dispose() => IPCSubscriber.DisposeAll(_disposalTokens);
+    public void Dispose() => DisposeAll(_disposalTokens);
 
     // A local copy of the few fields needed; Dalamud converts AutoRetainer's own type by name.
     internal sealed class Character

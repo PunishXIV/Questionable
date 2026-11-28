@@ -156,8 +156,7 @@ internal static class Travel
                 return;
             }
 
-            // By id, MappingTheRealm plans to its cached spot and ends at the live object; with a position it plans
-            // to that position and only looks for the id on the way.
+            // By id MappingTheRealm ends at the live object; with a position it only looks for the id on the way.
             _route = _escort
                 ? mappingTheRealm.Travel(Task.TerritoryId, Task.Position, null)
                 : mappingTheRealm.Travel(Task.TerritoryId, UseId ? null : Task.Position, Task.DataId, Task.Range);
@@ -295,8 +294,7 @@ internal static class Travel
                 return ETaskResult.TaskComplete;
             }
 
-            // By-id lookups fail before moving for objects MappingTheRealm hasn't indexed (rock 2001481); each retry can cost a teleport.
-            // A route that moved and then failed stays failed, and a retry from on top of the NPC hides why (Il Mheg 1030271).
+            // Only before moving: unindexed objects fail by id at once (rock 2001481); a retry after moving hides why (Il Mheg 1030271).
             if (_route is { IsFaulted: true } byId && !_started && UseId && Task.Position != null && _retries++ < 1)
             {
                 logger.LogInformation("MappingTheRealm couldn't route to {DataId} ({Reason}), trying the step's position",

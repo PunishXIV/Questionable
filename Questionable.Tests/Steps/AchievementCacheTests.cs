@@ -28,7 +28,7 @@ public sealed class AchievementCacheTests
     }
 
     [Fact]
-    public void RemembersCompletionsAfterTheDataUnloads()
+    public void DataUnload_KeepsCompletions()
     {
         _loaded = true;
         Assert.True(_cache.IsComplete(1580));
@@ -41,7 +41,7 @@ public sealed class AchievementCacheTests
     }
 
     [Fact]
-    public void ANewLoginStartsOver()
+    public void NewLogin_StartsOver()
     {
         _loaded = true;
         Assert.True(_cache.IsComplete(1580));
@@ -53,7 +53,7 @@ public sealed class AchievementCacheTests
     }
 
     [Fact]
-    public void AllRequestedAchievementsMustBeComplete()
+    public void AllRequested_MustBeComplete()
     {
         _loaded = true;
         Assert.False(_cache.IsComplete(1580, 2819));

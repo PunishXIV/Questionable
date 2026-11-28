@@ -32,7 +32,7 @@ public sealed class QuestRecoveryIntegrationTests
             Substitute.For<IDataManager>(), NullLogger<HighlightObject>.Instance);
         var queue = new TaskQueue(NullLogger.Instance);
         if (queued)
-            queue.Enqueue(new WaitAtEnd.NextStepOrSequence());
+            queue.Enqueue(new WaitAtEnd.StepOrSequence());
 
         var configuration = new Configuration();
         configuration.Stop.RunCommandAfterStop = true;

@@ -1,5 +1,4 @@
 using Questionable.Controller.Steps.Shared;
-using static Questionable.External.IPCUtils;
 
 namespace Questionable.External;
 
@@ -38,7 +37,6 @@ internal sealed class KnightshopperIpc : Ipc, IDisposable
     }
 
     public override string InternalName => "Knightshopper";
-    public override Version? GetVersion() => IPCSubscriber.Version(InternalName);
     // Only the current Knightshopper is supported; answering at all means it is loaded.
     public override bool IsReady() => GetBusy() != null;
 
@@ -146,16 +144,15 @@ internal sealed class KnightshopperIpc : Ipc, IDisposable
         }
     }
 
-    public void Dispose() => IPCSubscriber.DisposeAll(_disposalTokens);
+    public void Dispose() => DisposeAll(_disposalTokens);
 }
 
 [RegisterSingleton<IOperationProvider, KnightshopperProvider>(Duplicate = DuplicateStrategy.Append)]
 internal sealed class KnightshopperProvider(
     KnightshopperIpc knightshopperIpc,
     PurchaseState operation,
-    GilShopData gilShopData,
-    TomestoneShopData tomestoneShopData,
-    SealShopData sealShopData) : PluginOperationProvider(operation)
+    ShopData shopData,
+    TomestoneShopData tomestoneShopData) : PluginOperationProvider(operation)
 {
     public override int Order => 200;
     public override string Name => "Knightshopper";
@@ -174,7 +171,7 @@ internal sealed class KnightshopperProvider(
 
     // Walk steps before a purchase keep their travel; only the purchase step's own travel is skipped.
     public override bool HandlesTravel(QuestStep step) =>
-        Purchase.IsHandledByKnightshopper(step, gilShopData, tomestoneShopData, sealShopData);
+        Purchase.IsHandledByKnightshopper(step, shopData, tomestoneShopData);
 
     public override OperationStatusView? GetStatusView() => StatusView(
         _L("Check Knightshopper before restarting."),

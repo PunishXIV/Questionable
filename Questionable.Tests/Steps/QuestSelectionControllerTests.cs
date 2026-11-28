@@ -64,7 +64,7 @@ public sealed class QuestSelectionControllerTests
     }
 
     [Fact]
-    public void SimulatedBeatsEveryOtherSource()
+    public void Simulated_BeatsEveryOtherSource()
     {
         QuestProgress simulated = Progress(1, sequence: 3);
         _state.Ready.Add(new QuestId(2));
@@ -78,7 +78,7 @@ public sealed class QuestSelectionControllerTests
     }
 
     [Fact]
-    public void NextRunsOnlyOnceItCanBeAccepted()
+    public void Next_RunsOnceAcceptable()
     {
         QuestProgress next = Progress(2);
 
@@ -91,7 +91,7 @@ public sealed class QuestSelectionControllerTests
     }
 
     [Fact]
-    public void JournalQuestRunsWhenNothingElseOffers()
+    public void JournalQuest_RunsWhenNothingElse()
     {
         _state.Current = new QuestReference(new QuestId(70), 2, MainScenarioQuestState.Available);
 
@@ -112,7 +112,7 @@ public sealed class QuestSelectionControllerTests
     {
         Choose(Slots(), (EAutomationType)automation);
 
-        Assert.Equal(allowNewMsq, _state.LastAllowNewMsq);
+        Assert.Equal(allowNewMsq, _state.LastAllowNewMainScenario);
     }
 
     [Fact]
@@ -251,7 +251,7 @@ public sealed class QuestSelectionControllerTests
     }
 
     [Fact]
-    public void AcceptOnlyQueueWaitsForOtherSlots()
+    public void AcceptOnlyQueue_WaitsForOtherSlots()
     {
         Assert.False(QuestSelectionController.ShouldQueueAcceptOnly(Slots(next: Progress(1)), EAutomationType.Automatic));
         Assert.False(QuestSelectionController.ShouldQueueAcceptOnly(Slots(simulated: Progress(1)), EAutomationType.Automatic));
@@ -563,7 +563,7 @@ public sealed class QuestSelectionControllerTests
         public QuestReference Current { get; set; } = QuestReference.NoQuest(MainScenarioQuestState.Available);
         public QuestReference? WithoutPriority { get; set; }
         public int CurrentQueries { get; private set; }
-        public bool? LastAllowNewMsq { get; private set; }
+        public bool? LastAllowNewMainScenario { get; private set; }
 
         public bool IsAccepted(ElementId questId) => Accepted.Contains(questId);
         public bool IsComplete(ElementId questId) => Complete.Contains(questId);
@@ -577,7 +577,7 @@ public sealed class QuestSelectionControllerTests
         public QuestReference GetCurrentQuest(bool allowNewMsq, bool skipPriority = false)
         {
             CurrentQueries++;
-            LastAllowNewMsq = allowNewMsq;
+            LastAllowNewMainScenario = allowNewMsq;
             return skipPriority && WithoutPriority != null ? WithoutPriority : Current;
         }
     }

@@ -1,4 +1,3 @@
-using static Questionable.External.IPCUtils;
 namespace Questionable.External;
 
 [RegisterSingleton]
@@ -18,19 +17,17 @@ internal sealed class SatisfyIpc : Ipc, IDisposable
     }
 
     public override string InternalName => "vsatisfy";
-    public override Version? GetVersion() => IPCSubscriber.Version(InternalName);
-    public override bool IsReady() => IpcInvoke.SafeFunc(() => GetVersion() != null && !_isBusy(), fallback: false);
+    public override bool IsReady() => IpcInvoke.SafeFunc(() => IsLoaded() && !_isBusy(), fallback: false);
 
-    public bool IsInstalled => IPCSubscriber.IsInstalled(InternalName);
+    public bool IsInstalled => IsPluginLoaded(InternalName);
 
     public bool IsBusy => IpcInvoke.SafeFunc(() => _isBusy(), fallback: false);
 
-    // False when Satisfy refused: busy, NPC locked or no deliveries left this week.
     public bool Start(uint npc, Configuration.EDeliveryItem item) =>
         IpcInvoke.SafeFunc(() => _start(npc, (int)item), fallback: false, _logger, "Could not call vsatisfy.Start");
 
     public void Stop() =>
         IpcInvoke.SafeFunc(() => { _stop(); return true; }, fallback: false, _logger, "Could not call vsatisfy.Stop");
 
-    public void Dispose() => IPCSubscriber.DisposeAll(_disposalTokens);
+    public void Dispose() => DisposeAll(_disposalTokens);
 }

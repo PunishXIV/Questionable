@@ -32,7 +32,6 @@ internal static class Mail
         return MogmailIpc.RewardLetters is > 0 && !(MogmailIpc.RewardLetters <= _countWhenEmpty);
     }
 
-    // Quest dialogue and yes/no handling stay out of the mailbox while this is set.
     internal static bool Active { get; private set; }
 
     internal sealed record Moogle(EAetheryteLocation City, uint NpcId, uint TerritoryId, Vector3 Position);

@@ -11,7 +11,7 @@ public sealed class QuestDeathRecoveryTests
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public void EscapeStopsBeforeOrdinaryOrDeathWork(bool unconscious)
+    public void Escape_StopsBeforeOtherWork(bool unconscious)
     {
         var host = new RecoveryHost { HasQueuedTasks = true, IsUnconscious = unconscious, EscapePressed = true };
 
@@ -100,7 +100,7 @@ public sealed class QuestDeathRecoveryTests
     }
 
     [Fact]
-    public void FifthDeathStopsInsteadOfRetrying()
+    public void FifthDeath_StopsInsteadOfRetrying()
     {
         var host = new RecoveryHost();
         for (int i = 0; i < 5; ++i)

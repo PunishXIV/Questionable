@@ -1,9 +1,7 @@
 using Dalamud.Interface.Utility;
 using System.Collections.ObjectModel;
 using System.Reflection;
-using Dalamud.Interface.Textures.TextureWraps;
 using Dalamud.Utility;
-using ECommons.ImGuiMethods;
 namespace Questionable.Windows.ConfigComponents;
 
 [RegisterSingleton]

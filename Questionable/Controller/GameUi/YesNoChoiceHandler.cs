@@ -82,7 +82,7 @@ internal sealed class YesNoChoiceHandler : IDisposable
         _ticketRegex = dataManager.GetRegex<Addon>(102686, addon => addon.Text, pluginLog)!;
         _hqTradeRegex = dataManager.GetRegex<Addon>(102434, addon => addon.Text, pluginLog)!;
         _fcInviteRegex = dataManager.GetRegex<Addon>(2873, addon => addon.Text, pluginLog)!;
-        _overCapRegexes = new uint[] { 4474, 4605, 4606, 4607, 4609, 5648, 5841 }
+        _overCapRegexes = new uint[] { 4474, 4605, 4606, 4607, 4609, 5451, 5452, 5648, 5841, 12579, 13481 }
             .Select(row => dataManager.GetRegex<Addon>(row, addon => addon.Text, pluginLog))
             .OfType<Regex>()
             .ToArray();
@@ -103,7 +103,7 @@ internal sealed class YesNoChoiceHandler : IDisposable
     }
 
     private bool ShouldHandleUi =>
-        !_questController.HasExternalOperation && !Steps.Shared.JobGear.Active && !Steps.Common.Mail.Active && !Steps.Common.SummoningBell.Active && !Steps.Shared.Repair.Active &&
+        _questController.CanAnswerDialogue &&
         (_questController.IsRunning || _territoryData.IsQuestBattleInstance(_clientState.TerritoryType));
 
     private unsafe void SelectYesnoPostSetup(AddonEvent type, AddonArgs args)

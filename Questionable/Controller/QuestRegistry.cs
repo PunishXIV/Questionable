@@ -7,7 +7,6 @@ using FFXIVClientStructs.FFXIV.Application.Network.WorkDefinitions;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using Questionable.AutoGen.Plugin;
-using Questionable.QuestPaths;
 using static Questionable.Domain.QuestInfo;
 using static Questionable.Utils.CacheUtils;
 using Sheets = Lumina.Excel.Sheets;

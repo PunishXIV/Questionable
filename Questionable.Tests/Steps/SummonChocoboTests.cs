@@ -47,7 +47,7 @@ public sealed class SummonChocoboTests
     public void InDuty_NoRestock() => Assert.False(ShouldRestock(townOrOpenWorld: false));
 
     [Fact]
-    public void RestockNeedsSettingAndQuest()
+    public void Restock_NeedsSettingAndQuest()
     {
         Assert.False(ShouldRestock(enabled: false));
         Assert.False(ShouldRestock(unlocked: false));

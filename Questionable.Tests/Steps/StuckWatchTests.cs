@@ -16,7 +16,7 @@ public sealed class StuckWatchTests
     private static readonly (ElementId, byte, int) StepB = (new QuestId(1), 1, 1);
 
     private readonly TestClock _clock = new();
-    private readonly ITask _task = new WaitAtEnd.NextStepOrSequence();
+    private readonly ITask _task = new WaitAtEnd.StepOrSequence();
 
     private StuckWatch.EResult Tick(StuckWatch watch, (ElementId, byte, int) step, Vector3 position = default,
         bool paused = false, ITask? task = null, int maxTries = 3)
@@ -81,10 +81,10 @@ public sealed class StuckWatchTests
         var watch = new StuckWatch(_clock);
         Tick(watch, StepA);
         Wait(watch, StepA, 30);
-        Tick(watch, StepA, task: new WaitAtEnd.NextStepOrSequence());
+        Tick(watch, StepA, task: new WaitAtEnd.StepOrSequence());
 
         Assert.Equal(1, watch.Tries);
-        Assert.Equal(StuckWatch.EResult.None, Tick(watch, StepA, task: new WaitAtEnd.NextStepOrSequence()));
+        Assert.Equal(StuckWatch.EResult.None, Tick(watch, StepA, task: new WaitAtEnd.StepOrSequence()));
     }
 
     [Fact]
@@ -121,7 +121,7 @@ public sealed class StuckWatchTests
     [InlineData(null)]
     public void Movement_RetriesOnAnyStep(EInteractionType? stepType)
     {
-        Assert.True(StuckWatch.CanRetry(stepType, new MoveTask(1, System.Numerics.Vector3.Zero)));
+        Assert.True(StuckWatch.CanRetry(stepType, new MoveTo.Task(1, System.Numerics.Vector3.Zero)));
         Assert.True(StuckWatch.CanRetry(stepType, new Travel.Task(1, System.Numerics.Vector3.Zero, null)));
     }
 
@@ -159,7 +159,7 @@ public sealed class StuckWatchTests
     [Fact]
     public void OtherTasks_NeverRetry()
     {
-        Assert.False(StuckWatch.CanRetry(EInteractionType.Interact, new WaitAtEnd.NextStepOrSequence()));
+        Assert.False(StuckWatch.CanRetry(EInteractionType.Interact, new WaitAtEnd.StepOrSequence()));
         Assert.False(StuckWatch.CanRetry(EInteractionType.Interact, new WaitAtStart.WaitDelay(TimeSpan.FromSeconds(5))));
         Assert.False(StuckWatch.CanRetry(EInteractionType.Interact, null));
     }

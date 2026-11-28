@@ -125,7 +125,7 @@ internal sealed class CharacterRun : IDisposable
             return;
         }
 
-        if (_lifestream.GetVersion() == null)
+        if (!_lifestream.IsLoaded())
         {
             PrintError(_L("Lifestream is needed to switch characters."));
             return;

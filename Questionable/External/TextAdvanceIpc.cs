@@ -1,22 +1,19 @@
-using static Questionable.External.IPCUtils;
 namespace Questionable.External;
 
 [RegisterSingleton]
 internal sealed class TextAdvanceIpc : Ipc, IDisposable
 {
     public override string InternalName => "TextAdvance";
-    public override Version? GetVersion() => IPCSubscriber.Version(InternalName);
     public override bool IsReady() => IpcInvoke.SafeFunc(() =>
         {
             var _ = _isInExternalControl();
-            return GetVersion() != null;
+            return IsLoaded();
         }, fallback: false);
     private readonly Configuration _configuration;
     [EzIPC("DisableExternalControl")] private readonly Func<string, bool> _disableExternalControl = null!;
     [EzIPC("EnableExternalControl")] private readonly Func<string, ExternalTerritoryConfig, bool> _enableExternalControl = null!;
     private readonly IFramework _framework;
     [EzIPC("IsInExternalControl")] private readonly Func<bool> _isInExternalControl = null!;
-    // TextAdvance's own list of the plugins that paused it.
     private const string StopRequestsTag = "TextAdvance.StopRequests";
     private readonly HashSet<string> _stopRequests;
     private readonly IDalamudPluginInterface _pluginInterface;
@@ -55,7 +52,7 @@ internal sealed class TextAdvanceIpc : Ipc, IDisposable
         _framework.Update -= OnUpdate;
         if (_hasControl)
             IpcInvoke.TryOnFrameworkThread(_framework, () => _disableExternalControl(_pluginName));
-        IPCSubscriber.DisposeAll(_disposalTokens);
+        DisposeAll(_disposalTokens);
         _pluginInterface.RelinquishData(StopRequestsTag);
     }
 

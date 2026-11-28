@@ -20,7 +20,7 @@ public sealed class QuestPathSaveStabilityTests
 
     [Theory]
     [ClassData(typeof(EmbeddedQuestLoader))]
-    public void SavingAQuestPathProducesIdenticalJson(EmbeddedQuest embedded)
+    public void SavedQuestPath_IsIdenticalJson(EmbeddedQuest embedded)
     {
         QuestRoot original;
         using (var stream = embedded.OpenStream())

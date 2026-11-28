@@ -15,7 +15,6 @@ internal static class JobGear
     private static readonly TimeSpan RetryAfter = TimeSpan.FromMinutes(30);
     private static readonly Dictionary<string, DateTime> RetryAt = [];
 
-    // Quest dialogue and yes/no handling stay out of the vendor's windows while this is set.
     internal static bool Active { get; private set; }
 
     internal sealed record Option(int Level, int ItemLevel, bool Unlocked, bool Collected);

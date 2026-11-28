@@ -9,6 +9,8 @@ namespace Questionable;
 
 internal sealed class Configuration : IPluginConfiguration
 {
+    internal void Save() => Svc.PluginInterface.SavePluginConfig(this);
+
     private static Configuration? _runtimeInstance;
 
     // GetPluginConfig deserializes the base settings without activating a profile.
@@ -331,7 +333,6 @@ internal sealed class Configuration : IPluginConfiguration
         public string Language { get; set; } = "en";
         public ECombatModule CombatModule { get; set; } = ECombatModule.BossMod;
         public uint MountId { get; set; } = 1;
-        public int MountDistance { get; set; } = 50;
         public GrandCompany GrandCompany { get; set; } = GrandCompany.None;
         public Job CombatJob { get; set; } = Job.ADV;
         public Job ArcanistJob { get; set; } = Job.SMN;
@@ -349,21 +350,12 @@ internal sealed class Configuration : IPluginConfiguration
         public bool UseQuestionableTheme { get; set; } = true;
         public bool ShowIncompleteSeasonalEvents { get; set; } = true;
         public bool ShowCompleteSeasonalEvents { get; set; }
-        public bool QuestIcons { get; set; } = true;
-        public bool HideRemainingTasks { get; set; }
         public bool HideInAllInstances { get; set; } = true;
-        public bool HidePatch { get; set; }
-        public bool HideQuestStartedJob { get; set; }
-        public bool HideThingsNotAvailable { get; set; }
-        public bool HideQuestRequiredLevel { get; set; }
         public bool ConfigureTextAdvance { get; set; } = true;
         public bool DontSkipCutscenes { get; set; }
-        public bool DontShowAnswerSuggestions { get; set; }
         public bool SkipLowPriorityDuties { get; set; }
-        public bool UseTickets { get; set; }
         public bool ConfirmCurrencyOverCap { get; set; }
         public bool SameJobThroughoutQuest { get; set; }
-        public bool IgnoreNextQuestIfPrioSet { get; set; }
         public bool TitleBarPillCenter { get; set; } = true;
         public bool ClaimMail { get; set; } = true;
         public List<uint> DeliveryNpcs { get; set; } = [];
@@ -547,7 +539,6 @@ internal sealed class Configuration : IPluginConfiguration
         public bool SkipFeistyLittleChocobo { get; set; }
         public bool StopMSQ { get; set; }
         public bool PreventQuestCompletion { get; set; }
-        public bool SkipCraftworksDelivery { get; set; }
         [JsonIgnore] public bool AbandonQuestBeforeCompletion { get; set; }
         [JsonIgnore] public bool RemoveFromPriorityWhenAbandoned { get; set; }
         public bool ShowWindowOnStart { get; set; }
@@ -626,7 +617,6 @@ internal sealed class Configuration : IPluginConfiguration
     internal sealed class PriorityConfiguration
     {
         public Dictionary<string, List<string>> Presets { get; set; } = [];
-        public bool AddPresetsToList { get; set; }
     }
 
     internal sealed class JournalConfiguration

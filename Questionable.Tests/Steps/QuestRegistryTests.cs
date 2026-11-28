@@ -1,5 +1,3 @@
-using System.IO;
-using System.Threading;
 using Questionable.Controller;
 using Questionable.Model;
 using Xunit;

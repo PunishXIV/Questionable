@@ -7,31 +7,22 @@ internal abstract class Ipc
 {
     public abstract string InternalName { get; }
     public abstract bool IsReady();
-    public abstract Version? GetVersion();
-}
+    public bool IsLoaded() => IsPluginLoaded(InternalName);
 
-internal interface IPCUtils
-{
-    internal sealed class IPCSubscriber
+    internal static bool IsPluginLoaded(string pluginName) =>
+        Svc.PluginInterface.InstalledPlugins.Any(p => p.InternalName == pluginName && p.IsLoaded);
+
+    internal static void DisposeAll(EzIPCDisposalToken[] tokens)
     {
-        internal static bool IsInstalled(string pluginName) =>
-            Svc.PluginInterface.InstalledPlugins.Any(p => p.InternalName == pluginName && p.IsLoaded);
-
-        internal static Version? Version(string pluginName) =>
-            Svc.PluginInterface.InstalledPlugins.FirstOrDefault(p => p.InternalName == pluginName && p.IsLoaded)?.Version;
-
-        internal static void DisposeAll(EzIPCDisposalToken[] tokens)
+        foreach (EzIPCDisposalToken token in tokens)
         {
-            foreach (EzIPCDisposalToken token in tokens)
+            try
             {
-                try
-                {
-                    token.Dispose();
-                }
-                catch (Exception ex)
-                {
-                    Svc.Log.Error($"Error while unregistering IPC: {ex}");
-                }
+                token.Dispose();
+            }
+            catch (Exception ex)
+            {
+                Svc.Log.Error($"Error while unregistering IPC: {ex}");
             }
         }
     }

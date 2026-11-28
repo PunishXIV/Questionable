@@ -348,7 +348,7 @@ internal abstract class MiniTaskController<T> : IDisposable
         tasks.Add(new WaitAtEnd.WaitDelay());
         // Damage can arrive before InCombat is set, so check again before replaying the interaction.
         if (!inCombat)
-            tasks.Add(new Combat.CheckAfterInterruption());
+            tasks.Add(new Combat.Recheck());
         if (!_taskQueue.InterruptWith(tasks))
         {
             Stop("Task cancellation failed");
@@ -408,7 +408,7 @@ internal abstract class MiniTaskController<T> : IDisposable
             {
                 InterruptQueueWithCombat();
             }
-            else if (_toastClassifier.IsEventOrStatusCancellation(message.TextValue))
+            else if (_toastClassifier.IsBlockedOrCancelled(message.TextValue))
             {
                 InterruptWithoutCombat();
             }

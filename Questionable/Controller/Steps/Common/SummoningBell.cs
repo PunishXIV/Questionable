@@ -39,7 +39,6 @@ internal static class SummoningBell
 
     private static readonly BetweenQuests.Backoff Retry = new();
 
-    // Quest dialogue and yes/no handling stay out of AutoRetainer's menus while this is set.
     internal static bool Active { get; private set; }
 
     internal static bool Waiting => Retry.Waiting;

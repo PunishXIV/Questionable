@@ -1,4 +1,5 @@
-﻿using FFXIVClientStructs.FFXIV.Client.Game;
+﻿using Dalamud.Utility;
+using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using Lumina.Excel.Sheets;
 namespace Questionable.Domain;
@@ -131,4 +132,12 @@ public abstract record ItemReward(ItemRewardDetails Item)
 
         public override unsafe bool IsUnlocked() => PlayerState.Instance()->IsFolkloreBookUnlocked(FolkloreBookId);
     }
+}
+
+public sealed class ItemRewardDetails(Item item, ElementId elementId)
+{
+    public uint ItemId { get; } = item.RowId;
+    public string Name { get; } = item.Name.ToDalamudString().ToString();
+    public TimeSpan CastTime { get; } = TimeSpan.FromSeconds(item.CastTimeSeconds);
+    public ElementId ElementId { get; } = elementId;
 }

@@ -141,7 +141,6 @@ internal sealed unsafe class AetheryteFunctions
             }
         }
 
-        // probably can't register a ps plus aetheryte on pc, so we don't check for that
         if (playerState->IsPlayerStateFlagSet(PlayerStateFlag.IsLoginSecurityToken) &&
             playerState->FreeAetheryteIds[0] == 0)
         {

@@ -301,7 +301,7 @@ internal sealed partial class ActiveQuestComponent
             if (ImGui.IsItemHovered())
                 QstWidgets.Tooltip(_LF("Data version {0}", configuration.PathData.InstalledDataVersion));
         }
-        else if (questFunctions.GetLevelLockedMainScenarioQuest() is var (lockedMsq, _))
+        else if (questFunctions.LevelLockedMainScenario() is var (lockedMsq, _))
             ImGui.TextColored(QstTheme.Amber, _LF("Next story quest '{0}' needs level {1}", lockedMsq.Name, lockedMsq.Level));
         else
             ImGui.Text(_L("No supported quests"));
@@ -326,7 +326,6 @@ internal sealed partial class ActiveQuestComponent
             var trackedQuests = GetTrackedQuests();
             if (trackedQuests.Count > 0)
             {
-                // Game-icon rows are a full line tall plus item spacing.
                 const int maxRows = 10;
                 float rowHeight = ImGui.GetTextLineHeightWithSpacing() + ImGui.GetStyle().ItemSpacing.Y;
                 using (ImRaii.Child(
@@ -370,7 +369,7 @@ internal sealed partial class ActiveQuestComponent
             if (!questController.HasExternalOperation)
                 movementController.Stop();
             questController.Stop(_L("Manual (no active quest)"));
-            gatheringController.Stop(_L("Manual (no active quest)"));
+            gatheringController.Stop();
         }
         if (ImGui.IsItemHovered())
             QstWidgets.Tooltip(_L("Stop all actions now."));
@@ -852,7 +851,7 @@ internal sealed partial class ActiveQuestComponent
             if (!questController.HasExternalOperation)
                 movementController.Stop();
             questController.StopFromUi("UI stop");
-            gatheringController.Stop("UI stop");
+            gatheringController.Stop();
             characterRun.Cancel();
             retainerPass.Cancel();
             stopPolicy.CancelEnding();
@@ -881,7 +880,7 @@ internal sealed partial class ActiveQuestComponent
             if (questController.CanSkipStep())
             {
                 bool colored = currentStep is { InteractionType: EInteractionType.Instruction }
-                               && questController.HasCurrentTaskMatching(out WaitAtEnd.NextStepOrSequence? _);
+                               && questController.HasCurrentTaskMatching(out WaitAtEnd.StepOrSequence? _);
                 using (ImRaii.PushColor(ImGuiCol.Text, QstTheme.Success, colored))
                 {
                     if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.ArrowCircleRight, _L("Skip")))

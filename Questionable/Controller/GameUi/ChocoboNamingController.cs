@@ -1,6 +1,5 @@
 using Dalamud.Game.Addon.Lifecycle;
 using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
-using ECommons.Automation;
 using Callback = ECommons.Automation.Callback;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 

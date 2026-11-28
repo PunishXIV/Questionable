@@ -45,9 +45,6 @@ public sealed class GameDataFixture : IDisposable
 
     public const string Author = "TestBot";
 
-    internal QuestPathAutoGenerator CreateGenerator() =>
-        Factory?.Create(Author) ?? throw new InvalidOperationException("No game data available.");
-
     public void Dispose() => GameData?.Dispose();
 
     internal static string? ResolveSqPackDirectory(string? configured, Func<string?> discover)

@@ -1,6 +1,5 @@
 ﻿using Dalamud.Plugin.Ipc.Exceptions;
 using Questionable.Controller.Steps.Shared;
-using static Questionable.External.IPCUtils;
 
 namespace Questionable.External;
 
@@ -88,7 +87,6 @@ internal sealed class ArtisanIpc : Ipc, IDisposable
     }
 
     public override string InternalName => "Artisan";
-    public override Version? GetVersion() => IPCSubscriber.Version(InternalName);
     public override bool IsReady() => !_operation.HasOperation && GetStatus() == ArtisanStatus.Idle;
 
     public ArtisanStartResult CraftItem(ushort recipeId, int crafts)
@@ -195,7 +193,7 @@ internal sealed class ArtisanIpc : Ipc, IDisposable
     public void Dispose()
     {
         _condition.ConditionChange -= OnConditionChange;
-        IPCSubscriber.DisposeAll(_disposalTokens);
+        DisposeAll(_disposalTokens);
     }
 }
 

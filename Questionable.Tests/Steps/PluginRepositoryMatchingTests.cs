@@ -16,11 +16,11 @@ public sealed class PluginRepositoryMatchingTests
     [Theory]
     [InlineData("https://puni.sh/api/repository/knightmore", "https://puni.sh/api/repository/croizat")]
     [InlineData("https://puni.sh/api/repository/ice?authKey=abc", "https://puni.sh/api/repository/icebox")]
-    public void DifferentRepositoriesDoNotMatch(string configured, string requested) =>
+    public void DifferentRepositories_DoNotMatch(string configured, string requested) =>
         Assert.False(PluginConfigComponent.IsSameRepository(configured, requested));
 
     [Fact]
-    public void KeyedRepositoryIsReusedAsConfigured()
+    public void KeyedRepository_IsReusedAsConfigured()
     {
         string[] configured =
         [

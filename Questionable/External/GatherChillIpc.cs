@@ -1,6 +1,5 @@
 using FFXIVClientStructs.FFXIV.Client.Game;
 using Questionable.Controller.Steps.Shared;
-using static Questionable.External.IPCUtils;
 
 namespace Questionable.External;
 
@@ -27,7 +26,6 @@ internal sealed class GatherChillIpc : Ipc, IDisposable
     }
 
     public override string InternalName => "GatherChill";
-    public override Version? GetVersion() => IPCSubscriber.Version(InternalName);
     // Only the current Gather & Chill is supported; answering at all means it is loaded.
     public bool IsAvailable() => GetBusy() != null;
     public override bool IsReady() => IsAvailable();
@@ -136,7 +134,7 @@ internal sealed class GatherChillIpc : Ipc, IDisposable
         }
     }
 
-    public void Dispose() => IPCSubscriber.DisposeAll(_disposalTokens);
+    public void Dispose() => DisposeAll(_disposalTokens);
 }
 
 internal enum GatherStartResult
@@ -322,7 +320,7 @@ internal sealed class GatheringController(
         return itemId.ToString(CultureInfo.InvariantCulture);
     }
 
-    public void Stop(string label) => gatherChillIpc.CancelWork();
+    public void Stop() => gatherChillIpc.CancelWork();
 
     public void StopIfCurrent(Guid? id)
     {

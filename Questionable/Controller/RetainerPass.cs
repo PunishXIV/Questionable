@@ -120,7 +120,7 @@ internal sealed class RetainerPass : IDisposable
         if (IsActive || DateTime.Now < _nextPass ||
             !(onStart ? _configuration.General.RetainersOnStart : _configuration.General.SendRetainers) ||
             _questController.AutomationType != EAutomationType.Automatic || !_autoRetainer.IsReady() ||
-            !bell && _lifestream.GetVersion() == null || FreeBagSlots() < 2)
+            !bell && !_lifestream.IsLoaded() || FreeBagSlots() < 2)
             return false;
 
         if (bell

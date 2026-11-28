@@ -41,10 +41,10 @@ internal sealed class TaskCreator
                     CommandHandler.MessageTag, CommandHandler.TagColor);
             }
 
-            newTasks = [new WaitAtEnd.NextStepOrSequence()];
+            newTasks = [new WaitAtEnd.StepOrSequence()];
         }
         else if (step == null)
-            newTasks = [new WaitAtEnd.NextStepOrSequence()];
+            newTasks = [new WaitAtEnd.StepOrSequence()];
         else
         {
             using IServiceScope scope = _serviceProvider.CreateScope();

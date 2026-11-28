@@ -45,7 +45,6 @@ internal sealed class ReportApi : IDisposable
         }
     }
 
-    // Returns the code players quote in Discord, or null when the upload failed.
     public async Task<string?> UploadZipAsync(byte[] zip, string character, string? quest, string? kind, string version)
     {
         try

@@ -141,13 +141,13 @@ internal sealed class QuestJournalUtils
                     if (ImGui.MenuItem(_L("Start NG+ here")))
                     {
                         if (redoActive)
-                            redoUtil.SendCommand(redoChapter: RedoChapter.Off);
+                            redoUtil.SendCommand();
                         else
                             redoUtil.SendCommand(questRedoChapter: redoIndex.Chapter);
                     }
                 }
                 if (redoActive && ImGui.MenuItem(_L("Stop NG+")))
-                    redoUtil.SendCommand(redoChapter: RedoChapter.Off);
+                    redoUtil.SendCommand();
             }
         }
 

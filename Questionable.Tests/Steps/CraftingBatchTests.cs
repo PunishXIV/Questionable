@@ -106,7 +106,7 @@ public sealed class CraftingBatchTests
     }
 
     [Fact]
-    public void TaskMustReferenceACraftInTheCurrentBlock()
+    public void Task_MustReferenceCraftInBlock()
     {
         var task = LoadTask(538, 1937);
         var detached = CraftStep(task.ItemId!.Value, task.ItemCount!.Value);

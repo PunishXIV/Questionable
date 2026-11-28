@@ -73,7 +73,7 @@ internal static class Fish
                 return false;
             if (Task.GatheredItem is not { } item)
                 throw new NeedsPlayerException("This fishing step has no fish for Feesh to catch. Fish manually, then restart Questionable.");
-            if (UnsupportedReason(item) is { } reason)
+            if (UnsupportedReason() is { } reason)
                 throw new TaskException(reason);
 
             int missing = item.ItemCount - CountEligibleInInventory(item);
@@ -92,7 +92,7 @@ internal static class Fish
             return true;
         }
 
-        private string? UnsupportedReason(GatheredItem item)
+        private string? UnsupportedReason()
         {
             if (!_feeshIpc.IsAvailable())
                 return "Fishing needs Feesh from WahTools. Install it or fish manually, then restart Questionable.";

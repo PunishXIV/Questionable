@@ -5,7 +5,6 @@ using System.Numerics;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Questionable.Model.Common;
 using Questionable.Model.Questing;
 using Questionable.QuestPathGenerator.RoslynElements;
 using static Microsoft.CodeAnalysis.CSharp.SyntaxFactory;
@@ -48,7 +47,6 @@ public static class RoslynShortcuts
                 float f => LiteralExpression(SyntaxKind.NumericLiteralExpression, Literal(f)),
                 QuestStep step => step.ToExpressionSyntax(),
                 QuestId questId => questId.ToExpressionSyntax(),
-                SatisfactionSupplyNpcId satisfactionSupplyNpcId => satisfactionSupplyNpcId.ToExpressionSyntax(),
                 AlliedSocietyDailyId alliedSocietyDailyId => alliedSocietyDailyId.ToExpressionSyntax(),
                 UnlockLinkId unlockLinkId => unlockLinkId.ToExpressionSyntax(),
                 AetherCurrentId aetherCurrentId => aetherCurrentId.ToExpressionSyntax(),

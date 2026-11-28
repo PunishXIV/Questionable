@@ -567,7 +567,7 @@ internal static class SkipCondition
 
                 if (step.PickUpQuestId is QuestId pickUpQuest && QuestData.AetherCurrentQuests.Contains(pickUpQuest) &&
                     (configuration.Advanced.SkipAetherCurrents ||
-                     GameFunctions.IsFlyingUnlocked(step.TerritoryId))) // story skip apparently makes 1748 impossible to complete -alydev
+                     GameFunctions.IsFlyingUnlocked(step.TerritoryId))) // story skip makes 1748 impossible to complete
                 {
                     logger.LogInformation("Skipping step, as aether current quests should be skipped");
                     return true;

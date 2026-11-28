@@ -92,7 +92,7 @@ internal static class Duty
                 step.DutyOptions.Enabled);
 
             if (!QuestWorkUtils.HasCompletionFlags(step.CompletionQuestVariablesFlags))
-                yield return new WaitAtEnd.NextStepOrSequence();
+                yield return new WaitAtEnd.StepOrSequence();
         }
 
         private List<ITask>? CatchUp(TerritoryData.CfcData duty, int level)

@@ -19,8 +19,7 @@ internal static class BetweenQuests
         Func<ElementId, bool> isReady) =>
         acceptOnly.Any(isAccepted) && acceptOnly.Any(isReady);
 
-    // No reset on success: a detour that fails on and off still fades out over a long session.
-    // Per character: one character's failure kept the next ones of a list run from the detour.
+    // Per character and never reset on success, so an on-and-off failure still fades out without blocking the next character.
     internal sealed class Backoff(Func<ulong?>? character = null)
     {
         private readonly Func<ulong?> _character = character ?? (() => CharacterRun.CurrentId);

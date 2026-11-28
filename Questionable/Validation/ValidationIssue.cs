@@ -1,4 +1,5 @@
 ﻿using System.Text.Json.Serialization;
+using Questionable.Model.Common.Converter;
 namespace Questionable.Validation;
 
 internal sealed record ValidationIssue
@@ -12,3 +13,7 @@ internal sealed record ValidationIssue
     public required EIssueSeverity Severity { get; init; }
     public required string Description { get; init; }
 }
+
+public sealed class IssueSeverityConverter() : EnumConverter<EIssueSeverity>();
+
+public sealed class IssueTypeConverter() : EnumConverter<EIssueType>();

@@ -1,5 +1,4 @@
 ﻿using NotificationMasterAPI;
-using static Questionable.External.IPCUtils;
 
 namespace Questionable.External;
 
@@ -7,8 +6,7 @@ namespace Questionable.External;
 internal sealed class NotificationMasterIpc(IDalamudPluginInterface pluginInterface, Configuration configuration) : Ipc
 {
     public override string InternalName => "NotificationMaster";
-    public override Version? GetVersion() => IPCSubscriber.Version(InternalName);
-    public override bool IsReady() => IpcInvoke.SafeFunc(() => GetVersion() != null && Enabled, fallback: false);
+    public override bool IsReady() => IpcInvoke.SafeFunc(() => IsLoaded() && Enabled, fallback: false);
     private readonly NotificationMasterApi _api = new(pluginInterface);
 
     public bool Enabled => _api.IsIPCReady();

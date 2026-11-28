@@ -33,7 +33,7 @@ internal sealed class TaskToastClassifier
 
     public bool IsActionCancellation(string text) => _actionCanceledRegex.IsMatch(text);
 
-    public bool IsEventOrStatusCancellation(string text) =>
+    public bool IsBlockedOrCancelled(string text) =>
         GameStringComparison.AreEqual(_statusBlockedText, text) ||
         GameStringComparison.AreEqual(_eventCanceledText, text);
 }

@@ -4,11 +4,9 @@ using Dalamud.Game.Text.SeStringHandling;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using NSubstitute;
-using Questionable.Controller;
 using Questionable.Controller.Steps;
 using Questionable.Controller.Steps.Interactions;
 using Questionable.Controller.Steps.Shared;
-using Questionable.External;
 using Questionable.Model.Questing;
 using Xunit;
 using static Questionable.Controller.Steps.ITaskExecutor;
@@ -222,7 +220,7 @@ public sealed class TaskRunnerTests
         Assert.False(handled);
         Assert.Same(interrupted ? null : executor, fixture.Queue.CurrentTaskExecutor);
         Assert.Equal(interrupted && text.StartsWith("Action", StringComparison.Ordinal),
-            fixture.Queue.RemainingTasks.Any(x => x is Combat.CheckAfterInterruption));
+            fixture.Queue.RemainingTasks.Any(x => x is Combat.Recheck));
     }
 
     [Theory]

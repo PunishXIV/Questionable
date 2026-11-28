@@ -1,6 +1,4 @@
 using Newtonsoft.Json.Linq;
-using Questionable.Controller.Steps.Common;
-using Questionable.Model.Common;
 using Xunit;
 
 namespace Questionable.Tests.Steps;

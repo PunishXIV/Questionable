@@ -118,7 +118,7 @@ public sealed class WaitAtEndTests
         fixture.ReceiveDamage();
         Assert.Collection(queue.RemainingTasks,
             task => Assert.Equal(TimeSpan.FromMilliseconds(750), Assert.IsType<WaitAtEnd.WaitDelay>(task).Delay),
-            task => Assert.IsType<Combat.CheckAfterInterruption>(task),
+            task => Assert.IsType<Combat.Recheck>(task),
             task => Assert.Same(interaction, task),
             task => Assert.Same(wait, task),
             task => Assert.Same(next, task));
@@ -156,8 +156,8 @@ public sealed class WaitAtEndTests
         var condition = Substitute.For<ICondition>();
         condition[ConditionFlag.InCombat].Returns(true);
         condition[ConditionFlag.Mounted].Returns(true);
-        Combat.CheckAfterInterruptionExecutor executor = new(condition);
-        Assert.True(executor.Start(new Combat.CheckAfterInterruption()));
+        Combat.RecheckExecutor executor = new(condition);
+        Assert.True(executor.Start(new Combat.Recheck()));
 
         condition[ConditionFlag.InCombat].Returns(false);
 
@@ -189,7 +189,7 @@ public sealed class WaitAtEndTests
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public void StopDuringRecoveryClearsLateCombatCheck(bool checkStarted)
+    public void StopInRecovery_ClearsLateCombatCheck(bool checkStarted)
     {
         var condition = Substitute.For<ICondition>();
         using var fixture = new TaskRunnerFixture(condition);
@@ -202,7 +202,7 @@ public sealed class WaitAtEndTests
         if (checkStarted)
         {
             Assert.True(queue.TryDequeue(out ITask? check));
-            Assert.True(queue.StartTask(new Combat.CheckAfterInterruptionExecutor(condition), check));
+            Assert.True(queue.StartTask(new Combat.RecheckExecutor(condition), check));
         }
         else
             Assert.True(queue.StartTask(new WaitAtEnd.WaitDelayExecutor(), delay));

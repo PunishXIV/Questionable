@@ -34,7 +34,6 @@ internal sealed class OperationCoordinator : IOperationContext
 
     public bool Update(IExternalOperationHost host)
     {
-        // Check unfinished plugin work even while stopped, occupied or logged out.
         bool blocked = false;
         foreach (IOperationProvider provider in _providers)
             blocked |= provider.Update(host, this);

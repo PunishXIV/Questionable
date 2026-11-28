@@ -1,4 +1,4 @@
-export const PROBLEM_KINDS = [
+const PROBLEM_KINDS = [
   "stuck",
   "deaths",
   "questBattle",
@@ -8,7 +8,7 @@ export const PROBLEM_KINDS = [
   "other",
 ] as const;
 
-export type ProblemKind = (typeof PROBLEM_KINDS)[number];
+type ProblemKind = (typeof PROBLEM_KINDS)[number];
 
 export interface Report {
   character: string;
@@ -22,11 +22,10 @@ export interface Report {
   actions: string[] | null;
 }
 
-export type Validation = { ok: true; report: Report } | { ok: false; error: string };
+type Validation = { ok: true; report: Report } | { ok: false; error: string };
 
 export const CHARACTER = /^[0-9a-f]{64}$/;
-// QST element ids (ElementId.ToString): "1190", "S12", "U3", "N4", "C5", "A5x3".
-// Quest numbers fit in 16 bits; longer ones would only pad the status list.
+// ElementId.ToString forms ("1190", "S12", "A5x3"); quest numbers fit in 16 bits.
 export const QUEST = /^[A-Z]?\d{1,5}(x\d{1,3})?$/;
 export const PATH = /^[0-9a-f]{16}$/;
 const VERSION_KEY = /^[A-Za-z0-9 ._&'()-]{1,40}$/;

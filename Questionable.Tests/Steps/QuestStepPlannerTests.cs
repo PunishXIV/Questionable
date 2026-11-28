@@ -42,7 +42,7 @@ public sealed class QuestStepPlannerTests
     }
 
     [Fact]
-    public void AdvanceIgnoresStaleOrMissingProgress()
+    public void Advance_IgnoresStaleOrMissing()
     {
         var progress = Progress(1, 0);
         QuestSequence sequence = progress.FindSequence()!;

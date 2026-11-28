@@ -4,7 +4,6 @@ using Microsoft.Extensions.Logging;
 using NSubstitute;
 using Questionable.Controller;
 using Questionable.Controller.Steps;
-using static Questionable.Controller.Steps.ITaskExecutor;
 
 namespace Questionable.Tests.Steps;
 

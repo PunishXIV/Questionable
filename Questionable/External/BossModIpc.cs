@@ -1,6 +1,5 @@
 using System.Collections.ObjectModel;
 using Dalamud.Plugin.Ipc.Exceptions;
-using static Questionable.External.IPCUtils;
 
 namespace Questionable.External;
 
@@ -8,11 +7,10 @@ namespace Questionable.External;
 internal sealed class BossModIpc : Ipc, IDisposable
 {
     public override string InternalName => PluginName;
-    public override Version? GetVersion() => IPCSubscriber.Version(PluginName);
     public override bool IsReady() => IpcInvoke.SafeFunc(() =>
         {
             var _ = _getActivePreset();
-            return GetVersion() != null;
+            return IsLoaded();
         }, fallback: false);
     public enum EPreset
     {
@@ -65,7 +63,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
     public bool HasPendingCleanup => _session is { Stopping: true };
     public string? CleanupReason => _session?.Reason;
 
-    // GetActive alone cannot establish idle: newer BossMod also returns null for multiple presets.
+    // GetActive alone cannot establish idle: Boss Mod also returns null for multiple presets.
     public bool CanConfirmStopped
     {
         get
@@ -121,12 +119,12 @@ internal sealed class BossModIpc : Ipc, IDisposable
     public bool IsRebornInstalled()
     {
         if (EzThrottler.Throttle("IsRebornInstalled", miliseconds: 1000))
-            _rebornInstalled = IPCSubscriber.IsInstalled("BossModReborn");
+            _rebornInstalled = IsPluginLoaded("BossModReborn");
         return _rebornInstalled;
     }
 
     // With Boss Mod also loaded, Reborn is switched off while Questionable runs.
-    public bool RebornWithoutBossMod() => IsRebornInstalled() && GetVersion() == null;
+    public bool RebornWithoutBossMod() => IsRebornInstalled() && !IsLoaded();
 
     private PresetDefinition AddPreset(EPreset preset)
     {
@@ -372,7 +370,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
         bool available;
         try
         {
-            available = GetVersion() != null && IsSupported();
+            available = IsLoaded() && IsSupported();
         }
         catch (Exception)
         {
@@ -501,7 +499,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
         return dutyOptions.Enabled;
     }
 
-    public void Dispose() => IPCSubscriber.DisposeAll(_disposalTokens);
+    public void Dispose() => DisposeAll(_disposalTokens);
 
     public sealed class PresetDefinition(string name, string fileName)
     {

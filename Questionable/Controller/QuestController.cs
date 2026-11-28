@@ -1,7 +1,5 @@
 ﻿using Dalamud.Game.ClientState.Keys;
 using Dalamud.Game.ClientState.Objects.SubKinds;
-using Dalamud.Game.Gui.Toast;
-using Dalamud.Game.Text.SeStringHandling;
 using ECommons.GameFunctions;
 using ECommons.UIHelpers.AddonMasterImplementations;
 using FFXIVClientStructs.FFXIV.Client.Game;
@@ -10,7 +8,6 @@ using FFXIVClientStructs.FFXIV.Component.GUI;
 using Questionable.Controller.Steps.Interactions;
 using Questionable.Controller.Steps.Shared;
 using static Questionable.Controller.Steps.ITaskExecutor;
-using static Questionable.External.IPCUtils;
 using Quest = Questionable.Domain.Quest;
 
 namespace Questionable.Controller;
@@ -352,7 +349,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
     public bool IsWaitingOnPlayer =>
         CurrentQuest?.FindStep()?.InteractionType is EInteractionType.Instruction or
             EInteractionType.WaitForManualProgress or EInteractionType.Snipe &&
-        _taskQueue.CurrentTaskExecutor?.CurrentTask is WaitAtEnd.NextStepOrSequence;
+        _taskQueue.CurrentTaskExecutor?.CurrentTask is WaitAtEnd.StepOrSequence;
 
     public string CurrentTaskName => _taskQueue.CurrentTaskExecutor?.CurrentTask?.ToString() ?? "";
 
@@ -408,7 +405,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         }
     }
 
-    // Leve acceptance is delayed.
     public QuestProgress? PendingQuest
     {
         get => _tracker.PendingQuest;
@@ -438,6 +434,10 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
     public bool IsRunning => !_taskQueue.AllTasksComplete;
     public bool HasExternalOperation => _externalOperations.HasOperation;
+
+    // Steps that work an NPC's own windows set these flags, so quest dialogue answers stay out of them.
+    public bool CanAnswerDialogue => !HasExternalOperation && !JobGear.Active && !Steps.Common.Mail.Active &&
+                                     !Steps.Common.SummoningBell.Active && !Repair.Active;
     internal string? ExternalBlockReason => _externalOperations.BlockReason;
     ITaskExecutor? IExternalOperationHost.CurrentExecutor => _taskQueue.CurrentTaskExecutor;
     bool IExternalOperationHost.IsActive => IsRunning || AutomationType != EAutomationType.Manual;
@@ -627,9 +627,11 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
                 ExecuteNextStep();
                 return true;
             case StuckWatch.EResult.Stop:
-                _stopPolicy.ReportStuckLimit(current.Quest, maxTries,
-                    _taskQueue.CurrentTaskExecutor is Steps.Movement.Travel.Executor);
-                _reports.Problem(EProblemKind.Stuck);
+                bool traveling = _taskQueue.CurrentTaskExecutor is Steps.Movement.Travel.Executor;
+                _stopPolicy.ReportStuckLimit(current.Quest, maxTries, traveling);
+                // A route that never moves is MappingTheRealm's problem, not the path's.
+                if (!traveling)
+                    _reports.Problem(EProblemKind.Stuck);
                 _stuckWatch.Reset();
                 if (TryDailyFailure("Stuck after retries"))
                     return true;
@@ -986,7 +988,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
     {
         DebugState = "No quest active";
         if (AutomationType != EAutomationType.Manual &&
-            _questFunctions.GetLevelLockedMainScenarioQuest() is var (lockedMsq, playerLevel))
+            _questFunctions.LevelLockedMainScenario() is var (lockedMsq, playerLevel))
         {
             if (_storyCatchUp?.Enabled == true)
             {
@@ -1252,7 +1254,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
         _movementController.Stop();
         _combatController.Stop(label);
-        _gatheringController.Stop(label);
+        _gatheringController.Stop();
     }
 
     private void CheckNextTasks(string label)
@@ -1535,7 +1537,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
         _movementController.Stop();
         _combatController.Stop("Execute next step");
-        _gatheringController.Stop("Execute next step");
+        _gatheringController.Stop();
 
         try
         {
@@ -1850,4 +1852,25 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
     (
         DateTime StartedAt,
         int PointMenuCounter = 0);
+}
+
+internal sealed class AutomationEventArgs(QuestController.EAutomationType automationType) : EventArgs
+{
+    public QuestController.EAutomationType AutomationType { get; } = automationType;
+}
+
+internal sealed class ProblemEventArgs(EErrorKind kind) : EventArgs
+{
+    public EErrorKind Kind { get; } = kind;
+}
+
+internal sealed class QuestCompletedEventArgs(ElementId questId) : EventArgs
+{
+    public ElementId QuestId { get; } = questId;
+}
+
+internal sealed class StopEventArgs(string kind, string reason) : EventArgs
+{
+    public string Kind { get; } = kind;
+    public string Reason { get; } = reason;
 }

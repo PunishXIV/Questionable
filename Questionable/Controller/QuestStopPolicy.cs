@@ -34,7 +34,7 @@ internal sealed class QuestStopPolicy
         : this(configuration, notifications.NotifyOnFailure, notifications.Notify,
             command => Run(command, commands.ProcessCommand, chatFunctions.ExecuteCommand), chatGui, logger,
             () => pluginInterface.SavePluginConfig(configuration), () => lifestream.IsBusy,
-            () => lifestream.GetVersion() != null)
+            () => lifestream.IsLoaded())
     {
     }
 

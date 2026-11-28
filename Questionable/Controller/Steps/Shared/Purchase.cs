@@ -12,8 +12,7 @@ internal static class Purchase
     internal const int Tomestone = 7;
 
     // Null leaves the purchase to the quest path: special shops that take anything but tomestones.
-    public static int? GetCurrency(QuestStep step, GilShopData gilShopData, TomestoneShopData tomestoneShopData,
-        SealShopData sealShopData)
+    public static int? GetCurrency(QuestStep step, ShopData shopData, TomestoneShopData tomestoneShopData)
     {
         if (step is not { InteractionType: EInteractionType.PurchaseItem, ItemId: { } itemId })
             return null;
@@ -24,21 +23,19 @@ internal static class Purchase
                 ? Tomestone
                 : null;
 
-        if (gilShopData.IsSoldForGil(itemId))
+        if (shopData.IsSoldForGil(itemId))
             return Gil;
-        return sealShopData.IsSoldForSeals(itemId) ? CompanySeals : null;
+        return shopData.IsSoldForSeals(itemId) ? CompanySeals : null;
     }
 
-    public static bool IsHandledByKnightshopper(QuestStep step, GilShopData gilShopData,
-        TomestoneShopData tomestoneShopData, SealShopData sealShopData) =>
-        GetCurrency(step, gilShopData, tomestoneShopData, sealShopData) != null;
+    public static bool IsHandledByKnightshopper(QuestStep step, ShopData shopData, TomestoneShopData tomestoneShopData) =>
+        GetCurrency(step, shopData, tomestoneShopData) != null;
 
-    internal sealed class Factory(GilShopData gilShopData, TomestoneShopData tomestoneShopData,
-        SealShopData sealShopData) : ITaskFactory
+    internal sealed class Factory(ShopData shopData, TomestoneShopData tomestoneShopData) : ITaskFactory
     {
         public IEnumerable<ITask> CreateAllTasks(Quest quest, QuestSequence sequence, QuestStep step)
         {
-            if (GetCurrency(step, gilShopData, tomestoneShopData, sealShopData) is not { } currency)
+            if (GetCurrency(step, shopData, tomestoneShopData) is not { } currency)
                 return [];
 
             return [new BuyTask(step.ItemId!.Value, Math.Max(1, step.ItemCount.GetValueOrDefault(1)), step.ItemQuality,

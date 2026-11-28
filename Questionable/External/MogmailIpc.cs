@@ -1,5 +1,4 @@
 using FFXIVClientStructs.FFXIV.Client.UI.Info;
-using static Questionable.External.IPCUtils;
 namespace Questionable.External;
 
 [RegisterSingleton]
@@ -21,11 +20,10 @@ internal sealed class MogmailIpc : Ipc, IDisposable
     }
 
     public override string InternalName => "Mogmail";
-    public override Version? GetVersion() => IPCSubscriber.Version(InternalName);
-    public override bool IsReady() => IpcInvoke.SafeFunc(() => GetVersion() != null && !_isBusy(), fallback: false);
+    public override bool IsReady() => IpcInvoke.SafeFunc(() => IsLoaded() && !_isBusy(), fallback: false);
 
     public bool IsInstalled =>
-        IPCSubscriber.IsInstalled(InternalName) && IpcInvoke.SafeFunc(() => _isAvailable(), fallback: false);
+        IsPluginLoaded(InternalName) && IpcInvoke.SafeFunc(() => _isAvailable(), fallback: false);
 
     // A claim, read or pop run is in flight; Auto Pop after a claim counts too.
     public bool IsBusy => IpcInvoke.SafeFunc(() => _isBusy(), fallback: false);
@@ -42,12 +40,10 @@ internal sealed class MogmailIpc : Ipc, IDisposable
         }
     }
 
-    // False when Mogmail refused: busy, mailbox closed, or nothing to claim.
     public bool ClaimAndDelete() =>
         IpcInvoke.SafeFunc(() => _claimAndDelete(), fallback: false, _logger, "Could not call Mogmail.ClaimAndDelete");
 
-    // Aborts Mogmail's claim, read and pop runs; true if anything was running.
     public bool Stop() => IpcInvoke.SafeFunc(() => _stop(), fallback: false, _logger, "Could not call Mogmail.Stop");
 
-    public void Dispose() => IPCSubscriber.DisposeAll(_disposalTokens);
+    public void Dispose() => DisposeAll(_disposalTokens);
 }

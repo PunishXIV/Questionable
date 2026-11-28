@@ -1,5 +1,3 @@
-using static Questionable.External.IPCUtils;
-
 namespace Questionable.External;
 
 [RegisterSingleton]
@@ -21,8 +19,7 @@ internal sealed class NavmeshIpc : Ipc, IDisposable
     }
 
     public override string InternalName => "vnavmesh";
-    public override Version? GetVersion() => IPCSubscriber.Version(InternalName);
-    public override bool IsReady() => IpcInvoke.SafeFunc(() => GetVersion() != null && _isNavReady(), fallback: false);
+    public override bool IsReady() => IpcInvoke.SafeFunc(() => IsLoaded() && _isNavReady(), fallback: false);
 
     public bool? GetPathRunning() => ReadOptional(() => _pathIsRunning());
     public bool? GetSimpleMoveInProgress() => ReadOptional(() => _simpleMoveInProgress());
@@ -49,5 +46,5 @@ internal sealed class NavmeshIpc : Ipc, IDisposable
         }
     }
 
-    public void Dispose() => IPCSubscriber.DisposeAll(_disposalTokens);
+    public void Dispose() => DisposeAll(_disposalTokens);
 }

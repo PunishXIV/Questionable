@@ -45,7 +45,7 @@ internal static class MoveTo
                 (Travel.InteractTarget(step) != null || PlaceBoundTerritories.Contains(step.TerritoryId)))
                 tasks.Add(new Travel.Task(step.TerritoryId, null, Travel.InteractTarget(step)));
             if (step is { DataId: not null, StopDistance: not null })
-                tasks.Add(new WaitForNearDataId(step.DataId.Value, step.StopDistance.Value));
+                tasks.Add(new WaitNearTask(step.DataId.Value, step.StopDistance.Value));
             return tasks;
         }
 
@@ -62,7 +62,90 @@ internal static class MoveTo
             yield return Travel.CanTravel(step)
                 ? new Travel.Task(step.TerritoryId, destination, Travel.InteractTarget(step), Travel.StopRange(step), Travel.Follows(step),
                     step is { InteractionType: EInteractionType.WalkTo, Mount: false } ? step.DataId : null)
-                : new MoveTask(step, destination);
+                : new Task(step, destination);
         }
+    }
+
+    internal sealed record Task
+    (
+        uint TerritoryId,
+        Vector3 Destination,
+        float? StopDistance = null,
+        uint? DataId = null,
+        EInteractionType InteractionType = EInteractionType.None) : ITask
+    {
+        public Task(QuestStep step, Vector3 destination)
+            : this(step.TerritoryId,
+                destination,
+                step.CalculateActualStopDistance(),
+                step.DataId,
+                step.InteractionType)
+        {
+        }
+
+        public bool ShouldRedoOnInterrupt() => true;
+
+        public override string ToString() => $"MoveTo({Destination.ToString("G5", CultureInfo.InvariantCulture)})";
+    }
+
+    internal sealed class Executor(MovementController movementController, IObjectTable objectTable)
+        : TaskExecutor<Task>, ITaskExecutor.IStoppable
+    {
+        public void StopNow()
+        {
+            if (movementController.Destination != null)
+                movementController.Stop();
+        }
+
+        protected override bool Start()
+        {
+            try
+            {
+                if (objectTable[0] is { } player &&
+                    Vector3.Distance(player.Position, Task.Destination) <= (Task.StopDistance ?? QuestStep.DefaultStopDistance))
+                    return false;
+
+                movementController.NavigateTo(EMovementType.Quest, Task.DataId, Task.Destination, new()
+                {
+                    StopDistance = Task.StopDistance,
+                });
+                return true;
+            }
+            catch (MovementController.PathfindingException e)
+            {
+                movementController.RecordFailure(e);
+                throw;
+            }
+        }
+
+        public override ETaskResult Update() =>
+            movementController.IsPathRunning ? ETaskResult.StillRunning : ETaskResult.TaskComplete;
+
+        public override bool ShouldInterruptOnDamage() => Task.InteractionType is EInteractionType.Jump;
+    }
+
+    internal sealed record WaitNearTask(uint DataId, float StopDistance) : ITask
+    {
+        public bool ShouldRedoOnInterrupt() => true;
+    }
+
+    internal sealed class WaitNearExecutor
+    (
+        GameFunctions gameFunctions,
+        IObjectTable objectTable) : TaskExecutor<WaitNearTask>
+    {
+        protected override bool Start() => true;
+
+        public override ETaskResult Update()
+        {
+            IGameObject? gameObject = gameFunctions.FindObjectByDataId(Task.DataId);
+            if (gameObject == null ||
+                (gameObject.Position - objectTable[0]!.Position).Length() > Task.StopDistance)
+                throw new TaskException("Couldn't find the target nearby, and the step has no position to walk to.");
+
+            return ETaskResult.TaskComplete;
+        }
+
+        public override bool ShouldInterruptOnDamage() => false;
     }
 }

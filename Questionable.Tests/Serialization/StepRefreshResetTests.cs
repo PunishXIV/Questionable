@@ -1,5 +1,4 @@
 using Newtonsoft.Json.Linq;
-using Questionable;
 using Xunit;
 
 namespace Questionable.Tests.Serialization;

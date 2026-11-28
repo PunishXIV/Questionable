@@ -1,4 +1,3 @@
-using System.Diagnostics.CodeAnalysis;
 using ECommons.ExcelServices;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using Addon = Lumina.Excel.Sheets.Addon;
@@ -189,7 +188,6 @@ internal sealed class PriorityPresets(
             2386, // gubal hard
             2402, // sohm al hard
         ]).FromNumericListOfQuests();
-        // Highest unlock level first.
         List<ElementId> jobUnlocks = ((ushort[])[
             4854,4855, // Pictomancer (80)
             4848,4849, // Viper (80)

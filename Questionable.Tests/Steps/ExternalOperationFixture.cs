@@ -67,15 +67,14 @@ internal sealed class ExternalOperationFixture : IDisposable
             new ArtisanProvider(Artisan, Crafting, Condition, NullLogger<ArtisanProvider>.Instance),
             _dutyProvider,
             new GatherChillProvider(Gather, Gathering),
-            new KnightshopperProvider(Knightshopper, Purchase, GilShop, new(Substitute.For<IDataManager>()),
-                new(Substitute.For<IDataManager>())),
+            new KnightshopperProvider(Knightshopper, Purchase, Shops, new(Substitute.For<IDataManager>())),
             .. extraProviders ?? [],
         ];
         Coordinator = new(Providers, Movement, NullLogger<OperationCoordinator>.Instance);
     }
 
     public IReadOnlyList<IOperationProvider> Providers { get; }
-    public GilShopData GilShop { get; } = new(Substitute.For<IDataManager>());
+    public ShopData Shops { get; } = new(Substitute.For<IDataManager>());
 
     public T Provider<T>() where T : IOperationProvider => Providers.OfType<T>().Single();
 

@@ -1,7 +1,6 @@
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using Lumina.Excel.Sheets;
-using Questionable.Controller.Steps.Shared;
 using Quest = Questionable.Domain.Quest;
 
 namespace Questionable.Controller;

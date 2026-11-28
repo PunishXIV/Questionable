@@ -104,8 +104,7 @@ internal sealed class DailiesPlan(IReadOnlyList<EAlliedSociety> societies,
     internal sealed record Outlook(List<QuestId> RankUps, List<QuestId> Dailies, Dictionary<QuestId, string> Unfinished,
         Dictionary<QuestId, string> NotAccepted, string? StopReason);
 
-    // Mirrors Choose: a blocked unlock or rank-up quest ends the run, and which others come first depends on travel.
-    // Dailies are the planned set; the run picks their order by travel.
+    // Mirrors Choose: a blocked unlock or rank-up quest ends the run; the run orders the rest by travel.
     public Outlook Preview(IReadOnlyList<Entry> entries, int allowances)
     {
         List<Entry> available = [.. entries.Where(x => societies.Contains(x.Society) && (x.Accepted || x.Ready || x.BlockReason != null))];

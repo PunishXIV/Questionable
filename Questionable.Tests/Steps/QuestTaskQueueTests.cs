@@ -3,7 +3,6 @@ using Microsoft.Extensions.Logging.Abstractions;
 using NSubstitute;
 using Questionable.Controller;
 using Questionable.Controller.Steps;
-using Questionable.Controller.Steps.Movement;
 using Questionable.Controller.Steps.Shared;
 using Questionable.Controller.Utils;
 using Questionable.Model.Questing;
@@ -31,7 +30,7 @@ public sealed class QuestTaskQueueTests
     {
         using var context = new SkipTestContext(automatic, stepCount);
         if (hasExecutor)
-            context.Queue.StartTask(new WaitAtEnd.NextStepOrSequenceExecutor(), new WaitAtEnd.NextStepOrSequence());
+            context.Queue.StartTask(new WaitAtEnd.StepOrSequenceExecutor(), new WaitAtEnd.StepOrSequence());
         context.Queue.Enqueue(new WaitAtEnd.NextStep(context.Progress.Quest.Id, context.Progress.Sequence));
 
         context.Controller.Skip(context.Progress.Quest.Id, context.Progress.Sequence);
@@ -45,7 +44,7 @@ public sealed class QuestTaskQueueTests
 
     [Theory]
     [InlineData(false)]
-    public void SkipPreservesAlreadyIdleNormalQuest(bool automatic)
+    public void Skip_KeepsIdleNormalQuest(bool automatic)
     {
         using var context = new SkipTestContext(automatic, 2);
 
@@ -61,10 +60,10 @@ public sealed class QuestTaskQueueTests
     [Theory]
     [InlineData(124, 2)]
     [InlineData(123, 1)]
-    public void SkipRejectsStaleQuestOrSequence(ushort questId, byte sequence)
+    public void Skip_RejectsStaleQuestOrSequence(ushort questId, byte sequence)
     {
         using var context = new SkipTestContext(automatic: true, stepCount: 2);
-        context.Queue.StartTask(new WaitAtEnd.NextStepOrSequenceExecutor(), new WaitAtEnd.NextStepOrSequence());
+        context.Queue.StartTask(new WaitAtEnd.StepOrSequenceExecutor(), new WaitAtEnd.StepOrSequence());
         var originalStepProgress = context.Progress.StepProgress;
 
         context.Controller.Skip(new QuestId(questId), sequence);

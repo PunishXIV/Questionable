@@ -1,4 +1,3 @@
-using static Questionable.External.IPCUtils;
 namespace Questionable.External;
 
 [RegisterSingleton]
@@ -7,8 +6,7 @@ internal sealed class StylistIpc : Ipc, IDisposable
     private const string PluginName = "Stylist";
 
     public override string InternalName => PluginName;
-    public override Version? GetVersion() => IPCSubscriber.Version(InternalName);
-    public override bool IsReady() => IpcInvoke.SafeFunc(() => GetVersion() != null && !_isBusy(), fallback: false);
+    public override bool IsReady() => IpcInvoke.SafeFunc(() => IsLoaded() && !_isBusy(), fallback: false);
     private readonly ILogger<StylistIpc> _logger;
     private readonly EzIPCDisposalToken[] _disposalTokens;
 
@@ -24,7 +22,7 @@ internal sealed class StylistIpc : Ipc, IDisposable
 
     private bool _loggedIpcError;
 
-    public static bool IsInstalled => IPCSubscriber.IsInstalled(PluginName);
+    public static bool IsInstalled => IsPluginLoaded(PluginName);
 
     public bool WarnedMissing { get; set; }
 
@@ -49,5 +47,5 @@ internal sealed class StylistIpc : Ipc, IDisposable
         }
     }
 
-    public void Dispose() => IPCSubscriber.DisposeAll(_disposalTokens);
+    public void Dispose() => DisposeAll(_disposalTokens);
 }

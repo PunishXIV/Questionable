@@ -35,7 +35,7 @@ internal sealed class QuestFunctions
             if (!prereqCache.ContainsKey(qInfo.QuestId.Value))
             {
                 prereqCache[qInfo.QuestId.Value] = [];
-                PopulatePrereqCache(qInfo.QuestId.Value, qInfo, 0); // full depth for subtree
+                PopulatePrereqCache(qInfo.QuestId.Value, qInfo, 0);
             }
 
             if (qInfo is QuestInfo qstInfo)
@@ -140,7 +140,7 @@ internal sealed class QuestFunctions
         if (msqQuest.CurrentQuest != null && !IsQuestAccepted(msqQuest.CurrentQuest))
         {
             if (allowNewMsq)
-                return !skipPriority && GetClassQuestBeforeMsq(msqQuest.CurrentQuest) is { } classQuest
+                return !skipPriority && GetClassQuestFirst(msqQuest.CurrentQuest) is { } classQuest
                     ? new(classQuest, state.GetQuestSequence(classQuest.Value), msqQuest.State)
                     : msqQuest;
 
@@ -265,7 +265,7 @@ internal sealed class QuestFunctions
         return (new(currentQuest, state.GetQuestSequence(currentQuest.Value), MainScenarioQuestState.Available), $"sq: {currentQuest}");
     }
 
-    public (IQuestInfo Quest, short PlayerLevel)? GetLevelLockedMainScenarioQuest()
+    public (IQuestInfo Quest, short PlayerLevel)? LevelLockedMainScenario()
     {
         (QuestReference source, string? _) = ReadMainScenarioQuest(out bool newGamePlus);
         if (newGamePlus || source.State != MainScenarioQuestState.Available ||
@@ -539,7 +539,7 @@ internal sealed class QuestFunctions
 
     private (ElementId Msq, ElementId Quest)? _classQuestFirst;
 
-    private ElementId? GetClassQuestBeforeMsq(ElementId msq)
+    private ElementId? GetClassQuestFirst(ElementId msq)
     {
         if (_classQuestFirst is { } kept && kept.Msq == msq &&
             (IsQuestAccepted(kept.Quest) || NextPriorityQuests.Any(x => x.QuestId == kept.Quest && x.IsAvailable)))
@@ -1091,4 +1091,19 @@ internal sealed class QuestFunctions
     public EGrandCompanyRank GetGrandCompanyRank() => (EGrandCompanyRank)state.GrandCompanyRank;
 
     public bool IsMainScenarioComplete() => IsQuestComplete(catalog.LastMainScenarioQuestId);
+}
+
+public class TeleportLockedException : Exception
+{
+    public TeleportLockedException()
+    {
+    }
+
+    public TeleportLockedException(string message, Exception innerException) : base(message, innerException)
+    {
+    }
+
+    public TeleportLockedException(string message) : base(message)
+    {
+    }
 }

@@ -44,7 +44,7 @@ public sealed class QuestFunctionsTests
     }
 
     [Fact]
-    public void AnyOnePreviousQuestIsEnough()
+    public void AnyOnePreviousQuest_IsEnough()
     {
         _catalog.Add(TestQuestInfo.Create(1, "A"));
         _catalog.Add(TestQuestInfo.Create(2, "B"));
@@ -69,7 +69,7 @@ public sealed class QuestFunctionsTests
     }
 
     [Fact]
-    public void ExtraCompletedQuestUnlocksItsFollowUp()
+    public void ExtraCompletedQuest_UnlocksFollowUp()
     {
         _catalog.Add(TestQuestInfo.Create(1, "A"));
         _catalog.Add(TestQuestInfo.Create(2, previous: [new(new QuestId(1))]));
@@ -251,7 +251,7 @@ public sealed class QuestFunctionsTests
     [Theory]
     [InlineData(88, false)]
     [InlineData(89, true)]
-    public void MainScenarioQuestWaitsForItsLevel(int playerLevel, bool available)
+    public void MainScenarioQuest_WaitsForLevel(int playerLevel, bool available)
     {
         GuideShows(4449, level: 89);
         _state.CurrentLevel = (short)playerLevel;
@@ -264,7 +264,7 @@ public sealed class QuestFunctionsTests
         if (!available)
             Assert.Equal("Low level", reason);
         ushort? lockedLevel = available ? null : (ushort)89;
-        Assert.Equal(lockedLevel, _functions.GetLevelLockedMainScenarioQuest()?.Quest.Level);
+        Assert.Equal(lockedLevel, _functions.LevelLockedMainScenario()?.Quest.Level);
     }
 
     [Fact]

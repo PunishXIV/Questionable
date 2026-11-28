@@ -1,16 +1,14 @@
 using System.Collections.Immutable;
 using Dalamud.Plugin.Ipc.Exceptions;
-using static Questionable.External.IPCUtils;
 namespace Questionable.External;
 
 [RegisterSingleton]
 internal sealed class PandorasBoxIpc : Ipc, IDisposable
 {
     public override string InternalName => "PandorasBox";
-    public override Version? GetVersion() => IPCSubscriber.Version(InternalName);
     public override bool IsReady() => IpcInvoke.SafeFunc(() =>
         {
-            return GetVersion() != null && _getFeatureEnabled(ConflictingFeatures.First()) != null;
+            return IsLoaded() && _getFeatureEnabled(ConflictingFeatures.First()) != null;
         }, fallback: false);
 
     private static readonly ImmutableHashSet<string> ConflictingFeatures = new HashSet<string>
@@ -115,10 +113,10 @@ internal sealed class PandorasBoxIpc : Ipc, IDisposable
                 _logger.LogWarning("Could not restore Pandora's Box features on unload: {Features}",
                     string.Join(", ", _suppression.TurnedOff));
         }, _logger);
-        IPCSubscriber.DisposeAll(_disposalTokens);
+        DisposeAll(_disposalTokens);
     }
 
-    private bool IsInstalled => IPCSubscriber.IsInstalled(InternalName);
+    private bool IsInstalled => IsPluginLoaded(InternalName);
 
     private void OnUpdate(IFramework framework)
     {

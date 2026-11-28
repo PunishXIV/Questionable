@@ -10,12 +10,18 @@ namespace Questionable.Controller.Steps.Shared;
 
 internal static class Craft
 {
-    internal sealed class Factory : ITaskFactory
+    internal sealed class Factory(IDataManager dataManager, ILogger<Factory> logger) : ITaskFactory
     {
         public IEnumerable<ITask> CreateAllTasks(Quest quest, QuestSequence sequence, QuestStep step)
         {
             if (step.InteractionType != EInteractionType.Craft)
                 return [];
+
+            if (Needs(dataManager, sequence.Steps.SkipWhile(x => x != step)) is { } crafts && PartDone(crafts))
+            {
+                logger.LogInformation("Not crafting {ItemId}: the crafts after it don't need more", step.ItemId);
+                return [];
+            }
 
             return
             [
@@ -24,6 +30,65 @@ internal static class Craft
                 new Task(quest, sequence.Sequence, step)
             ];
         }
+    }
+
+    internal sealed record Need(uint ItemId, int Count, int Owned, int Yield, (uint ItemId, int Amount)[] Ingredients);
+
+    // Null when a craft has no item or recipe; then every step runs as the path says.
+    internal static List<Need>? Needs(IDataManager dataManager, IEnumerable<QuestStep> steps)
+    {
+        List<Need> crafts = [];
+        foreach (QuestStep craft in steps.Where(x => x.InteractionType == EInteractionType.Craft))
+        {
+            if (craft is not { ItemId: { } itemId, ItemCount: { } count } ||
+                dataManager.GetExcelSheet<RecipeLookup>().GetRowOrDefault(itemId) is not { } lookup ||
+                FirstRecipe(lookup) is not { } recipe)
+                return null;
+
+            crafts.Add(new(itemId, count, Owned(itemId), recipe.AmountResult,
+                [.. Enumerable.Range(0, 6).Select(i => (recipe.Ingredient[i].RowId, (int)recipe.AmountIngredient[i]))]));
+        }
+
+        return crafts.Count == 0 ? null : crafts;
+    }
+
+    // A part a later craft uses is only needed as far as that craft still needs it, so a finished item needs nothing.
+    internal static Dictionary<uint, int> Demand(IReadOnlyList<Need> crafts)
+    {
+        Dictionary<uint, int> needed = [];
+        for (int i = crafts.Count - 1; i >= 0; i--)
+        {
+            Need craft = crafts[i];
+            int wanted = needed.TryGetValue(craft.ItemId, out int later) ? Math.Min(craft.Count, later) : craft.Count;
+            int missing = wanted - craft.Owned;
+            if (missing <= 0)
+                continue;
+
+            int perCraft = Math.Max(1, craft.Yield);
+            int runs = (missing + perCraft - 1) / perCraft;
+            foreach (var (itemId, amount) in craft.Ingredients.Where(x => x.ItemId != 0 && x.Amount > 0))
+                needed[itemId] = needed.GetValueOrDefault(itemId) + runs * amount;
+        }
+
+        return needed;
+    }
+
+    internal static bool PartDone(IReadOnlyList<Need> crafts) =>
+        Demand([.. crafts.Skip(1)]).TryGetValue(crafts[0].ItemId, out int later) && later <= crafts[0].Owned;
+
+    private static Recipe? FirstRecipe(RecipeLookup lookup) =>
+        ((RowRef<Recipe>[])[lookup.CRP, lookup.BSM, lookup.ARM, lookup.GSM, lookup.LTW, lookup.WVR, lookup.ALC, lookup.CUL])
+        .Where(x => x.RowId != 0)
+        .Select(x => x.ValueNullable)
+        .FirstOrDefault(x => x != null);
+
+    private static unsafe int Owned(uint itemId)
+    {
+        InventoryManager* inventory = InventoryManager.Instance();
+        return inventory == null
+            ? 0
+            : inventory->GetInventoryItemCount(itemId, checkEquipped: false) +
+              inventory->GetInventoryItemCount(itemId, isHq: true, checkEquipped: false);
     }
 
     internal sealed record WaitTask : ITask

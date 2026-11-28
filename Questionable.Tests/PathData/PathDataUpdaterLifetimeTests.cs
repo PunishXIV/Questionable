@@ -14,7 +14,7 @@ namespace Questionable.Tests.PathData;
 public sealed class PathDataUpdaterLifetimeTests
 {
     [Fact]
-    public async Task SuccessfulUpdateInstallsSavesAndReloads()
+    public async Task SuccessfulUpdate_InstallsSavesReloads()
     {
         await using var context = new Context((request, _) => Task.FromResult(Response(request)));
         context.Updater.CheckForUpdatesManually();
@@ -99,7 +99,7 @@ public sealed class PathDataUpdaterLifetimeTests
     }
 
     [Fact]
-    public async Task ConcurrentRequestsShareOneUpdate()
+    public async Task ConcurrentRequests_ShareOneUpdate()
     {
         var started = Signal();
         var release = Signal();

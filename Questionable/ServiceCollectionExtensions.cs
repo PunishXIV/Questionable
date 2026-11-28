@@ -89,9 +89,9 @@ internal static class ServiceCollectionExtensions
         serviceCollection.AddTaskFactoryAndExecutor<Gather.Task, Gather.Factory, Gather.Executor>();
         serviceCollection
             .AddTaskFactoryAndExecutor<WaitAtStart.WaitDelay, WaitAtStart.Factory, WaitAtStart.WaitDelayExecutor>();
-        serviceCollection.AddTaskFactoryAndExecutor<MoveTask, MoveTo.Factory, MoveExecutor>();
+        serviceCollection.AddTaskFactoryAndExecutor<MoveTo.Task, MoveTo.Factory, MoveTo.Executor>();
         serviceCollection.AddTaskExecutor<Travel.Task, Travel.Executor>();
-        serviceCollection.AddTaskExecutor<WaitForNearDataId, WaitForNearDataIdExecutor>();
+        serviceCollection.AddTaskExecutor<MoveTo.WaitNearTask, MoveTo.WaitNearExecutor>();
         serviceCollection
             .AddTaskFactoryAndExecutor<SendNotification.Task, SendNotification.Factory, SendNotification.Executor>();
 
@@ -106,7 +106,7 @@ internal static class ServiceCollectionExtensions
             .AddTaskFactoryAndExecutor<AetheryteFreeOrFavored.Register, AetheryteFreeOrFavored.Factory,
                 AetheryteFreeOrFavored.RegisterExecutor>();
         serviceCollection.AddTaskFactoryAndExecutor<Combat.Task, Combat.Factory, Combat.Executor>();
-        serviceCollection.AddTaskExecutor<Combat.CheckAfterInterruption, Combat.CheckAfterInterruptionExecutor>();
+        serviceCollection.AddTaskExecutor<Combat.Recheck, Combat.RecheckExecutor>();
         serviceCollection
             .AddTaskFactoryAndExecutor<Duty.OpenDutyFinderTask, Duty.Factory, Duty.OpenDutyFinderExecutor>();
         serviceCollection.AddTaskExecutor<Duty.StartAutoDutyTask, Duty.StartAutoDutyExecutor>();
@@ -160,7 +160,7 @@ internal static class ServiceCollectionExtensions
         serviceCollection.AddTaskExecutor<WaitCondition.Task, WaitCondition.Executor>();
         serviceCollection.AddTaskFactory<WaitAtEnd.Factory>();
         serviceCollection.AddTaskExecutor<WaitAtEnd.WaitDelay, WaitAtEnd.WaitDelayExecutor>();
-        serviceCollection.AddTaskExecutor<WaitAtEnd.NextStepOrSequence, WaitAtEnd.NextStepOrSequenceExecutor>();
+        serviceCollection.AddTaskExecutor<WaitAtEnd.StepOrSequence, WaitAtEnd.StepOrSequenceExecutor>();
         serviceCollection.AddTaskExecutor<WaitAtEnd.CompletionFlags, WaitAtEnd.CompletionFlagsExecutor>();
         serviceCollection.AddTaskExecutor<WaitAtEnd.ObjectAtPosition, WaitAtEnd.ObjectAtPositionExecutor>();
         serviceCollection.AddTaskExecutor<WaitAtEnd.QuestAccepted, WaitAtEnd.QuestAcceptedExecutor>();

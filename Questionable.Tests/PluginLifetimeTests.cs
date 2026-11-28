@@ -122,9 +122,4 @@ public sealed class PluginLifetimeTests
             events.Add("dispose-async");
         }
     }
-
-    private sealed class ThrowingService(Action dispose) : IDisposable
-    {
-        public void Dispose() => dispose();
-    }
 }

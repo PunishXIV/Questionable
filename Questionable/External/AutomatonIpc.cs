@@ -1,16 +1,14 @@
 using Dalamud.Plugin.Ipc.Exceptions;
-using static Questionable.External.IPCUtils;
 namespace Questionable.External;
 
 [RegisterSingleton]
 internal sealed class AutomatonIpc : Ipc, IDisposable
 {
     public override string InternalName => "Automaton";
-    public override Version? GetVersion() => IPCSubscriber.Version(InternalName);
     public override bool IsReady() => IpcInvoke.SafeFunc(() =>
         {
             var _ = _isTweakEnabled(AutoSnipeTweak);
-            return GetVersion() != null;
+            return IsLoaded();
         }, fallback: false);
     private const string AutoSnipeTweak = "AutoSnipeQuests";
 
@@ -70,5 +68,5 @@ internal sealed class AutomatonIpc : Ipc, IDisposable
         }
     }
 
-    public void Dispose() => IPCSubscriber.DisposeAll(_disposalTokens);
+    public void Dispose() => DisposeAll(_disposalTokens);
 }

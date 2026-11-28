@@ -6,7 +6,6 @@ using Microsoft.Extensions.DependencyInjection;
 using Questionable.Controller.CombatModules;
 using Questionable.Controller.Operations;
 using Questionable.Controller.Steps;
-using Questionable.Controller.Steps.Interactions;
 using Questionable.Controller.Steps.Shared;
 using Questionable.External;
 using Questionable.Tests.TestData;
@@ -94,7 +93,7 @@ public sealed class OperationCoordinatorTests
 
         Assert.True(fixture.Coordinator.CanUpdateTask(executor));
         Assert.False(fixture.Coordinator.CanUpdateTask(null));
-        Assert.False(fixture.Coordinator.CanUpdateTask(new WaitAtEnd.NextStepOrSequenceExecutor()));
+        Assert.False(fixture.Coordinator.CanUpdateTask(new WaitAtEnd.StepOrSequenceExecutor()));
         fixture.Crafting.Abandon();
         fixture.Purchase.Abandon();
         fixture.Gathering.Abandon();
@@ -103,7 +102,7 @@ public sealed class OperationCoordinatorTests
     }
 
     [Fact]
-    public void EveryProviderIsRegistered()
+    public void EveryProvider_IsRegistered()
     {
         IServiceCollection services = new ServiceCollection().AddQuestionable();
         using var fixture = new ExternalOperationFixture();
@@ -141,7 +140,7 @@ public sealed class OperationCoordinatorTests
     }
 
     [Fact]
-    public void MovementSeesMovingWorkButNotCrafting()
+    public void Movement_SeesMovingWorkNotCrafting()
     {
         using var fixture = new ExternalOperationFixture();
         fixture.Crafting.BeginRequest();

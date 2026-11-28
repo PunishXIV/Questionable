@@ -42,7 +42,7 @@ internal static class WaitAtEnd
                 case EInteractionType.WaitForManualProgress:
                 case EInteractionType.Instruction:
                 case EInteractionType.Snipe:
-                    return [new NextStepOrSequence()];
+                    return [new StepOrSequence()];
 
                 case EInteractionType.Duty when !autoDuty.CanRunDuty(step.DutyOptions):
                 case EInteractionType.SinglePlayerDuty when !bossModIpc.CanRunQuestBattle(quest.Id, step.SinglePlayerDutyOptions):
@@ -157,12 +157,12 @@ internal static class WaitAtEnd
         public override bool ShouldInterruptOnDamage() => Task.InterruptOnDamage;
     }
 
-    internal sealed class NextStepOrSequence : ITask
+    internal sealed class StepOrSequence : ITask
     {
         public override string ToString() => "Wait(next step or sequence)";
     }
 
-    internal sealed class NextStepOrSequenceExecutor : TaskExecutor<NextStepOrSequence>
+    internal sealed class StepOrSequenceExecutor : TaskExecutor<StepOrSequence>
     {
         protected override bool Start() => true;
 

@@ -24,7 +24,7 @@ public sealed class YesAlreadyIpcTests
     [Theory]
     [InlineData(true)]
     [InlineData(false)]
-    public void DisabledByUserIsNeverTurnedOn(bool hasActiveQuest)
+    public void DisabledByUser_IsNeverTurnedOn(bool hasActiveQuest)
     {
         var (set, owned) = YesAlreadyIpc.DecideToggle(hasActiveQuest, isEnabled: false, disabledByQuestionable: false);
         Assert.Null(set);

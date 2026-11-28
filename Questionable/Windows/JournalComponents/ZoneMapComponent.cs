@@ -1,4 +1,3 @@
-using Dalamud.Interface.Textures;
 using Dalamud.Interface.Utility;
 using Lumina.Excel.Sheets;
 using Quest = Questionable.Domain.Quest;
@@ -89,7 +88,6 @@ internal sealed class ZoneMapComponent(
         ImDrawListPtr drawList = ImGui.GetWindowDrawList();
         foreach ((QuestInfo quest, Vector2 position) in zone.Quests)
         {
-            // World to 0..1 across the 2048-unit map texture.
             Vector2 normalized = new(
                 ((position.X + zone.Map.OffsetX) * scale + 1024f) / 2048f,
                 ((position.Y + zone.Map.OffsetY) * scale + 1024f) / 2048f);
