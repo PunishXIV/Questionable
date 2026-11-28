@@ -1,7 +1,6 @@
 ﻿using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using Lumina.Excel.Sheets;
-using Lumina.Text.ReadOnly;
 using Sheets = Lumina.Excel.Sheets;
 namespace Questionable.Windows.Utils;
 
@@ -9,6 +8,7 @@ namespace Questionable.Windows.Utils;
 internal unsafe sealed class RedoUtil
 {
     internal readonly Dictionary<Sheets.QuestRedoChapterUI, RedoCache> Chapters = [];
+    private readonly Dictionary<ushort, RedoIndex> _byQuest = [];
     private readonly GameGuiAdapter _gameGui;
     private readonly QuestFunctions _questFunctions;
     private readonly QuestRegistry _questRegistry;
@@ -74,24 +74,20 @@ internal unsafe sealed class RedoUtil
             Chapters[chapter] = cache;
         }
 
+        // The journal asks for every drawn row each frame; first chapter and first position win, as a scan would.
+        foreach (RedoCache cache in Chapters.Values)
+        {
+            for (int i = 0; i < cache.Quests.Count; i++)
+                _byQuest.TryAdd((ushort)cache.Quests[i].RowId,
+                    new(cache.Chapter, cache.Chapter.ChapterName.ByteLength == 0 ? -1 : i));
+        }
+
         watch.Stop();
         return watch;
     }
 
-    public RedoIndex GetChapter(ushort questId)
-    {
-        ReadOnlySeString name = (ReadOnlySeString)"";
-        int index = -1;
-        (QuestRedoChapterUI chapter, RedoCache cache) = Chapters.FirstOrDefault(entry => entry.Value.Quests.Any(q => (ushort)q.RowId == questId));
-        if (cache != null)
-        {
-            name = cache.Chapter.ChapterName;
-            index = cache.Quests.FindIndex(q => (ushort)q.RowId == questId);
-            if (name.ByteLength == 0 || index == -1)
-                return new(cache.Chapter, -1);
-        }
-        return new(chapter, index);
-    }
+    public RedoIndex GetChapter(ushort questId) =>
+        _byQuest.TryGetValue(questId, out RedoIndex? found) ? found : new(default(QuestRedoChapterUI), -1);
 
     // While NG+ is active this sends 0, which turns it off; callers then send the chapter again.
     internal void SendCommand(QuestRedoChapterUI? questRedoChapter = null)

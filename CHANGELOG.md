@@ -5,3 +5,4 @@
 - Bug fix: The path editor no longer loses unsaved changes when a quest is opened from the validation window, and 'Save first' stays on the quest if saving fails -Kage
 - Change: 'Replace' on the Priority Quests tab needs CTRL held, and a job quests list you added to no longer resets when you change jobs -Kage
 - Change: The item blacklist search no longer slows the game while you type -Kage
+- Change: The quest journal is faster, especially with a search open -Kage

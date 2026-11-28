@@ -8,6 +8,7 @@ internal sealed class QuestValidator
     private readonly IReadOnlyList<IQuestValidator> _validators;
 
     private List<ValidationIssue> _issues = [];
+    private ILookup<ElementId?, ValidationIssue> _byQuest = Array.Empty<ValidationIssue>().ToLookup(x => x.ElementId);
 
     public QuestValidator(IEnumerable<IQuestValidator> validators, ILogger<QuestValidator> logger)
     {
@@ -30,7 +31,8 @@ internal sealed class QuestValidator
     {
         foreach (IQuestValidator validator in _validators)
             validator.Reset();
-        _issues.Clear();
+        _issues = [];
+        _byQuest = _issues.ToLookup(x => x.ElementId);
     }
 
     public void Validate(IEnumerable<Quest> quests)
@@ -57,6 +59,7 @@ internal sealed class QuestValidator
             try
             {
                 _issues = [];
+                _byQuest = _issues.ToLookup(x => x.ElementId);
 
                 List<ValidationIssue> issues = [];
                 foreach (Quest quest in quests)
@@ -89,6 +92,7 @@ internal sealed class QuestValidator
                     .ThenBy(x => x.Step)
                     .ThenBy(x => x.Description)
                     .ToList();
+                _byQuest = _issues.ToLookup(x => x.ElementId);
             }
             catch (Exception e)
             {
@@ -109,5 +113,5 @@ internal sealed class QuestValidator
         }
     }
 
-    public List<ValidationIssue> GetIssues(ElementId elementId) => _issues.Where(x => x.ElementId == elementId).ToList();
+    public List<ValidationIssue> GetIssues(ElementId elementId) => [.. _byQuest[elementId]];
 }

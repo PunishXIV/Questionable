@@ -124,10 +124,13 @@ async function findAdmin(request: Request, env: Env): Promise<Admin | null> {
 
 export async function prune(env: Env, now: number): Promise<void> {
   const replacedBefore = now - REPLACED_PATH_DAYS * DAY_MS;
+  // Separate batches: a batch is one transaction, so a slow later step would undo the retention deletes.
   await env.DB.batch([
     env.DB.prepare("DELETE FROM reports WHERE created_at < ?").bind(now - RETENTION_DAYS * DAY_MS),
     env.DB.prepare("DELETE FROM report_events WHERE created_at < ?").bind(now - RETENTION_DAYS * DAY_MS),
     env.DB.prepare("DELETE FROM verifications WHERE verified_at < ?").bind(now - RETENTION_DAYS * DAY_MS),
+  ]);
+  await env.DB.batch([
     // reports goes last: the other two read it to see whether a replaced path is still in use.
     ...["report_events", "verifications", "reports"].map(table => env.DB.prepare(`
       DELETE FROM ${table} WHERE EXISTS (
@@ -140,6 +143,8 @@ export async function prune(env: Env, now: number): Promise<void> {
           WHERE recent.quest_id = ${table}.quest_id AND recent.path_hash = ${table}.path_hash
             AND recent.created_at >= ?1)`)
       .bind(replacedBefore)),
+  ]);
+  await env.DB.batch([
     env.DB.prepare(`DELETE FROM paths
       WHERE NOT EXISTS (SELECT 1 FROM reports WHERE reports.quest_id = paths.quest_id AND reports.path_hash = paths.path_hash)
         AND NOT EXISTS (SELECT 1 FROM report_events WHERE report_events.quest_id = paths.quest_id AND report_events.path_hash = paths.path_hash)
