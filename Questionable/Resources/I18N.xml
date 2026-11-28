@@ -9772,4 +9772,14 @@ Right click: Copy without .json</Value>
     <Key>Report this quest's path</Key>
     <Value lang="en">Report this quest's path</Value>
   </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/PathData/PathDataUpdater.cs -->
+    <Key>Update check failed; trying again in 10 minutes</Key>
+    <Value lang="en">Update check failed; trying again in 10 minutes</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
+    <Key>Hold CTRL to replace the list with this saved list.</Key>
+    <Value lang="en">Hold CTRL to replace the list with this saved list.</Value>
+  </Entry>
 </I18N>

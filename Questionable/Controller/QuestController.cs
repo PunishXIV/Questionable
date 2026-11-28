@@ -627,6 +627,12 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
                 ExecuteNextStep();
                 return true;
             case StuckWatch.EResult.Stop:
+                if (task != null && TryFailOptionalGroup(new TaskException("No progress after retries"), task))
+                {
+                    _stuckWatch.Reset();
+                    return true;
+                }
+
                 bool traveling = _taskQueue.CurrentTaskExecutor is Steps.Movement.Travel.Executor;
                 _stopPolicy.ReportStuckLimit(current.Quest, maxTries, traveling);
                 // A route that never moves is MappingTheRealm's problem, not the path's.

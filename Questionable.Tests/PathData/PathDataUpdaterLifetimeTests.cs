@@ -69,6 +69,29 @@ public sealed class PathDataUpdaterLifetimeTests
     }
 
     [Fact]
+    public async Task OfflineWithoutBundle_KeepsTrying()
+    {
+        int requests = 0;
+        var waitingLonger = Signal();
+        await using var context = new Context((_, _) =>
+        {
+            Interlocked.Increment(ref requests);
+            throw new HttpRequestException("offline");
+        }, delay: (duration, token) =>
+        {
+            if (duration < TimeSpan.FromMinutes(10))
+                return Task.CompletedTask;
+            waitingLonger.TrySetResult();
+            return Task.Delay(Timeout.Infinite, token);
+        });
+        context.Config.PathData.InstalledDataVersion = 0;
+        context.Updater.CheckForUpdatesManually();
+        await waitingLonger.Task.WaitAsync(TimeSpan.FromSeconds(5));
+
+        Assert.Equal(10, requests);
+    }
+
+    [Fact]
     public async Task QueuedReload_SkippedAfterDispose()
     {
         var queued = new TaskCompletionSource<Action>(TaskCreationOptions.RunContinuationsAsynchronously);

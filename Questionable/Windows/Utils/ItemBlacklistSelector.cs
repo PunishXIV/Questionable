@@ -6,8 +6,32 @@ internal sealed class ItemBlacklistSelector(IDataManager dataManager)
 {
     private const int MaxResults = 50;
     private string _searchString = string.Empty;
+    private string? _matchedFor;
+    private int _matchedBlacklistCount;
+    private List<(uint Id, string Name)> _matches = [];
 
     public Action<uint>? OnSelect { private get; set; }
+
+    private void FindMatches(IReadOnlySet<uint> blacklist)
+    {
+        _matchedFor = _searchString;
+        _matchedBlacklistCount = blacklist.Count;
+        _matches = [];
+        foreach (Item item in dataManager.GetExcelSheet<Item>())
+        {
+            if (item.RowId == 0 || blacklist.Contains(item.RowId))
+                continue;
+
+            string name = item.Name.ToString(null, CultureInfo.CurrentCulture);
+            if (!name.Contains(_searchString, StringComparison.CurrentCultureIgnoreCase) &&
+                !item.RowId.ToString(CultureInfo.InvariantCulture).Contains(_searchString, StringComparison.Ordinal))
+                continue;
+
+            _matches.Add((item.RowId, name));
+            if (_matches.Count >= MaxResults)
+                return;
+        }
+    }
 
     public void DrawSelection(IReadOnlySet<uint> blacklist)
     {
@@ -45,19 +69,14 @@ internal sealed class ItemBlacklistSelector(IDataManager dataManager)
                 }
             }
 
-            foreach (Item item in dataManager.GetExcelSheet<Item>())
+            if (_matchedFor != _searchString || _matchedBlacklistCount != blacklist.Count)
+                FindMatches(blacklist);
+
+            foreach ((uint id, string name) in _matches)
             {
-                if (item.RowId == 0 || blacklist.Contains(item.RowId))
-                    continue;
-
-                string name = item.Name.ToString(null, CultureInfo.CurrentCulture);
-                if (!name.Contains(_searchString, StringComparison.CurrentCultureIgnoreCase) &&
-                    !item.RowId.ToString(CultureInfo.InvariantCulture).Contains(_searchString, StringComparison.Ordinal))
-                    continue;
-
-                if (ImGui.Selectable($"{name} ({item.RowId})") || addFirst)
+                if (ImGui.Selectable($"{name} ({id})") || addFirst)
                 {
-                    OnSelect(item.RowId);
+                    OnSelect(id);
                     if (addFirst)
                     {
                         ImGui.CloseCurrentPopup();

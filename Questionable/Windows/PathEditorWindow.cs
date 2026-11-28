@@ -36,21 +36,25 @@ internal sealed class PathEditorWindow : LWindow
             MinimumSize = new Vector2(640, 360)
         };
 
-        _questSelector.OnSelect = quest =>
-        {
-            if (_session.Dirty && _session.QuestId != null && _session.QuestId != quest.Id)
-                _pendingQuestId = quest.Id;
-            else
-                _session.Load(quest.Id);
-        };
+        _questSelector.OnSelect = quest => Request(quest.Id);
     }
 
     public void Open(ElementId questId)
     {
-        if (_session.QuestId != questId)
-            _session.Load(questId);
+        Request(questId);
         IsOpenAndUncollapsed = true;
         BringToFront();
+    }
+
+    private void Request(ElementId questId)
+    {
+        if (_session.QuestId == questId)
+            return;
+
+        if (_session.Dirty && _session.QuestId != null)
+            _pendingQuestId = questId;
+        else
+            _session.Load(questId);
     }
 
     public override void DrawContent()
@@ -135,9 +139,8 @@ internal sealed class PathEditorWindow : LWindow
 
         ImGui.TextColored(QstTheme.Accent, _L("You have unsaved changes."));
         ImGui.SameLine();
-        if (ImGui.SmallButton(_L("Save first")))
+        if (ImGui.SmallButton(_L("Save first")) && Save())
         {
-            Save();
             _session.Load(pendingQuestId);
             _pendingQuestId = null;
         }
@@ -265,10 +268,10 @@ internal sealed class PathEditorWindow : LWindow
         }
     }
 
-    private void Save()
+    private bool Save()
     {
         if (_session.Info == null || _session.WorkingRoot == null || _session.QuestId is not { } questId)
-            return;
+            return false;
 
         (bool success, string message) = QuestRegistry.SaveUserPath(_session.Info, _session.WorkingRoot);
         if (success)
@@ -280,5 +283,7 @@ internal sealed class PathEditorWindow : LWindow
         }
         else
             _chatGui.PrintError(message, CommandHandler.MessageTag, CommandHandler.TagColor);
+
+        return success;
     }
 }

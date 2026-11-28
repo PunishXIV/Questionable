@@ -21,6 +21,8 @@ internal sealed class QuestValidator
     public IReadOnlyList<ValidationIssue> Issues => _issues;
     private CachedValue<int> _errorCount = new(ttlSeconds: 1);
     public volatile bool Running;
+    private readonly Lock _lock = new();
+    private IEnumerable<Quest>? _pending;
     public int IssueCount => _issues.Count;
     public int ErrorCount => _errorCount.Get(() => _issues.Count(x => x.Severity == EIssueSeverity.Error));
 
@@ -33,13 +35,27 @@ internal sealed class QuestValidator
 
     public void Validate(IEnumerable<Quest> quests)
     {
-        Task.Factory.StartNew(() =>
+        lock (_lock)
+        {
+            // A reload during a run would otherwise keep the old issues.
+            if (Running)
+            {
+                _pending = quests;
+                return;
+            }
+
+            Running = true;
+        }
+
+        Task.Factory.StartNew(() => Run(quests), CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
+    }
+
+    private void Run(IEnumerable<Quest> quests)
+    {
+        while (true)
         {
             try
             {
-                if (Running)
-                    return;
-                Running = true;
                 _issues = [];
 
                 List<ValidationIssue> issues = [];
@@ -78,8 +94,19 @@ internal sealed class QuestValidator
             {
                 _logger.LogError(e, "Unable to validate quests");
             }
-            Running = false;
-        }, CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
+
+            lock (_lock)
+            {
+                if (_pending is not { } next)
+                {
+                    Running = false;
+                    return;
+                }
+
+                quests = next;
+                _pending = null;
+            }
+        }
     }
 
     public List<ValidationIssue> GetIssues(ElementId elementId) => _issues.Where(x => x.ElementId == elementId).ToList();

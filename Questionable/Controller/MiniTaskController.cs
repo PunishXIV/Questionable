@@ -234,7 +234,7 @@ internal abstract class MiniTaskController<T> : IDisposable
         }
     }
 
-    private bool TryFailOptionalGroup(Exception e, ITask task)
+    protected bool TryFailOptionalGroup(Exception e, ITask task)
     {
         if (_taskQueue.RemainingTasks.OfType<IOptionalGroupEnd>().FirstOrDefault() is not { } groupEnd)
             return false;

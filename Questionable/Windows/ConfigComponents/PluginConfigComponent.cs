@@ -1,4 +1,5 @@
 using Dalamud.Interface.Utility;
+using System.Collections.Concurrent;
 using System.Collections.ObjectModel;
 using System.Reflection;
 using Dalamud.Utility;
@@ -39,8 +40,8 @@ internal sealed class PluginConfigComponent
     private readonly IChatGui _chatGui = chatGui;
     private readonly IFramework _framework = framework;
     private readonly ILogger<PluginConfigComponent> _logger = logger;
-    private readonly HashSet<string> _installingPlugins = [];
-    private readonly HashSet<string> _enablingOptions = [];
+    private readonly ConcurrentDictionary<string, byte> _installingPlugins = new();
+    private readonly ConcurrentDictionary<string, byte> _enablingOptions = new();
 
     private static readonly ReadOnlyDictionary<ECombatModule, PluginInfo> CombatPlugins =
         new Dictionary<ECombatModule, PluginInfo>
@@ -376,7 +377,7 @@ internal sealed class PluginConfigComponent
             bool sameLine = false;
             if (!allDetailsOk && CanEnableOptions(plugin))
             {
-                bool enabling = _enablingOptions.Contains(plugin.InternalName);
+                bool enabling = _enablingOptions.ContainsKey(plugin.InternalName);
                 using (ImRaii.Disabled(enabling))
                 {
                     if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.ToggleOn,
@@ -476,7 +477,7 @@ internal sealed class PluginConfigComponent
 
     private void DrawInstallButtons(PluginInfo plugin)
     {
-        bool installing = _installingPlugins.Contains(plugin.InternalName);
+        bool installing = _installingPlugins.ContainsKey(plugin.InternalName);
         using (ImRaii.Disabled(installing))
         {
             if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Download,
@@ -540,7 +541,7 @@ internal sealed class PluginConfigComponent
             return;
         }
 
-        if (!_installingPlugins.Add(plugin.InternalName))
+        if (!_installingPlugins.TryAdd(plugin.InternalName, 0))
             return;
 
         string repoUrl = FindConfiguredRepository(plugin)
@@ -607,7 +608,7 @@ internal sealed class PluginConfigComponent
         }
         finally
         {
-            _installingPlugins.Remove(plugin.InternalName);
+            _installingPlugins.TryRemove(plugin.InternalName, out _);
         }
     }
 
@@ -835,7 +836,7 @@ internal sealed class PluginConfigComponent
 
     private void StartEnableOptions(PluginInfo plugin)
     {
-        if (!CanEnableOptions(plugin) || _enablingOptions.Contains(plugin.InternalName))
+        if (!CanEnableOptions(plugin) || _enablingOptions.ContainsKey(plugin.InternalName))
             return;
 
         _ = EnableOptionsAsync(plugin);
@@ -843,7 +844,7 @@ internal sealed class PluginConfigComponent
 
     private async Task EnableOptionsAsync(PluginInfo plugin)
     {
-        if (!_enablingOptions.Add(plugin.InternalName))
+        if (!_enablingOptions.TryAdd(plugin.InternalName, 0))
             return;
 
         try
@@ -887,7 +888,7 @@ internal sealed class PluginConfigComponent
         }
         finally
         {
-            _enablingOptions.Remove(plugin.InternalName);
+            _enablingOptions.TryRemove(plugin.InternalName, out _);
         }
     }
 

@@ -190,7 +190,16 @@ internal sealed class PathDataUpdater : IDisposable, IAsyncDisposable
         _shutdownToken.ThrowIfCancellationRequested();
         if (retryCount >= 10)
         {
-            Status = _L("Update check failed; will retry next launch");
+            // A plugin update discards the old bundle; without one there are no quests at all.
+            if (_configuration.PathData.InstalledDataVersion != 0)
+            {
+                Status = _L("Update check failed; will retry next launch");
+                return;
+            }
+
+            Status = _L("Update check failed; trying again in 10 minutes");
+            await _delay(TimeSpan.FromMinutes(10), _shutdownToken).ConfigureAwait(false);
+            await CheckForUpdatesAsync().ConfigureAwait(false);
             return;
         }
         int delayMilliseconds = Math.Min(1000 * (1 << retryCount), 60_000);

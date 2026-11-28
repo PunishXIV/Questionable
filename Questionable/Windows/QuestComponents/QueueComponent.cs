@@ -29,6 +29,7 @@ internal sealed class QueueComponent
     private string _presetName = string.Empty;
     private string? _selectedPresetName;
     private bool? _jobQuestsReplace;
+    private List<ElementId> _jobQuestsLoaded = [];
 
     public QueueComponent(QuestController questController, QuestFunctions questFunctions, QuestSelector questSelector,
         QuestTooltipComponent questTooltipComponent, UiUtils uiUtils, IChatGui chatGui, PriorityPresets presets,
@@ -64,7 +65,13 @@ internal sealed class QueueComponent
     {
         Job currentJob = (Job)(PlayerState.Instance()->CurrentClassJobId);
         if (_lastKnownJob != null && currentJob != _lastKnownJob && _jobQuestsReplace is { } replace)
-            LoadPreset(_presets.JobQuestsName, replace);
+        {
+            // Finished quests leave the list; anything added by hand means the player took it over.
+            if (_questController.PriorityManager.Quests.All(x => _jobQuestsLoaded.Contains(x.Id)))
+                LoadPreset(_presets.JobQuestsName, replace);
+            else
+                _jobQuestsReplace = null;
+        }
         _lastKnownJob = currentJob;
 
         ImGui.Text(_L("Quests to do first:"));
@@ -278,10 +285,13 @@ internal sealed class QueueComponent
             using (ImRaii.Disabled(_selectedPresetName == null))
             {
                 ImGui.SameLine();
-                if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.ExchangeAlt, replaceLabel))
-                    LoadPreset(_selectedPresetName!, replace: true);
+                using (ImRaii.Disabled(!ImGui.GetIO().KeyCtrl))
+                {
+                    if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.ExchangeAlt, replaceLabel))
+                        LoadPreset(_selectedPresetName!, replace: true);
+                }
                 if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-                    QstWidgets.Tooltip(_L("Replace the list with this saved list"));
+                    QstWidgets.Tooltip(_L("Hold CTRL to replace the list with this saved list."));
 
                 ImGui.SameLine();
                 if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Plus, addLabel))
@@ -400,6 +410,7 @@ internal sealed class QueueComponent
         if (_presets.TryGetByName(name, out List<ElementId>? quests))
             _questController.PriorityManager.Import(quests);
         _jobQuestsReplace = name == _presets.JobQuestsName ? replace : null;
+        _jobQuestsLoaded = [.. _questController.PriorityManager.Quests.Select(x => x.Id)];
     }
 
     private void SavePreset(string name)
