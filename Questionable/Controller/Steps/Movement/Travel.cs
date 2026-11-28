@@ -377,7 +377,11 @@ internal static class Travel
 
         public override bool ShouldInterruptOnDamage() => BeforeRoute(_started, _vnavSince != null);
 
+        // MappingTheRealm doesn't retry a route a fight broke, so QST fights and runs the trip again.
+        internal static bool FightBrokeRoute(bool faulted, bool inCombat) => faulted && inCombat;
+
         public override bool WasInterrupted() =>
-            BeforeRoute(_started, _vnavSince != null) && (condition[ConditionFlag.InCombat] || base.WasInterrupted());
+            (BeforeRoute(_started, _vnavSince != null) && (condition[ConditionFlag.InCombat] || base.WasInterrupted())) ||
+            FightBrokeRoute(_route is { IsFaulted: true }, condition[ConditionFlag.InCombat]);
     }
 }

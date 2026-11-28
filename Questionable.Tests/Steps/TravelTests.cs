@@ -63,4 +63,11 @@ public sealed class TravelTests
     [InlineData(false, true, false)]
     public void Fight_InterruptsOnlyBeforeRoute(bool started, bool vnav, bool expected) =>
         Assert.Equal(expected, Travel.Executor.BeforeRoute(started, vnav));
+
+    [Theory]
+    [InlineData(true, true, true)]
+    [InlineData(true, false, false)]
+    [InlineData(false, true, false)]
+    public void FailedInFight_RetriesAfterFight(bool faulted, bool inCombat, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.FightBrokeRoute(faulted, inCombat));
 }
