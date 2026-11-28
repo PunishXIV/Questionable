@@ -158,7 +158,9 @@ internal static class RedeemRewardItems
             {
                 if (timedOut)
                 {
-                    logger.LogTrace("timedOut");
+                    // The game refused it the whole time ("already acquired"); don't queue it again until the stack changes.
+                    AttemptedItems[Task.ItemReward.ItemId] = inventoryManager->GetInventoryItemCount(Task.ItemReward.ItemId);
+                    logger.LogInformation("Couldn't use {Item}, skipping it", Task.ItemReward.Name);
                     return ETaskResult.TaskComplete;
                 }
 

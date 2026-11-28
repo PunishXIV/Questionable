@@ -28,8 +28,12 @@ public abstract record ItemReward(ItemRewardDetails Item)
             if (action.RowId is 853)
                 return new MinionReward(new(item, elementId), item.ItemAction.Value.Data[0]);
 
-            if (action.RowId is 20086 or 37312)
+            if (action.RowId is 20086)
                 return new FashionAccessoryReward(new(item, elementId), item.ItemAction.Value.Data[0]);
+
+            // Facewear items carry the Glasses row in AdditionalData; their action data is 0.
+            if (action.RowId is 37312)
+                return new FacewearReward(new(item, elementId), (ushort)item.AdditionalData.RowId);
 
             if (action.RowId is 25183)
                 return new OrchestrionRollReward(new(item, elementId), item.AdditionalData.RowId);
@@ -93,6 +97,14 @@ public abstract record ItemReward(ItemRewardDetails Item)
         public override EItemRewardType Type => EItemRewardType.FashionAccessory;
 
         public override unsafe bool IsUnlocked() => PlayerState.Instance()->IsOrnamentUnlocked(AccessoryId);
+    }
+
+    internal sealed record FacewearReward(ItemRewardDetails Item, ushort GlassesId)
+        : ItemReward(Item)
+    {
+        public override EItemRewardType Type => EItemRewardType.FashionAccessory;
+
+        public override unsafe bool IsUnlocked() => PlayerState.Instance()->IsGlassesUnlocked(GlassesId);
     }
 
     internal sealed record CofferReward(ItemRewardDetails Item) : ItemReward(Item)

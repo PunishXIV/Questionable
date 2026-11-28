@@ -1,1 +1,2 @@
 - Change: When every step of a quest part is done but the game didn't move on, Questionable now redoes that part after a short wait, also with 'Retry the current step when stuck' off -Kage
+- Bug fix: Facewear you already have is no longer redeemed again and again; any item the game refuses is skipped until you get more of it -Kage

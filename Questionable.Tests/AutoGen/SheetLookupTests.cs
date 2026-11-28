@@ -22,6 +22,16 @@ public sealed class SheetLookupTests(GameDataFixture fixture) : IClassFixture<Ga
     }
 
     [GameDataFact]
+    public void Facewear_UsesGlassesRow()
+    {
+        var goggles = fixture.GameData!.Quests.Module.GetSheet<Item>().GetRow(52447);
+
+        var reward = Assert.IsType<ItemReward.FacewearReward>(ItemReward.Create(goggles, new QuestId(1)));
+
+        Assert.Equal(709, reward.GlassesId);
+    }
+
+    [GameDataFact]
     public void CardRewards_KeepItemsAndOrder()
     {
         Assert.True(fixture.Available, "Game data is required for sheet lookup parity checks.");
