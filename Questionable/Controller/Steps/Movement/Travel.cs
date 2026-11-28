@@ -374,6 +374,10 @@ internal static class Travel
                 navmesh.Stop();
         }
 
-        public override bool ShouldInterruptOnDamage() => false;
+        // MappingTheRealm refuses to teleport in combat, so a fight before the route starts goes to combat handling first.
+        public override bool ShouldInterruptOnDamage() => !_started && _vnavSince == null;
+
+        public override bool WasInterrupted() =>
+            !_started && _vnavSince == null && (condition[ConditionFlag.InCombat] || base.WasInterrupted());
     }
 }

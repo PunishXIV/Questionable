@@ -12,3 +12,5 @@
 - Feature: Do dailies has a Preview button on the Allied Societies page that shows what it would do right now, without starting -Kage
 - Feature: Other plugins can now mark quests as accept only, read the result or a preview of Do dailies, and set, read or temporarily use settings profiles -Kage
 - Bug fix: Using a quest item on something no longer fails when Questionable had to mount up to get close enough first -Kage
+- Bug fix: Questionable no longer stops when a fight starts right before it travels; it finishes the fight, then sets off -Kage
+- Change: Crafting quests now say clearly when Artisan is missing or not responding -Kage

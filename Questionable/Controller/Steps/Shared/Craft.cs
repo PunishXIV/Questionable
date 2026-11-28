@@ -116,6 +116,9 @@ internal static class Craft
         return false;
     }
 
+    internal static NeedsPlayerException ArtisanMissing() =>
+        new("Crafting needs Artisan, and it isn't responding. Install, enable or update it, then restart Questionable.");
+
     internal static bool IsQuestObjectiveMet(Task task, bool questComplete, QuestProgressInfo? questWork) =>
         QuestWorkUtils.HasCompletionFlags(task.Step.CompletionQuestVariablesFlags) &&
         (questComplete || questWork != null &&
@@ -145,6 +148,7 @@ internal static class Craft
         {
             ArtisanStartResult.Sent => true,
             ArtisanStartResult.MissingList => false,
+            ArtisanStartResult.Unavailable => throw ArtisanMissing(),
             _ => throw new TaskException($"Artisan didn't accept the crafting list ({result})."),
         };
     }
@@ -313,6 +317,8 @@ internal static class Craft
                 "Starting craft for item {ItemId} with recipe {RecipeId} for {RemainingItemCount} items (quality: {Quality}, in inventory: {InventoryCount})",
                 Task.ItemId, recipeId, remainingItemCount, target.Quality, startingItemCount);
             ArtisanStartResult result = artisanIpc.CraftItem(checked((ushort)recipeId), crafts);
+            if (result == ArtisanStartResult.Unavailable)
+                throw ArtisanMissing();
             if (result != ArtisanStartResult.Sent)
                 throw new TaskException($"Failed to send Artisan recipe {recipeId} ({result}); check Artisan before restarting");
 

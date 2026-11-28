@@ -13,12 +13,7 @@
             "Z": -33.1762
           },
           "TerritoryId": 133,
-          "InteractionType": "AcceptQuest",
-          "AetheryteShortcut": "Gridania",
-          "AethernetShortcut": [
-            "[Gridania] Aetheryte Plaza",
-            "[Gridania] Conjurers' Guild"
-          ]
+          "InteractionType": "AcceptQuest"
         }
       ]
     },
@@ -36,11 +31,7 @@
           "InteractionType": "SinglePlayerDuty",
           "SinglePlayerDutyOptions": {
             "Enabled": true
-          },
-          "AethernetShortcut": [
-            "[Gridania] Conjurers' Guild",
-            "[Gridania] Lancers' Guild"
-          ]
+          }
         }
       ]
     },
@@ -54,12 +45,7 @@
             "Z": -258.165
           },
           "TerritoryId": 133,
-          "InteractionType": "WalkTo",
-          "AetheryteShortcut": "Gridania",
-          "AethernetShortcut": [
-            "[Gridania] Aetheryte Plaza",
-            "[Gridania] Mih Khetto's Amphitheatre"
-          ]
+          "InteractionType": "WalkTo"
         }
       ]
     },
@@ -74,9 +60,7 @@
             "Z": 152.174
           },
           "TerritoryId": 145,
-          "InteractionType": "Interact",
-          "Fly": true,
-          "AetheryteShortcut": "Eastern Thanalan - Camp Drybone"
+          "InteractionType": "Interact"
         }
       ]
     },
@@ -92,8 +76,6 @@
           },
           "TerritoryId": 145,
           "InteractionType": "Interact",
-          "Fly": true,
-          "AetheryteShortcut": "Eastern Thanalan - Camp Drybone",
           "DialogueChoices": [
             {
               "Prompt": "TEXT_FESSXT103_04798_Q1_000_085",
@@ -115,9 +97,7 @@
           },
           "TerritoryId": 145,
           "InteractionType": "WalkTo",
-          "StopDistance": 1,
-          "Mount": false,
-          "Sprint": false
+          "Mount": false
         },
         {
           "Position": {
@@ -127,9 +107,7 @@
           },
           "TerritoryId": 145,
           "InteractionType": "WalkTo",
-          "StopDistance": 1,
           "Mount": false,
-          "Sprint": false,
           "DelaySecondsAtStart": 1
         },
         {
@@ -140,11 +118,8 @@
             "Z": 283.26285
           },
           "TerritoryId": 145,
-          "StopDistance": 1,
           "InteractionType": "Interact",
-          "Fly": false,
           "Mount": false,
-          "Sprint": false,
           "DelaySecondsAtStart": 2
         }
       ]
@@ -161,8 +136,7 @@
           },
           "TerritoryId": 145,
           "InteractionType": "CompleteQuest",
-          "Mount": false,
-          "AetheryteShortcut": "Eastern Thanalan - Camp Drybone"
+          "Mount": false
         }
       ]
     }
