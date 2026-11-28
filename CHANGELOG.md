@@ -4,3 +4,6 @@
 - Bug fix: When a fight breaks a teleport or route, Questionable now finishes the fight and travels again instead of stopping -Kage
 - Bug fix: With Boss Mod Reborn also installed, fights no longer fail with 'BossMod is unavailable' after Questionable switches Reborn off; Boss Mod is reloaded once so it answers again -Kage
 - Feature: Quests can be reported from the journal's right-click menu too, also after they're done -Kage
+- Bug fix: Path data updates no longer fail for players with Scholar picked as the Arcanist job -Kage
+- Bug fix: Allied society quests that lost their quest mount go back to the NPC to get it again -Kage
+- Bug fix: Quest mount steps with a target up in the air fly there instead of using the action out of range -Kage

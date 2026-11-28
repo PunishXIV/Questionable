@@ -310,6 +310,8 @@ internal sealed unsafe partial class GameFunctions
 
     public static bool RemoveStatus(EStatus statusId) => StatusManager.ExecuteStatusOff((uint)statusId);
 
+    public bool Jump() => ActionManager.Instance()->UseAction(ActionType.GeneralAction, 2);
+
     public bool Unmount()
     {
         if (!condition[ConditionFlag.Mounted])

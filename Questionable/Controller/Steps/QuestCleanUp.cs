@@ -1,4 +1,6 @@
 ﻿using FFXIVClientStructs.FFXIV.Component.GUI;
+using Questionable.Controller.Steps.Interactions;
+using Questionable.Controller.Steps.Movement;
 using Questionable.Controller.Steps.Shared;
 namespace Questionable.Controller.Steps;
 
@@ -9,9 +11,33 @@ internal static class QuestCleanUp
         quest.AllSteps().Any(x => (x.Step.Action is { } action && action.RequiresMount()) ||
             (x.Step.InteractionType == EInteractionType.Combat && x.Step.KillEnemyDataIds.Contains(8593)));
 
-    internal sealed class CheckAlliedSocietyMount(AetheryteData aetheryteData, AlliedSocietyData alliedSocietyData, ILogger<CheckAlliedSocietyMount> logger) : SimpleTaskFactory
+    internal static QuestStep? Issuer(Quest quest, QuestSequence sequence, IEnumerable<uint> issuers) =>
+        quest.AllSequences()
+            .Where(x => x.Sequence > 0 && x.Sequence < sequence.Sequence)
+            .SelectMany(x => x.Steps)
+            .LastOrDefault(x => x.DataId is { } id && issuers.Contains(id));
+
+    internal sealed class CheckAlliedSocietyMount(AetheryteData aetheryteData, AlliedSocietyData alliedSocietyData, ILogger<CheckAlliedSocietyMount> logger) : ITaskFactory
     {
-        public override ITask? CreateTask(Quest quest, QuestSequence sequence, QuestStep step)
+        public IEnumerable<ITask> CreateAllTasks(Quest quest, QuestSequence sequence, QuestStep step)
+        {
+            if (OnMount(quest, sequence, step) is { } task)
+                return [task];
+
+            bool mounted = GameFunctions.GetMountId() is { } mountId && alliedSocietyData.Mounts.ContainsKey(mountId);
+            if (mounted || step.Action is not { } action || !action.RequiresMount() ||
+                Issuer(quest, sequence, alliedSocietyData.Mounts.Values.SelectMany(x => x.IssuerDataIds)) is not { DataId: { } issuer } issuerStep)
+                return [];
+
+            logger.LogInformation("Not on the society mount for {Action}, talking to {Issuer} again", action, issuer);
+            return
+            [
+                new Travel.Task(issuerStep.TerritoryId, issuerStep.Position, issuer),
+                new Interact.Task(issuer, quest, EInteractionType.None, SkipMarkerCheck: true),
+            ];
+        }
+
+        private ITask? OnMount(Quest quest, QuestSequence sequence, QuestStep step)
         {
             if (sequence.Sequence == 0)
                 return null;

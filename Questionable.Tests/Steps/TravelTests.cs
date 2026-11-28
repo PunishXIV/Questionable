@@ -1,4 +1,7 @@
+using Questionable.Controller.Steps;
 using Questionable.Controller.Steps.Movement;
+using Questionable.Domain;
+using Questionable.Tests.TestData;
 using Questionable.Model.Questing;
 using Xunit;
 
@@ -6,6 +9,20 @@ namespace Questionable.Tests.Steps;
 
 public sealed class TravelTests
 {
+    [Fact]
+    public void LostMount_FindsIssuer()
+    {
+        QuestStep issuer = new(EInteractionType.Interact, 1052562, null, 1189);
+        QuestSequence lights = QuestTestData.Seq(2, new QuestStep(EInteractionType.Action, 2014724, null, 1189));
+        Quest quest = QuestTestData.CreateQuest(new QuestId(5273),
+            QuestTestData.Seq(0, new QuestStep(EInteractionType.AcceptQuest, 1052562, null, 1189)),
+            QuestTestData.Seq(1, issuer), lights);
+
+        Assert.Same(issuer, QuestCleanUp.Issuer(quest, lights, [1052562]));
+        Assert.Null(QuestCleanUp.Issuer(quest, quest.FindSequence(1)!, [1052562]));
+        Assert.Null(QuestCleanUp.Issuer(quest, lights, [1016087]));
+    }
+
     [Theory]
     [InlineData(true, 3.5f, false, true)]
     [InlineData(true, 3, false, false)]

@@ -59,6 +59,9 @@ internal static class Travel
         private int _retries;
         private DateTime? _vnavSince;
         private DateTime? _idleSince;
+        private bool _onMount;
+        private bool _fly;
+        private bool _jumped;
 
         protected override bool Start()
         {
@@ -66,6 +69,9 @@ internal static class Travel
             _started = false;
             _retries = 0;
             _vnavSince = null;
+            _onMount = false;
+            _fly = false;
+            _jumped = false;
             _paused = false;
             _heading = null;
             _leaderAt = null;
@@ -127,8 +133,20 @@ internal static class Travel
             if (GameFunctions.GetMountId() is { } mount && alliedSocietyData.Mounts.ContainsKey(mount) &&
                 clientState.TerritoryType == Task.TerritoryId && Task.Position is { } mounted)
             {
-                if (!navmesh.MoveTo(mounted, condition[ConditionFlag.InFlight]))
+                bool inFlight = condition[ConditionFlag.InFlight];
+                if (_fly && !inFlight)
+                {
+                    if (_jumped)
+                        throw new TaskException("vnavmesh found no path on the ground, and the quest mount can't fly here");
+                    _jumped = true;
+                    gameFunctions.Jump();
+                    Restart(TimeSpan.FromSeconds(1));
+                    return;
+                }
+
+                if (!navmesh.MoveTo(mounted, inFlight))
                     throw new TaskException("vnavmesh couldn't find a path on the quest mount");
+                _onMount = true;
                 _vnavSince = DateTime.Now;
                 return;
             }
@@ -224,7 +242,23 @@ internal static class Travel
             }
 
             bool moving = navmesh.GetPathfindInProgress() == true || navmesh.GetPathRunning() == true;
-            return moving || DateTime.Now - since < TimeSpan.FromSeconds(1) ? ETaskResult.StillRunning : ETaskResult.TaskComplete;
+            if (moving || DateTime.Now - since < TimeSpan.FromSeconds(1))
+                return ETaskResult.StillRunning;
+            if (!_onMount)
+                return ETaskResult.TaskComplete;
+
+            // Society targets can be in the air, off the ground mesh (Vanu 2164).
+            if (!_fly)
+            {
+                logger.LogInformation("vnavmesh stopped short on the quest mount, flying there");
+                _fly = true;
+                _vnavSince = null;
+                Restart(TimeSpan.Zero);
+                return ETaskResult.StillRunning;
+            }
+
+            float gap = objectTable[0]?.Position is { } at ? Vector3.Distance(at, Task.Position!.Value) : 0;
+            throw new TaskException($"vnavmesh stopped {gap.ToString("F1", CultureInfo.InvariantCulture)} y from the target on the quest mount");
         }
 
         internal static bool KeepsRoute(bool routeOpen, bool pathing) => routeOpen && pathing;
