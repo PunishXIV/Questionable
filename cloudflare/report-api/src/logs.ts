@@ -134,7 +134,7 @@ export async function listZips(env: Env, params: URLSearchParams): Promise<Respo
   const code = params.get("code");
   if (code !== null) {
     const { results } = await env.DB.prepare(`SELECT ${columns} FROM zips WHERE code = ?`).bind(code.toUpperCase()).all<ZipRow>();
-    return json({ zips: results });
+    return json({ zips: results, next: null, total: results.length });
   }
 
   const where: string[] = [];
@@ -165,11 +165,13 @@ export async function listZips(env: Env, params: URLSearchParams): Promise<Respo
       .all<{ version: string }>();
     const newer = versions.map(x => x.version).filter(x => atLeast(x, from));
     if (newer.length === 0) {
-      return json({ zips: [], next: null });
+      return json({ zips: [], next: null, total: 0 });
     }
     where.push(`version IN (${newer.map(() => "?").join(", ")})`);
     binds.push(...newer);
   }
+  const total = await env.DB.prepare(`SELECT COUNT(*) AS n FROM zips ${where.length > 0 ? `WHERE ${where.join(" AND ")}` : ""}`)
+    .bind(...binds).first<number>("n");
   // created_at:code of the last zip on the previous page; the code keeps zips from the same millisecond apart.
   const before = params.get("before");
   if (before !== null) {
@@ -186,7 +188,7 @@ export async function listZips(env: Env, params: URLSearchParams): Promise<Respo
   const { results } = await env.DB.prepare(
     `SELECT ${columns} FROM zips ${filter} ORDER BY created_at DESC, code DESC LIMIT ?`).bind(...binds, LIST_LIMIT).all<ZipRow>();
   const last = results.at(-1);
-  return json({ zips: results, next: results.length === LIST_LIMIT && last ? `${last.created_at}:${last.code}` : null });
+  return json({ zips: results, next: results.length === LIST_LIMIT && last ? `${last.created_at}:${last.code}` : null, total: total ?? 0 });
 }
 
 export async function downloadZip(env: Env, code: string): Promise<Response> {

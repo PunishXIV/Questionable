@@ -54,7 +54,7 @@ export const DASHBOARD = `<!doctype html>
   </div>
   <div id="lists"></div>
   <section id="admin">
-    <h2>Uploaded troubleshooting zips</h2>
+    <h2>Uploaded troubleshooting zips <span id="zip-count" class="muted"></span></h2>
     <form class="bar pad" id="admin-login">
       <input id="token" type="password" placeholder="Admin or viewer token" autocomplete="off" aria-label="Admin or viewer token">
       <button class="chip" type="submit">Sign in</button>
@@ -173,7 +173,11 @@ async function loadNames(quests, after = render) {
 }
 
 // Admin box: the token stays in this tab only.
-let token = null, zips = [], nextPage = null;
+let token = null, zips = [], nextPage = null, zipTotal = null;
+
+function showZipCount() {
+  document.getElementById("zip-count").textContent = zipTotal === null ? "" : "(" + zipTotal + ")";
+}
 
 // Remembered per browser; the lists are rebuilt on every search, so the state can't live on the elements.
 let folded = new Set();
@@ -288,6 +292,8 @@ async function loadZips(more = false) {
     const page = await (await adminFetch("/v2/admin/logs" + (params.size ? "?" + params : ""))).json();
     zips = more ? zips.concat(page.zips) : page.zips;
     nextPage = page.next || null;
+    zipTotal = page.total ?? zips.length;
+    showZipCount();
     moreButton.hidden = !nextPage;
     renderZips();
     loadNames(zips.map(z => z.quest_id).filter(Boolean), renderZips);
@@ -320,6 +326,8 @@ async function removeZip(code, button) {
   try {
     await adminFetch("/v2/admin/logs/" + encodeURIComponent(code), "DELETE");
     zips = zips.filter(z => z.code !== code);
+    if (zipTotal !== null) zipTotal = Math.max(0, zipTotal - 1);
+    showZipCount();
     renderZips();
   } catch (e) {
     if (e.message !== "unauthorized") button.textContent = e.message === "403" ? "Read-only token" : "Failed (" + e.message + ")";
@@ -344,6 +352,8 @@ document.getElementById("zip-signout").addEventListener("click", () => {
   remember(null);
   zips = [];
   nextPage = null;
+  zipTotal = null;
+  showZipCount();
   document.getElementById("zip-more").hidden = true;
 });
 remember(token);

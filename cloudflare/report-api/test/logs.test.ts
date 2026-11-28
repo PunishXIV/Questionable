@@ -151,16 +151,19 @@ describe("zip admin", () => {
     }
     await env.DB.batch(rows);
 
-    const first = await (await admin("/v2/admin/logs", viewer)).json<{ zips: { code: string }[]; next: string | null }>();
+    const first = await (await admin("/v2/admin/logs", viewer)).json<{ zips: { code: string }[]; next: string | null; total: number }>();
     expect(first.zips).toHaveLength(100);
+    expect(first.total).toBe(101);
     expect(first.next).not.toBeNull();
-    const second = await (await admin(`/v2/admin/logs?before=${first.next}`, viewer)).json<{ zips: { code: string }[]; next: string | null }>();
+    const second = await (await admin(`/v2/admin/logs?before=${first.next}`, viewer)).json<{ zips: { code: string }[]; next: string | null; total: number }>();
     expect(second.zips).toHaveLength(1);
+    expect(second.total).toBe(101);
     expect(second.next).toBeNull();
     expect(new Set([...first.zips, ...second.zips].map(x => x.code)).size).toBe(101);
 
-    const mtr = await (await admin("/v2/admin/logs?kind=mtr", viewer)).json<{ zips: { code: string }[] }>();
+    const mtr = await (await admin("/v2/admin/logs?kind=mtr", viewer)).json<{ zips: { code: string }[]; total: number }>();
     expect(mtr.zips).toHaveLength(51);
+    expect(mtr.total).toBe(51);
     const none = await (await admin("/v2/admin/logs?kind=none", viewer)).json<{ zips: { code: string }[] }>();
     expect(none.zips).toHaveLength(50);
     expect((await admin("/v2/admin/logs?kind=stuck", viewer)).status).toBe(400);
