@@ -375,9 +375,11 @@ internal static class Travel
         }
 
         // MappingTheRealm refuses to teleport in combat, so a fight before the route starts goes to combat handling first.
-        public override bool ShouldInterruptOnDamage() => !_started && _vnavSince == null;
+        internal static bool BeforeRoute(bool started, bool vnav) => !started && !vnav;
+
+        public override bool ShouldInterruptOnDamage() => BeforeRoute(_started, _vnavSince != null);
 
         public override bool WasInterrupted() =>
-            !_started && _vnavSince == null && (condition[ConditionFlag.InCombat] || base.WasInterrupted());
+            BeforeRoute(_started, _vnavSince != null) && (condition[ConditionFlag.InCombat] || base.WasInterrupted());
     }
 }

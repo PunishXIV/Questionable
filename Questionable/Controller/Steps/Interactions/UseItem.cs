@@ -270,16 +270,16 @@ internal static class UseItem
         }
 
         // MappingTheRealm may mount for the walk, and the game refuses items while mounted.
+        internal static bool WaitsForApproach(int approaches, bool walking, bool mounted) =>
+            approaches > 0 && (walking || mounted);
+
         protected override bool Approaching()
         {
-            if (_approaches == 0)
-                return false;
-            if (movementController.IsPathRunning)
-                return true;
-            if (!IsMounted)
+            if (!WaitsForApproach(_approaches, movementController.IsPathRunning, IsMounted))
                 return false;
 
-            gameFunctions.Unmount();
+            if (!movementController.IsPathRunning)
+                gameFunctions.Unmount();
             return true;
         }
     }

@@ -193,4 +193,14 @@ public sealed class ActionStepTests
         Assert.False(UseItem.ExecutorBase<UseItem.UseOnSelf>.IsRefusalOfLastUse(false, usedAt, usedAt.AddSeconds(1)));
         Assert.False(UseItem.ExecutorBase<UseItem.UseOnSelf>.IsRefusalOfLastUse(true, null, usedAt));
     }
+
+    [Theory]
+    [InlineData(0, true, true, false)]
+    [InlineData(1, true, false, true)]
+    [InlineData(1, false, true, true)]
+    [InlineData(1, false, false, false)]
+    public void Approach_WaitsForWalkAndDismount(int approaches, bool walking, bool mounted, bool expected)
+    {
+        Assert.Equal(expected, UseItem.UseOnObjectExecutor.WaitsForApproach(approaches, walking, mounted));
+    }
 }

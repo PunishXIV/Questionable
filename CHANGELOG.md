@@ -14,3 +14,4 @@
 - Bug fix: Using a quest item on something no longer fails when Questionable had to mount up to get close enough first -Kage
 - Bug fix: Questionable no longer stops when a fight starts right before it travels; it finishes the fight, then sets off -Kage
 - Change: Crafting quests now say clearly when Artisan is missing or not responding -Kage
+- Bug fix: In a character list, the next character no longer shows the previous character's set-aside quests -Kage

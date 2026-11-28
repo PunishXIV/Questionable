@@ -105,6 +105,8 @@ internal sealed unsafe class ProfileController : IDisposable
 
     private void OnLogout(int type, int code)
     {
+        // The next character in a list run would otherwise show and prune this one's set-aside quests.
+        SetAsideQuests.Clear();
         _configuration.SessionProfile = null;
         _configuration.ClearActiveProfile();
     }

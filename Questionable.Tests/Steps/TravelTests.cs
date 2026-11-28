@@ -56,4 +56,11 @@ public sealed class TravelTests
     [InlineData(EInteractionType.Interact, false, false)]
     public void Follows_OnlyNoMountFollowSteps(EInteractionType type, bool? mount, bool expected) =>
         Assert.Equal(expected, Travel.Follows(new QuestStep { InteractionType = type, Mount = mount }));
+
+    [Theory]
+    [InlineData(false, false, true)]
+    [InlineData(true, false, false)]
+    [InlineData(false, true, false)]
+    public void Fight_InterruptsOnlyBeforeRoute(bool started, bool vnav, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.BeforeRoute(started, vnav));
 }
