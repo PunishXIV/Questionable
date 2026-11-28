@@ -308,6 +308,7 @@ internal static class Craft
                 crafts = GetCraftCount(target.ItemCount - startingItemCount, recipe.AmountResult);
 
             int remainingItemCount = target.ItemCount - startingItemCount;
+            CheckCrystals(recipe, crafts);
             logger.LogInformation(
                 "Starting craft for item {ItemId} with recipe {RecipeId} for {RemainingItemCount} items (quality: {Quality}, in inventory: {InventoryCount})",
                 Task.ItemId, recipeId, remainingItemCount, target.Quality, startingItemCount);
@@ -396,6 +397,31 @@ internal static class Craft
                 return false;
             QuestProgressInfo? questWork = questFunctions.GetQuestProgressInfo(Task.Quest.Id);
             return IsQuestObjectiveMet(Task, questFunctions.IsQuestComplete(Task.Quest.Id), questWork);
+        }
+
+        internal static List<(uint ItemId, int Missing)> MissingCrystals(IEnumerable<(uint ItemId, int Amount)> ingredients,
+            int crafts, Func<uint, int> owned) =>
+        [
+            .. ingredients
+                .Where(x => x.ItemId is >= 2 and <= 19 && x.Amount > 0)
+                .GroupBy(x => x.ItemId)
+                .Select(x => (x.Key, x.Sum(y => y.Amount) * crafts - owned(x.Key)))
+                .Where(x => x.Item2 > 0)
+        ];
+
+        private unsafe void CheckCrystals(Recipe recipe, int crafts)
+        {
+            InventoryManager* inventoryManager = InventoryManager.Instance();
+            var missing = MissingCrystals(
+                Enumerable.Range(0, recipe.Ingredient.Count).Select(i => (recipe.Ingredient[i].RowId, (int)recipe.AmountIngredient[i])),
+                crafts, id => inventoryManager->GetInventoryItemCount(id));
+            if (missing.Count == 0)
+                return;
+
+            var items = dataManager.GetExcelSheet<Item>();
+            string names = string.Join(", ", missing.Select(x => string.Create(CultureInfo.InvariantCulture, $"{x.Missing} {items.GetRowOrDefault(x.ItemId)?.Name.ExtractText()}")));
+            string target = items.GetRowOrDefault(Task.ItemId!.Value)?.Name.ExtractText() ?? Task.ItemId.Value.ToString(CultureInfo.InvariantCulture);
+            throw new NeedsPlayerException($"Crafting {target} needs {names} more. Bring them, for example from your retainers, then restart Questionable.");
         }
 
         private static unsafe int MaterialCrafts(Recipe recipe)
