@@ -90,25 +90,48 @@
       "Sequence": 5,
       "Steps": [
         {
+          "DataId": 1046053,
+          "Position": {"X": 433.08948, "Y": 7.6369553, "Z": 151.56245},
+          "TerritoryId": 145,
+          "InteractionType": "Interact",
+          "DialogueChoices": [
+            {
+              "Prompt": "TEXT_FESSXT103_04798_Q1_000_085",
+              "Type": "YesNo",
+              "Yes": true
+            }
+          ]
+        },
+        {
+          "DataId": 1046053,
           "Position": {
             "X": 395.15833,
             "Y": -8.069527,
             "Z": 202.0083
           },
           "TerritoryId": 145,
-          "InteractionType": "WalkTo",
+          "InteractionType": "WaitForNpcAtPosition",
+          "NpcWaitDistance": 10,
           "Mount": false
         },
         {
+          "DataId": 1046053,
           "Position": {
             "X": 377.9299,
             "Y": -17.379961,
             "Z": 262.46588
           },
           "TerritoryId": 145,
-          "InteractionType": "WalkTo",
-          "Mount": false,
-          "DelaySecondsAtStart": 1
+          "InteractionType": "WaitForNpcAtPosition",
+          "NpcWaitDistance": 10,
+          "Mount": false
+        },
+        {
+          "DataId": 1046053,
+          "Position": {"X": 435.56238, "Y": -21.033821, "Z": 216.20306},
+          "InteractionType": "WaitForNpcAtPosition",
+          "NpcWaitDistance": 10,
+          "TerritoryId": 145
         },
         {
           "DataId": 1046052,
