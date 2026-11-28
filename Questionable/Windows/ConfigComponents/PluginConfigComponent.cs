@@ -89,7 +89,7 @@ internal sealed class PluginConfigComponent
         new("MappingTheRealm",
             "MappingTheRealm",
             _L("Moving to quest objectives, in any zone"),
-            new("https://github.com/Knightmore"),
+            new("https://github.com/Knightmore/MappingTheRealm"),
             new("https://puni.sh/api/repository/knightmore")),
         new("TextAdvance",
             "TextAdvance",
@@ -98,6 +98,7 @@ internal sealed class PluginConfigComponent
             new(NightmareXivRepositoryUrl),
             "/at c",
             MirrorUrls: NightmareXivMirrors),
+        CombatPlugins[ECombatModule.BossMod],
     ];
 
     private readonly IReadOnlyList<PluginInfo> _recommendedPlugins =
@@ -118,7 +119,7 @@ internal sealed class PluginConfigComponent
         new("Knightshopper",
             "Knightshopper",
             _L("Buying quest items (allow Questionable in its settings)"),
-            new("https://github.com/Knightmore"),
+            new("https://github.com/Knightmore/Knightshopper"),
             new("https://puni.sh/api/repository/knightmore")),
         new("AutoDuty",
             "AutoDuty",
@@ -266,7 +267,7 @@ internal sealed class PluginConfigComponent
         ImGui.TableSetupColumn("##Actions", ImGuiTableColumnFlags.WidthFixed);
 
         DrawGroup(_L("Required"), RequiredPlugins, installAll: true);
-        DrawGroup(_L("Combat"), [.. CombatPlugins.Values], installAll: false, pickedCombat);
+        DrawGroup(_L("Combat"), [.. CombatPlugins.Values.Where(x => !RequiredPlugins.Contains(x))], installAll: false, pickedCombat);
         DrawGroup(_L("Optional"), _recommendedPlugins, installAll: false);
     }
 
@@ -459,6 +460,7 @@ internal sealed class PluginConfigComponent
             ? RequiredPlugins
             : RequiredPlugins.Append(CombatPlugins[combatModule]);
         _missingRequired = string.Join(", ", required
+            .Distinct()
             .Where(plugin => FindInstalledPlugin(plugin, requireLoaded: true) == null)
             .Select(plugin => plugin.DisplayName));
         return _missingRequired;

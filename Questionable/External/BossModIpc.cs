@@ -18,7 +18,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
     {
         Overworld,
         QuestBattle,
-        NormalMovement
+        Passive
     }
 
     private const string PluginName = "BossMod";
@@ -28,12 +28,13 @@ internal sealed class BossModIpc : Ipc, IDisposable
     {
         { EPreset.Overworld, new("Questionable", "Overworld") },
         { EPreset.QuestBattle, new("Questionable - Quest Battles", "QuestBattle") },
-        { EPreset.NormalMovement, new("Questionable - Normal Movement", "NormalMovement") }
+        { EPreset.Passive, new("Questionable - Passive", "Passive") }
     }.AsReadOnly();
 
     private readonly Configuration _configuration;
     private readonly TerritoryData _territoryData;
     private readonly ICommandManager _commandManager;
+    private readonly ILogger<BossModIpc> _logger;
     private readonly EzIPCDisposalToken[] _disposalTokens;
 
     [EzIPC("Presets.ClearActive")] private readonly Func<bool> _clearPreset = null!;
@@ -45,11 +46,13 @@ internal sealed class BossModIpc : Ipc, IDisposable
     [EzIPC("Presets.Delete")] private readonly Func<string, bool> _deletePreset = null!;
     [EzIPC("Configuration")] private readonly Func<IReadOnlyList<string>, bool, IReadOnlyList<string>> _configurationCommand = null!;
 
-    public BossModIpc(Configuration configuration, TerritoryData territoryData, ICommandManager commandManager)
+    public BossModIpc(Configuration configuration, TerritoryData territoryData, ICommandManager commandManager,
+        ILogger<BossModIpc> logger)
     {
         _configuration = configuration;
         _territoryData = territoryData;
         _commandManager = commandManager;
+        _logger = logger;
         _disposalTokens = EzIPC.Init(this, PluginName, SafeWrapper.None);
     }
 
@@ -171,29 +174,13 @@ internal sealed class BossModIpc : Ipc, IDisposable
 
     public void SetActivePreset(EPreset preset) => ActivatePreset(preset, questBattle: false);
 
-    public void SetQuestBattlePreset(EPreset preset)
-    {
-        ActivatePreset(preset, questBattle: true);
-    }
-
-    public void StartQuestBattle(uint cfcId)
-    {
-        // Pâtisserie needs movement and interactions without a combat rotation.
-        SetQuestBattlePreset(cfcId == 1045 ? EPreset.NormalMovement : EPreset.QuestBattle);
-    }
+    public void StartQuestBattle() => ActivatePreset(EPreset.QuestBattle, questBattle: true);
 
     private void ActivatePreset(EPreset preset, bool questBattle)
     {
         Session session = Acquire(questBattle);
         try
         {
-            if (!session.HasPresetSnapshot)
-            {
-                if (ActivePresetCount() > 1)
-                    throw new TaskException("BossMod has multiple active presets; stop them before starting Questionable.");
-                session.PreviousPreset = _getActivePreset();
-                session.HasPresetSnapshot = true;
-            }
             OverrideSetting(session, "AutorotationConfig", "ClearPresetOnCombatEnd", false);
             if (questBattle)
             {
@@ -201,7 +188,9 @@ internal sealed class BossModIpc : Ipc, IDisposable
                 OverrideSetting(session, "ZoneModuleConfig", "EnableQuestBattles", true);
             }
             PresetDefinition definition = AddPreset(preset);
-            OverrideSetting(session, "AIConfig", "Enabled", false);
+            // Boss Mod's old AI fights the presets, so it is switched off for good and never put back.
+            if (ReadSetting("AIConfig", "Enabled"))
+                WriteSetting("AIConfig", "Enabled", false);
 
             string? previousExpected = session.ExpectedPreset;
             bool previousPending = session.PresetPending;
@@ -237,8 +226,6 @@ internal sealed class BossModIpc : Ipc, IDisposable
             throw new TaskException("Boss Mod Reborn is loaded and answers Boss Mod's calls. Disable Boss Mod Reborn and use Boss Mod.");
         if (!ProviderAvailable())
             throw new TaskException("BossMod is unavailable.");
-        if (ActivePresetCount() > 1)
-            throw new TaskException("BossMod has multiple active presets; stop them before starting Questionable.");
 
         return _session = new Session(questBattle);
     }
@@ -252,9 +239,17 @@ internal sealed class BossModIpc : Ipc, IDisposable
         try
         {
             EnsureProvider(session);
-            if (session.PresetPending &&
-                ((ActivePresetCount() > 1) ||
-                 !string.Equals(_getActivePreset(), session.ExpectedPreset, StringComparison.Ordinal)))
+            EPresetCheck check = session.PresetPending
+                ? CheckPreset(_getActivePresets(), session.ExpectedPreset, session.SwitchedBack)
+                : EPresetCheck.Ok;
+            if (check == EPresetCheck.SwitchBack)
+            {
+                session.SwitchedBack = true;
+                _logger.LogWarning("Another plugin switched BossMod away from {Preset}; switching it back once", session.ExpectedPreset);
+                if (_setPreset(session.ExpectedPreset!))
+                    check = CheckPreset(_getActivePresets(), session.ExpectedPreset, session.SwitchedBack);
+            }
+            if (check != EPresetCheck.Ok)
             {
                 session.ControlLost = true;
                 session.PresetPending = false;
@@ -305,16 +300,12 @@ internal sealed class BossModIpc : Ipc, IDisposable
             }
             string? desired = paused ? null : session.PausedPreset ??
                 throw new TaskException("Questionable has no paused BossMod preset to resume.");
-            session.TransitionFromPreset = session.ExpectedPreset;
-            session.HasPresetTransition = true;
             session.ExpectedPreset = desired;
-            // Retain both possible states for cleanup if an IPC applies and then throws.
             bool accepted = desired == null ? ClearPreset() : _setPreset(desired);
             if (!accepted ||
                 (ActivePresetCount() > 1) ||
                 !string.Equals(_getActivePreset(), desired, StringComparison.Ordinal))
                 throw new TaskException("BossMod rejected the combat item rotation change.");
-            session.HasPresetTransition = false;
             if (!paused)
                 session.PausedPreset = null;
             return true;
@@ -336,23 +327,8 @@ internal sealed class BossModIpc : Ipc, IDisposable
             EnsureProvider(session);
             if (session.PresetPending)
             {
-                string? current = _getActivePreset();
-                bool multiplePresets = ActivePresetCount() > 1;
-                if (!multiplePresets &&
-                    (string.Equals(current, session.ExpectedPreset, StringComparison.Ordinal) ||
-                     (session.HasPresetTransition && string.Equals(current, session.TransitionFromPreset, StringComparison.Ordinal))))
-                {
-                    bool accepted = session.PreviousPreset == null
-                        ? ClearPreset()
-                        : _setPreset(session.PreviousPreset);
-                    if (!accepted)
-                        throw new TaskException("BossMod rejected restoring the previous preset.");
-                }
-                else if (multiplePresets || !string.Equals(current, session.PreviousPreset, StringComparison.Ordinal))
-                {
-                    session.ControlLost = true;
-                    session.Reason = "BossMod's active preset changed. Stop its presets, then confirm it is stopped.";
-                }
+                if (!ClearPreset())
+                    throw new TaskException("BossMod rejected turning its presets off.");
                 session.PresetPending = false;
             }
         }
@@ -367,6 +343,21 @@ internal sealed class BossModIpc : Ipc, IDisposable
         _session = null;
         TryRemovePresets();
         return true;
+    }
+
+    internal enum EPresetCheck
+    {
+        Ok,
+        SwitchBack,
+        Lost,
+    }
+
+    // Another plugin may switch the preset once per fight and gets switched back; a second switch is a real conflict.
+    internal static EPresetCheck CheckPreset(IReadOnlyList<string> active, string? expected, bool switchedBack)
+    {
+        if (active.Count <= 1 && string.Equals(active.Count == 1 ? active[0] : null, expected, StringComparison.Ordinal))
+            return EPresetCheck.Ok;
+        return switchedBack || expected == null ? EPresetCheck.Lost : EPresetCheck.SwitchBack;
     }
 
     // ClearActive returns false when no preset is active, which is already the state we want.
@@ -468,12 +459,9 @@ internal sealed class BossModIpc : Ipc, IDisposable
 
     private sealed class Session(bool questBattle)
     {
-        public string? PreviousPreset { get; set; }
-        public bool HasPresetSnapshot { get; set; }
+        public bool SwitchedBack { get; set; }
         public string? ExpectedPreset { get; set; }
         public string? PausedPreset { get; set; }
-        public string? TransitionFromPreset { get; set; }
-        public bool HasPresetTransition { get; set; }
         public bool PresetPending { get; set; }
         public bool IsQuestBattle { get; set; } = questBattle;
         public bool Stopping { get; set; }

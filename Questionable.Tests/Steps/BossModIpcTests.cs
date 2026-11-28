@@ -1,5 +1,6 @@
 using System.Reflection;
 using Dalamud.Plugin.Services;
+using Microsoft.Extensions.Logging.Abstractions;
 using NSubstitute;
 using Questionable.External;
 using Xunit;
@@ -21,7 +22,7 @@ public sealed class BossModIpcTests : IDisposable
     public BossModIpcTests()
     {
         NoPluginsInstalled.Ensure();
-        _ipc = new(new Configuration(), null!, Substitute.For<ICommandManager>());
+        _ipc = new(new Configuration(), null!, Substitute.For<ICommandManager>(), NullLogger<BossModIpc>.Instance);
         Set("_getPreset", new Func<string, string?>(name => _presets.GetValueOrDefault(name)));
         Set("_createPreset", new Func<string, bool, bool>((content, _) =>
         {
@@ -114,6 +115,19 @@ public sealed class BossModIpcTests : IDisposable
         Assert.Equal(["Questionable", "Questionable"], _created);
         Assert.True(_presets.ContainsKey("Questionable"));
     }
+
+    [Theory]
+    [InlineData(new[] { "Questionable" }, false, 0)]
+    [InlineData(new[] { "AutoDuty" }, false, 1)]
+    [InlineData(new[] { "Questionable", "Mine" }, false, 1)]
+    [InlineData(new[] { "AutoDuty" }, true, 2)]
+    [InlineData(new string[0], false, 1)]
+    public void ChangedPreset_SwitchesBackOnce(string[] active, bool switchedBack, int expected) =>
+        Assert.Equal(expected, (int)BossModIpc.CheckPreset(active, "Questionable", switchedBack));
+
+    [Fact]
+    public void PausedPreset_CannotSwitchBack() =>
+        Assert.Equal(BossModIpc.EPresetCheck.Lost, BossModIpc.CheckPreset(["AutoDuty"], null, false));
 
     private void Add(BossModIpc.EPreset preset) =>
         typeof(BossModIpc).GetMethod("AddPreset", Flags)!.Invoke(_ipc, [preset]);

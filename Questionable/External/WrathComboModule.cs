@@ -17,6 +17,7 @@ internal sealed class WrathComboModule : ICombatModule, IDisposable
 
     private readonly IFramework _framework;
     private readonly ILogger<WrathComboModule> _logger;
+    private readonly BossModIpc _bossModIpc;
 
     private Guid? _lease;
     private bool _cleanupFailureLogged;
@@ -24,11 +25,13 @@ internal sealed class WrathComboModule : ICombatModule, IDisposable
     public WrathComboModule(ILogger<WrathComboModule> logger,
         Configuration configuration,
         IDalamudPluginInterface pluginInterface,
-        IFramework framework)
+        IFramework framework,
+        BossModIpc bossModIpc)
     {
         _logger = logger;
         _configuration = configuration;
         _framework = framework;
+        _bossModIpc = bossModIpc;
 
         _callback =
             pluginInterface.GetIpcProvider<int, string, object>(
@@ -53,7 +56,18 @@ internal sealed class WrathComboModule : ICombatModule, IDisposable
         }
     }
 
+    public bool MovesPlayer => true;
+
     public bool Start(CombatController.CombatData combatData)
+    {
+        _bossModIpc.SetActivePreset(BossModIpc.EPreset.Passive);
+        if (StartRotation())
+            return true;
+        _bossModIpc.StopPreset();
+        return false;
+    }
+
+    private bool StartRotation()
     {
         if (_lease != null)
             return false;
@@ -179,6 +193,12 @@ internal sealed class WrathComboModule : ICombatModule, IDisposable
 
     public bool Stop()
     {
+        bool released = StopRotation();
+        return _bossModIpc.StopPreset() && released;
+    }
+
+    private bool StopRotation()
+    {
         try
         {
             if (_lease is { } lease)
@@ -202,6 +222,7 @@ internal sealed class WrathComboModule : ICombatModule, IDisposable
 
     public void VerifyActive()
     {
+        _bossModIpc.VerifyPreset();
         if (_lease == null)
             throw new TaskException("Wrath Combo stopped letting Questionable control it.");
         try

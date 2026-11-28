@@ -134,7 +134,7 @@ internal static class QuestBattle
     {
         protected override bool Start()
         {
-            bossModIpc.StartQuestBattle(Task.CfcId);
+            bossModIpc.StartQuestBattle();
             return true;
         }
 

@@ -14,6 +14,8 @@ internal sealed class ItemUseModule(IServiceProvider serviceProvider, ICondition
 
     public string Name => _delegate?.Name ?? "Item use";
 
+    public bool MovesPlayer => _delegate?.MovesPlayer ?? false;
+
     public bool CanHandleFight(CombatController.CombatData combatData)
     {
         if (combatData.CombatItemUse == null)

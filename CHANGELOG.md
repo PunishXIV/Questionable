@@ -1,15 +1,5 @@
-- Bug fix: /qst mail no longer walks to a delivery moogle when there's no mail to claim -Kage
-- Change: The debug quest sim is easier to use: /qst sim opens a window with every step to start from, Skip goes on to the next sequence after a sequence's last step, and /qst sim <id> starts where you are in the quest -Kage
-- Change: When Boss Mod and Boss Mod Reborn are both loaded, Boss Mod Reborn is switched off while Questionable runs and comes back on when it stops. This fixes fights failing with "Unable to read BossMod setting" -Kage
-- Bug fix: Travel no longer fails with "MappingTheRealm is already executing a route" right after stopping and starting, or when a step is retried -Kage
-- Bug fix: On the day an allied society ranks up, Questionable now also takes the quests from the old rank instead of looping at the quest giver -Kage
-- Bug fix: A character left on a crafter or gatherer now switches to a combat job before taking a story quest, and no longer gets switched back to that crafter or gatherer for the quest's fights -Kage
-- Bug fix: Travel no longer stops with an error when it ends right next to the NPC but the NPC can't be targeted, for example when the quest was already handed in on the way -Kage
-- Bug fix: The character list waits with shared settings until a new character has reached its starting city, and tries the inn only once, so it no longer fills the chat with red errors -Kage
-- Bug fix: When Stylist stays busy, Questionable now skips that gear update and keeps questing instead of stopping -Kage
-- Bug fix: Fights that start when you walk into an area now go to the spot itself instead of stopping at the target, for example Power of Deduction -Kage
-- Bug fix: Steps that wait for a walking NPC now go to the waiting spot instead of chasing the NPC, for example Lost Promise -Kage
-- Bug fix: A Brother's Duty now follows from the hiding spots instead of walking right up to the NPC -Kage
-- Bug fix: The Wachumeqimeqi fishing and metalworking quests and two other Dawntrail delivery chains now go on to the next quest in the chain -Kage
-- Bug fix: Allied society story quests that open as soon as you reach a rank, like the Qitari stela quests, no longer show as locked -Kage
-- Change: Eight Studium and Wachumeqimeqi crafting quests now gather and craft their own materials first, as long as you have the gathering and crafting jobs for it -Kage
+- Change: The Plugins page now links MappingTheRealm and Knightshopper to their own GitHub pages -Kage
+- Change: Questionable now handles Boss Mod presets like AutoDuty: it turns other presets off while it fights and leaves them all off afterwards, instead of refusing when several are on -Kage
+- Change: With Rotation Solver Reborn or Wrath Combo, Boss Mod now handles movement in fights through a passive preset, so Boss Mod is required for every combat choice -Kage
+- Bug fix: If another plugin switches Boss Mod's preset during a fight, Questionable switches its own back once instead of stopping -Kage
+- Change: Boss Mod's old AI mode is now switched off when Questionable fights and stays off -Kage
