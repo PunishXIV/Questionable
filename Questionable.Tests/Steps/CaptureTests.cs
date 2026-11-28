@@ -14,4 +14,11 @@ public sealed class CaptureTests
     public void ShouldCapture_ChecksHpLevelAndUse(bool used, float hp, float threshold, byte target, short player,
         bool expected) =>
         Assert.Equal(expected, Capture.Executor.ShouldCapture(used, hp, threshold, target, player));
+
+    [Theory]
+    [InlineData(0f, 0.3f)]
+    [InlineData(0.2f, 0.3f)]
+    [InlineData(0.4f, 0.5f)]
+    public void CaptureAt_StaysAboveOneHit(float biggestHit, float expected) =>
+        Assert.Equal(expected, Capture.Executor.CaptureAt(0.3f, biggestHit), 3);
 }

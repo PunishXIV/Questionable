@@ -3,3 +3,4 @@
 - Change: With Rotation Solver Reborn or Wrath Combo, Boss Mod now handles movement in fights through a passive preset, so Boss Mod is required for every combat choice -Kage
 - Bug fix: If another plugin switches Boss Mod's preset during a fight, Questionable switches its own back once instead of stopping -Kage
 - Change: Boss Mod's old AI mode is now switched off when Questionable fights and stays off -Kage
+- Bug fix: Beastmaster captures now wait for lower HP, which raises the capture chance, without killing the target first, and try up to 20 times -Kage

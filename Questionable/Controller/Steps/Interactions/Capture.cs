@@ -41,9 +41,10 @@ internal static class Capture
         ICondition condition,
         ILogger<Executor> logger) : TaskExecutor<Task>
     {
-        private const float WeakenedHp = 0.6f;
+        // The lower the HP, the better the capture chance.
+        private const float WeakenedHp = 0.3f;
         private const float Reach = 3f;
-        private const int MaxTries = 8;
+        private const int MaxTries = 20;
         private static readonly TimeSpan Timeout = TimeSpan.FromMinutes(15);
 
         private EStep _step;
@@ -56,6 +57,8 @@ internal static class Capture
         private bool _eligible;
         private int _tries;
         private int _killedEarly;
+        private float _lastHp;
+        private float _biggestHit;
 
         protected override unsafe bool Start()
         {
@@ -149,6 +152,8 @@ internal static class Capture
         {
             _targetId = target.GameObjectId;
             _captureUsed = !capture;
+            _lastHp = 1f;
+            _biggestHit = 0f;
             _eligible = capture && target.Level <= PlayerState.Instance()->CurrentLevel;
             logger.LogInformation("Fighting {Target} (Lv{Level}), capture: {Capture}", target.Name, target.Level, capture);
             _step = EStep.Fight;
@@ -184,7 +189,9 @@ internal static class Capture
             }
 
             float hp = (float)target.CurrentHp / target.MaxHp;
-            float threshold = _killedEarly >= 2 ? 1f : WeakenedHp;
+            _biggestHit = Math.Max(_biggestHit, _lastHp - hp);
+            _lastHp = hp;
+            float threshold = _killedEarly >= 2 ? 1f : CaptureAt(WeakenedHp, _biggestHit);
             if (ShouldCapture(_captureUsed, hp, threshold, target.Level, PlayerState.Instance()->CurrentLevel))
             {
                 if (gameFunctions.UseAction(target, EAction.Capture))
@@ -219,6 +226,9 @@ internal static class Capture
             _nextTry = DateTime.Now.AddSeconds(1);
             return ETaskResult.StillRunning;
         }
+
+        // Capture before the next hit could kill it: with a margin over the biggest drop seen on this target.
+        internal static float CaptureAt(float weakened, float biggestHit) => Math.Max(weakened, biggestHit * 1.25f);
 
         internal static bool ShouldCapture(bool used, float hp, float threshold, byte targetLevel, short playerLevel) =>
             !used && targetLevel <= playerLevel && hp <= threshold;
