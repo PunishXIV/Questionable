@@ -1,7 +1,4 @@
-﻿using Dalamud.Game.ClientState.Conditions;
-using FFXIVClientStructs.FFXIV.Client.Game;
-using Questionable.Model.Common;
-using Questionable.Model.Questing;
+﻿using FFXIVClientStructs.FFXIV.Client.Game;
 namespace Questionable.Controller.Steps.Interactions;
 
 internal static class Jump
@@ -13,48 +10,53 @@ internal static class Jump
             if (step.InteractionType != EInteractionType.Jump)
                 return null;
 
-            ArgumentNullException.ThrowIfNull(step.JumpDestination);
+            if (step.JumpDestination == null)
+                throw new ArgumentException($"{nameof(step.JumpDestination)} is missing", nameof(step));
 
             if (step.JumpDestination.Type == EJumpType.SingleJump)
-                return new SingleJumpTask(step.DataId, step.JumpDestination, step.Comment);
+                return new SingleTask(step.DataId, step.JumpDestination, step.Comment);
 
-            return new RepeatedJumpTask(step.DataId, step.JumpDestination, step.Comment);
+            return new RepeatedTask(step.DataId, step.JumpDestination, step.Comment);
         }
     }
 
     internal interface IJumpTask : ITask
     {
         uint? DataId { get; }
-        JumpDestination JumpDestination { get; }
+        JumpDestination Destination { get; }
         string? Comment { get; }
     }
 
-    internal sealed record SingleJumpTask
+    internal sealed record SingleTask
     (
         uint? DataId,
-        JumpDestination JumpDestination,
+        JumpDestination Destination,
         string? Comment) : IJumpTask
     {
         public override string ToString() => $"Jump({Comment})";
     }
 
-    internal abstract class JumpBase<T>
+    internal abstract class ExecutorBase<T>
     (
-        MovementController movementController,
+        NavmeshIpc navmesh,
         IObjectTable objectTable,
-        IFramework framework) : TaskExecutor<T>
+        IFramework framework) : TaskExecutor<T>, ITaskExecutor.IStoppable
     where T : class, IJumpTask
     {
+        private DateTime _startedAt = DateTime.MaxValue;
+
+        protected NavmeshIpc Navmesh => navmesh;
+
         protected override bool Start()
         {
-            float stopDistance = Task.JumpDestination.CalculateStopDistance();
-            if ((objectTable[0]!.Position - Task.JumpDestination.Position).Length() <= stopDistance)
+            float stopDistance = Task.Destination.CalculateStopDistance();
+            if ((objectTable[0]!.Position - Task.Destination.Position).Length() <= stopDistance)
                 return false;
 
-            movementController.NavigateTo(EMovementType.Quest, Task.DataId, [Task.JumpDestination.Position], new()
-            {
-                StopDistance = Task.JumpDestination.StopDistance ?? stopDistance,
-            });
+            // MappingTheRealm only follows the navmesh and can't jump; the run-up has to be a straight line.
+            if (!navmesh.MoveStraight(Task.Destination.Position))
+                throw new TaskException("vnavmesh couldn't start the run-up for the jump");
+            _startedAt = DateTime.Now;
             framework.RunOnTick(() =>
                 {
                     unsafe
@@ -62,48 +64,53 @@ internal static class Jump
                         ActionManager.Instance()->UseAction(ActionType.GeneralAction, 2);
                     }
                 },
-                TimeSpan.FromSeconds(Task.JumpDestination.DelaySeconds ?? 0.5f));
+                TimeSpan.FromSeconds(Task.Destination.DelaySeconds ?? 0.5f));
             return true;
         }
 
         public override ETaskResult Update()
         {
-            if (movementController.IsPathfinding || movementController.IsPathRunning)
-                return ETaskResult.StillRunning;
+            if (objectTable[0] is { } player &&
+                (player.Position - Task.Destination.Position).Length() <= Task.Destination.CalculateStopDistance())
+            {
+                navmesh.Stop();
+                return ETaskResult.TaskComplete;
+            }
 
-            DateTime movementStartedAt = movementController.MovementStartedAt;
-            if (movementStartedAt == DateTime.MaxValue || movementStartedAt.AddSeconds(1) >= DateTime.Now)
+            if (navmesh.GetPathRunning() == true || _startedAt.AddSeconds(1) >= DateTime.Now)
                 return ETaskResult.StillRunning;
 
             return ETaskResult.TaskComplete;
         }
 
+        public void StopNow() => navmesh.Stop();
+
         public override bool ShouldInterruptOnDamage() => true;
     }
 
-    internal sealed class DoSingleJump
+    internal sealed class SingleExecutor
     (
-        MovementController movementController,
+        NavmeshIpc navmesh,
         IObjectTable objectTable,
-        IFramework framework) : JumpBase<SingleJumpTask>(movementController, objectTable, framework);
+        IFramework framework) : ExecutorBase<SingleTask>(navmesh, objectTable, framework);
 
-    internal sealed record RepeatedJumpTask
+    internal sealed record RepeatedTask
     (
         uint? DataId,
-        JumpDestination JumpDestination,
+        JumpDestination Destination,
         string? Comment) : IJumpTask
     {
         public override string ToString() => $"RepeatedJump({Comment})";
     }
 
-    internal sealed class DoRepeatedJumps
+    internal sealed class RepeatedExecutor
     (
-        MovementController movementController,
+        NavmeshIpc navmesh,
         IObjectTable objectTable,
         IFramework framework,
         ICondition condition,
-        ILogger<DoRepeatedJumps> logger)
-        : JumpBase<RepeatedJumpTask>(movementController, objectTable, framework)
+        ILogger<RepeatedExecutor> logger)
+        : ExecutorBase<RepeatedTask>(navmesh, objectTable, framework)
     {
         private readonly IObjectTable _objectTable = objectTable;
         private int _attempts;
@@ -111,7 +118,7 @@ internal static class Jump
 
         protected override bool Start()
         {
-            _continueAt = DateTime.Now + TimeSpan.FromSeconds(2 * (Task.JumpDestination.DelaySeconds ?? 0.5f));
+            _continueAt = DateTime.Now + TimeSpan.FromSeconds(2 * (Task.Destination.DelaySeconds ?? 0.5f));
             return base.Start();
         }
 
@@ -120,17 +127,18 @@ internal static class Jump
             if (DateTime.Now < _continueAt || condition[ConditionFlag.Jumping])
                 return ETaskResult.StillRunning;
 
-            float stopDistance = Task.JumpDestination.CalculateStopDistance();
-            if (_objectTable[0] == null)
+            float stopDistance = Task.Destination.CalculateStopDistance();
+            if (_objectTable[0] is not { } player)
                 return ETaskResult.StillRunning;
-            if ((_objectTable[0]!.Position - Task.JumpDestination.Position).Length() <= stopDistance ||
-                _objectTable[0]?.Position.Y >= Task.JumpDestination.Position.Y - 0.5f)
+            if ((player.Position - Task.Destination.Position).Length() <= stopDistance ||
+                player.Position.Y >= Task.Destination.Position.Y - 0.5f)
             {
+                Navmesh.Stop();
                 return ETaskResult.TaskComplete;
             }
 
-            logger.LogTrace("Y-Heights for jumps: player={A}, target={B}", _objectTable[0]?.Position.Y,
-                Task.JumpDestination.Position.Y - 0.5f);
+            logger.LogTrace("Y-Heights for jumps: player={A}, target={B}", player.Position.Y,
+                Task.Destination.Position.Y - 0.5f);
             unsafe
             {
                 if (ActionManager.Instance()->UseAction(ActionType.GeneralAction, 2))
@@ -140,7 +148,7 @@ internal static class Jump
             if (_attempts >= 50)
                 throw new TaskException("Tried to jump too many times, didn't reach the target");
 
-            _continueAt = DateTime.Now + TimeSpan.FromSeconds(Task.JumpDestination.DelaySeconds ?? 0.5f);
+            _continueAt = DateTime.Now + TimeSpan.FromSeconds(Task.Destination.DelaySeconds ?? 0.5f);
             return ETaskResult.StillRunning;
         }
     }

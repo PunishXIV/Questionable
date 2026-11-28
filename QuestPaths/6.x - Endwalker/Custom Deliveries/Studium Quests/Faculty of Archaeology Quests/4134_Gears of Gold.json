@@ -1,34 +1,74 @@
 ﻿{
-  "$schema": "https://qstxiv.github.io/schema/quest-v1.json",
+  "$schema": "https://raw.githubusercontent.com/PunishXIV/Questionable/new-main/QuestPaths/quest-v2.json",
   "Author": "alydev",
   "Comment": "Autocraft requires:\n6x High Durium Ingot\n6x Pewter Ingot\n12x Stonegold Ingot",
   "LastChecked": {"Username": "alydev", "Date": "2026-07-31"},
   "QuestSequence": [
     {
       "Sequence": 0,
+      "TerritoryId": 962,
       "Steps": [
         {
           "DataId": 1039203,
-          "Position": {
-            "X": -277.689,
-            "Y": 21.846,
-            "Z": -139.064
-          },
-          "TerritoryId": 962,
+          "Position": [-277.689, 21.846, -139.064],
           "InteractionType": "AcceptQuest",
-          "AethernetShortcut": [
-            "[Old Sharlayan] Aetheryte Plaza",
-            "[Old Sharlayan] The Studium"
-          ],
           "$": "auto: issuer 1039203 (Rurusha)"
         }
       ]
     },
     {
       "Sequence": 255,
+      "TerritoryId": 962,
       "Steps": [
         {
-          "TerritoryId": 962,
+          "InteractionType": "Gather",
+          "ItemsToGather": [
+            {
+              "ItemId": 36163,
+              "ItemCount": 30
+            },
+            {
+              "ItemId": 5113,
+              "ItemCount": 6
+            },
+            {
+              "ItemId": 36175,
+              "ItemCount": 30
+            },
+            {
+              "ItemId": 5107,
+              "ItemCount": 6
+            },
+            {
+              "ItemId": 27697,
+              "ItemCount": 48
+            },
+            {
+              "ItemId": 5118,
+              "ItemCount": 12
+            }
+          ],
+          "SkipConditions": { "StepIf": { "ExtraCondition": "NewGamePlus" } }
+        },
+        {
+          "InteractionType": "Craft",
+          "ItemId": 36169,
+          "ItemCount": 6,
+          "SkipConditions": { "StepIf": { "ExtraCondition": "NewGamePlus" } }
+        },
+        {
+          "InteractionType": "Craft",
+          "ItemId": 36183,
+          "ItemCount": 6,
+          "SkipConditions": { "StepIf": { "ExtraCondition": "NewGamePlus" } }
+        },
+        {
+          "InteractionType": "Craft",
+          "ItemId": 27709,
+          "ItemCount": 12,
+          "SkipConditions": { "StepIf": { "ExtraCondition": "NewGamePlus" } }
+        },
+        {
           "InteractionType": "Craft",
           "ItemId": 35589,
           "ItemCount": 6,
@@ -36,17 +76,8 @@
         },
         {
           "DataId": 1039203,
-          "Position": {
-            "X": -277.689,
-            "Y": 21.846,
-            "Z": -139.064
-          },
-          "TerritoryId": 962,
+          "Position": [-277.689, 21.846, -139.064],
           "InteractionType": "CompleteQuest",
-          "AethernetShortcut": [
-            "[Old Sharlayan] Aetheryte Plaza",
-            "[Old Sharlayan] The Studium"
-          ],
           "$": "auto: todo turn-in -> 1039203 (Rurusha)"
         }
       ]

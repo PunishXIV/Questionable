@@ -1,34 +1,74 @@
 ﻿{
-  "$schema": "https://qstxiv.github.io/schema/quest-v1.json",
+  "$schema": "https://raw.githubusercontent.com/PunishXIV/Questionable/new-main/QuestPaths/quest-v2.json",
   "Author": "alydev",
   "Comment": "Autocraft requires:\n6x Ruthenium Ingot\n6x Lar Ingot\n6x Mountain Chromite Ingot",
   "LastChecked": {"Username": "alydev", "Date": "2026-09-05"},
   "QuestSequence": [
     {
       "Sequence": 0,
+      "TerritoryId": 1185,
       "Steps": [
         {
           "DataId": 1047135,
-          "Position": {
-            "X": 180.407,
-            "Y": -13.9926,
-            "Z": 1.98725
-          },
-          "TerritoryId": 1185,
+          "Position": [180.407, -13.9926, 1.98725],
           "InteractionType": "AcceptQuest",
-          "AethernetShortcut": [
-            "[Tuliyollal] Aetheryte Plaza",
-            "[Tuliyollal] Wachumeqimeqi"
-          ],
           "$": "auto: issuer 1047135 (Rral Soj)"
         }
       ]
     },
     {
       "Sequence": 255,
+      "TerritoryId": 1185,
       "Steps": [
         {
-          "TerritoryId": 1185,
+          "InteractionType": "Gather",
+          "ItemsToGather": [
+            {
+              "ItemId": 43993,
+              "ItemCount": 30
+            },
+            {
+              "ItemId": 36163,
+              "ItemCount": 6
+            },
+            {
+              "ItemId": 44002,
+              "ItemCount": 30
+            },
+            {
+              "ItemId": 36162,
+              "ItemCount": 6
+            },
+            {
+              "ItemId": 43992,
+              "ItemCount": 30
+            },
+            {
+              "ItemId": 19957,
+              "ItemCount": 6
+            }
+          ],
+          "SkipConditions": { "StepIf": { "ExtraCondition": "NewGamePlus" } }
+        },
+        {
+          "InteractionType": "Craft",
+          "ItemId": 43998,
+          "ItemCount": 6,
+          "SkipConditions": { "StepIf": { "ExtraCondition": "NewGamePlus" } }
+        },
+        {
+          "InteractionType": "Craft",
+          "ItemId": 44008,
+          "ItemCount": 6,
+          "SkipConditions": { "StepIf": { "ExtraCondition": "NewGamePlus" } }
+        },
+        {
+          "InteractionType": "Craft",
+          "ItemId": 43997,
+          "ItemCount": 6,
+          "SkipConditions": { "StepIf": { "ExtraCondition": "NewGamePlus" } }
+        },
+        {
           "InteractionType": "Craft",
           "ItemId": 43888,
           "ItemCount": 6,
@@ -41,18 +81,9 @@
         },
         {
           "DataId": 1047135,
-          "Position": {
-            "X": 180.407,
-            "Y": -13.9926,
-            "Z": 1.98725
-          },
-          "TerritoryId": 1185,
+          "Position": [180.407, -13.9926, 1.98725],
           "InteractionType": "CompleteQuest",
-          "AethernetShortcut": [
-            "[Tuliyollal] Aetheryte Plaza",
-            "[Tuliyollal] Wachumeqimeqi"
-          ],
-          "$": "auto: todo turn-in -> 1047135 (Rral Soj)"
+          "NextQuestId": 4971
         }
       ]
     }

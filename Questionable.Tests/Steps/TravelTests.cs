@@ -1,0 +1,90 @@
+using Questionable.Controller.Steps;
+using Questionable.Controller.Steps.Movement;
+using Questionable.Domain;
+using Questionable.Tests.TestData;
+using Questionable.Model.Questing;
+using Xunit;
+
+namespace Questionable.Tests.Steps;
+
+public sealed class TravelTests
+{
+    [Fact]
+    public void LostMount_FindsIssuer()
+    {
+        QuestStep issuer = new(EInteractionType.Interact, 1052562, null, 1189);
+        QuestSequence lights = QuestTestData.Seq(2, new QuestStep(EInteractionType.Action, 2014724, null, 1189));
+        Quest quest = QuestTestData.CreateQuest(new QuestId(5273),
+            QuestTestData.Seq(0, new QuestStep(EInteractionType.AcceptQuest, 1052562, null, 1189)),
+            QuestTestData.Seq(1, issuer), lights);
+
+        Assert.Same(issuer, QuestCleanUp.Issuer(quest, lights, [1052562]));
+        Assert.Null(QuestCleanUp.Issuer(quest, quest.FindSequence(1)!, [1052562]));
+        Assert.Null(QuestCleanUp.Issuer(quest, lights, [1016087]));
+    }
+
+    [Theory]
+    [InlineData(true, 3.5f, false, true)]
+    [InlineData(true, 3, false, false)]
+    [InlineData(false, 4.5f, false, false)]
+    [InlineData(false, 5.5f, false, true)]
+    [InlineData(true, 2.5f, true, true)]
+    [InlineData(false, 2.5f, true, true)]
+    [InlineData(false, 2, true, false)]
+    public void KeepWalking_StaysNearNpc(bool walking, float gap, bool resting, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.KeepWalking(walking, gap, resting));
+
+    [Theory]
+    [InlineData(true, true, true)]
+    [InlineData(true, false, false)]
+    [InlineData(false, true, false)]
+    public void KeepsRoute_OnlyWhileMtrRuns(bool routeOpen, bool pathing, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.KeepsRoute(routeOpen, pathing));
+
+    [Theory]
+    [InlineData(EInteractionType.Interact, null, true)]
+    [InlineData(EInteractionType.WaitForNpcAtPosition, null, false)]
+    [InlineData(EInteractionType.Combat, EEnemySpawnType.AutoOnEnterArea, false)]
+    [InlineData(EInteractionType.Combat, EEnemySpawnType.AfterInteraction, true)]
+    public void InteractTarget_OnlyWhereTheTargetMatters(EInteractionType type, EEnemySpawnType? spawn, bool byId) =>
+        Assert.Equal(byId ? 1007541u : null,
+            Travel.InteractTarget(new QuestStep { InteractionType = type, EnemySpawnType = spawn, DataId = 1007541 }));
+
+    [Theory]
+    [InlineData(0.15f, true)]
+    [InlineData(2.9f, true)]
+    [InlineData(5f, false)]
+    public void FailedRoute_NextToTarget_Arrives(float gap, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.CloseEnough(new(10, 0, 10), new(10, gap, 10)));
+
+    [Theory]
+    [InlineData(true, 0, true)]
+    [InlineData(true, 14, true)]
+    [InlineData(true, 15, false)]
+    [InlineData(false, 0, false)]
+    public void OldRoute_WaitsUpTo15Seconds(bool pathing, int seconds, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.WaitsForOldRoute(pathing, TimeSpan.FromSeconds(seconds)));
+
+    [Theory]
+    [InlineData(EInteractionType.WalkTo, false, true)]
+    [InlineData(EInteractionType.WaitForNpcAtPosition, false, true)]
+    [InlineData(EInteractionType.WalkTo, null, false)]
+    [InlineData(EInteractionType.AcceptQuest, false, false)]
+    [InlineData(EInteractionType.Interact, false, false)]
+    public void Follows_OnlyNoMountFollowSteps(EInteractionType type, bool? mount, bool expected) =>
+        Assert.Equal(expected, Travel.Follows(new QuestStep { InteractionType = type, Mount = mount }));
+
+    [Theory]
+    [InlineData(false, false, true)]
+    [InlineData(true, false, false)]
+    [InlineData(false, true, false)]
+    public void Fight_InterruptsOnlyBeforeRoute(bool started, bool vnav, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.BeforeRoute(started, vnav));
+
+    [Theory]
+    [InlineData(true, true, true)]
+    [InlineData(true, false, false)]
+    [InlineData(false, true, false)]
+    public void FailedInFight_RetriesAfterFight(bool faulted, bool inCombat, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.FightBrokeRoute(faulted, inCombat));
+}
