@@ -64,7 +64,7 @@ public sealed class GatheredItemDeserializationTests
 
         var step = JsonNode.Parse(json)!.Deserialize<QuestStep>();
         var (quest, sequence, _) = QuestTestData.FactoryContext(new QuestId(2621), 4, step!);
-        var factory = new Gather.Factory();
+        var factory = new Gather.Factory(null!);
 
         var task = factory.CreateAllTasks(quest, sequence, step!).OfType<Gather.Task>().Single();
 
