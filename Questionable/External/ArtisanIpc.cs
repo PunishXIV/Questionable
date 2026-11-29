@@ -10,8 +10,6 @@ internal sealed class ArtisanIpc : Ipc, IDisposable
     private readonly CraftingState _operation;
     private readonly ICondition _condition;
     private readonly EzIPCDisposalToken[] _disposalTokens;
-    private bool _stoppedBeforeQueue = true;
-    private bool _stopFromQueue;
 
     [EzIPC("CraftItem")] private readonly Action<ushort, int> _craftItem = null!;
     [EzIPC("GetLists")] private readonly Func<Dictionary<int, string>> _getLists = null!;
@@ -29,54 +27,23 @@ internal sealed class ArtisanIpc : Ipc, IDisposable
         _operation = operation;
         _condition = condition;
         _disposalTokens = EzIPC.Init(this, InternalName, SafeWrapper.None);
-        _condition.ConditionChange += OnConditionChange;
     }
 
-    // Solo quest battles go through a Duty Finder pop too, and Artisan's "pause when Duty Finder is ready" stops it there.
-    private void OnConditionChange(ConditionFlag flag, bool value)
-    {
-        if (flag == ConditionFlag.InDutyQueue && value)
-            _stoppedBeforeQueue = StopRequested() ?? true;
-        else if (flag == ConditionFlag.WaitingForDutyFinder && !value)
-            _stopFromQueue |= StopFromQueue(_stoppedBeforeQueue, StopRequested() ?? false);
-    }
+    // Artisan's "pause when Duty Finder is ready" only clears its stop when you leave a duty, so a declined or expired pop leaves it set.
+    internal static bool IsLeftoverStop(bool inDutyOrQueue, bool artisanWorking) => !inDutyOrQueue && !artisanWorking;
 
-    internal static bool StopFromQueue(bool stoppedBefore, bool stoppedAfter) => !stoppedBefore && stoppedAfter;
-
-    private bool? StopRequested()
+    public bool TryClearLeftoverStop()
     {
+        bool inDutyOrQueue = _condition[ConditionFlag.InDutyQueue] || _condition[ConditionFlag.WaitingForDutyFinder] ||
+                             _condition[ConditionFlag.BoundByDuty] || _condition[ConditionFlag.BoundByDuty56];
         try
         {
-            return _getStopRequest();
-        }
-        catch (Exception e)
-        {
-            _logger.LogDebug(e, "Unable to read Artisan's stop request");
-            return null;
-        }
-    }
-
-    // Only the stop a duty pop left behind; a stop another plugin set, or a paused list or Endurance, stays.
-    public bool TryClearDutyStop()
-    {
-        if (!_stopFromQueue || _condition[ConditionFlag.InDutyQueue] || _condition[ConditionFlag.WaitingForDutyFinder] ||
-            _condition[ConditionFlag.BoundByDuty] || _condition[ConditionFlag.BoundByDuty56])
-            return false;
-
-        try
-        {
-            if (!_getStopRequest())
-            {
-                _stopFromQueue = false;
-                return false;
-            }
-
-            if (_isListPaused() || _isListRunning() || _getEnduranceStatus())
+            if (!_getStopRequest() ||
+                !IsLeftoverStop(inDutyOrQueue, _isListPaused() || _isListRunning() || _getEnduranceStatus()))
                 return false;
 
-            _logger.LogInformation("Clearing the stop request Artisan set at a Duty Finder pop");
+            _logger.LogInformation("Clearing Artisan's leftover stop request (no duty or queue, no list or Endurance running)");
             _setStopRequest(false);
-            _stopFromQueue = false;
             return true;
         }
         catch (Exception e)
@@ -176,7 +143,6 @@ internal sealed class ArtisanIpc : Ipc, IDisposable
             // Never clear another caller's stop request or resume its paused list.
             if (_getStopRequest())
                 return ArtisanStatus.Stopped;
-            _stopFromQueue = false;
             if (_isListPaused())
                 return ArtisanStatus.Paused;
             if (_isListRunning() || _getEnduranceStatus())
@@ -190,11 +156,7 @@ internal sealed class ArtisanIpc : Ipc, IDisposable
         }
     }
 
-    public void Dispose()
-    {
-        _condition.ConditionChange -= OnConditionChange;
-        DisposeAll(_disposalTokens);
-    }
+    public void Dispose() => DisposeAll(_disposalTokens);
 }
 
 internal enum ArtisanStartResult

@@ -237,21 +237,26 @@ internal sealed class BossModIpc : Ipc, IDisposable
         try
         {
             EnsureProvider(session);
+            List<string> active = session.PresetPending ? _getActivePresets() : [];
             EPresetCheck check = session.PresetPending
-                ? CheckPreset(_getActivePresets(), session.ExpectedPreset, session.SwitchedBack)
+                ? CheckPreset(active, session.ExpectedPreset, session.SwitchedBack)
                 : EPresetCheck.Ok;
             if (check == EPresetCheck.SwitchBack)
             {
                 session.SwitchedBack = true;
-                _logger.LogWarning("Another plugin switched BossMod away from {Preset}; switching it back once", session.ExpectedPreset);
+                _logger.LogWarning("Another plugin switched BossMod away from {Preset} (active: {Active}); switching it back once",
+                    session.ExpectedPreset, PresetNames(active));
                 if (_setPreset(session.ExpectedPreset!))
-                    check = CheckPreset(_getActivePresets(), session.ExpectedPreset, session.SwitchedBack);
+                {
+                    active = _getActivePresets();
+                    check = CheckPreset(active, session.ExpectedPreset, session.SwitchedBack);
+                }
             }
             if (check != EPresetCheck.Ok)
             {
                 session.ControlLost = true;
                 session.PresetPending = false;
-                throw new TaskException("BossMod's active preset changed. Stop its presets, then confirm it is stopped.");
+                throw new TaskException($"BossMod's active preset changed to {PresetNames(active)}. Stop its presets, then confirm it is stopped.");
             }
         }
         catch (Exception e)
@@ -351,6 +356,10 @@ internal sealed class BossModIpc : Ipc, IDisposable
     }
 
     // Another plugin may switch the preset once per fight and gets switched back; a second switch is a real conflict.
+    // Names the plugin that took Boss Mod over (AutoDuty, RSR); the zips can't show it otherwise.
+    internal static string PresetNames(IReadOnlyList<string> active) =>
+        active.Count == 0 ? "no preset" : string.Join(", ", active.Select(x => $"'{x}'"));
+
     internal static EPresetCheck CheckPreset(IReadOnlyList<string> active, string? expected, bool switchedBack)
     {
         if (active.Count <= 1 && string.Equals(active.Count == 1 ? active[0] : null, expected, StringComparison.Ordinal))

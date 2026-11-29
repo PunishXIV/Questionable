@@ -111,7 +111,7 @@ internal static class Craft
     internal static void ThrowIfHeld(ArtisanStatus status)
     {
         if (status == ArtisanStatus.Stopped)
-            throw new NeedsPlayerException("Artisan has a stop request; reload Artisan or turn on \"Resume Endurance and unpause lists when done\" in its settings, then restart Questionable");
+            throw new NeedsPlayerException("Artisan has a stop request while a duty, a queue or its own list or Endurance is active; finish or cancel that, then restart Questionable");
         if (status == ArtisanStatus.Paused)
             throw new NeedsPlayerException("Artisan's crafting list is paused; resume or cancel it, then restart Questionable");
     }
@@ -156,7 +156,7 @@ internal static class Craft
         public override ETaskResult Update()
         {
             ArtisanStatus status = artisanIpc.GetStatus();
-            if (status == ArtisanStatus.Stopped && artisanIpc.TryClearDutyStop())
+            if (status == ArtisanStatus.Stopped && artisanIpc.TryClearLeftoverStop())
                 status = artisanIpc.GetStatus();
             if (status != _lastStatus && status != ArtisanStatus.Idle)
                 logger.LogInformation("Waiting for Artisan to finish ({Status}) before crafting", status);

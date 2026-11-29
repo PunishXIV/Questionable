@@ -39,6 +39,7 @@ internal static class Travel
         : TaskExecutor<Task>, IStoppable
     {
         private const float VnavArrival = 3f;
+        private const int TakeOffTries = 5;
         private const float NearTarget = 3.5f;
         private static readonly TimeSpan BusyWait = TimeSpan.FromSeconds(15);
 
@@ -61,7 +62,7 @@ internal static class Travel
         private DateTime? _idleSince;
         private bool _onMount;
         private bool _fly;
-        private bool _jumped;
+        private int _jumps;
 
         protected override bool Start()
         {
@@ -71,7 +72,7 @@ internal static class Travel
             _vnavSince = null;
             _onMount = false;
             _fly = false;
-            _jumped = false;
+            _jumps = 0;
             _paused = false;
             _heading = null;
             _leaderAt = null;
@@ -136,9 +137,10 @@ internal static class Travel
                 bool inFlight = condition[ConditionFlag.InFlight];
                 if (_fly && !inFlight)
                 {
-                    if (_jumped)
+                    // One jump doesn't always lift the mount off (2182, 2319); the old Questionable kept jumping.
+                    if (_jumps++ >= TakeOffTries)
                         throw new TaskException("vnavmesh found no path on the ground, and the quest mount can't fly here");
-                    _jumped = true;
+                    logger.LogInformation("Taking off on the quest mount (try {Try} of {Max})", _jumps, TakeOffTries);
                     gameFunctions.Jump();
                     Restart(TimeSpan.FromSeconds(1));
                     return;

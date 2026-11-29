@@ -126,6 +126,13 @@ public sealed class BossModIpcTests : IDisposable
         Assert.Equal(expected, (int)BossModIpc.CheckPreset(active, "Questionable", switchedBack));
 
     [Fact]
+    public void ChangedPreset_NamesActivePresets()
+    {
+        Assert.Equal("'Questionable', 'AutoDuty'", BossModIpc.PresetNames(["Questionable", "AutoDuty"]));
+        Assert.Equal("no preset", BossModIpc.PresetNames([]));
+    }
+
+    [Fact]
     public void PausedPreset_CannotSwitchBack() =>
         Assert.Equal(BossModIpc.EPresetCheck.Lost, BossModIpc.CheckPreset(["AutoDuty"], null, false));
 

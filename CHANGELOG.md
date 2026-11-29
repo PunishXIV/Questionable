@@ -1,3 +1,3 @@
-- Change: When every step of a quest part is done but the game didn't move on, Questionable now redoes that part after a short wait, also with 'Retry the current step when stuck' off -Kage
-- Bug fix: Facewear you already have is no longer redeemed again and again; any item the game refuses is skipped until you get more of it -Kage
-- Feature: When an allied society quest's craft isn't high quality or comes out short, Questionable gets new materials and crafts again (up to 10 more tries) -Kage
+- Bug fix: Allied society quests whose target is up in the air take off on the quest mount again instead of stopping with 'the quest mount can't fly here' -Kage
+- Change: When another plugin switches Boss Mod to its own preset, the stop message now names that preset so you know which plugin to look at -Kage
+- Bug fix: A Duty Finder pop you didn't enter no longer leaves Artisan stopped, so crafting quests no longer stop with 'Artisan has a stop request' -Kage
