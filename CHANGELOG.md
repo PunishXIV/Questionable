@@ -1,12 +1,2 @@
-- Bug fix: When a quest was picked up on a combat job and you're on a crafter or gatherer in between, Questionable switches back before the quest's fights instead of fighting on the crafter -Kage
-- Bug fix: Stopping Questionable while it opens coffers or gifts no longer makes it skip the rest of that stack next time -Kage
-- Bug fix: After opening coffers, cards or other items, Questionable waits until the game is ready again before travelling, so the teleport no longer gets stuck right after a redeem -Kage
-- Bug fix: Turning on Boss Mod's AI (/vbm ai on) during a Questionable fight no longer stops questing straight away; Questionable switches it off again once, and otherwise says that the AI is the cause -Kage
-- Bug fix: A quest your character has no job for (like Gone to Pieces without a crafter or gatherer) now stops with a clear message instead of an error that asks you to report it -Kage
-- Change: The Hall of the Novice now only runs right before a main story quest, not in the middle of priority lists or side quests, and if it fails it isn't retried until the next session -Kage
-- Bug fix: A Warrior's Welcome (and the Azim Steppe aether currents) no longer stop at the aether current on the ledge; Questionable now drops onto the ledge and back off -Kage
-- Change: The 'Interrupt the current quest' tooltip now says when it takes over, and that class quests and a few story quests always finish first -Kage
-- Bug fix: Buying a quest item right after turning Knightshopper on no longer fails while it is still loading its shop data; Questionable waits for it -Kage
-- Bug fix: When a full Armoury Chest stops a job switch, Questionable now says so instead of only 'Could not switch' -Kage
-- Bug fix: When the game says you're too far away to interact, Questionable now moves closer once instead of retrying from the same spot forever, and stops with a clear message if that still isn't close enough -Kage
-- Change: When another Boss Mod preset (or Boss Mod's AI) takes over during a Questionable fight, Questionable now just tells you in chat instead of showing an error and sending a report -Kage
+- Change: Updated for the newest MappingTheRealm. Update MappingTheRealm too, or travel won't work -Kage
+- Change: Quest steps marked to be done on foot (talking to, fighting or using items near someone) are now walked to when they're less than 30 yalms away, instead of mounting up for a short hop -Kage

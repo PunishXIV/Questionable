@@ -8,7 +8,6 @@ internal static class Travel
     // Territory 1 marks steps that must not travel.
     internal static bool CanTravel(QuestStep step) => step.TerritoryId != 1;
 
-    // Older paths say Mount: false for a short hop too; only following an NPC needs the vnav walk.
     internal static bool Follows(QuestStep step) =>
         step is { Mount: false, InteractionType: EInteractionType.WalkTo or EInteractionType.WaitForNpcAtPosition };
 
@@ -28,7 +27,7 @@ internal static class Travel
     internal static float StopRange(QuestStep step) => step.InteractionType == EInteractionType.Action ? 3f : 0;
 
     internal sealed record Task(uint TerritoryId, Vector3? Position, uint? DataId, float Range = 0, bool Walk = false,
-        uint? Leader = null) : ITask
+        uint? Leader = null, bool OnFoot = false) : ITask
     {
         public override string ToString() => $"Travel({TerritoryData.GetNameAndId(TerritoryId)})";
     }
@@ -42,6 +41,9 @@ internal static class Travel
         private const int TakeOffTries = 5;
         private const float NearTarget = 3.5f;
         private static readonly TimeSpan BusyWait = TimeSpan.FromSeconds(15);
+        // Mount: false steps can sit hundreds of yalms from the last one; only short hops are walked.
+        private static readonly MappingTheRealmIpc.MovementOptions OnFootOptions = new() { MinMountDistance = 30 };
+        private static readonly MappingTheRealmIpc.MovementOptions WalkOptions = new() { UseMount = false, UseSprint = false };
 
         private Route? _route;
         private bool _started;
@@ -153,8 +155,9 @@ internal static class Travel
                 return;
             }
 
-            // MappingTheRealm mounts and flies whenever it can; follow and stealth steps fail when you outrun the NPC.
-            if (Task.Walk && clientState.TerritoryType == Task.TerritoryId && Task.Position is { } walkTo)
+            bool here = clientState.TerritoryType == Task.TerritoryId;
+            // Pacing re-aims at the leader every few yalms, quicker than a MappingTheRealm route can start.
+            if (_pace && here)
             {
                 if (condition[ConditionFlag.Mounted])
                 {
@@ -164,22 +167,24 @@ internal static class Travel
                     return;
                 }
 
-                if (!_pace && !navmesh.WalkTo(walkTo))
-                    throw new TaskException("vnavmesh couldn't find a path on foot");
                 _vnavSince = DateTime.Now;
                 return;
             }
 
-            if (Task.Walk)
+            if (Task.Walk && !here)
             {
                 _route = mappingTheRealm.Travel(Task.TerritoryId, null, null);
                 return;
             }
 
+            // Follow and stealth steps fail when you outrun the NPC; Mount: false only walks the last zone, not the trip there.
+            MappingTheRealmIpc.MovementOptions? onFoot = null;
+            if (WalksHere(Task.Walk, Task.OnFoot, here))
+                onFoot = Task.Walk ? WalkOptions : OnFootOptions;
             // By id MappingTheRealm ends at the live object; with a position it only looks for the id on the way.
             _route = _escort
-                ? mappingTheRealm.Travel(Task.TerritoryId, Task.Position, null)
-                : mappingTheRealm.Travel(Task.TerritoryId, UseId ? null : Task.Position, Task.DataId, Task.Range);
+                ? mappingTheRealm.Travel(Task.TerritoryId, Task.Position, null, options: onFoot)
+                : mappingTheRealm.Travel(Task.TerritoryId, UseId ? null : Task.Position, Task.DataId, Task.Range, onFoot);
         }
 
         // Follow steps fail when the player passes the NPC, and a resting NPC waits until the player is close (FF16 4798, Torgal).
@@ -262,6 +267,8 @@ internal static class Travel
             float gap = objectTable[0]?.Position is { } at ? Vector3.Distance(at, Task.Position!.Value) : 0;
             throw new TaskException($"vnavmesh stopped {gap.ToString("F1", CultureInfo.InvariantCulture)} y from the target on the quest mount");
         }
+
+        internal static bool WalksHere(bool walk, bool onFoot, bool inStepZone) => (walk || onFoot) && inStepZone;
 
         internal static bool KeepsRoute(bool routeOpen, bool pathing) => routeOpen && pathing;
 

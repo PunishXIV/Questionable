@@ -8,13 +8,11 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
 
     [EzIPC("ApiVersion")] private readonly Func<int> _apiVersion = null!;
     [EzIPC("IsPathing")] private readonly Func<bool> _isPathing = null!;
-    [EzIPC("PathToTerritory")] private readonly Func<uint, Task> _pathToTerritory = null!;
-    [EzIPC("PathTo")] private readonly Func<uint, Vector3, Task> _pathTo = null!;
-    [EzIPC("PathToInteractable")] private readonly Func<uint, Vector3, uint, Task> _pathToInteractable = null!;
-    [EzIPC("PathToInteractableById")] private readonly Func<uint, uint, Task> _pathToInteractableById = null!;
-    [EzIPC("PathToInteractableWithRange")] private readonly Func<uint, Vector3, uint, float, Task> _pathToInteractableWithRange = null!;
-    [EzIPC("PathToInteractableByIdWithRange")] private readonly Func<uint, uint, float, Task> _pathToInteractableByIdWithRange = null!;
-    [EzIPC("CanReach")] private readonly Func<uint, Vector3, CancellationToken, Task<bool>> _canReach = null!;
+    [EzIPC("PathToTerritory")] private readonly Func<uint, MovementOptions?, Task> _pathToTerritory = null!;
+    [EzIPC("PathTo")] private readonly Func<uint, Vector3, MovementOptions?, Task> _pathTo = null!;
+    [EzIPC("PathToInteractable")] private readonly Func<uint, Vector3, uint, float, MovementOptions?, Task> _pathToInteractable = null!;
+    [EzIPC("PathToInteractableById")] private readonly Func<uint, uint, float, MovementOptions?, Task> _pathToInteractableById = null!;
+    [EzIPC("CanReach")] private readonly Func<uint, Vector3, CancellationToken, MovementOptions?, Task<bool>> _canReach = null!;
     [EzIPC("Stop")] private readonly Action _stop = null!;
 
     public MappingTheRealmIpc(ILogger<MappingTheRealmIpc> logger)
@@ -30,21 +28,20 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     public bool? GetPathing() => IpcInvoke.SafeFunc<bool?>(() => _isPathing(), null);
 
     // A range above 0 is yalms to the loaded object; 0 is the game's interaction range.
-    public Task Travel(uint territoryId, Vector3? position, uint? dataId, float range = 0)
+    public Task Travel(uint territoryId, Vector3? position, uint? dataId, float range = 0, MovementOptions? options = null)
     {
-        _logger.LogDebug("Asking MappingTheRealm for a route to T{TerritoryId}, position {Position}, object {DataId}, range {Range}",
-            territoryId, position?.ToString("G5", CultureInfo.InvariantCulture) ?? "-", dataId?.ToString(CultureInfo.InvariantCulture) ?? "-", range);
+        _logger.LogDebug("Asking MappingTheRealm for a route to T{TerritoryId}, position {Position}, object {DataId}, range {Range}{Options}",
+            territoryId, position?.ToString("G5", CultureInfo.InvariantCulture) ?? "-", dataId?.ToString(CultureInfo.InvariantCulture) ?? "-", range,
+            options is null ? "" : $", {options}");
         Task route;
         try
         {
             route = (position, dataId) switch
             {
-                ({ } at, { } id) when range > 0 => _pathToInteractableWithRange(territoryId, at, id, range),
-                ({ } at, { } id) => _pathToInteractable(territoryId, at, id),
-                ({ } at, _) => _pathTo(territoryId, at),
-                (_, { } id) when range > 0 => _pathToInteractableByIdWithRange(territoryId, id, range),
-                (_, { } id) => _pathToInteractableById(territoryId, id),
-                _ => _pathToTerritory(territoryId),
+                ({ } at, { } id) => _pathToInteractable(territoryId, at, id, range, options),
+                ({ } at, _) => _pathTo(territoryId, at, options),
+                (_, { } id) => _pathToInteractableById(territoryId, id, range, options),
+                _ => _pathToTerritory(territoryId, options),
             };
         }
         catch (Exception e)
@@ -59,10 +56,22 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     }
 
     public Task<bool> CanReach(uint territoryId, Vector3 position, CancellationToken token) =>
-        _canReach(territoryId, position, token);
+        _canReach(territoryId, position, token, null);
 
     // Only cancels a route Questionable started.
     public void Stop() => IpcInvoke.SafeAction(() => _stop(), _logger, "Could not stop MappingTheRealm");
 
     public void Dispose() => DisposeAll(_disposalTokens);
+
+    // From MappingTheRealm's docs/MovementOptions.cs; null leaves MappingTheRealm's own settings.
+    internal sealed record MovementOptions
+    {
+        public bool? UseMount { get; init; }
+        public bool? UseMountRoulette { get; init; }
+        public uint? MountId { get; init; }
+        public bool? UseFlight { get; init; }
+        public bool? UseSprint { get; init; }
+        public uint? MinMountDistance { get; init; }
+        public uint? MinRunDistance { get; init; }
+    }
 }

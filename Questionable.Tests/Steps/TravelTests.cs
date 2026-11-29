@@ -87,4 +87,12 @@ public sealed class TravelTests
     [InlineData(false, true, false)]
     public void FailedInFight_RetriesAfterFight(bool faulted, bool inCombat, bool expected) =>
         Assert.Equal(expected, Travel.Executor.FightBrokeRoute(faulted, inCombat));
+
+    [Theory]
+    [InlineData(false, true, true, true)]
+    [InlineData(true, false, true, true)]
+    [InlineData(false, true, false, false)]
+    [InlineData(false, false, true, false)]
+    public void NoMountStep_WalksOnlyInItsZone(bool walk, bool onFoot, bool inStepZone, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.WalksHere(walk, onFoot, inStepZone));
 }
