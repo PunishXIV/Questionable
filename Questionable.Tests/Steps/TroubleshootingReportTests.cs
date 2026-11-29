@@ -74,7 +74,7 @@ public sealed class TroubleshootingReportTests
         Configuration configuration = new();
         configuration.General.ChocoboName = "Secret Bird";
         configuration.General.DisplayName = "Real Name";
-        configuration.General.MountId = 5;
+        configuration.General.TravelMount = 5;
         configuration.Advanced.Debug = true;
         configuration.Duties.WhitelistedDutyCfcIds.Add(1);
         configuration.CharacterProfiles["18014498565000000"] = "Main";
@@ -82,7 +82,7 @@ public sealed class TroubleshootingReportTests
         List<string> changed = TroubleshootingReport.ChangedSettings(configuration);
         string joined = string.Join(',', changed);
 
-        Assert.Contains("General.MountId=5", changed);
+        Assert.Contains("General.TravelMount=5", changed);
         Assert.Contains("Advanced.Debug=on", changed);
         Assert.Contains("Duties.WhitelistedDutyCfcIds=(1 items)", changed);
         Assert.Contains("General.ChocoboName=(text)", changed);

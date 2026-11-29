@@ -8418,14 +8418,6 @@ Right click: Open in your default .json text editor</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
-    <Key>Replace the list with this saved list</Key>
-    <Value lang="en">Replace the list with this saved list</Value>
-    <Value lang="ja-jp">この保存済みリストでリストを置き換える</Value>
-    <Value lang="zh-cn">用此已保存列表替换当前列表</Value>
-    <Value lang="zh-tw">以此已儲存清單取代目前清單</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
     <Key>Save as...</Key>
     <Value lang="en">Save as...</Value>
     <Value lang="ja-jp">名前を付けて保存...</Value>

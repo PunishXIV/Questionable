@@ -53,7 +53,6 @@ internal sealed class MovementController
             Stop();
     }
 
-    // MappingTheRealm goes to the exact point; a step's stop distance ends the route early.
     private bool HasArrived(DestinationData destination)
     {
         if (clientState.TerritoryType != destination.TerritoryId || objectTable[0]?.Position is not { } position ||
@@ -102,9 +101,15 @@ internal sealed class MovementController
         }
 
         logger.LogInformation("Moving to {Destination}", Destination);
-        _route = mappingTheRealm.Travel(territory, to, null);
+        float range = Destination.StopDistance;
+        _route = dataId is { } id && ById(gameFunctions.FindObjectByDataId(id)?.ObjectKind)
+            ? mappingTheRealm.Travel(territory, to, id, range)
+            : mappingTheRealm.TravelNear(territory, to, range, Destination.VerticalStopDistance < float.MaxValue);
         StartedAt = DateTime.Now;
     }
+
+    // MappingTheRealm only looks up aetherytes, NPCs and objects by id; enemies get an area route.
+    internal static bool ById(ObjectKind? kind) => kind is ObjectKind.EventNpc or ObjectKind.EventObj or ObjectKind.Aetheryte;
 
     private bool CanNavigate()
     {

@@ -10,6 +10,7 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     [EzIPC("IsPathing")] private readonly Func<bool> _isPathing = null!;
     [EzIPC("PathToTerritory")] private readonly Func<uint, MovementOptions?, Task> _pathToTerritory = null!;
     [EzIPC("PathTo")] private readonly Func<uint, Vector3, MovementOptions?, Task> _pathTo = null!;
+    [EzIPC("PathToArea")] private readonly Func<uint, Vector3, float, bool, MovementOptions?, Task> _pathToArea = null!;
     [EzIPC("PathToInteractable")] private readonly Func<uint, Vector3, uint, float, MovementOptions?, Task> _pathToInteractable = null!;
     [EzIPC("PathToInteractableById")] private readonly Func<uint, uint, float, MovementOptions?, Task> _pathToInteractableById = null!;
     [EzIPC("PathToNearestEobj")] private readonly Func<uint[], MovementOptions?, Task> _pathToNearestEobj = null!;
@@ -48,6 +49,14 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
             (_, { } id) => _pathToInteractableById(territoryId, id, range, options),
             _ => _pathToTerritory(territoryId, options),
         });
+    }
+
+    public Task TravelNear(uint territoryId, Vector3 center, float radius, bool withHeight)
+    {
+        _logger.LogDebug("Asking MappingTheRealm for ground within {Radius} of {Center} in T{TerritoryId}", radius,
+            center.ToString("G5", CultureInfo.InvariantCulture), territoryId);
+        MovementOptions? options = WithMount(null, _configuration.General.TravelMount);
+        return Track(() => _pathToArea(territoryId, center, radius, withHeight, options));
     }
 
     // Ranks every known placement of these objects by route cost, across zones.

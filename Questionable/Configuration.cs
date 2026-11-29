@@ -329,7 +329,6 @@ internal sealed class Configuration : IPluginConfiguration
     {
         public string Language { get; set; } = "en";
         public ECombatModule CombatModule { get; set; } = ECombatModule.BossMod;
-        public uint MountId { get; set; } = 1;
         public uint TravelMount { get; set; }
         public GrandCompany GrandCompany { get; set; } = GrandCompany.None;
         public Job CombatJob { get; set; } = Job.ADV;

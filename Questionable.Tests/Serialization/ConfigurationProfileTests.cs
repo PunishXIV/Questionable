@@ -103,13 +103,13 @@ public sealed class ConfigurationProfileTests
         configuration.CreateProfile("Alt");
         configuration.ActivateProfile("Alt");
 
-        configuration.General.MountId = 71;
+        configuration.General.TravelMount = 71;
         configuration.CaptureActiveProfile();
 
         JObject patch = configuration.Profiles["Alt"]["General"];
-        Assert.Equal(71u, patch["MountId"]!.Value<uint>());
+        Assert.Equal(71u, patch["TravelMount"]!.Value<uint>());
         Assert.Single(patch.Properties());
-        Assert.Equal(1u, configuration.BaseGeneral.MountId);
+        Assert.Equal(0u, configuration.BaseGeneral.TravelMount);
     }
 
     [Fact]
@@ -148,10 +148,10 @@ public sealed class ConfigurationProfileTests
         Configuration configuration = new();
         configuration.CreateProfile("Alt");
         configuration.ActivateProfile("Alt");
-        configuration.General.MountId = 71;
+        configuration.General.TravelMount = 71;
         configuration.CaptureActiveProfile();
 
-        configuration.General.MountId = 1;
+        configuration.General.TravelMount = 0;
         configuration.CaptureActiveProfile();
 
         Assert.False(configuration.Profiles["Alt"].ContainsKey("General"));
@@ -163,13 +163,13 @@ public sealed class ConfigurationProfileTests
         Configuration configuration = new();
         configuration.CreateProfile("Alt");
         configuration.ActivateProfile("Alt");
-        configuration.General.MountId = 71;
+        configuration.General.TravelMount = 71;
 
         Configuration roundTripped = JsonConvert.DeserializeObject<Configuration>(JsonConvert.SerializeObject(configuration))!;
 
-        Assert.Equal(1u, roundTripped.General.MountId);
+        Assert.Equal(0u, roundTripped.General.TravelMount);
         roundTripped.ActivateProfile("Alt");
-        Assert.Equal(71u, roundTripped.General.MountId);
+        Assert.Equal(71u, roundTripped.General.TravelMount);
     }
 
     [Fact]
