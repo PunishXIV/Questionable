@@ -48,7 +48,7 @@ internal sealed class ExternalOperationFixture : IDisposable
         Gather = new(NullLogger<GatherChillIpc>.Instance, Gathering);
         Feesh = new(NullLogger<FeeshIpc>.Instance, Fishing, Framework);
         AutoDuty = new();
-        BossMod = new(new Configuration(), null!, Substitute.For<ICommandManager>(), NullLogger<BossModIpc>.Instance);
+        BossMod = new(new Configuration(), null!, Substitute.For<ICommandManager>(), NullLogger<BossModIpc>.Instance, Substitute.For<IChatGui>());
         Navmesh = new();
         MappingTheRealm = new(NullLogger<MappingTheRealmIpc>.Instance);
         Movement = new(MappingTheRealm, Client, null!, null!, Objects,

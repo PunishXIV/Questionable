@@ -45,8 +45,9 @@ internal sealed class BossModIpc : Ipc, IDisposable
     [EzIPC("Configuration")] private readonly Func<IReadOnlyList<string>, bool, IReadOnlyList<string>> _configurationCommand = null!;
 
     public BossModIpc(Configuration configuration, TerritoryData territoryData, ICommandManager commandManager,
-        ILogger<BossModIpc> logger)
+        ILogger<BossModIpc> logger, IChatGui chatGui)
     {
+        _chatGui = chatGui;
         _configuration = configuration;
         _territoryData = territoryData;
         _commandManager = commandManager;
@@ -54,6 +55,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
         _disposalTokens = EzIPC.Init(this, PluginName, SafeWrapper.None);
     }
 
+    private readonly IChatGui _chatGui;
     private readonly HashSet<string> _written = [];
     private Session? _session;
     private bool _removePending;
@@ -246,6 +248,13 @@ internal sealed class BossModIpc : Ipc, IDisposable
                 session.SwitchedBack = true;
                 _logger.LogWarning("Another plugin switched BossMod away from {Preset} (active: {Active}); switching it back once",
                     session.ExpectedPreset, PresetNames(active));
+                // Boss Mod re-adds its AI preset on every rebuild while its AI is on (/vbm ai on), so the AI goes off again too.
+                if (active.Contains(AiPreset) && ReadSetting("AIConfig", "Enabled"))
+                {
+                    WriteSetting("AIConfig", "Enabled", false);
+                    _chatGui.Print(_L("Boss Mod's AI was switched on during the fight; Questionable switched it off again, since it fights Questionable's preset."),
+                        CommandHandler.MessageTag, CommandHandler.TagColor);
+                }
                 if (_setPreset(session.ExpectedPreset!))
                 {
                     active = _getActivePresets();
@@ -256,7 +265,9 @@ internal sealed class BossModIpc : Ipc, IDisposable
             {
                 session.ControlLost = true;
                 session.PresetPending = false;
-                throw new TaskException($"BossMod's active preset changed to {PresetNames(active)}. Stop its presets, then confirm it is stopped.");
+                throw new TaskException(active.Contains(AiPreset)
+                    ? "Boss Mod's AI was switched on during Questionable's fight (/vbm ai on). Switch it off with /vbm ai off, then restart Questionable."
+                    : $"BossMod's active preset changed to {PresetNames(active)}. Stop its presets, then confirm it is stopped.");
             }
         }
         catch (Exception e)
@@ -357,6 +368,8 @@ internal sealed class BossModIpc : Ipc, IDisposable
 
     // Another plugin may switch the preset once per fight and gets switched back; a second switch is a real conflict.
     // Names the plugin that took Boss Mod over (AutoDuty, RSR); the zips can't show it otherwise.
+    private const string AiPreset = "VBM Multibox";
+
     internal static string PresetNames(IReadOnlyList<string> active) =>
         active.Count == 0 ? "no preset" : string.Join(", ", active.Select(x => $"'{x}'"));
 

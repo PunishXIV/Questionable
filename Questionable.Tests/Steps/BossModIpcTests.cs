@@ -22,7 +22,7 @@ public sealed class BossModIpcTests : IDisposable
     public BossModIpcTests()
     {
         NoPluginsInstalled.Ensure();
-        _ipc = new(new Configuration(), null!, Substitute.For<ICommandManager>(), NullLogger<BossModIpc>.Instance);
+        _ipc = new(new Configuration(), null!, Substitute.For<ICommandManager>(), NullLogger<BossModIpc>.Instance, Substitute.For<IChatGui>());
         Set("_getPreset", new Func<string, string?>(name => _presets.GetValueOrDefault(name)));
         Set("_createPreset", new Func<string, bool, bool>((content, _) =>
         {

@@ -1,3 +1,4 @@
 - Bug fix: When a quest was picked up on a combat job and you're on a crafter or gatherer in between, Questionable switches back before the quest's fights instead of fighting on the crafter -Kage
 - Bug fix: Stopping Questionable while it opens coffers or gifts no longer makes it skip the rest of that stack next time -Kage
 - Bug fix: After opening coffers, cards or other items, Questionable waits until the game is ready again before travelling, so the teleport no longer gets stuck right after a redeem -Kage
+- Bug fix: Turning on Boss Mod's AI (/vbm ai on) during a Questionable fight no longer stops questing straight away; Questionable switches it off again once, and otherwise says that the AI is the cause -Kage
