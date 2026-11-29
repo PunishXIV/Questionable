@@ -95,4 +95,11 @@ public sealed class TravelTests
     [InlineData(false, false, true, false)]
     public void NoMountStep_WalksOnlyInItsZone(bool walk, bool onFoot, bool inStepZone, bool expected) =>
         Assert.Equal(expected, Travel.Executor.WalksHere(walk, onFoot, inStepZone));
+
+    [Theory]
+    [InlineData(true, true, true)]
+    [InlineData(false, true, false)]
+    [InlineData(true, false, false)]
+    public void Carrying_WalksInStepZone(bool inStepZone, bool mountBlocked, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.WalksCarrying(inStepZone, mountBlocked));
 }

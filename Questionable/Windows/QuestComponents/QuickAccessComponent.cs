@@ -180,10 +180,10 @@ internal sealed class QuickAccessComponent
     private int _exporting;
     private static readonly string[] LogFiles = ["dalamud.old.log", "dalamud.log"];
 
-    private static readonly string[] LoggedPlugins = ["Questionable", "MappingTheRealm", "vnavmesh"];
+    private static readonly string[] LoggedPlugins = ["Questionable", "MappingTheRealm"];
 
     private static readonly string[] HelperPlugins =
-        ["Artisan", "AutoDuty", "GatherChill", "Mogmail", "RotationSolver", "WahTools", "WrathCombo"];
+        ["Artisan", "AutoDuty", "GatherChill", "Mogmail", "RotationSolver", "vnavmesh", "WahTools", "WrathCombo"];
 
     private async Task WriteReportFile(string report, IReadOnlyList<string> privateTexts, string? contentId, bool auto,
         Upload? upload)

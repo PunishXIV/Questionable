@@ -180,6 +180,16 @@ internal static class Travel
                 return;
             }
 
+            // MappingTheRealm can't be told to skip teleports, and it mounts; the game refuses both while carrying (5204).
+            if (WalksCarrying(here, gameFunctions.IsMountOrSprintBlocked()) && Task.Position is { } carryTo)
+            {
+                if (!navmesh.WalkTo(carryTo))
+                    throw new TaskException("vnavmesh couldn't find a path on foot");
+                logger.LogInformation("Carrying something, walking to the step with vnavmesh");
+                _vnavSince = DateTime.Now;
+                return;
+            }
+
             if (Task.Walk && !here)
             {
                 _route = mappingTheRealm.Travel(Task.TerritoryId, null, null);
@@ -278,6 +288,8 @@ internal static class Travel
         }
 
         internal static bool WalksHere(bool walk, bool onFoot, bool inStepZone) => (walk || onFoot) && inStepZone;
+
+        internal static bool WalksCarrying(bool inStepZone, bool mountBlocked) => inStepZone && mountBlocked;
 
         internal static bool KeepsRoute(bool routeOpen, bool pathing) => routeOpen && pathing;
 

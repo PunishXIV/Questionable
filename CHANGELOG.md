@@ -9,3 +9,5 @@
 - Change: The 'Never fly' debug setting now also keeps MappingTheRealm's trips on the ground -Kage
 - Change: Smaller logs: repeated error toasts and other plugins' quest checks no longer fill Questionable's log -Kage
 - Bug fix: 'Move to' on a quest giver in the journal goes to other zones again -Kage
+- Bug fix: Carry quests (like the Pelupelu feed delivery) walk to the drop-off instead of trying to mount or teleport while carrying -Kage
+- Change: Troubleshooting zips keep only the most recent vnavmesh lines, so they stay small after long sessions -Kage
