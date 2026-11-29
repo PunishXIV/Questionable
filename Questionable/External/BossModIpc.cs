@@ -235,7 +235,9 @@ internal sealed class BossModIpc : Ipc, IDisposable
         if (_session is not { } session)
             throw new TaskException("Questionable's BossMod preset is no longer active.");
         if (session.Stopping)
-            throw new TaskException(session.Reason!);
+            throw session.ControlLost && !session.ProviderLost
+                ? new NeedsPlayerException(session.Reason!)
+                : new TaskException(session.Reason!);
         try
         {
             EnsureProvider(session);
@@ -265,7 +267,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
             {
                 session.ControlLost = true;
                 session.PresetPending = false;
-                throw new TaskException(active.Contains(AiPreset)
+                throw new NeedsPlayerException(active.Contains(AiPreset)
                     ? "Boss Mod's AI was switched on during Questionable's fight (/vbm ai on). Switch it off with /vbm ai off, then restart Questionable."
                     : $"BossMod's active preset changed to {PresetNames(active)}. Stop its presets, then confirm it is stopped.");
             }
@@ -273,7 +275,10 @@ internal sealed class BossModIpc : Ipc, IDisposable
         catch (Exception e)
         {
             MarkFailed(session, e);
-            throw new TaskException(session.Reason!, e);
+            // Another plugin's preset is the player's setup, not a bug worth an error zip.
+            throw e is NeedsPlayerException && !session.ProviderLost
+                ? new NeedsPlayerException(session.Reason!, e)
+                : new TaskException(session.Reason!, e);
         }
     }
 
