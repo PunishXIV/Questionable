@@ -1,14 +1,1 @@
-- Change: 14 quests (among them Brave New World, Drowned Vestiges, Operation Ring Retrieval, the Ixal dailies and the housing unlocks) no longer walk old detours; MappingTheRealm picks the way -Kage
-- Change: With the retainer bell set to Nearest, Questionable now goes to the closest city bell by travel time, in any zone, instead of only this zone's or your grand company's city -Kage
-- Feature: Pick the mount Questionable rides on its trips (General settings, 'Mount for travel'), or keep MappingTheRealm's own choice -Kage
-- Bug fix: Chasing an enemy, using a quest item on a target or walking the last few yalms no longer fails when the exact spot can't be reached; MappingTheRealm stops in range instead -Kage
-- Bug fix: Using a quest item no longer gives up when the target is out of line of sight; Questionable moves closer and tries again -Kage
-- Bug fix: Kojin dailies no longer get stuck trying to take off while the quest mount is already underwater -Kage
-- Bug fix: Society mount actions refused in the air (like Wasshoi in the Namazu dailies) now land first and try again -Kage
-- Change: Troubleshooting zips now also hold recent log lines from the plugins Questionable works with (Artisan, Mogmail, GatherChill, Wrath Combo, Rotation Solver, AutoDuty and WahTools), so reports show why they stopped -Kage
-- Change: The 'Never fly' debug setting now also keeps MappingTheRealm's trips on the ground -Kage
-- Change: Smaller logs: repeated error toasts and other plugins' quest checks no longer fill Questionable's log -Kage
-- Bug fix: 'Move to' on a quest giver in the journal goes to other zones again -Kage
-- Bug fix: Carry quests (like the Pelupelu feed delivery) walk to the drop-off instead of trying to mount or teleport while carrying -Kage
-- Change: Troubleshooting zips keep only the most recent vnavmesh lines, so they stay small after long sessions -Kage
-- Bug fix: Questionable no longer walks every character to the delivery moogle when the game shows reward mail but the mailbox is empty; each character remembers it -Kage
+- Change: Troubleshooting zips also carry Boss Mod's warnings and errors, so a Boss Mod that stops answering can be explained -Kage

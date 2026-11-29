@@ -170,6 +170,25 @@ public sealed class TroubleshootingReportTests
     }
 
     [Fact]
+    public void ProblemPlugin_KeepsWarningsAndErrors()
+    {
+        string[] log =
+        [
+            "2026-11-29 18:00:00.000 +01:00 [DBG] [BossMod] tick",
+            "2026-11-29 18:00:01.000 +01:00 [INF] [BossMod] preset changed",
+            "2026-11-29 18:00:02.000 +01:00 [ERR] [BossMod] IpcService failed to start",
+            "   at BossMod.Services.IpcService.StartAsync()",
+            "2026-11-29 18:00:03.000 +01:00 [WRN] [BossMod] config migrated",
+        ];
+
+        List<string> kept = DalamudLog.Filter(log, ["Questionable"], null, ["BossMod"]);
+
+        Assert.Equal(2, kept.Count);
+        Assert.EndsWith("StartAsync()", kept[0], StringComparison.Ordinal);
+        Assert.EndsWith("config migrated", kept[1], StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void RecentLog_LinesKeepDebug()
     {
         using RecentLog log = new(x => x[(x.LastIndexOf('.') + 1)..]);

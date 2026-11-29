@@ -166,7 +166,7 @@ async function loadNames(quests, after = render) {
   for (let i = 0; i < ids.length; i += 200) {
     try {
       const reply = await fetch("https://v2.xivapi.com/api/sheet/Quest?limit=500&fields=Name&rows=" + ids.slice(i, i + 200).join(","));
-      for (const row of (await reply.json()).rows) names[String(row.row_id - 65536)] = row.fields.Name;
+      for (const row of (await reply.json()).rows) names[String(row.row_id - 65536)] = row.fields.Name.replace(/[\uE000-\uF8FF]/g, "").trim();
     } catch { return; }
     after();
   }

@@ -25,12 +25,13 @@ internal static class DalamudLog
     // Keeps the zip under the report worker's 10 MB limit when a helper plugin logs a lot.
     internal const int HelperEntries = 2000;
 
-    internal static List<string> Read(string path, IReadOnlyCollection<string> plugins, IReadOnlyCollection<string> helpers)
+    internal static List<string> Read(string path, IReadOnlyCollection<string> plugins, IReadOnlyCollection<string> helpers,
+        IReadOnlyCollection<string> problemsOnly)
     {
         // Dalamud keeps the file open for writing.
         using FileStream stream = new(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
         using StreamReader reader = new(stream, Encoding.UTF8);
-        return Filter(Lines(reader), plugins, helpers);
+        return Filter(Lines(reader), plugins, helpers, problemsOnly);
     }
 
     private static IEnumerable<string> Lines(StreamReader reader)
@@ -40,7 +41,7 @@ internal static class DalamudLog
     }
 
     internal static List<string> Filter(IEnumerable<string> lines, IReadOnlyCollection<string> plugins,
-        IReadOnlyCollection<string>? helpers = null)
+        IReadOnlyCollection<string>? helpers = null, IReadOnlyCollection<string>? problemsOnly = null)
     {
         List<(StringBuilder Text, string? Helper)> entries = [];
         StringBuilder? current = null;
@@ -53,7 +54,8 @@ internal static class DalamudLog
                     continue;
                 string? helper = null;
                 if (Tagged(line, plugins) ||
-                    !Chatty(line) && (helper = helpers?.FirstOrDefault(x => Tagged(line, [x]))) != null)
+                    !Chatty(line) && (helper = helpers?.FirstOrDefault(x => Tagged(line, [x]))) != null ||
+                    Problem(line) && (helper = problemsOnly?.FirstOrDefault(x => Tagged(line, [x]))) != null)
                 {
                     current = new(line);
                     entries.Add((current, helper));
@@ -78,6 +80,10 @@ internal static class DalamudLog
 
     // Wrath writes thousands of verbose lines, which would push the reason it stopped out of the kept entries.
     private static bool Chatty(string line) => line.Contains(" [VRB] ", StringComparison.Ordinal);
+
+    private static bool Problem(string line) =>
+        line.Contains(" [WRN] ", StringComparison.Ordinal) || line.Contains(" [ERR] ", StringComparison.Ordinal) ||
+        line.Contains(" [FTL] ", StringComparison.Ordinal);
 
     // Dalamud's own load and unload errors for a plugin are tagged LocalPlugin; WahTools keeps those too.
     private static bool Tagged(string line, IReadOnlyCollection<string> plugins) =>
