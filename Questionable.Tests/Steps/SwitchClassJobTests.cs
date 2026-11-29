@@ -32,6 +32,12 @@ public sealed class SwitchClassJobTests
     public void NeedsSwitch_ClassQuestOnJob_Stays() =>
         Assert.False(SwitchClassJob.NeedsSwitch(Job.GLA, Job.PLD, [Job.GLA, Job.PLD], 30, 30, 30));
 
+    [Theory]
+    [InlineData(true, true)]
+    [InlineData(false, false)]
+    public void NeedsSwitch_CrafterBeforeFight(bool fights, bool expected) =>
+        Assert.Equal(expected, SwitchClassJob.NeedsSwitch(Job.MCH, Job.WVR, [Job.MCH, Job.WVR, Job.PLD], 12, 100, 10, fights));
+
     [Fact]
     public void NeedsSwitch_AnyJobQuest_Stays() =>
         Assert.False(SwitchClassJob.NeedsSwitch(Job.WAR, Job.BLU, [Job.WAR, Job.BLU, Job.DRK], 50, 50, 50));

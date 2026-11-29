@@ -126,6 +126,7 @@ internal static class RedeemRewardItems
 
         private DateTime _giveUpAt;
         private DateTime _continueAt;
+        private DateTime? _settledAt;
         private bool _usedItem;
         private int _itemCountBeforeUse;
 
@@ -186,8 +187,6 @@ internal static class RedeemRewardItems
                 if (!gameFunctions.UseItem(Task.ItemReward.ItemId))
                     return ETaskResult.StillRunning;
 
-                AttemptedItems[Task.ItemReward.ItemId] = _itemCountBeforeUse;
-
                 TimeSpan castTime = Task.ItemReward.CastTime;
                 if (castTime < MinimumCastTime)
                     castTime = MinimumCastTime;
@@ -227,6 +226,13 @@ internal static class RedeemRewardItems
                 return ETaskResult.StillRunning;
             }
 
+            // A teleport asked for during the item's animation lock never starts, and MappingTheRealm waits for it (Sub Alt 12:18).
+            if (used && !timedOut && !SettledAfterUse())
+                return ETaskResult.StillRunning;
+
+            // Only a use that timed out counts as refused; a stop mid-cast must not hide the rest of the stack.
+            if (!used)
+                AttemptedItems[Task.ItemReward.ItemId] = _itemCountBeforeUse;
             return used && Task.ItemReward.Type is EItemRewardType.Coffer ? ETaskResult.CreateNewTasks : ETaskResult.TaskComplete;
         }
 
@@ -241,13 +247,28 @@ internal static class RedeemRewardItems
             !Task.ItemReward.IsUnlocked() &&
             (Task.ItemReward.Type is not EItemRewardType.Coffer || GameFunctions.GetFreeInventorySlots() > 0);
 
+        private bool SettledAfterUse()
+        {
+            if (IsAnimationLocked() || condition[ConditionFlag.Casting] || gameFunctions.IsOccupied())
+            {
+                _settledAt = null;
+                return false;
+            }
+
+            _settledAt ??= DateTime.Now.AddSeconds(1);
+            return DateTime.Now >= _settledAt;
+        }
+
+        private static unsafe bool IsAnimationLocked() =>
+            ActionManager.Instance() is var actionManager && actionManager != null && actionManager->AnimationLock > 0;
+
         private unsafe bool IsReadyToUseItem()
         {
             if (condition[ConditionFlag.Mounted])
                 return false;
 
             // A use during the last item's animation lock is refused ("Cannot execute at this time") and costs the 4 s wait.
-            if (ActionManager.Instance() is var actionManager && actionManager != null && actionManager->AnimationLock > 0)
+            if (IsAnimationLocked())
                 return false;
 
             if (condition[ConditionFlag.InCombat])

@@ -31,21 +31,25 @@ internal static class SwitchClassJob
 
     internal static unsafe bool IsCurrentJob(Job job) => PlayerState.Instance()->CurrentClassJobId == (uint)job;
 
-    internal static unsafe Job? AcceptedJob(ElementId id, IReadOnlyList<Job> questJobs, int questLevel)
+    internal static unsafe Job? AcceptedJob(ElementId id, IReadOnlyList<Job> questJobs, int questLevel, bool fights = false)
     {
         if (id is not QuestId questId || !QuestManager.Instance()->IsQuestAccepted(questId.Value))
             return null;
 
         Job accepted = (Job)QuestManager.Instance()->GetQuestById(questId.Value)->AcceptClassJob;
         Job current = (Job)PlayerState.Instance()->CurrentClassJobId;
-        return NeedsSwitch(accepted, current, questJobs, Level(current), Level(accepted), questLevel) ? accepted : null;
+        return NeedsSwitch(accepted, current, questJobs, Level(current), Level(accepted), questLevel, fights) ? accepted : null;
     }
 
     // A quest any job can do still needs a high enough job (2012 accepted as SGE, then an ARC unlock left the player on ARC 4).
+    // Its fights also need a combat job: a crafting quest in between left the player on WVR for 661's fight.
     internal static bool NeedsSwitch(Job accepted, Job current, IReadOnlyList<Job> questJobs, int currentLevel,
-        int acceptedLevel, int questLevel) =>
+        int acceptedLevel, int questLevel, bool fights = false) =>
         accepted != Job.ADV && accepted != current && questJobs.Count > 0 &&
-        (!questJobs.Contains(current) || (currentLevel < questLevel && acceptedLevel >= questLevel));
+        (!questJobs.Contains(current) || (currentLevel < questLevel && acceptedLevel >= questLevel) ||
+         (fights && IsHandOrLand(current) && !IsHandOrLand(accepted)));
+
+    private static bool IsHandOrLand(Job job) => job is >= Job.CRP and <= Job.FSH;
 
     private static unsafe int Level(Job job)
     {
