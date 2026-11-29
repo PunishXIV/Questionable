@@ -8440,16 +8440,12 @@ Right click: Open in your default .json text editor</Value>
   </Entry>
   <Entry>
     <!-- DEPRECATED -->
-    <Key>When off, quests added here wait until the current quest is done.
+    <Key>When on, quests added here take over once the current quest heads to another zone. Class quests and a few story quests always finish first.
+When off, they wait until the current quest is done.
 Turns back on when the plugin restarts.</Key>
-    <Value lang="en">When off, quests added here wait until the current quest is done.
+    <Value lang="en">When on, quests added here take over once the current quest heads to another zone. Class quests and a few story quests always finish first.
+When off, they wait until the current quest is done.
 Turns back on when the plugin restarts.</Value>
-    <Value lang="ja-jp">オフの場合、ここに追加したクエストは現在のクエストが完了するまで待機します。
-プラグインの再起動時にオンに戻ります。</Value>
-    <Value lang="zh-cn">关闭时，添加到此处的任务会等待当前任务完成。
-插件重启后会重新开启。</Value>
-    <Value lang="zh-tw">關閉時，新增至此處的任務會等待目前任務完成。
-外掛重新啟動後會重新開啟。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
@@ -9233,7 +9229,7 @@ Right click: Copy without .json</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
-    <Key>When off, quests added here wait until the current quest is done.\nTurns back on when the plugin restarts.</Key>
+    <Key>When on, quests added here take over once the current quest heads to another zone. Class quests and a few story quests always finish first.\nWhen off, they wait until the current quest is done.\nTurns back on when the plugin restarts.</Key>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/CreationUtilsComponent.cs -->

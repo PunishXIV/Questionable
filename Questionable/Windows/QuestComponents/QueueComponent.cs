@@ -80,7 +80,7 @@ internal sealed class QueueComponent
         if (ImGui.Checkbox(_L("Interrupt the current quest"), ref canInterrupt))
             _questController.PriorityManager.CanInterrupt = canInterrupt;
         if (ImGui.IsItemHovered())
-            QstWidgets.Tooltip(_L("When off, quests added here wait until the current quest is done.\nTurns back on when the plugin restarts."));
+            QstWidgets.Tooltip(_L("When on, quests added here take over once the current quest heads to another zone. Class quests and a few story quests always finish first.\nWhen off, they wait until the current quest is done.\nTurns back on when the plugin restarts."));
         _questSelector.DrawSelection();
         DrawSavedLists();
         DrawStartButton();

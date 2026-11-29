@@ -1,4 +1,5 @@
 using Questionable.Controller.Steps.Shared;
+using Questionable.External;
 using Xunit;
 
 namespace Questionable.Tests.Steps;
@@ -25,4 +26,11 @@ public sealed class PurchaseTests
     [Fact]
     public void HugeCount_DoesNotOverflow() =>
         Assert.NotNull(Purchase.GilShortage(uint.MaxValue, 2, uint.MaxValue, "item"));
+
+    [Theory]
+    [InlineData(4, 5, true)]
+    [InlineData(4, 31, false)]
+    [InlineData(1, 0, false)]
+    public void ShopLoading_WaitsUpTo30Seconds(int result, int seconds, bool waits) =>
+        Assert.Equal(waits, Purchase.BuyExecutor.WaitsForLoad((KnightshopperIpc.EStartResult)result, TimeSpan.FromSeconds(seconds)));
 }

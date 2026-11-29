@@ -1,7 +1,9 @@
-﻿using ECommons.ExcelServices;
+﻿using Dalamud.Game.Text.SeStringHandling;
+using ECommons.ExcelServices;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using Questionable.Controller.Steps.Interactions;
+using LogMessage = Lumina.Excel.Sheets.LogMessage;
 namespace Questionable.Controller.Steps.Shared;
 
 internal static class SwitchClassJob
@@ -65,8 +67,13 @@ internal static class SwitchClassJob
         public override string ToString() => $"SwitchJob({ClassJob})";
     }
 
-    internal sealed class Executor(ClassJobUtils classJobUtils) : DelayedTaskExecutor<Task>(TimeSpan.Zero)
+    internal sealed class Executor(ClassJobUtils classJobUtils, IDataManager dataManager)
+        : DelayedTaskExecutor<Task>(TimeSpan.Zero), IToastAware
     {
+        // "Unable to change classes." and "Unable to equip “<gear set>.”", each with "Insufficient Armoury Chest space."
+        private static readonly uint[] ArmoryFullMessages = [722, 759];
+        private bool _armoryFull;
+
         protected override unsafe bool StartInternal()
         {
             if (!classJobUtils.SwitchJob(Task.ClassJob))
@@ -80,6 +87,8 @@ internal static class SwitchClassJob
         {
             if (PlayerState.Instance()->CurrentClassJobId == (uint)Task.ClassJob)
                 return ETaskResult.TaskComplete;
+            if (_armoryFull)
+                throw new NeedsPlayerException($"The Armoury Chest is full, so the game won't switch to {Task.ClassJob}. Make room in it, then restart Questionable.");
             // A shop or event still closing isn't a failed switch.
             if (!ClassJobUtils.CanSwitchJob)
             {
@@ -92,6 +101,13 @@ internal static class SwitchClassJob
             if (EzThrottler.Throttle("SwitchJob"))
                 StartInternal();
             return ETaskResult.StillRunning;
+        }
+
+        public bool OnErrorToast(SeString message)
+        {
+            _armoryFull |= ArmoryFullMessages.Any(id =>
+                GameFunctions.GameStringEquals(message.TextValue, dataManager.GetString<LogMessage>(id, x => x.Text)));
+            return false;
         }
 
         public override bool ShouldInterruptOnDamage() => false;

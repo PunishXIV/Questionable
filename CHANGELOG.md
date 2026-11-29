@@ -5,3 +5,7 @@
 - Bug fix: A quest your character has no job for (like Gone to Pieces without a crafter or gatherer) now stops with a clear message instead of an error that asks you to report it -Kage
 - Change: The Hall of the Novice now only runs right before a main story quest, not in the middle of priority lists or side quests, and if it fails it isn't retried until the next session -Kage
 - Bug fix: A Warrior's Welcome (and the Azim Steppe aether currents) no longer stop at the aether current on the ledge; Questionable now drops onto the ledge and back off -Kage
+- Change: The 'Interrupt the current quest' tooltip now says when it takes over, and that class quests and a few story quests always finish first -Kage
+- Bug fix: Buying a quest item right after turning Knightshopper on no longer fails while it is still loading its shop data; Questionable waits for it -Kage
+- Bug fix: When a full Armoury Chest stops a job switch, Questionable now says so instead of only 'Could not switch' -Kage
+- Bug fix: When the game says you're too far away to interact, Questionable now moves closer once instead of retrying from the same spot forever, and stops with a clear message if that still isn't close enough -Kage

@@ -6,7 +6,9 @@ using FFXIVClientStructs.FFXIV.Client.Game.Character;
 using FFXIVClientStructs.FFXIV.Client.Game.Control;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
+using Questionable.Controller.Steps.Movement;
 using Questionable.Controller.Steps.Shared;
+using static Questionable.Controller.Steps.ITaskExecutor;
 using ObjectKind = Dalamud.Game.ClientState.Objects.Enums.ObjectKind;
 
 namespace Questionable.Controller.Steps.Interactions;
@@ -160,7 +162,8 @@ internal static class Interact
         uint? PickUpItemId = null,
         uint? TaxiStandId = null,
         SkipStepConditions? SkipConditions = null,
-        List<QuestWorkValue?>? CompletionFlags = null) : ITask
+        List<QuestWorkValue?>? CompletionFlags = null,
+        bool MovedCloser = false) : ITask
     {
         public List<QuestWorkValue?> CompletionFlags { get; } = CompletionFlags ?? [];
 
@@ -185,10 +188,12 @@ internal static class Interact
         ClassJobUtils classJobUtils,
         ILogger<Executor> logger,
         IQuestGameState gameState,
-        TaskToastClassifier toastClassifier)
-        : TaskExecutor<Task>, IConditionChangeAware, IToastAware
+        TaskToastClassifier toastClassifier,
+        IClientState clientState)
+        : TaskExecutor<Task>, IConditionChangeAware, IToastAware, IExtraTaskCreator
     {
         private static readonly TimeSpan RefusalWindow = TimeSpan.FromSeconds(2);
+        private const float CloseRange = 2f;
 
         private DateTime _continueAt = DateTime.MinValue;
         private DateTime? _triggeredAt;
@@ -211,8 +216,12 @@ internal static class Interact
 
         public override ETaskResult Update()
         {
+            // MappingTheRealm can stop at the edge of the game's range, and a plain retry ends at the same spot.
             if (_tooFar)
-                return ETaskResult.RetryStep;
+                return Task.MovedCloser
+                    ? throw new TaskException(string.Create(CultureInfo.InvariantCulture,
+                        $"Still too far away to interact with {Task.DataId}, even after moving within {CloseRange} yalms"))
+                    : ETaskResult.CreateNewTasks;
 
             if (DateTime.Now <= _continueAt)
                 return ETaskResult.StillRunning;
@@ -525,6 +534,13 @@ internal static class Interact
             _tooFar = true;
             return false;
         }
+
+        public IEnumerable<ITask> CreateExtraTasks() =>
+        [
+            new Travel.Task(clientState.TerritoryType, gameFunctions.FindObjectByDataId(Task.DataId)?.Position, Task.DataId,
+                CloseRange),
+            Task with { MovedCloser = true },
+        ];
 
         internal static bool IsRefusal(bool triggered, DateTime? triggeredAt, DateTime now) =>
             triggered && triggeredAt is { } at && now - at <= RefusalWindow;

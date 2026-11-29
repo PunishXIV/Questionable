@@ -57,8 +57,13 @@ internal static class Purchase
         private readonly IChatGui? _chatGui;
         private readonly IDataManager? _dataManager;
         private readonly ILogger<BuyExecutor>? _logger;
+        private static readonly TimeSpan LoadWait = TimeSpan.FromSeconds(30);
+        private static readonly TimeSpan LoadRetry = TimeSpan.FromSeconds(2);
+
         private Guid? _operationId;
         private long? _completedAt;
+        private long? _loadingSince;
+        private long _lastTry;
 
         public BuyExecutor(KnightshopperIpc knightshopperIpc, PurchaseState state,
             MovementController movementController, IChatGui? chatGui = null, IDataManager? dataManager = null,
@@ -76,6 +81,7 @@ internal static class Purchase
         {
             _operationId = null;
             _completedAt = null;
+            _loadingSince = null;
             try
             {
                 return StartBuying();
@@ -138,9 +144,12 @@ internal static class Purchase
                 _knightshopperIpc.Buy(Task.Currency, Task.ItemId, (uint)Task.ItemCount, out _, out string message);
             if (result is KnightshopperIpc.EStartResult.Started or KnightshopperIpc.EStartResult.Uncertain)
                 _operationId = _state.Id;
+            long now = TimeProvider.System.GetTimestamp();
+            _lastTry = now;
             return result switch
             {
                 KnightshopperIpc.EStartResult.Started => true,
+                _ when WaitsForLoad(result, TimeProvider.System.GetElapsedTime(_loadingSince ??= now)) => true,
                 KnightshopperIpc.EStartResult.EmptyList when CountInInventory(Task) >= Task.ItemCount => false,
                 KnightshopperIpc.EStartResult.NotAllowed => throw new TaskException(
                     "Knightshopper blocked the purchase. Enable its IPC permissions and add Questionable to its allowed plugins."),
@@ -150,8 +159,19 @@ internal static class Purchase
             };
         }
 
+        // Knightshopper answers NotReady while it loads vendor data right after being enabled.
+        internal static bool WaitsForLoad(KnightshopperIpc.EStartResult result, TimeSpan waited) =>
+            result == KnightshopperIpc.EStartResult.NotReady && waited < LoadWait;
+
         private ETaskResult UpdateBuying()
         {
+            if (_loadingSince != null && _operationId == null)
+            {
+                if (TimeProvider.System.GetElapsedTime(_lastTry) < LoadRetry)
+                    return ETaskResult.StillRunning;
+                return StartBuying() ? ETaskResult.StillRunning : ETaskResult.TaskComplete;
+            }
+
             if (!_operationId.HasValue || _state.Id != _operationId || _state.NeedsConfirmation)
                 throw new TaskException(_state.BlockReason ?? "Knightshopper is no longer buying for Questionable");
 
