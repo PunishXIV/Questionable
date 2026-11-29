@@ -9,3 +9,4 @@
 - Bug fix: Buying a quest item right after turning Knightshopper on no longer fails while it is still loading its shop data; Questionable waits for it -Kage
 - Bug fix: When a full Armoury Chest stops a job switch, Questionable now says so instead of only 'Could not switch' -Kage
 - Bug fix: When the game says you're too far away to interact, Questionable now moves closer once instead of retrying from the same spot forever, and stops with a clear message if that still isn't close enough -Kage
+- Change: When another Boss Mod preset (or Boss Mod's AI) takes over during a Questionable fight, Questionable now just tells you in chat instead of showing an error and sending a report -Kage
