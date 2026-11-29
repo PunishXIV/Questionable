@@ -39,11 +39,17 @@ internal sealed class PathEditorWindow : LWindow
         };
 
         _questSelector.OnSelect = quest => Request(quest.Id);
+        _questSelector.Opens = true;
     }
 
     public void Open(ElementId questId)
     {
         Request(questId);
+        Open();
+    }
+
+    public void Open()
+    {
         IsOpenAndUncollapsed = true;
         BringToFront();
     }

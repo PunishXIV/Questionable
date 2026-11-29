@@ -22,6 +22,7 @@ internal sealed class CommandHandler : IDisposable
     private readonly JournalProgressWindow _journalProgressWindow;
     private readonly MovementController _movementController;
     private readonly OneTimeSetupWindow _oneTimeSetupWindow;
+    private readonly PathEditorWindow _pathEditorWindow;
     private readonly QueueComponent _queueComponent;
     private readonly QuestController _questController;
     private readonly QuestStarter _questStarter;
@@ -72,8 +73,10 @@ internal sealed class CommandHandler : IDisposable
         OpenQuestCleanUp openQuestCleanUp,
         DailiesController dailiesController,
         NavCheck navCheck,
-        WhatsNewWindow whatsNewWindow)
+        WhatsNewWindow whatsNewWindow,
+        PathEditorWindow pathEditorWindow)
     {
+        _pathEditorWindow = pathEditorWindow;
         _dailiesController = dailiesController;
         _navCheck = navCheck;
         _whatsNewWindow = whatsNewWindow;
@@ -151,6 +154,10 @@ internal sealed class CommandHandler : IDisposable
             case "c":
             case "config":
                 _configWindow.ToggleOrUncollapse();
+                break;
+
+            case "editor":
+                OpenPathEditor(parts.Skip(1).FirstOrDefault(x => x.Length > 0));
                 break;
 
             case "start":
@@ -440,6 +447,7 @@ internal sealed class CommandHandler : IDisposable
         _L("/qst journal - toggles the Journal Progress window"),
         _L("/qst priority - opens the Priority Quests tab"),
         _L("/qst validation - toggles the Quest Validation window"),
+        _L("/qst editor [questId] - opens the path editor on that quest, or on the current one"),
         _L("/qst cleanup - adds every quest you already have open to Priority Quests, finished ones first"),
         _L("/qst handle-interrupt - makes Questionable fight now, e.g. after you pulled enemies yourself"),
         _L("/qst redeem - redeems all reward items in your inventory"),
@@ -462,6 +470,21 @@ internal sealed class CommandHandler : IDisposable
 
     private void PrintUnknown(string subcommand) =>
         _chatGui.PrintError(_LF("Unknown subcommand {0}", subcommand), MessageTag, TagColor);
+
+    private void OpenPathEditor(string? argument)
+    {
+        if (argument != null)
+        {
+            if (ElementId.TryFromString(argument, out ElementId? questId) && questId != null)
+                _pathEditorWindow.Open(questId);
+            else
+                _chatGui.PrintError(_LF("'{0}' is not a quest ID.", argument), MessageTag, TagColor);
+        }
+        else if ((_questController.StartedQuest ?? _questController.CurrentQuest)?.Quest.Id is { } current)
+            _pathEditorWindow.Open(current);
+        else
+            _pathEditorWindow.Open();
+    }
 
     private void PrintNotNumber(string value) =>
         _chatGui.PrintError(_LF("'{0}' is not a number.", value), MessageTag, TagColor);

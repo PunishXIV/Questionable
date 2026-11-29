@@ -8,6 +8,7 @@ internal sealed class QuestSelector(QuestRegistry questRegistry)
     public Predicate<Quest>? SuggestionPredicate { private get; set; }
     public Predicate<Quest>? DefaultPredicate { private get; set; }
     public Action<Quest>? OnSelect { private get; set; }
+    public bool Opens { private get; set; }
 
     public void DrawSelection()
     {
@@ -15,7 +16,7 @@ internal sealed class QuestSelector(QuestRegistry questRegistry)
             throw new InvalidOperationException("OnSelect must be set before drawing the quest selector.");
 
         ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
-        if (ImGui.BeginCombo("##QuestSelection", _L("Add quest..."), ImGuiComboFlags.HeightLarge))
+        if (ImGui.BeginCombo("##QuestSelection", Opens ? _L("Open quest...") : _L("Add quest..."), ImGuiComboFlags.HeightLarge))
         {
             ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
             bool addFirst = ImGui.InputTextWithHint("##", _L("Quest name or ID..."), ref _searchString, 256,

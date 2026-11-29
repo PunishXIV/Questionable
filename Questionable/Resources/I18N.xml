@@ -9928,4 +9928,24 @@ Right click: Copy without .json</Value>
     <Key>Unknown property '{0}'.</Key>
     <Value lang="en">Unknown property '{0}'.</Value>
   </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/Utils/QuestSelector.cs -->
+    <Key>Open quest...</Key>
+    <Value lang="en">Open quest...</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/CommandHandler.cs -->
+    <Key>/qst editor [questId] - opens the path editor on that quest, or on the current one</Key>
+    <Value lang="en">/qst editor [questId] - opens the path editor on that quest, or on the current one</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/CommandHandler.cs -->
+    <Key>/qst whatsnew - shows what changed in recent updates</Key>
+    <Value lang="en">/qst whatsnew - shows what changed in recent updates</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/CommandHandler.cs -->
+    <Key>'{0}' is not a quest ID.</Key>
+    <Value lang="en">'{0}' is not a quest ID.</Value>
+  </Entry>
 </I18N>
