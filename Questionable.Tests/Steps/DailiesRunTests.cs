@@ -280,8 +280,7 @@ public sealed class DailiesRunTests
         public Context()
         {
             Operations.Client.IsLoggedIn.Returns(true);
-            _highlight = new(Operations.Framework, new(), Operations.Condition, Operations.Objects,
-                Substitute.For<IDataManager>(), NullLogger<HighlightObject>.Instance);
+            _highlight = new(Operations.Framework, new(), Operations.Condition, Operations.Objects);
             _tracker = new(null!, null!, _highlight, NullLogger<QuestProgressTracker>.Instance);
             var catalog = new FakeQuestCatalog();
             _quest = catalog.Add(TestQuestInfo.Create(123)

@@ -83,7 +83,6 @@ internal sealed unsafe class AetheryteFunctions
 
     public bool TeleportAetheryte(uint aetheryteId)
     {
-        _logger.LogDebug("Attempting to teleport to aetheryte {AetheryteId}", aetheryteId);
         if (IsAetheryteUnlocked(aetheryteId, out byte subIndex))
         {
             if (aetheryteId == PlayerState.Instance()->HomeAetheryteId &&

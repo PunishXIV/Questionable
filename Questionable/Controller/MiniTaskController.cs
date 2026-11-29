@@ -217,8 +217,7 @@ internal abstract class MiniTaskController<T> : IDisposable
             while (_recentTasks.Count > 10)
                 _recentTasks.Dequeue();
             ITaskExecutor taskExecutor = _serviceProvider.GetRequiredKeyedService<ITaskExecutor>(task.GetType());
-            if (!_taskQueue.StartTask(taskExecutor, task))
-                _logger.LogTrace("Task {TaskName} was skipped", task.ToString());
+            _taskQueue.StartTask(taskExecutor, task);
         }
         catch (Exception e)
         {

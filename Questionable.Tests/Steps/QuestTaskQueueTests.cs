@@ -115,8 +115,7 @@ public sealed class QuestTaskQueueTests
 
         public SkipTestContext(bool automatic, int stepCount, bool problemStops = true)
         {
-            _highlight = new HighlightObject(_operations.Framework, new(), _operations.Condition, _operations.Objects,
-                Substitute.For<IDataManager>(), NullLogger<HighlightObject>.Instance);
+            _highlight = new HighlightObject(_operations.Framework, new(), _operations.Condition, _operations.Objects);
             var quest = QuestTestData.CreateQuest(new QuestId(123),
                 QuestTestData.Seq(2, Enumerable.Range(0, stepCount).Select(_ => new QuestStep()).ToArray()));
             Progress = new(quest, sequence: 2);

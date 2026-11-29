@@ -286,7 +286,6 @@ internal sealed class QuestionableIpc : IDisposable
 
     private bool HasQuestPath(string questId)
     {
-        _logger.LogDebug("HasQuestPath({QuestId})", questId);
         return ElementId.TryFromString(questId, out ElementId? elementId) && elementId != null &&
                _questRegistry.IsKnownQuest(elementId);
     }
@@ -303,7 +302,6 @@ internal sealed class QuestionableIpc : IDisposable
 
     private string PreviewDailies(List<string> societies)
     {
-        _logger.LogDebug("PreviewDailies({Societies})", string.Join(',', societies));
         Dictionary<EAlliedSociety, string> reasons = [];
         return ParseSocieties(societies) is { Count: > 0 } parsed && _dailies.Preview(parsed, reasons) is { } outlook
             ? DailiesPlan.PreviewJson(outlook, reasons)
@@ -452,7 +450,6 @@ internal sealed class QuestionableIpc : IDisposable
 
     private StepData? GetStepData()
     {
-        _logger.LogDebug("GetStepData()");
         QuestController.QuestProgress? progress = _questController.CurrentQuest;
         if (progress == null)
             return null;
@@ -482,7 +479,6 @@ internal sealed class QuestionableIpc : IDisposable
 
     private bool IsQuestLocked(string questId)
     {
-        _logger.LogDebug("IsQuestLocked({QuestId})", questId);
         if (ElementId.TryFromString(questId, out ElementId? elementId) && elementId != null &&
             _questRegistry.TryGetQuest(elementId, out Quest? _))
         {
@@ -495,7 +491,6 @@ internal sealed class QuestionableIpc : IDisposable
 
     private (bool, string) IsQuestLockedReason(string questId)
     {
-        _logger.LogDebug("IsQuestLockedReason({QuestId})", questId);
         if (ElementId.TryFromString(questId, out ElementId? elementId) && elementId != null &&
             _questRegistry.TryGetQuest(elementId, out Quest? _))
         {
@@ -508,7 +503,6 @@ internal sealed class QuestionableIpc : IDisposable
 
     private bool IsQuestComplete(string questId)
     {
-        _logger.LogDebug("IsQuestComplete({QuestId})", questId);
         if (ElementId.TryFromString(questId, out ElementId? elementId) && elementId != null)
             return _questFunctions.IsQuestComplete(elementId);
         return false;
@@ -516,7 +510,6 @@ internal sealed class QuestionableIpc : IDisposable
 
     private bool IsReadyToAcceptQuest(string questId)
     {
-        _logger.LogDebug("IsReadyToAcceptQuest({QuestId})", questId);
         if (ElementId.TryFromString(questId, out ElementId? elementId) && elementId != null)
             return _questFunctions.IsReadyToAcceptQuest(elementId);
         return false;
@@ -524,7 +517,6 @@ internal sealed class QuestionableIpc : IDisposable
 
     private bool IsQuestAccepted(string questId)
     {
-        _logger.LogDebug("IsQuestAccepted({QuestId})", questId);
         if (ElementId.TryFromString(questId, out ElementId? elementId) && elementId != null)
             return _questFunctions.IsQuestAccepted(elementId);
         return false;
@@ -532,7 +524,6 @@ internal sealed class QuestionableIpc : IDisposable
 
     private bool IsQuestUnobtainable(string questId)
     {
-        _logger.LogDebug("IsQuestUnobtainable({QuestId})", questId);
         if (ElementId.TryFromString(questId, out ElementId? elementId) && elementId != null)
             return _questFunctions.IsQuestUnobtainable(elementId);
         return false;

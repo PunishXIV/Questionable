@@ -30,7 +30,6 @@ internal unsafe sealed class RedoUtil
             }
             if (_warned)
             {
-                _logger.LogDebug("UnlockQuest is now set");
                 _warned = false;
             }
             return _unlockQuest;

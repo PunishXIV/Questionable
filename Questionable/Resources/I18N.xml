@@ -6131,11 +6131,8 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/DebugConfigComponent.cs -->
-    <Key>Treat flying as locked when skipping steps</Key>
-    <Value lang="en">Treat flying as locked when skipping steps</Value>
-    <Value lang="ja-jp">ステップのスキップ判定で飛行を未開放として扱う</Value>
-    <Value lang="zh-cn">跳过步骤时视为尚未解锁飞行</Value>
-    <Value lang="zh-tw">略過步驟時視為尚未開放飛行</Value>
+    <Key>Never fly: MappingTheRealm stays on the ground and flying steps are skipped as locked</Key>
+    <Value lang="en">Never fly: MappingTheRealm stays on the ground and flying steps are skipped as locked</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/DebugConfigComponent.cs -->

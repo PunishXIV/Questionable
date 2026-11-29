@@ -1,4 +1,3 @@
-using Dalamud.Game.Gui.Toast;
 using Dalamud.Game.Text.SeStringHandling;
 using I18N.DotNet;
 using Lumina.Excel.Sheets;
@@ -22,6 +21,8 @@ internal sealed class DalamudInitializer : IDisposable
     private readonly IToastGui _toastGui;
     private readonly WindowSystem _windowSystem;
     private bool _disposed;
+    private string? _lastToast;
+    private DateTime _lastToastAt;
     internal bool FlagGearUnequippable;
 
     public DalamudInitializer(
@@ -78,9 +79,7 @@ internal sealed class DalamudInitializer : IDisposable
         _pluginInterface.UiBuilder.OpenMainUi += ToggleQuestWindow;
         _pluginInterface.UiBuilder.OpenConfigUi += _configWindow.Toggle;
         _framework.Update += FrameworkUpdate;
-        _toastGui.Toast += OnToast;
         _toastGui.ErrorToast += OnErrorToast;
-        _toastGui.QuestToast += OnQuestToast;
         if (_configuration.Advanced.StartMinimized)
             _questWindow.IsMinimized = true;
 
@@ -96,9 +95,7 @@ internal sealed class DalamudInitializer : IDisposable
 
         _configurationLocalization.Dispose();
 
-        _toastGui.QuestToast -= OnQuestToast;
         _toastGui.ErrorToast -= OnErrorToast;
-        _toastGui.Toast -= OnToast;
         _framework.Update -= FrameworkUpdate;
         _pluginInterface.UiBuilder.OpenConfigUi -= _configWindow.Toggle;
         _pluginInterface.UiBuilder.OpenMainUi -= ToggleQuestWindow;
@@ -145,11 +142,13 @@ internal sealed class DalamudInitializer : IDisposable
         _ => _L("MappingTheRealm couldn't finish the route. Use Stuck? to copy troubleshooting information if this keeps happening."),
     };
 
-    private void OnToast(ref SeString message, ref ToastOptions options, ref bool isHandled) => _logger.LogTrace("Normal Toast: {Message}", message);
-
     private void OnErrorToast(ref SeString message, ref bool isHandled)
     {
-        _logger.LogDebug("Error toast: {Message}", message.TextValue);
+        DateTime now = DateTime.Now;
+        if (!Repeats(message.TextValue, _lastToast, now - _lastToastAt))
+            _logger.LogDebug("Error toast: {Message}", message.TextValue);
+        _lastToast = message.TextValue;
+        _lastToastAt = now;
         if (DialogueReferenceResolver.IsMatch(
                 message.ToString(),
                 new(Svc.Data.GetExcelSheet<LogMessage>().GetRow(1951).Text.ToRegex())) // 'contains gear unequippable'
@@ -162,11 +161,10 @@ internal sealed class DalamudInitializer : IDisposable
         {
             FlagGearUnequippable = false;
         }
-
-        _logger.LogTrace("Error Toast: {Message}", message);
     }
 
-    private void OnQuestToast(ref SeString message, ref QuestToastOptions options, ref bool isHandled) => _logger.LogTrace("Quest Toast: {Message}", message);
+    // Rotation plugins can raise the same refusal toast many times a second.
+    internal static bool Repeats(string text, string? last, TimeSpan quiet) => text == last && quiet < TimeSpan.FromSeconds(5);
 
     private void ToggleQuestWindow()
     {

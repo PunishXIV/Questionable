@@ -129,13 +129,11 @@ internal sealed unsafe partial class GameFunctions
         if (gameObject != null)
             return InteractWith(gameObject);
 
-        logger.LogDebug("Game object is null");
         return false;
     }
 
     public bool InteractWith(IGameObject gameObject)
     {
-        logger.LogDebug("Setting target with {DataId} to {ObjectId}", GetBaseId(gameObject), gameObject.EntityId);
         targetManager.Target = null;
         targetManager.Target = gameObject;
 
@@ -321,7 +319,6 @@ internal sealed unsafe partial class GameFunctions
         {
             if (ActionManager.Instance()->UseAction(ActionType.GeneralAction, 23))
             {
-                logger.LogDebug("Unmounted");
                 return true;
             }
 
@@ -372,7 +369,6 @@ internal sealed unsafe partial class GameFunctions
             return false;
 
         bool eq = GameStringComparison.Matches(a, b);
-        Svc.Log.Verbose("GameStringEquals: {A} {Op} {B}", a, eq ? "==" : "!=", b);
         return eq;
     }
 

@@ -189,7 +189,6 @@ internal sealed class QuestRegistry : IDisposable
         CancellationTokenSource load = new();
         CancellationToken token = load.Token;
         _projectLoad = load;
-        _logger.LogDebug("Loading quests from the project directory in the background");
         _ = Task.Run(async () =>
         {
             try
@@ -346,8 +345,6 @@ internal sealed class QuestRegistry : IDisposable
 
     private void LoadQuestFromStream(string fileName, Stream stream, Quest.ESource source)
     {
-        if (source == Quest.ESource.UserDirectory)
-            _logger.LogTrace("Loading quest from '{FileName}'", fileName);
         if (ParseQuest(fileName, stream) is { } quest)
             AddQuest(quest, source);
     }
@@ -471,7 +468,6 @@ internal sealed class QuestRegistry : IDisposable
                     info.IssuerLocation.Territory.RowId)]
             }
         ];
-        Svc.Log.Debug($"NumSequences: {info.NumSequences}");
         for (var i = 0; i <= info.NumSequences; i++)
         {
             if (i == 255 || i >= info.ToDoLocations.Count)
@@ -537,17 +533,14 @@ internal sealed class QuestRegistry : IDisposable
 
         var genre = Svc.Data.GetExcelSheet<Sheets.JournalGenre>().GetRow(info.JournalGenre.Value);
         string path = string.Create(CultureInfo.InvariantCulture, $"{genre.Name}");
-        Svc.Log.Debug(string.Create(CultureInfo.InvariantCulture, $"Genre: {genre.Name}"));
         if (genre.JournalCategory.ValueNullable is not { } category)
             return path;
 
-        Svc.Log.Debug(string.Create(CultureInfo.InvariantCulture, $"Category: {category.Name}"));
         if (category.Name != genre.Name)
             path = Path.Combine(string.Create(CultureInfo.InvariantCulture, $"{category.Name}"), path);
         if (category.JournalSection.ValueNullable is not { } section)
             return path;
 
-        Svc.Log.Debug(string.Create(CultureInfo.InvariantCulture, $"Section: {section.Name}"));
         if (section.Name != category.Name)
         {
             var catPath = string.Create(CultureInfo.InvariantCulture, $"{category.Name}").Replace(string.Create(CultureInfo.InvariantCulture, $"{section.Name}"), "", StringComparison.Ordinal).Trim();
@@ -610,7 +603,6 @@ internal sealed class QuestRegistry : IDisposable
     }
     public unsafe (bool, string) OpenEditor()
     {
-        _logger.LogDebug("OpenEditor trackedQuests");
         QuestManager* questManager = QuestManager.Instance();
         ushort? questId = null;
         if (questManager != null)
@@ -645,7 +637,6 @@ internal sealed class QuestRegistry : IDisposable
         if (file == null)
         {
             (bool success, FileInfo? path, string message) = CreatePath(info, quest);
-            Svc.Log.Debug($"CreatePath: {success}, {path}, {message}");
             if (success && path != null)
                 file = path;
             else

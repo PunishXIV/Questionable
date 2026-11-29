@@ -26,7 +26,6 @@ internal sealed class OneTimeSetupWindow : LWindow
         AllowPinning = false;
         AllowClickthrough = false;
         IsOpen = !_configuration.IsPluginSetupComplete();
-        _logger.LogInformation("One-time setup needed: {IsOpen}", IsOpen);
     }
 
     public override void DrawContent()
@@ -43,7 +42,6 @@ internal sealed class OneTimeSetupWindow : LWindow
             {
                 if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Check, _L("Finish setup")))
                 {
-                    _logger.LogInformation("Marking setup as complete");
                     _configuration.MarkPluginSetupComplete();
                     _pluginInterface.SavePluginConfig(_configuration);
                     IsOpen = false;

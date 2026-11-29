@@ -153,6 +153,23 @@ public sealed class TroubleshootingReportTests
     }
 
     [Fact]
+    public void HelperPlugin_KeepsOnlyLatestEntries()
+    {
+        IEnumerable<string> log = Enumerable.Range(0, DalamudLog.HelperEntries + 5)
+            .Select(i => $"2026-11-29 18:00:00.000 +01:00 [INF] [Artisan] craft {i}")
+            .Prepend("2026-11-29 17:59:59.000 +01:00 [INF] [Questionable] step")
+            .Append("2026-11-29 18:00:01.000 +01:00 [INF] [Stylist] glamour")
+            .Append("2026-11-29 18:00:02.000 +01:00 [VRB] [Artisan] Found ItemInfo on (hidden)");
+
+        List<string> kept = DalamudLog.Filter(log, ["Questionable"], ["Artisan"]);
+
+        Assert.Equal(DalamudLog.HelperEntries + 1, kept.Count);
+        Assert.EndsWith("[Questionable] step", kept[0], StringComparison.Ordinal);
+        Assert.EndsWith("craft 5", kept[1], StringComparison.Ordinal);
+        Assert.EndsWith($"craft {DalamudLog.HelperEntries + 4}", kept[^1], StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void RecentLog_LinesKeepDebug()
     {
         using RecentLog log = new(x => x[(x.LastIndexOf('.') + 1)..]);

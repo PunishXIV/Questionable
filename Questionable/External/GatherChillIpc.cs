@@ -10,6 +10,7 @@ internal sealed class GatherChillIpc : Ipc, IDisposable
 
     private readonly ILogger<GatherChillIpc> _logger;
     private readonly GatheringState _operation;
+    private string? _lastJobError;
     private readonly EzIPCDisposalToken[] _disposalTokens;
 
     [EzIPC("IsBusy")] private readonly Func<bool> _isBusy = null!;
@@ -113,11 +114,14 @@ internal sealed class GatherChillIpc : Ipc, IDisposable
         try
         {
             (int state, int _, int _, string message) = _getJob(jobId);
+            _lastJobError = null;
             return ((ExternalOperationStatus)state, message);
         }
         catch (Exception e)
         {
-            _logger.LogDebug(e, "Unable to read Gather & Chill job {JobId}", jobId);
+            if (e.Message != _lastJobError)
+                _logger.LogDebug(e, "Unable to read Gather & Chill job {JobId}", jobId);
+            _lastJobError = e.Message;
             return (ExternalOperationStatus.Unknown, e.Message);
         }
     }

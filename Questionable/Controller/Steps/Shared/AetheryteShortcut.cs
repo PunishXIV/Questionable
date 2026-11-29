@@ -58,7 +58,6 @@ internal static class AetheryteShortcut
                     throw new NeedsPlayerException("Teleport is not unlocked, attune to any aetheryte first.");
 
                 _continueAt = DateTime.Now.AddSeconds(1);
-                logger.LogTrace("Waiting for teleport cooldown...");
                 return false;
             }
 
@@ -73,7 +72,6 @@ internal static class AetheryteShortcut
             {
                 _societyPause = true;
                 _continueAt = DateTime.Now.AddSeconds(0.5);
-                logger.LogDebug("Waiting for soc teleport recalc cooldown...");
                 return false;
             }
             ProgressContext =
@@ -81,7 +79,6 @@ internal static class AetheryteShortcut
                     aetheryteFunctions.TeleportAetheryte(Task.TargetAetheryte));
             if (ProgressContext != null)
             {
-                logger.LogInformation("Travelling via aetheryte...");
                 return true;
             }
 

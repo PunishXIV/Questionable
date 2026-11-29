@@ -607,8 +607,6 @@ internal sealed class QuestFunctions
         return null;
     }
 
-    private string _lastCostLog = string.Empty;
-
     // Overestimates: MappingTheRealm may walk some of these instead of teleporting.
     internal int GetTeleportCost(Quest quest)
     {
@@ -629,10 +627,6 @@ internal sealed class QuestFunctions
         if (teleports.Count == 0)
             return 0;
 
-        var msg = $"TeleportCosts: {string.Join(", ", teleports.Select(x => $"{x.Aetheryte}={x.Cost}"))}";
-        if (msg != _lastCostLog)
-            Svc.Log.Debug(msg);
-        _lastCostLog = msg;
         return teleports.Sum(x => (int)x.Cost);
     }
 

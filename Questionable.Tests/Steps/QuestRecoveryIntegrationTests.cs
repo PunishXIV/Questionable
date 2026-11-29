@@ -28,8 +28,7 @@ public sealed class QuestRecoveryIntegrationTests
         Assert.True(recovery.IsRecovering);
 
         using var operations = new ExternalOperationFixture();
-        using var highlight = new HighlightObject(operations.Framework, new(), operations.Condition, operations.Objects,
-            Substitute.For<IDataManager>(), NullLogger<HighlightObject>.Instance);
+        using var highlight = new HighlightObject(operations.Framework, new(), operations.Condition, operations.Objects);
         var queue = new TaskQueue(NullLogger.Instance);
         if (queued)
             queue.Enqueue(new WaitAtEnd.StepOrSequence());

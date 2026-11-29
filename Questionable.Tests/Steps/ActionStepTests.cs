@@ -184,6 +184,14 @@ public sealed class ActionStepTests
         Assert.Equal(-1, ActionStep.UseOnObjectExecutor.BlueMageSlot([1, 2], 11387));
     }
 
+    [Theory]
+    [InlineData(false, true, 0, true)]
+    [InlineData(true, true, 0, false)]
+    [InlineData(false, false, 0, false)]
+    [InlineData(false, true, 5, false)]
+    public void RefusedInAir_LandsFirst(bool accepted, bool flying, int landings, bool expected) =>
+        Assert.Equal(expected, ActionStep.UseOnObjectExecutor.LandsFirst(accepted, flying, landings));
+
     [Fact]
     public void ItemUse_RefusedOnlyByToastAfterUse()
     {

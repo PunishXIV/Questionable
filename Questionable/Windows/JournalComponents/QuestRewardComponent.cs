@@ -270,7 +270,6 @@ internal sealed class QuestRewardComponent
         var obtainableQuests = questRegistry.AllQuests.Where(x => !questFunctions.IsQuestUnobtainable(x.Id)).ToList();
         Task.Factory.StartNew(() =>
         {
-            logger.LogInformation("StartAetheryteBuild{Generation}", currentGeneration);
             try
             {
                 var unlocks = new OrderedDictionary<EAetheryteLocation, List<QuestInfo>>();
@@ -283,21 +282,15 @@ internal sealed class QuestRewardComponent
                             (entry.Step.InteractionType is EInteractionType.AttuneAethernetShard && entry.Step.AethernetShard.Equals(location))))
                         .Select(x => (QuestInfo)x.Info)
                         .ToList();
-                    logger.LogTrace("AetheryteBuild{Generation}: Found {Count} for {Loc}", currentGeneration, unlocks[location].Count, location);
                     Thread.MemoryBarrier();
                     if (_generation != currentGeneration)
-                    {
-                        logger.LogInformation("AetheryteBuild{Generation}: Quests were reloaded, discarding build.", currentGeneration);
                         return;
-                    }
                 }
                 if (_generation == currentGeneration)
                 {
                     _aetheryteUnlocks = unlocks;
                     _aetheryteLoadState = ELoadState.Ready;
                 }
-                else
-                    logger.LogInformation("AetheryteBuild{Generation}: Quests were reloaded, discarding build.", currentGeneration);
             }
             catch (Exception e)
             {
@@ -305,7 +298,6 @@ internal sealed class QuestRewardComponent
                 if (_generation == currentGeneration)
                     _aetheryteLoadState = ELoadState.Ready;
             }
-            logger.LogInformation("AetheryteBuild{Generation} complete", currentGeneration);
         }, CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
     }
 }

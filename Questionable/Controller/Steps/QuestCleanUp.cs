@@ -44,13 +44,9 @@ internal static class QuestCleanUp
             if (GameFunctions.GetMountId() is { } mountId &&
                 alliedSocietyData.Mounts.TryGetValue(mountId, out AlliedSocietyMount? mountConfiguration))
             {
-                logger.LogInformation("We are on a known allied society mount with id = {MountId}", mountId);
-
-                // This UT sidequest reuses a Moogle society mount.
                 if (quest.Id.Value == 4349)
                 {
-                    logger.LogInformation("However, this UT sidequest happens to reuse this Moogle society mount.");
-                    logger.LogInformation("We do not question the almighty wisdom of game devs. Let's continue with this sidequest.");
+                    logger.LogInformation("Quest 4349 reuses this Moogle society mount; carrying on");
                     return null;
                 }
 

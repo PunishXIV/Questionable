@@ -108,8 +108,7 @@ internal static class Jump
         NavmeshIpc navmesh,
         IObjectTable objectTable,
         IFramework framework,
-        ICondition condition,
-        ILogger<RepeatedExecutor> logger)
+        ICondition condition)
         : ExecutorBase<RepeatedTask>(navmesh, objectTable, framework)
     {
         private readonly IObjectTable _objectTable = objectTable;
@@ -137,8 +136,6 @@ internal static class Jump
                 return ETaskResult.TaskComplete;
             }
 
-            logger.LogTrace("Y-Heights for jumps: player={A}, target={B}", player.Position.Y,
-                Task.Destination.Position.Y - 0.5f);
             unsafe
             {
                 if (ActionManager.Instance()->UseAction(ActionType.GeneralAction, 2))

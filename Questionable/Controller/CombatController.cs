@@ -60,8 +60,6 @@ internal sealed class CombatController : IDisposable
         _configuration = configuration;
         _pluginInterface = pluginInterface;
         _modules = [.. combatModules];
-        logger.LogInformation("Combat modules registered (in order): {Modules}",
-            string.Join(", ", _modules.Select(x => x.GetType().Name)));
         _movementController = movementController;
         _targetManager = targetManager;
         _objectTable = objectTable;

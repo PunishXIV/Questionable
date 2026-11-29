@@ -102,9 +102,13 @@ internal sealed class MovementController
 
         logger.LogInformation("Moving to {Destination}", Destination);
         float range = Destination.StopDistance;
-        _route = dataId is { } id && ById(gameFunctions.FindObjectByDataId(id)?.ObjectKind)
+        // MappingTheRealm only documents zone changes for its position and id routes; journal issuers can be anywhere.
+        bool elsewhere = territory != clientState.TerritoryType;
+        _route = dataId is { } id && (elsewhere || ById(gameFunctions.FindObjectByDataId(id)?.ObjectKind))
             ? mappingTheRealm.Travel(territory, to, id, range)
-            : mappingTheRealm.TravelNear(territory, to, range, Destination.VerticalStopDistance < float.MaxValue);
+            : elsewhere
+                ? mappingTheRealm.Travel(territory, to, null)
+                : mappingTheRealm.TravelNear(territory, to, range, Destination.VerticalStopDistance < float.MaxValue);
         StartedAt = DateTime.Now;
     }
 

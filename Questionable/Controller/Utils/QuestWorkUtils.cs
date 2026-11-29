@@ -76,7 +76,6 @@ internal static class QuestWorkUtils
             }
         }
 
-        logger.LogInformation("Should execute step");
         return false;
     }
 }

@@ -1,5 +1,4 @@
-﻿using System.Runtime.CompilerServices;
-using FFXIVClientStructs.FFXIV.Client.Game.Object;
+﻿using FFXIVClientStructs.FFXIV.Client.Game.Object;
 using GameObject = FFXIVClientStructs.FFXIV.Client.Game.Object.GameObject;
 
 namespace Questionable.Controller.Utils;
@@ -10,9 +9,7 @@ internal sealed class HighlightObject : IDisposable
 {
     private readonly ICondition _condition;
     private readonly Configuration _configuration;
-    private readonly IDataManager _dataManager;
     private readonly IFramework _framework;
-    private readonly ILogger<HighlightObject> _logger;
     private readonly IObjectTable _objectTable;
     private DateTime _lastUpdateTime = DateTime.Now;
     private uint[] _targetDataIds = [];
@@ -21,16 +18,12 @@ internal sealed class HighlightObject : IDisposable
         IFramework framework,
         Configuration configuration,
         ICondition condition,
-        IObjectTable objectTable,
-        IDataManager dataManager,
-        ILogger<HighlightObject> logger)
+        IObjectTable objectTable)
     {
         _framework = framework;
         _configuration = configuration;
         _condition = condition;
         _objectTable = objectTable;
-        _dataManager = dataManager;
-        _logger = logger;
         _framework.Update += OnFrameworkUpdate;
     }
 
@@ -58,30 +51,22 @@ internal sealed class HighlightObject : IDisposable
             ToggleHighlight(on: true);
     }
 
-    public void AddHighlight(uint id,
-                   [CallerFilePath] string file = "",
-                 [CallerLineNumber] int line = 0)
+    public void AddHighlight(uint id)
     {
         _ = _framework.Run(() =>
         {
             if (!_targetDataIds.Contains(id))
-            {
-                _logger.LogTrace("Adding {Id} to highlight ({Caller})", id, string.Create(CultureInfo.InvariantCulture, $"{Path.GetFileName(file)}:{line}"));
                 _targetDataIds = _targetDataIds.Append(id).ToArray();
-            }
         });
     }
 
-    public void SetHighlight(uint[] ids,
-                   [CallerFilePath] string file = "",
-                 [CallerLineNumber] int line = 0)
+    public void SetHighlight(uint[] ids)
     {
         _ = _framework.Run(() =>
         {
             ToggleHighlight(on: false);
             if (_targetDataIds.Length == 0 && ids.Length == 0)
                 return;
-            _logger.LogDebug("Setting highlight to {Ids} ({Caller})", string.Join(',', ids), string.Create(CultureInfo.InvariantCulture, $"{Path.GetFileName(file)}:{line}"));
             _targetDataIds = ids;
             ToggleHighlight(on: true);
         });

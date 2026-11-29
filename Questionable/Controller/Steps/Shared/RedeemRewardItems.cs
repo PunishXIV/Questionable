@@ -139,17 +139,14 @@ internal static class RedeemRewardItems
             }
 
             _giveUpAt = DateTime.Now.Add(GiveUpAfter);
-            logger.LogTrace("Start");
             return true;
         }
 
         public override unsafe ETaskResult Update()
         {
-            logger.LogTrace("Update");
             InventoryManager* inventoryManager = InventoryManager.Instance();
             if (inventoryManager == null)
             {
-                logger.LogTrace("inventorymanager == null");
                 return ETaskResult.TaskComplete;
             }
 
@@ -167,7 +164,6 @@ internal static class RedeemRewardItems
 
                 if (dalamudInitializer.FlagGearUnequippable)
                 {
-                    logger.LogDebug("FlagGearUnequippable");
                     dalamudInitializer.FlagGearUnequippable = false;
                     return ETaskResult.TaskComplete;
                 }
@@ -179,7 +175,6 @@ internal static class RedeemRewardItems
 
                 if (_itemCountBeforeUse == 0)
                 {
-                    logger.LogTrace("_itemCountBeforeUse == 0");
                     return ETaskResult.TaskComplete;
                 }
 
@@ -193,20 +188,17 @@ internal static class RedeemRewardItems
                 _usedItem = true;
                 _continueAt = DateTime.Now
                     .Add(castTime);
-                logger.LogTrace("condition[ConditionFlag.Casting]");
                 return ETaskResult.StillRunning;
             }
 
             if (condition[ConditionFlag.Casting])
             {
-                logger.LogTrace("condition[ConditionFlag.Casting]");
                 return ETaskResult.StillRunning;
             }
 
             bool used = inventoryManager->GetInventoryItemCount(Task.ItemReward.ItemId) < _itemCountBeforeUse;
             if (!used && DateTime.Now <= _continueAt)
             {
-                logger.LogTrace("DateTime.Now <= _continueAt");
                 return ETaskResult.StillRunning;
             }
 
@@ -214,7 +206,6 @@ internal static class RedeemRewardItems
             if (!used && !timedOut)
             {
                 _usedItem = false;
-                logger.LogTrace("itemcount >= _itemCountBeforeUse && !timedOut");
                 return ETaskResult.StillRunning;
             }
 

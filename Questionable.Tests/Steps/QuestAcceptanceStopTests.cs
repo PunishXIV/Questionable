@@ -113,8 +113,7 @@ public sealed class QuestAcceptanceWiringTests : IDisposable
     public QuestAcceptanceWiringTests()
     {
         _acceptance = new(_configuration);
-        _highlight = new(_operations.Framework, new(), _operations.Condition, _operations.Objects,
-            Substitute.For<IDataManager>(), NullLogger<HighlightObject>.Instance);
+        _highlight = new(_operations.Framework, new(), _operations.Condition, _operations.Objects);
         _controller = TestQuestController.Create(_queue, _operations, _highlight, configuration: _configuration,
             acceptance: _acceptance);
         _controller.AutomationType = QuestController.EAutomationType.Automatic;

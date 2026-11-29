@@ -68,6 +68,7 @@ internal static class ActionStep
         private DateTime _continueAt = DateTime.MinValue;
         private DateTime _retryAt = DateTime.MinValue;
         private int _attempts;
+        private int _landings;
         private bool _accepted;
         private readonly List<(InterruptHandler.ActionRequest Request, long AfterVersion)> _requests = [];
         private bool _confirmed;
@@ -77,6 +78,7 @@ internal static class ActionStep
             _requests.Clear();
             _confirmed = false;
             _attempts = 0;
+            _landings = 0;
             _accepted = false;
             _continueAt = DateTime.MinValue;
             _retryAt = DateTime.MinValue;
@@ -105,7 +107,6 @@ internal static class ActionStep
                         {
                             if (GameFunctions.RemoveStatus(EStatus.Eukrasia))
                             {
-                                // Wait 2 seconds, otherwise it uses Eukrasian Diagnosis.
                                 _continueAt = DateTime.Now.AddSeconds(2);
                                 return true;
                             }
@@ -157,6 +158,16 @@ internal static class ActionStep
             if (DateTime.Now < _retryAt || condition[ConditionFlag.Casting])
                 return ETaskResult.StillRunning;
 
+            // Some society mount actions are refused in the air (Namazu Wasshoi, 3115); a dismount while flying only lands.
+            if (LandsFirst(_accepted, condition[ConditionFlag.Mounted] && condition[ConditionFlag.InFlight], _landings))
+            {
+                _landings++;
+                logger.LogInformation("{Action} was refused in the air, landing first", Task.Action);
+                gameFunctions.Unmount();
+                _retryAt = DateTime.Now.AddSeconds(1);
+                return ETaskResult.StillRunning;
+            }
+
             if (Task.DataId != null)
             {
                 IGameObject? gameObject = gameFunctions.FindObjectByDataId(Task.DataId.Value);
@@ -191,6 +202,8 @@ internal static class ActionStep
             actionManager->AssignBlueMageActionToSlot(slot.Value, actionId);
             return true;
         }
+
+        internal static bool LandsFirst(bool accepted, bool flying, int landings) => !accepted && flying && landings < 5;
 
         internal static int? BlueMageSlot(IReadOnlyList<uint> slots, uint actionId) =>
             slots.Contains(actionId) ? null : slots.ToList().IndexOf(0);

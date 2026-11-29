@@ -51,7 +51,6 @@ internal sealed class PointMenuHandler : IDisposable
     {
         if (_gameGui.TryGetAddonByName("PointMenu", out AtkUnitBase* addonPointMenu))
         {
-            _logger.LogInformation("PointMenu is open");
             HandlePointMenu(addonPointMenu);
         }
     }

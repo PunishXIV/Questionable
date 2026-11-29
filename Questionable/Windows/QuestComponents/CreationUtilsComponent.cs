@@ -306,7 +306,6 @@ internal sealed class CreationUtilsComponent
                 bool showQuests = ImGuiComponentsLocal.IconButton(FontAwesomeIcon.MapMarkerAlt);
                 if (showQuests)
                 {
-                    logger.LogDebug("Opening questselectionwindow for {Target} {TargetId}", target.Name, targetId);
                     questSelectionWindow.OpenForTarget(target, targetId);
                 }
             }
@@ -318,7 +317,6 @@ internal sealed class CreationUtilsComponent
             bool showZoneQuests = ImGuiComponentsLocal.IconButton(FontAwesomeIcon.MapMarkerAlt);
             if (showZoneQuests)
             {
-                logger.LogDebug("Opening questselectionwindow for current zone {Zone}", TerritoryData.GetNameAndId(clientState.TerritoryType));
                 questSelectionWindow.OpenForCurrentZone();
             }
             if (ImGui.IsItemHovered())

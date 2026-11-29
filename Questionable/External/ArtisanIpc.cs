@@ -71,7 +71,6 @@ internal sealed class ArtisanIpc : Ipc, IDisposable
             _logger.LogInformation("Submitting {Crafts} crafts with recipe {RecipeId} to Artisan", crafts,
                 recipeId);
             operationId = _operation.BeginRequest();
-            _logger.LogDebug("Tracking Artisan recipe submission {Id}", operationId);
             _craftItem(recipeId, crafts);
             return ArtisanStartResult.Sent;
         }
@@ -109,7 +108,6 @@ internal sealed class ArtisanIpc : Ipc, IDisposable
 
             _logger.LogInformation("Submitting list {ListId} to Artisan", listId);
             operationId = _operation.BeginRequest();
-            _logger.LogDebug("Tracking Artisan list submission {Id}", operationId);
             _startListById(listId);
             return ArtisanStartResult.Sent;
         }

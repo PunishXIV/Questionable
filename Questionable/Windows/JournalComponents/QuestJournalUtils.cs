@@ -117,7 +117,7 @@ internal sealed class QuestJournalUtils
 
             if (ImGui.MenuItem(_L("Locate quest issuer")))
             {
-                MoveToIssuer(questInfo, teleport: false);
+                MoveToIssuer(questInfo, travel: false);
             }
 
             bool hasQuestMap = commandManager.Commands.ContainsKey("/questinfo");
@@ -291,13 +291,12 @@ internal sealed class QuestJournalUtils
                 questController.PriorityManager.Add(quest.QuestId);
     }
 
-    public void MoveToIssuer(IQuestInfo questInfo, bool teleport = true)
+    public void MoveToIssuer(IQuestInfo questInfo, bool travel = true)
     {
         if (questInfo is not QuestInfo info)
             return;
 
         var location = info.IssuerLocation;
-        Svc.Log.Debug(location.ToString() ?? "SheetLevel()");
         var mapLink = new MapLinkPayload(
             location.Territory.RowId,
             location.Map.RowId,
@@ -305,7 +304,7 @@ internal sealed class QuestJournalUtils
             location.MapCoords.Z
         );
         var _ = gameGui.OpenMapWithMapLink(mapLink);
-        if (!teleport)
+        if (!travel)
             return;
         // Thrown from window drawing it breaks the whole window (another plugin moving, MappingTheRealm missing).
         try

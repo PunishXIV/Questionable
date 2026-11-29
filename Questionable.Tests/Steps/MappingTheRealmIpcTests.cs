@@ -22,6 +22,15 @@ public sealed class MappingTheRealmIpcTests
         Assert.True(MappingTheRealmIpc.WithMount(null, MappingTheRealmIpc.RouletteMount)!.UseMountRoulette);
 
     [Fact]
+    public void NeverFly_TurnsFlightOff()
+    {
+        Assert.Null(MappingTheRealmIpc.WithoutFlight(null, false));
+        Options result = MappingTheRealmIpc.WithoutFlight(new() { MountId = 71 }, true)!;
+        Assert.False(result.UseFlight);
+        Assert.Equal(71u, result.MountId);
+    }
+
+    [Fact]
     public void ChosenMount_KeepsShortHopWalking()
     {
         Options result = MappingTheRealmIpc.WithMount(new() { MinMountDistance = 30 }, 71)!;

@@ -204,7 +204,6 @@ internal static class Interact
         private int _unmountTries;
         private int _landingTries;
         private bool _reportedStillMounted;
-        private bool _reportedNoObject;
         private string? _loggedAcceptableJobs;
         private bool _reportedWrongJob;
         private ushort _unequipItem;
@@ -232,21 +231,10 @@ internal static class Interact
 
             IGameObject? gameObject = gameFunctions.FindObjectByDataId(Task.DataId);
             if (gameObject == null)
-            {
-                if (!_reportedNoObject)
-                {
-                    logger.LogDebug("gameObject is null");
-                    _reportedNoObject = true;
-                }
-
                 return ETaskResult.StillRunning;
-            }
-
-            _reportedNoObject = false;
 
             if (_needsFacing)
             {
-                logger.LogDebug("Facing target");
                 cameraFunctions.Face(gameObject.Position);
                 _continueAt = DateTime.Now.AddSeconds(0.2);
                 _needsFacing = false;
@@ -364,7 +352,6 @@ internal static class Interact
             }
             else if (Task.PickUpItemId is { } pickUpItemId)
             {
-                logger.LogDebug("PickUpItemId {PickUpItemId}", pickUpItemId);
                 unsafe
                 {
                     InventoryManager* inventoryManager = InventoryManager.Instance();
@@ -374,7 +361,6 @@ internal static class Interact
             }
             else if (Task.TaxiStandId is { } taxiStandId)
             {
-                logger.LogDebug("TaxiStandId {TaxiStandId}", taxiStandId);
                 unsafe
                 {
                     UIState* uiState = UIState.Instance();

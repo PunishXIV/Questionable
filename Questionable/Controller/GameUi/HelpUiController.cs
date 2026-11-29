@@ -60,25 +60,21 @@ internal sealed class HelpUiController : IDisposable
 
         if (_gameGui.TryGetAddonByName("Guide", out AtkUnitBase* addonGuide))
         {
-            _logger.LogInformation("Guide window is open");
             GuidePostSetup(addonGuide);
         }
 
         if (_gameGui.TryGetAddonByName("EventTutorial", out AtkUnitBase* addonEventTutorial))
         {
-            _logger.LogInformation("EventTutorial window is open");
             EventTutorialPostSetup(addonEventTutorial);
         }
 
         if (_gameGui.TryGetAddonByName("ContentsTutorial", out AtkUnitBase* addonContentsTutorial))
         {
-            _logger.LogInformation("ContentsTutorial window is open");
             ContentsTutorialPostSetup(addonContentsTutorial);
         }
 
         if (_gameGui.TryGetAddonByName("JobHudNotice", out AtkUnitBase* addonJobHudNotice))
         {
-            _logger.LogInformation("JobHudNotice window is open");
             JobHudNoticePostSetup(addonJobHudNotice);
         }
 

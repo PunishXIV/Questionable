@@ -75,8 +75,6 @@ internal sealed class TextAdvanceIpc : Ipc, IDisposable
                 {
                     _sentDontSkipCutscenes = dontSkipCutscenes;
                     _sentCompleteQuests = completeQuests;
-                    _logger.LogDebug("Updated TextAdvance settings (skip cutscenes: {Skip}, turn in quests: {TurnIn})",
-                        !dontSkipCutscenes, completeQuests);
                 }
             }
             else if (IpcInvoke.SafeFunc<bool?>(() => _isInExternalControl(), fallback: null) == false &&

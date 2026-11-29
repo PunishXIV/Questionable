@@ -14,9 +14,6 @@ internal sealed class QuestValidator
     {
         _validators = validators.ToList();
         _logger = logger;
-
-        _logger.LogInformation("Validators: {Validators}",
-            string.Join(", ", _validators.Select(x => x.GetType().Name)));
     }
 
     public IReadOnlyList<ValidationIssue> Issues => _issues;

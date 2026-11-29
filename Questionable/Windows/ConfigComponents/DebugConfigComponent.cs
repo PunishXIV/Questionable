@@ -26,7 +26,7 @@ internal sealed class DebugConfigComponent
     private void DrawOptions()
     {
         using QstWidgets.CardScope card = QstWidgets.TitledCard(_L("Options"));
-        DrawCheckbox(_L("Treat flying as locked when skipping steps"),
+        DrawCheckbox(_L("Never fly: MappingTheRealm stays on the ground and flying steps are skipped as locked"),
             () => Configuration.Advanced.NeverFly,
             value => Configuration.Advanced.NeverFly = value);
 

@@ -116,19 +116,16 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
 
         if (_gameGui.TryGetAddonByName("SelectString", out AddonSelectString* addonSelectString))
         {
-            _logger.LogInformation("SelectString window is open");
             HandleSelectString(addonSelectString, checkAllSteps: true);
         }
 
         if (_gameGui.TryGetAddonByName("CutSceneSelectString", out AddonCutSceneSelectString* addonCutSceneSelectString))
         {
-            _logger.LogInformation("CutSceneSelectString window is open");
             HandleCutsceneString(addonCutSceneSelectString, checkAllSteps: true);
         }
 
         if (_gameGui.TryGetAddonByName("SelectIconString", out AddonSelectIconString* addonSelectIconString))
         {
-            _logger.LogInformation("SelectIconString window is open");
             HandleSelectIconString(addonSelectIconString, checkAllSteps: true);
         }
     }
@@ -190,7 +187,6 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
         QuestController.QuestProgress? currentQuest = _questController.StartedQuest;
         if (currentQuest != null && (actualPrompt == null || title != null))
         {
-            _logger.LogInformation("Checking if current quest {Name} is on the list", currentQuest.Quest.Info.Name);
             if (CheckQuestSelection(addonSelectIconString, currentQuest.Quest, answers))
                 return;
 
@@ -198,7 +194,6 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
             if (step is { InteractionType: EInteractionType.AcceptQuest, PickUpQuestId: not null } &&
                 _questRegistry.TryGetQuest(step.PickUpQuestId, out Quest? pickupQuest))
             {
-                _logger.LogInformation("Checking if current picked-up {Name} is on the list", pickupQuest.Info.Name);
                 if (CheckQuestSelection(addonSelectIconString, pickupQuest, answers))
                     return;
             }
@@ -207,7 +202,6 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
         QuestController.QuestProgress? nextQuest = _questController.NextQuest;
         if (nextQuest != null && (actualPrompt == null || title != null))
         {
-            _logger.LogInformation("Checking if next quest {Name} is on the list", nextQuest.Quest.Info.Name);
             if (CheckQuestSelection(addonSelectIconString, nextQuest.Quest, answers))
                 return;
         }
@@ -241,14 +235,11 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
         QuestController.QuestProgress? currentQuest = _questController.CurrentQuest;
         if (currentQuest != null)
             AddCurrentQuestChoices(currentQuest, answers, checkAllSteps, dialogueChoices);
-        else
-            _logger.LogDebug("Ignoring current quest dialogue choices, no active quest");
 
         AddTargetQuestChoices(dialogueChoices);
 
         if (dialogueChoices.Count == 0)
         {
-            _logger.LogDebug("No dialogue choices to check");
             ReportPrompts(currentQuest?.Quest);
             return null;
         }
@@ -260,8 +251,6 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
 
             for (int i = 0; i < answers.Count; ++i)
             {
-                _logger.LogDebug("Checking if {ActualAnswer} == {ExpectedAnswer}",
-                    answers[i], excelAnswer);
                 if (DialogueReferenceResolver.IsMatch(answers[i], excelAnswer))
                     return UseAnswer(actualPrompt, answers[i], i);
             }
@@ -307,9 +296,7 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
 
             step ??= currentQuest.FindStep();
 
-            if (step == null)
-                _logger.LogDebug("Ignoring current quest dialogue choices, no active step");
-            else
+            if (step != null)
             {
                 dialogueChoices.AddRange(step.DialogueChoices.Select(x => new DialogueChoiceInfo(quest, x)));
                 if (step.PurchaseMenu != null)
@@ -461,7 +448,6 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
 
         if (dialogueChoice.Answer == null)
         {
-            _logger.LogDebug("Ignoring entry in DialogueChoices, no answer");
             return false;
         }
 

@@ -128,13 +128,11 @@ internal sealed class YesNoChoiceHandler : IDisposable
 
         if (_gameGui.TryGetAddonByName("SelectYesno", out AddonSelectYesno* addonSelectYesno))
         {
-            _logger.LogInformation("SelectYesno window is open");
             HandleSelectYesno(addonSelectYesno, checkAllSteps: true);
         }
 
         if (_gameGui.TryGetAddonByName("DifficultySelectYesNo", out AtkUnitBase* difficultyAddon))
         {
-            _logger.LogInformation("DifficultySelectYesNo window is open");
             HandleDifficultyYesNo(difficultyAddon, checkAllSteps: true);
         }
     }
@@ -145,7 +143,6 @@ internal sealed class YesNoChoiceHandler : IDisposable
         if (actualPrompt == null)
             return;
 
-        _logger.LogTrace("Prompt: '{Prompt}'", actualPrompt);
         if (_chocoboNamingController.IsAwaitingYesNo)
         {
             _logger.LogInformation("Confirming chocobo name");
@@ -264,7 +261,6 @@ internal sealed class YesNoChoiceHandler : IDisposable
             }
         }
 
-        _logger.LogTrace("DefaultYesNo: Choice count: {Count}", dialogueChoices.Count);
         foreach (DialogueChoice dialogueChoice in dialogueChoices)
         {
             if (dialogueChoice.Type != EDialogChoiceType.YesNo)
@@ -316,7 +312,6 @@ internal sealed class YesNoChoiceHandler : IDisposable
             _bossModIpc.CanRunQuestBattle(questId, step.SinglePlayerDutyOptions))
         {
             // "Duty calls" yes/no. After a wipe the game uses DifficultySelectYesNo instead.
-            _logger.LogInformation("SinglePlayerDutyYesNo: probably Single Player Duty");
             return true;
         }
 
@@ -440,7 +435,6 @@ internal sealed class YesNoChoiceHandler : IDisposable
     private unsafe bool HandleTravelYesNo(AddonSelectYesno* addonSelectYesno,
         QuestController.QuestProgress currentQuest, string actualPrompt)
     {
-        _logger.LogInformation("TravelYesNo");
         if (_aetheryteFunctions.ReturnRequestedAt >= DateTime.Now.AddSeconds(-2) && _returnRegex.IsMatch(actualPrompt))
         {
             _logger.LogInformation("Automatically confirming return...");

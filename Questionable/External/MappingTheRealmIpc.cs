@@ -38,7 +38,7 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     // A range above 0 is yalms to the loaded object; 0 is the game's interaction range.
     public Task Travel(uint territoryId, Vector3? position, uint? dataId, float range = 0, MovementOptions? options = null)
     {
-        options = WithMount(options, _configuration.General.TravelMount);
+        options = Options(options);
         _logger.LogDebug("Asking MappingTheRealm for a route to T{TerritoryId}, position {Position}, object {DataId}, range {Range}{Options}",
             territoryId, position?.ToString("G5", CultureInfo.InvariantCulture) ?? "-", dataId?.ToString(CultureInfo.InvariantCulture) ?? "-", range,
             options is null ? "" : $", {options}");
@@ -55,7 +55,7 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     {
         _logger.LogDebug("Asking MappingTheRealm for ground within {Radius} of {Center} in T{TerritoryId}", radius,
             center.ToString("G5", CultureInfo.InvariantCulture), territoryId);
-        MovementOptions? options = WithMount(null, _configuration.General.TravelMount);
+        MovementOptions? options = Options(null);
         return Track(() => _pathToArea(territoryId, center, radius, withHeight, options));
     }
 
@@ -63,9 +63,15 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     public Task TravelToNearest(uint[] objectIds)
     {
         _logger.LogDebug("Asking MappingTheRealm for a route to the nearest of {Objects}", string.Join(", ", objectIds));
-        MovementOptions? options = WithMount(null, _configuration.General.TravelMount);
+        MovementOptions? options = Options(null);
         return Track(() => _pathToNearestEobj(objectIds, options));
     }
+
+    private MovementOptions? Options(MovementOptions? options) =>
+        WithoutFlight(WithMount(options, _configuration.General.TravelMount), _configuration.Advanced.NeverFly);
+
+    internal static MovementOptions? WithoutFlight(MovementOptions? options, bool neverFly) =>
+        neverFly ? (options ?? new()) with { UseFlight = false } : options;
 
     internal static MovementOptions? WithMount(MovementOptions? options, uint mount) => mount switch
     {

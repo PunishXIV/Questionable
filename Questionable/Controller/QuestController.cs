@@ -938,7 +938,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
                 _reports.StatusFor(quest).NeedsAttention)
             {
                 (bool success, string msg) = QuestRegistry.OpenEditor(StartedQuest.Quest.Info);
-                _logger.LogDebug("OpenEditor {Success}: {Msg}", success, msg);
             }
 
             if (AutomationType == EAutomationType.Manual)
@@ -1132,8 +1131,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
                     return;
             }
 
-            _logger.LogDebug("Increasing step count from {CurrentValue}", current!.Step);
-            current.SetStep(advance.NextStep);
+            current!.SetStep(advance.NextStep);
         }
 
         using IDisposable? scope = _logger.BeginScope("IncStepCt");
@@ -1351,7 +1349,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
             AutomationType = EAutomationType.SingleQuestB;
         }
 
-        _logger.LogDebug("Started: {StartedQuest}", StartedQuest?.Quest.Id);
         NextQuest = null;
         if (newlyAccepted)
             onAccepted(next.Quest.Id);
@@ -1767,8 +1764,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
     public bool WasLastTaskUpdateWithin(TimeSpan timeSpan)
     {
-        if (EzThrottler.Throttle("WasLastTaskUpdateWithin"))
-            _logger.LogTrace("Last update: {Update}", _lastTaskUpdate);
         return IsRunning || DateTime.Now <= _lastTaskUpdate.Add(timeSpan);
     }
 

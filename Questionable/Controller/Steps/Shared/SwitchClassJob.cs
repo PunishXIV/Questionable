@@ -43,8 +43,7 @@ internal static class SwitchClassJob
         return NeedsSwitch(accepted, current, questJobs, Level(current), Level(accepted), questLevel, fights) ? accepted : null;
     }
 
-    // A quest any job can do still needs a high enough job (2012 accepted as SGE, then an ARC unlock left the player on ARC 4).
-    // Its fights also need a combat job: a crafting quest in between left the player on WVR for 661's fight.
+    // Any-job quests still need a high enough combat job (2012 left on ARC 4; 661's fight started on WVR).
     internal static bool NeedsSwitch(Job accepted, Job current, IReadOnlyList<Job> questJobs, int currentLevel,
         int acceptedLevel, int questLevel, bool fights = false) =>
         accepted != Job.ADV && accepted != current && questJobs.Count > 0 &&

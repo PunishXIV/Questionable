@@ -87,12 +87,10 @@ internal sealed partial class ActiveQuestComponent
                 if (inDuty)
                 {
                     EventFramework.LeaveCurrentContent(forced: false);
-                    logger.LogDebug("LeaveCurrentContent fired");
                 }
                 else
                 {
                     GameMain.ExecuteCommand((int)GameCommand.AbandonQuest, (int)currentQuest.Quest.Id.Value);
-                    logger.LogDebug("AbandonQuest fired");
                 }
             }
             if (ImGui.IsItemHovered())

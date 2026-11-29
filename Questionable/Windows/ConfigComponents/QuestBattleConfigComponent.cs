@@ -193,7 +193,6 @@ internal sealed class QuestBattleConfigComponent : ConfigComponent, IDisposable
         {
             if (quest.Root.Disabled)
             {
-                _logger.LogDebug("Disabling quest battle for quest {QuestId}, quest is disabled", questId);
                 return (false, options);
             }
 

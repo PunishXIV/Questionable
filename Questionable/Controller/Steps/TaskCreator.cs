@@ -50,22 +50,7 @@ internal sealed class TaskCreator
             using IServiceScope scope = _serviceProvider.CreateScope();
             List<ITaskFactory> factories = scope.ServiceProvider.GetRequiredService<IEnumerable<ITaskFactory>>().ToList();
             newTasks = factories
-                .SelectMany(x =>
-                {
-                    List<ITask> tasks = x.CreateAllTasks(quest, sequence, step).ToList();
-
-                    if (tasks.Count > 0 && _logger.IsEnabled(LogLevel.Trace))
-                    {
-                        string factoryName = x.GetType().FullName ?? x.GetType().Name;
-                        if (factoryName.Contains('.', StringComparison.Ordinal))
-                            factoryName = factoryName[(factoryName.LastIndexOf('.') + 1)..];
-
-                        _logger.LogTrace("Factory {FactoryName} created Task {TaskNames}",
-                            factoryName, string.Join(", ", tasks.Select(y => y.ToString())));
-                    }
-
-                    return tasks;
-                })
+                .SelectMany(x => x.CreateAllTasks(quest, sequence, step))
                 .ToList();
 
             QuestBattle.Start? questBattleTask = newTasks

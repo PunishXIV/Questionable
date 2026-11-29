@@ -65,7 +65,6 @@ internal sealed class PartyWatchDog : IDisposable
             case TerritoryIntendedUseEnum.Criterion_Duty:
             case TerritoryIntendedUseEnum.Criterion_Savage_Duty:
                 _uncheckedTerritoryId = newTerritoryId;
-                _logger.LogInformation("Will check territory {TerritoryId} after loading", newTerritoryId);
                 break;
         }
     }

@@ -144,7 +144,8 @@ internal static class Travel
             if (GameFunctions.GetMountId() is { } mount && alliedSocietyData.Mounts.ContainsKey(mount) &&
                 clientState.TerritoryType == Task.TerritoryId && Task.Position is { } mounted)
             {
-                bool inFlight = condition[ConditionFlag.InFlight];
+                // A jump can't lift a swimming mount; vnavmesh's flight paths work underwater (Kojin 2982).
+                bool inFlight = condition[ConditionFlag.InFlight] || condition[ConditionFlag.Diving];
                 if (_fly && !inFlight)
                 {
                     // One jump doesn't always lift the mount off (2182, 2319).
@@ -411,8 +412,6 @@ internal static class Travel
             float height = MathF.Abs(here.Y - goal.Y);
             if (height > 5 || across > 10)
                 logger.LogWarning("MappingTheRealm finished {Across:F1} y across and {Height:F1} y above/below the target", across, height);
-            else
-                logger.LogDebug("MappingTheRealm finished {Across:F1} y across and {Height:F1} y above/below the target", across, height);
         }
 
         public void StopNow()

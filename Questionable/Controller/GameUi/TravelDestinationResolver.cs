@@ -16,31 +16,13 @@ internal sealed class TravelDestinationResolver(
             return null;
 
         QuestStep? step = sequence.FindStep(currentQuest.Step);
-        if (step != null)
-        {
-            logger.LogTrace("FindTargetTerritoryFromQuestStep (current): {CurrentTerritory}, {TargetTerritory}",
-                step.TerritoryId,
-                step.TargetTerritoryId);
-        }
-
         if (step == null || step.TargetTerritoryId == null)
         {
-            logger.LogTrace("FindTargetTerritoryFromQuestStep: Checking previous step...");
             step = sequence.FindStep(currentQuest.Step == 255 ? (sequence.Steps.Count - 1) : (currentQuest.Step - 1));
-
-            if (step != null)
-            {
-                logger.LogTrace("FindTargetTerritoryFromQuestStep (previous): {CurrentTerritory}, {TargetTerritory}",
-                    step.TerritoryId,
-                    step.TargetTerritoryId);
-            }
         }
 
         if (step == null || step.TargetTerritoryId == null)
-        {
-            logger.LogTrace("FindTargetTerritoryFromQuestStep: Not found");
             return null;
-        }
 
         logger.LogDebug("Target territory for quest step: {TargetTerritory}", step.TargetTerritoryId);
         return step.TargetTerritoryId;
