@@ -44,21 +44,6 @@
       "TerritoryId": 401,
       "Steps": [
         {
-          "Position": [319.62088, 110.66706, -6.8085513],
-          "InteractionType": "WalkTo",
-          "DelaySecondsAtStart": 3,
-          "$": "Run away from the enemy to TP",
-          "SkipConditions": {
-            "StepIf": {
-              "NotNearPosition": {
-                "Position": [317.41415, 110.85538, -34.527588],
-                "TerritoryId": 401,
-                "MaximumDistance": 50
-              }
-            }
-          }
-        },
-        {
           "DataId": 1016092,
           "Position": [-792.6299, -133.32184, -425.5589],
           "InteractionType": "CompleteQuest"

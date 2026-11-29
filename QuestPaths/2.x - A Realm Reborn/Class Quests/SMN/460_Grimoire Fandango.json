@@ -114,14 +114,6 @@
       "TerritoryId": 139,
       "Steps": [
         {
-          "Position": [410.82263, 31.185892, -11.729958],
-          "TerritoryId": 138,
-          "InteractionType": "WalkTo",
-          "SkipConditions": {
-            "StepIf": { "InTerritory": [139] }
-          }
-        },
-        {
           "InteractionType": "EquipRecommended"
         },
         {

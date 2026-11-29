@@ -89,11 +89,6 @@
       "TerritoryId": 613,
       "Steps": [
         {
-          "Position": [163.43794, -133.31677, 79.0077],
-          "InteractionType": "WalkTo",
-          "DelaySecondsAtStart": 2
-        },
-        {
           "DataId": 1023280,
           "Position": [-62.790894, -198.96509, -64.34735],
           "InteractionType": "CompleteQuest",

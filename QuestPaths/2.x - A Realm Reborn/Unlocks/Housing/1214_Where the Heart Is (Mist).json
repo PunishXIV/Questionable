@@ -53,26 +53,6 @@
       "TerritoryId": 339,
       "Steps": [
         {
-          "Position": [-9.739164, 48.345356, -171],
-          "InteractionType": "WalkTo",
-          "TargetTerritoryId": 135,
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "ExcelSheet": "Addon",
-              "Prompt": 6347,
-              "Answer": 6403
-            }
-          ],
-          "SkipConditions": {
-            "StepIf": {
-              "NotInTerritory": [
-                339
-              ]
-            }
-          }
-        },
-        {
           "DataId": 1002579,
           "Position": [508.01855, 79.171745, -61.96692],
           "TerritoryId": 135,

@@ -26,27 +26,7 @@
       "TerritoryId": 928,
       "Steps": [
         {
-          "Position": [-271.62762, 69.97228, 273.0655],
-          "InteractionType": "WalkTo",
-          "DelaySecondsAtStart": 2
-        },
-        {
-          "Position": [-234.40671, 30, 168.78214],
-          "InteractionType": "WalkTo",
-          "DelaySecondsAtStart": 2
-        },
-        {
           "Position": [-229.96237, -168.28922, -329.79776],
-          "InteractionType": "WalkTo",
-          "DelaySecondsAtStart": 2
-        },
-        {
-          "Position": [-237.64621, -168.16484, -336.7267],
-          "InteractionType": "WalkTo",
-          "DelaySecondsAtStart": 2
-        },
-        {
-          "Position": [-305.8408, -204.6433, -336.8385],
           "InteractionType": "WalkTo",
           "DelaySecondsAtStart": 2
         },

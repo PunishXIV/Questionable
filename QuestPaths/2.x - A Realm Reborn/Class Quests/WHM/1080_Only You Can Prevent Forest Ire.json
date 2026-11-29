@@ -9,15 +9,6 @@
       "TerritoryId": 153,
       "Steps": [
         {
-          "Position": [-139.04318, 8.522301, 280.0128],
-          "InteractionType": "WalkTo",
-          "SkipConditions": {
-            "StepIf": {
-              "Flying": "Locked"
-            }
-          }
-        },
-        {
           "InteractionType": "EquipItem",
           "ItemId": 4547
         },

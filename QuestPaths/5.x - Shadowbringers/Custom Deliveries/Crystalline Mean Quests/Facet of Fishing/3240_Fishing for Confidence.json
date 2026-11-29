@@ -52,19 +52,6 @@
       "TerritoryId": 816,
       "Steps": [
         {
-          "Position": [-437.83975, 53.93014, -331.56207],
-          "InteractionType": "WalkTo",
-          "SkipConditions": {
-            "StepIf": {
-              "NearPosition": {
-                "Position": [-435.4137, 52.479874, -328.0926],
-                "TerritoryId": 816,
-                "MaximumDistance": 20
-              }
-            }
-          }
-        },
-        {
           "Position": [-435.4137, 52.479874, -328.0926],
           "Mount": false,
           "InteractionType": "WalkTo",

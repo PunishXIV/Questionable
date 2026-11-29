@@ -22,11 +22,6 @@
       "TerritoryId": 963,
       "Steps": [
         {
-          "Position": [-104.8164, 30.999998, 11.496266],
-          "InteractionType": "WalkTo",
-          "DelaySecondsAtStart": 2
-        },
-        {
           "DataId": 1041515,
           "Position": [-63.309746, 31.051857, 20.292212],
           "InteractionType": "WaitForNpcAtPosition"
