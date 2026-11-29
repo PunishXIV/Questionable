@@ -27,9 +27,11 @@ internal static class Travel
     internal static float StopRange(QuestStep step) => step.InteractionType == EInteractionType.Action ? 3f : 0;
 
     internal sealed record Task(uint TerritoryId, Vector3? Position, uint? DataId, float Range = 0, bool Walk = false,
-        uint? Leader = null, bool OnFoot = false) : ITask
+        uint? Leader = null, bool OnFoot = false, uint[]? AnyOf = null) : ITask
     {
-        public override string ToString() => $"Travel({TerritoryData.GetNameAndId(TerritoryId)})";
+        public override string ToString() => AnyOf != null
+            ? $"Travel(nearest of {string.Join(", ", AnyOf)})"
+            : $"Travel({TerritoryData.GetNameAndId(TerritoryId)})";
     }
 
     internal sealed class Executor(MappingTheRealmIpc mappingTheRealm, NavmeshIpc navmesh, IClientState clientState,
@@ -132,6 +134,12 @@ internal static class Travel
                 return;
 
             _waiting = false;
+            if (Task.AnyOf is { } objects)
+            {
+                _route = mappingTheRealm.TravelToNearest(objects);
+                return;
+            }
+
             // MappingTheRealm teleports when that's quicker, and a teleport takes away a society's quest mount (2178).
             if (GameFunctions.GetMountId() is { } mount && alliedSocietyData.Mounts.ContainsKey(mount) &&
                 clientState.TerritoryType == Task.TerritoryId && Task.Position is { } mounted)

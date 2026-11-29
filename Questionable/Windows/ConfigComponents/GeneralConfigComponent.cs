@@ -1,5 +1,6 @@
 using ECommons.ExcelServices;
 using ECommons.ImGuiMethods;
+using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using Lumina.Excel.Sheets;
 using GrandCompany = FFXIVClientStructs.FFXIV.Client.UI.Agent.GrandCompany;
 namespace Questionable.Windows.ConfigComponents;
@@ -25,7 +26,10 @@ internal sealed class GeneralConfigComponent : ConfigComponent
     private readonly Lazy<(Job[] Ids, string[] Names)> _craftJobs;
     private readonly Lazy<(Job[] Ids, string[] Names)> _gatherJobs;
     private readonly Lazy<(uint[] Ids, string[] Names)> _bells;
+    private readonly Lazy<(uint[] Ids, string[] Names)> _mounts;
+    private (ulong ContentId, ushort Owned, uint[] Ids, string[] Names)? _ownedMounts;
     private string _languageSearch = string.Empty;
+    private string _mountSearch = string.Empty;
 
     public GeneralConfigComponent(
         IDalamudPluginInterface pluginInterface,
@@ -58,13 +62,50 @@ internal sealed class GeneralConfigComponent : ConfigComponent
         (
             [SummoningBell.Nearest, SummoningBell.Inn, SummoningBell.Apartment, SummoningBell.PrivateHouse,
                 SummoningBell.FcHouse, .. SummoningBell.Bells.Select(x => x.TerritoryId)],
-            [_L("Nearest: this zone's, else your grand company's city"), _L("Inn room"), _L("Apartment"), _L("Private house"),
+            [_L("Nearest bell, found by MappingTheRealm"), _L("Inn room"), _L("Apartment"), _L("Private house"),
                 _L("Free company house"),
                 .. SummoningBell.Bells.Select(x => dataManager.GetExcelSheet<TerritoryType>().GetRow(x.TerritoryId).PlaceName.Value.Name.ExtractText())]
         ));
         _gatherJobs = new(() => BuildJobList(
             Enum.GetValues<Job>().Where(x => x == Job.MIN || x == Job.BTN),
             prependDefault: true));
+        _mounts = new(() => BuildMounts(dataManager));
+    }
+
+    private static (uint[] Ids, string[] Names) BuildMounts(IDataManager dataManager)
+    {
+        List<(uint Id, string Name)> mounts = [.. dataManager.GetExcelSheet<Mount>()
+            .Where(x => x is { RowId: > 0, Icon: > 0 })
+            .Select(x => (Id: x.RowId, Name: x.Singular.ExtractText()))
+            .Where(x => !string.IsNullOrEmpty(x.Name))
+            .OrderBy(x => x.Name, StringComparer.Ordinal)];
+        return ([MappingTheRealmIpc.OwnMount, MappingTheRealmIpc.RouletteMount, .. mounts.Select(x => x.Id)],
+            [_L("MappingTheRealm's setting"), _L("Mount Roulette"), .. mounts.Select(x => x.Name)]);
+    }
+
+    private unsafe (uint[] Ids, string[] Names) OwnedMounts()
+    {
+        (uint[] ids, string[] names) = _mounts.Value;
+        PlayerState* playerState = PlayerState.Instance();
+        if (playerState == null || !playerState->IsLoaded)
+            return (ids, names);
+
+        if (_ownedMounts is not { } cached || cached.ContentId != playerState->ContentId ||
+            cached.Owned != playerState->NumOwnedMounts)
+        {
+            (uint[] ownedIds, string[] ownedNames) = KeepOwned(ids, names, id => PlayerState.Instance()->IsMountUnlocked(id));
+            cached = (playerState->ContentId, playerState->NumOwnedMounts, ownedIds, ownedNames);
+            _ownedMounts = cached;
+        }
+
+        return (cached.Ids, cached.Names);
+    }
+
+    internal static (uint[] Ids, string[] Names) KeepOwned(uint[] ids, string[] names, Func<uint, bool> isOwned)
+    {
+        int[] keep = [.. Enumerable.Range(0, ids.Length)
+            .Where(i => ids[i] is MappingTheRealmIpc.OwnMount or MappingTheRealmIpc.RouletteMount || isOwned(ids[i]))];
+        return ([.. keep.Select(i => ids[i])], [.. keep.Select(i => names[i])]);
     }
 
     private (Job[] Ids, string[] Names) BuildJobList(IEnumerable<Job> source, bool prependDefault)
@@ -132,6 +173,19 @@ internal sealed class GeneralConfigComponent : ConfigComponent
             Configuration.General.GrandCompany = (GrandCompany)grandCompany;
             Save();
         }
+
+        (uint[] mountIds, string[] mountNames) = OwnedMounts();
+        uint mount = Configuration.General.TravelMount;
+        if (ImGuiComponentsLocal.DrawSearchableCombo(_L("Mount for travel"), mountIds, mountNames,
+            Configuration.General.TravelMount, ref _mountSearch, ref mount))
+        {
+            Configuration.General.TravelMount = mount;
+            Save();
+        }
+
+        ImGui.SameLine();
+        ImGuiComponents.HelpMarker(
+            _L("The mount MappingTheRealm calls on Questionable's trips. 'MappingTheRealm's setting' uses the mount chosen in MappingTheRealm."));
 
         ImGui.SetNextItemWidth(size.X / 2);
         _plugins.DrawCombatPicker();

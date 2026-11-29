@@ -50,7 +50,7 @@ internal sealed class ExternalOperationFixture : IDisposable
         AutoDuty = new();
         BossMod = new(new Configuration(), null!, Substitute.For<ICommandManager>(), NullLogger<BossModIpc>.Instance, Substitute.For<IChatGui>());
         Navmesh = new();
-        MappingTheRealm = new(NullLogger<MappingTheRealmIpc>.Instance);
+        MappingTheRealm = new(NullLogger<MappingTheRealmIpc>.Instance, new Configuration());
         Movement = new(MappingTheRealm, Client, null!, null!, Objects,
             Framework, new Lazy<OperationCoordinator>(() => Coordinator!), NullLogger<MovementController>.Instance);
         Combat = new(combatModules ?? [], Movement, Substitute.For<ITargetManager>(), Objects,

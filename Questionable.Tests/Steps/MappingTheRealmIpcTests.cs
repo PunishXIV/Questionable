@@ -1,0 +1,32 @@
+using Questionable.External;
+using Xunit;
+using Options = Questionable.External.MappingTheRealmIpc.MovementOptions;
+
+namespace Questionable.Tests.Steps;
+
+public sealed class MappingTheRealmIpcTests
+{
+    [Fact]
+    public void OwnMount_LeavesOptionsAlone() =>
+        Assert.Null(MappingTheRealmIpc.WithMount(null, MappingTheRealmIpc.OwnMount));
+
+    [Fact]
+    public void OnFootRoute_GetsNoMount()
+    {
+        Options onFoot = new() { UseMount = false };
+        Assert.Same(onFoot, MappingTheRealmIpc.WithMount(onFoot, 71));
+    }
+
+    [Fact]
+    public void Roulette_TurnsRouletteOn() =>
+        Assert.True(MappingTheRealmIpc.WithMount(null, MappingTheRealmIpc.RouletteMount)!.UseMountRoulette);
+
+    [Fact]
+    public void ChosenMount_KeepsShortHopWalking()
+    {
+        Options result = MappingTheRealmIpc.WithMount(new() { MinMountDistance = 30 }, 71)!;
+        Assert.Equal(71u, result.MountId);
+        Assert.False(result.UseMountRoulette);
+        Assert.Equal(30u, result.MinMountDistance);
+    }
+}

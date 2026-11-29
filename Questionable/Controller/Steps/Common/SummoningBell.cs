@@ -43,18 +43,17 @@ internal static class SummoningBell
 
     internal static bool Waiting => Retry.Waiting;
 
-    internal static Bell Pick(uint preference, uint territoryId, byte grandCompany) =>
-        Bells.FirstOrDefault(x => x.TerritoryId == preference) ??
-        Bells.FirstOrDefault(x => x.TerritoryId == territoryId) ??
-        Bells.First(x => x.TerritoryId == grandCompany switch { 2 => 133u, 3 => 131u, _ => 129u });
+    internal static readonly uint[] CityBellIds = [.. Bells.Select(x => x.DataId).Distinct()];
 
-    internal static List<ITask> Tasks(uint preference, uint territoryId, byte grandCompany)
+    internal static List<ITask> Tasks(uint preference)
     {
         if (preference is Inn or Apartment or PrivateHouse or FcHouse)
-            return [new Reach(preference), new Send(preference == Inn ? InnBell : HouseBell), new Done()];
+            return [new Reach(preference), new Send([preference == Inn ? InnBell : HouseBell]), new Done()];
 
-        Bell bell = Pick(preference, territoryId, grandCompany);
-        return [new Travel.Task(bell.TerritoryId, bell.Position, bell.DataId), new Send(bell.DataId), new Done()];
+        if (Bells.FirstOrDefault(x => x.TerritoryId == preference) is { } bell)
+            return [new Travel.Task(bell.TerritoryId, bell.Position, bell.DataId), new Send([bell.DataId]), new Done()];
+
+        return [new Travel.Task(0, null, null, AnyOf: CityBellIds), new Send(CityBellIds), new Done()];
     }
 
     internal sealed record Reach(uint Place) : ITask
@@ -110,7 +109,7 @@ internal static class SummoningBell
         public override bool ShouldInterruptOnDamage() => false;
     }
 
-    internal sealed record Send(uint DataId) : ITask
+    internal sealed record Send(uint[] DataIds) : ITask
     {
         public override string ToString() => "SendRetainers";
     }
@@ -191,12 +190,12 @@ internal static class SummoningBell
                 return ETaskResult.StillRunning;
             }
 
-            if (gameFunctions.FindObjectByDataId(Task.DataId) is { } bell)
+            if (Task.DataIds.Select(x => gameFunctions.FindObjectByDataId(x)).FirstOrDefault(x => x != null) is { } bell)
             {
                 if (objectTable[0] is { } player && Vector3.Distance(player.Position, bell.Position) > 3f)
                 {
                     if (!movementController.IsPathRunning)
-                        movementController.NavigateTo(EMovementType.None, Task.DataId, bell.Position, new() { StopDistance = 2.5f });
+                        movementController.NavigateTo(EMovementType.None, bell.BaseId, bell.Position, new() { StopDistance = 2.5f });
                     return ETaskResult.StillRunning;
                 }
 

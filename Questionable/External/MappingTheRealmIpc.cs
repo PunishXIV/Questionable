@@ -12,12 +12,19 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     [EzIPC("PathTo")] private readonly Func<uint, Vector3, MovementOptions?, Task> _pathTo = null!;
     [EzIPC("PathToInteractable")] private readonly Func<uint, Vector3, uint, float, MovementOptions?, Task> _pathToInteractable = null!;
     [EzIPC("PathToInteractableById")] private readonly Func<uint, uint, float, MovementOptions?, Task> _pathToInteractableById = null!;
+    [EzIPC("PathToNearestEobj")] private readonly Func<uint[], MovementOptions?, Task> _pathToNearestEobj = null!;
     [EzIPC("CanReach")] private readonly Func<uint, Vector3, CancellationToken, MovementOptions?, Task<bool>> _canReach = null!;
     [EzIPC("Stop")] private readonly Action _stop = null!;
 
-    public MappingTheRealmIpc(ILogger<MappingTheRealmIpc> logger)
+    internal const uint OwnMount = 0;
+    internal const uint RouletteMount = uint.MaxValue;
+
+    private readonly Configuration _configuration;
+
+    public MappingTheRealmIpc(ILogger<MappingTheRealmIpc> logger, Configuration configuration)
     {
         _logger = logger;
+        _configuration = configuration;
         _disposalTokens = EzIPC.Init(this, InternalName, SafeWrapper.None);
     }
 
@@ -30,19 +37,41 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     // A range above 0 is yalms to the loaded object; 0 is the game's interaction range.
     public Task Travel(uint territoryId, Vector3? position, uint? dataId, float range = 0, MovementOptions? options = null)
     {
+        options = WithMount(options, _configuration.General.TravelMount);
         _logger.LogDebug("Asking MappingTheRealm for a route to T{TerritoryId}, position {Position}, object {DataId}, range {Range}{Options}",
             territoryId, position?.ToString("G5", CultureInfo.InvariantCulture) ?? "-", dataId?.ToString(CultureInfo.InvariantCulture) ?? "-", range,
             options is null ? "" : $", {options}");
+        return Track(() => (position, dataId) switch
+        {
+            ({ } at, { } id) => _pathToInteractable(territoryId, at, id, range, options),
+            ({ } at, _) => _pathTo(territoryId, at, options),
+            (_, { } id) => _pathToInteractableById(territoryId, id, range, options),
+            _ => _pathToTerritory(territoryId, options),
+        });
+    }
+
+    // Ranks every known placement of these objects by route cost, across zones.
+    public Task TravelToNearest(uint[] objectIds)
+    {
+        _logger.LogDebug("Asking MappingTheRealm for a route to the nearest of {Objects}", string.Join(", ", objectIds));
+        MovementOptions? options = WithMount(null, _configuration.General.TravelMount);
+        return Track(() => _pathToNearestEobj(objectIds, options));
+    }
+
+    internal static MovementOptions? WithMount(MovementOptions? options, uint mount) => mount switch
+    {
+        OwnMount => options,
+        _ when options?.UseMount == false => options,
+        RouletteMount => (options ?? new()) with { UseMountRoulette = true },
+        _ => (options ?? new()) with { MountId = mount, UseMountRoulette = false },
+    };
+
+    private static Task Track(Func<Task> start)
+    {
         Task route;
         try
         {
-            route = (position, dataId) switch
-            {
-                ({ } at, { } id) => _pathToInteractable(territoryId, at, id, range, options),
-                ({ } at, _) => _pathTo(territoryId, at, options),
-                (_, { } id) => _pathToInteractableById(territoryId, id, range, options),
-                _ => _pathToTerritory(territoryId, options),
-            };
+            route = start();
         }
         catch (Exception e)
         {

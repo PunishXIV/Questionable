@@ -1473,6 +1473,26 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
+    <Key>Mount for travel</Key>
+    <Value lang="en">Mount for travel</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
+    <Key>MappingTheRealm's setting</Key>
+    <Value lang="en">MappingTheRealm's setting</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
+    <Key>Mount Roulette</Key>
+    <Value lang="en">Mount Roulette</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
+    <Key>The mount MappingTheRealm calls on Questionable's trips. 'MappingTheRealm's setting' uses the mount chosen in MappingTheRealm.</Key>
+    <Value lang="en">The mount MappingTheRealm calls on Questionable's trips. 'MappingTheRealm's setting' uses the mount chosen in MappingTheRealm.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Preferred Grand Company</Key>
     <Value lang="en">Preferred Grand Company</Value>
     <Value lang="ja-jp">優先するグランドカンパニー</Value>
@@ -9368,8 +9388,8 @@ Right click: Copy without .json</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
-    <Key>Nearest: this zone's, else your grand company's city</Key>
-    <Value lang="en">Nearest: this zone's, else your grand company's city</Value>
+    <Key>Nearest bell, found by MappingTheRealm</Key>
+    <Value lang="en">Nearest bell, found by MappingTheRealm</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->

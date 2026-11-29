@@ -46,12 +46,20 @@ public sealed class RetainerPassTests
         Assert.Equal(now.AddMinutes(minutes), RetainerPass.NextPass(now, leftOver));
     }
 
-    [Theory]
-    [InlineData(0u, 628u, 0, 628u)]
-    [InlineData(0u, 155u, 2, 133u)]
-    [InlineData(0u, 155u, 3, 131u)]
-    [InlineData(0u, 155u, 0, 129u)]
-    [InlineData(962u, 628u, 1, 962u)]
-    public void Bell_PrefersChoiceThenZone(uint preference, uint territory, byte grandCompany, uint expected) =>
-        Assert.Equal(expected, Questionable.Controller.Steps.Common.SummoningBell.Pick(preference, territory, grandCompany).TerritoryId);
+    [Fact]
+    public void NearestBell_AsksMtrForAnyCityBell()
+    {
+        var travel = Assert.IsType<Questionable.Controller.Steps.Movement.Travel.Task>(
+            Questionable.Controller.Steps.Common.SummoningBell.Tasks(Questionable.Controller.Steps.Common.SummoningBell.Nearest)[0]);
+        Assert.Equal(Questionable.Controller.Steps.Common.SummoningBell.CityBellIds, travel.AnyOf);
+    }
+
+    [Fact]
+    public void ChosenCityBell_UsesThatCity()
+    {
+        var travel = Assert.IsType<Questionable.Controller.Steps.Movement.Travel.Task>(
+            Questionable.Controller.Steps.Common.SummoningBell.Tasks(962)[0]);
+        Assert.Equal(962u, travel.TerritoryId);
+        Assert.Null(travel.AnyOf);
+    }
 }

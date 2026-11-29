@@ -1,1 +1,3 @@
 - Change: 14 quests (among them Brave New World, Drowned Vestiges, Operation Ring Retrieval, the Ixal dailies and the housing unlocks) no longer walk old detours; MappingTheRealm picks the way -Kage
+- Change: With the retainer bell set to Nearest, Questionable now goes to the closest city bell by travel time, in any zone, instead of only this zone's or your grand company's city -Kage
+- Feature: Pick the mount Questionable rides on its trips (General settings, 'Mount for travel'), or keep MappingTheRealm's own choice -Kage

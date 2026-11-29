@@ -7,8 +7,6 @@ internal static class Ventures
     internal sealed class Factory(
         RetainerPass pass,
         Configuration configuration,
-        IClientState clientState,
-        IQuestGameState gameState,
         QuestFunctions questFunctions,
         GameFunctions gameFunctions,
         ICondition condition,
@@ -25,7 +23,7 @@ internal static class Ventures
                      !pass.IsDue()))
                     return [];
 
-                return SummoningBell.Tasks(configuration.General.RetainerBell, clientState.TerritoryType, gameState.GrandCompany);
+                return SummoningBell.Tasks(configuration.General.RetainerBell);
             }
 
             if (!BetweenQuests.CanDetour(quest, step, questFunctions, condition, gameFunctions, priorityManager) ||
