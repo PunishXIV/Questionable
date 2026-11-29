@@ -1,1 +1,2 @@
 - Change: Troubleshooting zips also carry Boss Mod's warnings and errors, so a Boss Mod that stops answering can be explained -Kage
+- Bug fix: Paths saved from the path editor now load without Debug mode turned on -Kage

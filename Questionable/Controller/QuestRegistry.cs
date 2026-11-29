@@ -86,20 +86,19 @@ internal sealed class QuestRegistry : IDisposable
 
         if (!LoadFromBundle())
             _logger.LogWarning("Bundled quests were not loaded, we have no quests!");
-        if (_configuration.Advanced.Debug || Svc.PluginInterface.IsDev
+        bool withProject = _configuration.Advanced.Debug || Svc.PluginInterface.IsDev
 #if DEBUG
         || true
 #endif
-        )
+        ;
+        // The user folder overrides project paths, so in the background case it waits for them.
+        if (withProject && projectInBackground && GetProjectDirectory() is { } projectDirectory)
+            StartProjectLoad(projectDirectory);
+        else
         {
-            // The user folder overrides project paths, so in the background case it waits for them.
-            if (projectInBackground && GetProjectDirectory() is { } projectDirectory)
-                StartProjectLoad(projectDirectory);
-            else
-            {
+            if (withProject)
                 LoadFromProject();
-                LoadFromUserDirectory();
-            }
+            LoadFromUserDirectory();
         }
 
         FinishReload();
