@@ -496,8 +496,6 @@ internal static class SkipCondition
                     List<Job> expectedJobs = step.RequiredQuestAcceptedJob
                         .SelectMany(x => classJobUtils.AsIndividualJobs(x, elementId)).ToList();
                     Job questJob = questWork.ClassJob;
-                    logger.LogInformation("Checking quest job {QuestJob} against {ExpectedJobs}", questJob,
-                        string.Join(',', expectedJobs));
                     if (questJob != Job.ADV && !expectedJobs.Contains(questJob))
                     {
                         logger.LogInformation("Skipping step, as quest was accepted on a different job");
@@ -516,8 +514,6 @@ internal static class SkipCondition
                 List<Job> expectedJobs =
                     step.RequiredCurrentJob.SelectMany(x => classJobUtils.AsIndividualJobs(x, elementId)).ToList();
                 Job currentJob = (Job)PlayerState.Instance()->CurrentClassJobId;
-                logger.LogInformation("Checking current job {CurrentJob} against {ExpectedJobs}", currentJob,
-                    string.Join(',', expectedJobs));
                 if (!expectedJobs.Contains(currentJob))
                 {
                     logger.LogInformation("Skipping step, as step requires a different job");
