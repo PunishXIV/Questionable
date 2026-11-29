@@ -106,6 +106,26 @@ public sealed class DialogueChoiceHandlerTests
         Assert.Equal(nextReady ? 2 : (int?)null, result);
     }
 
+    [Fact]
+    public void QuestDialogue_PairsPromptsWithAnswers()
+    {
+        (string, string)[] rows =
+        [
+            ("TEXT_GAIUSE101_00001_Q1_000_000", "Ready?"), ("TEXT_GAIUSE101_00001_A1_000_001", "Yes"),
+            ("TEXT_GAIUSE101_00001_A1_000_002", "No"), ("TEXT_GAIUSE101_00001_Q2_000_000", "Which way?"),
+            ("TEXT_GAIUSE101_00001_A2_000_001", "Left"), ("TEXT_GAIUSE101_00001_SYSTEM_000_000", "other"),
+        ];
+
+        List<DialogueChoiceHandler.DialogueOption> options = DialogueChoiceHandler.Options(rows);
+
+        Assert.Equal(3, options.Count);
+        Assert.Null(options[0].Answer);
+        Assert.True(options[0].Yes);
+        Assert.False(options[1].Yes);
+        Assert.Equal("TEXT_GAIUSE101_00001_A2_000_001", options[2].Answer);
+        Assert.Equal("Which way?", options[2].PromptText);
+    }
+
     private static void Set(object target, string field, object value) =>
         target.GetType().GetField(field, BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(target, value);
 }

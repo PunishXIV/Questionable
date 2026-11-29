@@ -11,6 +11,9 @@ internal static partial class QuestPathJson
     internal static string Write(JsonObject root, JsonSerializerOptions options) =>
         OneLinePositions.Replace(ToFile(root).ToJsonString(options), "[$1, $2, $3]");
 
+    internal static string WriteStep(QuestStep step) =>
+        OneLinePositions.Replace(JsonSerializer.Serialize(step, JsonOptions.Default), "[$1, $2, $3]");
+
     internal static JsonObject ToFile(JsonObject root)
     {
         JsonObject file = new() { ["$schema"] = SchemaUrl };

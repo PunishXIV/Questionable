@@ -55,6 +55,38 @@ internal sealed class JsonSchemaValidator : IQuestValidator
         }
     }
 
+    // The schema describes whole quest files, so the step is checked inside a minimal one.
+    internal List<string> CheckStep(JsonNode step)
+    {
+        _questSchema ??= JsonSchema.FromStream(AssemblyQuestLoader.QuestSchemaStream).AsTask().Result;
+        JsonObject quest = new()
+        {
+            ["$schema"] = QuestPathJson.SchemaUrl,
+            ["Author"] = "-",
+            ["QuestSequence"] = new JsonArray(new JsonObject { ["Sequence"] = 0, ["Steps"] = new JsonArray(step.DeepClone()) }),
+        };
+        EvaluationResults result = _questSchema.Evaluate(quest, new()
+        {
+            Culture = CultureInfo.InvariantCulture,
+            OutputFormat = OutputFormat.List
+        });
+        if (result.IsValid)
+            return [];
+
+        List<string> errors = [.. result.Details
+            .Where(x => x is { IsValid: false, HasErrors: true } &&
+                        !x.EvaluationPath.ToString().Contains("/if/", StringComparison.Ordinal))
+            .SelectMany(x => x.Errors!.Select(e => StepLocation(x.InstanceLocation.ToString()) + e.Value))
+            .Distinct()];
+        return errors.Count > 0 ? errors : [_L("The step doesn't match the path schema.")];
+    }
+
+    private static string StepLocation(string location)
+    {
+        string inStep = location.Replace("/QuestSequence/0/Steps/0", "", StringComparison.Ordinal).TrimStart('/');
+        return inStep.Length == 0 ? "" : inStep + ": ";
+    }
+
     public void Reset() => _questNodes.Clear();
 
     public void Enqueue(ElementId elementId, JsonNode questNode) => _questNodes[elementId] = questNode;

@@ -240,6 +240,7 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
 
         if (dialogueChoices.Count == 0)
         {
+            LastUnansweredPrompt = actualPrompt;
             ReportPrompts(currentQuest?.Quest);
             return null;
         }
@@ -257,6 +258,7 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
         }
 
         _logger.LogInformation("No matching answer found for {Prompt}.", actualPrompt);
+        LastUnansweredPrompt = actualPrompt;
         return null;
     }
 
@@ -499,26 +501,50 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
 
     private void ReportPrompts(Quest? currentQuest)
     {
-        if (_questController.AutomationType is QuestController.EAutomationType.Automatic && currentQuest != null)
+        if (_questController.AutomationType is not QuestController.EAutomationType.Automatic || currentQuest == null)
+            return;
+
+        foreach (DialogueOption option in QuestDialogue(_dataManager, currentQuest.Id))
         {
-            Lumina.Excel.Sheets.Quest? questRow = _dataManager.GetExcelSheet<Lumina.Excel.Sheets.Quest>().GetRowOrDefault((uint)currentQuest.Id.Value + 0x10000);
-            if (questRow != null)
+            if (option.Answer == null)
+                _logger.LogDebug(@"{{""Prompt"":""{Prompt}"",""Yes"":{Yes},""Type"":""YesNo""}}", option.Prompt,
+                    option.Yes ? "true" : "false");
+            else
+                _logger.LogDebug(@"{Text} {{""Prompt"":""{Prompt}"",""Answer"":""{Answer}"",""Type"":""List""}}",
+                    option.AnswerText, option.Prompt, option.Answer);
+        }
+    }
+
+    // Answer is null for a yes/no prompt; Yes says which of the two this row is.
+    internal sealed record DialogueOption(string Prompt, string PromptText, string? Answer, string AnswerText, bool Yes);
+
+    internal static List<DialogueOption> QuestDialogue(IDataManager dataManager, ElementId questId)
+    {
+        if (questId is not QuestId id ||
+            dataManager.GetExcelSheet<Lumina.Excel.Sheets.Quest>().GetRowOrDefault((uint)id.Value + 0x10000) is not { } questRow)
+            return [];
+
+        string sheetName = string.Create(CultureInfo.InvariantCulture, $"quest/{(id.Value / 100):000}/{questRow.Id}");
+        return Options(dataManager.GetExcelSheet<QuestDialogueText>(name: sheetName)
+            .Select(x => (x.Key.ToMacroString(), x.Value.ToMacroString())));
+    }
+
+    internal static List<DialogueOption> Options(IEnumerable<(string Key, string Text)> rows)
+    {
+        List<DialogueOption> options = [];
+        (string Key, string Text)? prompt = null;
+        foreach ((string key, string text) in rows)
+        {
+            if (PromptRegex.IsMatch(key))
+                prompt = (key, text);
+            else if (AnswerRegex.IsMatch(key) && prompt is { } asked)
             {
-                var excelSheetName = string.Create(CultureInfo.InvariantCulture, $"quest/{(currentQuest.Id.Value / 100):000}/{questRow.Value.Id}");
-                ExcelSheet<QuestDialogueText> excelSheet = _dataManager.GetExcelSheet<QuestDialogueText>(name: excelSheetName);
-                string lastPrompt = string.Empty;
-                foreach (var text in excelSheet)
-                {
-                    if (PromptRegex.IsMatch(text.Key.ToMacroString()))
-                        lastPrompt = text.Key.ToMacroString();
-                    if (AnswerRegex.IsMatch(text.Key.ToMacroString()))
-                        if (YesNoAnswers.Any(s => s.EqualsIgnoreCase(text.Value.ToMacroString())))
-                            _logger.LogDebug(@"{{""Prompt"":""{Prompt}"",""Yes"":true,""Type"":""YesNo""}}", lastPrompt);
-                        else
-                            _logger.LogDebug(@"{Text} {{""Prompt"":""{Prompt}"",""Answer"":""{Answer}"",""Type"":""List""}}", text.Value.ToMacroString(), lastPrompt, text.Key.ToMacroString());
-                }
+                bool yesNo = YesNoAnswers.Any(x => x.EqualsIgnoreCase(text));
+                options.Add(new(asked.Key, asked.Text, yesNo ? null : key, text, !yesNo || text.EqualsIgnoreCase("yes")));
             }
         }
+
+        return options;
     }
 
     private int? HandleInstanceListChoice(string? actualPrompt)
@@ -542,4 +568,6 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
     private static partial Regex AnswerRegex { get; }
 
     internal static readonly string[] YesNoAnswers = new string[] { "yes", "no" };
+
+    internal static string? LastUnansweredPrompt { get; set; }
 }

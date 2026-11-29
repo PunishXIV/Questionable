@@ -9793,4 +9793,139 @@ Right click: Copy without .json</Value>
     <Key>Boss Mod's AI was switched on during the fight; Questionable switched it off again, since it fights Questionable's preset.</Key>
     <Value lang="en">Boss Mod's AI was switched on during the fight; Questionable switched it off again, since it fights Questionable's preset.</Value>
   </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Validation/Validators/JsonSchemaValidator.cs -->
+    <Key>The step doesn't match the path schema.</Key>
+    <Value lang="en">The step doesn't match the path schema.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/PathEditorSession.cs -->
+    <Key>A step has to be a JSON object.</Key>
+    <Value lang="en">A step has to be a JSON object.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Mount</Key>
+    <Value lang="en">Mount</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>MappingTheRealm decides</Key>
+    <Value lang="en">MappingTheRealm decides</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Yes</Key>
+    <Value lang="en">Yes</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>No</Key>
+    <Value lang="en">No</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>{0} settings</Key>
+    <Value lang="en">{0} settings</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Enemy Spawn Type</Key>
+    <Value lang="en">Enemy Spawn Type</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Not set</Key>
+    <Value lang="en">Not set</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Enemy Data IDs</Key>
+    <Value lang="en">Enemy Data IDs</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Next Quest ID</Key>
+    <Value lang="en">Next Quest ID</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Action</Key>
+    <Value lang="en">Action</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Item ID</Key>
+    <Value lang="en">Item ID</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Item Count</Key>
+    <Value lang="en">Item Count</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Quest flags</Key>
+    <Value lang="en">Quest flags</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>The quest's variables once this step is done (CompletionQuestVariablesFlags).</Key>
+    <Value lang="en">The quest's variables once this step is done (CompletionQuestVariablesFlags).</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Use the quest's current values</Key>
+    <Value lang="en">Use the quest's current values</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>The quest has to be accepted.</Key>
+    <Value lang="en">The quest has to be accepted.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Dialogue choices</Key>
+    <Value lang="en">Dialogue choices</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Prompt</Key>
+    <Value lang="en">Prompt</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Answer</Key>
+    <Value lang="en">Answer</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Add choice</Key>
+    <Value lang="en">Add choice</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Add from this quest's dialogue</Key>
+    <Value lang="en">Add from this quest's dialogue</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Apply</Key>
+    <Value lang="en">Apply</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Revert</Key>
+    <Value lang="en">Revert</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Apply or revert the JSON to use the form again.</Key>
+    <Value lang="en">Apply or revert the JSON to use the form again.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/PathEditorSession.cs -->
+    <Key>Unknown property '{0}'.</Key>
+    <Value lang="en">Unknown property '{0}'.</Value>
+  </Entry>
 </I18N>

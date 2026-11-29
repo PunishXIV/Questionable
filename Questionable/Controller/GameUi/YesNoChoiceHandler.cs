@@ -303,6 +303,7 @@ internal sealed class YesNoChoiceHandler : IDisposable
             return true;
         }
 
+        DialogueChoiceHandler.LastUnansweredPrompt = actualPrompt;
         return false;
     }
 

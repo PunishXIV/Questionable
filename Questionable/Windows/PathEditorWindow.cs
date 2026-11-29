@@ -13,12 +13,13 @@ internal sealed class PathEditorWindow : LWindow
     private readonly QuestValidator _questValidator;
     private readonly QuestSelector _questSelector;
     private readonly IChatGui _chatGui;
+    private readonly JsonSchemaValidator _schema;
 
     private ElementId? _pendingQuestId;
 
     public PathEditorWindow(PathEditorSession session, StepFormComponent stepFormComponent,
         StepCaptureComponent stepCaptureComponent, QuestController questController, QuestValidator questValidator,
-        QuestSelector questSelector, IChatGui chatGui)
+        QuestSelector questSelector, IChatGui chatGui, JsonSchemaValidator schema)
         : base(_L("Path Editor") + "###QuestionablePathEditor")
     {
         _session = session;
@@ -28,6 +29,7 @@ internal sealed class PathEditorWindow : LWindow
         _questValidator = questValidator;
         _questSelector = questSelector;
         _chatGui = chatGui;
+        _schema = schema;
 
         Size = new Vector2(760, 480);
         SizeCondition = ImGuiCond.Once;
@@ -51,7 +53,7 @@ internal sealed class PathEditorWindow : LWindow
         if (_session.QuestId == questId)
             return;
 
-        if (_session.Dirty && _session.QuestId != null)
+        if ((_session.Dirty || _session.HasPendingJson) && _session.QuestId != null)
             _pendingQuestId = questId;
         else
             _session.Load(questId);
@@ -65,6 +67,7 @@ internal sealed class PathEditorWindow : LWindow
         using (ImRaii.ChildDisposable tree = ImRaii.Child("PathEditorTree",
                    new Vector2(240 * ImGuiHelpers.GlobalScale, 0), border: true))
         {
+            using ImRaii.DisabledDisposable locked = ImRaii.Disabled(_session.HasPendingJson);
             if (tree)
                 DrawSequenceTree();
         }
@@ -74,7 +77,8 @@ internal sealed class PathEditorWindow : LWindow
         using ImRaii.ChildDisposable detail = ImRaii.Child("PathEditorDetail", Vector2.Zero, border: false);
         if (detail)
         {
-            _stepCaptureComponent.Draw(_session);
+            using (ImRaii.Disabled(_session.HasPendingJson))
+                _stepCaptureComponent.Draw(_session);
             if (QstWidgets.SectionHeader(_L("Step"), "PathEditorStep"))
                 _stepFormComponent.Draw(_session);
             DrawValidationFooter();
@@ -100,7 +104,7 @@ internal sealed class PathEditorWindow : LWindow
             ImGui.TextUnformatted(_L("Select a quest to edit."));
         }
 
-        using (ImRaii.Disabled(!_session.Dirty || _session.Info == null || _session.WorkingRoot == null))
+        using (ImRaii.Disabled(!_session.Dirty || _session.HasPendingJson || _session.Info == null || _session.WorkingRoot == null))
         {
             if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Save, _L("Save"), QstTheme.SuccessButton))
                 Save();
@@ -139,7 +143,8 @@ internal sealed class PathEditorWindow : LWindow
 
         ImGui.TextColored(QstTheme.Accent, _L("You have unsaved changes."));
         ImGui.SameLine();
-        if (ImGui.SmallButton(_L("Save first")) && Save())
+        if (ImGui.SmallButton(_L("Save first")) &&
+            (!_session.HasPendingJson || _session.ApplyJson(_schema.CheckStep)) && Save())
         {
             _session.Load(pendingQuestId);
             _pendingQuestId = null;

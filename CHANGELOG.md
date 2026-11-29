@@ -1,2 +1,3 @@
 - Change: Troubleshooting zips also carry Boss Mod's warnings and errors, so a Boss Mod that stops answering can be explained -Kage
 - Bug fix: Paths saved from the path editor now load without Debug mode turned on -Kage
+- Feature: The path editor edits much more of a step: an editable step JSON box (checked before it's applied), fields for combat, items, next quest, actions, emotes and mounting, a quest flags grid that can read the quest's current values, and a dialogue choice list that can add answers from the quest's own dialogue -Kage
