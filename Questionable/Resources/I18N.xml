@@ -9948,4 +9948,314 @@ Right click: Copy without .json</Value>
     <Key>'{0}' is not a quest ID.</Key>
     <Value lang="en">'{0}' is not a quest ID.</Value>
   </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>The NPC or object this step uses (its base id). 'Use target' fills it in.</Key>
+    <Value lang="en">The NPC or object this step uses (its base id). 'Use target' fills it in.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Use target</Key>
+    <Value lang="en">Use target</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Sets Data ID, position and zone from your target.</Key>
+    <Value lang="en">Sets Data ID, position and zone from your target.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Use my position</Key>
+    <Value lang="en">Use my position</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Where the step happens; Questionable travels here first.</Key>
+    <Value lang="en">Where the step happens; Questionable travels here first.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>The zone the step happens in.</Key>
+    <Value lang="en">The zone the step happens in.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>default</Key>
+    <Value lang="en">default</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>How close to get before the step runs, in yalms. Empty uses the default.</Key>
+    <Value lang="en">How close to get before the step runs, in yalms. Empty uses the default.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Whether to ride on the way to this step.</Key>
+    <Value lang="en">Whether to ride on the way to this step.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>A note for path writers; Questionable ignores it.</Key>
+    <Value lang="en">A note for path writers; Questionable ignores it.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>When the enemies appear: after this step's interaction, item, action or emote, on entering the area, or already there.</Key>
+    <Value lang="en">When the enemies appear: after this step's interaction, item, action or emote, on entering the area, or already there.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Base ids of the enemies to kill, separated by commas.</Key>
+    <Value lang="en">Base ids of the enemies to kill, separated by commas.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>The quest to go on with after handing this one in.</Key>
+    <Value lang="en">The quest to go on with after handing this one in.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>The item this step uses, equips, buys or crafts.</Key>
+    <Value lang="en">The item this step uses, equips, buys or crafts.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>How many; 0 leaves it to the step type's default.</Key>
+    <Value lang="en">How many; 0 leaves it to the step type's default.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Hold CTRL to delete this step.</Key>
+    <Value lang="en">Hold CTRL to delete this step.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Talks to or uses the target (Data ID).</Key>
+    <Value lang="en">Talks to or uses the target (Data ID).</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Travels to the position.</Key>
+    <Value lang="en">Travels to the position.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Attunes to the aethernet shard.</Key>
+    <Value lang="en">Attunes to the aethernet shard.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Attunes to the aetheryte.</Key>
+    <Value lang="en">Attunes to the aetheryte.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Makes the aetheryte a free or favored destination.</Key>
+    <Value lang="en">Makes the aetheryte a free or favored destination.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Attunes to the aether current.</Key>
+    <Value lang="en">Attunes to the aether current.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Fights the enemies; the spawn type says when they appear.</Key>
+    <Value lang="en">Fights the enemies; the spawn type says when they appear.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Uses the item, on the target if a Data ID is set.</Key>
+    <Value lang="en">Uses the item, on the target if a Data ID is set.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Equips the item.</Key>
+    <Value lang="en">Equips the item.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Takes the item off.</Key>
+    <Value lang="en">Takes the item off.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Buys the item.</Key>
+    <Value lang="en">Buys the item.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Equips the recommended gear.</Key>
+    <Value lang="en">Equips the recommended gear.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Says a line in chat.</Key>
+    <Value lang="en">Says a line in chat.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Does the emote, at the target if a Data ID is set.</Key>
+    <Value lang="en">Does the emote, at the target if a Data ID is set.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Uses the action, on the target if a Data ID is set.</Key>
+    <Value lang="en">Uses the action, on the target if a Data ID is set.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Removes a status from you.</Key>
+    <Value lang="en">Removes a status from you.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Waits until the object is at the position.</Key>
+    <Value lang="en">Waits until the object is at the position.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Follows the NPC (Data ID) until it reaches the position.</Key>
+    <Value lang="en">Follows the NPC (Data ID) until it reaches the position.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Stops for the player to do this part by hand.</Key>
+    <Value lang="en">Stops for the player to do this part by hand.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Runs the duty with AutoDuty.</Key>
+    <Value lang="en">Runs the duty with AutoDuty.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Starts the solo duty (quest battle).</Key>
+    <Value lang="en">Starts the solo duty (quest battle).</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Jumps from the position to the jump destination.</Key>
+    <Value lang="en">Jumps from the position to the jump destination.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Dives underwater.</Key>
+    <Value lang="en">Dives underwater.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Crafts the item with Artisan.</Key>
+    <Value lang="en">Crafts the item with Artisan.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Gathers the items with Gather &amp; Chill.</Key>
+    <Value lang="en">Gathers the items with Gather &amp; Chill.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>A snipe point; Automaton's auto-snipe does it, otherwise the player.</Key>
+    <Value lang="en">A snipe point; Automaton's auto-snipe does it, otherwise the player.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Creates a gear set for the current job.</Key>
+    <Value lang="en">Creates a gear set for the current job.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Updates the current job's gear set.</Key>
+    <Value lang="en">Updates the current job's gear set.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Switches class or job.</Key>
+    <Value lang="en">Switches class or job.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Unlocks the chocobo porter at the target.</Key>
+    <Value lang="en">Unlocks the chocobo porter at the target.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Shows instructions; the player does this part by hand.</Key>
+    <Value lang="en">Shows instructions; the player does this part by hand.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Picks up the quest from the target.</Key>
+    <Value lang="en">Picks up the quest from the target.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Hands in the quest at the target.</Key>
+    <Value lang="en">Hands in the quest at the target.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Catches the fish with Feesh.</Key>
+    <Value lang="en">Catches the fish with Feesh.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Switches to the next open priority quest.</Key>
+    <Value lang="en">Switches to the next open priority quest.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Fills the Beastmaster gauges.</Key>
+    <Value lang="en">Fills the Beastmaster gauges.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Puts the pet on a battlehorn.</Key>
+    <Value lang="en">Puts the pet on a battlehorn.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Catches the pet for the Master's Bestiary.</Key>
+    <Value lang="en">Catches the pet for the Master's Bestiary.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Only travels; nothing is done at the position.</Key>
+    <Value lang="en">Only travels; nothing is done at the position.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorWindow.cs -->
+    <Key>your saved copy</Key>
+    <Value lang="en">your saved copy</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorWindow.cs -->
+    <Key>Loaded from your Quests folder; it overrides Questionable's own path for this quest.</Key>
+    <Value lang="en">Loaded from your Quests folder; it overrides Questionable's own path for this quest.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorWindow.cs -->
+    <Key>Writes the path to your user quest directory and reloads all quest data (Ctrl+S).\nSaving reformats the file (property order, omitted defaults).</Key>
+    <Value lang="en">Writes the path to your user quest directory and reloads all quest data (Ctrl+S).\nSaving reformats the file (property order, omitted defaults).</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorWindow.cs -->
+    <Key>Remove my saved copy</Key>
+    <Value lang="en">Remove my saved copy</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorWindow.cs -->
+    <Key>Hold CTRL to delete your saved file. Questionable's own path is used again.</Key>
+    <Value lang="en">Hold CTRL to delete your saved file. Questionable's own path is used again.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorWindow.cs -->
+    <Key>The game is on this step.</Key>
+    <Value lang="en">The game is on this step.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorWindow.cs -->
+    <Key>Removed {0} saved file(s) for this quest.</Key>
+    <Value lang="en">Removed {0} saved file(s) for this quest.</Value>
+  </Entry>
 </I18N>

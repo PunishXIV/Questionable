@@ -1,3 +1,4 @@
+using Lumina.Excel.Sheets;
 using System.Text.Json;
 using Dalamud.Interface.Utility;
 using DialogueOption = Questionable.Controller.GameUi.DialogueChoiceHandler.DialogueOption;
@@ -9,6 +10,10 @@ internal sealed class StepFormComponent(
     JsonSchemaValidator schema,
     IQuestGameState gameState,
     IDataManager dataManager,
+    TerritoryData territoryData,
+    ITargetManager targetManager,
+    IObjectTable objectTable,
+    IClientState clientState,
     ILogger<StepFormComponent> logger)
 {
     private static readonly EInteractionType[] InteractionTypes = Enum.GetValues<EInteractionType>();
@@ -37,6 +42,7 @@ internal sealed class StepFormComponent(
     private QuestStep? _textsFor;
     private List<DialogueOption> _dialogue = [];
     private ElementId? _dialogueFor;
+    private readonly Dictionary<uint, string> _names = [];
 
     public void Draw(PathEditorSession session)
     {
@@ -80,12 +86,48 @@ internal sealed class StepFormComponent(
             session.Dirty = true;
         }
 
+        ImGui.TextColored(QstTheme.TextMuted, TypeHelp(step.InteractionType));
+
         string dataId = step.DataId?.ToString(CultureInfo.InvariantCulture) ?? string.Empty;
         ImGui.SetNextItemWidth(InputWidth);
         if (ImGui.InputText(_L("Data ID"), ref dataId, 12, ImGuiInputTextFlags.CharsDecimal))
         {
             step.DataId = uint.TryParse(dataId, out uint parsedDataId) ? parsedDataId : null;
             session.Dirty = true;
+        }
+
+        Tip(_L("The NPC or object this step uses (its base id). 'Use target' fills it in."));
+        if (step.DataId is { } named && ObjectName(named) is { Length: > 0 } name)
+        {
+            ImGui.SameLine();
+            ImGui.TextColored(QstTheme.TextMuted, name);
+        }
+
+        IGameObject? target = targetManager.Target;
+        using (ImRaii.Disabled(target == null))
+        {
+            if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Crosshairs, _L("Use target")) && target != null)
+            {
+                step.DataId = GameFunctions.GetBaseId(target);
+                step.Position = target.Position;
+                step.TerritoryId = clientState.TerritoryType;
+                session.Dirty = true;
+            }
+        }
+
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+            QstWidgets.Tooltip(_L("Sets Data ID, position and zone from your target."));
+
+        ImGui.SameLine();
+        using (ImRaii.Disabled(objectTable[0] == null))
+        {
+            if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.MapMarkerAlt, _L("Use my position")) &&
+                objectTable[0] is { } player)
+            {
+                step.Position = player.Position;
+                step.TerritoryId = clientState.TerritoryType;
+                session.Dirty = true;
+            }
         }
 
         bool hasPosition = step.Position != null;
@@ -95,6 +137,7 @@ internal sealed class StepFormComponent(
             session.Dirty = true;
         }
 
+        Tip(_L("Where the step happens; Questionable travels here first."));
         if (step.Position is { } position)
         {
             ImGui.SameLine();
@@ -116,13 +159,26 @@ internal sealed class StepFormComponent(
             session.Dirty = true;
         }
 
-        float stopDistance = step.StopDistance ?? 0f;
-        ImGui.SetNextItemWidth(InputWidth);
-        if (ImGui.InputFloat(_L("Stop Distance"), ref stopDistance, 0.1f, 1f, "%.2f"))
+        Tip(_L("The zone the step happens in."));
+        if (territoryData.GetName(step.TerritoryId) is { } zone)
         {
-            step.StopDistance = stopDistance > 0f ? stopDistance : null;
+            ImGui.SameLine();
+            ImGui.TextColored(QstTheme.TextMuted, zone);
+        }
+
+        string stopDistance = Text("stop", () => step.StopDistance?.ToString("0.##", CultureInfo.InvariantCulture) ?? string.Empty);
+        ImGui.SetNextItemWidth(InputWidth);
+        if (ImGui.InputTextWithHint(_L("Stop Distance"), _L("default"), ref stopDistance, 8, ImGuiInputTextFlags.CharsDecimal))
+        {
+            _texts["stop"] = stopDistance;
+            step.StopDistance = float.TryParse(stopDistance, NumberStyles.Float, CultureInfo.InvariantCulture, out float parsed) &&
+                                parsed > 0f
+                ? parsed
+                : null;
             session.Dirty = true;
         }
+
+        Tip(_L("How close to get before the step runs, in yalms. Empty uses the default."));
 
         int mount = step.Mount switch { null => 0, true => 1, false => 2 };
         ImGui.SetNextItemWidth(InputWidth);
@@ -132,6 +188,8 @@ internal sealed class StepFormComponent(
             session.Dirty = true;
         }
 
+        Tip(_L("Whether to ride on the way to this step."));
+
         string comment = step.Comment ?? string.Empty;
         ImGui.SetNextItemWidth(InputWidth);
         if (ImGui.InputTextWithHint(_L("Comment"), _L("Shown in the debug overlay"), ref comment, 256))
@@ -139,6 +197,8 @@ internal sealed class StepFormComponent(
             step.Comment = string.IsNullOrWhiteSpace(comment) ? null : comment;
             session.Dirty = true;
         }
+
+        Tip(_L("A note for path writers; Questionable ignores it."));
     }
 
     private void DrawTypeFields(PathEditorSession session, QuestStep step)
@@ -162,6 +222,8 @@ internal sealed class StepFormComponent(
                     session.Dirty = true;
                 }
 
+                Tip(_L("When the enemies appear: after this step's interaction, item, action or emote, on entering the area, or already there."));
+
                 string kills = Text("kills", () => string.Join(", ", step.KillEnemyDataIds));
                 ImGui.SetNextItemWidth(InputWidth);
                 if (ImGui.InputTextWithHint(_L("Enemy Data IDs"), "1234, 5678", ref kills, 256))
@@ -170,6 +232,8 @@ internal sealed class StepFormComponent(
                     step.KillEnemyDataIds = ParseIds(kills);
                     session.Dirty = true;
                 }
+
+                Tip(_L("Base ids of the enemies to kill, separated by commas."));
 
                 break;
 
@@ -182,6 +246,8 @@ internal sealed class StepFormComponent(
                     step.NextQuestId = ElementId.TryFromString(next, out ElementId? nextId) ? nextId : null;
                     session.Dirty = true;
                 }
+
+                Tip(_L("The quest to go on with after handing this one in."));
 
                 break;
 
@@ -217,6 +283,8 @@ internal sealed class StepFormComponent(
             session.Dirty = true;
         }
 
+        Tip(_L("The item this step uses, equips, buys or crafts."));
+
         int count = step.ItemCount ?? 0;
         ImGui.SetNextItemWidth(InputWidth);
         if (ImGui.InputInt(_L("Item Count"), ref count, 1, 5))
@@ -224,6 +292,8 @@ internal sealed class StepFormComponent(
             step.ItemCount = count > 0 ? count : null;
             session.Dirty = true;
         }
+
+        Tip(_L("How many; 0 leaves it to the step type's default."));
     }
 
     private void DrawFlags(PathEditorSession session, QuestStep step)
@@ -434,22 +504,25 @@ internal sealed class StepFormComponent(
 
     private static void DrawValidationHints(QuestStep step)
     {
+        foreach ((Vector4 color, string text) in Problems(step))
+            ImGui.TextColored(color, text);
+    }
+
+    internal static List<(Vector4 Color, string Text)> Problems(QuestStep step)
+    {
+        List<(Vector4, string)> problems = [];
         if (step.DataId == null
             && step.InteractionType is EInteractionType.Interact or EInteractionType.AcceptQuest
                 or EInteractionType.CompleteQuest or EInteractionType.AttuneAetheryte)
-            Hint(QstTheme.Amber, _L("This interaction type usually needs a Data ID."));
+            problems.Add((QstTheme.Amber, _L("This interaction type usually needs a Data ID.")));
 
         if (step.Position == null
             && step.InteractionType is EInteractionType.WalkTo or EInteractionType.Jump)
-            Hint(QstTheme.Amber, _L("This interaction type usually needs a Position."));
+            problems.Add((QstTheme.Amber, _L("This interaction type usually needs a Position.")));
 
         if (step.TerritoryId == 0)
-            Hint(QstTheme.Danger, _L("Territory ID is not set."));
-    }
-
-    private static void Hint(Vector4 color, string text)
-    {
-        ImGui.TextColored(color, text);
+            problems.Add((QstTheme.Danger, _L("Territory ID is not set.")));
+        return problems;
     }
 
     private static void DrawActions(PathEditorSession session)
@@ -468,13 +541,82 @@ internal sealed class StepFormComponent(
         }
 
         ImGui.SameLine();
-        if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Trash, _L("Delete Step"), QstTheme.Danger))
+        using (ImRaii.Disabled(!ImGui.GetIO().KeyCtrl))
         {
-            sequence.Steps.RemoveAt(session.SelectedStepIndex);
-            session.SelectedStepIndex = Math.Max(0, session.SelectedStepIndex - 1);
-            session.Dirty = true;
+            if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Trash, _L("Delete Step"), QstTheme.Danger))
+            {
+                sequence.Steps.RemoveAt(session.SelectedStepIndex);
+                session.SelectedStepIndex = Math.Max(0, session.SelectedStepIndex - 1);
+                session.Dirty = true;
+            }
         }
+
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+            QstWidgets.Tooltip(_L("Hold CTRL to delete this step."));
     }
+
+    private static void Tip(string text)
+    {
+        if (ImGui.IsItemHovered())
+            QstWidgets.Tooltip(text);
+    }
+
+    internal string ObjectName(uint dataId)
+    {
+        if (!_names.TryGetValue(dataId, out string? name))
+            _names[dataId] = name = dataId >= 2_000_000
+                ? dataManager.GetExcelSheet<EObjName>().GetRowOrDefault(dataId)?.Singular.ExtractText() ?? string.Empty
+                : dataManager.GetExcelSheet<ENpcResident>().GetRowOrDefault(dataId)?.Singular.ExtractText() ?? string.Empty;
+        return name;
+    }
+
+    internal string StepLabel(int index, QuestStep step) =>
+        step.DataId is { } dataId && ObjectName(dataId) is { Length: > 0 } name
+            ? string.Create(CultureInfo.InvariantCulture, $"{index}: {step.InteractionType} · {name}")
+            : string.Create(CultureInfo.InvariantCulture, $"{index}: {step.InteractionType}");
+
+    internal static string TypeHelp(EInteractionType type) => type switch
+    {
+        EInteractionType.Interact => _L("Talks to or uses the target (Data ID)."),
+        EInteractionType.WalkTo => _L("Travels to the position."),
+        EInteractionType.AttuneAethernetShard => _L("Attunes to the aethernet shard."),
+        EInteractionType.AttuneAetheryte => _L("Attunes to the aetheryte."),
+        EInteractionType.RegisterFreeOrFavoredAetheryte => _L("Makes the aetheryte a free or favored destination."),
+        EInteractionType.AttuneAetherCurrent => _L("Attunes to the aether current."),
+        EInteractionType.Combat => _L("Fights the enemies; the spawn type says when they appear."),
+        EInteractionType.UseItem => _L("Uses the item, on the target if a Data ID is set."),
+        EInteractionType.EquipItem => _L("Equips the item."),
+        EInteractionType.UnequipItem => _L("Takes the item off."),
+        EInteractionType.PurchaseItem => _L("Buys the item."),
+        EInteractionType.EquipRecommended => _L("Equips the recommended gear."),
+        EInteractionType.Say => _L("Says a line in chat."),
+        EInteractionType.Emote => _L("Does the emote, at the target if a Data ID is set."),
+        EInteractionType.Action => _L("Uses the action, on the target if a Data ID is set."),
+        EInteractionType.StatusOff => _L("Removes a status from you."),
+        EInteractionType.WaitForObjectAtPosition => _L("Waits until the object is at the position."),
+        EInteractionType.WaitForNpcAtPosition => _L("Follows the NPC (Data ID) until it reaches the position."),
+        EInteractionType.WaitForManualProgress => _L("Stops for the player to do this part by hand."),
+        EInteractionType.Duty => _L("Runs the duty with AutoDuty."),
+        EInteractionType.SinglePlayerDuty => _L("Starts the solo duty (quest battle)."),
+        EInteractionType.Jump => _L("Jumps from the position to the jump destination."),
+        EInteractionType.Dive => _L("Dives underwater."),
+        EInteractionType.Craft => _L("Crafts the item with Artisan."),
+        EInteractionType.Gather => _L("Gathers the items with Gather & Chill."),
+        EInteractionType.Snipe => _L("A snipe point; Automaton's auto-snipe does it, otherwise the player."),
+        EInteractionType.CreateGearset => _L("Creates a gear set for the current job."),
+        EInteractionType.UpdateGearset => _L("Updates the current job's gear set."),
+        EInteractionType.SwitchClass => _L("Switches class or job."),
+        EInteractionType.UnlockTaxiStand => _L("Unlocks the chocobo porter at the target."),
+        EInteractionType.Instruction => _L("Shows instructions; the player does this part by hand."),
+        EInteractionType.AcceptQuest => _L("Picks up the quest from the target."),
+        EInteractionType.CompleteQuest => _L("Hands in the quest at the target."),
+        EInteractionType.Fish => _L("Catches the fish with Feesh."),
+        EInteractionType.CleanUpOtherQuests => _L("Switches to the next open priority quest."),
+        EInteractionType.FillGauge => _L("Fills the Beastmaster gauges."),
+        EInteractionType.AssignBattlehorn => _L("Puts the pet on a battlehorn."),
+        EInteractionType.Capture => _L("Catches the pet for the Master's Bestiary."),
+        _ => _L("Only travels; nothing is done at the position."),
+    };
 
     private string Text(string key, Func<string> initial)
     {

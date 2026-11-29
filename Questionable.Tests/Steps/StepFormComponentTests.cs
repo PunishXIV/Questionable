@@ -30,6 +30,22 @@ public sealed class StepFormComponentTests
         Assert.Equal([12u, 345u], StepFormComponent.ParseIds("12, 345,  x,"));
 
     [Fact]
+    public void EveryStepType_HasItsOwnHelp()
+    {
+        string fallback = StepFormComponent.TypeHelp(EInteractionType.None);
+        Assert.All(Enum.GetValues<EInteractionType>().Where(x => x != EInteractionType.None),
+            type => Assert.NotEqual(fallback, StepFormComponent.TypeHelp(type)));
+    }
+
+    [Fact]
+    public void MissingZoneAndTarget_AreProblems()
+    {
+        var step = new QuestStep(EInteractionType.Interact, null, null, 0);
+        Assert.Equal(2, StepFormComponent.Problems(step).Count);
+        Assert.Empty(StepFormComponent.Problems(new QuestStep(EInteractionType.Interact, 1001234, null, 132)));
+    }
+
+    [Fact]
     public void LastPrompt_ComesFirst()
     {
         List<DialogueChoiceHandler.DialogueOption> options =

@@ -65,8 +65,14 @@ internal sealed class PathEditorWindow : LWindow
             _session.Load(questId);
     }
 
+    private bool CanSave => _session.Dirty && !_session.HasPendingJson && _session.Info != null && _session.WorkingRoot != null;
+
     public override void DrawContent()
     {
+        if (CanSave && ImGui.IsWindowFocused(ImGuiFocusedFlags.RootAndChildWindows) && ImGui.GetIO().KeyCtrl &&
+            ImGui.IsKeyPressed(ImGuiKey.S))
+            Save();
+
         DrawToolbar();
         DrawUnsavedChangesGuard();
 
@@ -98,6 +104,13 @@ internal sealed class PathEditorWindow : LWindow
         if (_session.Info is { } info)
         {
             ImGui.TextUnformatted(QuestRegistry.GetFilename(info));
+            if (_session.Source == Quest.ESource.UserDirectory)
+            {
+                ImGui.SameLine();
+                if (QstWidgets.Chip(_L("your saved copy"), QstTheme.Info))
+                    QstWidgets.Tooltip(_L("Loaded from your Quests folder; it overrides Questionable's own path for this quest."));
+            }
+
             if (_session.Dirty)
             {
                 ImGui.SameLine();
@@ -110,20 +123,33 @@ internal sealed class PathEditorWindow : LWindow
             ImGui.TextUnformatted(_L("Select a quest to edit."));
         }
 
-        using (ImRaii.Disabled(!_session.Dirty || _session.HasPendingJson || _session.Info == null || _session.WorkingRoot == null))
+        using (ImRaii.Disabled(!CanSave))
         {
             if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Save, _L("Save"), QstTheme.SuccessButton))
                 Save();
         }
 
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-            QstWidgets.Tooltip(_L("Writes the path to your user quest directory and reloads all quest data.\nSaving reformats the file (property order, omitted defaults)."));
+            QstWidgets.Tooltip(_L("Writes the path to your user quest directory and reloads all quest data (Ctrl+S).\nSaving reformats the file (property order, omitted defaults)."));
 
         ImGui.SameLine();
         using (ImRaii.Disabled(!_session.Dirty))
         {
             if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Undo, _L("Discard")))
                 _session.Discard();
+        }
+
+        if (_session.Source == Quest.ESource.UserDirectory && _session.QuestId is { } savedId)
+        {
+            ImGui.SameLine();
+            using (ImRaii.Disabled(!ImGui.GetIO().KeyCtrl))
+            {
+                if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Trash, _L("Remove my saved copy"), QstTheme.Danger))
+                    RemoveSavedCopy(savedId);
+            }
+
+            if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+                QstWidgets.Tooltip(_L("Hold CTRL to delete your saved file. Questionable's own path is used again."));
         }
 
         ImGui.SameLine();
@@ -193,10 +219,25 @@ internal sealed class PathEditorWindow : LWindow
                 QuestStep step = sequence.Steps[stepIndex];
                 bool selected = _session.SelectedSequenceIndex == sequenceIndex
                                 && _session.SelectedStepIndex == stepIndex;
-                if (ImGui.Selectable($"{stepIndex}: {step.InteractionType}###Step{stepIndex}", selected))
+                bool current = _questController.CurrentQuest is { } progress && progress.Quest.Id.Equals(_session.QuestId) &&
+                               progress.Sequence == sequence.Sequence && progress.Step == stepIndex;
+                List<(Vector4 Color, string Text)> problems = StepFormComponent.Problems(step);
+                using (ImRaii.PushColor(ImGuiCol.Text, current ? QstTheme.Accent : QstTheme.Amber, current || problems.Count > 0))
                 {
-                    _session.SelectedSequenceIndex = sequenceIndex;
-                    _session.SelectedStepIndex = stepIndex;
+                    if (ImGui.Selectable($"{(current ? "> " : "")}{_stepFormComponent.StepLabel(stepIndex, step)}###Step{stepIndex}",
+                            selected))
+                    {
+                        _session.SelectedSequenceIndex = sequenceIndex;
+                        _session.SelectedStepIndex = stepIndex;
+                    }
+                }
+
+                if (ImGui.IsItemHovered() && (current || problems.Count > 0))
+                {
+                    IEnumerable<string> lines = problems.Select(x => x.Text);
+                    if (current)
+                        lines = lines.Prepend(_L("The game is on this step."));
+                    QstWidgets.Tooltip(string.Join('\n', lines));
                 }
             }
 
@@ -277,6 +318,14 @@ internal sealed class PathEditorWindow : LWindow
             ImGui.TextWrapped($"{issue.Sequence?.ToString(CultureInfo.InvariantCulture) ?? "-"} / " +
                               $"{issue.Step?.ToString(CultureInfo.InvariantCulture) ?? "-"}: {issue.Description}");
         }
+    }
+
+    private void RemoveSavedCopy(ElementId questId)
+    {
+        int removed = QuestRegistry.RemoveUserPath(questId);
+        _chatGui.Print(_LF("Removed {0} saved file(s) for this quest.", removed), CommandHandler.MessageTag, CommandHandler.TagColor);
+        _questController.Reload();
+        _session.Load(questId);
     }
 
     private bool Save()

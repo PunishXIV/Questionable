@@ -2,3 +2,4 @@
 - Bug fix: Paths saved from the path editor now load without Debug mode turned on -Kage
 - Feature: The path editor edits much more of a step: an editable step JSON box (checked before it's applied), fields for combat, items, next quest, actions, emotes and mounting, a quest flags grid that can read the quest's current values, and a dialogue choice list that can add answers from the quest's own dialogue -Kage
 - Feature: /qst editor [questId] opens the path editor on that quest, or on the one you're doing -Kage
+- Change: The path editor is easier to use: names next to IDs and zones, 'Use target' and 'Use my position' on each step, a short explanation of every step type and field, a clearer step list that marks problems and the step the game is on, Ctrl+S to save, and a way to remove your saved copy of a path -Kage

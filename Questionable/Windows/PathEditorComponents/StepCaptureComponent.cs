@@ -9,7 +9,7 @@ internal sealed class StepCaptureComponent(
     public void Draw(PathEditorSession session)
     {
         QuestSequence? sequence = session.SelectedSequence;
-        if (!QstWidgets.SectionHeader(_L("Capture"), "PathEditorCapture"))
+        if (!QstWidgets.SectionHeader(_L("Capture"), "PathEditorCapture", defaultOpen: false))
             return;
 
         IGameObject? target = targetManager.Target;

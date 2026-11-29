@@ -579,6 +579,25 @@ internal sealed class QuestRegistry : IDisposable
         return (true, file, $"File created{(dryRun ? " (dry run)" : "")}");
     }
 
+    public static int RemoveUserPath(ElementId questId)
+    {
+        DirectoryInfo directory = new(Path.Combine(Svc.PluginInterface.GetPluginConfigDirectory(), "Quests"));
+        if (!directory.Exists)
+            return 0;
+
+        int removed = 0;
+        foreach (FileInfo file in directory.GetFiles("*.json", SearchOption.AllDirectories))
+        {
+            if (ExtractQuestIdFromName(file.Name) is { } id && id.Equals(questId))
+            {
+                file.Delete();
+                removed++;
+            }
+        }
+
+        return removed;
+    }
+
     public static (bool Success, string Message) SaveUserPath(QuestInfo info, QuestRoot root)
     {
         string directory = Path.Combine(Svc.PluginInterface.GetPluginConfigDirectory(), "Quests");

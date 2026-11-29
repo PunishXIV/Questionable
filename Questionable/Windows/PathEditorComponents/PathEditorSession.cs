@@ -12,6 +12,7 @@ internal sealed class PathEditorSession(QuestRegistry questRegistry, QuestData q
     public ElementId? QuestId { get; private set; }
     public QuestInfo? Info { get; private set; }
     public QuestRoot? WorkingRoot { get; private set; }
+    public Quest.ESource? Source { get; private set; }
     public int SelectedSequenceIndex { get; set; }
     public int SelectedStepIndex { get; set; }
     public bool Dirty { get; set; }
@@ -43,9 +44,11 @@ internal sealed class PathEditorSession(QuestRegistry questRegistry, QuestData q
             Info = null;
         }
 
+        Source = null;
         if (questRegistry.TryGetQuest(questId, out Quest? quest))
         {
             WorkingRoot = Clone(quest.Root);
+            Source = quest.Source;
             Dirty = false;
         }
         else if (Info != null)
