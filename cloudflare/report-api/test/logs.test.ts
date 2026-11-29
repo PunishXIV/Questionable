@@ -97,6 +97,13 @@ describe("zip uploads", () => {
     expect((await env.DB.prepare("SELECT COUNT(*) AS n FROM zips").first<{ n: number }>())!.n).toBe(0);
   });
 
+  it("refuses zips from builds before 16.0.0.0", async () => {
+    const old = await upload(QST_ZIP, `quest=1130&character=${CHARACTER}&kind=mtr&version=15.756.3.1673`);
+    expect(old.status).toBe(400);
+    expect(await old.json()).toEqual({ error: "unsupported Questionable version" });
+    expect((await upload(QST_ZIP, `quest=1130&character=${CHARACTER}&kind=mtr&version=16.0.0.9`)).status).toBe(200);
+  });
+
   it("rejects zips over the size limit", async () => {
     const big = new Uint8Array(MAX_ZIP_BYTES + 1);
     big.set(QST_ZIP);

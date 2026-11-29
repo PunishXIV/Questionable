@@ -7,6 +7,8 @@ const LIST_LIMIT = 100;
 // No 0/O, 1/I/L: players read the code off the chat and type it into Discord.
 const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const VERSION = /^\d{1,5}(\.\d{1,5}){1,3}$/;
+// Builds before 2.0, and copies of 2.0 that carry an old version (15.756.3.1673), can't be matched to our code.
+const MIN_VERSION = "16.0.0.0";
 const ZIP_KINDS = ["path", "mtr", "death", "step", "other"] as const;
 
 interface ZipRow {
@@ -76,6 +78,9 @@ export async function postZip(request: Request, env: Env, url: URL,
     (kind !== null && !(ZIP_KINDS as readonly string[]).includes(kind)) ||
     (version !== null && !VERSION.test(version))) {
     return json({ error: "invalid parameters" }, 400);
+  }
+  if (version !== null && !atLeast(version, MIN_VERSION)) {
+    return json({ error: "unsupported Questionable version" }, 400);
   }
 
   const declared = request.headers.get("Content-Length");
