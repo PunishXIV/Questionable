@@ -24,7 +24,6 @@ internal sealed class RotationSolverRebornIpc : Ipc
 
     public override bool IsReady() => IpcInvoke.SafeFunc(() => _changeMode.HasAction, fallback: false);
 
-    // Henched: RSR runs the rotation and Questionable picks the targets, as Henchman, AutoDuty and BOCCHI use it.
     public bool RotationAuto()
     {
         if (!IsEnabled)

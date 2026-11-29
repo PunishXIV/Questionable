@@ -13,7 +13,6 @@ internal sealed class Configuration : IPluginConfiguration
 
     private static Configuration? _runtimeInstance;
 
-    // GetPluginConfig deserializes the base settings without activating a profile.
     internal static Configuration Instance() => Volatile.Read(ref _runtimeInstance)
         ?? throw new InvalidOperationException("Runtime configuration has not been initialized.");
 
@@ -53,7 +52,7 @@ internal sealed class Configuration : IPluginConfiguration
     public bool ProblemStopApplied { get; set; }
     public bool ClaimMailOnApplied { get; set; }
 
-    // Last version whose What's New entries were shown; null for users from before the window existed.
+    // Null for users from before the window existed.
     public string? WhatsNewVersion { get; set; }
 
     public Dictionary<string, Dictionary<string, JObject>> Profiles { get; set; } = [];
@@ -136,7 +135,6 @@ internal sealed class Configuration : IPluginConfiguration
 
     [JsonIgnore] internal string? ActiveProfileName { get; private set; }
 
-    // Another plugin's profile for this session; it follows renames and ends with a delete.
     [JsonIgnore] internal string? SessionProfile { get; set; }
 
     private void ApplyPatches(string profileName, Dictionary<string, JObject> patches)
@@ -169,7 +167,6 @@ internal sealed class Configuration : IPluginConfiguration
         return merged.ToObject<T>()!;
     }
 
-    // A bad patch would break every later load of this profile, so it is checked against the settings first.
     internal Dictionary<string, JObject>? ParsePatches(string json)
     {
         Dictionary<string, object> sections = new()

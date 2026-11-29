@@ -22,7 +22,6 @@ public sealed class StartupDialogueRecoveryTests
             if (recovery.ShouldCheck(now, hasQuest: true, hasTasks: true, executorStarted: false, externalOperation: false))
             {
                 ++checks;
-                // The reported supper prompt appears 1.45 seconds after Start, after quest discovery.
                 answered |= now >= start.AddMilliseconds(1450);
             }
         }

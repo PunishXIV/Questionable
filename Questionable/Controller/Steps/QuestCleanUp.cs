@@ -6,7 +6,6 @@ namespace Questionable.Controller.Steps;
 
 internal static class QuestCleanUp
 {
-    // Enemy 8593 came with the original mount rule; no current path fights it.
     internal static bool UsesSocietyMount(Quest quest) =>
         quest.AllSteps().Any(x => (x.Step.Action is { } action && action.RequiresMount()) ||
             (x.Step.InteractionType == EInteractionType.Combat && x.Step.KillEnemyDataIds.Contains(8593)));

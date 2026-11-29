@@ -99,7 +99,6 @@ public sealed class PathDataUpdaterLifetimeTests
         int dispatches = 0;
         await using var context = new Context((request, _) => Task.FromResult(Response(request)), dispatch: action =>
         {
-            // The last-check write and the install run at once; the third dispatch is the reload.
             if (Interlocked.Increment(ref dispatches) < 3)
             {
                 action();
@@ -111,7 +110,7 @@ public sealed class PathDataUpdaterLifetimeTests
         });
         context.Updater.CheckForUpdatesManually();
         Action reload = await queued.Task.WaitAsync(TimeSpan.FromSeconds(5));
-        Assert.Equal(1, context.Saves); // Install committed before shutdown started.
+        Assert.Equal(1, context.Saves);
         await context.Updater.DisposeAsync().AsTask().WaitAsync(TimeSpan.FromSeconds(5));
         reload();
         frameworkCompletion.TrySetResult();
@@ -144,7 +143,7 @@ public sealed class PathDataUpdaterLifetimeTests
         release.TrySetResult();
         await context.Updater.UpdateTask.WaitAsync(TimeSpan.FromSeconds(5));
 
-        Assert.Equal(2, requests); // One manifest and one bundle.
+        Assert.Equal(2, requests);
         Assert.Equal(1, context.Reloads);
     }
 

@@ -160,7 +160,6 @@ public sealed class QuestFunctionsTests
             [(uint)EAetheryteLocation.Uldah] = 200,
         };
 
-        // 132 -> 133 and 130 -> 131 are city halves.
         Assert.Equal(500, _functions.GetTeleportCost(Travels(
             new() { TerritoryId = 133 }, new() { TerritoryId = 140 }, new() { TerritoryId = 130 }, new() { TerritoryId = 131 })));
         Assert.Equal(300, _functions.GetTeleportCost(Travels(

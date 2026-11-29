@@ -15,13 +15,10 @@ namespace Questionable.Tests.AutoGen;
 public sealed class QuestPathGenerationAccuracyTests(GameDataFixture fixture, ITestOutputHelper output)
     : IClassFixture<GameDataFixture>
 {
-    // Baseline: 97.2% over 4,095 hand-authored quests.
     private const double SequenceMatchFloor = 0.95;
 
-    // Baseline: 88.5% over the same set.
     private const double QuestMatchFloor = 0.85;
 
-    // Samples the corpus shape; set to 1 for the full sweep.
     private const int SampleStride = 20;
 
     [GameDataFact]

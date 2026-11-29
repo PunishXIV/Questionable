@@ -1,6 +1,5 @@
 namespace Questionable.Controller;
 
-// Like WahTools does for AutoHook and GatherBuddy Reborn: switched off for the session while Questionable runs.
 [RegisterSingleton]
 internal sealed class PluginSwitch : IDisposable
 {

@@ -10,7 +10,6 @@ public sealed class QuestRoot
     [JsonConverter(typeof(StringListOrValueConverter))]
     public List<string> Author { get; set; } = new();
 
-    // Only relevant for release builds.
     public bool Disabled { get; set; }
 
     [DefaultTrue]

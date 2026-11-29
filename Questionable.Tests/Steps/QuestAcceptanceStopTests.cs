@@ -60,8 +60,8 @@ public sealed class QuestAcceptanceStopTests
     }
 
     [Theory]
-    [InlineData(2881)] // MSQ picking up a side quest.
-    [InlineData(253)] // Close to Home picking up a class quest.
+    [InlineData(2881)]
+    [InlineData(253)]
     [InlineData(2552)]
     public void StopAfterAcceptIncludesAnyAcceptedQuest(ushort accepted)
     {

@@ -72,7 +72,6 @@ internal sealed unsafe class ConfigShare : IDisposable
     public string? Status { get; private set; }
     public bool IsBusy => _pending != null;
 
-    // The game refuses Config Share outside a sanctuary or away from the home world.
     public bool OnHomeWorld => _objectTable[0] is IPlayerCharacter player && player.CurrentWorld.RowId == player.HomeWorld.RowId;
     public static bool InSanctuary => TerritoryInfo.Instance()->InSanctuary;
 
@@ -92,7 +91,6 @@ internal sealed unsafe class ConfigShare : IDisposable
     internal static bool IsValid(string code, uint categories) =>
         categories != 0 && (categories & ~AllCategories) == 0 && code.Length == 16 && code.All(char.IsAsciiLetterOrDigit);
 
-    // Once per character and code: a list run shouldn't download the same settings again every time.
     internal static bool IsDue(Configuration.CharacterConfiguration settings, ulong contentId, bool tried) =>
         settings.ApplyShare && IsValid(settings.ShareCode, settings.ShareCategories) && !tried &&
         !(settings.ShareApplied.TryGetValue(contentId, out string? applied) && applied == settings.ShareCode);
@@ -209,7 +207,6 @@ internal sealed unsafe class ConfigShare : IDisposable
         }
     }
 
-    // The result dialog would otherwise sit over the next step of a character list.
     private static void Close(AgentState* agent)
     {
         AtkUnitBase* dialog = AddonUtils.GetAddonById(agent->ConfirmationAddonId);

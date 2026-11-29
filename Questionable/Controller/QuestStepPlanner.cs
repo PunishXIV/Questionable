@@ -30,7 +30,6 @@ internal static class QuestStepPlanner
         return new(EStepAdvance.Advanced, current.Step + 1 < sequence.Steps.Count ? current.Step + 1 : CompletedStep);
     }
 
-    // A sim never gets its sequence from the game, so past a sequence's last step it goes to the next one.
     public static (byte Sequence, int Step)? NextStep(QuestProgress progress)
     {
         if (progress.FindSequence() is { } sequence && progress.Step + 1 < sequence.Steps.Count)

@@ -230,7 +230,6 @@ internal sealed class QuestStopPolicy
         _ => _L("Stay here"),
     };
 
-    // Dalamud only knows plugin commands; everything else goes to the game's chat box.
     internal static void Run(string command, Func<string, bool> runPlugin, Action<string> runGame)
     {
         if (!runPlugin(command))

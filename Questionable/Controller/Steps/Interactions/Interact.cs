@@ -87,7 +87,7 @@ internal static class Interact
                     yield break;
                 }
                 if (step.InteractionType is EInteractionType.CompleteQuest ||
-                    (step.InteractionType is EInteractionType.AcceptQuest && quest.GetQuestInfo().CompletesInstantly)) // instant quest
+                    (step.InteractionType is EInteractionType.AcceptQuest && quest.GetQuestInfo().CompletesInstantly))
                 {
                     if (configuration.Advanced.PreventQuestCompletion)
                     {

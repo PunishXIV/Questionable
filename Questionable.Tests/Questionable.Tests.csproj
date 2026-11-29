@@ -41,10 +41,7 @@
         </Reference>
     </ItemGroup>
 
-    <!--
-        Use the same Lumina binaries as the plugin's selected Dalamud installation at compile and run time.
-        Matching assembly versions alone does not guarantee matching product versions or sheet definitions.
-    -->
+    <!-- Same Lumina as the selected Dalamud: matching assembly versions can still differ in sheet definitions. -->
     <ItemGroup>
         <Reference Include="Lumina">
             <HintPath>$(DalamudLibPath)/Lumina.dll</HintPath>

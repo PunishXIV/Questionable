@@ -24,7 +24,6 @@ where T : Enum
             var missing = Enum.GetValues(typeof(T)).Cast<T>().Where(v => !values.ContainsKey(v) && v.ToString() != "None").ToList();
             if (shard != null && typeof(T) == typeof(EAetheryteLocation))
             {
-                // Aetheryte locations are split across two converters; each only covers its own subset.
                 bool wantShard = shard.Value;
                 missing = missing
                     .Where(v => ((EAetheryteLocation)(object)v).IsAethernetShard() == wantShard)

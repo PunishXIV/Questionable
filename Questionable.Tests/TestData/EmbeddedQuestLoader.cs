@@ -6,7 +6,6 @@ using System.Reflection;
 
 namespace Questionable.Tests.TestData;
 
-// QUESTIONABLE_CHANGED_QUESTS limits validation to PR-changed paths; otherwise every embedded quest is used.
 public sealed class EmbeddedQuestLoader : IEnumerable<object[]>
 {
     internal const string ChangedQuestsEnvVar = "QUESTIONABLE_CHANGED_QUESTS";

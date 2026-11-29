@@ -172,7 +172,6 @@ internal static class RedeemRewardItems
                     return ETaskResult.TaskComplete;
                 }
 
-                // The game refuses item use while mounted, in combat, casting or between areas.
                 if (!IsReadyToUseItem())
                     return ETaskResult.StillRunning;
 

@@ -48,7 +48,6 @@ internal static class Craft
 
     internal sealed record Need(uint ItemId, int Count, int Owned, int Yield, (uint ItemId, int Amount)[] Ingredients);
 
-    // Null when a craft has no item or recipe; then every step runs as the path says.
     internal static List<Need>? Needs(IDataManager dataManager, IEnumerable<QuestStep> steps)
     {
         List<Need> crafts = [];

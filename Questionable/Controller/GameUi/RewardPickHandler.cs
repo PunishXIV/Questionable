@@ -176,7 +176,6 @@ internal sealed unsafe class RewardPickHandler : IDisposable
         return itemId == 0 ? 0 : (int)(Svc.Data.GetExcelSheet<Item>().GetRowOrDefault(itemId)?.LevelItem.RowId ?? 0);
     }
 
-    // Allagan tin, silver, gold and platinum pieces: items only worth their sale price.
     private HashSet<uint> AllaganPieces() => _allaganPieces ??= _dataManager.GetExcelSheet<Item>(ClientLanguage.English)
         .Where(x => x.Name.ExtractText() is var name && name.StartsWith("Allagan ", StringComparison.Ordinal) &&
                     name.EndsWith(" Piece", StringComparison.Ordinal))

@@ -270,7 +270,6 @@ internal sealed class CharacterRun : IDisposable
         : homeWorld ? EShareTrip.Inn
         : EShareTrip.HomeWorld;
 
-    // False while the shared settings still need a trip or are being applied.
     private bool TryApplyShare(Character target, DateTime now)
     {
         switch (ShareTrip(_configShare.OnHomeWorld, ConfigShare.InSanctuary, _shareTrips, _innTried))

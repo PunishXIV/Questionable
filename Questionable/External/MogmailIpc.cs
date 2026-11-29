@@ -25,7 +25,6 @@ internal sealed class MogmailIpc : Ipc, IDisposable
     public bool IsInstalled =>
         IsPluginLoaded(InternalName) && IpcInvoke.SafeFunc(() => _isAvailable(), fallback: false);
 
-    // A claim, read or pop run is in flight; Auto Pop after a claim counts too.
     public bool IsBusy => IpcInvoke.SafeFunc(() => _isBusy(), fallback: false);
 
     public bool IsMailboxOpen => IpcInvoke.SafeFunc(() => _isMailboxOpen(), fallback: false);

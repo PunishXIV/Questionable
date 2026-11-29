@@ -37,7 +37,6 @@ public enum EInteractionType
     SwitchClass,
     UnlockTaxiStand,
 
-    // Needs to be manually continued.
     Instruction,
 
     AcceptQuest,

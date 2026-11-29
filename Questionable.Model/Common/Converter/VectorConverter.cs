@@ -6,7 +6,7 @@ namespace Questionable.Model.Common.Converter;
 
 public sealed class VectorConverter : JsonConverter<Vector3>
 {
-    // Reads [x, y, z] and, for paths written before quest-v2, {"X": x, "Y": y, "Z": z}.
+    // Paths written before quest-v2 use {"X": x, "Y": y, "Z": z}.
     public override Vector3 Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         if (reader.TokenType == JsonTokenType.StartArray)

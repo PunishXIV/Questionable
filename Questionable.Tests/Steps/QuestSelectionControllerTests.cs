@@ -181,7 +181,7 @@ public sealed class QuestSelectionControllerTests
 
         Assert.Equal(EQuestSource.Journal, ChooseWaiting(Slots(started: started), priority).Source);
         _state.Complete.Add(started.Quest.Id);
-        _state.Accepted.Add(started.Quest.Id); // a completed repeatable picked up again
+        _state.Accepted.Add(started.Quest.Id);
         Assert.Equal(EQuestSource.Journal, ChooseWaiting(Slots(started: started), priority).Source);
         _state.Accepted.Remove(started.Quest.Id);
         Assert.Equal(EQuestSource.Priority, ChooseWaiting(Slots(started: started), priority).Source);
@@ -379,7 +379,7 @@ public sealed class QuestSelectionControllerTests
 
         Assert.Null(_selection.GetStopPoint(started, stopAfterCurrentQuest: true, _state));
         _state.Complete.Add(started.Quest.Id);
-        _state.Accepted.Add(started.Quest.Id); // a completed repeatable picked up again
+        _state.Accepted.Add(started.Quest.Id);
         Assert.Null(_selection.GetStopPoint(started, stopAfterCurrentQuest: true, _state));
         Assert.Null(_selection.GetStopPoint(null, stopAfterCurrentQuest: true, _state));
     }

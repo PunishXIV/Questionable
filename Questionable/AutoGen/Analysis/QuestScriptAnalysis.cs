@@ -84,7 +84,6 @@ internal sealed class QuestScriptAnalysis
             if (current is not { } activeSequence)
                 continue;
 
-            // The script lists an enemy straight after whatever interaction spawns it: "EOBJECT0 ENEMY0".
             if (QuestSymbols.IsEnemySymbol(symbol) && symbols.EnemyLevelRow(symbol) is > 0)
             {
                 HintFor(activeSequence).AddEnemy(lastActor, symbol);

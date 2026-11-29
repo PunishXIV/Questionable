@@ -25,7 +25,6 @@ internal sealed class WhatsNewWindow : LWindow
         IsOpen = configuration.IsPluginSetupComplete() && _entries.Count > 0;
     }
 
-    // /qst whatsnew: every entry, not only the unseen ones.
     internal void ShowAll()
     {
         _entries = WhatsNew.Entries;

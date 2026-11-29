@@ -22,6 +22,5 @@ public sealed class DialogueChoice
 
     public uint? DataId { get; set; }
 
-    // Used for In from the Cold.
     public string? SpecialCondition { get; set; }
 }

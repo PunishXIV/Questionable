@@ -75,7 +75,6 @@ internal sealed class QuestReporter
         _logger = logger;
         _pluginInterface = pluginInterface;
         _chatGui = chatGui;
-        // The plugin-scoped chat service drops this handler when the plugin unloads.
         _reportLink = chatGui?.AddChatLinkHandler(ReportLinkId, (_, _) => SendOffered());
     }
 

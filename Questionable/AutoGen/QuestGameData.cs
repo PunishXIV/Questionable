@@ -13,7 +13,6 @@ namespace Questionable.AutoGen;
 
 internal sealed class QuestGameData : IDisposable
 {
-    // Journal quest names can start with these icon characters.
     private const char QuestSyncIcon = (char)0xE0BE;
     private const char QuestRepeatableIcon = (char)0xE0BF;
 

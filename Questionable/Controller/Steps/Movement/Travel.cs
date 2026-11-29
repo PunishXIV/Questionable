@@ -139,7 +139,7 @@ internal static class Travel
                 bool inFlight = condition[ConditionFlag.InFlight];
                 if (_fly && !inFlight)
                 {
-                    // One jump doesn't always lift the mount off (2182, 2319); the old Questionable kept jumping.
+                    // One jump doesn't always lift the mount off (2182, 2319).
                     if (_jumps++ >= TakeOffTries)
                         throw new TaskException("vnavmesh found no path on the ground, and the quest mount can't fly here");
                     logger.LogInformation("Taking off on the quest mount (try {Try} of {Max})", _jumps, TakeOffTries);

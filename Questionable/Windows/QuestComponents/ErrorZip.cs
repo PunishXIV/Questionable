@@ -1,6 +1,5 @@
 namespace Questionable.Windows.QuestComponents;
 
-// Players often export hours after the error, when the log no longer covers it.
 [RegisterSingleton]
 internal sealed class ErrorZip : IDisposable
 {

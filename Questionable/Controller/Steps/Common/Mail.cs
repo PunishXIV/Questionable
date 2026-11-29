@@ -17,7 +17,6 @@ internal static class Mail
     private static uint? _countWhenEmpty;
     private static ulong? _countFor;
 
-    // Letters a claim already found empty don't need a trip until the count goes up.
     internal static bool HasMail()
     {
         if (CharacterRun.CurrentId != _countFor)

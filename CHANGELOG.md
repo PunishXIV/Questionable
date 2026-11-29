@@ -1,2 +1,1 @@
-- Change: Updated for the newest MappingTheRealm. Update MappingTheRealm too, or travel won't work -Kage
-- Change: Quest steps marked to be done on foot (talking to, fighting or using items near someone) are now walked to when they're less than 30 yalms away, instead of mounting up for a short hop -Kage
+- Change: 14 quests (among them Brave New World, Drowned Vestiges, Operation Ring Retrieval, the Ixal dailies and the housing unlocks) no longer walk old detours; MappingTheRealm picks the way -Kage

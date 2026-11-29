@@ -127,9 +127,9 @@ public sealed class ActionStepTests
     {
         var executor = CreateExecutor();
         executor.RecordAttempt(accepted, Request(), _confirmations.Version);
-        _confirmations.Observe(41, SpellActionType, 120, 999); // Same spell on another target.
-        _confirmations.Observe(42, SpellActionType, 135, 123); // Different spell on the requested target.
-        _confirmations.Observe(43, ItemActionType, 120, 123); // Different action type.
+        _confirmations.Observe(41, SpellActionType, 120, 999);
+        _confirmations.Observe(42, SpellActionType, 135, 123);
+        _confirmations.Observe(43, ItemActionType, 120, 123);
         Assert.Equal(ETaskResult.StillRunning, executor.Update());
 
         _confirmations.Observe(44, SpellActionType, 120, 123);

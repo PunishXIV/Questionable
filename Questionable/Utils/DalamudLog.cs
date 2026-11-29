@@ -8,7 +8,6 @@ internal static class DalamudLog
 {
     private static readonly Regex Header = new(@"^(\d{4}-\d{2}-\d{2} )?\d{2}:\d{2}:\d{2}\.\d{3}", RegexOptions.Compiled);
 
-    // Logged constantly and never what a report is about.
     private static readonly string[] Noise =
     [
         "[vnavmesh] Legacy mode is now",

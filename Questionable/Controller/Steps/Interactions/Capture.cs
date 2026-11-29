@@ -41,7 +41,6 @@ internal static class Capture
         ICondition condition,
         ILogger<Executor> logger) : TaskExecutor<Task>
     {
-        // The lower the HP, the better the capture chance.
         private const float WeakenedHp = 0.3f;
         private const float Reach = 3f;
         private const int MaxTries = 20;
@@ -227,7 +226,6 @@ internal static class Capture
             return ETaskResult.StillRunning;
         }
 
-        // Capture before the next hit could kill it: with a margin over the biggest drop seen on this target.
         internal static float CaptureAt(float weakened, float biggestHit) => Math.Max(weakened, biggestHit * 1.25f);
 
         internal static bool ShouldCapture(bool used, float hp, float threshold, byte targetLevel, short playerLevel) =>

@@ -125,7 +125,6 @@ internal sealed class BossModIpc : Ipc, IDisposable
         return _rebornInstalled;
     }
 
-    // With Boss Mod also loaded, Reborn is switched off while Questionable runs.
     public bool RebornWithoutBossMod() => IsRebornInstalled() && !IsLoaded();
 
     private PresetDefinition AddPreset(EPreset preset)
@@ -372,7 +371,6 @@ internal sealed class BossModIpc : Ipc, IDisposable
     }
 
     // Another plugin may switch the preset once per fight and gets switched back; a second switch is a real conflict.
-    // Names the plugin that took Boss Mod over (AutoDuty, RSR); the zips can't show it otherwise.
     private const string AiPreset = "VBM Multibox";
 
     internal static string PresetNames(IReadOnlyList<string> active) =>
