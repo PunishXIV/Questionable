@@ -13,22 +13,25 @@ internal static class Mail
     private const uint MoogleTalk = 720898;
     private static readonly BetweenQuests.Backoff Retry = new();
     private static HashSet<uint>? _moogleIds;
-    // The game's purchase-letter count can stay up with an empty mailbox.
-    private static uint? _countWhenEmpty;
-    private static ulong? _countFor;
+    internal static bool HasMail(Configuration configuration) =>
+        Waiting(MogmailIpc.RewardLetters, CharacterRun.CurrentId, configuration.Characters.EmptyMailCount);
 
-    internal static bool HasMail()
+    // The game's purchase-letter count can stay up with an empty mailbox; saved so list runs don't send every alt to the moogle.
+    internal static bool Waiting(uint? letters, ulong? characterId, Dictionary<ulong, uint> emptyCounts)
     {
-        if (CharacterRun.CurrentId != _countFor)
+        if (characterId is not { } id || !emptyCounts.TryGetValue(id, out uint empty))
+            return letters is > 0;
+        if (letters is not { } count)
+            return false;
+        if (count > empty)
         {
-            _countFor = CharacterRun.CurrentId;
-            _countWhenEmpty = null;
+            emptyCounts.Remove(id);
+            return true;
         }
 
-        if (MogmailIpc.RewardLetters is { } letters && letters < _countWhenEmpty)
-            _countWhenEmpty = letters;
-
-        return MogmailIpc.RewardLetters is > 0 && !(MogmailIpc.RewardLetters <= _countWhenEmpty);
+        if (count < empty)
+            emptyCounts[id] = count;
+        return false;
     }
 
     internal static bool Active { get; private set; }
@@ -79,7 +82,7 @@ internal static class Mail
 
         public IEnumerable<ITask> CreateAllTasks(Quest quest, QuestSequence sequence, QuestStep step)
         {
-            if (!configuration.General.ClaimMail || Retry.Waiting || !HasMail() ||
+            if (!configuration.General.ClaimMail || Retry.Waiting || !HasMail(configuration) ||
                 !BetweenQuests.CanDetour(quest, step, questFunctions, condition, gameFunctions, priorityManager) || !mogmail.IsInstalled)
                 return [];
 
@@ -111,6 +114,8 @@ internal static class Mail
 
     internal sealed class TakeExecutor(
         MogmailIpc mogmail,
+        Configuration configuration,
+        IDalamudPluginInterface pluginInterface,
         GameFunctions gameFunctions,
         ICondition condition,
         IChatGui chatGui,
@@ -200,9 +205,14 @@ internal static class Mail
 
             Finish();
             logger.LogInformation("{Count} reward letters left after claiming", MogmailIpc.RewardLetters);
-            if (_foundNothing && MogmailIpc.RewardLetters is > 0)
+            if (_foundNothing && MogmailIpc.RewardLetters is { } left and > 0)
             {
-                _countWhenEmpty = MogmailIpc.RewardLetters;
+                if (CharacterRun.CurrentId is { } id)
+                {
+                    configuration.Characters.EmptyMailCount[id] = left;
+                    pluginInterface.SavePluginConfig(configuration);
+                }
+
                 logger.LogInformation("Mailbox had nothing to claim; ignoring the count until it goes up");
             }
             else if (MogmailIpc.RewardLetters is > 0)

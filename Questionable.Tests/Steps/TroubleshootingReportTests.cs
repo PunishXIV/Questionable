@@ -156,7 +156,7 @@ public sealed class TroubleshootingReportTests
     public void HelperPlugin_KeepsOnlyLatestEntries()
     {
         IEnumerable<string> log = Enumerable.Range(0, DalamudLog.HelperEntries + 5)
-            .Select(i => $"2026-11-29 18:00:00.000 +01:00 [INF] [Artisan] craft {i}")
+            .Select(i => string.Create(CultureInfo.InvariantCulture, $"2026-11-29 18:00:00.000 +01:00 [INF] [Artisan] craft {i}"))
             .Prepend("2026-11-29 17:59:59.000 +01:00 [INF] [Questionable] step")
             .Append("2026-11-29 18:00:01.000 +01:00 [INF] [Stylist] glamour")
             .Append("2026-11-29 18:00:02.000 +01:00 [VRB] [Artisan] Found ItemInfo on (hidden)");
@@ -166,7 +166,7 @@ public sealed class TroubleshootingReportTests
         Assert.Equal(DalamudLog.HelperEntries + 1, kept.Count);
         Assert.EndsWith("[Questionable] step", kept[0], StringComparison.Ordinal);
         Assert.EndsWith("craft 5", kept[1], StringComparison.Ordinal);
-        Assert.EndsWith($"craft {DalamudLog.HelperEntries + 4}", kept[^1], StringComparison.Ordinal);
+        Assert.EndsWith(string.Create(CultureInfo.InvariantCulture, $"craft {DalamudLog.HelperEntries + 4}"), kept[^1], StringComparison.Ordinal);
     }
 
     [Fact]

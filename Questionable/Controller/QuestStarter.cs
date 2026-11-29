@@ -150,7 +150,7 @@ internal sealed class QuestStarter(
             return;
         }
 
-        if (!Mail.HasMail())
+        if (!Mail.HasMail(configuration))
         {
             chatGui.Print(_L("No mail waiting."), CommandHandler.MessageTag, CommandHandler.TagColor);
             return;

@@ -1,10 +1,25 @@
 using Newtonsoft.Json.Linq;
+using Questionable.Controller.Steps.Common;
 using Xunit;
 
 namespace Questionable.Tests.Steps;
 
 public sealed class MailTests
 {
+    [Fact]
+    public void EmptyMailbox_SkipsUntilCountRises()
+    {
+        Dictionary<ulong, uint> empty = new() { [1] = 3 };
+
+        Assert.False(Mail.Waiting(3, 1, empty));
+        Assert.True(Mail.Waiting(3, 2, empty));
+        Assert.False(Mail.Waiting(2, 1, empty));
+        Assert.Equal(2u, empty[1]);
+        Assert.True(Mail.Waiting(4, 1, empty));
+        Assert.False(empty.ContainsKey(1));
+        Assert.False(Mail.Waiting(0, null, empty));
+    }
+
     [Fact]
     public void TurnOnClaimMail_BaseAndProfiles()
     {
