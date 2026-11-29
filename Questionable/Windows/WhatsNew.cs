@@ -47,7 +47,7 @@ internal static class WhatsNew
                 x => x.General.RepairGear, (x, value) => x.General.RepairGear = value)),
         new(Added,
             () => _L("The Hall of the Novice is run for you"),
-            () => _L("Between quests, Questionable runs the Hall of the Novice through AutoDuty for the Neophyte's Ring once its exercises are unlocked."),
+            () => _L("Before a main story quest, Questionable runs the Hall of the Novice through AutoDuty for the Neophyte's Ring once its exercises are unlocked."),
             new(() => _L("Run the Hall of the Novice for the Neophyte's Ring"),
                 x => x.General.RunNoviceHall, (x, value) => x.General.RunNoviceHall = value)),
         new(Added,

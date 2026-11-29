@@ -2,3 +2,6 @@
 - Bug fix: Stopping Questionable while it opens coffers or gifts no longer makes it skip the rest of that stack next time -Kage
 - Bug fix: After opening coffers, cards or other items, Questionable waits until the game is ready again before travelling, so the teleport no longer gets stuck right after a redeem -Kage
 - Bug fix: Turning on Boss Mod's AI (/vbm ai on) during a Questionable fight no longer stops questing straight away; Questionable switches it off again once, and otherwise says that the AI is the cause -Kage
+- Bug fix: A quest your character has no job for (like Gone to Pieces without a crafter or gatherer) now stops with a clear message instead of an error that asks you to report it -Kage
+- Change: The Hall of the Novice now only runs right before a main story quest, not in the middle of priority lists or side quests, and if it fails it isn't retried until the next session -Kage
+- Bug fix: A Warrior's Welcome (and the Azim Steppe aether currents) no longer stop at the aether current on the ledge; Questionable now drops onto the ledge and back off -Kage

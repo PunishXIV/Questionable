@@ -4340,7 +4340,7 @@
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Interactions/Interact.cs -->
     <Key>_JobGearsetError</Key>
-    <Value lang="en">QST tried to find a gear set for a job like {0} to continue {1}, but no matching gear set was found. Updating the current gear set in the Character window, or equipping a missing soul crystal, may fix it. Please report this error on Discord.</Value>
+    <Value lang="en">{1} needs a job like {0}, and this character has no gear set for one. Unlock that job and save a gear set for it in the Character window (or equip a missing soul crystal), then restart Questionable.</Value>
     <Value lang="zh-cn">QST 试图寻找适合 {0} 的装备套装以继续执行 {1}，但未找到匹配的套装。可尝试在角色面板中手动更新当前套装，或装备缺失的职业水晶来解决此问题。请在 Discord 中报告此错误。</Value>
     <Value lang="zh-tw">QST 試圖尋找適合 {0} 的裝備套裝以繼續執行 {1}，但未找到符合的套裝。可嘗試在角色面板中手動更新目前套裝，或裝備缺失的職業水晶來解決此問題。請在 Discord 中報告此錯誤。</Value>
   </Entry>
@@ -5304,19 +5304,13 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Common/NoviceHall.cs -->
-    <Key>Couldn't finish the Hall of the Novice exercises: {0}. Carrying on; trying again later.</Key>
-    <Value lang="en">Couldn't finish the Hall of the Novice exercises: {0}. Carrying on; trying again later.</Value>
-    <Value lang="ja-jp">初心者の館の訓練を完了できませんでした：{0}。続行し、30分後に再試行します。</Value>
-    <Value lang="zh-cn">无法完成新手学堂训练：{0}。继续运行，30 分钟后重试。</Value>
-    <Value lang="zh-tw">無法完成新手學堂訓練：{0}。繼續執行，30 分鐘後重試。</Value>
+    <Key>Couldn't finish the Hall of the Novice exercises: {0}. Carrying on; it won't be tried again this session.</Key>
+    <Value lang="en">Couldn't finish the Hall of the Novice exercises: {0}. Carrying on; it won't be tried again this session.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Common/NoviceHall.cs -->
-    <Key>The Hall of the Novice exercises ended without the Neophyte's Ring. Carrying on; trying again later.</Key>
-    <Value lang="en">The Hall of the Novice exercises ended without the Neophyte's Ring. Carrying on; trying again later.</Value>
-    <Value lang="ja-jp">初心者の館の訓練終了後もビギナーリングを入手できませんでした。続行し、30分後に再試行します。</Value>
-    <Value lang="zh-cn">新手学堂训练结束后未获得新手指环。继续运行，30 分钟后重试。</Value>
-    <Value lang="zh-tw">新手學堂訓練結束後未獲得新手指環。繼續執行，30 分鐘後重試。</Value>
+    <Key>The Hall of the Novice exercises ended without the Neophyte's Ring. Carrying on; it won't be tried again this session.</Key>
+    <Value lang="en">The Hall of the Novice exercises ended without the Neophyte's Ring. Carrying on; it won't be tried again this session.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Interactions/Duty.cs -->
@@ -6282,11 +6276,8 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
-    <Key>Between quests, at class level 49-59 without the Neophyte's Ring, AutoDuty runs the three new Hall of the Novice exercises. The ring gives 30% more EXP up to level 60. Needs AutoDuty with duties on.</Key>
-    <Value lang="en">Between quests, at class level 49-59 without the Neophyte's Ring, AutoDuty runs the three new Hall of the Novice exercises. The ring gives 30% more EXP up to level 60. Needs AutoDuty with duties on.</Value>
-    <Value lang="ja-jp">クエストの合間に、レベル49～59でネオファイトリング未所持なら、AutoDutyが初心者の館の新訓練3つを実行します。リングはレベル60まで経験値が30%増加します。AutoDutyとコンテンツ実行の有効化が必要です。</Value>
-    <Value lang="zh-cn">任务之间，职业等级49至59且未持有新手戒指时，AutoDuty 会完成初心者学堂的三项新训练。戒指在60级及以下增加30%经验。需要启用 AutoDuty 和副本功能。</Value>
-    <Value lang="zh-tw">任務之間，職業等級49至59且未持有新手戒指時，AutoDuty 會完成初心者學堂的三項新訓練。戒指在60級及以下增加30%經驗。需要啟用 AutoDuty 和副本功能。</Value>
+    <Key>Before a main story quest, at class level 49-59 without the Neophyte's Ring, AutoDuty runs the three new Hall of the Novice exercises. The ring gives 30% more EXP up to level 60. Needs AutoDuty with duties on.</Key>
+    <Value lang="en">Before a main story quest, at class level 49-59 without the Neophyte's Ring, AutoDuty runs the three new Hall of the Novice exercises. The ring gives 30% more EXP up to level 60. Needs AutoDuty with duties on.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
@@ -9479,8 +9470,8 @@ Right click: Copy without .json</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/WhatsNew.cs -->
-    <Key>Between quests, Questionable runs the Hall of the Novice through AutoDuty for the Neophyte's Ring once its exercises are unlocked.</Key>
-    <Value lang="en">Between quests, Questionable runs the Hall of the Novice through AutoDuty for the Neophyte's Ring once its exercises are unlocked.</Value>
+    <Key>Before a main story quest, Questionable runs the Hall of the Novice through AutoDuty for the Neophyte's Ring once its exercises are unlocked.</Key>
+    <Value lang="en">Before a main story quest, Questionable runs the Hall of the Novice through AutoDuty for the Neophyte's Ring once its exercises are unlocked.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/WhatsNew.cs -->

@@ -390,7 +390,7 @@ internal sealed class GeneralConfigComponent : ConfigComponent
             }
 
             ImGuiComponents.HelpMarker(
-                _L("Between quests, at class level 49-59 without the Neophyte's Ring, AutoDuty runs the three new Hall of the Novice exercises. The ring gives 30% more EXP up to level 60. Needs AutoDuty with duties on."));
+                _L("Before a main story quest, at class level 49-59 without the Neophyte's Ring, AutoDuty runs the three new Hall of the Novice exercises. The ring gives 30% more EXP up to level 60. Needs AutoDuty with duties on."));
         }
     }
 

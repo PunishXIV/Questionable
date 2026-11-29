@@ -426,7 +426,7 @@ internal static class Interact
                     logger.LogInformation("{QuestId} acceptableJobs: {AcceptableJobs}", Task.Quest.Id, acceptableJobsText);
                 }
                 if (acceptableJobs.Count == 0)
-                    throw new InvalidOperationException(_LF("_JobGearsetError", Task.Quest.Info.ClassJobs[0].ToFriendlyString(), Task.Quest.Info.Name));
+                    throw new NeedsPlayerException(_LF("_JobGearsetError", Task.Quest.Info.ClassJobs[0].ToFriendlyString(), Task.Quest.Info.Name));
 
                 // The game won't offer the quest on a class below its level.
                 List<Job> levelledJobs = [.. acceptableJobs.Where(x => gameState.GetClassJobLevel(x) >= Task.Quest.Info.Level)];
@@ -456,7 +456,7 @@ internal static class Interact
                     }
 
                     if (!classJobUtils.SwitchJob(candidate) && !_reportedWrongJob)
-                        throw new InvalidOperationException(_LF("_JobGearsetError", candidate.ToFriendlyString(), Task.Quest.Info.Name));
+                        throw new NeedsPlayerException(_LF("_JobGearsetError", candidate.ToFriendlyString(), Task.Quest.Info.Name));
                     logger.LogInformation("Switched from {OldJob} to {NewJob}", playerJob, candidate);
 
                     _continueAt = DateTime.Now.AddSeconds(0.2);

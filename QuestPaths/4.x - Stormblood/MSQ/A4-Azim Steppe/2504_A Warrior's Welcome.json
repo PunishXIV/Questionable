@@ -66,10 +66,40 @@
       "TerritoryId": 622,
       "Steps": [
         {
+          "Position": [224.47546, 101.27405, -542.4735],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [231.98291, 93.36987, -515.8008]
+          },
+          "Comment": "The current's ledge is a separate navmesh piece; drop onto it",
+          "SkipConditions": {
+            "StepIf": {
+              "AetherCurrentUnlocked": 2818210
+            }
+          }
+        },
+        {
           "DataId": 2008017,
           "Position": [231.98291, 93.36987, -515.8008],
           "InteractionType": "AttuneAetherCurrent",
           "AetherCurrentId": 2818210
+        },
+        {
+          "Position": [231.98291, 93.36987, -515.8008],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [235.19914, 62.795677, -495.62]
+          },
+          "Comment": "Drop off the current's ledge",
+          "SkipConditions": {
+            "StepIf": {
+              "NotNearPosition": {
+                "Position": [231.98291, 93.36987, -515.8008],
+                "TerritoryId": 622,
+                "MaximumDistance": 10
+              }
+            }
+          }
         },
         {
           "DataId": 1020547,
