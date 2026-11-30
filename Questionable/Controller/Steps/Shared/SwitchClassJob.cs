@@ -71,7 +71,10 @@ internal static class SwitchClassJob
     {
         // "Unable to change classes." and "Unable to equip “<gear set>.”", each with "Insufficient Armoury Chest space."
         private static readonly uint[] ArmoryFullMessages = [722, 759];
+        // "Unable to equip “<gear set>.” One or more items missing."
+        private const uint ItemsMissingMessage = 760;
         private bool _armoryFull;
+        private bool _itemsMissing;
 
         protected override unsafe bool StartInternal()
         {
@@ -88,6 +91,8 @@ internal static class SwitchClassJob
                 return ETaskResult.TaskComplete;
             if (_armoryFull)
                 throw new NeedsPlayerException($"The Armoury Chest is full, so the game won't switch to {Task.ClassJob}. Make room in it, then restart Questionable.");
+            if (_itemsMissing)
+                throw new NeedsPlayerException($"The {Task.ClassJob} gearset is missing items, so the game won't switch to it. Update the gearset, then restart Questionable.");
             // A shop or event still closing isn't a failed switch.
             if (!ClassJobUtils.CanSwitchJob)
             {
@@ -106,6 +111,8 @@ internal static class SwitchClassJob
         {
             _armoryFull |= ArmoryFullMessages.Any(id =>
                 GameFunctions.GameStringEquals(message.TextValue, dataManager.GetString<LogMessage>(id, x => x.Text)));
+            _itemsMissing |= GameFunctions.GameStringEquals(message.TextValue,
+                dataManager.GetString<LogMessage>(ItemsMissingMessage, x => x.Text));
             return false;
         }
 

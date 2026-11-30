@@ -222,7 +222,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
 
         // Reborn answers Boss Mod's IPC names too, and its replies fail the setting reads (AIConfig.Enabled).
         if (IsRebornInstalled())
-            throw new TaskException("Boss Mod Reborn is loaded and answers Boss Mod's calls. Disable Boss Mod Reborn and use Boss Mod.");
+            throw new NeedsPlayerException("Boss Mod Reborn is loaded and answers Boss Mod's calls. Disable Boss Mod Reborn and use Boss Mod.");
         if (!ProviderAvailable())
             throw new TaskException("BossMod is unavailable.");
 
