@@ -118,7 +118,10 @@ internal static class Fish
                 if (TimeProvider.System.GetElapsedTime(_completedAt.Value) < TimeSpan.FromSeconds(2))
                     return ETaskResult.StillRunning;
                 string message = _state.Message;
+                bool stoppedElsewhere = !_state.StopRequested && FeeshIpc.ParseState(message) == EFeeshJobState.Stopped;
                 Release();
+                if (stoppedElsewhere)
+                    throw new NeedsPlayerException($"Feesh was stopped outside Questionable: {message}");
                 throw new TaskException($"Feesh stopped before the fishing objective was met: {message}");
             }
 

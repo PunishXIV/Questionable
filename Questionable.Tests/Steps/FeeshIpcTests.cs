@@ -15,6 +15,7 @@ public sealed class FeeshIpcTests
     [InlineData("partial Merlthor Goby 1/3: no bait", EFeeshJobState.Partial)]
     [InlineData("failed Merlthor Goby 0/3: no fishing hole", EFeeshJobState.Failed)]
     [InlineData("stopped Merlthor Goby 2/3", EFeeshJobState.Stopped)]
+    [InlineData("stopped Harutsuge Sprag 0/3: stopped by hand", EFeeshJobState.Stopped)]
     [InlineData("something new", EFeeshJobState.Unrecognized)]
     internal void Status_ParsesWahToolsLines(string? text, EFeeshJobState expected) =>
         Assert.Equal(expected, FeeshIpc.ParseState(text));

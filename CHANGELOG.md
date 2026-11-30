@@ -1,4 +1,1 @@
-- Change: Society quest mounts and carry quests travel with MappingTheRealm again, which now skips teleports, the aethernet and chocobo porters for those trips (needs MappingTheRealm with API 6) -Kage
-- Change: Trips to Vesper Bay and the Waking Sands use a Vesper Bay aetheryte ticket first when you have one -Kage
-- Bug fix: A gearset with missing items now stops Questionable with a message asking you to update it, instead of failing the job switch -Kage
-- Change: When Boss Mod Reborn is loaded, the stop at a fight or quest battle no longer sends an error report; Questionable still asks you to use Boss Mod there -Kage
+- Change: When Feesh is stopped by you or another plugin mid-quest, Questionable stops with a message instead of sending an error report -Kage
