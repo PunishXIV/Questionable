@@ -10300,4 +10300,19 @@ Right click: Copy without .json</Value>
     <Key>Expand menu</Key>
     <Value lang="en">Expand menu</Value>
   </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/Common/Ui/QstWidgets.cs -->
+    <Key>Search settings</Key>
+    <Value lang="en">Search settings</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/Common/Ui/QstWidgets.cs -->
+    <Key>Widen the window to search settings</Key>
+    <Value lang="en">Widen the window to search settings</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/Common/Ui/QstWidgets.cs -->
+    <Key>No settings found</Key>
+    <Value lang="en">No settings found</Value>
+  </Entry>
 </I18N>

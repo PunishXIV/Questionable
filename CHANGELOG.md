@@ -1,9 +1,1 @@
-- Change: When Feesh is stopped by you or another plugin mid-quest, Questionable stops with a message instead of sending an error report -Kage
-- Change: Steps set to not mount now also get you off your mount when you arrive -Kage
-- Feature: The path editor shows emote, action and item fields wherever a step can use them (fights, hand-ins), shows the item's name next to its id, and can fill in the id of the item you last hovered -Kage
-- Feature: The path editor can reload a quest from disk, and keeps your selected step when you save or reload -Kage
-- Change: The Expert settings page is sorted into Gameplay, Path writing, Testing and Debug readouts sections -Kage
-- Feature: The path editor's zone, next quest, item and emote fields are searchable dropdowns with in-game names -Kage
-- Change: Questionable's windows use the Puni.sh colours -Kage
-- Change: Settings and Journal have a new side menu that you can collapse -Kage
-- Change: About moved from the bottom of Expert to its own page in Settings -Kage
+- Feature: The settings window has a search box. It finds settings by name or help text, lists only the pages that have them and highlights the matching sections. -Kage

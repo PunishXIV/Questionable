@@ -16,6 +16,10 @@ internal sealed class ConfigWindow
     private readonly NotificationConfigComponent _notificationConfigComponent;
     private readonly GameIcons _gameIcons;
     private readonly QstWidgets.MenuPage[] _pages;
+    private readonly QstWidgets.MenuSearch _search = new();
+    private readonly List<(string Page, string? Card, string Text)> _index = [];
+    private Dictionary<string, (int Hits, HashSet<string> Cards)>? _matches;
+    private string _matchedFor = string.Empty;
 
     public ConfigWindow(
     IDalamudPluginInterface pluginInterface,
@@ -75,16 +79,28 @@ internal sealed class ConfigWindow
     public void SaveWindowConfig() => _pluginInterface.SavePluginConfig(_configuration);
 
     // the profiles tab may have switched profiles for editing; go back to the one this character uses
-    public override void OnClose() => _profileController.ActivateCharacterProfile();
+    public override void OnClose()
+    {
+        _profileController.ActivateCharacterProfile();
+        _search.Text = string.Empty;
+    }
 
     public override void DrawContent()
     {
         string page = WindowConfig.Page;
+        if (UpdateSearch() && _matches is { Count: > 0 })
+        {
+            if (!_matches.ContainsKey(page))
+                page = _pages.First(x => _matches.ContainsKey(x.Id)).Id;
+            QstWidgets.ScrollToMark = true;
+        }
+
         bool collapsed = WindowConfig.MenuCollapsed;
         using QstWidgets.PageScope content =
-            QstWidgets.SideMenu("QuestionableConfig", _pages, ref page, ref collapsed, _gameIcons.PluginIcon());
+            QstWidgets.SideMenu("QuestionableConfig", _pages, ref page, ref collapsed, _gameIcons.PluginIcon(), _search);
         if (page != WindowConfig.Page || collapsed != WindowConfig.MenuCollapsed)
         {
+            QstWidgets.ScrollToMark |= page != WindowConfig.Page && _matches != null;
             WindowConfig.Page = page;
             WindowConfig.MenuCollapsed = collapsed;
             SaveWindowConfig();
@@ -101,6 +117,91 @@ internal sealed class ConfigWindow
                 ImGui.TextDisabled(_L("Editing the default settings."));
         }
 
+        QstWidgets.MarkedCards = _matches?.GetValueOrDefault(page).Cards;
+        try
+        {
+            DrawPage(page);
+        }
+        finally
+        {
+            QstWidgets.MarkedCards = null;
+            QstWidgets.ScrollToMark = false;
+        }
+    }
+
+    private bool UpdateSearch()
+    {
+        string query = _search.Text.Trim();
+        if (query.Length < 2)
+        {
+            _matches = null;
+            _search.Hits = null;
+            _matchedFor = string.Empty;
+            return false;
+        }
+
+        if (_matches == null)
+            BuildIndex();
+        if (_matches != null && query == _matchedFor)
+            return false;
+
+        _matches = Match(_index, query);
+        _search.Hits = _matches.ToDictionary(x => x.Key, x => x.Value.Hits, StringComparer.Ordinal);
+        _matchedFor = query;
+        return true;
+    }
+
+    private void BuildIndex()
+    {
+        _index.Clear();
+        Vector2 cursor = ImGui.GetCursorPos();
+        // At alpha 0 ImGui skips the child's items, so nothing would be recorded.
+        using (ImRaii.PushStyle(ImGuiStyleVar.Alpha, 0.001f))
+        using (ImRaii.ChildDisposable child = ImRaii.Child("SearchIndex", new Vector2(ImGui.GetContentRegionAvail().X, 1), false,
+                   ImGuiWindowFlags.NoInputs | ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoNav))
+        {
+            if (child)
+            {
+                foreach (QstWidgets.MenuPage page in _pages.Where(x => x.Id != "About"))
+                {
+                    string? card = null;
+                    int start = _index.Count;
+                    _index.Add((page.Id, null, page.Label));
+                    LocalizeShortcut.Recorder = text => _index.Add((page.Id, card, text));
+                    QstWidgets.CardStarted = title =>
+                    {
+                        // The title went through _L just before the card started, so it was filed under the previous card.
+                        if (_index.Count > start && _index[^1].Text == title)
+                            _index[^1] = (page.Id, title, title);
+                        card = title;
+                    };
+                    try
+                    {
+                        DrawPage(page.Id);
+                    }
+                    finally
+                    {
+                        LocalizeShortcut.Recorder = null;
+                        QstWidgets.CardStarted = null;
+                    }
+                }
+            }
+        }
+
+        ImGui.SetCursorPos(cursor);
+    }
+
+    internal static Dictionary<string, (int Hits, HashSet<string> Cards)> Match(
+        IEnumerable<(string Page, string? Card, string Text)> index, string query) =>
+        index.Where(x => x.Text.Contains(query, StringComparison.CurrentCultureIgnoreCase))
+            .GroupBy(x => x.Page)
+            .ToDictionary(x => x.Key,
+                x => (x.Select(y => y.Text).Distinct(StringComparer.Ordinal).Count(),
+                    x.Select(y => y.Card).OfType<string>().ToHashSet(StringComparer.Ordinal)),
+                StringComparer.Ordinal);
+
+    private void DrawPage(string page)
+    {
         switch (page)
         {
             case "General": _generalConfigComponent.DrawGeneral(); break;

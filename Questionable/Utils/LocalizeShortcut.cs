@@ -8,6 +8,7 @@ internal static class LocalizeShortcut
     private static bool _debug;
     private static IDataManager _dataManager = null!;
     private static IClientState _clientState = null!;
+    internal static Action<string>? Recorder;
 
     internal static void Initialize(Configuration configuration, IDataManager dataManager, IClientState clientState)
     {
@@ -19,6 +20,7 @@ internal static class LocalizeShortcut
     internal static string _L(I18N.DotNet.PlainString input)
     {
         var output = I18N.DotNet.GlobalLocalizer.Localize(input);
+        Recorder?.Invoke(output);
         if (_debug)
             return $"{{{output}}}";
         return output;
@@ -27,6 +29,7 @@ internal static class LocalizeShortcut
     internal static string _LF(string input, params object[] args)
     {
         var output = I18N.DotNet.GlobalLocalizer.LocalizeFormat(input, args);
+        Recorder?.Invoke(output);
         if (_debug)
             return $"{{{output}}}";
         return output;

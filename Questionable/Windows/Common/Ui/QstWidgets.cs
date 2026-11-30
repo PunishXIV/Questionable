@@ -152,17 +152,36 @@ internal static class QstWidgets
 
     public static CardScope Card(Vector4? borderColor = null) => new(borderColor);
 
+    internal static Action<string>? CardStarted;
+    internal static IReadOnlySet<string>? MarkedCards;
+    internal static bool ScrollToMark;
+
     public static CardScope TitledCard(string title)
     {
+        CardStarted?.Invoke(title);
+        bool marked = MarkedCards?.Contains(title) == true;
         ImGui.Spacing();
-        ImGui.TextColored(QstTheme.TextMuted, title.ToUpper(CultureInfo.CurrentUICulture));
-        return new(null);
+        if (marked && ScrollToMark)
+        {
+            ImGui.SetScrollHereY(0f);
+            ScrollToMark = false;
+        }
+
+        ImGui.TextColored(marked ? QstTheme.Accent : QstTheme.TextMuted, title.ToUpper(CultureInfo.CurrentUICulture));
+        return new(marked ? QstTheme.Accent : null);
     }
 
     internal sealed record MenuPage(string Group, string Id, string Label, FontAwesomeIcon Icon);
 
+    internal sealed class MenuSearch
+    {
+        public string Text = string.Empty;
+        public IReadOnlyDictionary<string, int>? Hits;
+        public bool Focus;
+    }
+
     public static PageScope SideMenu(string id, IReadOnlyList<MenuPage> pages, ref string selected, ref bool collapsed,
-        IDalamudTextureWrap? logo)
+        IDalamudTextureWrap? logo, MenuSearch? search = null)
     {
         float scale = ImGuiHelpers.GlobalScale;
         string current = selected;
@@ -180,14 +199,42 @@ internal static class QstWidgets
             if (menu)
             {
                 MenuTitle(logo, iconsOnly, rowHeight);
+                if (search != null && iconsOnly)
+                {
+                    if (MenuRow("SearchMenu", FontAwesomeIcon.Search,
+                            narrow ? _L("Widen the window to search settings") : _L("Search settings"), false, true, rowHeight) && !narrow)
+                    {
+                        collapsed = false;
+                        search.Focus = true;
+                    }
+                }
+                else if (search != null)
+                {
+                    ImGui.SetNextItemWidth(-1);
+                    if (search.Focus)
+                    {
+                        ImGui.SetKeyboardFocusHere();
+                        search.Focus = false;
+                    }
+
+                    ImGui.InputTextWithHint($"##{id}Search", _L("Search settings"), ref search.Text, 100);
+                }
+
+                IReadOnlyDictionary<string, int>? hits = iconsOnly ? null : search?.Hits;
                 float listHeight = ImGui.GetContentRegionAvail().Y - (narrow ? 0 : rowHeight + ImGui.GetStyle().ItemSpacing.Y);
                 using (ImRaii.ChildDisposable list = ImRaii.Child($"{id}MenuList", new Vector2(0, listHeight), border: false))
                 {
                     if (list)
                     {
+                        if (hits is { Count: 0 })
+                            ImGui.TextColored(QstTheme.TextFaint, _L("No settings found"));
+
                         string? group = null;
                         foreach (MenuPage page in pages)
                         {
+                            if (hits != null && !hits.ContainsKey(page.Id))
+                                continue;
+
                             if (page.Group != group)
                             {
                                 group = page.Group;
@@ -202,7 +249,8 @@ internal static class QstWidgets
                                 }
                             }
 
-                            if (MenuRow(page.Id, page.Icon, page.Label, page.Id == selected, iconsOnly, rowHeight))
+                            string? badge = hits?[page.Id].ToString(CultureInfo.CurrentCulture);
+                            if (MenuRow(page.Id, page.Icon, page.Label, page.Id == selected, iconsOnly, rowHeight, badge))
                                 selected = page.Id;
                             ImGui.Dummy(new Vector2(0, 2f * scale));
                         }
@@ -269,7 +317,8 @@ internal static class QstWidgets
         ImGui.Dummy(new Vector2(ImGui.GetContentRegionAvail().X, height));
     }
 
-    private static bool MenuRow(string id, FontAwesomeIcon icon, string label, bool active, bool iconsOnly, float height)
+    private static bool MenuRow(string id, FontAwesomeIcon icon, string label, bool active, bool iconsOnly, float height,
+        string? badge = null)
     {
         float scale = ImGuiHelpers.GlobalScale;
         Vector2 pos = ImGui.GetCursorScreenPos();
@@ -306,6 +355,12 @@ internal static class QstWidgets
             Vector2 textSize = ImGui.CalcTextSize(label);
             drawList.AddText(new Vector2(pos.X + height + 2f * scale, pos.Y + (height - textSize.Y) / 2f),
                 QstTheme.ToU32(active || hovered ? QstTheme.Text : QstTheme.TextMuted), label);
+            if (badge != null)
+            {
+                Vector2 badgeSize = ImGui.CalcTextSize(badge);
+                drawList.AddText(new Vector2(pos.X + size.X - badgeSize.X - 10f * scale, pos.Y + (height - badgeSize.Y) / 2f),
+                    QstTheme.ToU32(QstTheme.TextFaint), badge);
+            }
         }
 
         return clicked;
