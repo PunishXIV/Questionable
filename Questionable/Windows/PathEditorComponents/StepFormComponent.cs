@@ -14,6 +14,8 @@ internal sealed class StepFormComponent(
     ITargetManager targetManager,
     IObjectTable objectTable,
     IClientState clientState,
+    IGameGui gameGui,
+    QuestData questData,
     ILogger<StepFormComponent> logger)
 {
     private static readonly EInteractionType[] InteractionTypes = Enum.GetValues<EInteractionType>();
@@ -27,8 +29,7 @@ internal sealed class StepFormComponent(
         [null, .. Enum.GetValues<EEnemySpawnType>().Where(x => x != EEnemySpawnType.None).Select(x => (EEnemySpawnType?)x)];
     private static readonly EAction[] Actions = Enum.GetValues<EAction>();
     private static readonly string[] ActionLabels = [.. Actions.Select(x => x.ToString())];
-    private static readonly EEmote[] Emotes = [.. Enum.GetValues<EEmote>().Where(x => x != EEmote.None)];
-    private static readonly string[] EmoteLabels = [.. Emotes.Select(x => x.ToString())];
+    private static readonly EEmote[] Emotes = Enum.GetValues<EEmote>();
     private static readonly EQuestWorkMode[] Modes = Enum.GetValues<EQuestWorkMode>();
     private static readonly string[] ModeLabels = [.. Modes.Select(x => x.ToString())];
     private static readonly EDialogChoiceType[] ChoiceTypes = [EDialogChoiceType.YesNo, EDialogChoiceType.List];
@@ -37,6 +38,14 @@ internal sealed class StepFormComponent(
     private string _interactionTypeSearch = string.Empty;
     private string _actionSearch = string.Empty;
     private string _emoteSearch = string.Empty;
+    private string _zoneSearch = string.Empty;
+    private string _questSearch = string.Empty;
+    private string _itemSearch = string.Empty;
+    private readonly Lazy<string[]> _emoteLabels = new(() => EmoteLabels(dataManager));
+    private readonly Lazy<(uint[] Ids, string[] Labels)> _zones = new(() => ZoneList(territoryData));
+    private readonly Lazy<(ElementId?[] Ids, string[] Labels)> _quests = new(() => QuestList(questData));
+    private readonly Lazy<(uint[] Ids, string[] Labels)> _items = new(() => ItemList(dataManager));
+    private uint _hoveredItem;
     // Typed text that doesn't parse yet (a trailing comma, half an id) would be lost if redrawn from the step.
     private readonly Dictionary<string, string> _texts = [];
     private QuestStep? _textsFor;
@@ -150,21 +159,17 @@ internal sealed class StepFormComponent(
             }
         }
 
-        string territoryId = step.TerritoryId.ToString(CultureInfo.InvariantCulture);
-        ImGui.SetNextItemWidth(InputWidth);
-        if (ImGui.InputText(_L("Territory ID"), ref territoryId, 8, ImGuiInputTextFlags.CharsDecimal)
-            && uint.TryParse(territoryId, out uint parsedTerritoryId))
+        (uint[] zoneIds, string[] zoneLabels) = _zones.Value;
+        uint territoryId = step.TerritoryId;
+        if (ImGuiComponentsLocal.DrawSearchableCombo(_L("Territory ID"), zoneIds, zoneLabels, step.TerritoryId,
+                ref _zoneSearch, ref territoryId))
         {
-            step.TerritoryId = parsedTerritoryId;
+            step.TerritoryId = territoryId;
             session.Dirty = true;
         }
 
         Tip(_L("The zone the step happens in."));
-        if (territoryData.GetName(step.TerritoryId) is { } zone)
-        {
-            ImGui.SameLine();
-            ImGui.TextColored(QstTheme.TextMuted, zone);
-        }
+        Unlisted(zoneIds, step.TerritoryId);
 
         string stopDistance = Text("stop", () => step.StopDistance?.ToString("0.##", CultureInfo.InvariantCulture) ?? string.Empty);
         ImGui.SetNextItemWidth(InputWidth);
@@ -188,7 +193,7 @@ internal sealed class StepFormComponent(
             session.Dirty = true;
         }
 
-        Tip(_L("Whether to ride on the way to this step."));
+        Tip(_L("Whether to ride on the way to this step. No also gets you off the mount at the step."));
 
         string comment = step.Comment ?? string.Empty;
         ImGui.SetNextItemWidth(InputWidth);
@@ -204,8 +209,13 @@ internal sealed class StepFormComponent(
     private void DrawTypeFields(PathEditorSession session, QuestStep step)
     {
         bool items = ItemTypes.Contains(step.InteractionType);
-        if (!items && step.InteractionType is not (EInteractionType.Combat or EInteractionType.CompleteQuest
-                or EInteractionType.Action or EInteractionType.Emote))
+        EEnemySpawnType? spawn = step.InteractionType == EInteractionType.Combat ? step.EnemySpawnType : null;
+        bool itemField = items || spawn == EEnemySpawnType.AfterItemUse || step.ItemId != null;
+        bool emoteField = step.InteractionType is EInteractionType.Emote or EInteractionType.CompleteQuest ||
+                          spawn == EEnemySpawnType.AfterEmote || step.Emote != null;
+        bool actionField = step.InteractionType == EInteractionType.Action || spawn == EEnemySpawnType.AfterAction ||
+                           step.Action != null;
+        if (!itemField && !emoteField && !actionField && step.InteractionType != EInteractionType.Combat)
             return;
         if (!QstWidgets.SectionHeader(_LF("{0} settings", step.InteractionType), "PathEditorTypeFields"))
             return;
@@ -213,12 +223,12 @@ internal sealed class StepFormComponent(
         switch (step.InteractionType)
         {
             case EInteractionType.Combat:
-                int spawn = Array.IndexOf(SpawnTypes, step.EnemySpawnType);
+                int spawnIndex = Array.IndexOf(SpawnTypes, step.EnemySpawnType);
                 ImGui.SetNextItemWidth(InputWidth);
-                if (ImGui.Combo(_L("Enemy Spawn Type"), ref spawn,
+                if (ImGui.Combo(_L("Enemy Spawn Type"), ref spawnIndex,
                         [.. SpawnTypes.Select(x => x?.ToString() ?? _L("Not set"))], SpawnTypes.Length))
                 {
-                    step.EnemySpawnType = SpawnTypes[spawn];
+                    step.EnemySpawnType = SpawnTypes[spawnIndex];
                     session.Dirty = true;
                 }
 
@@ -238,52 +248,78 @@ internal sealed class StepFormComponent(
                 break;
 
             case EInteractionType.CompleteQuest:
-                string next = Text("next", () => step.NextQuestId?.ToString() ?? string.Empty);
-                ImGui.SetNextItemWidth(InputWidth);
-                if (ImGui.InputText(_L("Next Quest ID"), ref next, 16))
+                (ElementId?[] questIds, string[] questLabels) = _quests.Value;
+                ElementId? next = step.NextQuestId;
+                if (ImGuiComponentsLocal.DrawSearchableCombo(_L("Next Quest ID"), questIds, questLabels, step.NextQuestId,
+                        ref _questSearch, ref next, limit: 200))
                 {
-                    _texts["next"] = next;
-                    step.NextQuestId = ElementId.TryFromString(next, out ElementId? nextId) ? nextId : null;
+                    step.NextQuestId = next;
                     session.Dirty = true;
                 }
 
                 Tip(_L("The quest to go on with after handing this one in."));
+                Unlisted(questIds, step.NextQuestId);
 
                 break;
 
-            case EInteractionType.Action:
-                EAction action = step.Action ?? Actions[0];
-                if (ImGuiComponentsLocal.DrawSearchableCombo(_L("Action"), Actions, ActionLabels, action, ref _actionSearch, ref action))
-                {
-                    step.Action = action;
-                    session.Dirty = true;
-                }
-
-                break;
-
-            case EInteractionType.Emote:
-                EEmote emote = step.Emote ?? Emotes[0];
-                if (ImGuiComponentsLocal.DrawSearchableCombo(_L("Emote"), Emotes, EmoteLabels, emote, ref _emoteSearch, ref emote))
-                {
-                    step.Emote = emote;
-                    session.Dirty = true;
-                }
-
-                break;
         }
 
-        if (!items)
-            return;
-
-        string itemId = step.ItemId?.ToString(CultureInfo.InvariantCulture) ?? string.Empty;
-        ImGui.SetNextItemWidth(InputWidth);
-        if (ImGui.InputText(_L("Item ID"), ref itemId, 12, ImGuiInputTextFlags.CharsDecimal))
+        if (actionField)
         {
-            step.ItemId = uint.TryParse(itemId, out uint parsedItemId) ? parsedItemId : null;
+            EAction action = step.Action ?? Actions[0];
+            if (ImGuiComponentsLocal.DrawSearchableCombo(_L("Action"), Actions, ActionLabels, action, ref _actionSearch, ref action))
+            {
+                step.Action = action;
+                session.Dirty = true;
+            }
+        }
+
+        if (emoteField)
+        {
+            EEmote emote = step.Emote ?? EEmote.None;
+            if (ImGuiComponentsLocal.DrawSearchableCombo(_L("Emote"), Emotes, _emoteLabels.Value, emote, ref _emoteSearch, ref emote))
+            {
+                step.Emote = emote == EEmote.None ? null : emote;
+                session.Dirty = true;
+            }
+        }
+
+        if (itemField)
+            DrawItem(session, step, items);
+    }
+
+    private void DrawItem(PathEditorSession session, QuestStep step, bool withCount)
+    {
+        (uint[] itemIds, string[] itemLabels) = _items.Value;
+        uint itemId = step.ItemId ?? 0;
+        if (ImGuiComponentsLocal.DrawSearchableCombo(_L("Item ID"), itemIds, itemLabels, step.ItemId ?? 0,
+                ref _itemSearch, ref itemId, limit: 100))
+        {
+            step.ItemId = itemId == 0 ? null : itemId;
             session.Dirty = true;
         }
 
         Tip(_L("The item this step uses, equips, buys or crafts."));
+        Unlisted(itemIds, step.ItemId ?? 0);
+
+        // The game clears the hovered item once the mouse is over this window.
+        if (BaseItemId(gameGui.HoveredItem) is var hovered and > 0)
+            _hoveredItem = hovered;
+        using (ImRaii.Disabled(_hoveredItem == 0))
+        {
+            if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.HandPointer,
+                    _hoveredItem == 0 ? _L("Use hovered item") : _LF("Use {0}", ItemName(_hoveredItem)) + "###UseHoveredItem"))
+            {
+                step.ItemId = _hoveredItem;
+                session.Dirty = true;
+            }
+        }
+
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+            QstWidgets.Tooltip(_L("Hover an item in your inventory or key items, then click here to fill in its id."));
+
+        if (!withCount)
+            return;
 
         int count = step.ItemCount ?? 0;
         ImGui.SetNextItemWidth(InputWidth);
@@ -295,6 +331,77 @@ internal sealed class StepFormComponent(
 
         Tip(_L("How many; 0 leaves it to the step type's default."));
     }
+
+    private string ItemName(uint itemId) => (itemId >= 2_000_000
+        ? dataManager.GetExcelSheet<EventItem>().GetRowOrDefault(itemId)?.Singular.ExtractText()
+        : dataManager.GetExcelSheet<Item>().GetRowOrDefault(itemId)?.Name.ExtractText()) ?? string.Empty;
+
+    // An id missing from the list would otherwise show as the first entry.
+    private static void Unlisted<T>(T[] ids, T value)
+    {
+        if (value is null || Array.IndexOf(ids, value) >= 0)
+            return;
+        ImGui.SameLine();
+        ImGui.TextColored(QstTheme.TextMuted, string.Create(CultureInfo.InvariantCulture, $"{value}"));
+    }
+
+    private static string[] EmoteLabels(IDataManager dataManager)
+    {
+        ExcelSheet<Emote> sheet = dataManager.GetExcelSheet<Emote>();
+        return
+        [
+            .. Emotes.Select(x => x == EEmote.None
+                ? _L("Not set")
+                : sheet.GetRowOrDefault((uint)x) is { } row && row.Name.ExtractText() is { Length: > 0 } name
+                    ? row.TextCommand.ValueNullable?.Command.ExtractText() is { Length: > 0 } command
+                        ? $"{name} ({command})"
+                        : name
+                    : x.ToString()),
+        ];
+    }
+
+    private static (uint[] Ids, string[] Labels) ZoneList(TerritoryData territoryData)
+    {
+        // Territory 1 marks steps that must not travel.
+        List<(uint Id, string Label)> zones =
+        [
+            (1, _L("No travel (1)")),
+            .. territoryData.Names
+                .OrderBy(x => x.Value, StringComparer.CurrentCulture).ThenBy(x => x.Key)
+                .Select(x => (x.Key, string.Create(CultureInfo.InvariantCulture, $"{x.Value} ({x.Key})"))),
+        ];
+        return ([.. zones.Select(x => x.Id)], [.. zones.Select(x => x.Label)]);
+    }
+
+    private static (ElementId?[] Ids, string[] Labels) QuestList(QuestData questData)
+    {
+        List<IQuestInfo> quests = [.. questData.GetAll().OrderBy(x => x.Name, StringComparer.CurrentCulture)];
+        return ([null, .. quests.Select(x => x.QuestId)],
+            [_L("Not set"), .. quests.Select(x => $"{x.Name} ({x.QuestId})")]);
+    }
+
+    private static (uint[] Ids, string[] Labels) ItemList(IDataManager dataManager)
+    {
+        List<(uint Id, string Label)> items =
+        [
+            .. dataManager.GetExcelSheet<Item>()
+                .Select(x => (x.RowId, Name: x.Name.ExtractText()))
+                .Concat(dataManager.GetExcelSheet<EventItem>().Select(x => (x.RowId, Name: x.Singular.ExtractText())))
+                .Where(x => x.RowId > 0 && x.Name.Length > 0)
+                .OrderBy(x => x.Name, StringComparer.CurrentCulture)
+                .Select(x => (x.RowId, string.Create(CultureInfo.InvariantCulture, $"{x.Name} ({x.RowId})"))),
+        ];
+        return ([0, .. items.Select(x => x.Id)], [_L("Not set"), .. items.Select(x => x.Label)]);
+    }
+
+    // HQ items hover as id + 1000000, collectables as id + 500000; key items keep their own id.
+    internal static uint BaseItemId(ulong hovered) => hovered switch
+    {
+        >= 2_000_000 => (uint)hovered,
+        >= 1_000_000 => (uint)(hovered - 1_000_000),
+        >= 500_000 => (uint)(hovered - 500_000),
+        _ => (uint)hovered,
+    };
 
     private void DrawFlags(PathEditorSession session, QuestStep step)
     {

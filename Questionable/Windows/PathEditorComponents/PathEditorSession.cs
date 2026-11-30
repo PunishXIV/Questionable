@@ -63,10 +63,16 @@ internal sealed class PathEditorSession(QuestRegistry questRegistry, QuestData q
         SelectedStepIndex = 0;
     }
 
-    public void Discard()
+    public void Reload()
     {
-        if (QuestId != null)
-            Load(QuestId);
+        if (QuestId is not { } questId)
+            return;
+
+        (int sequence, int step) = (SelectedSequenceIndex, SelectedStepIndex);
+        Load(questId);
+        (SelectedSequenceIndex, SelectedStepIndex) = (sequence, step);
+        if (SelectedStep == null)
+            (SelectedSequenceIndex, SelectedStepIndex) = (0, 0);
     }
 
     public void EditJson(QuestStep step, string json)

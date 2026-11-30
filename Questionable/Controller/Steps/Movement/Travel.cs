@@ -386,9 +386,21 @@ internal static class Travel
                 return ETaskResult.StillRunning;
             }
 
+            // A society quest mount is lost on dismount.
+            if (GetsOff(Task.OnFoot, condition[ConditionFlag.Mounted], clientState.TerritoryType == Task.TerritoryId,
+                    GameFunctions.GetMountId() is { } mount && alliedSocietyData.Mounts.ContainsKey(mount)))
+            {
+                if (EzThrottler.Throttle("Travel.GetOff", 1000))
+                    gameFunctions.Unmount();
+                return ETaskResult.StillRunning;
+            }
+
             LogArrival();
             return ETaskResult.TaskComplete;
         }
+
+        internal static bool GetsOff(bool onFoot, bool mounted, bool inStepZone, bool questMount) =>
+            onFoot && mounted && inStepZone && !questMount;
 
         private void LogArrival()
         {

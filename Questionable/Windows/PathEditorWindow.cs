@@ -136,7 +136,7 @@ internal sealed class PathEditorWindow : LWindow
         using (ImRaii.Disabled(!_session.Dirty))
         {
             if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Undo, _L("Discard")))
-                _session.Discard();
+                _session.Reload();
         }
 
         if (_session.Source == Quest.ESource.UserDirectory && _session.QuestId is { } savedId)
@@ -151,6 +151,19 @@ internal sealed class PathEditorWindow : LWindow
             if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
                 QstWidgets.Tooltip(_L("Hold CTRL to delete your saved file. Questionable's own path is used again."));
         }
+
+        ImGui.SameLine();
+        using (ImRaii.Disabled(_session.Dirty || _session.QuestId == null))
+        {
+            if (ImGuiComponentsLocal.IconButton(FontAwesomeIcon.Sync))
+            {
+                _questController.Reload();
+                _session.Reload();
+            }
+        }
+
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+            QstWidgets.Tooltip(_L("Reload this quest from disk, e.g. after editing the file in a text editor. Save or discard your changes first."));
 
         ImGui.SameLine();
         if (ImGuiComponentsLocal.IconButton(FontAwesomeIcon.FolderOpen))
@@ -330,7 +343,7 @@ internal sealed class PathEditorWindow : LWindow
 
     private bool Save()
     {
-        if (_session.Info == null || _session.WorkingRoot == null || _session.QuestId is not { } questId)
+        if (_session.Info == null || _session.WorkingRoot == null || _session.QuestId == null)
             return false;
 
         (bool success, string message) = QuestRegistry.SaveUserPath(_session.Info, _session.WorkingRoot);
@@ -339,7 +352,7 @@ internal sealed class PathEditorWindow : LWindow
             _chatGui.Print(_LF("Saved quest path to '{0}'", message), CommandHandler.MessageTag,
                 CommandHandler.TagColor);
             _questController.Reload();
-            _session.Load(questId);
+            _session.Reload();
         }
         else
             _chatGui.PrintError(message, CommandHandler.MessageTag, CommandHandler.TagColor);

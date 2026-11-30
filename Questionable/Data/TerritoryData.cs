@@ -61,6 +61,8 @@ internal sealed class TerritoryData
 
     public string? GetName(uint territoryId) => _territoryNames.GetValueOrDefault(territoryId);
 
+    public IReadOnlyDictionary<uint, string> Names => _territoryNames;
+
     public static string GetNameAndId(uint territoryId) => _instance.GetNameAndIdImpl(territoryId);
     private string GetNameAndIdImpl(uint territoryId)
     {

@@ -98,6 +98,15 @@ public sealed class TravelTests
         Assert.Equal(expected, Travel.Executor.WalksHere(walk, onFoot, inStepZone));
 
     [Theory]
+    [InlineData(true, true, true, false, true)]
+    [InlineData(false, true, true, false, false)]
+    [InlineData(true, false, true, false, false)]
+    [InlineData(true, true, false, false, false)]
+    [InlineData(true, true, true, true, false)]
+    public void MountFalse_GetsOffAtStep(bool onFoot, bool mounted, bool inStepZone, bool questMount, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.GetsOff(onFoot, mounted, inStepZone, questMount));
+
+    [Theory]
     [InlineData(212u, false, 129u, true)]
     [InlineData(140u, true, 129u, true)]
     [InlineData(140u, false, 129u, false)]

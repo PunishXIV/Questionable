@@ -67,7 +67,7 @@ internal static class ImGuiComponentsLocal
 
     internal static bool DrawSearchableCombo<T>(
         string label, T[] values, string[] labels, T active, ref string searchString, ref T selected,
-        bool labelAsPreview = false,
+        bool labelAsPreview = false, int limit = 0,
                            [CallerFilePath] string file = "",
                          [CallerLineNumber] int line = 0)
     {
@@ -106,11 +106,19 @@ internal static class ImGuiComponentsLocal
         {
             if (child)
             {
+                int shown = 0;
                 for (int i = 0; i < labels.Length; i++)
                 {
                     if (!string.IsNullOrEmpty(searchString) &&
                         !labels[i].Contains(searchString, StringComparison.CurrentCultureIgnoreCase))
                         continue;
+                    // Drawing every row of a big sheet (items) each frame stalls the game.
+                    if (limit > 0 && shown++ >= limit)
+                    {
+                        ImGui.TextDisabled(_L("Type to narrow down the list."));
+                        break;
+                    }
+
                     if (labels[i].StartsWith("##D", StringComparison.Ordinal))
                     {
                         ImGui.TextDisabled(labels[i].Substring(3));

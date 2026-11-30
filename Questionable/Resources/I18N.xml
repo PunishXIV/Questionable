@@ -9990,8 +9990,8 @@ Right click: Copy without .json</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
-    <Key>Whether to ride on the way to this step.</Key>
-    <Value lang="en">Whether to ride on the way to this step.</Value>
+    <Key>Whether to ride on the way to this step. No also gets you off the mount at the step.</Key>
+    <Value lang="en">Whether to ride on the way to this step. No also gets you off the mount at the step.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
@@ -10257,5 +10257,55 @@ Right click: Copy without .json</Value>
     <!-- Found in: ../Questionable/Windows/PathEditorWindow.cs -->
     <Key>Removed {0} saved file(s) for this quest.</Key>
     <Value lang="en">Removed {0} saved file(s) for this quest.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Use hovered item</Key>
+    <Value lang="en">Use hovered item</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Use {0}</Key>
+    <Value lang="en">Use {0}</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Hover an item in your inventory or key items, then click here to fill in its id.</Key>
+    <Value lang="en">Hover an item in your inventory or key items, then click here to fill in its id.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorWindow.cs -->
+    <Key>Reload this quest from disk, e.g. after editing the file in a text editor. Save or discard your changes first.</Key>
+    <Value lang="en">Reload this quest from disk, e.g. after editing the file in a text editor. Save or discard your changes first.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/DebugConfigComponent.cs -->
+    <Key>Gameplay</Key>
+    <Value lang="en">Gameplay</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/DebugConfigComponent.cs -->
+    <Key>Path writing</Key>
+    <Value lang="en">Path writing</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/DebugConfigComponent.cs -->
+    <Key>Debug readouts</Key>
+    <Value lang="en">Debug readouts</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/DebugConfigComponent.cs -->
+    <Key>Stop MSQ</Key>
+    <Value lang="en">Stop MSQ</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Utils/ImGuiComponentsLocal.cs -->
+    <Key>Type to narrow down the list.</Key>
+    <Value lang="en">Type to narrow down the list.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>No travel (1)</Key>
+    <Value lang="en">No travel (1)</Value>
   </Entry>
 </I18N>

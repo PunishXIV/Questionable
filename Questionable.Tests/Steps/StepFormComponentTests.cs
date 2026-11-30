@@ -25,6 +25,14 @@ public sealed class StepFormComponentTests
     public void ZeroGameValues_LeaveNoFlags() =>
         Assert.Empty(StepFormComponent.FlagsFrom([0, 0, 0, 0, 0, 0]));
 
+    [Theory]
+    [InlineData(4551ul, 4551u)]
+    [InlineData(1004551ul, 4551u)]
+    [InlineData(504551ul, 4551u)]
+    [InlineData(2002604ul, 2002604u)]
+    public void HoveredItem_DropsQualityOffset(ulong hovered, uint expected) =>
+        Assert.Equal(expected, StepFormComponent.BaseItemId(hovered));
+
     [Fact]
     public void IdList_SkipsPartialText() =>
         Assert.Equal([12u, 345u], StepFormComponent.ParseIds("12, 345,  x,"));
