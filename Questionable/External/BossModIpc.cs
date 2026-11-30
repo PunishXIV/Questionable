@@ -224,7 +224,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
         if (IsRebornInstalled())
             throw new NeedsPlayerException("Boss Mod Reborn is loaded and answers Boss Mod's calls. Disable Boss Mod Reborn and use Boss Mod.");
         if (!ProviderAvailable())
-            throw new TaskException("BossMod is unavailable.");
+            throw new NeedsPlayerException("Boss Mod isn't answering. Turn Boss Mod off and on again in /xlplugins, then restart Questionable.");
 
         return _session = new Session(questBattle);
     }
