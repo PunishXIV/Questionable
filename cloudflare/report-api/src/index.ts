@@ -57,7 +57,18 @@ async function readBody(request: Request): Promise<string | null> {
   return bytes.byteLength > MAX_BODY_BYTES ? null : new TextDecoder().decode(bytes);
 }
 
-async function postReport(request: Request, env: Env): Promise<Response> {
+function notify(env: Env, ctx: ExecutionContext, content: string): void {
+  if (!env.DISCORD_WEBHOOK_URL) {
+    return;
+  }
+  ctx.waitUntil(fetch(env.DISCORD_WEBHOOK_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ content, allowed_mentions: { parse: [] } }),
+  }).then(() => undefined, error => console.error(error)));
+}
+
+async function postReport(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   if (!env.CHARACTER_SALT) {
     return json({ error: "not configured" }, 503);
   }
@@ -102,6 +113,10 @@ async function postReport(request: Request, env: Env): Promise<Response> {
         report.actions ? JSON.stringify(report.actions) : null, now),
   ]);
 
+  // shortcut: worked reports are left out, ~1100 a day would flood the channel.
+  if (!report.worked) {
+    notify(env, ctx, `Path report: quest ${report.quest} failed (${report.kind}) at seq ${report.sequence ?? "?"} step ${report.step ?? "?"}`);
+  }
   return json({ ok: true });
 }
 
@@ -161,7 +176,7 @@ export default {
     const url = new URL(request.url);
     try {
       if (url.pathname === "/v1/reports" && request.method === "POST") {
-        return await postReport(request, env);
+        return await postReport(request, env, ctx);
       }
 
       if (url.pathname === "/v2/logs" && request.method === "POST") {
@@ -169,7 +184,8 @@ export default {
           return json({ error: "not configured" }, 503);
         }
         const limited = await rateLimited(env.ZIP_IP_LIMITER, request);
-        return limited ?? await postZip(request, env, url, character => sha256Hex(`${env.CHARACTER_SALT}:${character}`));
+        return limited ?? await postZip(request, env, url, character => sha256Hex(`${env.CHARACTER_SALT}:${character}`),
+          content => notify(env, ctx, content));
       }
 
       if (url.pathname === "/" && request.method === "GET") {

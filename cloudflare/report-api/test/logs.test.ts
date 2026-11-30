@@ -1,5 +1,5 @@
 import { env, exports } from "cloudflare:workers";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { prune } from "../src/index";
 import { atLeast, hasReportTxt, MAX_ZIP_BYTES } from "../src/logs";
 
@@ -86,6 +86,18 @@ describe("zip uploads", () => {
     expect(row).toMatchObject({ quest_id: "1130", kind: "mtr", version: "16.0.0.3", size: QST_ZIP.byteLength });
     expect(row!.character).toBe(await sha256Hex(`test-salt:${CHARACTER}`));
     expect(new Uint8Array(await (await env.ZIPS.get(code))!.arrayBuffer())).toEqual(QST_ZIP);
+  });
+
+  it("posts new zips to the Discord webhook", async () => {
+    vi.mocked(fetch).mockClear();
+    const { code } = await (await upload(QST_ZIP)).json<{ code: string }>();
+    expect(fetch).toHaveBeenCalledOnce();
+    const [url, init] = vi.mocked(fetch).mock.calls[0];
+    expect(url).toBe("https://discord.test/hook");
+    expect(JSON.parse(init!.body as string)).toEqual({
+      content: `New mtr zip ${code} · quest 1130 · v16.0.0.3 · 1 KB`,
+      allowed_mentions: { parse: [] },
+    });
   });
 
   it("rejects anything that isn't a Questionable zip", async () => {

@@ -54,6 +54,16 @@ describe("reports", () => {
     expect(await counts()).toEqual({ "1190": { [PATH_1]: [1, 2] } });
   });
 
+  it("posts only problem reports to the Discord webhook", async () => {
+    vi.mocked(fetch).mockClear();
+    await post(report(CHARACTER_A, PATH_1, "worked"));
+    await post(report(CHARACTER_B, PATH_1, "problem", { kind: "stuck", sequence: 1, step: 3 }));
+
+    expect(fetch).toHaveBeenCalledOnce();
+    expect(JSON.parse(vi.mocked(fetch).mock.calls[0][1]!.body as string).content)
+      .toBe("Path report: quest 1190 failed (stuck) at seq 1 step 3");
+  });
+
   it("replaces a character's earlier report on the same path", async () => {
     await post(report(CHARACTER_A, PATH_1, "worked"));
     await post(report(CHARACTER_A, PATH_1, "problem", { kind: "deaths" }));

@@ -68,7 +68,7 @@ export function hasReportTxt(bytes: Uint8Array): boolean {
 }
 
 export async function postZip(request: Request, env: Env, url: URL,
-  hashCharacter: (character: string) => Promise<string>): Promise<Response> {
+  hashCharacter: (character: string) => Promise<string>, notify: (content: string) => void): Promise<Response> {
   // Errors between quests have no quest.
   const quest = url.searchParams.get("quest");
   const character = url.searchParams.get("character") ?? "";
@@ -111,6 +111,7 @@ export async function postZip(request: Request, env: Env, url: URL,
         await env.DB.prepare("DELETE FROM zips WHERE code = ?").bind(code).run();
         throw error;
       }
+      notify(`New ${kind ?? "untagged"} zip ${code} · quest ${quest ?? "none"} · v${version ?? "?"} · ${Math.ceil(bytes.byteLength / 1024)} KB`);
       return json({ code });
     }
   }

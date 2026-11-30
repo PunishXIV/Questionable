@@ -24,6 +24,7 @@ npx wrangler d1 create qst-reports           # copy the database_id into wrangle
 npx wrangler r2 bucket create qst-report-zips
 npm run db:migrate:remote
 npx wrangler secret put CHARACTER_SALT       # any long random string; never change it
+npx wrangler secret put DISCORD_WEBHOOK_URL  # optional: posts new zips and problem reports to a Discord channel
 npm run deploy
 ```
 
