@@ -292,7 +292,7 @@ internal static class Craft
                 throw new TaskException("Artisan stopped without meeting the craft count/quality or quest objective");
             }
             if (elapsed >= StartTimeout)
-                throw new TaskException("Artisan did not start within 15 seconds and the craft objective is unmet; check for queued work before restarting");
+                throw new NeedsPlayerException("Artisan did not start within 15 seconds and the craft objective is unmet; check for queued work before restarting");
             return false;
         }
     }
@@ -386,7 +386,7 @@ internal static class Craft
                             throw new TaskException($"Recipe {recipeId} does not exist");
             _recipe = recipe;
             if (Task.Try > 0 && MaterialCount(recipe) == 0)
-                throw new TaskException($"Got no new materials for {ItemName()} from the quest NPC; craft it by hand, then restart Questionable.");
+                throw new NeedsPlayerException($"Got no new materials for {ItemName()} from the quest NPC; craft it by hand, then restart Questionable.");
             CraftingItem target = _itemTargets.Single();
             int startingItemCount = _previousCounts[0];
             int crafts;
@@ -478,13 +478,13 @@ internal static class Craft
             string name = ItemName();
             bool hq = _itemTargets.Any(x => x.Quality == EItemQuality.HQ);
             if (Task.Try >= MaxRetries)
-                throw new TaskException(hq
+                throw new NeedsPlayerException(hq
                     ? string.Create(CultureInfo.InvariantCulture, $"Couldn't make a high-quality {name} in {Task.Try + 1} tries; this quest needs one. Better gear, food or Artisan's solver settings help, or craft it by hand.")
                     : string.Create(CultureInfo.InvariantCulture, $"Couldn't make enough {name} in {Task.Try + 1} tries; craft the rest by hand, then restart Questionable."));
 
             _giver = MaterialCount(_recipe!.Value) > 0 ? null : MaterialsGiver(Task.Quest, Task.Sequence);
             if (_giver == null && MaterialCount(_recipe.Value) == 0)
-                throw new TaskException(hq
+                throw new NeedsPlayerException(hq
                     ? $"Couldn't make a high-quality {name}, and there are no materials for another try; this quest needs one, craft it by hand."
                     : $"Couldn't make enough {name}, and there are no materials for another try; craft the rest by hand.");
 

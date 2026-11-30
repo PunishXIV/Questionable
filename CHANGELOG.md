@@ -1,1 +1,2 @@
 - Feature: The settings window has a search box. It finds settings by name or help text, lists only the pages that have them and highlights the matching sections. -Kage
+- Change: Crafting stops that ask you to craft by hand or clear Artisan's queue no longer send an error report. -Kage
