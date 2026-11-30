@@ -36,9 +36,11 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     public bool? GetPathing() => IpcInvoke.SafeFunc<bool?>(() => _isPathing(), null);
 
     // A range above 0 is yalms to the loaded object; 0 is the game's interaction range.
-    public Task Travel(uint territoryId, Vector3? position, uint? dataId, float range = 0, MovementOptions? options = null)
+    // keepMount leaves the mount alone: a society's quest mount must not be swapped for the travel mount.
+    public Task Travel(uint territoryId, Vector3? position, uint? dataId, float range = 0, MovementOptions? options = null,
+        bool keepMount = false)
     {
-        options = Options(options);
+        options = keepMount ? WithoutFlight(options, _configuration.Advanced.NeverFly) : Options(options);
         _logger.LogDebug("Asking MappingTheRealm for a route to T{TerritoryId}, position {Position}, object {DataId}, range {Range}{Options}",
             territoryId, position?.ToString("G5", CultureInfo.InvariantCulture) ?? "-", dataId?.ToString(CultureInfo.InvariantCulture) ?? "-", range,
             options is null ? "" : $", {options}");
@@ -117,5 +119,12 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
         public bool? UseSprint { get; init; }
         public uint? MinMountDistance { get; init; }
         public uint? MinRunDistance { get; init; }
+        public bool? UseAetherytes { get; init; }
+        public bool? UseAethernet { get; init; }
+        public bool? UseWarps { get; init; }
+        public bool? UseChocoboPorter { get; init; }
+        public bool? UseConnectionCheck { get; init; }
+        public int? MinimumGilReserve { get; init; }
+        public uint[]? ExcludedAetheryteIds { get; init; }
     }
 }

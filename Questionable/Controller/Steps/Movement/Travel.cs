@@ -1,3 +1,4 @@
+using FFXIVClientStructs.FFXIV.Client.Game;
 using static Questionable.Controller.Steps.ITaskExecutor;
 using Route = System.Threading.Tasks.Task;
 
@@ -39,13 +40,24 @@ internal static class Travel
         ILogger<Executor> logger)
         : TaskExecutor<Task>, IStoppable
     {
-        private const float VnavArrival = 3f;
-        private const int TakeOffTries = 5;
         private const float NearTarget = 3.5f;
         private static readonly TimeSpan BusyWait = TimeSpan.FromSeconds(15);
         // Mount: false steps can sit hundreds of yalms from the last one; only short hops are walked.
         private static readonly MappingTheRealmIpc.MovementOptions OnFootOptions = new() { MinMountDistance = 30 };
         private static readonly MappingTheRealmIpc.MovementOptions WalkOptions = new() { UseMount = false, UseSprint = false };
+        // A teleport takes away a society's quest mount (2178); carrying blocks teleports, mounting and sprinting (5204).
+        internal static readonly MappingTheRealmIpc.MovementOptions QuestMountOptions = new()
+        {
+            UseMount = true, UseAetherytes = false, UseAethernet = false, UseWarps = false, UseChocoboPorter = false,
+        };
+        internal static readonly MappingTheRealmIpc.MovementOptions CarryOptions = new()
+        {
+            UseMount = false, UseSprint = false, UseAetherytes = false, UseAethernet = false, UseWarps = false,
+            UseChocoboPorter = false,
+        };
+        private const uint VesperBayTicket = 30362;
+        // Where the ticket lands.
+        internal static readonly Vector3 VesperBay = new(-408.92343f, 23.167036f, -351.16223f);
 
         private Route? _route;
         private bool _started;
@@ -62,21 +74,17 @@ internal static class Travel
         private bool _waiting;
         private DateTime _readyAfter;
         private int _retries;
-        private DateTime? _vnavSince;
+        private bool _vnav;
+        private bool _ticketTried;
         private DateTime? _idleSince;
-        private bool _onMount;
-        private bool _fly;
-        private int _jumps;
 
         protected override bool Start()
         {
             _route = null;
             _started = false;
             _retries = 0;
-            _vnavSince = null;
-            _onMount = false;
-            _fly = false;
-            _jumps = 0;
+            _vnav = false;
+            _ticketTried = false;
             _paused = false;
             _heading = null;
             _leaderAt = null;
@@ -140,33 +148,30 @@ internal static class Travel
                 return;
             }
 
-            // MappingTheRealm teleports when that's quicker, and a teleport takes away a society's quest mount (2178).
-            if (GameFunctions.GetMountId() is { } mount && alliedSocietyData.Mounts.ContainsKey(mount) &&
-                clientState.TerritoryType == Task.TerritoryId && Task.Position is { } mounted)
+            bool questMount = GameFunctions.GetMountId() is { } mount && alliedSocietyData.Mounts.ContainsKey(mount);
+            bool here = clientState.TerritoryType == Task.TerritoryId;
+
+            // shortcut: MappingTheRealm doesn't use the free Vesper Bay ticket yet; drop this once it does.
+            if (!_ticketTried && !questMount && !gameFunctions.IsMountOrSprintBlocked() && HasTicket() &&
+                UsesVesperTicket(Task.TerritoryId, Task.Position, clientState.TerritoryType))
             {
-                // A jump can't lift a swimming mount; vnavmesh's flight paths work underwater (Kojin 2982).
-                bool inFlight = condition[ConditionFlag.InFlight] || condition[ConditionFlag.Diving];
-                if (_fly && !inFlight)
+                if (condition[ConditionFlag.Mounted])
                 {
-                    // One jump doesn't always lift the mount off (2182, 2319).
-                    if (_jumps++ >= TakeOffTries)
-                        throw new TaskException("vnavmesh found no path on the ground, and the quest mount can't fly here");
-                    logger.LogInformation("Taking off on the quest mount (try {Try} of {Max})", _jumps, TakeOffTries);
-                    gameFunctions.Jump();
+                    gameFunctions.Unmount();
                     Restart(TimeSpan.FromSeconds(1));
                     return;
                 }
 
-                if (!navmesh.MoveTo(mounted, inFlight))
-                    throw new TaskException("vnavmesh couldn't find a path on the quest mount");
-                _onMount = true;
-                _vnavSince = DateTime.Now;
-                return;
+                _ticketTried = true;
+                if (gameFunctions.UseItem(VesperBayTicket))
+                {
+                    logger.LogInformation("Using a Vesper Bay aetheryte ticket");
+                    Restart(TimeSpan.FromSeconds(8));
+                    return;
+                }
             }
-
-            bool here = clientState.TerritoryType == Task.TerritoryId;
             // Pacing re-aims at the leader every few yalms, quicker than a MappingTheRealm route can start.
-            if (_pace && here)
+            if (_pace && here && !questMount)
             {
                 if (condition[ConditionFlag.Mounted])
                 {
@@ -176,34 +181,28 @@ internal static class Travel
                     return;
                 }
 
-                _vnavSince = DateTime.Now;
+                _vnav = true;
                 return;
             }
 
-            // MappingTheRealm can't be told to skip teleports, and it mounts; the game refuses both while carrying (5204).
-            if (WalksCarrying(here, gameFunctions.IsMountOrSprintBlocked()) && Task.Position is { } carryTo)
-            {
-                if (!navmesh.WalkTo(carryTo))
-                    throw new TaskException("vnavmesh couldn't find a path on foot");
-                logger.LogInformation("Carrying something, walking to the step with vnavmesh");
-                _vnavSince = DateTime.Now;
-                return;
-            }
-
-            if (Task.Walk && !here)
+            if (Task.Walk && !here && !questMount)
             {
                 _route = mappingTheRealm.Travel(Task.TerritoryId, null, null);
                 return;
             }
 
+            MappingTheRealmIpc.MovementOptions? options = null;
+            if (questMount)
+                options = QuestMountOptions;
+            else if (WalksCarrying(here, gameFunctions.IsMountOrSprintBlocked()))
+                options = CarryOptions;
             // Follow and stealth steps fail when you outrun the NPC; Mount: false only walks the last zone, not the trip there.
-            MappingTheRealmIpc.MovementOptions? onFoot = null;
-            if (WalksHere(Task.Walk, Task.OnFoot, here))
-                onFoot = Task.Walk ? WalkOptions : OnFootOptions;
+            else if (WalksHere(Task.Walk, Task.OnFoot, here))
+                options = Task.Walk ? WalkOptions : OnFootOptions;
             // By id MappingTheRealm ends at the live object; with a position it only looks for the id on the way.
             _route = _escort
-                ? mappingTheRealm.Travel(Task.TerritoryId, Task.Position, null, options: onFoot)
-                : mappingTheRealm.Travel(Task.TerritoryId, UseId ? null : Task.Position, Task.DataId, Task.Range, onFoot);
+                ? mappingTheRealm.Travel(Task.TerritoryId, Task.Position, null, options: options, keepMount: questMount)
+                : mappingTheRealm.Travel(Task.TerritoryId, UseId ? null : Task.Position, Task.DataId, Task.Range, options, questMount);
         }
 
         // Follow steps fail when the player passes the NPC, and a resting NPC waits until the player is close (FF16 4798, Torgal).
@@ -253,41 +252,20 @@ internal static class Travel
             return ETaskResult.StillRunning;
         }
 
-        private ETaskResult FollowVnav(DateTime since)
-        {
-            // A leader missing for a moment must not end the follow; the stuck retry covers one that's gone.
-            if (_pace)
-                return objectTable[0] is { } player && gameFunctions.FindObjectByDataId(Task.Leader!.Value) is { } npc
-                    ? Pace(Task.Position!.Value, player.Position, npc.Position)
-                    : ETaskResult.StillRunning;
-
-            if (objectTable[0]?.Position is { } here && Vector3.Distance(here, Task.Position!.Value) <= VnavArrival)
-            {
-                navmesh.Stop();
-                return ETaskResult.TaskComplete;
-            }
-
-            bool moving = navmesh.GetPathfindInProgress() == true || navmesh.GetPathRunning() == true;
-            if (moving || DateTime.Now - since < TimeSpan.FromSeconds(1))
-                return ETaskResult.StillRunning;
-            if (!_onMount)
-                return ETaskResult.TaskComplete;
-
-            // Society targets can be in the air, off the ground mesh (Vanu 2164).
-            if (!_fly)
-            {
-                logger.LogInformation("vnavmesh stopped short on the quest mount, flying there");
-                _fly = true;
-                _vnavSince = null;
-                Restart(TimeSpan.Zero);
-                return ETaskResult.StillRunning;
-            }
-
-            float gap = objectTable[0]?.Position is { } at ? Vector3.Distance(at, Task.Position!.Value) : 0;
-            throw new TaskException($"vnavmesh stopped {gap.ToString("F1", CultureInfo.InvariantCulture)} y from the target on the quest mount");
-        }
+        // A leader missing for a moment must not end the follow; the stuck retry covers one that's gone.
+        private ETaskResult FollowLeader() =>
+            objectTable[0] is { } player && gameFunctions.FindObjectByDataId(Task.Leader!.Value) is { } npc
+                ? Pace(Task.Position!.Value, player.Position, npc.Position)
+                : ETaskResult.StillRunning;
 
         internal static bool WalksHere(bool walk, bool onFoot, bool inStepZone) => (walk || onFoot) && inStepZone;
+
+        internal static bool UsesVesperTicket(uint targetZone, Vector3? target, uint currentZone) =>
+            currentZone is not (140 or 212) && // Western Thanalan, The Waking Sands
+            (targetZone == 212 || targetZone == 140 && target is { } at && Vector3.Distance(at, VesperBay) < 200);
+
+        private static unsafe bool HasTicket() =>
+            InventoryManager.Instance()->GetInventoryItemCount(VesperBayTicket) > 0;
 
         internal static bool WalksCarrying(bool inStepZone, bool mountBlocked) => inStepZone && mountBlocked;
 
@@ -332,8 +310,8 @@ internal static class Travel
                 return ETaskResult.StillRunning;
             }
 
-            if (_vnavSince is { } since)
-                return FollowVnav(since);
+            if (_vnav)
+                return FollowLeader();
 
             if (mappingTheRealm.GetPathing() == true)
             {
@@ -430,20 +408,20 @@ internal static class Travel
         {
             if (_route != null)
                 mappingTheRealm.Stop();
-            if (_vnavSince != null)
+            if (_vnav)
                 navmesh.Stop();
         }
 
         // MappingTheRealm refuses to teleport in combat, so a fight before the route starts goes to combat handling first.
         internal static bool BeforeRoute(bool started, bool vnav) => !started && !vnav;
 
-        public override bool ShouldInterruptOnDamage() => BeforeRoute(_started, _vnavSince != null);
+        public override bool ShouldInterruptOnDamage() => BeforeRoute(_started, _vnav);
 
         // MappingTheRealm doesn't retry a route a fight broke, so QST fights and runs the trip again.
         internal static bool FightBrokeRoute(bool faulted, bool inCombat) => faulted && inCombat;
 
         public override bool WasInterrupted() =>
-            (BeforeRoute(_started, _vnavSince != null) && (condition[ConditionFlag.InCombat] || base.WasInterrupted())) ||
+            (BeforeRoute(_started, _vnav) && (condition[ConditionFlag.InCombat] || base.WasInterrupted())) ||
             FightBrokeRoute(_route is { IsFaulted: true }, condition[ConditionFlag.InCombat]);
     }
 }

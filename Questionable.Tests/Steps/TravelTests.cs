@@ -1,3 +1,4 @@
+using System.Numerics;
 using Questionable.Controller.Steps;
 using Questionable.Controller.Steps.Movement;
 using Questionable.Domain;
@@ -95,6 +96,30 @@ public sealed class TravelTests
     [InlineData(false, false, true, false)]
     public void NoMountStep_WalksOnlyInItsZone(bool walk, bool onFoot, bool inStepZone, bool expected) =>
         Assert.Equal(expected, Travel.Executor.WalksHere(walk, onFoot, inStepZone));
+
+    [Theory]
+    [InlineData(212u, false, 129u, true)]
+    [InlineData(140u, true, 129u, true)]
+    [InlineData(140u, false, 129u, false)]
+    [InlineData(212u, false, 140u, false)]
+    public void VesperBayTrip_UsesTicket(uint targetZone, bool nearVesperBay, uint currentZone, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.UsesVesperTicket(targetZone,
+            nearVesperBay ? Travel.Executor.VesperBay + new Vector3(50, 0, 50) : new Vector3(250, 0, 300), currentZone));
+
+    [Fact]
+    public void QuestMountAndCarry_NeverTeleport()
+    {
+        foreach (var options in new[] { Travel.Executor.QuestMountOptions, Travel.Executor.CarryOptions })
+        {
+            Assert.False(options.UseAetherytes);
+            Assert.False(options.UseAethernet);
+            Assert.False(options.UseWarps);
+            Assert.False(options.UseChocoboPorter);
+        }
+
+        Assert.True(Travel.Executor.QuestMountOptions.UseMount);
+        Assert.False(Travel.Executor.CarryOptions.UseMount);
+    }
 
     [Theory]
     [InlineData(true, true, true)]
