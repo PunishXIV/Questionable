@@ -212,7 +212,7 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
             && QstWidgets.SectionHeader(_L("Events"), "Events"))
             _eventInfoComponent.Draw();
 
-        if (_configuration.Advanced.Debug &&
+        if ((_configuration.Advanced.Debug || _configuration.General.ShowRemainingTasks) &&
             QstWidgets.SectionHeader(_L("Remaining tasks"), "RemainingTasks", count: _remainingTasksComponent.Tasks.Count))
             _remainingTasksComponent.Draw();
 

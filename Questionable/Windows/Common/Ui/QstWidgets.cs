@@ -217,7 +217,10 @@ internal static class QstWidgets
                         search.Focus = false;
                     }
 
-                    ImGui.InputTextWithHint($"##{id}Search", _L("Search settings"), ref search.Text, 100);
+                    ImGui.InputTextWithHint($"##{id}Search", _L("Search settings"), ref search.Text, 100,
+                        ImGuiInputTextFlags.AutoSelectAll);
+                    GradientOutline(ImGui.GetItemRectMin(), ImGui.GetItemRectMax(), ImGui.GetStyle().FrameRounding,
+                        1.5f * scale, Ease($"{id}SearchFocus", ImGui.IsItemActive()));
                 }
 
                 IReadOnlyDictionary<string, int>? hits = iconsOnly ? null : search?.Hits;
@@ -229,6 +232,7 @@ internal static class QstWidgets
                         if (hits is { Count: 0 })
                             ImGui.TextColored(QstTheme.TextFaint, _L("No settings found"));
 
+                        _navTarget = null;
                         string? group = null;
                         foreach (MenuPage page in pages)
                         {
@@ -254,6 +258,8 @@ internal static class QstWidgets
                                 selected = page.Id;
                             ImGui.Dummy(new Vector2(0, 2f * scale));
                         }
+
+                        DrawNavBar(id, rowHeight);
                     }
                 }
 
@@ -325,24 +331,26 @@ internal static class QstWidgets
         Vector2 size = new(ImGui.GetContentRegionAvail().X, height);
         bool clicked = ImGui.InvisibleButton(id, size);
         bool hovered = ImGui.IsItemHovered();
+        float hoverT = Ease(id + "Hover", hovered);
+        float activeT = Ease(id + "Active", active);
 
         ImDrawListPtr drawList = ImGui.GetWindowDrawList();
-        if (active || hovered)
-            drawList.AddRectFilled(pos, pos + size, QstTheme.ToU32(active ? QstTheme.AccentSoft : QstTheme.CardHovered), 8f * scale);
+        float rounding = 8f * scale;
+        if (hoverT * (1f - activeT) > 0.01f)
+            drawList.AddRectFilled(pos, pos + size,
+                QstTheme.ToU32(QstTheme.WithAlpha(QstTheme.CardHovered, hoverT * (1f - activeT))), rounding);
+        if (activeT > 0.01f)
+            drawList.AddRectFilled(pos, pos + size,
+                QstTheme.ToU32(QstTheme.WithAlpha(QstTheme.AccentSoft, QstTheme.AccentSoft.W * activeT)), rounding);
         if (active)
-        {
-            float barTop = pos.Y + height / 4f;
-            drawList.AddRectFilledMultiColor(new Vector2(pos.X, barTop), new Vector2(pos.X + 3f * scale, barTop + height / 2f),
-                QstTheme.ToU32(QstTheme.AccentFrom), QstTheme.ToU32(QstTheme.AccentFrom),
-                QstTheme.ToU32(QstTheme.AccentTo), QstTheme.ToU32(QstTheme.AccentTo));
-        }
+            _navTarget = pos - ImGui.GetWindowPos();
 
         string glyph = icon.ToIconString();
         using (ImRaii.PushFont(UiBuilder.IconFont))
         {
             Vector2 iconSize = ImGui.CalcTextSize(glyph);
             drawList.AddText(pos + (new Vector2(height) - iconSize) / 2f,
-                QstTheme.ToU32(active ? QstTheme.Accent : hovered ? QstTheme.Text : QstTheme.TextMuted), glyph);
+                QstTheme.ToU32(Vector4.Lerp(Vector4.Lerp(QstTheme.TextMuted, QstTheme.Text, hoverT), QstTheme.Accent, activeT)), glyph);
         }
 
         if (iconsOnly)
@@ -354,7 +362,7 @@ internal static class QstWidgets
         {
             Vector2 textSize = ImGui.CalcTextSize(label);
             drawList.AddText(new Vector2(pos.X + height + 2f * scale, pos.Y + (height - textSize.Y) / 2f),
-                QstTheme.ToU32(active || hovered ? QstTheme.Text : QstTheme.TextMuted), label);
+                QstTheme.ToU32(Vector4.Lerp(QstTheme.TextMuted, QstTheme.Text, MathF.Max(hoverT, activeT))), label);
             if (badge != null)
             {
                 Vector2 badgeSize = ImGui.CalcTextSize(badge);
@@ -366,10 +374,155 @@ internal static class QstWidgets
         return clicked;
     }
 
+    // Easing, sliding bar, page fade, gradients and card depth ported from WrathCombo's UI-Redesign branch (PunishXIV).
+    private static readonly Dictionary<uint, float> Eased = [];
+    private static readonly Dictionary<string, Vector2> NavBars = [];
+    private static readonly Dictionary<string, (string Key, float Fade)> PageFades = [];
+    private static readonly List<Vector2> OutlinePoints = [];
+    private static Vector2? _navTarget;
+
+    private static float Step(float rate) => 1f - MathF.Exp(-rate * Math.Min(ImGui.GetIO().DeltaTime, 0.1f));
+
+    private static float Ease(string id, bool on, float rate = 18f)
+    {
+        uint key = ImGui.GetID(id);
+        float target = on ? 1f : 0f;
+        if (!Eased.TryGetValue(key, out float value))
+            value = target;
+        else
+        {
+            value += (target - value) * Step(rate);
+            if (MathF.Abs(target - value) < 0.005f)
+                value = target;
+        }
+
+        Eased[key] = value;
+        return value;
+    }
+
+    private static void DrawNavBar(string id, float rowHeight)
+    {
+        if (_navTarget is not { } target)
+            return;
+
+        Vector2 at = NavBars.TryGetValue(id, out Vector2 last) ? last + (target - last) * Step(22f) : target;
+        if (Vector2.Distance(at, target) < 0.3f)
+            at = target;
+        NavBars[id] = at;
+
+        float barHeight = rowHeight / 2f;
+        Vector2 topLeft = ImGui.GetWindowPos() + at + new Vector2(0, (rowHeight - barHeight) / 2f);
+        ImGui.GetWindowDrawList().AddRectFilledMultiColor(topLeft, topLeft + new Vector2(3f * ImGuiHelpers.GlobalScale, barHeight),
+            QstTheme.ToU32(QstTheme.AccentFrom), QstTheme.ToU32(QstTheme.AccentFrom),
+            QstTheme.ToU32(QstTheme.AccentTo), QstTheme.ToU32(QstTheme.AccentTo));
+    }
+
+    private static float PageFade(string id, string key)
+    {
+        if (!PageFades.TryGetValue(id, out (string Key, float Fade) page) || page.Key != key)
+            page = (key, PageFades.ContainsKey(id) ? 0f : 1f);
+        else if (page.Fade < 1f)
+        {
+            page.Fade += (1f - page.Fade) * Step(14f);
+            if (page.Fade > 0.995f)
+                page.Fade = 1f;
+        }
+
+        PageFades[id] = page;
+        return page.Fade;
+    }
+
+    private static void GradientDivider()
+    {
+        Vector2 pos = ImGui.GetCursorScreenPos();
+        float width = ImGui.GetContentRegionAvail().X;
+        float height = 1.5f * ImGuiHelpers.GlobalScale;
+        uint left = QstTheme.ToU32(QstTheme.WithAlpha(QstTheme.AccentFrom, 0.85f));
+        uint right = QstTheme.ToU32(QstTheme.WithAlpha(QstTheme.AccentTo, 0.2f));
+        ImGui.GetWindowDrawList().AddRectFilledMultiColor(pos, pos + new Vector2(width, height), left, right, right, left);
+        ImGui.Dummy(new Vector2(width, height));
+    }
+
+    private static void GradientOutline(Vector2 min, Vector2 max, float rounding, float thickness, float alpha)
+    {
+        if (alpha < 0.01f)
+            return;
+
+        float half = thickness / 2f;
+        min += new Vector2(half);
+        max -= new Vector2(half);
+        float width = Math.Max(1f, max.X - min.X);
+        float r = Math.Clamp(rounding - half, 0f, Math.Min(max.X - min.X, max.Y - min.Y) / 2f);
+        float step = 10f * ImGuiHelpers.GlobalScale;
+
+        List<Vector2> points = OutlinePoints;
+        points.Clear();
+        void Arc(Vector2 centre, float fromDeg)
+        {
+            for (int i = 0; i <= 6; i++)
+            {
+                float a = (fromDeg + 90f * i / 6) * MathF.PI / 180f;
+                points.Add(centre + new Vector2(MathF.Cos(a), MathF.Sin(a)) * r);
+            }
+        }
+
+        void Edge(Vector2 from, Vector2 to)
+        {
+            int count = Math.Max(1, (int)(Vector2.Distance(from, to) / step));
+            for (int i = 1; i < count; i++)
+                points.Add(Vector2.Lerp(from, to, i / (float)count));
+        }
+
+        Vector2 tl = new(min.X + r, min.Y + r), tr = new(max.X - r, min.Y + r);
+        Vector2 br = new(max.X - r, max.Y - r), bl = new(min.X + r, max.Y - r);
+        Arc(tl, 180f);
+        Edge(new Vector2(tl.X, min.Y), new Vector2(tr.X, min.Y));
+        Arc(tr, 270f);
+        Edge(new Vector2(max.X, tr.Y), new Vector2(max.X, br.Y));
+        Arc(br, 0f);
+        Edge(new Vector2(br.X, max.Y), new Vector2(bl.X, max.Y));
+        Arc(bl, 90f);
+        Edge(new Vector2(min.X, bl.Y), new Vector2(min.X, tl.Y));
+
+        ImDrawListPtr drawList = ImGui.GetWindowDrawList();
+        for (int i = 0; i < points.Count; i++)
+        {
+            Vector2 a = points[i], b = points[(i + 1) % points.Count];
+            float at = Math.Clamp(((a.X + b.X) / 2f - min.X) / width, 0f, 1f);
+            drawList.PathLineTo(a);
+            drawList.PathLineTo(b);
+            drawList.PathStroke(QstTheme.ToU32(QstTheme.WithAlpha(Vector4.Lerp(QstTheme.AccentFrom, QstTheme.AccentTo, at), alpha)),
+                ImDrawFlags.None, thickness);
+        }
+    }
+
+    private static void Shadow(ImDrawListPtr drawList, Vector2 min, Vector2 max, float rounding)
+    {
+        float scale = ImGuiHelpers.GlobalScale;
+        if (!ImGui.IsRectVisible(min - new Vector2(12f * scale), max + new Vector2(12f * scale)))
+            return;
+
+        uint colour = QstTheme.ToU32(new Vector4(0f, 0f, 0f, 0.04f));
+        for (int i = 5; i >= 1; i--)
+        {
+            float spread = 1.5f * scale * i;
+            drawList.AddRectFilled(min + new Vector2(-spread, 3f * scale - spread), max + new Vector2(spread, 3f * scale + spread),
+                colour, rounding + spread);
+        }
+    }
+
+    private static void TopHighlight(ImDrawListPtr drawList, Vector2 min, Vector2 max, float rounding)
+    {
+        float inset = MathF.Max(rounding, 4f * ImGuiHelpers.GlobalScale);
+        drawList.AddRectFilled(new Vector2(min.X + inset, min.Y + 1f), new Vector2(max.X - inset, min.Y + 2f),
+            QstTheme.ToU32(new Vector4(1f, 1f, 1f, 0.06f)));
+    }
+
     internal ref struct PageScope : IDisposable
     {
         private static readonly string Version = $"v{typeof(QstWidgets).Assembly.GetName().Version!.ToString(4)}";
         private readonly bool _visible;
+        private readonly ImRaii.StyleDisposable _fade;
 
         internal PageScope(string id, string title)
         {
@@ -382,7 +535,10 @@ internal static class QstWidgets
             ImGui.SetCursorPosX(ImGui.GetContentRegionMax().X - ImGui.CalcTextSize(Version).X);
             ImGui.TextColored(QstTheme.TextFaint, Version);
             ImGui.SetCursorPosY(top + barHeight);
-            ImGui.Separator();
+            GradientDivider();
+            float fade = PageFade(id, title);
+            ImGui.SetCursorPosY(ImGui.GetCursorPosY() + (1f - fade) * 8f * ImGuiHelpers.GlobalScale);
+            _fade = ImRaii.PushStyle(ImGuiStyleVar.Alpha, 0.15f + 0.85f * fade);
             _visible = ImGui.BeginChild($"{id}Page", Vector2.Zero, false);
         }
 
@@ -391,6 +547,7 @@ internal static class QstWidgets
         public void Dispose()
         {
             ImGui.EndChild();
+            _fade.Dispose();
             ImGui.EndGroup();
         }
     }
@@ -425,8 +582,10 @@ internal static class QstWidgets
             ImDrawListPtr drawList = ImGui.GetWindowDrawList();
             drawList.ChannelsSetCurrent(0);
             float rounding = 6f * ImGuiHelpers.GlobalScale;
+            Shadow(drawList, _topLeft, bottomRight, rounding);
             drawList.AddRectFilled(_topLeft, bottomRight, QstTheme.ToU32(QstTheme.CardBg), rounding);
             drawList.AddRect(_topLeft, bottomRight, QstTheme.ToU32(_borderColor), rounding);
+            TopHighlight(drawList, _topLeft, bottomRight, rounding);
             drawList.ChannelsMerge();
 
             ImGui.SetCursorScreenPos(new Vector2(_topLeft.X, bottomRight.Y));

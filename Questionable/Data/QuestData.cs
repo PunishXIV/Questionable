@@ -201,6 +201,14 @@ internal sealed class QuestData
     {
         _pluginLog = pluginLog;
         _serviceProvider = serviceProvider;
+        Stopwatch clock = Stopwatch.StartNew();
+        List<string> stages = [];
+        void Stage(string name)
+        {
+            stages.Add(string.Create(CultureInfo.InvariantCulture, $"{name} {clock.ElapsedMilliseconds} ms"));
+            clock.Restart();
+        }
+
         JournalGenreOverrides journalGenreOverrides = new()
         {
             ARelicRebornQuests = dataManager.GetExcelSheet<Quest>().GetRow(65742).JournalGenre.RowId,
@@ -221,9 +229,11 @@ internal sealed class QuestData
                 startingCities[quest.Quest.RowId] = redoChapter;
         }
 
+        Stage("chapters");
         ILookup<uint, Item> cardItemsByQuest = CreateCardRewardLookup(
             dataManager.GetExcelSheet<TripleTriadCardResident>(), dataManager.GetExcelSheet<Item>());
         ExcelSheet<ParamGrow> paramGrow = dataManager.GetExcelSheet<ParamGrow>();
+        Stage("card rewards");
 
         List<IQuestInfo> quests =
         [
@@ -235,6 +245,7 @@ internal sealed class QuestData
                         ? QuestInfo.ScaleExperience(x.ExpFactor, grow.ScaledQuestXP, grow.QuestExpModifier)
                         : 0)),
         ];
+        Stage("quests");
 
         quests.AddRange(
             dataManager.GetExcelSheet<BeastTribe>()
@@ -255,6 +266,7 @@ internal sealed class QuestData
 
                     return [new(x, 0, classJobUtils)];
                 }));
+        Stage("allied societies");
 
         quests.Add(new UnlockLinkQuestInfo(new(506), _L("Patch 7.2 Fantasia"), issuerDataId: 1052475));
         quests.Add(new UnlockLinkQuestInfo(new(568), _L("Patch 7.3 Fantasia"), issuerDataId: 1052475));
@@ -268,6 +280,7 @@ internal sealed class QuestData
                 [.. AetherCurrentZoneQuests[(ushort)x.Territory.RowId].Select(q => new PreviousQuestInfo(new QuestId(q)))])));
 
         _quests = quests.ToDictionary(x => x.QuestId, x => x);
+        Stage("aether currents");
 
         AddPreviousQuest(new(5008), new(4933));
         AddPreviousQuest(new(5012), new(4959));
@@ -462,14 +475,17 @@ internal sealed class QuestData
         SeasonalQuests = [.. _quests.Values.OfType<QuestInfo>().Where(x => x.IsSeasonalEvent).OrderBy(x => x.QuestId.Value)];
         _issuers = [.. _quests.Values.Select(x => x.IssuerDataId)];
 
+        HashSet<ElementId> requiredByMainScenario = [.. MainScenarioQuests.SelectMany(x => x.PreviousQuests).Select(x => x.QuestId)];
         LastMainScenarioQuestId = MainScenarioQuests
-            .Where(x => !MainScenarioQuests.Any(y => y.PreviousQuests.Any(z => z.QuestId == x.QuestId)))
+            .Where(x => !requiredByMainScenario.Contains(x.QuestId))
             .Select(x => (QuestId)x.QuestId)
             .FirstOrDefault() ?? new QuestId(0);
         RedeemableItems = quests.Where(x => x is QuestInfo)
             .Cast<QuestInfo>()
             .SelectMany(x => x.ItemRewards.Union(x.TripleTriadCardRewards))
             .ToImmutableHashSet();
+        Stage("fixups");
+        _pluginLog?.Information("QuestData: {Stages}", string.Join(", ", stages));
     }
 
     internal static ILookup<uint, Item> CreateCardRewardLookup(IEnumerable<TripleTriadCardResident> cards,

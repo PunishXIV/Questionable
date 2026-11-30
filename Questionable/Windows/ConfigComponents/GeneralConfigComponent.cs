@@ -295,6 +295,11 @@ internal sealed class GeneralConfigComponent : ConfigComponent
                 Save();
             }
 
+            DrawCheckbox(_L("Show remaining tasks"),
+                () => Configuration.General.ShowRemainingTasks,
+                value => Configuration.General.ShowRemainingTasks = value,
+                _L("Lists what Questionable is doing now and the next few steps in the quest window."));
+
             DrawCheckbox(_L("Show window on start"),
                 () => Configuration.Advanced.ShowWindowOnStart,
                 value => Configuration.Advanced.ShowWindowOnStart = value,

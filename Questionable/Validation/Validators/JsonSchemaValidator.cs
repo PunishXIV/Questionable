@@ -8,9 +8,9 @@ namespace Questionable.Validation.Validators;
 internal sealed class JsonSchemaValidator : IQuestValidator
 {
     private readonly Dictionary<ElementId, JsonNode> _questNodes = [];
-    private JsonSchema? _questSchema;
+    private readonly Lazy<JsonSchema> _questSchema = new(LoadSchemas);
 
-    public JsonSchemaValidator()
+    private static JsonSchema LoadSchemas()
     {
         SchemaRegistry.Global.Register(
             new("https://qstxiv.github.io/schema/common-aethernetshard.json"),
@@ -27,15 +27,15 @@ internal sealed class JsonSchemaValidator : IQuestValidator
         SchemaRegistry.Global.Register(
             new("https://qstxiv.github.io/schema/common-vector3-v2.json"),
             JsonSchema.FromStream(AssemblyModelLoader.CommonVector3Stream).AsTask().Result);
+        return JsonSchema.FromStream(AssemblyQuestLoader.QuestSchemaStream).AsTask().Result;
     }
 
     public IEnumerable<ValidationIssue> Validate(Quest quest)
     {
-        _questSchema ??= JsonSchema.FromStream(AssemblyQuestLoader.QuestSchemaStream).AsTask().Result;
 
         if (_questNodes.TryGetValue(quest.Id, out JsonNode? questNode))
         {
-            EvaluationResults evaluationResult = _questSchema.Evaluate(questNode, new()
+            EvaluationResults evaluationResult = _questSchema.Value.Evaluate(questNode, new()
             {
                 Culture = CultureInfo.InvariantCulture,
                 OutputFormat = OutputFormat.List
@@ -58,14 +58,13 @@ internal sealed class JsonSchemaValidator : IQuestValidator
     // The schema describes whole quest files, so the step is checked inside a minimal one.
     internal List<string> CheckStep(JsonNode step)
     {
-        _questSchema ??= JsonSchema.FromStream(AssemblyQuestLoader.QuestSchemaStream).AsTask().Result;
         JsonObject quest = new()
         {
             ["$schema"] = QuestPathJson.SchemaUrl,
             ["Author"] = "-",
             ["QuestSequence"] = new JsonArray(new JsonObject { ["Sequence"] = 0, ["Steps"] = new JsonArray(step.DeepClone()) }),
         };
-        EvaluationResults result = _questSchema.Evaluate(quest, new()
+        EvaluationResults result = _questSchema.Value.Evaluate(quest, new()
         {
             Culture = CultureInfo.InvariantCulture,
             OutputFormat = OutputFormat.List

@@ -347,6 +347,7 @@ internal sealed class Configuration : IPluginConfiguration
         public bool ShowIncompleteSeasonalEvents { get; set; } = true;
         public bool ShowCompleteSeasonalEvents { get; set; }
         public bool HideInAllInstances { get; set; } = true;
+        public bool ShowRemainingTasks { get; set; }
         public bool ConfigureTextAdvance { get; set; } = true;
         public bool DontSkipCutscenes { get; set; }
         public bool SkipLowPriorityDuties { get; set; }

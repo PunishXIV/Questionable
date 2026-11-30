@@ -1,2 +1,5 @@
 - Feature: The settings window has a search box. It finds settings by name or help text, lists only the pages that have them and highlights the matching sections. -Kage
 - Change: Crafting stops that ask you to craft by hand or clear Artisan's queue no longer send an error report. -Kage
+- Feature: New 'Show remaining tasks' option (Basics > UI) shows what Questionable is doing and its next steps without debug mode. -Kage
+- Change: Smoother windows: the side menu eases between pages with a sliding marker, pages fade in, sections have soft shadows and the search box lights up while you type. -Kage
+- Change: Installing or updating Questionable finishes right away; it gets ready in the background over the next few seconds. -Kage

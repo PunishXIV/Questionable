@@ -27,8 +27,8 @@ public sealed class ConfigWindowTests
     public void Match_MarksOnlyMatchingCards()
     {
         var result = ConfigWindow.Match(Index, "REPAIR");
-        Assert.Equal(new[] { "Rewards" }, result.Keys);
-        Assert.Equal(new[] { "Between quests" }, result["Rewards"].Cards);
+        Assert.Equal("Rewards", Assert.Single(result.Keys));
+        Assert.Equal("Between quests", Assert.Single(result["Rewards"].Cards));
     }
 
     [Fact]

@@ -89,6 +89,40 @@ public sealed class PluginLifetimeTests
         Assert.Equal(3, events.Count);
     }
 
+    [Fact]
+    public async Task UnloadDuringStartup_WaitsThenCleansUp()
+    {
+        var initializationStarted = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var finishInitialization = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        List<string> events = [];
+        var lifetime = new PluginLifetime();
+        ServiceCollection registrations = [];
+        registrations.AddSingleton(_ => new AsyncService(events));
+        Task load = lifetime.InitializeAsync(async () =>
+        {
+            var services = registrations.BuildServiceProvider();
+            lifetime.SetServices(services);
+            services.GetRequiredService<AsyncService>();
+            initializationStarted.SetResult();
+            await finishInitialization.Task.WaitAsync(TimeSpan.FromSeconds(5));
+            events.Add("built");
+        }, () =>
+        {
+            events.Add("stop-events");
+            return ValueTask.CompletedTask;
+        }, () => events.Add("globals"), _ => { }, CancellationToken.None);
+
+        await initializationStarted.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        Task unload = lifetime.DisposeAsync().AsTask();
+        await Task.Delay(100);
+        Assert.False(unload.IsCompleted);
+
+        finishInitialization.SetResult();
+        await load.WaitAsync(TimeSpan.FromSeconds(5));
+        await unload.WaitAsync(TimeSpan.FromSeconds(5));
+        Assert.Equal(["built", "stop-events", "dispose-async", "globals"], events);
+    }
+
     private sealed class FailedInitializer { }
 
     private sealed class EventSource(List<string> events) : IDisposable

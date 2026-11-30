@@ -26,6 +26,7 @@ public sealed class QuestionablePlugin(
     ITextureProvider textureProvider) : IAsyncDalamudPlugin
 {
     private readonly PluginLifetime _lifetime = new();
+    private readonly CancellationTokenSource _buildCancel = new();
 #pragma warning disable CA2213 // These captured references are owned and disposed by PluginLifetime's DI container.
     private DalamudInitializer? _initializer;
     private QuestController? _questController;
@@ -33,38 +34,49 @@ public sealed class QuestionablePlugin(
 #pragma warning restore CA2213
     private Configuration? _runtimeConfiguration;
     private bool _ecommonsInitialized;
+    private readonly Stopwatch _loadClock = new();
+    private readonly List<string> _loadStages = [];
 
-    public async Task LoadAsync(CancellationToken cancellationToken)
+    public Task LoadAsync(CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(pluginInterface);
         ArgumentNullException.ThrowIfNull(chatGui);
+        _ = BuildInBackground();
+        return Task.CompletedTask;
+    }
 
+    private async Task BuildInBackground()
+    {
         try
         {
             // Off the thread-pool thread LoadAsync runs on; Dalamud warns against blocking there.
             await _lifetime.InitializeAsync(
-                () => Task.Run(BuildAndInitialize, cancellationToken), StopEventSourcesAsync, ReleaseGlobals,
-                e => pluginLog.Error(e, "Unable to finish plugin cleanup"), cancellationToken).ConfigureAwait(false);
+                () => Task.Run(BuildAndInitialize, _buildCancel.Token), StopEventSourcesAsync, ReleaseGlobals,
+                e => pluginLog.Error(e, "Unable to finish plugin cleanup"), _buildCancel.Token).ConfigureAwait(false);
         }
-        catch (OperationCanceledException)
+        catch (Exception) when (_buildCancel.IsCancellationRequested)
         {
-            throw;
         }
-        catch (Exception)
+        catch (Exception e)
         {
+            pluginLog.Error(e, "Unable to load plugin");
             try
             {
                 chatGui.PrintError(_L("Unable to load plugin, check /xllog for details"), _L("Questionable"));
             }
             catch
             {
-                // Reporting a load failure must not replace its original exception.
+                // Reporting a load failure must not hide it from the log above.
             }
-            throw;
         }
     }
 
-    public ValueTask DisposeAsync() => _lifetime.DisposeAsync();
+    public async ValueTask DisposeAsync()
+    {
+        await _buildCancel.CancelAsync().ConfigureAwait(false);
+        await _lifetime.DisposeAsync().ConfigureAwait(false);
+        _buildCancel.Dispose();
+    }
 
     private async ValueTask StopEventSourcesAsync()
     {
@@ -128,6 +140,8 @@ public sealed class QuestionablePlugin(
 
     private void BuildAndInitialize()
     {
+        long loadStart = Stopwatch.GetTimestamp();
+        _loadClock.Restart();
         ECommonsMain.Init(pluginInterface, this, Module.DalamudReflector);
         _ecommonsInitialized = true;
         WrathIPCWrapper.Init(pluginInterface);
@@ -135,6 +149,7 @@ public sealed class QuestionablePlugin(
         {
             Developer = "alydev and Kagekazu",
         });
+        LoadStage("ECommons");
 
         HashSet<string> namespaces = typeof(QuestionablePlugin).Assembly.GetTypes()
             .Select(x => x.Namespace).OfType<string>().ToHashSet();
@@ -229,15 +244,36 @@ public sealed class QuestionablePlugin(
 
         var serviceProvider = serviceCollection.BuildServiceProvider();
         _lifetime.SetServices(serviceProvider);
+        LoadStage("settings and container");
         Initialize(serviceProvider);
+        LoadStage("everything else");
+        pluginLog.Information("Loaded in {Total} ms: {Stages}",
+            (long)Stopwatch.GetElapsedTime(loadStart).TotalMilliseconds, string.Join(", ", _loadStages));
+        _loadStages.Clear();
+    }
+
+    private void LoadStage(string name)
+    {
+        _loadStages.Add(string.Create(CultureInfo.InvariantCulture, $"{name} {_loadClock.ElapsedMilliseconds} ms"));
+        _loadClock.Restart();
     }
 
 
     private void Initialize(IServiceProvider serviceProvider)
     {
+        serviceProvider.GetRequiredService<QuestData>();
+        LoadStage("quest data");
+        serviceProvider.GetRequiredService<TerritoryData>();
+        LoadStage("territory data");
+        serviceProvider.GetRequiredService<JsonSchemaValidator>();
+        LoadStage("schemas");
+        serviceProvider.GetRequiredService<QuestValidator>();
+        LoadStage("validators");
         // Resolve before the registry loads: it discards a bundle left by an older plugin version.
         _pathDataUpdater = serviceProvider.GetRequiredService<PathDataUpdater>();
+        LoadStage("path updater");
         serviceProvider.GetRequiredService<QuestRegistry>().Reload(projectInBackground: true);
+        LoadStage("quest paths");
         serviceProvider.GetRequiredService<QuestBattleConfigComponent>().Reload();
         serviceProvider.GetRequiredService<ProfileController>();
         _questController = serviceProvider.GetRequiredService<QuestController>();

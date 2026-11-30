@@ -10315,4 +10315,14 @@ Right click: Copy without .json</Value>
     <Key>No settings found</Key>
     <Value lang="en">No settings found</Value>
   </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
+    <Key>Show remaining tasks</Key>
+    <Value lang="en">Show remaining tasks</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
+    <Key>Lists what Questionable is doing now and the next few steps in the quest window.</Key>
+    <Value lang="en">Lists what Questionable is doing now and the next few steps in the quest window.</Value>
+  </Entry>
 </I18N>
