@@ -270,18 +270,6 @@ internal sealed class GeneralConfigComponent : ConfigComponent
     {
         using (QstWidgets.TitledCard(_L("UI")))
         {
-            bool useQuestionableTheme = Configuration.General.UseQuestionableTheme;
-            if (ImGui.Checkbox(_L("Use Questionable theme"), ref useQuestionableTheme))
-            {
-                Configuration.General.UseQuestionableTheme = useQuestionableTheme;
-                Save();
-            }
-
-            if (ImGui.IsItemHovered())
-            {
-                QstWidgets.Tooltip(_L("When disabled, Questionable's windows use your Dalamud style/theme instead."));
-            }
-
             bool showIncompleteEvents = Configuration.General.ShowIncompleteSeasonalEvents;
             if (ImGui.Checkbox(_L("Show seasonal events"), ref showIncompleteEvents))
             {

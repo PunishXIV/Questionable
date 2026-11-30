@@ -17,6 +17,7 @@ internal sealed class JournalProgressWindow : LWindow, IDisposable
     private readonly TravelUnlockComponent _travelUnlockComponent;
     private readonly ZoneMapComponent _zoneMapComponent;
     private readonly QuestLinesComponent _questLinesComponent;
+    private readonly GameIcons _gameIcons;
 
     public JournalProgressWindow(
         QuestJournalComponent questJournalComponent,
@@ -31,12 +32,14 @@ internal sealed class JournalProgressWindow : LWindow, IDisposable
         ContentProgressComponent contentProgressComponent,
         TravelUnlockComponent travelUnlockComponent,
         ZoneMapComponent zoneMapComponent,
-        QuestLinesComponent questLinesComponent)
+        QuestLinesComponent questLinesComponent,
+        GameIcons gameIcons)
         : base(_L("Journal Progress") + "###QuestionableJournalProgress")
     {
         _configuration = configuration;
         _zoneMapComponent = zoneMapComponent;
         _questLinesComponent = questLinesComponent;
+        _gameIcons = gameIcons;
         _contentProgressComponent = contentProgressComponent;
         _travelUnlockComponent = travelUnlockComponent;
         _pluginInterface = pluginInterface;
@@ -97,10 +100,12 @@ internal sealed class JournalProgressWindow : LWindow, IDisposable
     {
         WindowConfig windowConfig = _configuration.JournalWindowConfig;
         string page = windowConfig.Page;
-        using ImRaii.ChildDisposable content = QstWidgets.SideMenu("Journal", _pages, ref page);
-        if (page != windowConfig.Page)
+        bool collapsed = windowConfig.MenuCollapsed;
+        using QstWidgets.PageScope content = QstWidgets.SideMenu("Journal", _pages, ref page, ref collapsed, _gameIcons.PluginIcon());
+        if (page != windowConfig.Page || collapsed != windowConfig.MenuCollapsed)
         {
             windowConfig.Page = page;
+            windowConfig.MenuCollapsed = collapsed;
             _pluginInterface.SavePluginConfig(_configuration);
         }
 

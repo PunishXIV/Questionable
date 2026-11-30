@@ -4,3 +4,6 @@
 - Feature: The path editor can reload a quest from disk, and keeps your selected step when you save or reload -Kage
 - Change: The Expert settings page is sorted into Gameplay, Path writing, Testing and Debug readouts sections -Kage
 - Feature: The path editor's zone, next quest, item and emote fields are searchable dropdowns with in-game names -Kage
+- Change: Questionable's windows use the Puni.sh colours -Kage
+- Change: Settings and Journal have a new side menu that you can collapse -Kage
+- Change: About moved from the bottom of Expert to its own page in Settings -Kage

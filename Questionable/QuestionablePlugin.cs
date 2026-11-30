@@ -212,7 +212,6 @@ public sealed class QuestionablePlugin(
         _runtimeConfiguration = configuration;
         Configuration.InitializeRuntime(configuration);
         LocalizeShortcut.Initialize(configuration, dataManager, clientState);
-        QstTheme.Initialize(configuration);
 
         serviceCollection.AddQuestionable();
 

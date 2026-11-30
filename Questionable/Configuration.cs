@@ -344,7 +344,6 @@ internal sealed class Configuration : IPluginConfiguration
         public string DisplayName { get; set; } = "Anonymous";
         public bool UseEscToCancelQuesting { get; set; } = true;
         public bool StopOnPlayerMove { get; set; }
-        public bool UseQuestionableTheme { get; set; } = true;
         public bool ShowIncompleteSeasonalEvents { get; set; } = true;
         public bool ShowCompleteSeasonalEvents { get; set; }
         public bool HideInAllInstances { get; set; } = true;

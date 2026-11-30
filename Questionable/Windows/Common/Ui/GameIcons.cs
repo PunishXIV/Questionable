@@ -8,9 +8,35 @@ namespace Questionable.Windows.Common.Ui;
 internal sealed class GameIcons(
     IDataManager dataManager,
     ITextureProvider textureProvider,
+    IDalamudPluginInterface pluginInterface,
     ILogger<GameIcons> logger) : IDisposable
 {
     private readonly Dictionary<(uint IconId, int Size), IDalamudTextureWrap?> _cache = [];
+    private Task<IDalamudTextureWrap?>? _pluginIcon;
+
+    public IDalamudTextureWrap? PluginIcon()
+    {
+        _pluginIcon ??= LoadPluginIcon();
+        return _pluginIcon.IsCompletedSuccessfully ? _pluginIcon.Result : null;
+    }
+
+    private async Task<IDalamudTextureWrap?> LoadPluginIcon()
+    {
+        if (pluginInterface.Manifest.IconUrl is not { Length: > 0 } url)
+            return null;
+
+        try
+        {
+            using HttpClient http = new() { Timeout = TimeSpan.FromSeconds(15) };
+            byte[] image = await http.GetByteArrayAsync(new Uri(url)).ConfigureAwait(false);
+            return await textureProvider.CreateFromImageAsync(image, "Questionable plugin icon").ConfigureAwait(false);
+        }
+        catch (Exception e)
+        {
+            logger.LogWarning(e, "Could not load the plugin icon from {Url}", url);
+            return null;
+        }
+    }
 
     public bool DrawInline(uint iconId)
     {
@@ -105,5 +131,7 @@ internal sealed class GameIcons(
         foreach (IDalamudTextureWrap? texture in _cache.Values)
             texture?.Dispose();
         _cache.Clear();
+        if (_pluginIcon is { IsCompletedSuccessfully: true, Result: { } icon })
+            icon.Dispose();
     }
 }

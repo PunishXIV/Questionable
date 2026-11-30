@@ -1,4 +1,5 @@
 using System.Runtime.CompilerServices;
+using Dalamud.Interface.Textures.TextureWraps;
 using Dalamud.Interface.Utility;
 
 namespace Questionable.Windows.Common.Ui;
@@ -160,79 +161,183 @@ internal static class QstWidgets
 
     internal sealed record MenuPage(string Group, string Id, string Label, FontAwesomeIcon Icon);
 
-    public static ImRaii.ChildDisposable SideMenu(string id, IReadOnlyList<MenuPage> pages, ref string selected)
+    public static PageScope SideMenu(string id, IReadOnlyList<MenuPage> pages, ref string selected, ref bool collapsed,
+        IDalamudTextureWrap? logo)
     {
         float scale = ImGuiHelpers.GlobalScale;
         string current = selected;
         if (!pages.Any(x => x.Id == current))
             selected = pages[0].Id;
 
-        bool iconsOnly = ImGui.GetContentRegionAvail().X < 560f * scale;
-        float rowHeight = ImGui.GetFrameHeight();
-        float width = iconsOnly ? rowHeight + 12f * scale : 170f * scale;
+        bool narrow = ImGui.GetContentRegionAvail().X < 560f * scale;
+        bool iconsOnly = collapsed || narrow;
+        float rowHeight = 36f * scale;
+        float width = (iconsOnly ? 60f : 200f) * scale;
+        DrawMenuPanel(width);
 
         using (ImRaii.ChildDisposable menu = ImRaii.Child($"{id}Menu", new Vector2(width, 0), border: false))
         {
             if (menu)
             {
-                string? group = null;
-                foreach (MenuPage page in pages)
+                MenuTitle(logo, iconsOnly, rowHeight);
+                float listHeight = ImGui.GetContentRegionAvail().Y - (narrow ? 0 : rowHeight + ImGui.GetStyle().ItemSpacing.Y);
+                using (ImRaii.ChildDisposable list = ImRaii.Child($"{id}MenuList", new Vector2(0, listHeight), border: false))
                 {
-                    if (page.Group != group)
+                    if (list)
                     {
-                        group = page.Group;
-                        ImGui.Spacing();
-                        if (iconsOnly)
-                            ImGui.Separator();
-                        else
-                            ImGui.TextColored(QstTheme.TextMuted, group.ToUpper(CultureInfo.CurrentUICulture));
-                    }
+                        string? group = null;
+                        foreach (MenuPage page in pages)
+                        {
+                            if (page.Group != group)
+                            {
+                                group = page.Group;
+                                ImGui.Spacing();
+                                if (iconsOnly)
+                                    ImGui.Separator();
+                                else
+                                {
+                                    ImGui.SetWindowFontScale(0.85f);
+                                    ImGui.TextColored(QstTheme.TextFaint, group.ToUpper(CultureInfo.CurrentUICulture));
+                                    ImGui.SetWindowFontScale(1f);
+                                }
+                            }
 
-                    if (MenuRow(page, page.Id == selected, iconsOnly, rowHeight))
-                        selected = page.Id;
+                            if (MenuRow(page.Id, page.Icon, page.Label, page.Id == selected, iconsOnly, rowHeight))
+                                selected = page.Id;
+                            ImGui.Dummy(new Vector2(0, 2f * scale));
+                        }
+                    }
                 }
+
+                if (!narrow && MenuRow("CollapseMenu", collapsed ? FontAwesomeIcon.AngleDoubleRight : FontAwesomeIcon.AngleDoubleLeft,
+                        collapsed ? _L("Expand menu") : _L("Collapse menu"), false, iconsOnly, rowHeight))
+                    collapsed = !collapsed;
             }
         }
 
         ImGui.SameLine();
-        return ImRaii.Child($"{id}Page", Vector2.Zero, border: false);
+        string open = selected;
+        return new PageScope(id, pages.First(x => x.Id == open).Label);
     }
 
-    private static bool MenuRow(MenuPage page, bool active, bool iconsOnly, float height)
+    // The window's own clip rect stops at its padding, so the panel needs a wider one to reach the edges.
+    private static void DrawMenuPanel(float width)
+    {
+        ImGuiStylePtr style = ImGui.GetStyle();
+        Vector2 window = ImGui.GetWindowPos();
+        float left = window.X + style.WindowBorderSize;
+        float top = window.Y + ImGui.GetCursorStartPos().Y - style.WindowPadding.Y;
+        float right = ImGui.GetCursorScreenPos().X + width + style.ItemSpacing.X / 2f;
+        float bottom = window.Y + ImGui.GetWindowSize().Y - style.WindowBorderSize;
+
+        ImDrawListPtr drawList = ImGui.GetWindowDrawList();
+        drawList.PushClipRect(new Vector2(left, top), new Vector2(right + 1, bottom), false);
+        drawList.AddRectFilled(new Vector2(left, top), new Vector2(right, bottom), QstTheme.ToU32(QstTheme.PanelDark),
+            style.WindowRounding, ImDrawFlags.RoundCornersBottomLeft);
+        drawList.AddLine(new Vector2(right, top), new Vector2(right, bottom), QstTheme.ToU32(QstTheme.Edge));
+        drawList.PopClipRect();
+    }
+
+    private static void MenuTitle(IDalamudTextureWrap? logo, bool iconsOnly, float height)
+    {
+        float scale = ImGuiHelpers.GlobalScale;
+        Vector2 pos = ImGui.GetCursorScreenPos();
+        ImDrawListPtr drawList = ImGui.GetWindowDrawList();
+        float size = 36f * scale;
+        height = MathF.Max(height, size);
+        float x = iconsOnly ? pos.X + (ImGui.GetContentRegionAvail().X - size) / 2f : pos.X;
+        if (logo != null)
+            drawList.AddImage(logo.Handle, new Vector2(x, pos.Y + (height - size) / 2f), new Vector2(x + size, pos.Y + (height + size) / 2f));
+        else
+        {
+            using (ImRaii.PushFont(UiBuilder.IconFont))
+            {
+                string icon = FontAwesomeIcon.QuestionCircle.ToIconString();
+                Vector2 iconSize = ImGui.CalcTextSize(icon);
+                drawList.AddText(new Vector2(x + (size - iconSize.X) / 2f, pos.Y + (height - iconSize.Y) / 2f),
+                    QstTheme.ToU32(QstTheme.Accent), icon);
+            }
+        }
+
+        if (!iconsOnly)
+        {
+            const string name = "Questionable";
+            Vector2 textSize = ImGui.CalcTextSize(name);
+            drawList.AddText(new Vector2(x + size + 8f * scale, pos.Y + (height - textSize.Y) / 2f), QstTheme.ToU32(QstTheme.Text), name);
+        }
+
+        ImGui.Dummy(new Vector2(ImGui.GetContentRegionAvail().X, height));
+    }
+
+    private static bool MenuRow(string id, FontAwesomeIcon icon, string label, bool active, bool iconsOnly, float height)
     {
         float scale = ImGuiHelpers.GlobalScale;
         Vector2 pos = ImGui.GetCursorScreenPos();
         Vector2 size = new(ImGui.GetContentRegionAvail().X, height);
-        bool clicked = ImGui.InvisibleButton(page.Id, size);
+        bool clicked = ImGui.InvisibleButton(id, size);
         bool hovered = ImGui.IsItemHovered();
 
         ImDrawListPtr drawList = ImGui.GetWindowDrawList();
         if (active || hovered)
-            drawList.AddRectFilled(pos, pos + size,
-                QstTheme.ToU32(active ? QstTheme.WithAlpha(QstTheme.Accent, 0.15f) : QstTheme.WithAlpha(QstTheme.Text, 0.06f)),
-                4f * scale);
+            drawList.AddRectFilled(pos, pos + size, QstTheme.ToU32(active ? QstTheme.AccentSoft : QstTheme.CardHovered), 8f * scale);
+        if (active)
+        {
+            float barTop = pos.Y + height / 4f;
+            drawList.AddRectFilledMultiColor(new Vector2(pos.X, barTop), new Vector2(pos.X + 3f * scale, barTop + height / 2f),
+                QstTheme.ToU32(QstTheme.AccentFrom), QstTheme.ToU32(QstTheme.AccentFrom),
+                QstTheme.ToU32(QstTheme.AccentTo), QstTheme.ToU32(QstTheme.AccentTo));
+        }
 
-        uint color = QstTheme.ToU32(active ? QstTheme.Accent : QstTheme.Text);
-        string icon = page.Icon.ToIconString();
-        float x = pos.X + 6f * scale;
+        string glyph = icon.ToIconString();
         using (ImRaii.PushFont(UiBuilder.IconFont))
         {
-            Vector2 iconSize = ImGui.CalcTextSize(icon);
-            drawList.AddText(new Vector2(x, pos.Y + (height - iconSize.Y) / 2f), color, icon);
+            Vector2 iconSize = ImGui.CalcTextSize(glyph);
+            drawList.AddText(pos + (new Vector2(height) - iconSize) / 2f,
+                QstTheme.ToU32(active ? QstTheme.Accent : hovered ? QstTheme.Text : QstTheme.TextMuted), glyph);
         }
 
         if (iconsOnly)
         {
             if (hovered)
-                Tooltip(page.Label);
+                Tooltip(label);
         }
         else
         {
-            Vector2 textSize = ImGui.CalcTextSize(page.Label);
-            drawList.AddText(new Vector2(x + 22f * scale, pos.Y + (height - textSize.Y) / 2f), color, page.Label);
+            Vector2 textSize = ImGui.CalcTextSize(label);
+            drawList.AddText(new Vector2(pos.X + height + 2f * scale, pos.Y + (height - textSize.Y) / 2f),
+                QstTheme.ToU32(active || hovered ? QstTheme.Text : QstTheme.TextMuted), label);
         }
 
         return clicked;
+    }
+
+    internal ref struct PageScope : IDisposable
+    {
+        private static readonly string Version = $"v{typeof(QstWidgets).Assembly.GetName().Version!.ToString(4)}";
+        private readonly bool _visible;
+
+        internal PageScope(string id, string title)
+        {
+            ImGui.BeginGroup();
+            float top = ImGui.GetCursorPosY();
+            float barHeight = 52f * ImGuiHelpers.GlobalScale;
+            ImGui.SetCursorPosY(top + (barHeight - ImGui.GetTextLineHeight()) / 2f);
+            ImGui.TextUnformatted(title);
+            ImGui.SameLine();
+            ImGui.SetCursorPosX(ImGui.GetContentRegionMax().X - ImGui.CalcTextSize(Version).X);
+            ImGui.TextColored(QstTheme.TextFaint, Version);
+            ImGui.SetCursorPosY(top + barHeight);
+            ImGui.Separator();
+            _visible = ImGui.BeginChild($"{id}Page", Vector2.Zero, false);
+        }
+
+        public static implicit operator bool(PageScope scope) => scope._visible;
+
+        public void Dispose()
+        {
+            ImGui.EndChild();
+            ImGui.EndGroup();
+        }
     }
 
     internal sealed class CardScope : IDisposable
@@ -265,7 +370,7 @@ internal static class QstWidgets
             ImDrawListPtr drawList = ImGui.GetWindowDrawList();
             drawList.ChannelsSetCurrent(0);
             float rounding = 6f * ImGuiHelpers.GlobalScale;
-            drawList.AddRectFilled(_topLeft, bottomRight, QstTheme.ToU32(QstTheme.InputBg), rounding);
+            drawList.AddRectFilled(_topLeft, bottomRight, QstTheme.ToU32(QstTheme.CardBg), rounding);
             drawList.AddRect(_topLeft, bottomRight, QstTheme.ToU32(_borderColor), rounding);
             drawList.ChannelsMerge();
 

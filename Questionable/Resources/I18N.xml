@@ -3989,24 +3989,6 @@
     <!--<Value lang="ko">즉시 퀘스트</Value>-->
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
-    <Key>Use Questionable theme</Key>
-    <Value lang="en">Use Questionable theme</Value>
-    <Value lang="ja-jp">Questionableのテーマを使用</Value>
-    <Value lang="zh-cn">使用 Questionable 主题</Value>
-    <Value lang="zh-tw">使用 Questionable 主題</Value>
-    <Value lang="ko">Questionable 테마 사용</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
-    <Key>When disabled, Questionable's windows use your Dalamud style/theme instead.</Key>
-    <Value lang="en">When disabled, Questionable's windows use your Dalamud style/theme instead.</Value>
-    <Value lang="ja-jp">無効にすると、QuestionableのウィンドウはDalamudのスタイル/テーマを使用します。</Value>
-    <Value lang="zh-cn">禁用后，Questionable 的窗口将改用你的 Dalamud 风格/主题。</Value>
-    <Value lang="zh-tw">停用後，Questionable 的視窗將改用你的 Dalamud 風格/主題。</Value>
-    <Value lang="ko">비활성화 시 Questionable은 Dalamud의 스타일/테마를 대신 사용합니다.</Value>
-  </Entry>
-  <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
     <Key>No supported quests</Key>
     <Value lang="en">No supported quests</Value>
@@ -10307,5 +10289,15 @@ Right click: Copy without .json</Value>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>No travel (1)</Key>
     <Value lang="en">No travel (1)</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/Common/Ui/QstWidgets.cs -->
+    <Key>Collapse menu</Key>
+    <Value lang="en">Collapse menu</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/Common/Ui/QstWidgets.cs -->
+    <Key>Expand menu</Key>
+    <Value lang="en">Expand menu</Value>
   </Entry>
 </I18N>

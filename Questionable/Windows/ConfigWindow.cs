@@ -14,6 +14,7 @@ internal sealed class ConfigWindow
     private readonly IDalamudPluginInterface _pluginInterface;
     private readonly StopConditionComponent _stopConditionComponent;
     private readonly NotificationConfigComponent _notificationConfigComponent;
+    private readonly GameIcons _gameIcons;
     private readonly QstWidgets.MenuPage[] _pages;
 
     public ConfigWindow(
@@ -26,6 +27,7 @@ internal sealed class ConfigWindow
     StopConditionComponent stopConditionComponent,
     NotificationConfigComponent notificationConfigComponent,
     DebugConfigComponent debugConfigComponent,
+    GameIcons gameIcons,
     Configuration configuration) : base(_L("Config - Questionable") + "###QuestionableConfig")
     {
         _configuration = configuration;
@@ -38,6 +40,7 @@ internal sealed class ConfigWindow
         _pluginInterface = pluginInterface;
         _stopConditionComponent = stopConditionComponent;
         _notificationConfigComponent = notificationConfigComponent;
+        _gameIcons = gameIcons;
 
         // Page ids are saved as the last open page; don't rename them.
         string playing = _L("Playing"), content = _L("Content"), automation = _L("Automation"), plugin = _L("Setup");
@@ -54,6 +57,7 @@ internal sealed class ConfigWindow
             new(automation, "Profiles", _L("Profiles"), FontAwesomeIcon.IdCard),
             new(plugin, "Plugins", _L("Plugins"), FontAwesomeIcon.PuzzlePiece),
             new(plugin, "Advanced", _L("Expert"), FontAwesomeIcon.Wrench),
+            new(plugin, "About", _L("About"), FontAwesomeIcon.InfoCircle),
         ];
 
         Size = new Vector2(760, 600);
@@ -76,23 +80,26 @@ internal sealed class ConfigWindow
     public override void DrawContent()
     {
         string page = WindowConfig.Page;
-        if (_configuration.Profiles.Count > 0 && page is not ("Plugins" or "Profiles"))
+        bool collapsed = WindowConfig.MenuCollapsed;
+        using QstWidgets.PageScope content =
+            QstWidgets.SideMenu("QuestionableConfig", _pages, ref page, ref collapsed, _gameIcons.PluginIcon());
+        if (page != WindowConfig.Page || collapsed != WindowConfig.MenuCollapsed)
+        {
+            WindowConfig.Page = page;
+            WindowConfig.MenuCollapsed = collapsed;
+            SaveWindowConfig();
+        }
+
+        if (!content)
+            return;
+
+        if (_configuration.Profiles.Count > 0 && page is not ("Plugins" or "Profiles" or "About"))
         {
             if (_configuration.ActiveProfileName is { } profileName)
                 ImGui.TextColored(QstTheme.Amber, _LF("Editing profile '{0}': changes only apply to this profile.", profileName));
             else
                 ImGui.TextDisabled(_L("Editing the default settings."));
         }
-
-        using ImRaii.ChildDisposable content = QstWidgets.SideMenu("QuestionableConfig", _pages, ref page);
-        if (page != WindowConfig.Page)
-        {
-            WindowConfig.Page = page;
-            SaveWindowConfig();
-        }
-
-        if (!content)
-            return;
 
         switch (page)
         {
@@ -107,6 +114,7 @@ internal sealed class ConfigWindow
             case "Profiles": _profilesConfigComponent.Draw(); break;
             case "Plugins": _pluginConfigComponent.DrawPage(); break;
             case "Advanced": _debugConfigComponent.Draw(); break;
+            case "About": PunishLib.ImGuiMethods.AboutTab.Draw("Questionable"); break;
         }
     }
 }
