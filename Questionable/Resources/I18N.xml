@@ -4035,13 +4035,8 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
-    <!-- Found in: ../Questionable/Windows/JournalComponents/JournalTable.cs -->
-    <Key>Accept only — picked up before any queued quest is completed.</Key>
-    <Value lang="en">Accept only — picked up before any queued quest is completed.</Value>
-    <Value lang="ja-jp">受注のみ — キュー内のクエストが完了する前に受注されます。</Value>
-    <Value lang="zh-cn">仅接取 — 优先于队列任务提前接取。</Value>
-    <Value lang="zh-tw">僅接取 — 優先於佇列任務提前接取。</Value>
-    <!--<Value lang="ko">수락만 — 대기 중인 퀘스트가 완료되기 전에 수락됩니다.</Value>-->
+    <Key>Accept only: Questionable picks this quest up but doesn't do it. It's accepted before any other quest here is completed.</Key>
+    <Value lang="en">Accept only: Questionable picks this quest up but doesn't do it. It's accepted before any other quest here is completed.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
@@ -4892,11 +4887,8 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/GameUi/YesNoChoiceHandler.cs -->
-    <Key>Stopped: this reward would go over a currency cap. Spend some first, or turn on 'Allow overcap' on the Questing settings page.</Key>
-    <Value lang="en">Stopped: this reward would go over a currency cap. Spend some first, or turn on 'Allow overcap' on the Questing settings page.</Value>
-    <Value lang="ja-jp">停止：報酬で通貨の所持上限を超えます。先に消費するか、クエスト設定で「上限超過を許可」を有効にしてください。</Value>
-    <Value lang="zh-cn">已停止：此奖励会超出货币上限。请先花掉一些，或在任务设置页面启用“允许超出上限”。</Value>
-    <Value lang="zh-tw">已停止：此獎勵會超出貨幣上限。請先花掉一些，或在任務設定頁面啟用「允許超出上限」。</Value>
+    <Key>Stopped: this reward would go over a currency cap. Spend some first, or turn on 'Keep going when a reward goes over a currency cap' on the Questing settings page.</Key>
+    <Value lang="en">Stopped: this reward would go over a currency cap. Spend some first, or turn on 'Keep going when a reward goes over a currency cap' on the Questing settings page.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/MiniTaskController.cs -->
@@ -5234,11 +5226,8 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/QuestStopPolicy.cs -->
-    <Key>Stopped: the {0} quest(s) left wait on a duty you run yourself. Run it, then press Start.</Key>
-    <Value lang="en">Stopped: the {0} quest(s) left wait on a duty you run yourself. Run it, then press Start.</Value>
-    <Value lang="ja-jp">停止：残り{0}件のクエストには手動でのコンテンツ攻略が必要です。攻略後に「開始」を押してください。</Value>
-    <Value lang="zh-cn">已停止：剩余 {0} 个任务需要自行完成副本。完成后请按开始。</Value>
-    <Value lang="zh-tw">已停止：剩餘 {0} 個任務需要自行完成副本。完成後請按開始。</Value>
+    <Key>Stopped: the {0} quest(s) left wait on a duty AutoDuty won't run. Run it yourself, then press Start.</Key>
+    <Value lang="en">Stopped: the {0} quest(s) left wait on a duty AutoDuty won't run. Run it yourself, then press Start.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/QuestStopPolicy.cs -->
@@ -6134,11 +6123,8 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/DutyConfigComponent.cs -->
-    <Key>Catch up when the story is too high</Key>
-    <Value lang="en">Catch up when the story is too high</Value>
-    <Value lang="ja-jp">メインクエストのレベル不足を補う</Value>
-    <Value lang="zh-cn">主线等级不足时练级</Value>
-    <Value lang="zh-tw">主線等級不足時練等</Value>
+    <Key>Level up in dungeons when the story needs a higher level</Key>
+    <Value lang="en">Level up in dungeons when the story needs a higher level</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/DutyConfigComponent.cs -->
@@ -6166,11 +6152,8 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/DutyConfigComponent.cs -->
-    <Key>Set aside quests waiting on a duty you run yourself</Key>
-    <Value lang="en">Set aside quests waiting on a duty you run yourself</Value>
-    <Value lang="ja-jp">自分で攻略するコンテンツ待ちのクエストを保留</Value>
-    <Value lang="zh-cn">搁置等待自行完成副本的任务</Value>
-    <Value lang="zh-tw">暫擱等待自行完成副本的任務</Value>
+    <Key>Set aside quests that wait on a duty AutoDuty won't run</Key>
+    <Value lang="en">Set aside quests that wait on a duty AutoDuty won't run</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/DutyConfigComponent.cs -->
@@ -6182,11 +6165,8 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/DutyConfigComponent.cs -->
-    <Key>When Questionable can't run a quest's duty, it opens the Duty Finder, sets the quest aside and carries on with other quests. Once you've run the duty, the quest comes back on its own.</Key>
-    <Value lang="en">When Questionable can't run a quest's duty, it opens the Duty Finder, sets the quest aside and carries on with other quests. Once you've run the duty, the quest comes back on its own.</Value>
-    <Value lang="ja-jp">Questionableがクエストのコンテンツを実行できない場合、コンテンツファインダーを開いてクエストを保留し、他のクエストを進めます。攻略後に自動で復帰します。</Value>
-    <Value lang="zh-cn">Questionable 无法运行任务副本时，会打开任务搜索器并搁置该任务，继续其他任务。完成副本后自动恢复。</Value>
-    <Value lang="zh-tw">Questionable 無法執行任務副本時，會開啟任務搜尋器並暫擱該任務，繼續其他任務。完成副本後自動恢復。</Value>
+    <Key>Applies to dungeons, trials and raids AutoDuty won't run: ones set to Disabled in the list below, ones AutoDuty has no path for, and every duty while 'Run duties with AutoDuty' is off. Questionable opens the Duty Finder, puts the quest aside and carries on with other quests. Once you've run the duty, the quest comes back on its own. Quest battles aren't affected.</Key>
+    <Value lang="en">Applies to dungeons, trials and raids AutoDuty won't run: ones set to Disabled in the list below, ones AutoDuty has no path for, and every duty while 'Run duties with AutoDuty' is off. Questionable opens the Duty Finder, puts the quest aside and carries on with other quests. Once you've run the duty, the quest comes back on its own. Quest battles aren't affected.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/DutyConfigComponent.cs -->
@@ -6235,11 +6215,8 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
-    <Key>Allow overcap</Key>
-    <Value lang="en">Allow overcap</Value>
-    <Value lang="ja-jp">上限超過を許可</Value>
-    <Value lang="zh-cn">允许超出上限</Value>
-    <Value lang="zh-tw">允許超出上限</Value>
+    <Key>Keep going when a reward goes over a currency cap</Key>
+    <Value lang="en">Keep going when a reward goes over a currency cap</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
@@ -7042,11 +7019,8 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/QuestBattleConfigComponent.cs -->
-    <Key>Retries run at 'Very Easy'.</Key>
-    <Value lang="en">Retries run at 'Very Easy'.</Value>
-    <Value lang="ja-jp">再挑戦は「Very Easy」難易度で行います。</Value>
-    <Value lang="zh-cn">重试时使用“非常简单”难度。</Value>
-    <Value lang="zh-tw">重試時使用「非常簡單」難度。</Value>
+    <Key>Retries use the game's 'Very Easy' difficulty.</Key>
+    <Value lang="en">Retries use the game's 'Very Easy' difficulty.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/QuestBattleConfigComponent.cs -->
@@ -8141,11 +8115,8 @@ Right click: Show its quest graph.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
-    <Key>These wait on a duty you run yourself. Click to bring them back.</Key>
-    <Value lang="en">These wait on a duty you run yourself. Click to bring them back.</Value>
-    <Value lang="ja-jp">手動で攻略するコンテンツの完了待ちです。クリックすると元に戻します。</Value>
-    <Value lang="zh-cn">这些任务正在等待你手动完成副本。点击可将其恢复。</Value>
-    <Value lang="zh-tw">這些任務正在等待你手動完成副本。點擊可將其恢復。</Value>
+    <Key>These wait on a dungeon, trial or raid AutoDuty won't run. Run it yourself, or click to bring them back.</Key>
+    <Value lang="en">These wait on a dungeon, trial or raid AutoDuty won't run. Run it yourself, or click to bring them back.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
@@ -9462,13 +9433,13 @@ Right click: Copy without .json</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/WhatsNew.cs -->
-    <Key>Quests waiting on your own duties are set aside</Key>
-    <Value lang="en">Quests waiting on your own duties are set aside</Value>
+    <Key>Quests waiting on a duty AutoDuty won't run are set aside</Key>
+    <Value lang="en">Quests waiting on a duty AutoDuty won't run are set aside</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/WhatsNew.cs -->
-    <Key>A quest that needs a duty you run yourself is put aside, and Questionable carries on with other quests.</Key>
-    <Value lang="en">A quest that needs a duty you run yourself is put aside, and Questionable carries on with other quests.</Value>
+    <Key>When a quest needs a dungeon, trial or raid that AutoDuty won't run, Questionable puts it aside and carries on with other quests until you've run it.</Key>
+    <Value lang="en">When a quest needs a dungeon, trial or raid that AutoDuty won't run, Questionable puts it aside and carries on with other quests until you've run it.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/WhatsNew.cs -->
@@ -9702,8 +9673,8 @@ Right click: Copy without .json</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
-    <Key>Only in a list run. For duties such as Thornmarch: each character stops there and the list moves on to the next, so you can run them together later. Applies even if the duty could be run unsynced.</Key>
-    <Value lang="en">Only in a list run. For duties such as Thornmarch: each character stops there and the list moves on to the next, so you can run them together later. Applies even if the duty could be run unsynced.</Value>
+    <Key>Only while questing through the character list. For duties such as Thornmarch: each character stops there and the list moves on to the next, so you can run them together later. Applies even if the duty could be run unsynced.</Key>
+    <Value lang="en">Only while questing through the character list. For duties such as Thornmarch: each character stops there and the list moves on to the next, so you can run them together later. Applies even if the duty could be run unsynced.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Interactions/Duty.cs -->
@@ -9764,6 +9735,11 @@ Right click: Copy without .json</Value>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/Craft.cs -->
     <Key>{0} wasn't high quality; crafting it again (try {1} of {2}).</Key>
     <Value lang="en">{0} wasn't high quality; crafting it again (try {1} of {2}).</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Shared/Craft.cs -->
+    <Key>Getting materials for {0} first.</Key>
+    <Value lang="en">Getting materials for {0} first.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/Craft.cs -->
@@ -10324,5 +10300,25 @@ Right click: Copy without .json</Value>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Lists what Questionable is doing now and the next few steps in the quest window.</Key>
     <Value lang="en">Lists what Questionable is doing now and the next few steps in the quest window.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
+    <Key>While Questionable runs, TextAdvance accepts and turns in quests, skips cutscenes and dialogue, and hands over requested items. Quest reward choices need this.</Key>
+    <Value lang="en">While Questionable runs, TextAdvance accepts and turns in quests, skips cutscenes and dialogue, and hands over requested items. Quest reward choices need this.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
+    <Key>TextAdvance still accepts and turns in quests, but you watch cutscenes and click through dialogue yourself.</Key>
+    <Value lang="en">TextAdvance still accepts and turns in quests, but you watch cutscenes and click through dialogue yourself.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
+    <Key>Pressing Escape stops Questionable and its movement.</Key>
+    <Value lang="en">Pressing Escape stops Questionable and its movement.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
+    <Key>Class and job quests must be finished on the class they were accepted on. If you've changed job since, Questionable switches back before talking to the quest's NPCs.</Key>
+    <Value lang="en">Class and job quests must be finished on the class they were accepted on. If you've changed job since, Questionable switches back before talking to the quest's NPCs.</Value>
   </Entry>
 </I18N>

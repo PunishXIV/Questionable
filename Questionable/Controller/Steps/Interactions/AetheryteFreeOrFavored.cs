@@ -26,10 +26,8 @@ internal static class AetheryteFreeOrFavored
     (
         AetheryteFunctions aetheryteFunctions,
         GameFunctions gameFunctions,
-        ILogger<RegisterExecutor> logger) : TaskExecutor<Register>
+        ILogger<RegisterExecutor> logger) : AttuneExecutorBase<Register>(gameFunctions)
     {
-        private readonly InteractRetry _retry = new(DateTime.Now);
-
         protected override bool Start()
         {
             if (!aetheryteFunctions.IsAetheryteUnlocked(Task.AetheryteLocation))
@@ -43,21 +41,12 @@ internal static class AetheryteFreeOrFavored
                 return false;
             }
 
-            ProgressContext = InteractionProgressContext.FromActionUseOrDefault(() =>
-                gameFunctions.InteractWith((uint)Task.AetheryteLocation, ObjectKind.Aetheryte));
-            return true;
+            return BeginInteract();
         }
 
-        public override ETaskResult Update()
-        {
-            if (aetheryteFunctions.CanRegisterFreeOrFavored(Task.AetheryteLocation) == AetheryteRegistrationResult.NotPossible)
-                return ETaskResult.TaskComplete;
+        protected override bool IsDone() =>
+            aetheryteFunctions.CanRegisterFreeOrFavored(Task.AetheryteLocation) == AetheryteRegistrationResult.NotPossible;
 
-            if (_retry.Due(DateTime.Now, gameFunctions.IsOccupied()))
-                gameFunctions.InteractWith((uint)Task.AetheryteLocation, ObjectKind.Aetheryte);
-            return ETaskResult.StillRunning;
-        }
-
-        public override bool ShouldInterruptOnDamage() => true;
+        protected override bool Interact() => GameFunctions.InteractWith((uint)Task.AetheryteLocation, ObjectKind.Aetheryte);
     }
 }

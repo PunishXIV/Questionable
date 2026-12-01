@@ -172,22 +172,7 @@ internal static class Mail
                 return ETaskResult.StillRunning;
             }
 
-            // TextAdvance moves the moogle's talk along.
-            if (condition[ConditionFlag.OccupiedInEvent] || condition[ConditionFlag.OccupiedInQuestEvent])
-                return ETaskResult.StillRunning;
-
-            if (condition[ConditionFlag.Mounted])
-            {
-                gameFunctions.Unmount();
-                return ETaskResult.StillRunning;
-            }
-
-            if (gameFunctions.FindObjectByDataId(Task.NpcId) is { } moogle)
-            {
-                gameFunctions.InteractWith(moogle);
-                _nextTry = DateTime.Now.AddSeconds(2);
-            }
-
+            NpcVisit.Talk(Task.NpcId, gameFunctions, condition, ref _nextTry);
             return ETaskResult.StillRunning;
         }
 

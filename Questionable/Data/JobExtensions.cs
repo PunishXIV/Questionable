@@ -1,10 +1,24 @@
 using ECommons.ExcelServices;
+using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using Lumina.Excel.Sheets;
 
 namespace Questionable.Data;
 
 internal static class JobExtensions
 {
+    // SelectRecipe indexes these by job, so the order must stay CRP to CUL with RowId 0 for missing recipes.
+    public static RowRef<Recipe>[] ByCrafter(this RecipeLookup lookup) =>
+        [lookup.CRP, lookup.BSM, lookup.ARM, lookup.GSM, lookup.LTW, lookup.WVR, lookup.ALC, lookup.CUL];
+
+    public static unsafe short Level(this Job classJob)
+    {
+        PlayerState* playerState = PlayerState.Instance();
+        int index = classJob.GetData().ExpArrayIndex;
+        return playerState != null && index >= 0 && index < playerState->ClassJobLevels.Length
+            ? playerState->ClassJobLevels[index]
+            : (short)0;
+    }
+
     public static bool IsClass(this Job classJob)
     {
         return classJob is >= Job.GLA and <= Job.THM

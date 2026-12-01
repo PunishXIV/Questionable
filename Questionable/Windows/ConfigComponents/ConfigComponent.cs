@@ -93,17 +93,11 @@ internal abstract class ConfigComponent(IDalamudPluginInterface pluginInterface,
 
     protected void DrawResetButton(HashSet<uint> whitelisted, HashSet<uint> blacklisted)
     {
-        using (ImRaii.Disabled(!ImGui.IsKeyDown(ImGuiKey.ModCtrl)))
+        if (ImGuiComponentsLocal.CtrlIconButtonWithText(FontAwesomeIcon.Undo, _L("Reset to default"), _L("Hold CTRL to enable this button.")))
         {
-            if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Undo, _L("Reset to default")))
-            {
-                whitelisted.Clear();
-                blacklisted.Clear();
-                Save();
-            }
+            whitelisted.Clear();
+            blacklisted.Clear();
+            Save();
         }
-
-        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-            QstWidgets.Tooltip(_L("Hold CTRL to enable this button."));
     }
 }

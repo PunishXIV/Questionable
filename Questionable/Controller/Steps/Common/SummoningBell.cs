@@ -47,13 +47,50 @@ internal static class SummoningBell
 
     internal static List<ITask> Tasks(uint preference)
     {
+        ITask travel = GoTo(preference, out uint[] bellIds);
+        return [travel, new Send(bellIds), new Done()];
+    }
+
+    internal static ITask GoTo(uint preference, out uint[] bellIds)
+    {
         if (preference is Inn or Apartment or PrivateHouse or FcHouse)
-            return [new Reach(preference), new Send([preference == Inn ? InnBell : HouseBell]), new Done()];
+        {
+            bellIds = [preference == Inn ? InnBell : HouseBell];
+            return new Reach(preference);
+        }
 
         if (Bells.FirstOrDefault(x => x.TerritoryId == preference) is { } bell)
-            return [new Travel.Task(bell.TerritoryId, bell.Position, bell.DataId), new Send([bell.DataId]), new Done()];
+        {
+            bellIds = [bell.DataId];
+            return new Travel.Task(bell.TerritoryId, bell.Position, bell.DataId);
+        }
 
-        return [new Travel.Task(0, null, null, AnyOf: CityBellIds), new Send(CityBellIds), new Done()];
+        bellIds = CityBellIds;
+        return new Travel.Task(0, null, null, AnyOf: CityBellIds);
+    }
+
+    internal static bool Approach(uint[] dataIds, GameFunctions gameFunctions, MovementController movementController,
+        IObjectTable objectTable, ICondition condition, out IGameObject? bell)
+    {
+        bell = null;
+        if (condition[ConditionFlag.Mounted])
+        {
+            gameFunctions.Unmount();
+            return false;
+        }
+
+        bell = dataIds.Select(x => gameFunctions.FindObjectByDataId(x)).FirstOrDefault(x => x != null);
+        if (bell == null)
+            return false;
+
+        if (objectTable[0] is { } player && Vector3.Distance(player.Position, bell.Position) > 3f)
+        {
+            if (!movementController.IsPathRunning)
+                movementController.NavigateTo(EMovementType.None, bell.BaseId, bell.Position, new() { StopDistance = 2.5f });
+            return false;
+        }
+
+        return true;
     }
 
     internal sealed record Reach(uint Place) : ITask
@@ -99,7 +136,7 @@ internal static class SummoningBell
             if (!moving && !_asked)
             {
                 if (!lifestream.GoInside(Type))
-                    throw new TaskException("Lifestream isn't available");
+                    throw NeedsPlayerException.PluginMissing("Lifestream", "reaching your house or inn bell");
                 _asked = true;
             }
 
@@ -184,22 +221,9 @@ internal static class SummoningBell
                 return ETaskResult.StillRunning;
             }
 
-            if (condition[ConditionFlag.Mounted])
+            if (Approach(Task.DataIds, gameFunctions, movementController, objectTable, condition, out IGameObject? bell))
             {
-                gameFunctions.Unmount();
-                return ETaskResult.StillRunning;
-            }
-
-            if (Task.DataIds.Select(x => gameFunctions.FindObjectByDataId(x)).FirstOrDefault(x => x != null) is { } bell)
-            {
-                if (objectTable[0] is { } player && Vector3.Distance(player.Position, bell.Position) > 3f)
-                {
-                    if (!movementController.IsPathRunning)
-                        movementController.NavigateTo(EMovementType.None, bell.BaseId, bell.Position, new() { StopDistance = 2.5f });
-                    return ETaskResult.StillRunning;
-                }
-
-                gameFunctions.InteractWith(bell);
+                gameFunctions.InteractWith(bell!);
                 _nextTry = DateTime.Now.AddSeconds(2);
             }
 
@@ -224,6 +248,63 @@ internal static class SummoningBell
         {
             if (GenericHelpers.TryGetAddonByName<AtkUnitBase>("RetainerList", out var list) && list->IsVisible)
                 list->FireCallbackInt(-1);
+        }
+
+        public override bool ShouldInterruptOnDamage() => false;
+    }
+
+    internal sealed record Restock(uint[] DataIds, (uint ItemId, int Amount)[] Items) : ITask
+    {
+        public override string ToString() => "RestockFromRetainers";
+    }
+
+    internal sealed class RestockExecutor(
+        ArtisanIpc artisan,
+        MovementController movementController,
+        IObjectTable objectTable,
+        GameFunctions gameFunctions,
+        ICondition condition) : TaskExecutor<Restock>
+    {
+        private static readonly TimeSpan GiveUpAfter = TimeSpan.FromMinutes(5);
+        private static readonly TimeSpan StartTime = TimeSpan.FromSeconds(10);
+
+        private DateTime _giveUpAt;
+        private DateTime? _sentAt;
+        private bool _seenBusy;
+
+        protected override bool Start()
+        {
+            _giveUpAt = DateTime.Now + GiveUpAfter;
+            return true;
+        }
+
+        public override ETaskResult Update()
+        {
+            if (DateTime.Now > _giveUpAt)
+                throw new TaskException(string.Create(CultureInfo.InvariantCulture,
+                    $"Artisan didn't finish taking items from your retainers within {GiveUpAfter.TotalMinutes} minutes"));
+
+            if (_sentAt != null)
+            {
+                ArtisanStatus status = artisan.GetStatus();
+                if (status == ArtisanStatus.Unavailable)
+                    throw Craft.ArtisanMissing();
+                if (status != ArtisanStatus.Idle || condition[ConditionFlag.OccupiedSummoningBell])
+                {
+                    _seenBusy = true;
+                    return ETaskResult.StillRunning;
+                }
+
+                return _seenBusy || DateTime.Now - _sentAt >= StartTime ? ETaskResult.TaskComplete : ETaskResult.StillRunning;
+            }
+
+            if (!Approach(Task.DataIds, gameFunctions, movementController, objectTable, condition, out _))
+                return ETaskResult.StillRunning;
+
+            if (!artisan.Restock(Task.Items))
+                throw Craft.ArtisanMissing();
+            _sentAt = DateTime.Now;
+            return ETaskResult.StillRunning;
         }
 
         public override bool ShouldInterruptOnDamage() => false;

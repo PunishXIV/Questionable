@@ -5,6 +5,14 @@ namespace Questionable.Data;
 
 public static class DataManagerExtensions
 {
+    public static string ItemName(this IDataManager dataManager, uint itemId)
+    {
+        string? name = itemId >= 2_000_000
+            ? dataManager.GetExcelSheet<Lumina.Excel.Sheets.EventItem>().GetRowOrDefault(itemId)?.Singular.ExtractText()
+            : dataManager.GetExcelSheet<Lumina.Excel.Sheets.Item>().GetRowOrDefault(itemId)?.Name.ExtractText();
+        return string.IsNullOrEmpty(name) ? itemId.ToString(CultureInfo.InvariantCulture) : name;
+    }
+
     public static ReadOnlySeString? GetSeString<T>(this IDataManager dataManager, uint rowId, Func<T, ReadOnlySeString?> mapper)
     where T : struct, IExcelRow<T>
     {

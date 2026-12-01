@@ -1,8 +1,10 @@
+using ECommons.ExcelServices;
 using ECommons.UIHelpers.AddonMasterImplementations;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using Lumina.Excel.Sheets;
+using Questionable.Controller.Steps.Common;
 using Questionable.Controller.Steps.Movement;
 using static Questionable.Controller.Steps.ITaskExecutor;
 using Quest = Questionable.Domain.Quest;
@@ -63,7 +65,7 @@ internal static class Repair
                 .Any(x => x.Item.RowId >= darkMatter && inventory->GetInventoryItemCount(x.Item.RowId) > 0))
             return false;
 
-        short level = PlayerState.Instance()->ClassJobLevels[repairJob.ExpArrayIndex];
+        short level = ((Job)repairJob.RowId).Level();
         return level >= Math.Max(item.LevelEquip - 10, 1);
     }
 
@@ -177,15 +179,7 @@ internal static class Repair
                 return ETaskResult.StillRunning;
             }
 
-            if (condition[ConditionFlag.OccupiedInEvent] || condition[ConditionFlag.OccupiedInQuestEvent])
-                return ETaskResult.StillRunning;
-
-            if (gameFunctions.FindObjectByDataId(Task.NpcId) is { } mender)
-            {
-                gameFunctions.InteractWith(mender);
-                _nextTry = DateTime.Now.AddSeconds(2);
-            }
-
+            NpcVisit.Talk(Task.NpcId, gameFunctions, condition, ref _nextTry);
             return ETaskResult.StillRunning;
         }
 

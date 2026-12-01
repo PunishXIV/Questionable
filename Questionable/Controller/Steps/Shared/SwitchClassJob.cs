@@ -40,7 +40,7 @@ internal static class SwitchClassJob
 
         Job accepted = (Job)QuestManager.Instance()->GetQuestById(questId.Value)->AcceptClassJob;
         Job current = (Job)PlayerState.Instance()->CurrentClassJobId;
-        return NeedsSwitch(accepted, current, questJobs, Level(current), Level(accepted), questLevel, fights) ? accepted : null;
+        return NeedsSwitch(accepted, current, questJobs, current.Level(), accepted.Level(), questLevel, fights) ? accepted : null;
     }
 
     // Any-job quests still need a high enough combat job (2012 left on ARC 4; 661's fight started on WVR).
@@ -51,15 +51,6 @@ internal static class SwitchClassJob
          (fights && IsHandOrLand(current) && !IsHandOrLand(accepted)));
 
     private static bool IsHandOrLand(Job job) => job is >= Job.CRP and <= Job.FSH;
-
-    private static unsafe int Level(Job job)
-    {
-        PlayerState* playerState = PlayerState.Instance();
-        int index = job.GetData().ExpArrayIndex;
-        return playerState != null && index >= 0 && index < playerState->ClassJobLevels.Length
-            ? playerState->ClassJobLevels[index]
-            : 0;
-    }
 
     internal sealed record Task(Job ClassJob) : ITask
     {

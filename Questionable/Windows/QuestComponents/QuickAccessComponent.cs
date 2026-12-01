@@ -171,6 +171,11 @@ internal sealed class QuickAccessComponent
         EErrorKind.MappingTheRealm => "mtr",
         EErrorKind.Death => "death",
         EErrorKind.Step => "step",
+        EErrorKind.Artisan => "artisan",
+        EErrorKind.AutoDuty => "autoduty",
+        EErrorKind.Feesh => "feesh",
+        EErrorKind.GatherChill => "gatherchill",
+        EErrorKind.Knightshopper => "knightshopper",
         _ => "other",
     };
 

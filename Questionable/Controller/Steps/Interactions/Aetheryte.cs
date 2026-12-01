@@ -28,35 +28,22 @@ internal static class Aetheryte
     (
         AetheryteFunctions aetheryteFunctions,
         GameFunctions gameFunctions,
-        ILogger<AttuneExecutor> logger) : TaskExecutor<Attune>
+        ILogger<AttuneExecutor> logger) : AttuneExecutorBase<Attune>(gameFunctions)
     {
-        private readonly InteractRetry _retry = new(DateTime.Now);
-
         protected override bool Start()
         {
             if (!aetheryteFunctions.IsAetheryteUnlocked(Task.AetheryteLocation) || (Task.SkipStepConditions != null && Task.SkipStepConditions.Never))
             {
                 logger.LogInformation("Attuning to aetheryte {Aetheryte}", Task.AetheryteLocation);
-                ProgressContext =
-                    InteractionProgressContext.FromActionUseOrDefault(() =>
-                        gameFunctions.InteractWith((uint)Task.AetheryteLocation, ObjectKind.Aetheryte));
-                return true;
+                return BeginInteract();
             }
 
             logger.LogInformation("Already attuned to aetheryte {Aetheryte}", Task.AetheryteLocation);
             return false;
         }
 
-        public override ETaskResult Update()
-        {
-            if (aetheryteFunctions.IsAetheryteUnlocked(Task.AetheryteLocation))
-                return ETaskResult.TaskComplete;
+        protected override bool IsDone() => aetheryteFunctions.IsAetheryteUnlocked(Task.AetheryteLocation);
 
-            if (_retry.Due(DateTime.Now, gameFunctions.IsOccupied()))
-                gameFunctions.InteractWith((uint)Task.AetheryteLocation, ObjectKind.Aetheryte);
-            return ETaskResult.StillRunning;
-        }
-
-        public override bool ShouldInterruptOnDamage() => true;
+        protected override bool Interact() => GameFunctions.InteractWith((uint)Task.AetheryteLocation, ObjectKind.Aetheryte);
     }
 }

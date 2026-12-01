@@ -39,6 +39,19 @@ internal static class ImGuiComponentsLocal
         return result;
     }
 
+    internal static bool CtrlIconButtonWithText(FontAwesomeIcon icon, string text, string tooltip, Vector4? defaultColor = null,
+                           [CallerFilePath] string file = "",
+                         [CallerLineNumber] int line = 0)
+    {
+        bool clicked;
+        using (ImRaii.Disabled(!ImGui.GetIO().KeyCtrl))
+            clicked = IconButtonWithText(icon, text, defaultColor, file: file, line: line);
+
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+            Questionable.Windows.Common.Ui.QstWidgets.Tooltip(tooltip);
+        return clicked;
+    }
+
     internal static bool IconButtonWithText(FontAwesomeIcon icon,
                                             string text,
                                             Vector2 size,

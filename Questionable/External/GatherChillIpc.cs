@@ -232,7 +232,7 @@ internal sealed class GatheringController(
             return false;
 
         if (!gatherChillIpc.IsReady())
-            throw new NeedsPlayerException("Gather & Chill is required for gathering, but isn't installed, enabled or up to date");
+            throw NeedsPlayerException.PluginMissing("Gather & Chill", "gathering");
         if (gatherChillIpc.GetBusy() != false)
             throw new NeedsPlayerException("Gather & Chill is busy or unavailable; finish its current work before gathering quest items");
         if (!gatherChillIpc.CanGather(request.ItemId))
@@ -310,11 +310,7 @@ internal sealed class GatheringController(
     {
         try
         {
-            string? name = itemId >= EventItemStart
-                ? dataManager.GetExcelSheet<Lumina.Excel.Sheets.EventItem>().GetRowOrDefault(itemId)?.Singular.ExtractText()
-                : dataManager.GetExcelSheet<Lumina.Excel.Sheets.Item>().GetRowOrDefault(itemId)?.Name.ExtractText();
-            if (!string.IsNullOrEmpty(name))
-                return name;
+            return dataManager.ItemName(itemId);
         }
         catch (Exception)
         {

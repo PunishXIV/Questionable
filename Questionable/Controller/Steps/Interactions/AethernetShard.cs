@@ -27,34 +27,22 @@ internal static class AethernetShard
     (
         AetheryteFunctions aetheryteFunctions,
         GameFunctions gameFunctions,
-        ILogger<AttuneExecutor> logger) : TaskExecutor<Attune>
+        ILogger<AttuneExecutor> logger) : AttuneExecutorBase<Attune>(gameFunctions)
     {
-        private readonly InteractRetry _retry = new(DateTime.Now);
-
         protected override bool Start()
         {
             if (!aetheryteFunctions.IsAetheryteUnlocked(Task.AetheryteLocation))
             {
                 logger.LogInformation("Attuning to aethernet shard {AethernetShard}", Task.AetheryteLocation);
-                ProgressContext = InteractionProgressContext.FromActionUseOrDefault(() =>
-                    gameFunctions.InteractWith((uint)Task.AetheryteLocation, ObjectKind.Aetheryte));
-                return true;
+                return BeginInteract();
             }
 
             logger.LogInformation("Already attuned to aethernet shard {AethernetShard}", Task.AetheryteLocation);
             return false;
         }
 
-        public override ETaskResult Update()
-        {
-            if (aetheryteFunctions.IsAetheryteUnlocked(Task.AetheryteLocation))
-                return ETaskResult.TaskComplete;
+        protected override bool IsDone() => aetheryteFunctions.IsAetheryteUnlocked(Task.AetheryteLocation);
 
-            if (_retry.Due(DateTime.Now, gameFunctions.IsOccupied()))
-                gameFunctions.InteractWith((uint)Task.AetheryteLocation, ObjectKind.Aetheryte);
-            return ETaskResult.StillRunning;
-        }
-
-        public override bool ShouldInterruptOnDamage() => true;
+        protected override bool Interact() => GameFunctions.InteractWith((uint)Task.AetheryteLocation, ObjectKind.Aetheryte);
     }
 }

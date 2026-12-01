@@ -142,14 +142,9 @@ internal sealed class PathEditorWindow : LWindow
         if (_session.Source == Quest.ESource.UserDirectory && _session.QuestId is { } savedId)
         {
             ImGui.SameLine();
-            using (ImRaii.Disabled(!ImGui.GetIO().KeyCtrl))
-            {
-                if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Trash, _L("Remove my saved copy"), QstTheme.Danger))
-                    RemoveSavedCopy(savedId);
-            }
-
-            if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-                QstWidgets.Tooltip(_L("Hold CTRL to delete your saved file. Questionable's own path is used again."));
+            if (ImGuiComponentsLocal.CtrlIconButtonWithText(FontAwesomeIcon.Trash, _L("Remove my saved copy"),
+                    _L("Hold CTRL to delete your saved file. Questionable's own path is used again."), QstTheme.Danger))
+                RemoveSavedCopy(savedId);
         }
 
         ImGui.SameLine();

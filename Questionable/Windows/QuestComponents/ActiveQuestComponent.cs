@@ -277,7 +277,7 @@ internal sealed partial class ActiveQuestComponent
         IEnumerable<string> names = SetAsideQuests.All.Keys
             .Select(x => questRegistry.TryGetQuest(x, out Quest? quest) ? quest.Info.Name : x.ToString());
         QstWidgets.Tooltip(string.Join("\n", names) + "\n\n" +
-                         _L("These wait on a duty you run yourself. Click to bring them back."));
+                         _L("These wait on a dungeon, trial or raid AutoDuty won't run. Run it yourself, or click to bring them back."));
         if (ImGui.IsItemClicked())
             SetAsideQuests.Clear();
     }

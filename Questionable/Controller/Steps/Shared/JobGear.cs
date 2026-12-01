@@ -5,6 +5,7 @@ using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using Questionable.Controller.Steps.Interactions;
+using Questionable.Controller.Steps.Common;
 using Questionable.Controller.Steps.Movement;
 using static Questionable.Controller.Steps.ITaskExecutor;
 using Quest = Questionable.Domain.Quest;
@@ -208,22 +209,7 @@ internal static class JobGear
             if (GenericHelpers.TryGetAddonMaster<AddonMaster.SelectString>(out var menu) && menu.IsAddonReady)
                 return PickShop(menu.Base, [.. menu.Entries.Select(x => x.Text)]);
 
-            // TextAdvance moves the vendor's talk along.
-            if (condition[ConditionFlag.OccupiedInEvent] || condition[ConditionFlag.OccupiedInQuestEvent])
-                return ETaskResult.StillRunning;
-
-            if (condition[ConditionFlag.Mounted])
-            {
-                gameFunctions.Unmount();
-                return ETaskResult.StillRunning;
-            }
-
-            if (gameFunctions.FindObjectByDataId(Task.NpcId) is { } vendor)
-            {
-                gameFunctions.InteractWith(vendor);
-                _nextTry = DateTime.Now.AddSeconds(2);
-            }
-
+            NpcVisit.Talk(Task.NpcId, gameFunctions, condition, ref _nextTry);
             return ETaskResult.StillRunning;
         }
 

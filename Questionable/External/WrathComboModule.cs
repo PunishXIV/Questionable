@@ -228,11 +228,11 @@ internal sealed class WrathComboModule : ICombatModule, IDisposable
         try
         {
             if (!WrathIPCWrapper.IPCReady())
-                throw new TaskException("WrathCombo is no longer ready.");
+                throw NeedsPlayerException.PluginMissing("WrathCombo", "combat");
         }
         catch (Exception e) when (e is not TaskException)
         {
-            throw new TaskException("WrathCombo is no longer available.", e);
+            throw NeedsPlayerException.PluginMissing("WrathCombo", "combat", e);
         }
     }
 

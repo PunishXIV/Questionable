@@ -104,14 +104,8 @@ internal sealed class QueueComponent
 
             string clearLabel = _L("Clear all");
             SameLineIfFits(FontAwesomeIcon.Trash, clearLabel);
-            using (ImRaii.Disabled(!ImGui.IsKeyDown(ImGuiKey.ModCtrl)))
-            {
-                if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Trash, clearLabel))
-                    _questController.PriorityManager.Clear();
-            }
-
-            if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-                QstWidgets.Tooltip(_L("Hold CTRL to enable this button."));
+            if (ImGuiComponentsLocal.CtrlIconButtonWithText(FontAwesomeIcon.Trash, clearLabel, _L("Hold CTRL to enable this button.")))
+                _questController.PriorityManager.Clear();
         }
 
         if (_questController.PriorityManager.HasPendingAcceptOnly &&
@@ -174,7 +168,7 @@ internal sealed class QueueComponent
                     if (ImGui.IsItemHovered())
                         QstWidgets.Tooltip(accepted
                             ? _L("Accepted; completion follows the normal quest order.")
-                            : _L("Accept only — picked up before any queued quest is completed."));
+                            : _L("Accept only: Questionable picks this quest up but doesn't do it. It's accepted before any other quest here is completed."));
                 }
 
                 if (priorityQuests.Count > 1)
@@ -285,13 +279,9 @@ internal sealed class QueueComponent
             using (ImRaii.Disabled(_selectedPresetName == null))
             {
                 ImGui.SameLine();
-                using (ImRaii.Disabled(!ImGui.GetIO().KeyCtrl))
-                {
-                    if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.ExchangeAlt, replaceLabel))
-                        LoadPreset(_selectedPresetName!, replace: true);
-                }
-                if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-                    QstWidgets.Tooltip(_L("Hold CTRL to replace the list with this saved list."));
+                if (ImGuiComponentsLocal.CtrlIconButtonWithText(FontAwesomeIcon.ExchangeAlt, replaceLabel,
+                        _L("Hold CTRL to replace the list with this saved list.")))
+                    LoadPreset(_selectedPresetName!, replace: true);
 
                 ImGui.SameLine();
                 if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Plus, addLabel))

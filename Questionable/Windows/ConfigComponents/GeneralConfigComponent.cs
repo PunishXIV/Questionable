@@ -324,6 +324,8 @@ internal sealed class GeneralConfigComponent : ConfigComponent
                 Save();
             }
 
+            ImGuiComponents.HelpMarker(_L("While Questionable runs, TextAdvance accepts and turns in quests, skips cutscenes and dialogue, and hands over requested items. Quest reward choices need this."));
+
             if (configureTextAdvance)
             {
                 bool dontSkipCutscenes = Configuration.General.DontSkipCutscenes;
@@ -334,6 +336,8 @@ internal sealed class GeneralConfigComponent : ConfigComponent
                         Configuration.General.DontSkipCutscenes = dontSkipCutscenes;
                         Save();
                     }
+
+                    ImGuiComponents.HelpMarker(_L("TextAdvance still accepts and turns in quests, but you watch cutscenes and click through dialogue yourself."));
                 }
             }
             bool useEscToCancelQuesting = Configuration.General.UseEscToCancelQuesting;
@@ -342,6 +346,8 @@ internal sealed class GeneralConfigComponent : ConfigComponent
                 Configuration.General.UseEscToCancelQuesting = useEscToCancelQuesting;
                 Save();
             }
+
+            ImGuiComponents.HelpMarker(_L("Pressing Escape stops Questionable and its movement."));
 
             bool stopOnPlayerMove = Configuration.General.StopOnPlayerMove;
             if (ImGui.Checkbox(_L("Stop when you move your character"), ref stopOnPlayerMove))
@@ -353,7 +359,7 @@ internal sealed class GeneralConfigComponent : ConfigComponent
             ImGuiComponents.HelpMarker(_L("Pressing a movement key while Questionable runs stops it. Typing in chat doesn't count."));
 
             bool confirmCurrencyOverCap = Configuration.General.ConfirmCurrencyOverCap;
-            if (ImGui.Checkbox(_L("Allow overcap"), ref confirmCurrencyOverCap))
+            if (ImGui.Checkbox(_L("Keep going when a reward goes over a currency cap"), ref confirmCurrencyOverCap))
             {
                 Configuration.General.ConfirmCurrencyOverCap = confirmCurrencyOverCap;
                 Save();
@@ -370,6 +376,8 @@ internal sealed class GeneralConfigComponent : ConfigComponent
                 Configuration.General.SameJobThroughoutQuest = sameJobThroughoutQuest;
                 Save();
             }
+
+            ImGuiComponents.HelpMarker(_L("Class and job quests must be finished on the class they were accepted on. If you've changed job since, Questionable switches back before talking to the quest's NPCs."));
 
             bool summonChocobo = Configuration.General.SummonChocobo;
             if (ImGui.Checkbox(_L("Keep your chocobo companion summoned"), ref summonChocobo))
@@ -681,17 +689,11 @@ internal sealed class GeneralConfigComponent : ConfigComponent
 
                     if (blacklist.Count > 0)
                     {
-                        using (ImRaii.Disabled(!ImGui.IsKeyDown(ImGuiKey.ModCtrl)))
+                        if (ImGuiComponentsLocal.CtrlIconButtonWithText(FontAwesomeIcon.Trash, _L("Clear all"), _L("Hold CTRL to enable this button.")))
                         {
-                            if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Trash, _L("Clear all")))
-                            {
-                                blacklist.Clear();
-                                Save();
-                            }
+                            blacklist.Clear();
+                            Save();
                         }
-
-                        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-                            QstWidgets.Tooltip(_L("Hold CTRL to enable this button."));
 
                         ImGui.Separator();
                     }

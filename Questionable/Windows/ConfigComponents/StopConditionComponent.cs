@@ -252,17 +252,11 @@ internal sealed class StopConditionComponent : ConfigComponent
                     QuestClipboard.Copy(quests);
 
                 ImGui.SameLine();
-                using (ImRaii.Disabled(!ImGui.IsKeyDown(ImGuiKey.ModCtrl)))
+                if (ImGuiComponentsLocal.CtrlIconButtonWithText(FontAwesomeIcon.Trash, _L("Clear all"), _L("Hold CTRL to enable this button.")))
                 {
-                    if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Trash, _L("Clear all")))
-                    {
-                        clearAll();
-                        Save();
-                    }
+                    clearAll();
+                    Save();
                 }
-
-                if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-                    QstWidgets.Tooltip(_L("Hold CTRL to enable this button."));
             }
 
             Quest? itemToRemove = null;

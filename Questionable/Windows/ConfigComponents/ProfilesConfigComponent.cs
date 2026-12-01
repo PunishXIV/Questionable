@@ -111,17 +111,12 @@ internal sealed class ProfilesConfigComponent
             }
         }
 
-        using (ImRaii.Disabled(!ImGui.GetIO().KeyCtrl))
+        if (ImGuiComponentsLocal.CtrlIconButtonWithText(FontAwesomeIcon.Trash, _LF("Delete '{0}'", activeProfile),
+                _L("Hold CTRL to delete. Characters using this profile go back to the default settings.")))
         {
-            if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Trash, _LF("Delete '{0}'", activeProfile)))
-            {
-                Configuration.DeleteProfile(activeProfile);
-                Save();
-            }
+            Configuration.DeleteProfile(activeProfile);
+            Save();
         }
-
-        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-            QstWidgets.Tooltip(_L("Hold CTRL to delete. Characters using this profile go back to the default settings."));
     }
 
     private void DrawCreateProfile()
@@ -175,7 +170,7 @@ internal sealed class ProfilesConfigComponent
             Save();
         }
 
-        ImGuiComponents.HelpMarker(_L("Only in a list run. For duties such as Thornmarch: each character stops there and the list moves on to the next, so you can run them together later. Applies even if the duty could be run unsynced."));
+        ImGuiComponents.HelpMarker(_L("Only while questing through the character list. For duties such as Thornmarch: each character stops there and the list moves on to the next, so you can run them together later. Applies even if the duty could be run unsynced."));
         DrawRun();
         DrawTable([.. _characters.Select(x => (x.ContentId.ToString(CultureInfo.InvariantCulture), $"{x.Name}@{x.World}"))],
             canTick: true);

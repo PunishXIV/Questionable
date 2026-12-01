@@ -127,8 +127,7 @@ internal sealed unsafe class GameQuestState(
         if (dataManager.GetExcelSheet<RecipeLookup>().GetRowOrDefault(itemId) is not { } lookup)
             return false;
 
-        foreach (RowRef<Recipe> recipeRef in (RowRef<Recipe>[])
-                 [lookup.CRP, lookup.BSM, lookup.ARM, lookup.GSM, lookup.LTW, lookup.WVR, lookup.ALC, lookup.CUL])
+        foreach (RowRef<Recipe> recipeRef in lookup.ByCrafter())
         {
             if (recipeRef.RowId == 0 || recipeRef.ValueNullable is not { } recipe)
                 continue;
@@ -156,14 +155,7 @@ internal sealed unsafe class GameQuestState(
     public IReadOnlyList<short> ClassJobLevels =>
         PlayerState.Instance() is var playerState && playerState != null ? playerState->ClassJobLevels.ToArray() : [];
 
-    public short GetClassJobLevel(Job classJob)
-    {
-        PlayerState* playerState = PlayerState.Instance();
-        int index = classJob.GetData().ExpArrayIndex;
-        return playerState != null && index >= 0 && index < playerState->ClassJobLevels.Length
-            ? playerState->ClassJobLevels[index]
-            : (short)0;
-    }
+    public short GetClassJobLevel(Job classJob) => classJob.Level();
 
     public byte StartTown => PlayerState.Instance()->StartTown;
     public byte MaxExpansion => PlayerState.Instance()->MaxExpansion;

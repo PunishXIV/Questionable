@@ -92,13 +92,6 @@ internal static class UseItem
 
         protected virtual bool Approaching() => false;
 
-        private static string GetItemName(IDataManager dataManager, uint itemId)
-        {
-            string? name = itemId >= 2_000_000
-                ? dataManager.GetExcelSheet<Lumina.Excel.Sheets.EventItem>().GetRowOrDefault(itemId)?.Singular.ExtractText()
-                : dataManager.GetExcelSheet<Lumina.Excel.Sheets.Item>().GetRowOrDefault(itemId)?.Name.ExtractText();
-            return string.IsNullOrEmpty(name) ? itemId.ToString(CultureInfo.InvariantCulture) : name;
-        }
 
         protected override unsafe bool Start()
         {
@@ -107,7 +100,7 @@ internal static class UseItem
                 throw new TaskException("No InventoryManager");
 
             if (inventoryManager->GetInventoryItemCount(ItemId) == 0)
-                throw new NeedsPlayerException($"You don't have any {GetItemName(dataManager, ItemId)} (normal quality) in your inventory.");
+                throw new NeedsPlayerException($"You don't have any {dataManager.ItemName(ItemId)} (normal quality) in your inventory.");
 
             UseNow();
             return true;
@@ -161,7 +154,7 @@ internal static class UseItem
                 return ETaskResult.StillRunning;
 
             if (_refusals >= MaxRefusals)
-                throw new TaskException($"The game refused to use {GetItemName(dataManager, ItemId)}: {_lastRefusal}");
+                throw new TaskException($"The game refused to use {dataManager.ItemName(ItemId)}: {_lastRefusal}");
 
             if (StartingCombat && condition[ConditionFlag.InCombat])
                 return ETaskResult.TaskComplete;

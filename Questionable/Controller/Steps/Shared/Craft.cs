@@ -87,8 +87,18 @@ internal static class Craft
     internal static bool PartDone(IReadOnlyList<Need> crafts) =>
         Demand([.. crafts.Skip(1)]).TryGetValue(crafts[0].ItemId, out int later) && later <= crafts[0].Owned;
 
+    internal static IReadOnlyList<CraftPlan.Recipe> Recipes(IDataManager dataManager, uint itemId) =>
+        dataManager.GetExcelSheet<RecipeLookup>().GetRowOrDefault(itemId) is not { } lookup
+            ? []
+            : [.. lookup.ByCrafter()
+                .Where(x => x.RowId != 0)
+                .Select(x => x.ValueNullable)
+                .OfType<Recipe>()
+                .Select(x => new CraftPlan.Recipe((Job)(x.CraftType.RowId + (uint)Job.CRP), x.RecipeLevelTable.Value.ClassJobLevel,
+                    x.AmountResult, [.. Enumerable.Range(0, x.Ingredient.Count).Select(i => (x.Ingredient[i].RowId, (int)x.AmountIngredient[i]))]))];
+
     private static Recipe? FirstRecipe(RecipeLookup lookup) =>
-        ((RowRef<Recipe>[])[lookup.CRP, lookup.BSM, lookup.ARM, lookup.GSM, lookup.LTW, lookup.WVR, lookup.ALC, lookup.CUL])
+        lookup.ByCrafter()
         .Where(x => x.RowId != 0)
         .Select(x => x.ValueNullable)
         .FirstOrDefault(x => x != null);
@@ -171,7 +181,8 @@ internal static class Craft
         Quest Quest,
         byte Sequence,
         QuestStep Step,
-        int Try = 0) : ITask
+        int Try = 0,
+        bool Prepared = false) : ITask
     {
         public uint? ItemId => Step.ItemId;
         public int? ItemCount => Step.ItemCount;
@@ -189,12 +200,11 @@ internal static class Craft
 
         // Legacy class-quest paths rely on built-in lists without declaring their outputs.
         if (task.Quest.Id is not QuestId)
-            throw new TaskException("Artisan list-only crafting requires a normal quest ID");
+            throw new TaskException("Crafting from an Artisan list requires a normal quest ID");
         return false;
     }
 
-    internal static NeedsPlayerException ArtisanMissing() =>
-        new("Crafting needs Artisan, and it isn't responding. Install, enable or update it, then restart Questionable.");
+    internal static NeedsPlayerException ArtisanMissing() => NeedsPlayerException.PluginMissing("Artisan", "crafting");
 
     internal static bool IsQuestObjectiveMet(Task task, bool questComplete, QuestProgressInfo? questWork) =>
         QuestWorkUtils.HasCompletionFlags(task.Step.CompletionQuestVariablesFlags) &&
@@ -214,10 +224,9 @@ internal static class Craft
         uint? itemId = null, IReadOnlySet<uint>? requiredItemIds = null)
     {
         if (questId is not QuestId)
-            throw new TaskException("Artisan quest lists require a normal quest ID");
+            throw new TaskException("Crafting from an Artisan quest list requires a normal quest ID");
 
-        // A full list may consume an explicitly requested intermediate (e.g. Natron in CUL 268).
-        if (itemId.HasValue && (requiredItemIds is not { Count: > 0 } || !requiredItemIds.Contains(itemId.Value)))
+        if (!MayUseQuestList(itemId, requiredItemIds))
             return false;
 
         ArtisanStartResult result = artisanIpc.CraftList(questId.Value.ToInt() + 65536);
@@ -229,6 +238,10 @@ internal static class Craft
             _ => throw new TaskException($"Artisan didn't accept the crafting list ({result})."),
         };
     }
+
+    // A full list may consume an explicitly requested intermediate (e.g. Natron in CUL 268).
+    internal static bool MayUseQuestList(uint? itemId, IReadOnlySet<uint>? requiredItemIds) =>
+        !itemId.HasValue || requiredItemIds is { Count: > 0 } && requiredItemIds.Contains(itemId.Value);
 
     internal static int GetCraftCount(int remainingItems, int yield)
     {
@@ -304,10 +317,15 @@ internal static class Craft
         ILogger<Executor> logger,
         QuestFunctions questFunctions,
         CraftingState state,
-        IChatGui chatGui) : TaskExecutor<Task>, ITaskExecutor.IStoppable, ITaskExecutor.IExtraTaskCreator
+        IChatGui chatGui,
+        ShopData shopData,
+        GatheringData gatheringData,
+        GatherChillIpc gatherChill,
+        Configuration configuration) : TaskExecutor<Task>, ITaskExecutor.IStoppable, ITaskExecutor.IExtraTaskCreator
     {
         private Recipe? _recipe;
         private QuestStep? _giver;
+        private List<ITask>? _fetch;
         private bool _requireObjective;
         private IReadOnlyList<CraftingItem> _itemTargets = [];
         private int[] _previousCounts = [];
@@ -342,6 +360,15 @@ internal static class Craft
             if (!hasItemTarget && questFunctions.GetQuestProgressInfo(Task.Quest.Id) == null)
                 throw new TaskException("Quest state is unavailable; cannot verify this Artisan list's objective");
 
+            bool listRuns = listTargets != null && Task.Quest.Id is QuestId listQuest &&
+                            MayUseQuestList(Task.ItemId, requiredItemIds) && artisanIpc.HasList(listQuest.Value.ToInt() + 65536);
+            if (!questMaterials && Task.Try == 0 && (listRuns || hasItemTarget) &&
+                PlanMaterials(listRuns ? listTargets! : _itemTargets, listRuns) is { } fetch)
+            {
+                _fetch = fetch;
+                return true;
+            }
+
             if (listTargets != null)
             {
                 int[] listCounts = listTargets.Select(CountInInventory).ToArray();
@@ -356,7 +383,7 @@ internal static class Craft
             }
 
             if (!hasItemTarget)
-                throw new TaskException("Artisan has no list for this quest and no item target is available for recipe fallback");
+                throw new TaskException("No Artisan list exists for this quest and no item target is available for recipe fallback");
 
             RecipeLookup recipeLookup = dataManager.GetExcelSheet<RecipeLookup>().GetRowOrDefault(Task.ItemId!.Value) ??
                                          throw new TaskException($"Item {Task.ItemId} is not craftable");
@@ -367,17 +394,7 @@ internal static class Craft
             Job job = questWork != null && questWork.ClassJob.IsCrafter()
                 ? questWork.ClassJob
                 : (Job)playerState->CurrentClassJobId;
-            uint recipeId = SelectRecipe(job,
-            [
-                recipeLookup.CRP.RowId,
-                recipeLookup.BSM.RowId,
-                recipeLookup.ARM.RowId,
-                recipeLookup.GSM.RowId,
-                recipeLookup.LTW.RowId,
-                recipeLookup.WVR.RowId,
-                recipeLookup.ALC.RowId,
-                recipeLookup.CUL.RowId,
-            ]);
+            uint recipeId = SelectRecipe(job, [.. recipeLookup.ByCrafter().Select(x => x.RowId)]);
 
             if (recipeId == 0)
                 throw new TaskException($"Unable to determine recipe for item {Task.ItemId}");
@@ -418,7 +435,7 @@ internal static class Craft
             // IsBusy includes queued startup/cleanup. SetStopRequest only pauses lists; Artisan has no cancel for just our work.
             _elapsed.Restart();
             _operationId = state.Id ??
-                throw new TaskException("Artisan work was not tracked; check Artisan before restarting");
+                throw new TaskException("Crafting work was not tracked; check Artisan before restarting");
             ArtisanStatus status = artisanIpc.GetStatus();
             state.ObserveStatus(status);
             _progress = new Progress(status, _requireObjective);
@@ -431,6 +448,9 @@ internal static class Craft
 
         public override unsafe ETaskResult Update()
         {
+            if (_fetch != null)
+                return ETaskResult.CreateNewTasks;
+
             ArtisanStatus status = artisanIpc.GetStatus();
             state.ObserveStatus(status);
             if (!state.CanContinue(_operationId))
@@ -502,6 +522,9 @@ internal static class Craft
 
         public IEnumerable<ITask> CreateExtraTasks()
         {
+            if (_fetch != null)
+                return [.. _fetch, new MountStep.UnmountTask(), new WaitTask(), Task with { Prepared = true }];
+
             Task next = Task with { Try = Task.Try + 1 };
             if (_giver is not { DataId: { } npc } giver)
                 return [new WaitTask(), next];
@@ -516,9 +539,56 @@ internal static class Craft
             ];
         }
 
-        private string ItemName() =>
-            dataManager.GetExcelSheet<Item>().GetRowOrDefault(Task.ItemId!.Value)?.Name.ExtractText() ??
-            Task.ItemId!.Value.ToString(CultureInfo.InvariantCulture);
+        private unsafe List<ITask>? PlanMaterials(IReadOnlyList<CraftingItem> targets, bool subcrafts)
+        {
+            QuestProgressInfo? questWork = questFunctions.GetQuestProgressInfo(Task.Quest.Id);
+            PlayerState* playerState = PlayerState.Instance();
+            Job job = questWork != null && questWork.ClassJob.IsCrafter() ? questWork.ClassJob
+                : playerState != null ? (Job)playerState->CurrentClassJobId : Job.ADV;
+            Func<Job, int> level = x => questFunctions.GetClassJobLevel(x);
+            List<CraftPlan.Material> plan = CraftPlan.Make(
+                targets.Select(x => (x.ItemId, x.ItemCount - CountInInventory(x))), job, new(
+                    Owned, itemId => Recipes(dataManager, itemId), level, artisanIpc.RetainerItemCount,
+                    shopData.IsSoldForGil, itemId => gatherChill.CanGather(itemId) && gatheringData.CanReach(itemId, level)),
+                subcrafts);
+            if (plan.Count == 0)
+                return null;
+
+            string goal = Names(targets.Select(x => (x.ItemId, x.ItemCount)));
+            List<CraftPlan.Material> missing = [.. plan.Where(x => x.Source == CraftPlan.ESource.Missing)];
+            if (missing.Count > 0)
+                throw new NeedsPlayerException($"Crafting {goal} still needs {Names(missing.Select(x => (x.ItemId, x.Amount)))}, which Questionable can't buy or gather. Bring them, then restart Questionable.");
+            if (Task.Prepared)
+                throw new NeedsPlayerException($"Crafting {goal} is still short of {Names(plan.Select(x => (x.ItemId, x.Amount)))} after fetching materials. Bring them, then restart Questionable.");
+
+            logger.LogInformation("Fetching materials for {Goal}: {Plan}", goal,
+                string.Join(", ", plan.Select(x => string.Create(CultureInfo.InvariantCulture, $"{x.Amount}x {x.ItemId} ({x.Source})"))));
+            chatGui.Print(_LF("Getting materials for {0} first.", goal), CommandHandler.MessageTag, CommandHandler.TagColor);
+
+            List<ITask> tasks = [];
+            (uint ItemId, int Amount)[] fromRetainers =
+                [.. plan.Where(x => x.Source == CraftPlan.ESource.Retainers).Select(x => (x.ItemId, x.Amount))];
+            if (fromRetainers.Length > 0)
+            {
+                tasks.Add(SummoningBell.GoTo(configuration.General.RetainerBell, out uint[] bellIds));
+                tasks.Add(new SummoningBell.Restock(bellIds, fromRetainers));
+            }
+
+            foreach (CraftPlan.Material material in plan.Where(x => x.Source == CraftPlan.ESource.Vendor))
+                tasks.Add(new Purchase.BuyTask(material.ItemId, material.Total));
+            foreach (CraftPlan.Material material in plan.Where(x => x.Source == CraftPlan.ESource.Gathering))
+            {
+                tasks.Add(new Gather.Task(new GatheredItem { ItemId = material.ItemId, ItemCount = material.Total }));
+                tasks.Add(new WaitAtEnd.WaitDelay());
+            }
+
+            return tasks;
+        }
+
+        private string Names(IEnumerable<(uint ItemId, int Amount)> items) =>
+            string.Join(", ", items.Select(x => string.Create(CultureInfo.InvariantCulture, $"{x.Amount} {dataManager.ItemName(x.ItemId)}")));
+
+        private string ItemName() => dataManager.ItemName(Task.ItemId!.Value);
 
         private static unsafe bool CloseCraftingLog()
         {
@@ -569,9 +639,8 @@ internal static class Craft
             if (missing.Count == 0)
                 return;
 
-            var items = dataManager.GetExcelSheet<Item>();
-            string names = string.Join(", ", missing.Select(x => string.Create(CultureInfo.InvariantCulture, $"{x.Missing} {items.GetRowOrDefault(x.ItemId)?.Name.ExtractText()}")));
-            string target = items.GetRowOrDefault(Task.ItemId!.Value)?.Name.ExtractText() ?? Task.ItemId.Value.ToString(CultureInfo.InvariantCulture);
+            string names = Names(missing.Select(x => (x.ItemId, x.Missing)));
+            string target = ItemName();
             throw new NeedsPlayerException($"Crafting {target} needs {names} more. Bring them, for example from your retainers, then restart Questionable.");
         }
 

@@ -108,8 +108,7 @@ internal static class Purchase
         }
 
         private string ItemName() =>
-            _dataManager?.GetExcelSheet<LuminaItem>().GetRowOrDefault(Task.ItemId)?.Name.ExtractText()
-            ?? Task.ItemId.ToString(CultureInfo.InvariantCulture);
+            _dataManager?.ItemName(Task.ItemId) ?? Task.ItemId.ToString(CultureInfo.InvariantCulture);
 
         private void Skip(TaskException e)
         {
@@ -134,7 +133,7 @@ internal static class Purchase
                 CheckGil(Task.ItemCount - owned);
 
             if (!_knightshopperIpc.IsReady())
-                throw new NeedsPlayerException("Knightshopper is required for buying quest items, but isn't installed, enabled or up to date");
+                throw NeedsPlayerException.PluginMissing("Knightshopper", "buying quest items");
 
             if (_knightshopperIpc.GetBusy() != false)
                 throw new NeedsPlayerException("Knightshopper is busy or unavailable; finish its current work before buying quest items");

@@ -205,7 +205,9 @@ internal sealed class BossModIpc : Ipc, IDisposable
         catch (Exception e)
         {
             MarkFailed(session, e);
-            throw new TaskException(session.Reason!, e);
+            throw e is NeedsPlayerException && !session.ProviderLost
+                ? new NeedsPlayerException(session.Reason!, e)
+                : new TaskException(session.Reason!, e);
         }
     }
 
@@ -469,7 +471,11 @@ internal sealed class BossModIpc : Ipc, IDisposable
         // BossMod's Configuration endpoint calls ConfigRoot.ConsoleCommand directly, without "cfg".
         IReadOnlyList<string> result = _configurationCommand([type, field], false);
         if (result.Count != 1 || !bool.TryParse(result[0], out bool value))
+        {
+            if (Svc.PluginInterface.InstalledPlugins.Any(x => x.InternalName == "BossModReborn"))
+                throw new NeedsPlayerException("Boss Mod Reborn didn't unload cleanly and still answers Boss Mod's calls. Restart the game, then restart Questionable.");
             throw new TaskException($"Unable to read BossMod setting {type}.{field}.");
+        }
         return value;
     }
 

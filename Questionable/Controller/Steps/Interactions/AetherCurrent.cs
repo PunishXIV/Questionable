@@ -38,20 +38,15 @@ internal static class AetherCurrent
     internal sealed class AttuneExecutor
     (
         GameFunctions gameFunctions,
-        ILogger<AttuneExecutor> logger) : TaskExecutor<Attune>
+        ILogger<AttuneExecutor> logger) : AttuneExecutorBase<Attune>(gameFunctions)
     {
-        private readonly InteractRetry _retry = new(DateTime.Now);
-
         protected override bool Start()
         {
-            if (!gameFunctions.IsAetherCurrentUnlocked(Task.AetherCurrentId))
+            if (!GameFunctions.IsAetherCurrentUnlocked(Task.AetherCurrentId))
             {
                 logger.LogInformation("Attuning to aether current {AetherCurrentId} / {DataId}", Task.AetherCurrentId,
                     Task.DataId);
-                ProgressContext =
-                    InteractionProgressContext.FromActionUseOrDefault(() =>
-                        gameFunctions.InteractWith(Task.DataId, ObjectKind.EventObj));
-                return true;
+                return BeginInteract();
             }
 
             logger.LogInformation("Already attuned to aether current {AetherCurrentId} / {DataId}",
@@ -60,16 +55,8 @@ internal static class AetherCurrent
             return false;
         }
 
-        public override ETaskResult Update()
-        {
-            if (gameFunctions.IsAetherCurrentUnlocked(Task.AetherCurrentId))
-                return ETaskResult.TaskComplete;
+        protected override bool IsDone() => GameFunctions.IsAetherCurrentUnlocked(Task.AetherCurrentId);
 
-            if (_retry.Due(DateTime.Now, gameFunctions.IsOccupied()))
-                gameFunctions.InteractWith(Task.DataId, ObjectKind.EventObj);
-            return ETaskResult.StillRunning;
-        }
-
-        public override bool ShouldInterruptOnDamage() => true;
+        protected override bool Interact() => GameFunctions.InteractWith(Task.DataId, ObjectKind.EventObj);
     }
 }

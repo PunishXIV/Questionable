@@ -66,6 +66,7 @@ internal static class ServiceCollectionExtensions
         serviceCollection.AddTaskFactoryAndExecutor<Ventures.Task, Ventures.Factory, Ventures.Executor>();
         serviceCollection.AddTaskExecutor<SummoningBell.Reach, SummoningBell.ReachExecutor>();
         serviceCollection.AddTaskExecutor<SummoningBell.Send, SummoningBell.SendExecutor>();
+        serviceCollection.AddTaskExecutor<SummoningBell.Restock, SummoningBell.RestockExecutor>();
         serviceCollection.AddTaskExecutor<SummoningBell.Done, SummoningBell.DoneExecutor>();
         serviceCollection
             .AddTaskFactoryAndExecutor<RedeemRewardItems.Task, RedeemRewardItems.Factory, RedeemRewardItems.Executor>();

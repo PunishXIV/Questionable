@@ -14,17 +14,20 @@
         {
           "DataId": 1052205,
           "Position": [-257.0382, 30, -569.05475],
-          "InteractionType": "Interact"
+          "InteractionType": "Interact",
+          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         },
         {
           "DataId": 1052204,
           "Position": [-158.25134, 25.984516, -521.90436],
-          "InteractionType": "Interact"
+          "InteractionType": "Interact",
+          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },
         {
           "DataId": 1052206,
           "Position": [-137.86536, 35, -568.29175],
-          "InteractionType": "Interact"
+          "InteractionType": "Interact",
+          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         }
       ]
     },

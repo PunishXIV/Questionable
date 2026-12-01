@@ -250,7 +250,7 @@ internal sealed class QuestBattleConfigComponent : ConfigComponent, IDisposable
                 Save();
             }
 
-            ImGuiComponents.HelpMarker(_L("Retries run at 'Very Easy'."));
+            ImGuiComponents.HelpMarker(_L("Retries use the game's 'Very Easy' difficulty."));
 
             using (ImRaii.Disabled(!retryOnFailure))
             using (ImRaii.PushIndent())

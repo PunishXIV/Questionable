@@ -18,8 +18,10 @@ internal sealed class ArtisanIpc : Ipc, IDisposable
     [EzIPC("IsListPaused")] private readonly Func<bool> _isListPaused = null!;
     [EzIPC("IsListRunning")] private readonly Func<bool> _isListRunning = null!;
     [EzIPC("GetEnduranceStatus")] private readonly Func<bool> _getEnduranceStatus = null!;
-    [EzIPC("StartListById")] private readonly Action<int> _startListById = null!;
+    [EzIPC("StartListByIdSkipOwned")] private readonly Action<int> _startListByIdSkipOwned = null!;
     [EzIPC("IsBusy")] private readonly Func<bool> _isBusy = null!;
+    [EzIPC("GetRetainerItemCount")] private readonly Func<uint, int> _getRetainerItemCount = null!;
+    [EzIPC("RestockFromRetainers")] private readonly Action<(uint ItemId, int Amount)[]> _restockFromRetainers = null!;
 
     public ArtisanIpc(ILogger<ArtisanIpc> logger, CraftingState operation, ICondition condition)
     {
@@ -108,7 +110,7 @@ internal sealed class ArtisanIpc : Ipc, IDisposable
 
             _logger.LogInformation("Submitting list {ListId} to Artisan", listId);
             operationId = _operation.BeginRequest();
-            _startListById(listId);
+            _startListByIdSkipOwned(listId);
             return ArtisanStartResult.Sent;
         }
         catch (IpcError e)
@@ -124,6 +126,48 @@ internal sealed class ArtisanIpc : Ipc, IDisposable
                 _operation.MarkUncertain(operationId.Value);
             _logger.LogError(e, "Artisan list submission failed; it may have queued work, do not fall back");
             return ArtisanStartResult.Failed;
+        }
+    }
+
+    public bool HasList(int listId)
+    {
+        try
+        {
+            return _getLists().ContainsKey(listId);
+        }
+        catch (Exception e)
+        {
+            _logger.LogDebug(e, "Unable to read Artisan's lists");
+            return false;
+        }
+    }
+
+    public int RetainerItemCount(uint itemId)
+    {
+        try
+        {
+            return _getRetainerItemCount(itemId);
+        }
+        catch (Exception e)
+        {
+            _logger.LogDebug(e, "Unable to read Artisan's retainer stock");
+            return 0;
+        }
+    }
+
+    public bool Restock((uint ItemId, int Amount)[] items)
+    {
+        try
+        {
+            _logger.LogInformation("Asking Artisan to take {Items} from the retainers",
+                string.Join(", ", items.Select(x => string.Create(CultureInfo.InvariantCulture, $"{x.Amount}x {x.ItemId}"))));
+            _restockFromRetainers(items);
+            return true;
+        }
+        catch (Exception e)
+        {
+            _logger.LogError(e, "Unable to ask Artisan to restock from the retainers");
+            return false;
         }
     }
 

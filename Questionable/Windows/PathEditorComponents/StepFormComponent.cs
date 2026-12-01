@@ -648,18 +648,13 @@ internal sealed class StepFormComponent(
         }
 
         ImGui.SameLine();
-        using (ImRaii.Disabled(!ImGui.GetIO().KeyCtrl))
+        if (ImGuiComponentsLocal.CtrlIconButtonWithText(FontAwesomeIcon.Trash, _L("Delete Step"), _L("Hold CTRL to delete this step."),
+                QstTheme.Danger))
         {
-            if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Trash, _L("Delete Step"), QstTheme.Danger))
-            {
-                sequence.Steps.RemoveAt(session.SelectedStepIndex);
-                session.SelectedStepIndex = Math.Max(0, session.SelectedStepIndex - 1);
-                session.Dirty = true;
-            }
+            sequence.Steps.RemoveAt(session.SelectedStepIndex);
+            session.SelectedStepIndex = Math.Max(0, session.SelectedStepIndex - 1);
+            session.Dirty = true;
         }
-
-        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-            QstWidgets.Tooltip(_L("Hold CTRL to delete this step."));
     }
 
     private static void Tip(string text)

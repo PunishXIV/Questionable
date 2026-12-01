@@ -10,7 +10,6 @@ namespace Questionable.Data;
 [RegisterSingleton]
 internal sealed class ClassJobUtils
 {
-    private readonly ReadOnlyDictionary<Job, sbyte> _classJobToExpArrayIndex;
     private readonly Configuration _configuration;
 
     public readonly ReadOnlyCollection<(Job ClassJob, int Category)> SortedJobs;
@@ -20,11 +19,6 @@ internal sealed class ClassJobUtils
         IDataManager dataManager)
     {
         _configuration = configuration;
-
-        _classJobToExpArrayIndex = dataManager.GetExcelSheet<ClassJob>()
-            .Where(x => x is { RowId: > 0, ExpArrayIndex: >= 0 })
-            .ToDictionary(x => (Job)x.RowId, x => x.ExpArrayIndex)
-            .AsReadOnly();
 
         SortedJobs = dataManager.GetExcelSheet<ClassJob>()
             .Select(x => (ClassJob: (Job)x.RowId, Priority: x.UIPriority))
@@ -177,7 +171,7 @@ internal sealed class ClassJobUtils
                 if (combatOnly && (classJob.IsCrafter() || classJob.IsGatherer()))
                     continue;
 
-                short level = playerState->ClassJobLevels[_classJobToExpArrayIndex[classJob]];
+                short level = classJob.Level();
                 if (level == 0)
                     continue;
 

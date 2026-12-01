@@ -72,7 +72,7 @@ internal sealed class DutyConfigComponent : ConfigComponent
         using (ImRaii.PushIndent())
         {
             bool catchUp = Configuration.Duties.CatchUpForStory;
-            if (ImGui.Checkbox(_L("Catch up when the story is too high"), ref catchUp))
+            if (ImGui.Checkbox(_L("Level up in dungeons when the story needs a higher level"), ref catchUp))
             {
                 Configuration.Duties.CatchUpForStory = catchUp;
                 Save();
@@ -105,14 +105,14 @@ internal sealed class DutyConfigComponent : ConfigComponent
         }
 
         bool setAside = Configuration.Duties.SetAsideManualDuties;
-        if (ImGui.Checkbox(_L("Set aside quests waiting on a duty you run yourself"), ref setAside))
+        if (ImGui.Checkbox(_L("Set aside quests that wait on a duty AutoDuty won't run"), ref setAside))
         {
             Configuration.Duties.SetAsideManualDuties = setAside;
             Save();
         }
 
         ImGuiComponents.HelpMarker(
-            _L("When Questionable can't run a quest's duty, it opens the Duty Finder, sets the quest aside and carries on with other quests. Once you've run the duty, the quest comes back on its own."));
+            _L("Applies to dungeons, trials and raids AutoDuty won't run: ones set to Disabled in the list below, ones AutoDuty has no path for, and every duty while 'Run duties with AutoDuty' is off. Questionable opens the Duty Finder, puts the quest aside and carries on with other quests. Once you've run the duty, the quest comes back on its own. Quest battles aren't affected."));
 
         ImGui.Separator();
 

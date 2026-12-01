@@ -105,7 +105,7 @@ internal static class Travel
                 logger.LogInformation("Walking behind {Leader}", Task.Leader);
 
             if (!mappingTheRealm.IsReady())
-                throw new NeedsPlayerException("MappingTheRealm is needed for travel between zones. Install it from the Plugins page in settings.");
+                throw NeedsPlayerException.PluginMissing("MappingTheRealm", "travel between zones");
 
             // A route from a stopped run can still be moving; Stop only cancels routes Questionable started.
             mappingTheRealm.Stop();

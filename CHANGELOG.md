@@ -1,6 +1,4 @@
-- Feature: The settings window has a search box. It finds settings by name or help text, lists only the pages that have them and highlights the matching sections. -Kage
-- Change: Crafting stops that ask you to craft by hand or clear Artisan's queue no longer send an error report. -Kage
-- Change: When Boss Mod stops answering, Questionable asks you to turn it off and on again instead of sending an error report. -Kage
-- Feature: New 'Show remaining tasks' option (Basics > UI) shows what Questionable is doing and its next steps without debug mode. -Kage
-- Change: Smoother windows: the side menu eases between pages with a sliding marker, pages fade in, sections have soft shadows and the search box lights up while you type. -Kage
-- Change: Installing or updating Questionable finishes right away; it gets ready in the background over the next few seconds. -Kage
+- Feature: Crafting quests now take missing materials from your retainers, buy or gather them before crafting, and say exactly what's still missing. -Kage
+- Change: When Boss Mod Reborn doesn't unload cleanly and blocks Boss Mod, Questionable asks you to restart the game instead of sending an error report. -Kage
+- Change: When a plugin Questionable needs is missing or stops answering, it says which one and how to fix it instead of sending an error report. -Kage
+- Change: Clearer setting names and help text, for example which quests get set aside because AutoDuty won't run their duty. -Kage
