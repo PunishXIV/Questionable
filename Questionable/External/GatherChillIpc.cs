@@ -280,6 +280,10 @@ internal sealed class GatheringController(
         if (satisfied)
             return EStatus.Complete;
 
+        if (status == ExternalOperationStatus.Cancelled)
+            throw new NeedsPlayerException(string.Create(CultureInfo.InvariantCulture,
+                $"Gather & Chill was stopped before it gathered {request.Quantity} {ItemName(request.ItemId)}. Restart Questionable to carry on."));
+
         throw new TaskException(string.Create(CultureInfo.InvariantCulture, $"Gather & Chill ended ({status}) without completing {request.Quantity}x {request.ItemId} at collectability {request.Collectability}: {message}"));
     }
 
@@ -343,13 +347,11 @@ internal sealed class GatheringController(
         if (request.ItemId >= EventItemStart)
             return inventoryManager->GetItemCountInContainer(request.ItemId, InventoryType.KeyItems);
 
-        int collectables = inventoryManager->GetInventoryItemCount(request.ItemId + 500_000,
-            checkEquipped: false, minCollectability: (short)request.Collectability);
         if (request.Collectability > 0)
-            return collectables;
+            return inventoryManager->GetInventoryItemCount(request.ItemId + 500_000,
+                checkEquipped: false, minCollectability: (short)request.Collectability);
 
-        return collectables + inventoryManager->GetInventoryItemCount(request.ItemId, checkEquipped: false) +
-            inventoryManager->GetInventoryItemCount(request.ItemId, isHq: true, checkEquipped: false);
+        return Inventory.Count(request.ItemId, collectables: true);
     }
 
     private const uint EventItemStart = 2_000_000;

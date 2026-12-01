@@ -36,34 +36,9 @@
       "TerritoryId": 131,
       "Steps": [
         {
-          "DataId": 1004419,
-          "Position": [-33.585205, 13.599848, 96.42175],
-          "InteractionType": "PurchaseItem",
-          "PurchaseMenu": {
-            "ExcelSheet": "GilShop",
-            "Key": 262176
-          },
-          "ItemId": 5106,
-          "ItemCount": 3,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
-        },
-        {
           "InteractionType": "Craft",
           "ItemId": 5062,
-          "ItemCount": 1,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 1
         },
         {
           "DataId": 1004093,

@@ -14,22 +14,9 @@
       "Steps": [
         {
           "Comment": "Buy 99 Pill Bug",
-          "DataId": 1003254,
-          "Position": [-246.52553, 16.2, 39.870853],
           "InteractionType": "PurchaseItem",
-          "PurchaseMenu": {
-            "ExcelSheet": "GilShop",
-            "Key": 262151
-          },
           "ItemId": 2587,
-          "ItemCount": 99,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 99
         },
         {
           "Comment": "Move to fishing spot",

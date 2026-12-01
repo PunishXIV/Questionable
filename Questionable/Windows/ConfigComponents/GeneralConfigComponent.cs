@@ -195,6 +195,7 @@ internal sealed class GeneralConfigComponent : ConfigComponent
         DrawComboOption(_L("Preferred combat job"), combatJobIds, combatJobNames,
             () => Configuration.General.CombatJob,
             v => Configuration.General.CombatJob = v);
+        ImGuiComponents.HelpMarker(_L("The job Questionable switches to when a quest needs a combat job and you're on another one, such as after a crafting or gathering quest, some A Realm Reborn side quests and allied society quests. Jobs without a gearset are skipped, so with only one levelled job it just uses that one."));
 
         ImGui.SetNextItemWidth(size.X / 2);
         DrawComboOption(_L("Arcanist job line"), [Job.SMN, Job.SCH], [_L("Summoner"), _L("Scholar")],
@@ -702,8 +703,7 @@ internal sealed class GeneralConfigComponent : ConfigComponent
                     {
                         using (ImRaii.PushId($"BlacklistItem{itemId}"))
                         {
-                            string name = _dataManager.GetExcelSheet<Item>()?.GetRowOrDefault(itemId)?.Name.ToString(null, CultureInfo.CurrentCulture)
-                                          ?? itemId.ToString(CultureInfo.InvariantCulture);
+                            string name = _dataManager.ItemName(itemId);
                             ImGui.AlignTextToFramePadding();
                             ImGui.Text($"{name} ({itemId})");
 

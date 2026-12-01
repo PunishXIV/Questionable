@@ -37,14 +37,7 @@
               "ItemId": 48066,
               "ItemCount": 3
             }
-          ],
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          ]
         },
         {
           "InteractionType": "Gather",
@@ -56,14 +49,7 @@
               "ItemId": 48067,
               "ItemCount": 3
             }
-          ],
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          ]
         },
         {
           "DataId": 1052560,

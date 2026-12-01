@@ -15,38 +15,17 @@
         {
           "InteractionType": "Craft",
           "ItemId": 3215,
-          "ItemCount": 1,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 1
         },
         {
           "InteractionType": "Craft",
           "ItemId": 3475,
-          "ItemCount": 1,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 1
         },
         {
           "InteractionType": "Craft",
           "ItemId": 2895,
-          "ItemCount": 1,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 1
         },
         {
           "DataId": 1003818,

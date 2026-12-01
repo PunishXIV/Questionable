@@ -15,14 +15,7 @@
           "Position": [40.81787, 0, 20.828491],
           "InteractionType": "PurchaseItem",
           "ItemId": 47750,
-          "ItemCount": 3,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 3
         }
       ]
     },

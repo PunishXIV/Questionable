@@ -24,10 +24,7 @@
         {
           "TerritoryId": 137,
           "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Eastern La Noscea - Wineport",
-          "SkipConditions": {
-            "StepIf": { "AetheryteUnlocked": "Eastern La Noscea - Wineport" }
-          }
+          "Aetheryte": "Eastern La Noscea - Wineport"
         },
         {
           "DataId": 1002717,
@@ -52,8 +49,7 @@
         {
           "TerritoryId": 137,
           "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Eastern La Noscea - Costa Del Sol",
-          "SkipConditions": {"StepIf": {"AetheryteUnlocked": "Eastern La Noscea - Costa Del Sol"}}
+          "Aetheryte": "Eastern La Noscea - Costa Del Sol"
         },
         {
           "DataId": 1002718,

@@ -12,34 +12,15 @@
       "TerritoryId": 148,
       "Steps": [
         {
-          "DataId": 1000396,
-          "Position": [82.597046, -7.893894, -103.349365],
           "InteractionType": "PurchaseItem",
-          "PurchaseMenu": {
-            "ExcelSheet": "GilShop",
-            "Key": 262227
-          },
           "ItemId": 2653,
           "ItemCount": 1,
           "RequiredCurrentJob": [
             "DoW"
-          ],
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          ]
         },
         {
-          "DataId": 1000396,
-          "Position": [82.597046, -7.893894, -103.349365],
           "InteractionType": "PurchaseItem",
-          "PurchaseMenu": {
-            "ExcelSheet": "GilShop",
-            "Key": 262227
-          },
           "ItemId": 2655,
           "ItemCount": 1,
           "RequiredCurrentJob": [

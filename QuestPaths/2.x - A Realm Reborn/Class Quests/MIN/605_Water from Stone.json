@@ -18,14 +18,7 @@
               "ItemId": 5491,
               "ItemCount": 15
             }
-          ],
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          ]
         },
         {
           "DataId": 1002298,

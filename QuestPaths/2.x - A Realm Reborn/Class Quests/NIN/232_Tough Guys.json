@@ -134,8 +134,7 @@
           "Aetheryte": "Outer La Noscea - Camp Overlook",
           "SkipConditions": {
             "StepIf": {
-              "NotInTerritory": [180],
-              "AetheryteUnlocked": "Outer La Noscea - Camp Overlook"
+              "NotInTerritory": [180]
             }
           }
         },

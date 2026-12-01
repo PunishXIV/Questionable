@@ -229,7 +229,7 @@ internal sealed class PathEditorWindow : LWindow
                                 && _session.SelectedStepIndex == stepIndex;
                 bool current = _questController.CurrentQuest is { } progress && progress.Quest.Id.Equals(_session.QuestId) &&
                                progress.Sequence == sequence.Sequence && progress.Step == stepIndex;
-                List<(Vector4 Color, string Text)> problems = StepFormComponent.Problems(step);
+                List<(Vector4 Color, string Text)> problems = _stepFormComponent.Problems(_session, step);
                 using (ImRaii.PushColor(ImGuiCol.Text, current ? QstTheme.Accent : QstTheme.Amber, current || problems.Count > 0))
                 {
                     if (ImGui.Selectable($"{(current ? "> " : "")}{_stepFormComponent.StepLabel(stepIndex, step)}###Step{stepIndex}",

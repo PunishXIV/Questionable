@@ -49,14 +49,7 @@
           "$": "Craft",
           "InteractionType": "Craft",
           "ItemId": 46230,
-          "ItemCount": 3,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 3
         },
         {
           "$": "Quest NPC",

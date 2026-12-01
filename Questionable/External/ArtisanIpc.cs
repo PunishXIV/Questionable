@@ -12,13 +12,11 @@ internal sealed class ArtisanIpc : Ipc, IDisposable
     private readonly EzIPCDisposalToken[] _disposalTokens;
 
     [EzIPC("CraftItem")] private readonly Action<ushort, int> _craftItem = null!;
-    [EzIPC("GetLists")] private readonly Func<Dictionary<int, string>> _getLists = null!;
     [EzIPC("GetStopRequest")] private readonly Func<bool> _getStopRequest = null!;
     [EzIPC("SetStopRequest")] private readonly Action<bool> _setStopRequest = null!;
     [EzIPC("IsListPaused")] private readonly Func<bool> _isListPaused = null!;
     [EzIPC("IsListRunning")] private readonly Func<bool> _isListRunning = null!;
     [EzIPC("GetEnduranceStatus")] private readonly Func<bool> _getEnduranceStatus = null!;
-    [EzIPC("StartListByIdSkipOwned")] private readonly Action<int> _startListByIdSkipOwned = null!;
     [EzIPC("IsBusy")] private readonly Func<bool> _isBusy = null!;
     [EzIPC("GetRetainerItemCount")] private readonly Func<uint, int> _getRetainerItemCount = null!;
     [EzIPC("RestockFromRetainers")] private readonly Action<(uint ItemId, int Amount)[]> _restockFromRetainers = null!;
@@ -92,56 +90,6 @@ internal sealed class ArtisanIpc : Ipc, IDisposable
         }
     }
 
-    public ArtisanStartResult CraftList(int listId)
-    {
-        ArtisanStartResult? rejection = CheckReady();
-        if (rejection.HasValue)
-            return rejection.Value;
-
-        Guid? operationId = null;
-        try
-        {
-            if (!_getLists().ContainsKey(listId))
-                return ArtisanStartResult.MissingList;
-
-            rejection = CheckReady();
-            if (rejection.HasValue)
-                return rejection.Value;
-
-            _logger.LogInformation("Submitting list {ListId} to Artisan", listId);
-            operationId = _operation.BeginRequest();
-            _startListByIdSkipOwned(listId);
-            return ArtisanStartResult.Sent;
-        }
-        catch (IpcError e)
-        {
-            if (operationId.HasValue)
-                _operation.MarkUncertain(operationId.Value);
-            _logger.LogError(e, "Unable to submit Artisan list");
-            return ArtisanStartResult.Unavailable;
-        }
-        catch (Exception e)
-        {
-            if (operationId.HasValue)
-                _operation.MarkUncertain(operationId.Value);
-            _logger.LogError(e, "Artisan list submission failed; it may have queued work, do not fall back");
-            return ArtisanStartResult.Failed;
-        }
-    }
-
-    public bool HasList(int listId)
-    {
-        try
-        {
-            return _getLists().ContainsKey(listId);
-        }
-        catch (Exception e)
-        {
-            _logger.LogDebug(e, "Unable to read Artisan's lists");
-            return false;
-        }
-    }
-
     public int RetainerItemCount(uint itemId)
     {
         try
@@ -205,7 +153,6 @@ internal enum ArtisanStartResult
 {
     // Artisan's IPC returns nothing, so Sent doesn't mean it ran.
     Sent,
-    MissingList,
     Busy,
     Unavailable,
     Failed,

@@ -1,4 +1,8 @@
-- Feature: Crafting quests now take missing materials from your retainers, buy or gather them before crafting, and say exactly what's still missing. -Kage
+- Feature: Crafting quests now buy or gather missing materials, craft the parts they need one at a time, and say exactly what's still missing. -Kage
 - Change: When Boss Mod Reborn doesn't unload cleanly and blocks Boss Mod, Questionable asks you to restart the game instead of sending an error report. -Kage
 - Change: When a plugin Questionable needs is missing or stops answering, it says which one and how to fix it instead of sending an error report. -Kage
 - Change: Clearer setting names and help text, for example which quests get set aside because AutoDuty won't run their duty. -Kage
+- Change: The Custom Deliveries button also shows in the minimized quest window. -Kage
+- Feature: New Allied society dailies button in the quest window (also when minimized) runs today's dailies for the societies ticked in Journal Progress, same as /qst dailies. -Kage
+- Bug fix: With no quest loaded, the quest window's buttons no longer show the path editor's click hint in their tooltip. -Kage
+- Change: Stopping Gather & Chill yourself while it gathers for a quest no longer sends an error report. -Kage

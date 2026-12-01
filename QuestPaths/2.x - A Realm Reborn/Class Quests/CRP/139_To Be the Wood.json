@@ -13,45 +13,9 @@
       "TerritoryId": 132,
       "Steps": [
         {
-          "$": "Maple Log",
-          "DataId": 1000392,
-          "Position": [-17.746277, -3.25, 43.35083],
-          "InteractionType": "PurchaseItem",
-          "PurchaseMenu": {
-            "ExcelSheet": "GilShop",
-            "Key": 262171
-          },
-          "ItemId": 5380,
-          "ItemCount": 9,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
-        },
-        {
-          "$": "Bronze Rivets",
-          "DataId": 1000392,
-          "Position": [-17.746277, -3.25, 43.35083],
-          "InteractionType": "PurchaseItem",
-          "PurchaseMenu": {
-            "ExcelSheet": "GilShop",
-            "Key": 262171
-          },
-          "ItemId": 5091,
-          "ItemCount": 6,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
-        },
-        {
-          "InteractionType": "Craft"
+          "InteractionType": "Craft",
+          "ItemId": 2219,
+          "ItemCount": 3
         },
         {
           "DataId": 1000153,

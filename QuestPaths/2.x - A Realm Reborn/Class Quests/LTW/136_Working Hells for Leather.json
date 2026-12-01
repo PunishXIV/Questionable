@@ -15,26 +15,12 @@
         {
           "InteractionType": "Craft",
           "ItemId": 3772,
-          "ItemCount": 1,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 1
         },
         {
           "InteractionType": "Craft",
           "ItemId": 4308,
-          "ItemCount": 1,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 1
         },
         {
           "DataId": 1000691,

@@ -374,6 +374,10 @@ internal sealed partial class ActiveQuestComponent
             quickAccessComponent.DrawJournalProgressButton();
             ImGui.SameLine();
             quickAccessComponent.DrawRedeemButton();
+            ImGui.SameLine();
+            quickAccessComponent.DrawDeliveriesButton();
+            ImGui.SameLine();
+            quickAccessComponent.DrawDailiesButton();
         }
     }
 
@@ -859,6 +863,10 @@ internal sealed partial class ActiveQuestComponent
             quickAccessComponent.DrawJournalProgressButton();
             ImGui.SameLine();
             quickAccessComponent.DrawRedeemButton();
+            ImGui.SameLine();
+            quickAccessComponent.DrawDeliveriesButton();
+            ImGui.SameLine();
+            quickAccessComponent.DrawDailiesButton();
             ImGui.SameLine();
             quickAccessComponent.DrawReloadDataButton();
         }

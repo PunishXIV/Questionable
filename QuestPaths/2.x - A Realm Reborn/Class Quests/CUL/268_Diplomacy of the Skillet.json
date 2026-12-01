@@ -24,244 +24,59 @@
       "TerritoryId": 128,
       "Steps": [
         {
-          "DataId": 1003249,
-          "Position": [-62.912964, 42.29963, -164.75171],
-          "InteractionType": "PurchaseItem",
-          "PurchaseMenu": {
-            "ExcelSheet": "GilShop",
-            "Key": 262174
-          },
-          "ItemId": 4824,
-          "ItemCount": 4,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
-        },
-        {
-          "DataId": 1003249,
-          "Position": [-62.912964, 42.29963, -164.75171],
-          "InteractionType": "PurchaseItem",
-          "PurchaseMenu": {
-            "ExcelSheet": "GilShop",
-            "Key": 262174
-          },
-          "ItemId": 5518,
-          "ItemCount": 2,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
-        },
-        {
-          "DataId": 1003249,
-          "Position": [-62.912964, 42.29963, -164.75171],
-          "InteractionType": "PurchaseItem",
-          "PurchaseMenu": {
-            "ExcelSheet": "GilShop",
-            "Key": 262174
-          },
-          "ItemId": 4751,
-          "ItemCount": 2,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
-        },
-        {
-          "DataId": 1003249,
-          "Position": [-62.912964, 42.29963, -164.75171],
-          "InteractionType": "PurchaseItem",
-          "PurchaseMenu": {
-            "ExcelSheet": "GilShop",
-            "Key": 262174
-          },
-          "ItemId": 4753,
-          "ItemCount": 2,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
-        },
-        {
-          "DataId": 1003249,
-          "Position": [-62.912964, 42.29963, -164.75171],
-          "InteractionType": "PurchaseItem",
-          "PurchaseMenu": {
-            "ExcelSheet": "GilShop",
-            "Key": 262174
-          },
-          "ItemId": 5498,
-          "ItemCount": 1,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
-        },
-        {
-          "DataId": 1003249,
-          "Position": [-62.912964, 42.29963, -164.75171],
-          "InteractionType": "PurchaseItem",
-          "PurchaseMenu": {
-            "ExcelSheet": "GilShop",
-            "Key": 262174
-          },
-          "ItemId": 5516,
-          "ItemCount": 3,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
-        },
-        {
           "InteractionType": "Craft",
           "ItemId": 4826,
-          "ItemCount": 1,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 1
         },
         {
           "InteractionType": "Craft",
           "ItemId": 4847,
-          "ItemCount": 1,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 1
         },
         {
           "InteractionType": "Craft",
           "ItemId": 4861,
-          "ItemCount": 1,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 1
         },
         {
           "InteractionType": "Craft",
           "ItemId": 4853,
-          "ItemCount": 1,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 1
         },
         {
           "InteractionType": "Craft",
           "ItemId": 4849,
-          "ItemCount": 1,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 1
         },
         {
           "InteractionType": "Craft",
           "ItemId": 4848,
-          "ItemCount": 1,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 1
         },
         {
           "InteractionType": "Craft",
           "ItemId": 5522,
-          "ItemCount": 1,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 1
         },
         {
           "InteractionType": "Craft",
           "ItemId": 4712,
-          "ItemCount": 1,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 1
         },
         {
           "InteractionType": "Craft",
           "ItemId": 4733,
-          "ItemCount": 1,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 1
         },
         {
           "InteractionType": "Craft",
           "ItemId": 4850,
-          "ItemCount": 1,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 1
         },
         {
           "InteractionType": "Craft",
           "ItemId": 4749,
-          "ItemCount": 1,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 1
         },
         {
           "DataId": 1001537,

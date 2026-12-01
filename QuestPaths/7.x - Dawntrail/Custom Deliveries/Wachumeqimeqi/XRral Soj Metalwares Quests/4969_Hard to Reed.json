@@ -21,34 +21,6 @@
       "TerritoryId": 1185,
       "Steps": [
         {
-          "InteractionType": "Gather",
-          "ItemsToGather": [
-            {
-              "ItemId": 36166,
-              "ItemCount": 60
-            },
-            {
-              "ItemId": 27703,
-              "ItemCount": 12
-            },
-            {
-              "ItemId": 36181,
-              "ItemCount": 24
-            }
-          ],
-          "SkipConditions": { "StepIf": { "ExtraCondition": "NewGamePlus" } }
-        },
-        {
-          "InteractionType": "Gather",
-          "ItemsToGather": [
-            {
-              "ItemId": 36194,
-              "ItemCount": 30
-            }
-          ],
-          "SkipConditions": { "StepIf": { "ExtraCondition": "NewGamePlus" } }
-        },
-        {
           "InteractionType": "Craft",
           "ItemId": 36172,
           "ItemCount": 12,
@@ -72,7 +44,6 @@
           "ItemCount": 6,
           "SkipConditions": {
             "StepIf": {
-              "Item": { "NotInInventory": false },
               "ExtraCondition": "NewGamePlus"
             }
           }

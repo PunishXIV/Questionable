@@ -4,9 +4,6 @@ internal static class CraftingBatch
 {
     internal static IReadOnlyList<CraftingItem>? Resolve(Craft.Task task, IReadOnlySet<uint>? requiredItemIds)
     {
-        if (task.ItemId == null && task.ItemCount == null)
-            return Craft.GetItemTargets(task);
-
         if (task.Quest.Id is not QuestId || task.Quest.Root.Disabled || requiredItemIds is not { Count: > 0 })
             return null;
 

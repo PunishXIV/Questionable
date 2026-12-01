@@ -25,7 +25,9 @@
       "Steps": [
         {
           "InteractionType": "Craft",
-          "SkipConditions": {"StepIf": {"Item": {"NotInInventory": false}}}
+          "ItemId": 5371,
+          "ItemCount": 1,
+          "ItemQuality": "HQ"
         },
         {
           "DataId": 1000153,

@@ -40,14 +40,7 @@
               "ItemCount": 10
             }
           ],
-          "GatheringPoint": 297,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "GatheringPoint": 297
         },
         {
           "DataId": 1013241,

@@ -23,14 +23,7 @@
       "TerritoryId": 886,
       "Steps": [
         {
-          "DataId": 1031689,
-          "Position": [48.8136, -16, 150.92688],
           "InteractionType": "PurchaseItem",
-          "PurchaseMenu": {
-            "ExcelSheet": "GilShop",
-            "Key": 262151,
-            "$": "This isn't the correct shop id, but it's also unclear how you'd find out"
-          },
           "ItemId": 52254,
           "ItemCount": 2,
           "Comment": "Buy standard spectrum dye"

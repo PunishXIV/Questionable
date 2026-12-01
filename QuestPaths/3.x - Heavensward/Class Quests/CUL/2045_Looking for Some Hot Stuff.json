@@ -61,7 +61,22 @@
           "InteractionType": "WalkTo"
         },
         {
-          "InteractionType": "Craft"
+          "InteractionType": "Craft",
+          "ItemId": 12849,
+          "ItemCount": 1,
+          "ItemQuality": "HQ"
+        },
+        {
+          "InteractionType": "Craft",
+          "ItemId": 12855,
+          "ItemCount": 1,
+          "ItemQuality": "HQ"
+        },
+        {
+          "InteractionType": "Craft",
+          "ItemId": 12862,
+          "ItemCount": 1,
+          "ItemQuality": "HQ"
         },
         {
           "DataId": 1012568,

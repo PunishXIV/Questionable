@@ -13,13 +13,7 @@
       "Steps": [
         {
           "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Lower La Noscea - Moraby Drydocks",
-          "SkipConditions": {
-            "StepIf": {
-              "AetheryteUnlocked": "Lower La Noscea - Moraby Drydocks"
-            }
-          }
-
+          "Aetheryte": "Lower La Noscea - Moraby Drydocks"
         },
         {
           "TerritoryId": 250,

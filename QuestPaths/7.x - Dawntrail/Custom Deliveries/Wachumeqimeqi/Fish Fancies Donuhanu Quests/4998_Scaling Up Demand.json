@@ -12,20 +12,11 @@
       "TerritoryId": 1188,
       "Steps": [
         {
-          "DataId": 1048776,
-          "Position": [-198.04688, 6.2771482, -498.0392],
           "InteractionType": "PurchaseItem",
-          "PurchaseMenu": {
-            "ExcelSheet": "GilShop",
-            "Key": 263207
-          },
           "ItemId": 43852,
           "ItemCount": 99,
           "SkipConditions": {
             "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              },
               "ExtraCondition": "NewGamePlus"
             }
           }

@@ -16,6 +16,8 @@ internal sealed class QuickAccessComponent
     OpenQuestCleanUp openQuestCleanUp,
     BossModIpc bossModIpc,
     SatisfyIpc satisfy,
+    DailiesController dailiesController,
+    Configuration configuration,
     ICommandManager commandManager,
     IObjectTable objectTable,
     IClientState clientState,
@@ -30,7 +32,7 @@ internal sealed class QuickAccessComponent
     private static readonly HashSet<string> ReportedPlugins = new(StringComparer.Ordinal)
     {
         "Artisan", "AutoDuty", "AutoRetainer", "Automaton", "BossMod", "BossModReborn", "GatherChill", "Knightshopper", "Lifestream",
-        "MappingTheRealm", "Mogmail", "PandorasBox", "RotationSolver", "SelectString", "Stylist", "TextAdvance", "vnavmesh", "vsatisfy", "WahTools",
+        "MappingTheRealm", "Mogmail", "MogVault", "PandorasBox", "RotationSolver", "SelectString", "Stylist", "TextAdvance", "vnavmesh", "vsatisfy", "WahTools",
         "WigglyQuest", "WrathCombo", "YesAlready",
     };
 
@@ -47,6 +49,8 @@ internal sealed class QuickAccessComponent
         DrawRedeemButton();
         ImGui.SameLine();
         DrawDeliveriesButton();
+        ImGui.SameLine();
+        DrawDailiesButton();
         ImGui.SameLine();
         DrawReloadDataButton();
         ImGui.SameLine();
@@ -81,7 +85,7 @@ internal sealed class QuickAccessComponent
             questStarter.RedeemRewards();
     }
 
-    private void DrawDeliveriesButton()
+    internal void DrawDeliveriesButton()
     {
         string tooltip = satisfy.IsInstalled
             ? _L("Has Satisfy do this week's custom deliveries for the NPCs ticked on the Custom Deliveries page in Journal Progress. Same as /qst deliveries.")
@@ -89,6 +93,15 @@ internal sealed class QuickAccessComponent
         if (QstWidgets.RailButton(FontAwesomeIcon.Truck, _L("Custom Deliveries"), tooltip,
                 enabled: objectTable[0] != null && !questController.IsRunning && satisfy.IsInstalled))
             questStarter.RunCustomDeliveries();
+    }
+
+    internal void DrawDailiesButton()
+    {
+        bool ticked = configuration.Dailies.Societies.Count > 0;
+        if (QstWidgets.RailButton(FontAwesomeIcon.Handshake, _L("Allied society dailies"),
+                ticked ? _L("Does today's allied society dailies for the societies ticked on the Allied Societies page in Journal Progress. Same as /qst dailies.") : _L("Tick the societies to include on the Allied Societies page in Journal Progress first."),
+                enabled: ticked && objectTable[0] != null && dailiesController.CanStart))
+            dailiesController.Start();
     }
 
     internal void DrawRebuildNavmeshButton(bool showLabel = false)

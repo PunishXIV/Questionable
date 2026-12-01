@@ -133,10 +133,9 @@ internal sealed unsafe class GameQuestState(
                 continue;
 
             // The first six slots are items; the last two are crystals.
-            InventoryManager* inventoryManager = InventoryManager.Instance();
             if (HasAllIngredients(
                     Enumerable.Range(0, 6).Select(i => (recipe.Ingredient[i].RowId, (int)recipe.AmountIngredient[i])),
-                    x => inventoryManager->GetInventoryItemCount(x) + inventoryManager->GetInventoryItemCount(x, isHq: true)))
+                    x => Inventory.Count(x, equipped: true)))
                 return true;
         }
 

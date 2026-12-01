@@ -45,16 +45,9 @@
       "Steps": [
         {
           "Comment": "Purchase 99x Grey Worm",
-          "DataId": 1037791,
-          "Position": [-19.882507, -132.94641, -461.3871],
           "InteractionType": "PurchaseItem",
           "ItemId": 36594,
-          "ItemCount": 99,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": { "NotInInventory": false }
-            }
-          }
+          "ItemCount": 99
         },
         {
           "Position": [10.105398, 23.641565, 459.77737],

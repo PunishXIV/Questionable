@@ -12,7 +12,9 @@
       "TerritoryId": 132,
       "Steps": [
         {
-          "InteractionType": "Craft"
+          "InteractionType": "Craft",
+          "ItemId": 1827,
+          "ItemCount": 1
         },
         {
           "Position": [-44.87683, -1.2500024, 56.839844],

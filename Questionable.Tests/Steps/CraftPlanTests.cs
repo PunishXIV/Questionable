@@ -9,9 +9,9 @@ public sealed class CraftPlanTests
     // Lance (1) = 2 Ingot (2, BSM 10) + 1 Leather (3, LTW 10) + 1 Log (4); Ingot = 3 Ore (5); Leather = 1 Hide (6).
     private static readonly Dictionary<uint, Recipe[]> Book = new()
     {
-        [1] = [new(Job.CRP, 10, 1, [(2, 2), (3, 1), (4, 1)])],
-        [2] = [new(Job.BSM, 10, 1, [(5, 3)])],
-        [3] = [new(Job.LTW, 10, 1, [(6, 1)])],
+        [1] = [new(101, Job.CRP, 10, 1, [(2, 2), (3, 1), (4, 1)])],
+        [2] = [new(102, Job.BSM, 10, 1, [(5, 3)])],
+        [3] = [new(103, Job.LTW, 10, 1, [(6, 1)])],
     };
 
     private static Sources With(
@@ -27,50 +27,53 @@ public sealed class CraftPlanTests
         id => vendor?.Contains(id) ?? false,
         id => gatherable?.Contains(id) ?? false);
 
-    private static Material Only(List<Material> plan, uint itemId) => Assert.Single(plan, x => x.ItemId == itemId);
+    private static Material Only(Result plan, uint itemId) => Assert.Single(plan.Materials, x => x.ItemId == itemId);
 
     [Fact]
     public void NothingOwned_ExpandsToRawItems()
     {
-        var plan = Make([(1, 1)], Job.CRP, With(gatherable: [4, 5], vendor: [6]), true);
+        var plan = Make([(1, 1)], Job.CRP, With(gatherable: [4, 5], vendor: [6]));
         Assert.Equal((6, ESource.Gathering), (Only(plan, 5).Amount, Only(plan, 5).Source));
         Assert.Equal(ESource.Vendor, Only(plan, 6).Source);
         Assert.Equal(ESource.Gathering, Only(plan, 4).Source);
-        Assert.Equal(3, plan.Count);
+        Assert.Equal(3, plan.Materials.Count);
+    }
+
+    [Fact]
+    public void Crafts_PartsBeforeTarget()
+    {
+        var plan = Make([(1, 1)], Job.CRP, With());
+        Assert.Equal([2u, 3u, 1u], plan.Crafts.Select(x => x.ItemId));
+        Assert.Equal([102u, 103u, 101u], plan.Crafts.Select(x => x.RecipeId));
+        Assert.Equal(2, plan.Crafts[0].Runs);
     }
 
     [Fact]
     public void OwnedIntermediate_SkipsItsMaterials()
     {
-        var plan = Make([(1, 1)], Job.CRP, With(owned: new() { [2] = 2, [3] = 1, [4] = 1 }), true);
-        Assert.Empty(plan);
+        var plan = Make([(1, 1)], Job.CRP, With(owned: new() { [2] = 2, [3] = 1, [4] = 1 }));
+        Assert.Empty(plan.Materials);
+        Assert.Equal([1u], plan.Crafts.Select(x => x.ItemId));
     }
 
     [Fact]
     public void LowCrafterLevel_BuysTheIntermediate()
     {
-        var plan = Make([(1, 1)], Job.CRP,
-            With(level: job => job == Job.BSM ? 5 : 100, vendor: [2, 4, 6]), true);
+        var plan = Make([(1, 1)], Job.CRP, With(level: job => job == Job.BSM ? 5 : 100, vendor: [2, 4, 6]));
         Assert.Equal((2, ESource.Vendor), (Only(plan, 2).Amount, Only(plan, 2).Source));
-        Assert.DoesNotContain(plan, x => x.ItemId == 5);
+        Assert.DoesNotContain(plan.Materials, x => x.ItemId == 5);
+        Assert.DoesNotContain(plan.Crafts, x => x.ItemId == 2);
     }
 
     [Fact]
     public void Retainers_GoFirstThenVendor()
     {
         var plan = Make([(1, 1)], Job.CRP,
-            With(owned: new() { [5] = 1 }, retainers: new() { [5] = 2 }, vendor: [5, 4, 6]), true);
-        Material fromRetainers = Assert.Single(plan, x => x is { ItemId: 5, Source: ESource.Retainers });
-        Material bought = Assert.Single(plan, x => x is { ItemId: 5, Source: ESource.Vendor });
+            With(owned: new() { [5] = 1 }, retainers: new() { [5] = 2 }, vendor: [5, 4, 6]));
+        Material fromRetainers = Assert.Single(plan.Materials, x => x is { ItemId: 5, Source: ESource.Retainers });
+        Material bought = Assert.Single(plan.Materials, x => x is { ItemId: 5, Source: ESource.Vendor });
         Assert.Equal(2, fromRetainers.Amount);
         Assert.Equal((3, 6), (bought.Amount, bought.Total));
-    }
-
-    [Fact]
-    public void NoList_IntermediatesAreRaw()
-    {
-        var plan = Make([(1, 1)], Job.CRP, With(vendor: [2, 3, 4]), false);
-        Assert.Equal([2u, 3u, 4u], plan.Select(x => x.ItemId).Order());
     }
 
     [Theory]
@@ -83,20 +86,23 @@ public sealed class CraftPlanTests
 
     [Fact]
     public void Unobtainable_IsMissing() =>
-        Assert.Equal(ESource.Missing, Only(Make([(1, 1)], Job.CRP, With(), true), 6).Source);
+        Assert.Equal(ESource.Missing, Only(Make([(1, 1)], Job.CRP, With()), 6).Source);
 
     [Fact]
     public void SharedOwnedItem_CountsOnce()
     {
-        var plan = Make([(2, 1), (2, 1)], Job.BSM, With(owned: new() { [5] = 4 }, vendor: [5]), true);
+        var plan = Make([(2, 1), (2, 1)], Job.BSM, With(owned: new() { [5] = 4 }, vendor: [5]));
         Assert.Equal((2, 6), (Only(plan, 5).Amount, Only(plan, 5).Total));
+        Assert.Equal(2, Assert.Single(plan.Crafts).Runs);
     }
 
     [Fact]
     public void Yield_RoundsRunsUp()
     {
-        var book = new Dictionary<uint, Recipe[]> { [7] = [new(Job.CUL, 1, 3, [(8, 1)])] };
+        var book = new Dictionary<uint, Recipe[]> { [7] = [new(107, Job.CUL, 1, 3, [(8, 1)])] };
         var sources = With(vendor: [8]) with { Recipes = id => book.TryGetValue(id, out var r) ? r : [] };
-        Assert.Equal(2, Only(Make([(7, 4)], Job.CUL, sources, true), 8).Amount);
+        var plan = Make([(7, 4)], Job.CUL, sources);
+        Assert.Equal(2, Only(plan, 8).Amount);
+        Assert.Equal((2, 3), (plan.Crafts[0].Runs, plan.Crafts[0].Yield));
     }
 }

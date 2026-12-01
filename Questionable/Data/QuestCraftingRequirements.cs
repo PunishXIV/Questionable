@@ -21,14 +21,6 @@ internal static class QuestCraftingRequirements
         };
     }
 
-    // Only these reviewed legacy paths omit their targets. Do not reapply requirements at another stage.
-    internal static IReadOnlyList<CraftingItem> GetLegacyItems(ElementId questId, byte sequence) =>
-        questId is QuestId && (questId.Value, sequence) is
-            (139, 255) or (140, 255) or (141, 2) or (142, 255) or (168, 255) or (205, 255) or
-            (2044, 255) or (2045, 255) or (2046, 255) or (2047, 3)
-            ? GetItems(questId)
-            : [];
-
     // From LuminaSupplemental.Excel 4.3.3's QuestRequiredItem.csv; WVR 590 and seven Namazu entries checked in quest Lua.
     private static readonly Dictionary<ushort, IReadOnlyList<CraftingItem>> Items =
         new()

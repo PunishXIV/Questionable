@@ -341,14 +341,7 @@
             "Key": 1769781
           },
           "ItemId": 6267,
-          "ItemCount": 1,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 1
         },
         {
           "Comment": "Purchase:\n3x Thavnairian Mist",
@@ -360,14 +353,7 @@
             "Key": 1769781
           },
           "ItemId": 6268,
-          "ItemCount": 3,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 3
         },
         {
           "DataId": 1003075,

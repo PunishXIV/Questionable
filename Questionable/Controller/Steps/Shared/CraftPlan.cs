@@ -4,7 +4,7 @@ namespace Questionable.Controller.Steps.Shared;
 
 internal static class CraftPlan
 {
-    internal sealed record Recipe(Job Job, int Level, int Yield, (uint ItemId, int Amount)[] Ingredients);
+    internal sealed record Recipe(uint RecipeId, Job Job, int Level, int Yield, (uint ItemId, int Amount)[] Ingredients);
 
     internal sealed record Sources(
         Func<uint, int> Owned,
@@ -25,17 +25,21 @@ internal static class CraftPlan
     // Total is what the player should own afterwards: Knightshopper and Gather & Chill both fetch only the gap.
     internal sealed record Material(uint ItemId, int Amount, int Total, ESource Source);
 
+    internal sealed record Step(uint ItemId, uint RecipeId, int Runs, int Yield);
+
+    // Crafts are in the order Artisan must make them: parts before what they go into.
+    internal sealed record Result(List<Material> Materials, List<Step> Crafts);
+
     private const int MaxDepth = 8;
 
     // Recipes unlock in five-level bands, as in the crafting log.
     internal static int UnlockLevel(int recipeLevel) => recipeLevel <= 1 ? 1 : (recipeLevel - 1) / 5 * 5 + 1;
 
-    // Without a premade list Artisan crafts only the target itself, so its ingredients must already be there.
-    internal static List<Material> Make(IEnumerable<(uint ItemId, int Missing)> targets, Job preferredJob, Sources sources,
-        bool subcrafts)
+    internal static Result Make(IEnumerable<(uint ItemId, int Missing)> targets, Job preferredJob, Sources sources)
     {
         Dictionary<uint, int> used = [];
         Dictionary<uint, int> raw = [];
+        List<Step> crafts = [];
         foreach ((uint itemId, int missing) in targets.Where(x => x.Missing > 0))
             Craft(itemId, missing, 0);
 
@@ -57,19 +61,15 @@ internal static class CraftPlan
             plan.Add(new(itemId, rest, total, source));
         }
 
-        return plan;
+        return new(plan, crafts);
 
         void Need(uint itemId, int amount, int depth)
         {
             int free = Math.Max(0, sources.Owned(itemId) - used.GetValueOrDefault(itemId));
             int take = Math.Min(free, amount);
             used[itemId] = used.GetValueOrDefault(itemId) + take;
-            if (amount - take <= 0)
-                return;
-            if (subcrafts)
+            if (amount - take > 0)
                 Craft(itemId, amount - take, depth);
-            else
-                raw[itemId] = raw.GetValueOrDefault(itemId) + amount - take;
         }
 
         void Craft(uint itemId, int amount, int depth)
@@ -81,9 +81,16 @@ internal static class CraftPlan
                 return;
             }
 
-            int runs = (amount + recipe.Yield - 1) / Math.Max(1, recipe.Yield);
+            int yield = Math.Max(1, recipe.Yield);
+            int runs = (amount + yield - 1) / yield;
             foreach ((uint ingredient, int perRun) in recipe.Ingredients.Where(x => x.ItemId != 0 && x.Amount > 0))
                 Need(ingredient, runs * perRun, depth + 1);
+
+            int index = crafts.FindIndex(x => x.ItemId == itemId);
+            if (index < 0)
+                crafts.Add(new(itemId, recipe.RecipeId, runs, yield));
+            else
+                crafts[index] = crafts[index] with { Runs = crafts[index].Runs + runs };
         }
 
         Recipe? Pick(IReadOnlyList<Recipe> recipes)

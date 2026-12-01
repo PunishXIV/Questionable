@@ -14,20 +14,7 @@
       "Steps": [
         {
           "Comment": "Buy 1x Princess Trout",
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          },
-          "DataId": 1001016,
-          "Position": [-45.52136, 40.011013, 119.79596],
           "InteractionType": "PurchaseItem",
-          "PurchaseMenu": {
-            "ExcelSheet": "GilShop",
-            "Key": 262151
-          },
           "ItemId": 4930,
           "ItemCount": 1
         },

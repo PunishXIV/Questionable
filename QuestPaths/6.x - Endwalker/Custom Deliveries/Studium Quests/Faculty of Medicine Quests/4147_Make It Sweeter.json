@@ -21,24 +21,6 @@
       "TerritoryId": 962,
       "Steps": [
         {
-          "InteractionType": "Gather",
-          "ItemsToGather": [
-            {
-              "ItemId": 27824,
-              "ItemCount": 40
-            },
-            {
-              "ItemId": 27783,
-              "ItemCount": 6
-            },
-            {
-              "ItemId": 27785,
-              "ItemCount": 6
-            }
-          ],
-          "SkipConditions": { "StepIf": { "ExtraCondition": "NewGamePlus" } }
-        },
-        {
           "InteractionType": "Craft",
           "ItemId": 27839,
           "ItemCount": 24,

@@ -33,12 +33,7 @@
       "Steps": [
         {
           "Aetheryte": "Southern Thanalan - Little Ala Mhigo",
-          "InteractionType": "AttuneAetheryte",
-          "SkipConditions": {
-            "StepIf": {
-              "AetheryteUnlocked": "Southern Thanalan - Little Ala Mhigo"
-            }
-          }
+          "InteractionType": "AttuneAetheryte"
         },
         {
           "InteractionType": "EquipRecommended"

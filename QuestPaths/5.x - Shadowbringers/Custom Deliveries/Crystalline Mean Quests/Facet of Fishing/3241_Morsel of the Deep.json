@@ -12,22 +12,9 @@
       "TerritoryId": 819,
       "Steps": [
         {
-          "DataId": 1027241,
-          "Position": [-93.778275, -4.200001, 160.1506],
           "InteractionType": "PurchaseItem",
-          "PurchaseMenu": {
-            "ExcelSheet": "GilShop",
-            "Key": 263103
-          },
           "ItemId": 27583,
-          "ItemCount": 99,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 99
         },
         {
           "DataId": 1028475,

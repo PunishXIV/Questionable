@@ -31,22 +31,9 @@
       "TerritoryId": 397,
       "Steps": [
         {
-          "DataId": 1011228,
-          "Position": [501.53958, 212.58333, 718.69556],
           "InteractionType": "PurchaseItem",
-          "PurchaseMenu": {
-            "ExcelSheet": "GilShop",
-            "Key": 262151
-          },
           "ItemId": 12704,
-          "ItemCount": 99,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 99
         },
         {
           "Comment": "Catch 3x Icepicks",

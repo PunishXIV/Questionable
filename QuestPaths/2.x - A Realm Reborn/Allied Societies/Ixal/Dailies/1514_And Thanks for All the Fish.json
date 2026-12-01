@@ -14,13 +14,7 @@
       "Steps": [
         {
           "Comment": "Buy 99 Moth Pupa",
-          "DataId": 1000718,
-          "Position": [332.23462, -5.5506706, 332.47876],
           "InteractionType": "PurchaseItem",
-          "PurchaseMenu": {
-            "ExcelSheet": "GilShop",
-            "Key": 262151
-          },
           "ItemId": 2586,
           "ItemCount": 99,
           "SkipConditions": {

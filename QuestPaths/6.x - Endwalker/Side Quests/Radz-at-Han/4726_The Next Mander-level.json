@@ -17,14 +17,7 @@
           "Position": [48.325317, -0.0003188569, -12.802368],
           "InteractionType": "PurchaseItem",
           "ItemId": 38940,
-          "ItemCount": 3,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 3
         },
         {
           "DataId": 1043891,

@@ -50,17 +50,11 @@
         {
           "Comment": "Detour to unlock Northern Thanalan for job quests",
           "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Northern Thanalan - Camp Bluefog",
-          "SkipConditions": {
-            "StepIf": {
-              "AetheryteUnlocked": "Northern Thanalan - Camp Bluefog"
-            }
-          }
+          "Aetheryte": "Northern Thanalan - Camp Bluefog"
         },
         {
           "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Northern Thanalan - Ceruleum Processing Plant",
-          "SkipConditions": {"StepIf": {"AetheryteUnlocked": "Northern Thanalan - Ceruleum Processing Plant"}}
+          "Aetheryte": "Northern Thanalan - Ceruleum Processing Plant"
         },
         {
           "DataId": 2002529,

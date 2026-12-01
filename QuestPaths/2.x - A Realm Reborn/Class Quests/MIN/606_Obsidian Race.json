@@ -40,14 +40,7 @@
               "ItemId": 5125,
               "ItemCount": 15
             }
-          ],
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          ]
         },
         {
           "DataId": 1003910,

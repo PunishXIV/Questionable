@@ -16,6 +16,7 @@ internal sealed class StepFormComponent(
     IClientState clientState,
     IGameGui gameGui,
     QuestData questData,
+    ShopData shopData,
     ILogger<StepFormComponent> logger)
 {
     private static readonly EInteractionType[] InteractionTypes = Enum.GetValues<EInteractionType>();
@@ -75,7 +76,7 @@ internal sealed class StepFormComponent(
             DrawTypeFields(session, step);
             DrawFlags(session, step);
             DrawDialogue(session, step);
-            DrawValidationHints(step);
+            DrawValidationHints(session, step);
             DrawActions(session);
         }
 
@@ -308,7 +309,7 @@ internal sealed class StepFormComponent(
         using (ImRaii.Disabled(_hoveredItem == 0))
         {
             if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.HandPointer,
-                    _hoveredItem == 0 ? _L("Use hovered item") : _LF("Use {0}", ItemName(_hoveredItem)) + "###UseHoveredItem"))
+                    _hoveredItem == 0 ? _L("Use hovered item") : _LF("Use {0}", dataManager.ItemName(_hoveredItem)) + "###UseHoveredItem"))
             {
                 step.ItemId = _hoveredItem;
                 session.Dirty = true;
@@ -331,10 +332,6 @@ internal sealed class StepFormComponent(
 
         Tip(_L("How many; 0 leaves it to the step type's default."));
     }
-
-    private string ItemName(uint itemId) => (itemId >= 2_000_000
-        ? dataManager.GetExcelSheet<EventItem>().GetRowOrDefault(itemId)?.Singular.ExtractText()
-        : dataManager.GetExcelSheet<Item>().GetRowOrDefault(itemId)?.Name.ExtractText()) ?? string.Empty;
 
     // An id missing from the list would otherwise show as the first entry.
     private static void Unlisted<T>(T[] ids, T value)
@@ -609,13 +606,17 @@ internal sealed class StepFormComponent(
         }
     }
 
-    private static void DrawValidationHints(QuestStep step)
+    private void DrawValidationHints(PathEditorSession session, QuestStep step)
     {
-        foreach ((Vector4 color, string text) in Problems(step))
+        foreach ((Vector4 color, string text) in Problems(session, step))
             ImGui.TextColored(color, text);
     }
 
-    internal static List<(Vector4 Color, string Text)> Problems(QuestStep step)
+    internal List<(Vector4 Color, string Text)> Problems(PathEditorSession session, QuestStep step) =>
+        Problems(step, session.Info?.AlliedSociety ?? EAlliedSociety.None, shopData.IsSoldForGil);
+
+    internal static List<(Vector4 Color, string Text)> Problems(QuestStep step,
+        EAlliedSociety society = EAlliedSociety.None, Func<uint, bool>? soldForGil = null)
     {
         List<(Vector4, string)> problems = [];
         if (step.DataId == null
@@ -629,6 +630,25 @@ internal sealed class StepFormComponent(
 
         if (step.TerritoryId == 0)
             problems.Add((QstTheme.Danger, _L("Territory ID is not set.")));
+
+        if (step.InteractionType == EInteractionType.Craft && (step.ItemId == null || step.ItemCount is null or <= 0))
+            problems.Add((QstTheme.Danger, _L("Craft needs an item and a count.")));
+
+        SkipStepConditions? skip = step.SkipConditions?.StepIf;
+        if (skip?.Item != null && step.ItemId == null)
+            problems.Add((QstTheme.Amber, _L("The item skip does nothing on a step without an item.")));
+        else if (skip?.Item is { NotInInventory: false } && society != EAlliedSociety.Ixal &&
+                 step.InteractionType is EInteractionType.Craft or EInteractionType.PurchaseItem)
+            problems.Add((QstTheme.Amber, _L("The item skip isn't needed: Questionable skips this step when you have the items.")));
+
+        if (step.InteractionType == EInteractionType.AttuneAetheryte && skip?.AetheryteUnlocked != null &&
+            skip.AetheryteUnlocked == step.Aetheryte)
+            problems.Add((QstTheme.Amber, _L("The aetheryte skip isn't needed: Questionable skips attuning when it's already attuned.")));
+
+        if (step is { InteractionType: EInteractionType.PurchaseItem, ItemId: { } itemId } &&
+            step.PurchaseMenu?.ExcelSheet != "SpecialShop" && soldForGil?.Invoke(itemId) == true &&
+            (step.DataId != null || step.Position != null || step.PurchaseMenu != null))
+            problems.Add((QstTheme.Amber, _L("Data ID, Position and Shop aren't needed: Knightshopper buys gil items on its own.")));
         return problems;
     }
 

@@ -63,7 +63,22 @@
       "TerritoryId": 128,
       "Steps": [
         {
-          "InteractionType": "Craft"
+          "InteractionType": "Craft",
+          "ItemId": 12847,
+          "ItemCount": 1,
+          "ItemQuality": "HQ"
+        },
+        {
+          "InteractionType": "Craft",
+          "ItemId": 12854,
+          "ItemCount": 1,
+          "ItemQuality": "HQ"
+        },
+        {
+          "InteractionType": "Craft",
+          "ItemId": 12860,
+          "ItemCount": 1,
+          "ItemQuality": "HQ"
         },
         {
           "DataId": 1012576,

@@ -24,121 +24,14 @@
       "TerritoryId": 132,
       "Steps": [
         {
-          "$": "Animal Glue",
-          "DataId": 1000392,
-          "Position": [-17.746277, -3.25, 43.35083],
-          "InteractionType": "PurchaseItem",
-          "PurchaseMenu": {
-            "ExcelSheet": "GilShop",
-            "Key": 262171
-          },
-          "ItemId": 5503,
-          "ItemCount": 1,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "InteractionType": "Craft",
+          "ItemId": 1823,
+          "ItemCount": 1
         },
         {
-          "$": "Ash Branch",
-          "DataId": 1000392,
-          "Position": [-17.746277, -3.25, 43.35083],
-          "InteractionType": "PurchaseItem",
-          "PurchaseMenu": {
-            "ExcelSheet": "GilShop",
-            "Key": 262171
-          },
-          "ItemId": 5402,
-          "ItemCount": 1,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
-        },
-        {
-          "$": "Ash Log",
-          "DataId": 1000392,
-          "Position": [-17.746277, -3.25, 43.35083],
-          "InteractionType": "PurchaseItem",
-          "PurchaseMenu": {
-            "ExcelSheet": "GilShop",
-            "Key": 262171
-          },
-          "ItemId": 5383,
-          "ItemCount": 6,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
-        },
-        {
-          "$": "Crow Feather",
-          "DataId": 1000392,
-          "Position": [-17.746277, -3.25, 43.35083],
-          "InteractionType": "PurchaseItem",
-          "PurchaseMenu": {
-            "ExcelSheet": "GilShop",
-            "Key": 262171
-          },
-          "ItemId": 5352,
-          "ItemCount": 1,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
-        },
-        {
-          "$": "Soiled Femur",
-          "DataId": 1000392,
-          "Position": [-17.746277, -3.25, 43.35083],
-          "InteractionType": "PurchaseItem",
-          "PurchaseMenu": {
-            "ExcelSheet": "GilShop",
-            "Key": 262171
-          },
-          "ItemId": 5433,
-          "ItemCount": 1,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
-        },
-        {
-          "$": "Soiled Femur",
-          "DataId": 1000392,
-          "Position": [-17.746277, -3.25, 43.35083],
-          "InteractionType": "PurchaseItem",
-          "PurchaseMenu": {
-            "ExcelSheet": "GilShop",
-            "Key": 262171
-          },
-          "ItemId": 5333,
-          "ItemCount": 1,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
-        },
-        {
-          "InteractionType": "Craft"
+          "InteractionType": "Craft",
+          "ItemId": 1895,
+          "ItemCount": 1
         },
         {
           "DataId": 1000200,

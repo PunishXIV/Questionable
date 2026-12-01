@@ -13,8 +13,7 @@
       "Steps": [
         {
           "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "The Dravanian Forelands - Anyx Trine",
-          "SkipConditions": {"StepIf": {"AetheryteUnlocked": "The Dravanian Forelands - Anyx Trine"}}
+          "Aetheryte": "The Dravanian Forelands - Anyx Trine"
         },
         {
           "DataId": 2005696,

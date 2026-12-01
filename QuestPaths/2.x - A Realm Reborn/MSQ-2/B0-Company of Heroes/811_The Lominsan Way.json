@@ -27,8 +27,7 @@
       "Steps": [
         {
           "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Eastern La Noscea - Costa Del Sol",
-          "SkipConditions": {"StepIf": {"AetheryteUnlocked": "Eastern La Noscea - Costa Del Sol"}}
+          "Aetheryte": "Eastern La Noscea - Costa Del Sol"
         },
         {
           "$": "Costa del Sol Taxi",

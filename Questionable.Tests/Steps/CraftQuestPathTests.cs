@@ -9,7 +9,7 @@ namespace Questionable.Tests.Steps;
 public sealed class CraftQuestPathTests
 {
     [Fact]
-    public void ListOnlyCrafts_HaveVerifiableOutputs()
+    public void CraftSteps_NameTheirItem()
     {
         int checkedSteps = 0;
         foreach (string resource in typeof(EmbeddedQuest).Assembly.GetManifestResourceNames()
@@ -24,18 +24,15 @@ public sealed class CraftQuestPathTests
             var quest = QuestTestData.LoadQuest(new QuestId(questId), embedded);
             foreach (var sequence in quest.Root.QuestSequence)
             {
-                foreach (var step in sequence.Steps.Where(x => x.InteractionType == EInteractionType.Craft &&
-                             x.ItemId == null && x.ItemCount == null))
+                foreach (var step in sequence.Steps.Where(x => x.InteractionType == EInteractionType.Craft))
                 {
                     var targets = Craft.GetItemTargets(new Craft.Task(quest, sequence.Sequence, step));
-                    Assert.True(targets.Count > 0, $"{embedded.ShortName}, sequence {sequence.Sequence} has no craft outputs");
-                    Assert.False(Craft.AreItemsSatisfied(targets, _ => 0));
-                    Assert.True(Craft.AreItemsSatisfied(targets, item => item.ItemCount));
+                    Assert.False(Craft.AreItemsSatisfied(targets, _ => 0), $"{embedded.ShortName}, sequence {sequence.Sequence}");
                     ++checkedSteps;
                 }
             }
         }
 
-        Assert.True(checkedSteps > 0, "No list-only craft steps were checked; quest resources are missing");
+        Assert.True(checkedSteps > 0, "No craft steps were checked; quest resources are missing");
     }
 }

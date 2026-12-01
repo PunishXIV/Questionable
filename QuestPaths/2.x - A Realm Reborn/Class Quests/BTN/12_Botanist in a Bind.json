@@ -32,14 +32,7 @@
               "ItemId": 5536,
               "ItemCount": 20
             }
-          ],
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          ]
         },
         {
           "DataId": 1000815,

@@ -20,14 +20,11 @@
       "TerritoryId": 962,
       "Steps": [
         {
-          "DataId": 1037054,
-          "Position": [79.11792, 5.1499996, -46.52478],
           "InteractionType": "PurchaseItem",
           "ItemId": 36592,
           "ItemCount": 99,
           "SkipConditions": {
             "StepIf": {
-              "Item": { "NotInInventory": false },
               "ExtraCondition": "NewGamePlus"
             }
           }

@@ -1815,7 +1815,10 @@
                 ]
               }
             },
-            "required": []
+            "required": [
+              "ItemId",
+              "ItemCount"
+            ]
           }
         },
         {

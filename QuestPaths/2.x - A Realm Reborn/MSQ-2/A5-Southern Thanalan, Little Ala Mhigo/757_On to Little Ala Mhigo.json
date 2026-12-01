@@ -13,8 +13,7 @@
       "Steps": [
         {
           "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Southern Thanalan - Little Ala Mhigo",
-          "SkipConditions": {"StepIf": {"AetheryteUnlocked": "Southern Thanalan - Little Ala Mhigo"}}
+          "Aetheryte": "Southern Thanalan - Little Ala Mhigo"
         },
         {
           "DataId": 1006211,

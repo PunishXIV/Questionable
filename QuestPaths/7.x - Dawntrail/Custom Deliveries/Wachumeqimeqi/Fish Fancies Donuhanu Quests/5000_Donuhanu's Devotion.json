@@ -23,22 +23,9 @@
       "TerritoryId": 1189,
       "Steps": [
         {
-          "DataId": 1048971,
-          "Position": [626.9779, -137.12656, 517.7843],
           "InteractionType": "PurchaseItem",
-          "PurchaseMenu": {
-            "ExcelSheet": "GilShop",
-            "Key": 263208
-          },
           "ItemId": 43852,
-          "ItemCount": 99,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 99
         },
         {
           "DataId": 1047103,
@@ -52,22 +39,9 @@
       "TerritoryId": 1189,
       "Steps": [
         {
-          "DataId": 1048971,
-          "Position": [626.9779, -137.12656, 517.7843],
           "InteractionType": "PurchaseItem",
-          "PurchaseMenu": {
-            "ExcelSheet": "GilShop",
-            "Key": 263208
-          },
           "ItemId": 43852,
-          "ItemCount": 99,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 99
         },{
           "Position": [276.18347, -151.82602, 868.16864],
           "InteractionType": "WalkTo"

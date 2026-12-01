@@ -1,0 +1,35 @@
+using NSubstitute;
+using Questionable.Controller.Steps.Shared;
+using Questionable.Model.Common;
+using Questionable.Model.Questing;
+using Questionable.Tests.TestData;
+using Xunit;
+
+namespace Questionable.Tests.Steps;
+
+public sealed class SkipConditionTests
+{
+    private static SkipCondition.Task? Create(EInteractionType type, EAlliedSociety society = EAlliedSociety.None)
+    {
+        var step = new QuestStep { InteractionType = type, ItemId = 5371, ItemCount = 1 };
+        var (quest, sequence, created) = QuestTestData.FactoryContext(new QuestId(168), 255, step);
+        quest.Info.AlliedSociety.Returns(society);
+        return new SkipCondition.Factory(null!).CreateTask(quest, sequence, created) as SkipCondition.Task;
+    }
+
+    [Fact]
+    public void Craft_SkipsWhenOwned() =>
+        Assert.True(Create(EInteractionType.Craft)?.SkipWhenOwned);
+
+    [Fact]
+    public void Purchase_SkipsWhenOwned() =>
+        Assert.True(Create(EInteractionType.PurchaseItem)?.SkipWhenOwned);
+
+    [Fact]
+    public void IxalCraft_NoOwnedSkip() =>
+        Assert.Null(Create(EInteractionType.Craft, EAlliedSociety.Ixal));
+
+    [Fact]
+    public void Gather_NoOwnedSkip() =>
+        Assert.Null(Create(EInteractionType.Gather));
+}

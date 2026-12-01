@@ -94,7 +94,7 @@ internal static class Craft
                 .Where(x => x.RowId != 0)
                 .Select(x => x.ValueNullable)
                 .OfType<Recipe>()
-                .Select(x => new CraftPlan.Recipe((Job)(x.CraftType.RowId + (uint)Job.CRP), x.RecipeLevelTable.Value.ClassJobLevel,
+                .Select(x => new CraftPlan.Recipe(x.RowId, (Job)(x.CraftType.RowId + (uint)Job.CRP), x.RecipeLevelTable.Value.ClassJobLevel,
                     x.AmountResult, [.. Enumerable.Range(0, x.Ingredient.Count).Select(i => (x.Ingredient[i].RowId, (int)x.AmountIngredient[i]))]))];
 
     private static Recipe? FirstRecipe(RecipeLookup lookup) =>
@@ -103,14 +103,7 @@ internal static class Craft
         .Select(x => x.ValueNullable)
         .FirstOrDefault(x => x != null);
 
-    private static unsafe int Owned(uint itemId)
-    {
-        InventoryManager* inventory = InventoryManager.Instance();
-        return inventory == null
-            ? 0
-            : inventory->GetInventoryItemCount(itemId, checkEquipped: false) +
-              inventory->GetInventoryItemCount(itemId, isHq: true, checkEquipped: false);
-    }
+    private static int Owned(uint itemId) => Inventory.Count(itemId);
 
     internal sealed record WaitTask : ITask
     {
@@ -182,26 +175,14 @@ internal static class Craft
         byte Sequence,
         QuestStep Step,
         int Try = 0,
-        bool Prepared = false) : ITask
+        bool Prepared = false,
+        CraftingItem? Part = null,
+        uint PartRecipe = 0,
+        bool Crafted = false) : ITask
     {
         public uint? ItemId => Step.ItemId;
         public int? ItemCount => Step.ItemCount;
-        public override string ToString() => $"Craft({ItemCount}x {ItemId})";
-    }
-
-    internal static bool HasItemTarget(Task task)
-    {
-        if (task.ItemId.HasValue || task.ItemCount.HasValue)
-        {
-            if (task.ItemId is null or 0 || task.ItemCount is null or <= 0)
-                throw new TaskException("Craft requires both an item ID and a positive item count");
-            return true;
-        }
-
-        // Legacy class-quest paths rely on built-in lists without declaring their outputs.
-        if (task.Quest.Id is not QuestId)
-            throw new TaskException("Crafting from an Artisan list requires a normal quest ID");
-        return false;
+        public override string ToString() => Part is { } part ? $"Craft({part.ItemCount}x {part.ItemId})" : $"Craft({ItemCount}x {ItemId})";
     }
 
     internal static NeedsPlayerException ArtisanMissing() => NeedsPlayerException.PluginMissing("Artisan", "crafting");
@@ -212,36 +193,16 @@ internal static class Craft
             (questWork.Sequence > task.Sequence ||
              questWork.Sequence == task.Sequence && QuestWorkUtils.Matches(task.Step.CompletionQuestVariablesFlags, questWork)));
 
-    internal static IReadOnlyList<CraftingItem> GetItemTargets(Task task) => HasItemTarget(task)
-        ? [QuestCraftingRequirements.ResolveItem(task.Quest.Id,
-            new CraftingItem(task.ItemId!.Value, task.ItemCount!.Value, task.Step.ItemQuality))]
-        : QuestCraftingRequirements.GetLegacyItems(task.Quest.Id, task.Sequence);
+    internal static IReadOnlyList<CraftingItem> GetItemTargets(Task task)
+    {
+        if (task.ItemId is null or 0 || task.ItemCount is null or <= 0)
+            throw new TaskException("Craft requires both an item ID and a positive item count");
+        return [QuestCraftingRequirements.ResolveItem(task.Quest.Id,
+            new CraftingItem(task.ItemId.Value, task.ItemCount.Value, task.Step.ItemQuality))];
+    }
 
     internal static bool AreItemsSatisfied(IReadOnlyList<CraftingItem> targets, Func<CraftingItem, int> countItems) =>
         targets.Count > 0 && targets.All(item => countItems(item) >= item.ItemCount);
-
-    internal static bool TryStartQuestList(ArtisanIpc artisanIpc, ElementId questId,
-        uint? itemId = null, IReadOnlySet<uint>? requiredItemIds = null)
-    {
-        if (questId is not QuestId)
-            throw new TaskException("Crafting from an Artisan quest list requires a normal quest ID");
-
-        if (!MayUseQuestList(itemId, requiredItemIds))
-            return false;
-
-        ArtisanStartResult result = artisanIpc.CraftList(questId.Value.ToInt() + 65536);
-        return result switch
-        {
-            ArtisanStartResult.Sent => true,
-            ArtisanStartResult.MissingList => false,
-            ArtisanStartResult.Unavailable => throw ArtisanMissing(),
-            _ => throw new TaskException($"Artisan didn't accept the crafting list ({result})."),
-        };
-    }
-
-    // A full list may consume an explicitly requested intermediate (e.g. Natron in CUL 268).
-    internal static bool MayUseQuestList(uint? itemId, IReadOnlySet<uint>? requiredItemIds) =>
-        !itemId.HasValue || requiredItemIds is { Count: > 0 } && requiredItemIds.Contains(itemId.Value);
 
     internal static int GetCraftCount(int remainingItems, int yield)
     {
@@ -258,13 +219,6 @@ internal static class Craft
             : recipes.FirstOrDefault(x => x != 0);
     }
 
-    internal static int CountMatchingItems(EItemQuality quality, int normal, int high, int collectable) => quality switch
-    {
-        EItemQuality.NQ => normal,
-        EItemQuality.HQ => high,
-        EItemQuality.Any => normal + high + collectable,
-        _ => throw new TaskException($"Unsupported craft item quality {quality}"),
-    };
 
     internal sealed class Progress(ArtisanStatus initialStatus, bool requireObjective = true)
     {
@@ -321,11 +275,13 @@ internal static class Craft
         ShopData shopData,
         GatheringData gatheringData,
         GatherChillIpc gatherChill,
-        Configuration configuration) : TaskExecutor<Task>, ITaskExecutor.IStoppable, ITaskExecutor.IExtraTaskCreator
+        Configuration configuration,
+        ClassJobUtils classJobUtils) : TaskExecutor<Task>, ITaskExecutor.IStoppable, ITaskExecutor.IExtraTaskCreator
     {
         private Recipe? _recipe;
         private QuestStep? _giver;
         private List<ITask>? _fetch;
+        private Task? _next;
         private bool _requireObjective;
         private IReadOnlyList<CraftingItem> _itemTargets = [];
         private int[] _previousCounts = [];
@@ -335,12 +291,14 @@ internal static class Craft
 
         protected override unsafe bool Start()
         {
-            bool hasItemTarget = HasItemTarget(Task);
+            if (Task.Part is { } part)
+                return StartPart(part);
+
             _itemTargets = GetItemTargets(Task);
             _requireObjective = _itemTargets.Count > 0 || QuestWorkUtils.HasCompletionFlags(Task.Step.CompletionQuestVariablesFlags);
             _previousCounts = _itemTargets.Select(CountInInventory).ToArray();
             IReadOnlySet<uint>? requiredItemIds = null;
-            if (hasItemTarget && Task.Quest.Id is QuestId questId &&
+            if (Task.Quest.Id is QuestId questId &&
                 dataManager.GetExcelSheet<Lumina.Excel.Sheets.Quest>().GetRowOrDefault(questId.Value + 65536u) is { } questRow)
             {
                 requiredItemIds = QuestCraftingRequirements.GetRequiredItemIds(questRow.QuestParams
@@ -348,7 +306,7 @@ internal static class Craft
             }
 
             // Quest-given materials (Ixal) mean the craft is still due; items left from an abandoned attempt don't count.
-            bool questMaterials = hasItemTarget && Task.Quest.Info.AlliedSociety == EAlliedSociety.Ixal &&
+            bool questMaterials = Task.Quest.Info.AlliedSociety == EAlliedSociety.Ixal &&
                                   questFunctions.HasCraftMaterials(Task.ItemId!.Value);
             IReadOnlyList<CraftingItem>? listTargets = questMaterials ? null : CraftingBatch.Resolve(Task, requiredItemIds);
             if (!questMaterials && ((listTargets != null && AreItemsSatisfied(listTargets, CountInInventory)) || IsObjectiveMet()))
@@ -357,33 +315,22 @@ internal static class Craft
                 return false;
             }
 
-            if (!hasItemTarget && questFunctions.GetQuestProgressInfo(Task.Quest.Id) == null)
-                throw new TaskException("Quest state is unavailable; cannot verify this Artisan list's objective");
+            // The step's own item keeps the recipe path below, which owns HQ retries and quest-given materials.
+            bool single = Task.Try > 0 || questMaterials ||
+                          Task.Quest.Info.AlliedSociety != EAlliedSociety.None || listTargets is not { Count: > 1 };
+            IReadOnlyList<CraftingItem> targets = single ? _itemTargets : listTargets ?? _itemTargets;
+            if (targets.Count == 0)
+                throw new TaskException("This craft step names no item and the quest has no known required items");
 
-            bool listRuns = listTargets != null && Task.Quest.Id is QuestId listQuest &&
-                            MayUseQuestList(Task.ItemId, requiredItemIds) && artisanIpc.HasList(listQuest.Value.ToInt() + 65536);
-            if (!questMaterials && Task.Try == 0 && (listRuns || hasItemTarget) &&
-                PlanMaterials(listRuns ? listTargets! : _itemTargets, listRuns) is { } fetch)
+            if (!questMaterials && Task.Try == 0 && PlanMaterials(targets, single ? Task.ItemId : null) is { } next)
             {
-                _fetch = fetch;
+                _fetch = next;
                 return true;
             }
 
-            if (listTargets != null)
-            {
-                int[] listCounts = listTargets.Select(CountInInventory).ToArray();
-                bool listRequiresObjective = listTargets.Count > 0 || QuestWorkUtils.HasCompletionFlags(Task.Step.CompletionQuestVariablesFlags);
-                if (TryStartQuestList(artisanIpc, Task.Quest.Id, Task.ItemId, requiredItemIds))
-                {
-                    _itemTargets = listTargets;
-                    _previousCounts = listCounts;
-                    _requireObjective = listRequiresObjective;
-                    return StartTracking();
-                }
-            }
-
-            if (!hasItemTarget)
-                throw new TaskException("No Artisan list exists for this quest and no item target is available for recipe fallback");
+            if (!single)
+                throw new TaskException(string.Create(CultureInfo.InvariantCulture,
+                    $"Artisan crafted every part, but {Names(targets.Select(x => (x.ItemId, x.ItemCount)))} still isn't in the inventory"));
 
             RecipeLookup recipeLookup = dataManager.GetExcelSheet<RecipeLookup>().GetRowOrDefault(Task.ItemId!.Value) ??
                                          throw new TaskException($"Item {Task.ItemId} is not craftable");
@@ -523,7 +470,7 @@ internal static class Craft
         public IEnumerable<ITask> CreateExtraTasks()
         {
             if (_fetch != null)
-                return [.. _fetch, new MountStep.UnmountTask(), new WaitTask(), Task with { Prepared = true }];
+                return [.. _fetch, new MountStep.UnmountTask(), new WaitTask(), _next!];
 
             Task next = Task with { Try = Task.Try + 1 };
             if (_giver is not { DataId: { } npc } giver)
@@ -539,20 +486,23 @@ internal static class Craft
             ];
         }
 
-        private unsafe List<ITask>? PlanMaterials(IReadOnlyList<CraftingItem> targets, bool subcrafts)
+        private unsafe List<ITask>? PlanMaterials(IReadOnlyList<CraftingItem> targets, uint? craftedHere)
         {
             QuestProgressInfo? questWork = questFunctions.GetQuestProgressInfo(Task.Quest.Id);
             PlayerState* playerState = PlayerState.Instance();
             Job job = questWork != null && questWork.ClassJob.IsCrafter() ? questWork.ClassJob
                 : playerState != null ? (Job)playerState->CurrentClassJobId : Job.ADV;
-            Func<Job, int> level = x => questFunctions.GetClassJobLevel(x);
-            List<CraftPlan.Material> plan = CraftPlan.Make(
+            // Artisan and Gather & Chill switch jobs through gearsets, so a job without one can't make or gather anything.
+            Dictionary<Job, short> levels = classJobUtils.GetJobGearSets(combatOnly: false)
+                .GroupBy(x => x.ClassJob).ToDictionary(x => x.Key, x => x.First().Level);
+            Func<Job, int> level = x => levels.GetValueOrDefault(x);
+            CraftPlan.Result result = CraftPlan.Make(
                 targets.Select(x => (x.ItemId, x.ItemCount - CountInInventory(x))), job, new(
                     Owned, itemId => Recipes(dataManager, itemId), level, artisanIpc.RetainerItemCount,
-                    shopData.IsSoldForGil, itemId => gatherChill.CanGather(itemId) && gatheringData.CanReach(itemId, level)),
-                subcrafts);
+                    shopData.IsSoldForGil, itemId => gatherChill.CanGather(itemId) && gatheringData.CanReach(itemId, level)));
+            List<CraftPlan.Material> plan = result.Materials;
             if (plan.Count == 0)
-                return null;
+                return CraftParts(targets, result.Crafts, craftedHere);
 
             string goal = Names(targets.Select(x => (x.ItemId, x.ItemCount)));
             List<CraftPlan.Material> missing = [.. plan.Where(x => x.Source == CraftPlan.ESource.Missing)];
@@ -582,7 +532,52 @@ internal static class Craft
                 tasks.Add(new WaitAtEnd.WaitDelay());
             }
 
+            _next = Task with { Prepared = true };
             return tasks;
+        }
+
+        private List<ITask>? CraftParts(IReadOnlyList<CraftingItem> targets, List<CraftPlan.Step> crafts, uint? craftedHere)
+        {
+            List<CraftPlan.Step> parts = [.. crafts.Where(x => x.ItemId != craftedHere)];
+            if (parts.Count == 0)
+                return null;
+            if (Task.Crafted)
+                throw new TaskException(string.Create(CultureInfo.InvariantCulture,
+                    $"Artisan didn't make {Names(parts.Select(x => (x.ItemId, x.Runs * x.Yield)))}"));
+
+            logger.LogInformation("Crafting parts one at a time: {Parts}",
+                string.Join(", ", parts.Select(x => string.Create(CultureInfo.InvariantCulture, $"{x.Runs}x recipe {x.RecipeId} ({x.ItemId})"))));
+            _next = Task with { Prepared = true, Crafted = true };
+            List<ITask> tasks = [];
+            foreach (CraftPlan.Step step in parts)
+            {
+                CraftingItem part = new(step.ItemId, 0, targets.FirstOrDefault(t => t.ItemId == step.ItemId)?.Quality ?? EItemQuality.Any);
+                tasks.Add(new Task(Task.Quest, Task.Sequence, Task.Step,
+                    Part: part with { ItemCount = CountInInventory(part) + step.Runs * step.Yield }, PartRecipe: step.RecipeId));
+            }
+
+            return tasks;
+        }
+
+        // One planned item: Artisan makes the given recipe until the inventory holds the part's total.
+        private bool StartPart(CraftingItem part)
+        {
+            _itemTargets = [part];
+            _requireObjective = true;
+            _previousCounts = [CountInInventory(part)];
+            if (_previousCounts[0] >= part.ItemCount)
+                return false;
+
+            Recipe recipe = dataManager.GetExcelSheet<Recipe>().GetRowOrDefault(Task.PartRecipe) ??
+                            throw new TaskException($"Recipe {Task.PartRecipe} does not exist");
+            int crafts = GetCraftCount(part.ItemCount - _previousCounts[0], recipe.AmountResult);
+            logger.LogInformation("Crafting {Crafts}x recipe {RecipeId} for item {ItemId}", crafts, Task.PartRecipe, part.ItemId);
+            ArtisanStartResult result = artisanIpc.CraftItem(checked((ushort)Task.PartRecipe), crafts);
+            if (result == ArtisanStartResult.Unavailable)
+                throw ArtisanMissing();
+            if (result != ArtisanStartResult.Sent)
+                throw new TaskException($"Failed to send Artisan recipe {Task.PartRecipe} ({result}); check Artisan before restarting");
+            return StartTracking();
         }
 
         private string Names(IEnumerable<(uint ItemId, int Amount)> items) =>
@@ -630,12 +625,11 @@ internal static class Craft
                 .Where(x => x.Item2 > 0)
         ];
 
-        private unsafe void CheckCrystals(Recipe recipe, int crafts)
+        private void CheckCrystals(Recipe recipe, int crafts)
         {
-            InventoryManager* inventoryManager = InventoryManager.Instance();
             var missing = MissingCrystals(
                 Enumerable.Range(0, recipe.Ingredient.Count).Select(i => (recipe.Ingredient[i].RowId, (int)recipe.AmountIngredient[i])),
-                crafts, id => inventoryManager->GetInventoryItemCount(id));
+                crafts, id => Inventory.Count(id, EItemQuality.NQ, equipped: true));
             if (missing.Count == 0)
                 return;
 
@@ -649,7 +643,7 @@ internal static class Craft
                 ? crafts
                 : throw new TaskException("The quest's craft materials are gone; check your inventory before restarting");
 
-        private static unsafe int MaterialCount(Recipe recipe)
+        private static int MaterialCount(Recipe recipe)
         {
             int crafts = int.MaxValue;
             for (int i = 0; i < 6; i++)
@@ -658,9 +652,7 @@ internal static class Craft
                 byte amount = recipe.AmountIngredient[i];
                 if (ingredient == 0 || amount == 0)
                     continue;
-                InventoryManager* inventoryManager = InventoryManager.Instance();
-                int owned = inventoryManager->GetInventoryItemCount(ingredient, isHq: false, checkEquipped: false) +
-                            inventoryManager->GetInventoryItemCount(ingredient, isHq: true, checkEquipped: false);
+                int owned = Inventory.Count(ingredient);
                 crafts = Math.Min(crafts, owned / amount);
             }
 
@@ -669,13 +661,9 @@ internal static class Craft
 
         private static unsafe int CountInInventory(CraftingItem item)
         {
-            InventoryManager* inventoryManager = InventoryManager.Instance();
-            if (inventoryManager == null)
+            if (InventoryManager.Instance() == null)
                 throw new TaskException("Inventory is unavailable; cannot verify the craft objective");
-            return CountMatchingItems(item.Quality,
-                inventoryManager->GetInventoryItemCount(item.ItemId, isHq: false, checkEquipped: false),
-                inventoryManager->GetInventoryItemCount(item.ItemId, isHq: true, checkEquipped: false),
-                inventoryManager->GetInventoryItemCount(item.ItemId + 500000, isHq: false, checkEquipped: false));
+            return Inventory.Count(item.ItemId, item.Quality, collectables: true);
         }
 
         // On a crafting class combat doesn't make sense, and we can't change classes in combat.

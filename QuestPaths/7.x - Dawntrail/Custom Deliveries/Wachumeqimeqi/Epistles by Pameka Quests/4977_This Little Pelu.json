@@ -26,7 +26,6 @@
           "ItemCount": 6,
           "SkipConditions": {
             "StepIf": {
-              "Item": { "NotInInventory": false },
               "ExtraCondition": "NewGamePlus"
             }
           }

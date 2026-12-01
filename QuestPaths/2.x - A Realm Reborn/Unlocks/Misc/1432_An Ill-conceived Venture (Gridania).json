@@ -13,12 +13,7 @@
       "Steps": [
         {
           "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "East Shroud - Hawthorne Hut",
-          "SkipConditions": {
-            "StepIf": {
-              "AetheryteUnlocked": "East Shroud - Hawthorne Hut"
-            }
-          }
+          "Aetheryte": "East Shroud - Hawthorne Hut"
         },
         {
           "Position": [-53.214554, -8.980761, 297.15152],

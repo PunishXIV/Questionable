@@ -1,4 +1,5 @@
 using Questionable.Controller.GameUi;
+using Questionable.Model.Common;
 using Questionable.Model.Questing;
 using Questionable.Windows.PathEditorComponents;
 using Xunit;
@@ -51,6 +52,51 @@ public sealed class StepFormComponentTests
         var step = new QuestStep(EInteractionType.Interact, null, null, 0);
         Assert.Equal(2, StepFormComponent.Problems(step).Count);
         Assert.Empty(StepFormComponent.Problems(new QuestStep(EInteractionType.Interact, 1001234, null, 132)));
+    }
+
+    [Fact]
+    public void ItemlessCraft_IsProblem() =>
+        Assert.Single(StepFormComponent.Problems(new QuestStep(EInteractionType.Craft, null, null, 132)));
+
+    [Fact]
+    public void OwnedItemSkip_NotNeeded()
+    {
+        var step = new QuestStep(EInteractionType.Craft, null, null, 132)
+        {
+            ItemId = 5371, ItemCount = 1,
+            SkipConditions = new() { StepIf = new() { Item = new() { NotInInventory = false } } },
+        };
+        Assert.Single(StepFormComponent.Problems(step));
+        Assert.Empty(StepFormComponent.Problems(step, EAlliedSociety.Ixal));
+    }
+
+    [Fact]
+    public void ItemSkipWithoutItem_DoesNothing()
+    {
+        var step = new QuestStep(EInteractionType.Gather, null, null, 132)
+        {
+            SkipConditions = new() { StepIf = new() { Item = new() { NotInInventory = false } } },
+        };
+        Assert.Single(StepFormComponent.Problems(step));
+    }
+
+    [Fact]
+    public void OwnAetheryteSkip_NotNeeded()
+    {
+        var step = new QuestStep(EInteractionType.AttuneAetheryte, 1, null, 132)
+        {
+            Aetheryte = EAetheryteLocation.Limsa,
+            SkipConditions = new() { StepIf = new() { AetheryteUnlocked = EAetheryteLocation.Limsa } },
+        };
+        Assert.Single(StepFormComponent.Problems(step));
+    }
+
+    [Fact]
+    public void GilPurchaseVendor_NotNeeded()
+    {
+        var step = new QuestStep(EInteractionType.PurchaseItem, 1000718, null, 132) { ItemId = 2586, ItemCount = 1 };
+        Assert.Single(StepFormComponent.Problems(step, soldForGil: _ => true));
+        Assert.Empty(StepFormComponent.Problems(step, soldForGil: _ => false));
     }
 
     [Fact]

@@ -20,14 +20,11 @@
       "TerritoryId": 962,
       "Steps": [
         {
-          "DataId": 1037054,
-          "Position": [79.11792, 5.1499996, -46.52478],
           "InteractionType": "PurchaseItem",
           "ItemId": 36589,
           "ItemCount": 99,
           "SkipConditions": {
             "StepIf": {
-              "Item": { "NotInInventory": false },
               "ExtraCondition": "NewGamePlus"
             }
           }
@@ -107,18 +104,11 @@
       "TerritoryId": 957,
       "Steps": [
         {
-          "DataId": 1037054,
           "Comment": "Bait not in inventory, purchasing",
-          "Position": [79.11792, 5.1499996, -46.52478],
           "TerritoryId": 962,
           "InteractionType": "PurchaseItem",
           "ItemId": 36589,
-          "ItemCount": 99,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": { "NotInInventory": false }
-            }
-          }
+          "ItemCount": 99
         },
         {
           "Position": [382.83023, 4.2018614, -54.77434],

@@ -35,22 +35,9 @@
       "Steps": [
         {
           "Comment": "Purchase bait",
-          "DataId": 1021501,
-          "Position": [93.217285, 2.0871482, -612.3598],
           "InteractionType": "PurchaseItem",
-          "PurchaseMenu": {
-            "ExcelSheet": "GilShop",
-            "Key": 262876
-          },
           "ItemId": 20617,
-          "ItemCount": 99,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 99
         },
         {
           "Position": [152.40631, 1.1855943, -500.12503],

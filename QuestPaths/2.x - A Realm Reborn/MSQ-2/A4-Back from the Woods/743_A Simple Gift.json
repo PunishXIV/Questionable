@@ -13,8 +13,7 @@
       "Steps": [
         {
           "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "South Shroud - Camp Tranquil",
-          "SkipConditions": {"StepIf": {"AetheryteUnlocked": "South Shroud - Camp Tranquil"}}
+          "Aetheryte": "South Shroud - Camp Tranquil"
         },
         {
           "DataId": 1002983,

@@ -64,8 +64,7 @@
       "Steps": [
         {
           "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Central Thanalan - Black Brush Station",
-          "SkipConditions": {"StepIf": {"AetheryteUnlocked": "Central Thanalan - Black Brush Station"}}
+          "Aetheryte": "Central Thanalan - Black Brush Station"
         },
         {
           "DataId": 1001607,

@@ -239,26 +239,21 @@ public sealed class CraftingBatchTests
     [Fact]
     public void KnownList_ReturnsExistingTargets()
     {
-        var task = LoadTask(141, null);
+        var task = LoadTask(141, 1823);
 
-        var outputs = CraftingBatch.Resolve(task, null);
+        var outputs = CraftingBatch.Resolve(task, new HashSet<uint> { 1823, 1895 });
 
         Assert.NotNull(outputs);
-        Assert.Equal(Craft.GetItemTargets(task).ToArray(), outputs.ToArray());
-        Assert.Equal(2, outputs.Count);
+        Assert.Equal([1823u, 1895u], outputs.Select(x => x.ItemId));
     }
 
     [Fact]
-    public void LegacyUnknownList_IsEmptyNotSatisfied()
+    public void ItemlessCraft_Throws()
     {
         var step = new QuestStep { InteractionType = EInteractionType.Craft };
         var quest = QuestTestData.CreateQuest(new QuestId(ushort.MaxValue), QuestTestData.Seq(255, step));
 
-        var outputs = CraftingBatch.Resolve(new Craft.Task(quest, 255, step), null);
-
-        Assert.NotNull(outputs);
-        Assert.Empty(outputs);
-        Assert.False(Craft.AreItemsSatisfied(outputs, _ => 0));
+        Assert.Throws<Questionable.Controller.Steps.TaskException>(() => Craft.GetItemTargets(new Craft.Task(quest, 255, step)));
     }
 
     private static QuestStep CraftStep(uint itemId, int count, EItemQuality quality = EItemQuality.Any) =>

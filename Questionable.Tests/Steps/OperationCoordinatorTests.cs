@@ -75,7 +75,7 @@ public sealed class OperationCoordinatorTests
                 fixture.Crafting.BeginRequest();
                 executor = new Craft.Executor(Substitute.For<IDataManager>(), fixture.Artisan,
                     NullLogger<Craft.Executor>.Instance, null!, fixture.Crafting, Substitute.For<IChatGui>(),
-                    null!, null!, null!, null!);
+                    null!, null!, null!, null!, null!);
                 break;
             case "purchase":
                 fixture.Purchase.BeginRequest();

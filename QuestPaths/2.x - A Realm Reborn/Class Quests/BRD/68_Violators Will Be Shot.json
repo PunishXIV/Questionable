@@ -25,12 +25,7 @@
       "Steps": [
         {
           "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "East Shroud - Hawthorne Hut",
-          "SkipConditions": {
-            "StepIf": {
-              "AetheryteUnlocked": "East Shroud - Hawthorne Hut"
-            }
-          }
+          "Aetheryte": "East Shroud - Hawthorne Hut"
         },
         {
           "DataId": 2000944,

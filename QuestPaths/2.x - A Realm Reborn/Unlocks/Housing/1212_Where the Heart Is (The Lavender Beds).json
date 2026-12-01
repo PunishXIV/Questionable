@@ -9,12 +9,7 @@
       "Steps": [
         {
           "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Central Shroud - Bentbranch Meadows",
-          "SkipConditions": {
-            "StepIf": {
-              "AetheryteUnlocked": "Central Shroud - Bentbranch Meadows"
-            }
-          }
+          "Aetheryte": "Central Shroud - Bentbranch Meadows"
         },
         {
           "DataId": 1000478,

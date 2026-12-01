@@ -13,26 +13,9 @@
       "TerritoryId": 132,
       "Steps": [
         {
-          "$": "Ash Log",
-          "DataId": 1000392,
-          "Position": [-17.746277, -3.25, 43.35083],
-          "InteractionType": "PurchaseItem",
-          "PurchaseMenu": {
-            "ExcelSheet": "GilShop",
-            "Key": 262171
-          },
-          "ItemId": 5383,
-          "ItemCount": 36,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
-        },
-        {
-          "InteractionType": "Craft"
+          "InteractionType": "Craft",
+          "ItemId": 5364,
+          "ItemCount": 12
         },
         {
           "DataId": 1000153,

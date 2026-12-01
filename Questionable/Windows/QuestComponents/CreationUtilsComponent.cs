@@ -201,20 +201,18 @@ internal sealed class CreationUtilsComponent
 
     internal void DrawPathEditorButton(ElementId? questId, bool sameLine = false)
     {
-        using (ImRaii.Disabled(questId == null))
-        {
-            if (questId != null)
-            {
-                if (sameLine)
-                    ImGui.SameLine();
-                if (ImGuiComponentsLocal.IconButton(FontAwesomeIcon.Edit))
-                    pathEditorWindow.Open(questId);
-                else if (ImGui.IsItemClicked(ImGuiMouseButton.Right))
-                    questRegistry.OpenEditor(questId.Value);
-            }
-        }
+        // Without a quest nothing is drawn, so a hover check would read the previous button.
+        if (questId == null)
+            return;
 
-        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+        if (sameLine)
+            ImGui.SameLine();
+        if (ImGuiComponentsLocal.IconButton(FontAwesomeIcon.Edit))
+            pathEditorWindow.Open(questId);
+        else if (ImGui.IsItemClicked(ImGuiMouseButton.Right))
+            questRegistry.OpenEditor(questId.Value);
+
+        if (ImGui.IsItemHovered())
             QstWidgets.Tooltip(_L("Left click: Open in Path Editor\nRight click: Open in your default .json text editor"));
     }
 

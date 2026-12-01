@@ -23,14 +23,7 @@
           "$": "The recipe makes 3 items, so we only need to craft 1.",
           "InteractionType": "Craft",
           "ItemId": 4599,
-          "ItemCount": 1,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 1
         },
         {
           "DataId": 1002299,

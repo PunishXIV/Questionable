@@ -60,12 +60,7 @@
         {
           "TerritoryId": 134,
           "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Middle La Noscea - Summerford Farms",
-          "SkipConditions": {
-            "StepIf": {
-              "AetheryteUnlocked": "Middle La Noscea - Summerford Farms"
-            }
-          }
+          "Aetheryte": "Middle La Noscea - Summerford Farms"
         },
         {
           "DataId": 1002721,
@@ -77,12 +72,7 @@
         {
           "TerritoryId": 135,
           "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Lower La Noscea - Moraby Drydocks",
-          "SkipConditions": {
-            "StepIf": {
-              "AetheryteUnlocked": "Lower La Noscea - Moraby Drydocks"
-            }
-          }
+          "Aetheryte": "Lower La Noscea - Moraby Drydocks"
         },
         {
           "DataId": 1002720,
@@ -100,12 +90,7 @@
         },
         {
           "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Western La Noscea - Swiftperch",
-          "SkipConditions": {
-            "StepIf": {
-              "AetheryteUnlocked": "Western La Noscea - Swiftperch"
-            }
-          }
+          "Aetheryte": "Western La Noscea - Swiftperch"
         },
         {
           "DataId": 1002722,

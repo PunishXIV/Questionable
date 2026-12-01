@@ -26,8 +26,11 @@ internal static class SkipCondition
                 return null;
 
             IReadOnlyList<GatheredItem> fishAhead = Fish.FishAhead(sequence, step);
+            // Ixal crafts use materials from the quest NPC, so items left from an earlier attempt must not skip them.
+            bool skipWhenOwned = step is { InteractionType: EInteractionType.Craft or EInteractionType.PurchaseItem, ItemId: not null } &&
+                                 quest.Info.AlliedSociety != EAlliedSociety.Ixal;
 
-            if ((skipConditions == null || !skipConditions.HasSkipConditions()) &&
+            if ((skipConditions == null || !skipConditions.HasSkipConditions()) && !skipWhenOwned &&
                 !QuestWorkUtils.HasCompletionFlags(step.CompletionQuestVariablesFlags) &&
                 step.RequiredQuestVariables.Count == 0 &&
                 step.TaxiStandId == null &&
@@ -42,7 +45,7 @@ internal static class SkipCondition
                 return null;
             }
 
-            return new Task(step, skipConditions ?? new(), quest.Id, fishAhead);
+            return new Task(step, skipConditions ?? new(), quest.Id, fishAhead, skipWhenOwned);
         }
     }
 
@@ -51,7 +54,8 @@ internal static class SkipCondition
         QuestStep Step,
         SkipStepConditions SkipConditions,
         ElementId ElementId,
-        IReadOnlyList<GatheredItem>? FishAhead = null) : ITask
+        IReadOnlyList<GatheredItem>? FishAhead = null,
+        bool SkipWhenOwned = false) : ITask
     {
         public override string ToString() => "CheckSkip";
     }
@@ -335,32 +339,18 @@ internal static class SkipCondition
             if (target == null)
                 return false;
 
-            InventoryManager* inventoryManager = InventoryManager.Instance();
-            int itemCount = 0;
-            switch (target.Quality)
-            {
-                case EItemQuality.NQ:
-                    itemCount = inventoryManager->GetInventoryItemCount(target.ItemId, isHq: false, checkEquipped: false);
-                    break;
-                case EItemQuality.HQ:
-                    itemCount = inventoryManager->GetInventoryItemCount(target.ItemId, isHq: true, checkEquipped: false);
-                    break;
-                case EItemQuality.Any:
-                    itemCount = inventoryManager->GetInventoryItemCount(target.ItemId, isHq: false, checkEquipped: false)
-                                + inventoryManager->GetInventoryItemCount(target.ItemId, isHq: true, checkEquipped: false);
-                    if (step.InteractionType == EInteractionType.Craft)
-                        itemCount += inventoryManager->GetInventoryItemCount(target.ItemId + 500000, isHq: false, checkEquipped: false);
-                    break;
-            }
+            int itemCount = Inventory.Count(target.ItemId, target.Quality,
+                collectables: step.InteractionType == EInteractionType.Craft);
 
-            if (itemCount == 0 && skipConditions.Item is { NotInInventory: true })
+            SkipItemConditions? item = skipConditions.Item ?? (Task.SkipWhenOwned ? new SkipItemConditions() : null);
+            if (itemCount == 0 && item is { NotInInventory: true })
             {
                 logger.LogInformation("Skipping step, no item with itemId {ItemId} in inventory",
                     target.ItemId);
                 return true;
             }
 
-            if (itemCount > 0 && skipConditions.Item is { NotInInventory: false })
+            if (itemCount > 0 && item is { NotInInventory: false })
             {
                 if (step.ItemCount != null && itemCount >= target.ItemCount)
                 {

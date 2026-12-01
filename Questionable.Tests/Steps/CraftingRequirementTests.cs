@@ -28,7 +28,7 @@ public sealed class CraftingRequirementTests
     {
         var task = CreateCraftTask(new QuestId(648), new CraftingItem(4599, 1, EItemQuality.Any));
         var target = Assert.Single(Craft.GetItemTargets(task));
-        int matchingItems = Craft.CountMatchingItems(target.Quality, normal: 9, high: 1, collectable: 0);
+        int matchingItems = Questionable.Functions.Inventory.Matching(target.Quality, normal: 9, high: 1, collectable: 0);
 
         Assert.False(Craft.AreItemsSatisfied([target], _ => matchingItems));
         Assert.Equal(target, SkipCondition.GetItemTarget(task.Quest.Id, task.Step));
@@ -183,8 +183,8 @@ public sealed class CraftingRequirementTests
         Assert.Equal(expected, Assert.Single(QuestCraftingRequirements.GetItems(id)));
         Assert.Equal(expected, target);
         Assert.Equal(expected, Assert.Single(Craft.GetItemTargets(CreateCraftTask(id, requested))));
-        Assert.False(Craft.AreItemsSatisfied([target], item => Craft.CountMatchingItems(item.Quality, 1, 0, 0)));
-        Assert.True(Craft.AreItemsSatisfied([target], item => Craft.CountMatchingItems(item.Quality, 0, 1, 0)));
+        Assert.False(Craft.AreItemsSatisfied([target], item => Questionable.Functions.Inventory.Matching(item.Quality, 1, 0, 0)));
+        Assert.True(Craft.AreItemsSatisfied([target], item => Questionable.Functions.Inventory.Matching(item.Quality, 0, 1, 0)));
     }
 
     [Theory]
@@ -200,7 +200,7 @@ public sealed class CraftingRequirementTests
         Assert.Equal(requested, Assert.Single(QuestCraftingRequirements.GetItems(id), item => item.ItemId == itemId));
         Assert.Equal(requested, target);
         Assert.Equal(requested, Assert.Single(Craft.GetItemTargets(CreateCraftTask(id, requested))));
-        Assert.True(Craft.AreItemsSatisfied([target], item => Craft.CountMatchingItems(item.Quality, 1, 0, 0)));
+        Assert.True(Craft.AreItemsSatisfied([target], item => Questionable.Functions.Inventory.Matching(item.Quality, 1, 0, 0)));
     }
 
     [Theory]

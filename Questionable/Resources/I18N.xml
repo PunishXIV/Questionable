@@ -10321,4 +10321,49 @@ Right click: Copy without .json</Value>
     <Key>Class and job quests must be finished on the class they were accepted on. If you've changed job since, Questionable switches back before talking to the quest's NPCs.</Key>
     <Value lang="en">Class and job quests must be finished on the class they were accepted on. If you've changed job since, Questionable switches back before talking to the quest's NPCs.</Value>
   </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
+    <Key>The job Questionable switches to when a quest needs a combat job and you're on another one, such as after a crafting or gathering quest, some A Realm Reborn side quests and allied society quests. Jobs without a gearset are skipped, so with only one levelled job it just uses that one.</Key>
+    <Value lang="en">The job Questionable switches to when a quest needs a combat job and you're on another one, such as after a crafting or gathering quest, some A Realm Reborn side quests and allied society quests. Jobs without a gearset are skipped, so with only one levelled job it just uses that one.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
+    <Key>Allied society dailies</Key>
+    <Value lang="en">Allied society dailies</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
+    <Key>Does today's allied society dailies for the societies ticked on the Allied Societies page in Journal Progress. Same as /qst dailies.</Key>
+    <Value lang="en">Does today's allied society dailies for the societies ticked on the Allied Societies page in Journal Progress. Same as /qst dailies.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
+    <Key>Tick the societies to include on the Allied Societies page in Journal Progress first.</Key>
+    <Value lang="en">Tick the societies to include on the Allied Societies page in Journal Progress first.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Craft needs an item and a count.</Key>
+    <Value lang="en">Craft needs an item and a count.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>The item skip isn't needed: Questionable skips this step when you have the items.</Key>
+    <Value lang="en">The item skip isn't needed: Questionable skips this step when you have the items.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>The item skip does nothing on a step without an item.</Key>
+    <Value lang="en">The item skip does nothing on a step without an item.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>The aetheryte skip isn't needed: Questionable skips attuning when it's already attuned.</Key>
+    <Value lang="en">The aetheryte skip isn't needed: Questionable skips attuning when it's already attuned.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Data ID, Position and Shop aren't needed: Knightshopper buys gil items on its own.</Key>
+    <Value lang="en">Data ID, Position and Shop aren't needed: Knightshopper buys gil items on its own.</Value>
+  </Entry>
 </I18N>

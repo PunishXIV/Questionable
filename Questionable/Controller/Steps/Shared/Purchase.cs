@@ -224,14 +224,11 @@ internal static class Purchase
 
         private static unsafe int CountInInventory(BuyTask task)
         {
-            InventoryManager* inventoryManager = InventoryManager.Instance();
-            if (inventoryManager == null)
+            if (InventoryManager.Instance() == null)
                 throw new TaskException("Inventory is unavailable; cannot verify the purchase");
 
             // Bought gear can be equipped as an upgrade right away; it still counts as bought.
-            return CountItems(task.Quality,
-                inventoryManager->GetInventoryItemCount(task.ItemId, isHq: false, checkEquipped: true),
-                inventoryManager->GetInventoryItemCount(task.ItemId, isHq: true, checkEquipped: true));
+            return Inventory.Count(task.ItemId, task.Quality, equipped: true);
         }
     }
 
@@ -240,11 +237,4 @@ internal static class Purchase
         long need = (long)price * count;
         return need > gil ? string.Create(CultureInfo.InvariantCulture, $"Not enough gil to buy {count}x {item}: it costs {need} gil and you have {gil}.") : null;
     }
-
-    internal static int CountItems(EItemQuality quality, int normal, int high) => quality switch
-    {
-        EItemQuality.NQ => normal,
-        EItemQuality.HQ => high,
-        _ => normal + high,
-    };
 }

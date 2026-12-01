@@ -27,12 +27,7 @@
         {
           "$": "Attune to Central Thanalan Aetheryte",
           "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Central Thanalan - Black Brush Station",
-          "SkipConditions": {
-            "StepIf": {
-              "AetheryteUnlocked": "Central Thanalan - Black Brush Station"
-            }
-          }
+          "Aetheryte": "Central Thanalan - Black Brush Station"
         },
         {
           "$": "Unlock Camp Drybone Taxi",
@@ -51,12 +46,7 @@
           "$": "Attune to Camp Drybone Aetheryte",
           "TerritoryId": 145,
           "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Eastern Thanalan - Camp Drybone",
-          "SkipConditions": {
-            "StepIf": {
-              "AetheryteUnlocked": "Eastern Thanalan - Camp Drybone"
-            }
-          }
+          "Aetheryte": "Eastern Thanalan - Camp Drybone"
         },
         {
           "$": "All preceding steps should be skipped if you have Black Brush and Camp Drybone aetherytes unlocked",

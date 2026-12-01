@@ -111,12 +111,7 @@
       "Steps": [
         {
           "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Kozama'uka - Dock Poga",
-          "SkipConditions": {
-            "StepIf": {
-              "AetheryteUnlocked": "Kozama'uka - Dock Poga"
-            }
-          }
+          "Aetheryte": "Kozama'uka - Dock Poga"
         },
         {
           "DataId": 1051721,

@@ -44,12 +44,7 @@
       "Steps": [
         {
           "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Outer La Noscea - Camp Overlook",
-          "SkipConditions": {
-            "StepIf": {
-              "AetheryteUnlocked": "Outer La Noscea - Camp Overlook"
-            }
-          }
+          "Aetheryte": "Outer La Noscea - Camp Overlook"
         },
         {
           "DataId": 2002380,

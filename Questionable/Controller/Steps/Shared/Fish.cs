@@ -1,5 +1,4 @@
 using FFXIVClientStructs.FFXIV.Client.Game;
-using Lumina.Excel.Sheets;
 using static Questionable.Controller.Steps.ITaskExecutor;
 using Quest = Questionable.Domain.Quest;
 
@@ -57,11 +56,6 @@ internal static class Fish
             _gameState = gameState;
         }
 
-        private string ItemName(uint itemId) =>
-            _dataManager.GetExcelSheet<Item>().GetRowOrDefault(itemId)?.Name.ToString(null, CultureInfo.InvariantCulture) is { Length: > 0 } name
-                ? name
-                : itemId.ToString(CultureInfo.InvariantCulture);
-
         protected override bool Start()
         {
             _operationId = null;
@@ -84,7 +78,7 @@ internal static class Fish
                 throw new TaskException(result switch
                 {
                     FeeshStartResult.Busy => "Feesh is busy. Finish or stop its current work in WahTools, then restart Questionable.",
-                    FeeshStartResult.Refused => $"Feesh refused to catch {ItemName(item.ItemId)}; the Dalamud log says why. Fix that in Feesh or fish manually, then restart Questionable.",
+                    FeeshStartResult.Refused => $"Feesh refused to catch {_dataManager.ItemName(item.ItemId)}; the Dalamud log says why. Fix that in Feesh or fish manually, then restart Questionable.",
                     FeeshStartResult.NotReady => "Feesh is not available. Check that WahTools is loaded.",
                     _ => $"Feesh did not confirm the catch job ({result}): {message}",
                 });
