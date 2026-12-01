@@ -12,6 +12,8 @@ public sealed class ErrorKindsTests
     [InlineData("AutoDuty stopped without verified duty completion", "AutoDuty")]
     [InlineData("Feesh stopped before the fishing objective was met: x", "Feesh")]
     [InlineData("Artisan stopped without meeting the craft count/quality or quest objective", "Artisan")]
+    [InlineData("MappingTheRealm couldn't reach Ul'dah: Step 1/1 (Moving, T145 -> T145): vnavmesh stopped following the path", "Vnavmesh")]
+    [InlineData("vnavmesh couldn't find a path on foot", "Vnavmesh")]
     [InlineData("Still too far away to interact with 1006438", "Step")]
     [InlineData("Crafting from an Artisan quest list requires a normal quest ID", "Step")]
     public void Message_PicksPluginKind(string message, string kind) =>

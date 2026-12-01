@@ -189,6 +189,7 @@ internal sealed class QuickAccessComponent
         EErrorKind.Feesh => "feesh",
         EErrorKind.GatherChill => "gatherchill",
         EErrorKind.Knightshopper => "knightshopper",
+        EErrorKind.Vnavmesh => "vnavmesh",
         _ => "other",
     };
 

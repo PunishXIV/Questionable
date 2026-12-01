@@ -75,6 +75,7 @@ export const DASHBOARD = `<!doctype html>
           <option value="feesh">Feesh</option>
           <option value="gatherchill">Gather &amp; Chill</option>
           <option value="knightshopper">Knightshopper</option>
+          <option value="vnavmesh">vnavmesh</option>
           <option value="none">Not set</option>
         </select>
         <button class="chip" type="submit">Show</button>
@@ -221,7 +222,7 @@ function remember(value) {
   document.getElementById("admin-body").hidden = !value;
 }
 
-const KIND_LABELS = { path: "Path", mtr: "MTR", death: "Death", step: "Failed step", other: "Other", artisan: "Artisan", autoduty: "AutoDuty", feesh: "Feesh", gatherchill: "Gather & Chill", knightshopper: "Knightshopper" };
+const KIND_LABELS = { path: "Path", mtr: "MTR", death: "Death", step: "Failed step", other: "Other", artisan: "Artisan", autoduty: "AutoDuty", feesh: "Feesh", gatherchill: "Gather & Chill", knightshopper: "Knightshopper", vnavmesh: "vnavmesh" };
 
 function renderZips() {
   const list = document.getElementById("zip-list");

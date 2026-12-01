@@ -12,6 +12,7 @@ internal enum EErrorKind
     Feesh,
     GatherChill,
     Knightshopper,
+    Vnavmesh,
 }
 
 internal static class ErrorKinds
@@ -27,7 +28,9 @@ internal static class ErrorKinds
         ("Knightshopper", EErrorKind.Knightshopper),
     ];
 
+    // vnavmesh failures also arrive wrapped in MappingTheRealm's route errors.
     internal static EErrorKind FromMessage(string message) =>
+        message.Contains("vnavmesh", StringComparison.Ordinal) ? EErrorKind.Vnavmesh :
         Plugins.FirstOrDefault(x => message.StartsWith(x.Prefix, StringComparison.Ordinal)) is { Prefix: not null } plugin
             ? plugin.Kind
             : EErrorKind.Step;
