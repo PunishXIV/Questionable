@@ -1,5 +1,5 @@
 import { env, exports } from "cloudflare:workers";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import { prune } from "../src/index";
 import { atLeast, errorGroup, hasReportTxt, MAX_ZIP_BYTES, parseSummary, readZipText } from "../src/logs";
 
@@ -98,18 +98,6 @@ describe("zip uploads", () => {
     expect(new Uint8Array(await (await env.ZIPS.get(code))!.arrayBuffer())).toEqual(QST_ZIP);
   });
 
-  it("posts new zips to the Discord webhook", async () => {
-    vi.mocked(fetch).mockClear();
-    const { code } = await (await upload(QST_ZIP)).json<{ code: string }>();
-    expect(fetch).toHaveBeenCalledOnce();
-    const [url, init] = vi.mocked(fetch).mock.calls[0];
-    expect(url).toBe("https://discord.test/hook");
-    expect(JSON.parse(init!.body as string)).toEqual({
-      content: `New mtr zip ${code} · quest 1130 · v16.0.0.3 · 1 KB`,
-      allowed_mentions: { parse: [] },
-    });
-  });
-
   it("rejects anything that isn't a Questionable zip", async () => {
     expect((await upload("just text")).status).toBe(400);
     expect((await upload(zip({ "other.txt": "x" }))).status).toBe(400);
@@ -171,14 +159,6 @@ describe("zip uploads", () => {
     expect(await readZipText(summaryZip({ error: "e" }), "report.json")).toBe(JSON.stringify({ error: "e" }));
     expect(await readZipText(zip({ "report.txt": "x", "report.json": "y".repeat(70 * 1024) }), "report.json")).toBeNull();
     expect(await readZipText(QST_ZIP, "report.json")).toBeNull();
-  });
-
-  it("puts the error in the Discord post", async () => {
-    vi.mocked(fetch).mockClear();
-    const { code } = await (await upload(summaryZip({ sequence: 2, step: 1, error: "Unable to use `Trample`\nsecond line" }))).json<{ code: string }>();
-    const [, init] = vi.mocked(fetch).mock.calls[0];
-    expect(JSON.parse(init!.body as string).content)
-      .toBe(`New mtr zip ${code} · quest 1130 seq 2 step 1 · v16.0.0.3 · 1 KB\n\`Unable to use 'Trample'\``);
   });
 
   it("groups errors that differ only in numbers", () => {

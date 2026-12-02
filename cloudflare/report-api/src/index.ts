@@ -57,18 +57,7 @@ async function readBody(request: Request): Promise<string | null> {
   return bytes.byteLength > MAX_BODY_BYTES ? null : new TextDecoder().decode(bytes);
 }
 
-function notify(env: Env, ctx: ExecutionContext, content: string): void {
-  if (!env.DISCORD_WEBHOOK_URL) {
-    return;
-  }
-  ctx.waitUntil(fetch(env.DISCORD_WEBHOOK_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ content, allowed_mentions: { parse: [] } }),
-  }).then(() => undefined, error => console.error(error)));
-}
-
-async function postReport(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+async function postReport(request: Request, env: Env): Promise<Response> {
   if (!env.CHARACTER_SALT) {
     return json({ error: "not configured" }, 503);
   }
@@ -112,11 +101,6 @@ async function postReport(request: Request, env: Env, ctx: ExecutionContext): Pr
         report.versions ? JSON.stringify(report.versions) : null,
         report.actions ? JSON.stringify(report.actions) : null, now),
   ]);
-
-  // shortcut: worked reports are left out, ~1100 a day would flood the channel.
-  if (!report.worked) {
-    notify(env, ctx, `Path report: quest ${report.quest} failed (${report.kind}) at seq ${report.sequence ?? "?"} step ${report.step ?? "?"}`);
-  }
   return json({ ok: true });
 }
 
@@ -176,7 +160,7 @@ export default {
     const url = new URL(request.url);
     try {
       if (url.pathname === "/v1/reports" && request.method === "POST") {
-        return await postReport(request, env, ctx);
+        return await postReport(request, env);
       }
 
       if (url.pathname === "/v2/logs" && request.method === "POST") {
@@ -184,8 +168,7 @@ export default {
           return json({ error: "not configured" }, 503);
         }
         const limited = await rateLimited(env.ZIP_IP_LIMITER, request);
-        return limited ?? await postZip(request, env, url, character => sha256Hex(`${env.CHARACTER_SALT}:${character}`),
-          content => notify(env, ctx, content));
+        return limited ?? await postZip(request, env, url, character => sha256Hex(`${env.CHARACTER_SALT}:${character}`));
       }
 
       if (url.pathname === "/" && request.method === "GET") {

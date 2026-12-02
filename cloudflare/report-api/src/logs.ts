@@ -205,7 +205,7 @@ export function errorGroup(error: string | null): string | null {
 }
 
 export async function postZip(request: Request, env: Env, url: URL,
-  hashCharacter: (character: string) => Promise<string>, notify: (content: string) => void): Promise<Response> {
+  hashCharacter: (character: string) => Promise<string>): Promise<Response> {
   // Errors between quests have no quest.
   const quest = url.searchParams.get("quest");
   const character = url.searchParams.get("character") ?? "";
@@ -252,10 +252,6 @@ export async function postZip(request: Request, env: Env, url: URL,
         await env.DB.prepare("DELETE FROM zips WHERE code = ?").bind(code).run();
         throw error;
       }
-      const where = summary.sequence !== null ? ` seq ${summary.sequence}${summary.step !== null ? ` step ${summary.step}` : ""}` : "";
-      // Backticks would end the code span early; the text is the player's, so it never gets to format the message.
-      const reason = summary.error !== null ? `\n\`${summary.error.split(/\r?\n/)[0].replaceAll("`", "'").slice(0, 300)}\`` : "";
-      notify(`New ${kind ?? "untagged"} zip ${code} · quest ${quest ?? "none"}${where} · v${version ?? "?"} · ${Math.ceil(bytes.byteLength / 1024)} KB${reason}`);
       return json({ code });
     }
   }
