@@ -134,17 +134,11 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 959,
+      "TerritoryId": 1319,
       "Steps": [
-        {
-          "DataId": 175,
-          "InteractionType": "Interact",
-          "Comment": "Click Travel to Auxesia"
-        },
         {
           "DataId": 1056850,
           "Position": [361.899, 204.139, 398.779],
-          "TerritoryId": 1319,
           "InteractionType": "CompleteQuest"
         }
       ]

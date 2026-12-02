@@ -300,7 +300,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         _taskCreator = taskCreator;
         _questBattleConfig = questBattleConfig;
         _stopPolicy = stopPolicy;
-        _stopPolicy.ErrorShown += (_, e) => OnErrorShown(e.Kind);
+        _stopPolicy.ErrorShown += (_, e) => OnErrorShown(e);
         _stuckWatch = stuckWatch;
         _storyCatchUp = storyCatchUp;
         _presets = presets;
@@ -1446,7 +1446,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
     public event EventHandler<ProblemEventArgs>? ErrorShown;
 
-    protected override void OnErrorShown(EErrorKind kind) => ErrorShown?.Invoke(this, new ProblemEventArgs(kind));
+    protected override void OnErrorShown(ProblemEventArgs problem) => ErrorShown?.Invoke(this, problem);
 
     protected override string? FailedIn => CurrentQuest is { } q
         ? _LF("{0} ({1}, sequence {2}, step {3})", q.Quest.Info.Name, q.Quest.Id, q.Sequence, q.Step)
@@ -1557,6 +1557,10 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
             Stop("Tasks failed to create");
         }
     }
+
+    public IReadOnlyList<string> TaskList() =>
+        [.. new[] { _taskQueue.CurrentTaskExecutor?.CurrentTask }.Concat(_taskQueue.RemainingTasks).OfType<ITask>()
+            .Select(x => x.ToString() ?? "")];
 
     public string ToStatString()
     {
@@ -1861,9 +1865,12 @@ internal sealed class AutomationEventArgs(QuestController.EAutomationType automa
     public QuestController.EAutomationType AutomationType { get; } = automationType;
 }
 
-internal sealed class ProblemEventArgs(EErrorKind kind) : EventArgs
+// Error is the untranslated reason, so zips from every client language group together.
+internal sealed class ProblemEventArgs(EErrorKind kind, string error, string? task = null) : EventArgs
 {
     public EErrorKind Kind { get; } = kind;
+    public string Error { get; } = error;
+    public string? Task { get; } = task;
 }
 
 internal sealed class QuestCompletedEventArgs(ElementId questId) : EventArgs

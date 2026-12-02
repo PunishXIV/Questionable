@@ -13,7 +13,7 @@ internal sealed class ErrorZip : IDisposable
         _questController.ErrorShown += OnError;
     }
 
-    private void OnError(object? sender, ProblemEventArgs e) => _quickAccess.Export(auto: true, e.Kind);
+    private void OnError(object? sender, ProblemEventArgs e) => _quickAccess.Export(auto: true, e);
 
     public void Dispose() => _questController.ErrorShown -= OnError;
 }

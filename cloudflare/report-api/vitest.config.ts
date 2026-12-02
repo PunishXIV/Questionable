@@ -10,7 +10,6 @@ export default defineConfig({
         bindings: {
           TEST_MIGRATIONS: await readD1Migrations(path.join(import.meta.dirname, "migrations")),
           CHARACTER_SALT: "test-salt",
-          DISCORD_WEBHOOK_URL: "https://discord.test/hook",
         },
       },
     })),

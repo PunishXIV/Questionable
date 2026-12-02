@@ -1,55 +1,104 @@
 using System.Collections;
 using System.Reflection;
 using System.Text;
+using System.Text.Encodings.Web;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using Newtonsoft.Json.Linq;
 
 namespace Questionable.Utils;
 
 internal static class TroubleshootingReport
 {
-    internal const int MaxLength = 1700;
+    // The zip goes to the Worker, not a chat message, so only single lines are cut; the error and step print in full.
     private const int MaxLineLength = 400;
-    private const int MaxLogLineLength = 160;
-    private const int MaxSettingsLength = 400;
+
+    // A navigation failure from another quest an hour ago says nothing about this error.
+    internal static readonly TimeSpan FailureAge = TimeSpan.FromMinutes(10);
+
+    private static readonly JsonSerializerOptions SummaryJson = new()
+    {
+        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
+        WriteIndented = true,
+    };
 
     internal sealed record Input
     {
+        public string Header { get; init; } = "";
+        public Summary Summary { get; init; } = new();
         public IReadOnlyList<string> Facts { get; init; } = [];
+        public IReadOnlyList<string> Tasks { get; init; } = [];
+        public string? StepJson { get; init; }
         public IReadOnlyList<string> Settings { get; init; } = [];
         public IReadOnlyList<RecentLog.Entry> Log { get; init; } = [];
         public IReadOnlyList<string> PrivateTexts { get; init; } = [];
         public DateTime NowUtc { get; init; }
     }
 
+    // report.json: the Worker stores these fields so zips can be sorted by error.
+    internal sealed record Summary
+    {
+        public string? Version { get; init; }
+        public bool Auto { get; init; }
+        public string? Kind { get; init; }
+        public string? Quest { get; init; }
+        public int? Sequence { get; init; }
+        public int? Step { get; init; }
+        public string? Path { get; init; }
+        public string? Interaction { get; init; }
+        public uint? Territory { get; init; }
+        public string? Task { get; init; }
+        public string? Error { get; init; }
+    }
+
     internal static string Build(Input input)
     {
-        string Clean(string text, int maxLength) => Shorten(FirstLine(Scrub(text, input.PrivateTexts)), maxLength);
+        string Clean(string text) => Shorten(FirstLine(Scrub(text, input.PrivateTexts)), MaxLineLength);
+        string Block(string text) => "  " + Scrub(text, input.PrivateTexts).Trim().ReplaceLineEndings("\n  ");
 
-        StringBuilder body = new();
-        foreach (string fact in input.Facts)
-            body.Append(Clean(fact, MaxLineLength)).Append('\n');
+        Summary summary = input.Summary;
+        StringBuilder text = new();
+        if (input.Header.Length > 0)
+            text.Append(Clean(input.Header)).Append('\n');
+        text.Append("Trigger: ").Append(summary.Auto ? "error" : "Stuck? button")
+            .Append(summary.Kind != null ? $", {summary.Kind}" : "")
+            .Append(string.Create(CultureInfo.InvariantCulture, $" | {input.NowUtc:yyyy-MM-dd HH:mm:ss} UTC\n"));
 
-        if (input.Settings.Count > 0)
-            body.Append(DescribeSettings(input.Settings.Select(x => Scrub(x, input.PrivateTexts)).ToList())).Append('\n');
-
-        string head = Shorten(body.ToString().TrimEnd(), MaxLength);
-
-        const string logTitle = "\n\nRecent log:";
-        SortedList<int, string> lines = [];
-        int used = head.Length + logTitle.Length;
-        foreach ((RecentLog.Entry entry, int index) in input.Log.Select((x, i) => (x, i))
-                     .OrderByDescending(x => x.x.Level).ThenByDescending(x => x.i))
+        if (summary.Error != null)
         {
-            string line = $"-{Age(input.NowUtc - entry.Time)} {LevelTag(entry.Level)} {Clean(entry.Message, MaxLogLineLength)}";
-            if (used + line.Length + 1 > MaxLength)
-                continue;
-            lines.Add(index, line);
-            used += line.Length + 1;
+            text.Append("\nError:\n")
+                .Append(Block(summary.Task != null ? $"{summary.Task} failed: {summary.Error}" : summary.Error))
+                .Append('\n');
         }
 
-        string log = lines.Count == 0 ? "" : logTitle + "\n" + string.Join('\n', lines.Values);
-        return head + log;
+        text.Append('\n');
+        foreach (string fact in input.Facts)
+            text.Append(Clean(fact)).Append('\n');
+        if (input.Tasks.Count > 0)
+            text.Append(Clean("Tasks: " + string.Join(", ", input.Tasks))).Append('\n');
+        if (input.StepJson != null)
+            text.Append("Step data:\n").Append(Block(input.StepJson)).Append('\n');
+        if (input.Settings.Count > 0)
+            text.Append("Settings changed: ").Append(Scrub(string.Join(", ", input.Settings), input.PrivateTexts)).Append('\n');
+
+        if (input.Log.Count > 0)
+        {
+            text.Append("\nRecent log (oldest first):\n");
+            foreach (RecentLog.Entry entry in input.Log.OrderBy(x => x.Time))
+                text.Append($"-{Age(input.NowUtc - entry.Time)} {LevelTag(entry.Level)} {Clean(entry.Message)}\n");
+        }
+
+        return text.ToString().TrimEnd() + "\n";
     }
+
+    internal static string Json(Summary summary, IReadOnlyList<string> privateTexts) =>
+        JsonSerializer.Serialize(summary with
+        {
+            Task = summary.Task == null ? null : Scrub(summary.Task, privateTexts),
+            Error = summary.Error == null ? null : Scrub(summary.Error, privateTexts),
+        }, SummaryJson);
 
     private static readonly string[] TravelRows =
     [
@@ -82,9 +131,10 @@ internal static class TroubleshootingReport
     internal static string LogText(IEnumerable<string> logEntries, IReadOnlyList<string> privateTexts) =>
         string.Join('\n', logEntries.Select(x => Scrub(x, privateTexts)));
 
-    internal static string? DescribeFailure(NavigationFailureSnapshot? failure, DateTimeOffset now)
+    internal static string? DescribeFailure(NavigationFailureSnapshot? failure, DateTimeOffset now, string? questId)
     {
-        if (failure == null)
+        bool sameQuest = questId != null && failure?.Quest?.StartsWith(questId + "_", StringComparison.Ordinal) == true;
+        if (failure == null || !sameQuest && now - failure.TimestampUtc > FailureAge)
             return null;
 
         string?[] parts =
@@ -101,7 +151,7 @@ internal static class TroubleshootingReport
         return string.Join(" | ", parts.OfType<string>());
     }
 
-    // Free text is never copied: a player can put anything in a text setting and the report goes to a public channel.
+    // Free text is never copied: a player can put anything in a text setting, and the report is uploaded.
     internal static List<string> ChangedSettings(Configuration configuration)
     {
         Configuration defaults = new();
@@ -140,23 +190,6 @@ internal static class TroubleshootingReport
         _ when value.GetType().IsPrimitive || value is Enum => string.Create(CultureInfo.InvariantCulture, $"{value}"),
         _ => "(changed)",
     };
-
-    private static string DescribeSettings(List<string> settings)
-    {
-        const string title = "Settings changed: ";
-        StringBuilder text = new(title);
-        for (int i = 0; i < settings.Count; ++i)
-        {
-            string more = string.Create(CultureInfo.InvariantCulture, $"+{settings.Count - i} more");
-            if (text.Length + settings[i].Length + 2 + more.Length > MaxSettingsLength)
-                return text.Append(more).ToString();
-            text.Append(settings[i]);
-            if (i < settings.Count - 1)
-                text.Append(", ");
-        }
-
-        return text.ToString();
-    }
 
     private static string Scrub(string text, IReadOnlyList<string> privateTexts)
     {

@@ -1,7 +1,7 @@
 import { env, exports } from "cloudflare:workers";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import { prune } from "../src/index";
-import { atLeast, hasReportTxt, MAX_ZIP_BYTES } from "../src/logs";
+import { atLeast, errorGroup, hasReportTxt, MAX_ZIP_BYTES, parseSummary, readZipText } from "../src/logs";
 
 const CHARACTER = "c".repeat(64);
 const DAY = 24 * 60 * 60 * 1000;
@@ -38,6 +38,16 @@ const QST_ZIP = zip({ "report.txt": "QST v16.0.0.3", "questionable-recent.log": 
 const DOTNET_ZIP = Uint8Array.from(atob(
   "UEsDBBQAAAAIAEi3e11050NrJgAAACYAAAAKAAAAcmVwb3J0LnR4dAsMDlEoMzTTMwBCY4WS1OIShZzMvFSFtPwihaLUgvyiEr2SihIAUEsDBBQAAAAIAEi3e132sR+QMwAAADQAAAAYAAAAZGFsYW11ZC1xdWVzdGlvbmFibGUubG9nCwwOUSgzNNMzAEJjhZLU4hKFnMy8VIW0/CKFlMScxNzSFN3CUqBwZn5eYlJOql5OfjoAUEsDBBQAAAAIAEi3e108qVElMgAAADMAAAAXAAAAcXVlc3Rpb25hYmxlLXJlY2VudC5sb2cLDA5RKDM00zMAQmOFktTiEoWczLxUhbT8IoXCUiA3Mz8vMSknVbcoNTk1r0QvJz8dAFBLAQIUABQAAAAIAEi3e11050NrJgAAACYAAAAKAAAAAAAAAAAAAAAAAAAAAAByZXBvcnQudHh0UEsBAhQAFAAAAAgASLd7XfaxH5AzAAAANAAAABgAAAAAAAAAAAAAAAAATgAAAGRhbGFtdWQtcXVlc3Rpb25hYmxlLmxvZ1BLAQIUABQAAAAIAEi3e108qVElMgAAADMAAAAXAAAAAAAAAAAAAAAAALcAAABxdWVzdGlvbmFibGUtcmVjZW50LmxvZ1BLBQYAAAAAAwADAMMAAAAeAQAAAAA="),
   c => c.charCodeAt(0));
+
+// Deflated like the plugin's, with a report.json for quest 1189.
+const SUMMARY_ZIP = Uint8Array.from(atob(
+  "UEsDBBQAAAAIAKJQgl2DHCQQFAAAACwBAAAKAAAAcmVwb3J0LnR4dAsMDlEoMzTTMwBCQwuuwFEubi4AUEsDBBQAAAAIAKJQgl2EQaHd6wAAAHUBAAALAAAAcmVwb3J0Lmpzb25lkNFOwyAUhu/3FCe92ZrMphQ7y7J4b6JeaF/g2B5tsw4qHGaM8d2Fsguj4QL+n+8DwtcKIDuTdaPR2R4ysSvKMESTbeMOejahZutpycdR9xE7sU3AuyfHiygalSpHodQdhVakgmkOoVzCjDxEXgpFsqtRVlhj/SKTO2omix1fXnN3iWkzrO3Ixn7Gk2WVOnTHSLYWzzRt7g17B8+MuodNVdZ5ntRgGhu5B5znUb+1Az0RTifojJ96vWawhN0A//w9PBr4K1njmeADHbwaH0g20AYYfl+fw+G6aJTawpUoVBXn8K03t0W2+v4BUEsBAhQDFAAAAAgAolCCXYMcJBAUAAAALAEAAAoAAAAAAAAAAAAAAIABAAAAAHJlcG9ydC50eHRQSwECFAMUAAAACACiUIJdhEGh3esAAAB1AQAACwAAAAAAAAAAAAAAgAE8AAAAcmVwb3J0Lmpzb25QSwUGAAAAAAIAAgBxAAAAUAEAAAAA"),
+  c => c.charCodeAt(0));
+const LOTUS_ERROR = "MappingTheRealm couldn't reach Lotus Stand (205): No MappingTheRealm route was found to T205 (Lotus Stand) <4.899, -1.929, -0.17>.";
+
+function summaryZip(summary: Record<string, unknown>): Uint8Array {
+  return zip({ "report.txt": "QST v16.0.0.18", "report.json": JSON.stringify(summary) });
+}
 
 function upload(body: BodyInit, query = `quest=1130&character=${CHARACTER}&kind=mtr&version=16.0.0.3`): Promise<Response> {
   return exports.default.fetch(`https://reports.test/v2/logs?${query}`, {
@@ -88,18 +98,6 @@ describe("zip uploads", () => {
     expect(new Uint8Array(await (await env.ZIPS.get(code))!.arrayBuffer())).toEqual(QST_ZIP);
   });
 
-  it("posts new zips to the Discord webhook", async () => {
-    vi.mocked(fetch).mockClear();
-    const { code } = await (await upload(QST_ZIP)).json<{ code: string }>();
-    expect(fetch).toHaveBeenCalledOnce();
-    const [url, init] = vi.mocked(fetch).mock.calls[0];
-    expect(url).toBe("https://discord.test/hook");
-    expect(JSON.parse(init!.body as string)).toEqual({
-      content: `New mtr zip ${code} · quest 1130 · v16.0.0.3 · 1 KB`,
-      allowed_mentions: { parse: [] },
-    });
-  });
-
   it("rejects anything that isn't a Questionable zip", async () => {
     expect((await upload("just text")).status).toBe(400);
     expect((await upload(zip({ "other.txt": "x" }))).status).toBe(400);
@@ -129,6 +127,47 @@ describe("zip uploads", () => {
     expect(await env.DB.prepare("SELECT quest_id FROM zips WHERE code = ?").bind(code).first<string>("quest_id")).toBeNull();
   });
 
+  it("keeps the fields of a deflated report.json", async () => {
+    const { code } = await (await upload(SUMMARY_ZIP, `quest=1189&character=${CHARACTER}&kind=mtr&version=16.0.0.18`)).json<{ code: string }>();
+    const row = await env.DB.prepare("SELECT sequence, step, path, interaction, territory, task, error, error_group FROM zips WHERE code = ?")
+      .bind(code).first();
+    expect(row).toEqual({
+      sequence: 1, step: 0, path: "319e3c5a32a5a5b3", interaction: "Interact", territory: 132, task: "Travel(Lotus Stand (205))",
+      error: LOTUS_ERROR,
+      error_group: "MappingTheRealm couldn't reach Lotus Stand (#): No MappingTheRealm route was found to T# (Lotus Stand) <…>.",
+    });
+  });
+
+  it("stores zips without a report.json as before", async () => {
+    const { code } = await (await upload(QST_ZIP)).json<{ code: string }>();
+    const row = await env.DB.prepare("SELECT sequence, error, error_group FROM zips WHERE code = ?").bind(code).first();
+    expect(row).toEqual({ sequence: null, error: null, error_group: null });
+  });
+
+  it("drops report.json fields that don't fit", () => {
+    expect(parseSummary(JSON.stringify({
+      sequence: 300, step: -1, path: "not-a-path", interaction: "Inter act", territory: 1.5, task: 4, error: "  ",
+    }))).toEqual({ sequence: null, step: null, path: null, interaction: null, territory: null, task: null, error: null });
+    expect(parseSummary("[1, 2]").error).toBeNull();
+    expect(parseSummary("{ broken").error).toBeNull();
+    expect(parseSummary(null).error).toBeNull();
+    expect(parseSummary(JSON.stringify({ error: "x".repeat(5000) })).error).toHaveLength(4000);
+  });
+
+  it("reads report.json only when it is small", async () => {
+    expect(await readZipText(SUMMARY_ZIP, "report.json")).toContain("Lotus Stand");
+    expect(await readZipText(summaryZip({ error: "e" }), "report.json")).toBe(JSON.stringify({ error: "e" }));
+    expect(await readZipText(zip({ "report.txt": "x", "report.json": "y".repeat(70 * 1024) }), "report.json")).toBeNull();
+    expect(await readZipText(QST_ZIP, "report.json")).toBeNull();
+  });
+
+  it("groups errors that differ only in numbers", () => {
+    expect(errorGroup("Step 2/4 (Moving, T959 -> T959): Flight made no movement progress at <545.3, -15.7, -224.5>, 435.11 yalms away"))
+      .toBe("Step #/# (Moving, T# -> T#): Flight made no movement progress at <…>, # yalms away");
+    expect(errorGroup("Unable to use action Trample\n   at Stack()")).toBe("Unable to use action Trample");
+    expect(errorGroup(null)).toBeNull();
+  });
+
   it("finds report.txt only in a real central directory", () => {
     expect(hasReportTxt(QST_ZIP)).toBe(true);
     expect(hasReportTxt(DOTNET_ZIP)).toBe(true);
@@ -154,6 +193,37 @@ describe("zip admin", () => {
     expect(download.headers.get("Content-Disposition")).toContain(`QST-${code}.zip`);
     expect(new Uint8Array(await download.arrayBuffer())).toEqual(QST_ZIP);
     expect((await admin("/v2/admin/logs/ZZZZZZ", viewer)).status).toBe(404);
+  });
+
+  it("groups zips by error and lists one group", async () => {
+    const lotus = (at: string) => summaryZip({ error: LOTUS_ERROR.replace("<4.899, -1.929, -0.17>", at) });
+    const { code } = await (await upload(lotus("<1, 2, 3>"))).json<{ code: string }>();
+    await upload(lotus("<4, 5, 6>"), `quest=1191&character=${"d".repeat(64)}&kind=mtr&version=16.0.0.18`);
+    await upload(summaryZip({ error: "Unable to use action Trample" }), `quest=3038&character=${CHARACTER}&kind=step&version=16.0.0.18`);
+    await upload(QST_ZIP);
+    const viewer = await token("knightmore", "viewer");
+
+    const { groups } = await (await admin("/v2/admin/logs/groups", viewer)).json<{ groups: Record<string, unknown>[] }>();
+    expect(groups).toHaveLength(2);
+    expect(groups[0]).toMatchObject({
+      group: "MappingTheRealm couldn't reach Lotus Stand (#): No MappingTheRealm route was found to T# (Lotus Stand) <…>.",
+      zips: 2, quests: 2, players: 2, kinds: ["mtr"],
+    });
+    expect(groups[1]).toMatchObject({ group: "Unable to use action Trample", zips: 1, kinds: ["step"] });
+
+    const step = await (await admin("/v2/admin/logs/groups?kind=step", viewer)).json<{ groups: unknown[] }>();
+    expect(step.groups).toHaveLength(1);
+    const newer = await (await admin("/v2/admin/logs/groups?from=16.0.0.18", viewer)).json<{ groups: { zips: number }[] }>();
+    expect(newer.groups.map(x => x.zips)).toEqual([1, 1]);
+    const none = await (await admin("/v2/admin/logs/groups?from=17", viewer)).json<{ groups: unknown[] }>();
+    expect(none.groups).toEqual([]);
+
+    const inGroup = await (await admin(`/v2/admin/logs?group=${encodeURIComponent(groups[0].group as string)}`, viewer))
+      .json<{ zips: { code: string; error: string }[]; total: number }>();
+    expect(inGroup.total).toBe(2);
+    expect(inGroup.zips.map(x => x.code)).toContain(code);
+    expect(inGroup.zips[0].error).toContain("Lotus Stand");
+    expect((await admin("/v2/admin/logs/groups", "wrong")).status).toBe(401);
   });
 
   it("needs a token", async () => {

@@ -1,5 +1,6 @@
 ﻿using System.Globalization;
 using Microsoft.Extensions.Logging;
+using Questionable.Controller;
 using Questionable.Utils;
 using Xunit;
 
@@ -13,7 +14,7 @@ public sealed class TroubleshootingReportTests
         new(Now.AddSeconds(-secondsAgo), level, message);
 
     [Fact]
-    public void LongLog_DropsOldestAndFitsMessage()
+    public void LongLog_KeepsAllInOrder()
     {
         List<RecentLog.Entry> log = Enumerable.Range(0, 40)
             .Select(i => Line(40 - i, string.Create(CultureInfo.InvariantCulture, $"line {i:D2} ") + new string('x', 150)))
@@ -21,10 +22,9 @@ public sealed class TroubleshootingReportTests
 
         string report = TroubleshootingReport.Build(new() { Facts = ["Quest: none"], Log = log, NowUtc = Now });
 
-        Assert.True(report.Length <= TroubleshootingReport.MaxLength, $"Length was {report.Length}");
+        Assert.Contains("line 00", report, StringComparison.Ordinal);
         Assert.Contains("line 39", report, StringComparison.Ordinal);
-        Assert.DoesNotContain("line 00", report, StringComparison.Ordinal);
-        Assert.True(report.IndexOf("line 38", StringComparison.Ordinal) < report.IndexOf("line 39", StringComparison.Ordinal));
+        Assert.True(report.IndexOf("line 00", StringComparison.Ordinal) < report.IndexOf("line 39", StringComparison.Ordinal));
     }
 
     [Fact]
@@ -35,20 +35,73 @@ public sealed class TroubleshootingReportTests
 
         string report = TroubleshootingReport.Build(new() { Facts = ["Quest: none"], Log = log, NowUtc = Now });
 
-        Assert.True(report.Length <= TroubleshootingReport.MaxLength, $"Length was {report.Length}");
         Assert.Contains("ERR MappingTheRealm couldn't reach", report, StringComparison.Ordinal);
         Assert.True(report.IndexOf("ERR", StringComparison.Ordinal) < report.IndexOf("line 39", StringComparison.Ordinal));
     }
 
     [Fact]
-    public void HugeFacts_StillFitMessage()
+    public void HugeFacts_CutsEachLine()
     {
         string[] facts = Enumerable.Range(0, 30).Select(_ => new string('f', 500)).ToArray();
         string[] settings = Enumerable.Range(0, 200).Select(i => string.Create(CultureInfo.InvariantCulture, $"General.Setting{i}=on")).ToArray();
 
         string report = TroubleshootingReport.Build(new() { Facts = facts, Settings = settings, NowUtc = Now });
 
-        Assert.True(report.Length <= TroubleshootingReport.MaxLength, $"Length was {report.Length}");
+        Assert.DoesNotContain(new string('f', 401), report, StringComparison.Ordinal);
+        Assert.Equal(30, report.Split('\n').Count(x => x.StartsWith("fff", StringComparison.Ordinal) && x.EndsWith("...", StringComparison.Ordinal)));
+        Assert.Contains("General.Setting199=on", report, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Error_PrintsInFull()
+    {
+        string error = "MappingTheRealm couldn't reach Lotus Stand (205): " + new string('r', 600);
+
+        string report = TroubleshootingReport.Build(new()
+        {
+            Summary = new() { Auto = true, Kind = "mtr", Task = "Travel(Lotus Stand (205))", Error = error },
+            StepJson = "{\n  \"DataId\": 1003027\n}",
+            NowUtc = Now,
+        });
+
+        Assert.Contains("Trigger: error, mtr", report, StringComparison.Ordinal);
+        Assert.Contains($"Error:\n  Travel(Lotus Stand (205)) failed: {error}\n", report, StringComparison.Ordinal);
+        Assert.Contains("Step data:\n  {\n    \"DataId\": 1003027\n  }", report, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Summary_HidesNames()
+    {
+        string json = TroubleshootingReport.Json(new()
+        {
+            Quest = "1189",
+            Sequence = 0,
+            Error = "Couldn't find Some Player",
+        }, ["Some Player"]);
+
+        Assert.Contains("\"quest\": \"1189\"", json, StringComparison.Ordinal);
+        Assert.Contains("\"sequence\": 0", json, StringComparison.Ordinal);
+        Assert.Contains("(hidden)", json, StringComparison.Ordinal);
+        Assert.DoesNotContain("Some Player", json, StringComparison.Ordinal);
+        Assert.DoesNotContain("\"task\"", json, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void StaleFailure_IsHidden()
+    {
+        NavigationFailureSnapshot failure = new() { TimestampUtc = Now.AddHours(-6), Quest = "927_Factual Folklore / 1 / 0" };
+
+        Assert.Null(TroubleshootingReport.DescribeFailure(failure, Now, "1189"));
+        Assert.NotNull(TroubleshootingReport.DescribeFailure(failure with { TimestampUtc = Now.AddMinutes(-2) }, Now, "1189"));
+    }
+
+    [Fact]
+    public void SameQuestFailure_IsShown()
+    {
+        NavigationFailureSnapshot failure = new() { TimestampUtc = Now.AddHours(-6), Quest = "1189_Hail to the King / 1 / 0" };
+
+        Assert.NotNull(TroubleshootingReport.DescribeFailure(failure, Now, "1189"));
+        Assert.Null(TroubleshootingReport.DescribeFailure(failure, Now, "118"));
     }
 
     [Fact]

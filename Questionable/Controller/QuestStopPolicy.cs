@@ -260,7 +260,8 @@ internal sealed class QuestStopPolicy
     }
 
     public void ReportPresetMissing(Quest quest) =>
-        PrintError(_LF("The preset chosen for '{0}' no longer exists, stopping instead.", quest.Info.Name), EErrorKind.Other);
+        PrintError(_LF("The preset chosen for '{0}' no longer exists, stopping instead.", quest.Info.Name), EErrorKind.Other,
+            "The chosen preset no longer exists");
 
     public void ReportStopAfterQuest(Quest quest)
     {
@@ -316,11 +317,13 @@ internal sealed class QuestStopPolicy
 
     public void ReportNoSequence(QuestProgress progress) =>
         PrintError(_LF("Stopped: no path for '{0}' sequence {1}. Try 'Reload data' or report it with Stuck?",
-            progress.Quest.Info.Name, progress.Sequence), EErrorKind.Path);
+            progress.Quest.Info.Name, progress.Sequence), EErrorKind.Path,
+            string.Create(CultureInfo.InvariantCulture, $"No path for sequence {progress.Sequence}"));
 
     public void ReportNoStep(QuestProgress progress) =>
         PrintError(_LF("Stopped: no path for '{0}' sequence {1} step {2}. Try 'Reload data' or report it with Stuck?",
-            progress.Quest.Info.Name, progress.Sequence, progress.Step), EErrorKind.Path);
+            progress.Quest.Info.Name, progress.Sequence, progress.Step), EErrorKind.Path,
+            string.Create(CultureInfo.InvariantCulture, $"No path for sequence {progress.Sequence} step {progress.Step}"));
 
     public void ReportMissingCurrents(Quest quest, IReadOnlyList<uint> missing)
     {
@@ -329,7 +332,8 @@ internal sealed class QuestStopPolicy
                 .Where(x => x.Step.AetherCurrentId is { } id && missing.Contains(id))
                 .Select(x => string.Create(CultureInfo.InvariantCulture, $"{x.Step.AetherCurrentId} at {x.Step.Position}"))));
         PrintError(_LF("Stopped: {0} aether current(s) in '{1}' are still not attuned. See /xllog for where they are.",
-            missing.Count, quest.Info.Name), EErrorKind.Other);
+            missing.Count, quest.Info.Name), EErrorKind.Other,
+            string.Create(CultureInfo.InvariantCulture, $"{missing.Count} aether current(s) still not attuned"));
     }
 
     public void ReportStuckRetry(QuestProgress current, int seconds, int attempt, int maxTries)
@@ -344,18 +348,20 @@ internal sealed class QuestStopPolicy
     {
         _logger.LogWarning("Still stuck after {Retries} retries (quest: {QuestId})", retries, quest.Id);
         PrintError(_LF("Stopped: still stuck on '{0}' after {1} retries. Report it with Stuck? if it keeps happening.",
-            quest.Info.Name, retries), traveling ? EErrorKind.MappingTheRealm : EErrorKind.Step);
+            quest.Info.Name, retries), traveling ? EErrorKind.MappingTheRealm : EErrorKind.Step,
+            string.Create(CultureInfo.InvariantCulture, $"Still stuck after {retries} retries{(traveling ? " while travelling" : "")}"));
     }
 
     public void ReportDeathLimit(int deaths) =>
-        PrintError(_LF("Stopped: you died {0} times on this step.", deaths), EErrorKind.Death);
+        PrintError(_LF("Stopped: you died {0} times on this step.", deaths), EErrorKind.Death,
+            string.Create(CultureInfo.InvariantCulture, $"Died {deaths} times on this step"));
 
     public void ReportTasksFailed(Exception e, QuestProgress? current)
     {
         _logger.LogError(e, "Failed to create tasks [{QuestId}, {Sequence}, {Step}]",
             current?.Quest.Id, current?.Sequence, current?.Step);
         string message = _L("Couldn't start the next quest step, stopping.") + " " + _L("Try 'Reload data', or report it with Stuck?");
-        PrintError(message, EErrorKind.Other);
+        PrintError(message, EErrorKind.Other, $"Couldn't create the step's tasks: {e.GetType().Name}: {e.Message}");
         _notifyOnFailure(message);
     }
 
@@ -373,11 +379,11 @@ internal sealed class QuestStopPolicy
 
     public event EventHandler<ProblemEventArgs>? ErrorShown;
 
-    private void PrintError(string message, EErrorKind kind)
+    private void PrintError(string message, EErrorKind kind, string error)
     {
         _chatGui.PrintError(_LF("[{0}] {1}", DateTime.Now.ToString("HH:mm:ss", CultureInfo.InvariantCulture), message),
             CommandHandler.MessageTag, CommandHandler.TagColor);
-        ErrorShown?.Invoke(this, new ProblemEventArgs(kind));
+        ErrorShown?.Invoke(this, new ProblemEventArgs(kind, error));
     }
 
     private void TryRun(Action action, string operation)
