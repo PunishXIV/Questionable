@@ -2,3 +2,4 @@
 - Bug fix: Do dailies no longer stops when a daily accepted before the daily reset is handed in after it. -Kage
 - Change: Questionable no longer starts a route again when vnavmesh stops partway; MappingTheRealm does its own retries. -Kage
 - Bug fix: Quests where you trail an NPC without being seen (A Brother's Duty and nine others) keep their distance again instead of walking up to the NPC. -Kage
+- Bug fix: Buying a quest item right after switching quests no longer fails with "MappingTheRealm is already executing a route". -Kage

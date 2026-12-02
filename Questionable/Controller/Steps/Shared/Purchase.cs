@@ -1,4 +1,5 @@
 using FFXIVClientStructs.FFXIV.Client.Game;
+using Questionable.Controller.Steps.Movement;
 using static Questionable.Controller.Steps.ITaskExecutor;
 using LuminaItem = Lumina.Excel.Sheets.Item;
 
@@ -57,6 +58,7 @@ internal static class Purchase
         private readonly IChatGui? _chatGui;
         private readonly IDataManager? _dataManager;
         private readonly ILogger<BuyExecutor>? _logger;
+        private readonly MappingTheRealmIpc? _mappingTheRealm;
         private static readonly TimeSpan LoadWait = TimeSpan.FromSeconds(30);
         private static readonly TimeSpan LoadRetry = TimeSpan.FromSeconds(2);
         private static readonly TimeSpan VendorWait = TimeSpan.FromSeconds(10);
@@ -64,14 +66,16 @@ internal static class Purchase
         private Guid? _operationId;
         private Task<uint?>? _vendor;
         private long _vendorAsked;
+        private long? _routeSeen;
         private long? _completedAt;
         private long? _loadingSince;
         private long _lastTry;
 
         public BuyExecutor(KnightshopperIpc knightshopperIpc, PurchaseState state,
             MovementController movementController, IChatGui? chatGui = null, IDataManager? dataManager = null,
-            ILogger<BuyExecutor>? logger = null)
+            ILogger<BuyExecutor>? logger = null, MappingTheRealmIpc? mappingTheRealm = null)
         {
+            _mappingTheRealm = mappingTheRealm;
             _knightshopperIpc = knightshopperIpc;
             _state = state;
             _movementController = movementController;
@@ -86,6 +90,7 @@ internal static class Purchase
             _completedAt = null;
             _loadingSince = null;
             _vendor = null;
+            _routeSeen = null;
             try
             {
                 return StartBuying();
@@ -144,6 +149,11 @@ internal static class Purchase
 
             _movementController.Stop();
             long now = TimeProvider.System.GetTimestamp();
+            // A route Questionable just stopped runs on for a moment, and MappingTheRealm refuses Knightshopper's until it ends (1509).
+            _routeSeen ??= now;
+            if (Travel.Executor.WaitsForOldRoute(_mappingTheRealm?.GetPathing() == true, TimeProvider.System.GetElapsedTime(_routeSeen.Value)))
+                return true;
+
             if (_vendor == null)
             {
                 _vendor = _knightshopperIpc.FindVendor(Task.Currency, Task.ItemId);
@@ -183,7 +193,7 @@ internal static class Purchase
 
         private ETaskResult UpdateBuying()
         {
-            if (_operationId == null && (_loadingSince != null || _vendor != null))
+            if (_operationId == null && (_loadingSince != null || _vendor != null || _routeSeen != null))
             {
                 if (_vendor != null && WaitsForVendor(_vendor.IsCompleted, TimeProvider.System.GetElapsedTime(_vendorAsked)))
                     return ETaskResult.StillRunning;
