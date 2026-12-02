@@ -36,6 +36,7 @@ export const DASHBOARD = `<!doctype html>
   th { font-weight: 600; color: var(--muted); font-size: 12px; }
   td.name { white-space: normal; }
   td.error { white-space: normal; min-width: 280px; font-family: ui-monospace, monospace; font-size: 12px; }
+  #zip-list th:last-child, #zip-list td:last-child { position: sticky; right: 0; background: var(--card); }
   td.num { font-variant-numeric: tabular-nums; }
   tr:last-child td { border-bottom: 0; }
   .empty { padding: 12px 14px; }
