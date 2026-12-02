@@ -80,6 +80,8 @@ Status aggregation reads each character/path's latest meaningful pointer, not th
 
 ## Upgrade an existing deployment
 
+A migration can also be pasted into the dashboard's D1 console. Leave out the `--` comments, and finish with `INSERT INTO d1_migrations (name) VALUES ('<file name>');` so `wrangler d1 migrations apply` doesn't run it again.
+
 For error groups: apply `0004_zip_summary.sql`, then deploy. It only adds nullable columns, so the old Worker keeps working until the new one is deployed, and zips uploaded before stay without an error.
 
 For zip uploads: create the R2 bucket (above), then apply `0003_report_zips.sql` and deploy. Older Workers ignore the new table and column.
