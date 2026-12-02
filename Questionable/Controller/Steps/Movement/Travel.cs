@@ -74,6 +74,7 @@ internal static class Travel
         private bool _waiting;
         private DateTime _readyAfter;
         private int _retries;
+        private int _vnavRetries;
         private bool _vnav;
         private bool _ticketTried;
         private DateTime? _idleSince;
@@ -83,6 +84,7 @@ internal static class Travel
             _route = null;
             _started = false;
             _retries = 0;
+            _vnavRetries = 0;
             _vnav = false;
             _ticketTried = false;
             _paused = false;
@@ -350,6 +352,16 @@ internal static class Travel
             {
                 logger.LogWarning("MappingTheRealm route failed ({Reason}), waiting for the navmesh and trying again",
                     failed.Exception!.GetBaseException().Message);
+                Restart(TimeSpan.FromSeconds(1));
+                return ETaskResult.StillRunning;
+            }
+
+            if (_route is { IsFaulted: true } stopped && _started && _vnavRetries < 2 &&
+                ErrorKinds.VnavStop(stopped.Exception!.GetBaseException().Message) >= ErrorKinds.VnavShort)
+            {
+                _vnavRetries++;
+                logger.LogWarning("vnavmesh stopped on the way ({Reason}), starting the route again ({Try}/2)",
+                    stopped.Exception!.GetBaseException().Message, _vnavRetries);
                 Restart(TimeSpan.FromSeconds(1));
                 return ETaskResult.StillRunning;
             }

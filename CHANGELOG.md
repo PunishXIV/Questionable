@@ -1,8 +1,4 @@
-- Feature: Crafting quests now buy or gather missing materials, craft the parts they need one at a time, and say exactly what's still missing. -Kage
-- Change: When Boss Mod Reborn doesn't unload cleanly and blocks Boss Mod, Questionable asks you to restart the game instead of sending an error report. -Kage
-- Change: When a plugin Questionable needs is missing or stops answering, it says which one and how to fix it instead of sending an error report. -Kage
-- Change: Clearer setting names and help text, for example which quests get set aside because AutoDuty won't run their duty. -Kage
-- Change: The Custom Deliveries button also shows in the minimized quest window. -Kage
-- Feature: New Allied society dailies button in the quest window (also when minimized) runs today's dailies for the societies ticked in Journal Progress, same as /qst dailies. -Kage
-- Bug fix: With no quest loaded, the quest window's buttons no longer show the path editor's click hint in their tooltip. -Kage
-- Change: Stopping Gather & Chill yourself while it gathers for a quest no longer sends an error report. -Kage
+- Bug fix: Quest battles that move the quest on before they end (A Test of Courage) no longer stop Questionable. -Kage
+- Bug fix: Losing the allied society mount while landing for a mount action (Trample) now goes back for the mount instead of stopping. -Kage
+- Bug fix: Ananta griffin quests (A Swarm Welcome, Griffins Rampant) no longer lose the griffin and stop at Buffet. -Kage
+- Change: When vnavmesh stops partway to a destination, Questionable starts the route again (up to twice) before stopping. -Kage

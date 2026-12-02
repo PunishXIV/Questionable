@@ -65,6 +65,7 @@ internal static class ActionStep
         // The game accepting an action doesn't mean it went off, so give the server time to confirm before retrying.
         private static readonly TimeSpan AcceptedRetryDelay = TimeSpan.FromSeconds(3);
 
+        private static DateTime _mountRetry = DateTime.MinValue;
         private DateTime _continueAt = DateTime.MinValue;
         private DateTime _retryAt = DateTime.MinValue;
         private int _attempts;
@@ -168,6 +169,15 @@ internal static class ActionStep
                 return ETaskResult.StillRunning;
             }
 
+            // Landing just above the ground dismounts completely (Trample, 3038); the step's planning goes back for the mount.
+            if (LostMount(Task.Action, _landings, condition[ConditionFlag.Mounted], _accepted) &&
+                DateTime.Now - _mountRetry > TimeSpan.FromMinutes(2))
+            {
+                _mountRetry = DateTime.Now;
+                logger.LogWarning("Landing for {Action} took the mount away, going back for it", Task.Action);
+                return ETaskResult.RetryStep;
+            }
+
             if (Task.DataId != null)
             {
                 IGameObject? gameObject = gameFunctions.FindObjectByDataId(Task.DataId.Value);
@@ -204,6 +214,9 @@ internal static class ActionStep
         }
 
         internal static bool LandsFirst(bool accepted, bool flying, int landings) => !accepted && flying && landings < 5;
+
+        internal static bool LostMount(EAction action, int landings, bool mounted, bool accepted) =>
+            action.RequiresMount() && landings > 0 && !mounted && !accepted;
 
         internal static int? BlueMageSlot(IReadOnlyList<uint> slots, uint actionId) =>
             slots.Contains(actionId) ? null : slots.ToList().IndexOf(0);

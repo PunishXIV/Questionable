@@ -87,7 +87,7 @@ internal static class TroubleshootingReport
         {
             text.Append("\nRecent log (oldest first):\n");
             foreach (RecentLog.Entry entry in input.Log.OrderBy(x => x.Time))
-                text.Append($"-{Age(input.NowUtc - entry.Time)} {LevelTag(entry.Level)} {Clean(entry.Message)}\n");
+                text.Append(CultureInfo.InvariantCulture, $"-{Age(input.NowUtc - entry.Time)} {LevelTag(entry.Level)} {Clean(entry.Message)}\n");
         }
 
         return text.ToString().TrimEnd() + "\n";

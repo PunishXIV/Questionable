@@ -1045,6 +1045,10 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         {
             case EStepState.UnknownSequence:
                 DebugState = $"Sequence {questToRun.Sequence} not found";
+                // Quest battles move the quest on before they end (2977 sequence 4); the path picks up afterwards.
+                if (_condition[ConditionFlag.BoundByDuty])
+                    return;
+
                 if (AutomationType != EAutomationType.Manual)
                 {
                     _stopPolicy.ReportNoSequence(questToRun);

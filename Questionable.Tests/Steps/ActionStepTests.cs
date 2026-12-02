@@ -192,6 +192,15 @@ public sealed class ActionStepTests
     public void RefusedInAir_LandsFirst(bool accepted, bool flying, int landings, bool expected) =>
         Assert.Equal(expected, ActionStep.UseOnObjectExecutor.LandsFirst(accepted, flying, landings));
 
+    [Theory]
+    [InlineData(EAction.Trample, 1, false, false, true)]
+    [InlineData(EAction.Trample, 0, false, false, false)]
+    [InlineData(EAction.Trample, 1, true, false, false)]
+    [InlineData(EAction.Trample, 1, false, true, false)]
+    [InlineData(EAction.Esuna, 1, false, false, false)]
+    public void LandedOffMount_LostMount(EAction action, int landings, bool mounted, bool accepted, bool expected) =>
+        Assert.Equal(expected, ActionStep.UseOnObjectExecutor.LostMount(action, landings, mounted, accepted));
+
     [Fact]
     public void ItemUse_RefusedOnlyByToastAfterUse()
     {
