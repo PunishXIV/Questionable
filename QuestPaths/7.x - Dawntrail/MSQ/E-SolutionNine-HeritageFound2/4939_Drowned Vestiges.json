@@ -36,31 +36,37 @@
         {
           "DataId": 1047493,
           "Position": [-543.3764, -1.6255682, 170.78006],
+          "StopDistance": 50,
           "InteractionType": "WaitForNpcAtPosition"
         },
         {
           "DataId": 1047493,
           "Position": [-497.62363, 0.7720427, 171.72368],
+          "StopDistance": 50,
           "InteractionType": "WaitForNpcAtPosition"
         },
         {
           "DataId": 1047493,
           "Position": [-443.81244, 3.592197, 168.61993],
+          "StopDistance": 100,
           "InteractionType": "WaitForNpcAtPosition"
         },
         {
           "DataId": 1047493,
           "Position": [-431.33353, 4.24635, 211.52757],
+          "StopDistance": 100,
           "InteractionType": "WaitForNpcAtPosition"
         },
         {
           "DataId": 1047493,
           "Position": [-444.92905, 3.5340097, 257.89444],
+          "StopDistance": 100,
           "InteractionType": "WaitForNpcAtPosition"
         },
         {
           "DataId": 1047493,
           "Position": [-472.45474, 7.6260962, 323.47836],
+          "StopDistance": 100,
           "InteractionType": "WaitForNpcAtPosition",
           "NpcWaitDistance": 5
         },

@@ -24,16 +24,19 @@
         {
           "DataId": 1041515,
           "Position": [-63.309746, 31.051857, 20.292212],
+          "StopDistance": 100,
           "InteractionType": "WaitForNpcAtPosition"
         },
         {
           "DataId": 1041515,
           "Position": [-16.034935, 27.05736, 31.972898],
+          "StopDistance": 100,
           "InteractionType": "WaitForNpcAtPosition"
         },
         {
           "DataId": 1041515,
           "Position": [20.139565, 26.999846, 34.94524],
+          "StopDistance": 100,
           "InteractionType": "WaitForNpcAtPosition"
         },
         {
@@ -44,6 +47,7 @@
         {
           "DataId": 1041515,
           "Position": [56.11211, 26.999992, 47.213455],
+          "StopDistance": 100,
           "InteractionType": "WaitForNpcAtPosition"
         },
         {

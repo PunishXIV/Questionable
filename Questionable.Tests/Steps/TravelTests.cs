@@ -90,6 +90,21 @@ public sealed class TravelTests
         Assert.Equal(expected, Travel.Executor.FightBrokeRoute(faulted, inCombat));
 
     [Theory]
+    [InlineData(60f, true, 9.5f, true)]
+    [InlineData(60f, true, 80f, false)]
+    [InlineData(60f, false, 9.5f, false)]
+    [InlineData(0f, true, 0f, false)]
+    public void FollowStep_HoldsBack(float stopWithin, bool inStepZone, float gap, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.IsHeldBack(stopWithin, inStepZone, gap));
+
+    [Theory]
+    [InlineData(EInteractionType.WaitForNpcAtPosition, 60f)]
+    [InlineData(EInteractionType.WalkTo, 60f)]
+    [InlineData(EInteractionType.Interact, 0f)]
+    public void HoldBack_OnlyOnFollowSteps(EInteractionType type, float expected) =>
+        Assert.Equal(expected, Travel.HoldBack(new QuestStep { InteractionType = type, StopDistance = 60 }));
+
+    [Theory]
     [InlineData(false, true, true, true)]
     [InlineData(true, false, true, true)]
     [InlineData(false, true, false, false)]

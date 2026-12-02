@@ -62,30 +62,35 @@
       "Steps": [
         {
           "Position": [367.16077, 109.99999, 285.20248],
+          "StopDistance": 50,
           "Mount": false,
           "InteractionType": "WalkTo"
         },
         {
           "DataId": 1046654,
           "Position": [373.7373, 109.940544, 292.05542],
+          "StopDistance": 60,
           "Mount": false,
           "InteractionType": "WaitForNpcAtPosition",
           "NpcWaitDistance": 1
         },
         {
           "Position": [401.49612, 110.34416, 358.39096],
+          "StopDistance": 50,
           "Mount": false,
           "InteractionType": "WalkTo"
         },
         {
           "DataId": 1046654,
           "Position": [405.0139, 110.18579, 363.32675],
+          "StopDistance": 60,
           "Mount": false,
           "InteractionType": "WaitForNpcAtPosition",
           "NpcWaitDistance": 1
         },
         {
           "Position": [431.14557, 110.30115, 445.72592],
+          "StopDistance": 50,
           "Mount": false,
           "InteractionType": "WalkTo",
           "NpcWaitDistance": 1
@@ -93,54 +98,63 @@
         {
           "DataId": 1046654,
           "Position": [432.67133, 111.30688, 454.02933],
+          "StopDistance": 60,
           "Mount": false,
           "InteractionType": "WaitForNpcAtPosition",
           "NpcWaitDistance": 1
         },
         {
           "Position": [414.60312, 111.47869, 583.3106],
+          "StopDistance": 50,
           "Mount": false,
           "InteractionType": "WalkTo"
         },
         {
           "DataId": 1046654,
           "Position": [407.84457, 111.124214, 596.85754],
+          "StopDistance": 60,
           "Mount": false,
           "InteractionType": "WaitForNpcAtPosition",
           "NpcWaitDistance": 1
         },
         {
           "Position": [337.6815, 110.679726, 659.7985],
+          "StopDistance": 50,
           "Mount": false,
           "InteractionType": "WalkTo"
         },
         {
           "DataId": 1046654,
           "Position": [329.07404, 110.1352, 664.1191],
+          "StopDistance": 60,
           "Mount": false,
           "InteractionType": "WaitForNpcAtPosition",
           "NpcWaitDistance": 1
         },
         {
           "Position": [260.1857, 113.90375, 718.9069],
+          "StopDistance": 50,
           "Mount": false,
           "InteractionType": "WalkTo"
         },
         {
           "DataId": 1046654,
           "Position": [263.2977, 115.22446, 726.2601],
+          "StopDistance": 60,
           "Mount": false,
           "InteractionType": "WaitForNpcAtPosition",
           "NpcWaitDistance": 1
         },
         {
           "Position": [302.6931, 117.88865, 758.6998],
+          "StopDistance": 50,
           "Mount": false,
           "InteractionType": "WalkTo"
         },
         {
           "DataId": 1046654,
           "Position": [309.86523, 118.87516, 761.77924],
+          "StopDistance": 60,
           "Mount": false,
           "InteractionType": "WaitForNpcAtPosition",
           "NpcWaitDistance": 1
@@ -160,18 +174,21 @@
         {
           "DataId": 1046659,
           "Position": [381.548, 121.013245, 762.6797],
+          "StopDistance": 50,
           "Mount": false,
           "InteractionType": "WaitForNpcAtPosition"
         },
         {
           "DataId": 1046659,
           "Position": [413.78464, 117.67805, 753.82654],
+          "StopDistance": 30,
           "Mount": false,
           "InteractionType": "WaitForNpcAtPosition"
         },
         {
           "DataId": 1046659,
           "Position": [430.26556, 117.201416, 746.65106],
+          "StopDistance": 30,
           "Mount": false,
           "InteractionType": "WaitForNpcAtPosition",
           "DelaySecondsAtStart": 2
@@ -179,6 +196,7 @@
         {
           "DataId": 1046659,
           "Position": [454.3518, 117.324524, 740.7899],
+          "StopDistance": 30,
           "Mount": false,
           "InteractionType": "WaitForNpcAtPosition",
           "DelaySecondsAtStart": 2
@@ -192,24 +210,24 @@
         {
           "DataId": 1046659,
           "Position": [528.67334, 121.77753, 734.24115],
+          "StopDistance": 100,
           "Mount": false,
           "InteractionType": "WaitForNpcAtPosition"
         },
         {
           "DataId": 1046659,
           "Position": [541.26227, 122.58829, 731.3827],
+          "StopDistance": 100,
           "Mount": false,
           "InteractionType": "WaitForNpcAtPosition",
           "NpcWaitDistance": 1
         },
         {
-          "DataId": 1046659,
           "Position": [639.90125, 118.65023, 708.77124],
           "Mount": false,
           "InteractionType": "WalkTo"
         },
         {
-          "DataId": 1046659,
           "Position": [671.42, 118.15654, 670.4708],
           "Mount": false,
           "InteractionType": "WalkTo"

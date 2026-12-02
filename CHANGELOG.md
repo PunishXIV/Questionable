@@ -1,2 +1,4 @@
 - Change: Bought quest items now come from the closest vendor instead of one Knightshopper picked, which could be in a city the character can't reach yet (needs the latest Knightshopper and MappingTheRealm). -Kage
 - Bug fix: Do dailies no longer stops when a daily accepted before the daily reset is handed in after it. -Kage
+- Change: Questionable no longer starts a route again when vnavmesh stops partway; MappingTheRealm does its own retries. -Kage
+- Bug fix: Quests where you trail an NPC without being seen (A Brother's Duty and nine others) keep their distance again instead of walking up to the NPC. -Kage

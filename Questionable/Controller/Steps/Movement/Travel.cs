@@ -27,8 +27,14 @@ internal static class Travel
     // Skills need attack range; MappingTheRealm otherwise stops at interaction range (rock 2001481).
     internal static float StopRange(QuestStep step) => step.InteractionType == EInteractionType.Action ? 3f : 0;
 
+    // Follow steps wait this far from the NPC's waypoint; walking onto it gets the player seen (4886).
+    internal static float HoldBack(QuestStep step) =>
+        step is { InteractionType: EInteractionType.WalkTo or EInteractionType.WaitForNpcAtPosition, StopDistance: { } distance }
+            ? distance
+            : 0;
+
     internal sealed record Task(uint TerritoryId, Vector3? Position, uint? DataId, float Range = 0, bool Walk = false,
-        uint? Leader = null, bool OnFoot = false, uint[]? AnyOf = null) : ITask
+        uint? Leader = null, bool OnFoot = false, uint[]? AnyOf = null, float StopWithin = 0) : ITask
     {
         public override string ToString() => AnyOf != null
             ? $"Travel(nearest of {string.Join(", ", AnyOf)})"
@@ -74,7 +80,6 @@ internal static class Travel
         private bool _waiting;
         private DateTime _readyAfter;
         private int _retries;
-        private int _vnavRetries;
         private bool _vnav;
         private bool _ticketTried;
         private DateTime? _idleSince;
@@ -84,7 +89,6 @@ internal static class Travel
             _route = null;
             _started = false;
             _retries = 0;
-            _vnavRetries = 0;
             _vnav = false;
             _ticketTried = false;
             _paused = false;
@@ -92,6 +96,8 @@ internal static class Travel
             _leaderAt = null;
             _zone = clientState.TerritoryType;
             if (Task.Position == null && _zone == Task.TerritoryId)
+                return false;
+            if (HeldBack())
                 return false;
 
             _byPosition = false;
@@ -116,6 +122,13 @@ internal static class Travel
         }
 
         private bool UseId => Task.DataId != null && !_byPosition;
+
+        private bool HeldBack() =>
+            Task.Position is { } spot && objectTable[0] is { } player &&
+            IsHeldBack(Task.StopWithin, _zone == Task.TerritoryId, Vector3.Distance(player.Position, spot));
+
+        internal static bool IsHeldBack(float stopWithin, bool inStepZone, float gap) =>
+            stopWithin > 0 && inStepZone && gap <= stopWithin;
 
         // An escorted NPC walks with the player, so a route to it ends where the player stands (FF16 4797, Clive).
         private bool NearPlayer(uint id) =>
@@ -306,6 +319,13 @@ internal static class Travel
                 return ETaskResult.StillRunning;
             }
 
+            if (HeldBack())
+            {
+                mappingTheRealm.Stop();
+                navmesh.Stop();
+                return ETaskResult.TaskComplete;
+            }
+
             if (_waiting)
             {
                 TryGo();
@@ -352,16 +372,6 @@ internal static class Travel
             {
                 logger.LogWarning("MappingTheRealm route failed ({Reason}), waiting for the navmesh and trying again",
                     failed.Exception!.GetBaseException().Message);
-                Restart(TimeSpan.FromSeconds(1));
-                return ETaskResult.StillRunning;
-            }
-
-            if (_route is { IsFaulted: true } stopped && _started && _vnavRetries < 2 &&
-                ErrorKinds.VnavStop(stopped.Exception!.GetBaseException().Message) >= ErrorKinds.VnavShort)
-            {
-                _vnavRetries++;
-                logger.LogWarning("vnavmesh stopped on the way ({Reason}), starting the route again ({Try}/2)",
-                    stopped.Exception!.GetBaseException().Message, _vnavRetries);
                 Restart(TimeSpan.FromSeconds(1));
                 return ETaskResult.StillRunning;
             }
