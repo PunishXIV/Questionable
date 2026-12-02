@@ -1,4 +1,1 @@
-- Bug fix: Quest battles that move the quest on before they end (A Test of Courage) no longer stop Questionable. -Kage
-- Bug fix: Losing the allied society mount while landing for a mount action (Trample) now goes back for the mount instead of stopping. -Kage
-- Bug fix: Ananta griffin quests (A Swarm Welcome, Griffins Rampant) no longer lose the griffin and stop at Buffet. -Kage
-- Change: When vnavmesh stops partway to a destination, Questionable starts the route again (up to twice) before stopping. -Kage
+- Change: Bought quest items now come from the closest vendor instead of one Knightshopper picked, which could be in a city the character can't reach yet (needs the latest Knightshopper and MappingTheRealm). -Kage

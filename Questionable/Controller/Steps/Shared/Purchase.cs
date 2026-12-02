@@ -59,8 +59,11 @@ internal static class Purchase
         private readonly ILogger<BuyExecutor>? _logger;
         private static readonly TimeSpan LoadWait = TimeSpan.FromSeconds(30);
         private static readonly TimeSpan LoadRetry = TimeSpan.FromSeconds(2);
+        private static readonly TimeSpan VendorWait = TimeSpan.FromSeconds(10);
 
         private Guid? _operationId;
+        private Task<uint?>? _vendor;
+        private long _vendorAsked;
         private long? _completedAt;
         private long? _loadingSince;
         private long _lastTry;
@@ -82,6 +85,7 @@ internal static class Purchase
             _operationId = null;
             _completedAt = null;
             _loadingSince = null;
+            _vendor = null;
             try
             {
                 return StartBuying();
@@ -139,11 +143,24 @@ internal static class Purchase
                 throw new NeedsPlayerException("Knightshopper is busy or unavailable; finish its current work before buying quest items");
 
             _movementController.Stop();
+            long now = TimeProvider.System.GetTimestamp();
+            if (_vendor == null)
+            {
+                _vendor = _knightshopperIpc.FindVendor(Task.Currency, Task.ItemId);
+                _vendorAsked = now;
+            }
+
+            if (WaitsForVendor(_vendor.IsCompleted, TimeProvider.System.GetElapsedTime(_vendorAsked)))
+                return true;
+
+            // shortcut: an unanswered search isn't cancelled, upgrade if Knightshopper stays busy after the wait.
+            uint? vendor = _vendor.IsCompletedSuccessfully ? _vendor.Result : null;
             KnightshopperIpc.EStartResult result =
-                _knightshopperIpc.Buy(Task.Currency, Task.ItemId, (uint)Task.ItemCount, out _, out string message);
+                _knightshopperIpc.Buy(Task.Currency, Task.ItemId, (uint)Task.ItemCount, vendor, out _, out string message);
             if (result is KnightshopperIpc.EStartResult.Started or KnightshopperIpc.EStartResult.Uncertain)
                 _operationId = _state.Id;
-            long now = TimeProvider.System.GetTimestamp();
+            if (result == KnightshopperIpc.EStartResult.NotReady)
+                _vendor = null;
             _lastTry = now;
             return result switch
             {
@@ -162,11 +179,15 @@ internal static class Purchase
         internal static bool WaitsForLoad(KnightshopperIpc.EStartResult result, TimeSpan waited) =>
             result == KnightshopperIpc.EStartResult.NotReady && waited < LoadWait;
 
+        internal static bool WaitsForVendor(bool answered, TimeSpan waited) => !answered && waited < VendorWait;
+
         private ETaskResult UpdateBuying()
         {
-            if (_loadingSince != null && _operationId == null)
+            if (_operationId == null && (_loadingSince != null || _vendor != null))
             {
-                if (TimeProvider.System.GetElapsedTime(_lastTry) < LoadRetry)
+                if (_vendor != null && WaitsForVendor(_vendor.IsCompleted, TimeProvider.System.GetElapsedTime(_vendorAsked)))
+                    return ETaskResult.StillRunning;
+                if (_loadingSince != null && TimeProvider.System.GetElapsedTime(_lastTry) < LoadRetry)
                     return ETaskResult.StillRunning;
                 return StartBuying() ? ETaskResult.StillRunning : ETaskResult.TaskComplete;
             }

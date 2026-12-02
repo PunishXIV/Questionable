@@ -33,4 +33,11 @@ public sealed class PurchaseTests
     [InlineData(1, 0, false)]
     public void ShopLoading_WaitsUpTo30Seconds(int result, int seconds, bool waits) =>
         Assert.Equal(waits, Purchase.BuyExecutor.WaitsForLoad((KnightshopperIpc.EStartResult)result, TimeSpan.FromSeconds(seconds)));
+
+    [Theory]
+    [InlineData(false, 3, true)]
+    [InlineData(false, 11, false)]
+    [InlineData(true, 0, false)]
+    public void VendorSearch_WaitsUpTo10Seconds(bool answered, int seconds, bool waits) =>
+        Assert.Equal(waits, Purchase.BuyExecutor.WaitsForVendor(answered, TimeSpan.FromSeconds(seconds)));
 }

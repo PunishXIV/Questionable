@@ -20,12 +20,16 @@ internal sealed class KnightshopperIpc : Ipc, IDisposable
         ListNotFound = 9
     }
 
+    private const int AnySubCurrency = -1;
+
     private readonly ILogger<KnightshopperIpc> _logger;
     private readonly PurchaseState _operation;
     private readonly EzIPCDisposalToken[] _disposalTokens;
 
     [EzIPC("IsBusy")] private readonly Func<bool> _isBusy = null!;
     [EzIPC("Purchase.StartItems")] private readonly Func<int, (uint ItemId, uint Quantity)[], (int, Guid, string)> _startItems = null!;
+    [EzIPC("Purchase.StartItemFromVendor")] private readonly Func<int, uint, uint, uint, (int, Guid, string)> _startItemFromVendor = null!;
+    [EzIPC("Vendor.FindClosestVendor")] private readonly Func<int, uint, int, CancellationToken, Task<(uint VendorId, uint ShopId, uint ActorId, uint TerritoryId, Vector3 Position, int SubCurrency)?>> _findClosestVendor = null!;
     [EzIPC("Purchase.GetStatus")] private readonly Func<Guid, (int, int, int, uint, string)> _getStatus = null!;
     [EzIPC("Purchase.Cancel")] private readonly Func<Guid, bool> _cancel = null!;
 
@@ -40,8 +44,21 @@ internal sealed class KnightshopperIpc : Ipc, IDisposable
     // Only the current Knightshopper is supported; answering at all means it is loaded.
     public override bool IsReady() => GetBusy() != null;
 
+    public async Task<uint?> FindVendor(int currency, uint itemId)
+    {
+        try
+        {
+            return (await _findClosestVendor(currency, itemId, AnySubCurrency, CancellationToken.None).ConfigureAwait(false))?.VendorId;
+        }
+        catch (Exception e)
+        {
+            _logger.LogDebug(e, "Knightshopper named no closest vendor for {ItemId}", itemId);
+            return null;
+        }
+    }
+
     // quantity is the total to own afterwards, not the amount to buy.
-    public EStartResult Buy(int currency, uint itemId, uint quantity, out Guid operationId, out string message)
+    public EStartResult Buy(int currency, uint itemId, uint quantity, uint? vendorId, out Guid operationId, out string message)
     {
         operationId = Guid.Empty;
         message = "";
@@ -59,9 +76,11 @@ internal sealed class KnightshopperIpc : Ipc, IDisposable
         Guid id = _operation.BeginRequest();
         try
         {
-            _logger.LogInformation("Asking Knightshopper to buy {ItemId} up to {Quantity} with currency {Currency}",
-                itemId, quantity, currency);
-            (int result, operationId, message) = _startItems(currency, [(itemId, quantity)]);
+            _logger.LogInformation("Asking Knightshopper to buy {ItemId} up to {Quantity} with currency {Currency} at vendor {Vendor}",
+                itemId, quantity, currency, vendorId?.ToString(CultureInfo.InvariantCulture) ?? "of its choice");
+            (int result, operationId, message) = vendorId is { } vendor
+                ? _startItemFromVendor(currency, itemId, quantity, vendor)
+                : _startItems(currency, [(itemId, quantity)]);
             if (result == (int)EStartResult.Started)
             {
                 _operation.AcceptRequest(id, operationId);
