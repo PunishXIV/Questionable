@@ -81,6 +81,25 @@ public sealed class DailiesRunTests
     }
 
     [Fact]
+    public void HandInAfterReset_CountsAsDone()
+    {
+        using var context = new Context();
+        Assert.True(context.Controller.BeginDailies(context.Run));
+        context.SetCurrent();
+        context.State.Accepted.Add(123);
+        Assert.True(context.Invoke("ObserveDaily"));
+        context.Controller.CurrentQuest!.SetSequence(255);
+        context.State.Accepted.Clear();
+        TestQuestController.Set(context.Controller, "_dailyMissingSince", DateTime.UtcNow.AddSeconds(-11));
+
+        Assert.True(context.Invoke("ObserveDaily"));
+
+        Assert.Equal([new QuestId(123)], context.Run.CompletedIds);
+        Assert.True(context.Controller.IsDailiesRun);
+        Assert.Empty(context.Run.Finished);
+    }
+
+    [Fact]
     public void DelayedCompletion_HoldsThenCompletes()
     {
         using var context = new Context();

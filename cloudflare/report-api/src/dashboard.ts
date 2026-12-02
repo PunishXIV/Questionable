@@ -13,7 +13,7 @@ export const DASHBOARD = `<!doctype html>
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, sans-serif; }
-  main { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+  main { max-width: 1280px; margin: 0 auto; padding: 24px 16px 48px; }
   h1 { font-size: 20px; margin: 0 0 4px; }
   .muted { color: var(--muted); }
   .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0; }
@@ -257,7 +257,7 @@ function renderZips() {
     if (z.error) error.title = (z.task ? z.task + " failed: " : "") + z.error;
     cell(tr, z.version || "–", "num");
     cell(tr, Math.max(1, Math.round(z.size / 1024)) + " KB", "num");
-    cell(tr, new Date(z.created_at).toLocaleString());
+    cell(tr, new Date(z.created_at).toLocaleString(undefined, { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }));
     const button = document.createElement("button");
     button.className = "chip";
     button.type = "button";

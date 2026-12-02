@@ -137,6 +137,13 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         if (DateTime.UtcNow < _dailyMissingSince.Value.AddSeconds(10))
             return false;
 
+        // A daily accepted before the reset and handed in after it never gets today's flag (3069).
+        if (current.Sequence == 255)
+        {
+            NoteDailyCompleted(id);
+            return true;
+        }
+
         Stop("Daily quest is no longer accepted");
         return true;
     }
