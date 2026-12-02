@@ -1,3 +1,4 @@
+using ECommons.ExcelServices;
 using Questionable.Controller;
 using Questionable.Model.Common;
 using Xunit;
@@ -13,4 +14,13 @@ public sealed class CombatControllerTests
     [InlineData(ECombatModule.None, "No combat plugin is set up")]
     public void NoModuleMessage_NamesPickedPlugin(ECombatModule picked, string start) =>
         Assert.StartsWith(start, CombatController.NoModuleMessage(picked), StringComparison.Ordinal);
+
+    [Theory]
+    [InlineData(Job.MIN, true)]
+    [InlineData(Job.CRP, true)]
+    [InlineData(Job.FSH, true)]
+    [InlineData(Job.WAR, false)]
+    [InlineData(Job.BLU, false)]
+    public void HandOrLandJob_CantFight(Job job, bool expected) =>
+        Assert.Equal(expected, CombatController.CantFight(job));
 }

@@ -5,3 +5,4 @@
 - Bug fix: Buying a quest item right after switching quests no longer fails with "MappingTheRealm is already executing a route". -Kage
 - Bug fix: Beastmaster quests no longer stop with "Unable to use action" when the beast for that battlehorn is already out (Hearts Aligned). -Kage
 - Change: A stop by `/qst stop` is now reported to other plugins as stopped by the player. -Kage
+- Change: A fight step reached on a crafter or gatherer now stops with a message to switch to a combat job, instead of an error from the combat plugin. -Kage

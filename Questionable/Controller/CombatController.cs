@@ -1,5 +1,6 @@
 ﻿using Dalamud.Game.ClientState.Objects.Enums;
 using Dalamud.Game.ClientState.Objects.SubKinds;
+using ECommons.ExcelServices;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
@@ -82,6 +83,11 @@ internal sealed class CombatController : IDisposable
         [ECombatModule.RotationSolverReborn] = ("Rotation Solver Reborn", "RotationSolver"),
     };
 
+    internal const string CantFightMessage =
+        "This step is a fight, but you're on a crafter or gatherer. Switch to a combat job, then press Start.";
+
+    internal static bool CantFight(Job job) => job is >= Job.CRP and <= Job.FSH;
+
     internal static string NoModuleMessage(ECombatModule picked) => CombatPlugins.TryGetValue(picked, out var plugin)
         ? $"{plugin.Name} is the combat plugin, but it didn't take this fight. Check that it's installed and loaded on the Plugins page."
         : "No combat plugin is set up for this fight. Pick one on the Basics page.";
@@ -112,6 +118,8 @@ internal sealed class CombatController : IDisposable
             throw new TaskException(BlockReason!);
         if (combatData.SpawnType == EEnemySpawnType.FinishCombatIfAny && !_condition[ConditionFlag.InCombat])
             return false;
+        if (_objectTable[0] is IPlayerCharacter player && CantFight((Job)player.ClassJob.RowId))
+            throw new NeedsPlayerException(CantFightMessage);
 
         ICombatModule? combatModule = null;
         if (combatData.CombatItemUse != null)
