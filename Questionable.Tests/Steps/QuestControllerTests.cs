@@ -14,6 +14,13 @@ public sealed class QuestControllerTests
     }
 
     [Fact]
+    public void StopCommand_IsPlayerStopped()
+    {
+        Assert.Equal("PlayerStopped", QuestController.StopKindName(null, finished: false, byCommand: true));
+        Assert.Equal("Stuck", QuestController.StopKindName(EProblemKind.Stuck, finished: false, byCommand: true));
+    }
+
+    [Fact]
     public void AcceptStall_CountsFromTheAcceptWait()
     {
         DateTime step = new(2026, 11, 22, 17, 50, 7);

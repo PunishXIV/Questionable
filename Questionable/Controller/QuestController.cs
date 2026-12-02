@@ -350,8 +350,8 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
     internal static DateTime AcceptStallStart(DateTime stepStart, DateTime? waitStart) =>
         waitStart is { } wait && wait > stepStart ? wait : stepStart;
 
-    internal static string StopKindName(EProblemKind? kind, bool finished) =>
-        kind?.ToString() ?? (finished ? "Finished" : "");
+    internal static string StopKindName(EProblemKind? kind, bool finished, bool byCommand = false) =>
+        kind?.ToString() ?? (finished ? "Finished" : byCommand ? nameof(EProblemKind.PlayerStopped) : "");
 
     public bool IsWaitingOnPlayer =>
         CurrentQuest?.FindStep()?.InteractionType is EInteractionType.Instruction or
@@ -1232,7 +1232,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         _logger.LogInformation("Stopping automatic questing: {Label}", label);
         AutomationType = EAutomationType.Manual;
         StopReason = policyReason ?? label;
-        StopKind = StopKindName(problem, finished);
+        StopKind = StopKindName(problem, finished, label == QuestStopPolicy.CommandStopReason);
         if (clearQuest)
         {
             StartedQuest = null;

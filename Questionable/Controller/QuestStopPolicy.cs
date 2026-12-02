@@ -14,6 +14,7 @@ internal sealed class QuestStopPolicy
     private static readonly TimeSpan TravelStart = TimeSpan.FromSeconds(3);
 
     internal const string UiStopReason = "UI stop";
+    internal const string CommandStopReason = "Stop command";
 
     public static IReadOnlyList<string> ExcludedStopReasons { get; } = Array.AsReadOnly<string>([UiStopReason, "ESC pressed", "Player moved"]);
 
