@@ -1,8 +1,12 @@
 <Project>
-    <PropertyGroup>
+    <PropertyGroup Condition="'$(MSBuildProjectName)' != 'PunishLib'">
         <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
     </PropertyGroup>
-    <ItemGroup>
+    <!-- The PunishLib submodule is not our code; our analyzer rules don't apply to it. -->
+    <PropertyGroup Condition="'$(MSBuildProjectName)' == 'PunishLib'">
+        <RunAnalyzers>false</RunAnalyzers>
+    </PropertyGroup>
+    <ItemGroup Condition="'$(MSBuildProjectName)' != 'PunishLib'">
         <!--
             MA0003 — "Add parameter name to improve readability".
             Lightly enforce named arguments for boolean and null literals
