@@ -148,7 +148,16 @@ internal static class ActionStep
             if (_attempts >= MaxAttempts)
             {
                 if (!_accepted)
+                {
+                    // The game refuses a battlehorn whose beast is already out (5492).
+                    if (BeastOut(Task.Action, ActiveHorn))
+                    {
+                        logger.LogInformation("{Action} was refused with a beast already out, carrying on", Task.Action);
+                        return checkCompletionFlags();
+                    }
+
                     throw new TaskException($"Unable to use action {Task.Action}");
+                }
 
                 // Some actions never send an action effect.
                 logger.LogWarning("No confirmation for action {Action} after {Attempts} attempts, assuming it was used",
@@ -212,6 +221,12 @@ internal static class ActionStep
             actionManager->AssignBlueMageActionToSlot(slot.Value, actionId);
             return true;
         }
+
+        private static unsafe byte ActiveHorn() =>
+            (Job)PlayerState.Instance()->CurrentClassJobId == Job.BST ? JobGaugeManager.Instance()->Beastmaster.ActiveBattlehorn : (byte)0;
+
+        internal static bool BeastOut(EAction action, Func<byte> activeHorn) =>
+            action is EAction.FirstBattlehorn or EAction.SecondBattlehorn or EAction.ThirdBattlehorn && activeHorn() != 0;
 
         internal static bool LandsFirst(bool accepted, bool flying, int landings) => !accepted && flying && landings < 5;
 

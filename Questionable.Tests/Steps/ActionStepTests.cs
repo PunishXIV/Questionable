@@ -201,6 +201,17 @@ public sealed class ActionStepTests
     public void LandedOffMount_LostMount(EAction action, int landings, bool mounted, bool accepted, bool expected) =>
         Assert.Equal(expected, ActionStep.UseOnObjectExecutor.LostMount(action, landings, mounted, accepted));
 
+    [Theory]
+    [InlineData(EAction.SecondBattlehorn, 2, true)]
+    [InlineData(EAction.FirstBattlehorn, 2, true)]
+    [InlineData(EAction.SecondBattlehorn, 0, false)]
+    public void RefusedHorn_BeastOut(EAction action, byte activeHorn, bool expected) =>
+        Assert.Equal(expected, ActionStep.UseOnObjectExecutor.BeastOut(action, () => activeHorn));
+
+    [Fact]
+    public void OtherAction_NeverReadsGauge() =>
+        Assert.False(ActionStep.UseOnObjectExecutor.BeastOut(EAction.Esuna, () => throw new InvalidOperationException()));
+
     [Fact]
     public void ItemUse_RefusedOnlyByToastAfterUse()
     {

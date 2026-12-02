@@ -3,3 +3,4 @@
 - Change: Questionable no longer starts a route again when vnavmesh stops partway; MappingTheRealm does its own retries. -Kage
 - Bug fix: Quests where you trail an NPC without being seen (A Brother's Duty and nine others) keep their distance again instead of walking up to the NPC. -Kage
 - Bug fix: Buying a quest item right after switching quests no longer fails with "MappingTheRealm is already executing a route". -Kage
+- Bug fix: Beastmaster quests no longer stop with "Unable to use action" when the beast for that battlehorn is already out (Hearts Aligned). -Kage
