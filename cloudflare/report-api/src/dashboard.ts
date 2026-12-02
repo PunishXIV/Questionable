@@ -35,6 +35,7 @@ export const DASHBOARD = `<!doctype html>
   th, td { text-align: left; padding: 7px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; }
   th { font-weight: 600; color: var(--muted); font-size: 12px; }
   td.name { white-space: normal; }
+  td.error { white-space: normal; min-width: 280px; font-family: ui-monospace, monospace; font-size: 12px; }
   td.num { font-variant-numeric: tabular-nums; }
   tr:last-child td { border-bottom: 0; }
   .empty { padding: 12px 14px; }
@@ -79,6 +80,8 @@ export const DASHBOARD = `<!doctype html>
           <option value="none">Not set</option>
         </select>
         <button class="chip" type="submit">Show</button>
+        <button class="chip" type="button" id="zip-by-error" aria-pressed="false">Group by error</button>
+        <button class="chip" type="button" id="zip-group" hidden></button>
         <button class="chip" type="button" id="zip-signout">Sign out</button>
       </form>
       <div id="zip-list" class="empty muted">Loading…</div>
@@ -115,6 +118,7 @@ function cell(tr, text, cls) {
   const td = tr.insertCell();
   td.textContent = text;
   if (cls) td.className = cls;
+  return td;
 }
 
 function render() {
@@ -180,6 +184,8 @@ async function loadNames(quests, after = render) {
 
 // Admin box: the token stays in this tab only.
 let token = null, zips = [], nextPage = null, zipTotal = null;
+// byError lists error groups instead of zips; group narrows the zip list to one of them.
+let byError = false, groups = [], group = null;
 
 function showZipCount() {
   document.getElementById("zip-count").textContent = zipTotal === null ? "" : "(" + zipTotal + ")";
@@ -233,7 +239,7 @@ function renderZips() {
   }
   const table = document.createElement("table");
   const head = table.createTHead().insertRow();
-  for (const label of ["Code", "Quest", "ID", "Problem", "QST version", "Size", "Uploaded", ""]) {
+  for (const label of ["Code", "Quest", "ID", "Step", "Problem", "Error", "QST version", "Size", "Uploaded", ""]) {
     const th = document.createElement("th");
     th.textContent = label;
     head.append(th);
@@ -244,7 +250,10 @@ function renderZips() {
     cell(tr, z.code, "num");
     cell(tr, z.quest_id ? names[z.quest_id] || "–" : "No quest", "name");
     cell(tr, z.quest_id || "–", "num");
+    cell(tr, z.sequence == null ? "–" : z.sequence + "/" + (z.step ?? "–"), "num");
     cell(tr, KIND_LABELS[z.kind] || "–");
+    const error = cell(tr, z.error ? (z.task ? z.task + ": " : "") + clip(z.error, 200) : "–", "error");
+    if (z.error) error.title = (z.task ? z.task + " failed: " : "") + z.error;
     cell(tr, z.version || "–", "num");
     cell(tr, Math.max(1, Math.round(z.size / 1024)) + " KB", "num");
     cell(tr, new Date(z.created_at).toLocaleString());
@@ -265,6 +274,79 @@ function renderZips() {
   list.replaceChildren(table);
 }
 
+function clip(text, max) {
+  return text.length > max ? text.slice(0, max - 1) + "…" : text;
+}
+
+function renderGroups() {
+  const list = document.getElementById("zip-list");
+  if (groups.length === 0) {
+    list.className = "empty muted";
+    list.textContent = "No zips with an error from a client that sends one.";
+    return;
+  }
+  const table = document.createElement("table");
+  const head = table.createTHead().insertRow();
+  for (const label of ["Zips", "Players", "Quests", "Problem", "Last seen", "Error", ""]) {
+    const th = document.createElement("th");
+    th.textContent = label;
+    head.append(th);
+  }
+  const body = table.createTBody();
+  for (const g of groups) {
+    const tr = body.insertRow();
+    cell(tr, String(g.zips), "num");
+    cell(tr, String(g.players), "num");
+    cell(tr, String(g.quests), "num");
+    cell(tr, g.kinds.map(k => KIND_LABELS[k] || k).join(", ") || "–");
+    cell(tr, new Date(g.latest).toLocaleString());
+    cell(tr, g.example, "error").title = g.group;
+    const button = document.createElement("button");
+    button.className = "chip";
+    button.type = "button";
+    button.textContent = "Show zips";
+    button.addEventListener("click", () => showGroup(g.group));
+    tr.insertCell().append(button);
+  }
+  list.className = "";
+  list.replaceChildren(table);
+}
+
+function setByError(value) {
+  byError = value;
+  document.getElementById("zip-by-error").setAttribute("aria-pressed", String(value));
+}
+
+function showGroup(value) {
+  group = value;
+  setByError(false);
+  const chip = document.getElementById("zip-group");
+  chip.hidden = !value;
+  chip.textContent = value ? "Error: " + clip(value, 60) + " ✕" : "";
+  chip.title = value ? "Show all errors again: " + value : "";
+  loadZips();
+}
+
+async function loadGroups() {
+  const list = document.getElementById("zip-list");
+  const quest = document.getElementById("zip-quest").value.trim();
+  const kind = document.getElementById("zip-kind").value;
+  const params = new URLSearchParams();
+  if (quest) params.set("quest", quest);
+  if (kind) params.set("kind", kind);
+  list.className = "empty muted";
+  list.textContent = "Loading…";
+  document.getElementById("zip-more").hidden = true;
+  try {
+    groups = (await (await adminFetch("/v2/admin/logs/groups" + (params.size ? "?" + params : ""))).json()).groups;
+    zipTotal = null;
+    showZipCount();
+    renderGroups();
+  } catch (e) {
+    if (e.message !== "unauthorized") list.textContent = "Could not load the errors (" + e.message + ").";
+  }
+}
+
 async function adminFetch(path, method = "GET") {
   const reply = await fetch(path, { method, headers: { Authorization: "Bearer " + token } });
   if (reply.status === 401) {
@@ -277,6 +359,7 @@ async function adminFetch(path, method = "GET") {
 }
 
 async function loadZips(more = false) {
+  if (byError) return loadGroups();
   const list = document.getElementById("zip-list");
   const moreButton = document.getElementById("zip-more");
   const quest = document.getElementById("zip-quest").value.trim();
@@ -287,6 +370,7 @@ async function loadZips(more = false) {
   else {
     if (quest) params.set("quest", quest);
     if (kind) params.set("kind", kind);
+    if (group) params.set("group", group);
     if (more && nextPage) params.set("before", nextPage);
   }
   if (more) moreButton.disabled = true;
@@ -354,9 +438,18 @@ document.getElementById("zip-filter").addEventListener("submit", event => {
   loadZips();
 });
 document.getElementById("zip-more").addEventListener("click", () => loadZips(true));
+document.getElementById("zip-by-error").addEventListener("click", () => {
+  setByError(!byError);
+  loadZips();
+});
+document.getElementById("zip-group").addEventListener("click", () => showGroup(null));
 document.getElementById("zip-signout").addEventListener("click", () => {
   remember(null);
   zips = [];
+  groups = [];
+  group = null;
+  setByError(false);
+  document.getElementById("zip-group").hidden = true;
   nextPage = null;
   zipTotal = null;
   showZipCount();
@@ -389,7 +482,7 @@ async function load() {
   }
 }
 
-for (const chip of document.querySelectorAll(".chip")) {
+for (const chip of document.querySelectorAll(".chip[data-show]")) {
   chip.addEventListener("click", () => {
     const key = chip.dataset.show;
     if (shown.has(key)) shown.delete(key); else shown.add(key);

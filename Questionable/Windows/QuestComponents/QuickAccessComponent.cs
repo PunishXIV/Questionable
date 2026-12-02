@@ -156,24 +156,24 @@ internal sealed class QuickAccessComponent
             Export(auto: false);
     }
 
-    internal void Export(bool auto, EErrorKind? kind = null)
+    internal void Export(bool auto, ProblemEventArgs? problem = null)
     {
         // Retry loops fail the same way over and over; one zip covers them.
         if (objectTable[0] == null || auto && DateTime.Now - _lastAutoExport < AutoExportGap)
             return;
 
-        TroubleshootingReport.Input input = BuildReport();
+        TroubleshootingReport.Input input = BuildReport(auto, problem);
         string report = TroubleshootingReport.Build(input);
+        string summary = TroubleshootingReport.Json(input.Summary, input.PrivateTexts);
         string? contentId = ProfileController.CurrentContentId;
         Upload? upload = auto && Configuration.Instance().Reports.Share == true && contentId != null
-            ? new(QuestReporter.CharacterHash(contentId), questController.CurrentQuest?.Quest.Id.ToString(),
-                kind is { } error ? ErrorName(error) : null)
+            ? new(QuestReporter.CharacterHash(contentId), input.Summary.Quest, input.Summary.Kind)
             : null;
         if (auto)
             _lastAutoExport = DateTime.Now;
         // Reading a whole dalamud.log takes a moment; WahTools exports off the game thread too.
         if (Interlocked.Exchange(ref _exporting, 1) == 0)
-            Task.Run(() => WriteReportFile(report, input.PrivateTexts, contentId, auto, upload));
+            Task.Run(() => WriteReportFile(report, summary, input.PrivateTexts, contentId, auto, upload));
     }
 
     private sealed record Upload(string Character, string? Quest, string? Kind);
@@ -207,12 +207,12 @@ internal sealed class QuickAccessComponent
     // Boss Mod's debug lines run to thousands per session; its warnings and errors say why its calls stopped answering.
     private static readonly string[] ProblemPlugins = ["BossMod", "BossModReborn"];
 
-    private async Task WriteReportFile(string report, IReadOnlyList<string> privateTexts, string? contentId, bool auto,
-        Upload? upload)
+    private async Task WriteReportFile(string report, string summary, IReadOnlyList<string> privateTexts, string? contentId,
+        bool auto, Upload? upload)
     {
         try
         {
-            (DirectoryInfo folder, string file) = SaveZip(report, privateTexts, contentId, auto);
+            (DirectoryInfo folder, string file) = SaveZip(report, summary, privateTexts, contentId, auto);
             if (auto)
             {
                 foreach (FileInfo old in folder.GetFiles("Questionable-error-*.zip").OrderByDescending(x => x.Name, StringComparer.Ordinal).Skip(AutoExportsKept))
@@ -244,7 +244,8 @@ internal sealed class QuickAccessComponent
         }
     }
 
-    private (DirectoryInfo Folder, string File) SaveZip(string report, IReadOnlyList<string> privateTexts, string? contentId, bool auto)
+    private (DirectoryInfo Folder, string File) SaveZip(string report, string summary, IReadOnlyList<string> privateTexts,
+        string? contentId, bool auto)
     {
         string? root = DalamudLog.FindFolder(pluginInterface.ConfigDirectory.Parent?.Parent?.FullName, File.Exists);
         List<string> entries = root == null
@@ -259,6 +260,7 @@ internal sealed class QuickAccessComponent
         using (ZipArchive zip = ZipFile.Open(file, ZipArchiveMode.Create))
         {
             AddText(zip, "report.txt", report);
+            AddText(zip, "report.json", summary);
             AddText(zip, "dalamud-questionable.log", TroubleshootingReport.LogText(entries, privateTexts));
             AddText(zip, "questionable-recent.log", TroubleshootingReport.LogText(recentLog.GetLines(), privateTexts));
             if (TravelSettings(contentId) is { } travel)
@@ -294,19 +296,19 @@ internal sealed class QuickAccessComponent
         writer.Write(text);
     }
 
-    private TroubleshootingReport.Input BuildReport()
+    private TroubleshootingReport.Input BuildReport(bool auto, ProblemEventArgs? problem)
     {
         Configuration config = Configuration.Instance();
         IPlayerCharacter player = (IPlayerCharacter)objectTable[0]!;
         QuestController.QuestProgress? progress = questController.CurrentQuest;
         QuestStep? step = progress?.FindStep();
+        string? path = progress == null ? null : PathFingerprint(progress.Quest);
 
         List<string?> facts =
         [
-            string.Create(CultureInfo.InvariantCulture, $"{CommandHandler.MessageTag}{(pluginInterface.IsDev ? " dev" : "")} | paths {config.PathData.InstalledDataVersion} | client {clientState.ClientLanguage} | ui {config.General.Language} | profile: {(config.ActiveProfileName != null ? "yes" : "no")}"),
             progress == null
                 ? "Quest: none"
-                : string.Create(CultureInfo.InvariantCulture, $"Quest: {progress.Quest.Id} {progress.Quest.Info.Name} | seq {progress.Sequence} step {progress.Step} | source: {progress.Quest.Source}"),
+                : string.Create(CultureInfo.InvariantCulture, $"Quest: {progress.Quest.Id} {progress.Quest.Info.Name} | seq {progress.Sequence} step {progress.Step} | source: {progress.Quest.Source} | path {path ?? "-"}"),
             progress == null ? null : step == null
                 ? "Step: no path data for this step"
                 : $"Step: {step.InteractionType}, target {step.DataId?.ToString(CultureInfo.InvariantCulture) ?? "none"}, territory {TerritoryData.GetNameAndId(step.TerritoryId)}",
@@ -314,12 +316,30 @@ internal sealed class QuickAccessComponent
             $"State: {questController.AutomationType}, {(questController.IsRunning ? "running" : "idle")} | task: {questController.ToStatString()} | status: {questController.DebugState ?? "-"} | executor: {questController.CurrentTaskState ?? "-"}{(questController.HasExternalOperation ? " | plugin operation active" : "")}",
             string.Create(CultureInfo.InvariantCulture, $"Character: {player.ClassJob.Value.Abbreviation} {player.Level} | {TerritoryData.GetNameAndId(clientState.TerritoryType)} | {player.Position.ToInternalString()} | target {targetManager.Target?.BaseId.ToString(CultureInfo.InvariantCulture) ?? "none"} | flags: {DescribeConditions()}"),
             DescribePlugins(),
-            TroubleshootingReport.DescribeFailure(movementController.LastFailure, DateTimeOffset.UtcNow),
+            TroubleshootingReport.DescribeFailure(movementController.LastFailure, DateTimeOffset.UtcNow,
+                progress?.Quest.Id.ToString()),
         ];
 
         return new()
         {
+            Header = string.Create(CultureInfo.InvariantCulture, $"{CommandHandler.MessageTag}{(pluginInterface.IsDev ? " dev" : "")} | paths {config.PathData.InstalledDataVersion} | client {clientState.ClientLanguage} | ui {config.General.Language} | profile: {(config.ActiveProfileName != null ? "yes" : "no")}"),
+            Summary = new()
+            {
+                Version = typeof(QuickAccessComponent).Assembly.GetName().Version?.ToString(4),
+                Auto = auto,
+                Kind = problem != null ? ErrorName(problem.Kind) : null,
+                Quest = progress?.Quest.Id.ToString(),
+                Sequence = progress?.Sequence,
+                Step = progress?.Step,
+                Path = path,
+                Interaction = step?.InteractionType.ToString(),
+                Territory = clientState.TerritoryType,
+                Task = problem?.Task,
+                Error = problem?.Error,
+            },
             Facts = facts.OfType<string>().ToList(),
+            Tasks = questController.TaskList(),
+            StepJson = step == null ? null : StepJson(step),
             Settings = TroubleshootingReport.ChangedSettings(config),
             Log = recentLog.GetEntries(),
             // The file's log lines can name alts (character list, AutoRetainer pass).
@@ -327,6 +347,32 @@ internal sealed class QuickAccessComponent
                 .. autoRetainer.GetCharacters().Select(x => x.Name)],
             NowUtc = DateTime.UtcNow,
         };
+    }
+
+    private static string? PathFingerprint(Quest quest)
+    {
+        try
+        {
+            return QuestReporter.Fingerprint(quest.Root);
+        }
+        catch (Exception e)
+        {
+            Svc.Log.Warning(e, "Couldn't fingerprint the path for the troubleshooting zip");
+            return null;
+        }
+    }
+
+    private static string? StepJson(QuestStep step)
+    {
+        try
+        {
+            return QuestPathJson.WriteStep(step);
+        }
+        catch (Exception e)
+        {
+            Svc.Log.Warning(e, "Couldn't write the step for the troubleshooting zip");
+            return null;
+        }
     }
 
     private string DescribeConditions()

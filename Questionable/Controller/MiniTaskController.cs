@@ -279,11 +279,11 @@ internal abstract class MiniTaskController<T> : IDisposable
             : _LF("Could not complete '{0}': {1}.", task, reason);
         _chatGui.PrintError(
             InChat(_LF("{0} Please check /xllog for more details.", msg)), CommandHandler.MessageTag, CommandHandler.TagColor);
-        OnErrorShown(ErrorKinds.FromMessage(e.Message));
+        OnErrorShown(new ProblemEventArgs(ErrorKinds.FromMessage(e.Message), e.Message, task.ToString()));
         return msg;
     }
 
-    protected virtual void OnErrorShown(EErrorKind kind)
+    protected virtual void OnErrorShown(ProblemEventArgs problem)
     {
     }
 

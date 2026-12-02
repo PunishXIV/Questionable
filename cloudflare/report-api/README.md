@@ -12,7 +12,7 @@ The latest result per character per quest path, plus report history:
 
 Reports are deleted after 180 days, and once a path has been replaced: a newer path for the same quest has been around for 30 days and the old one got no reports in that time. The client's IP address is only used by the rate limiter.
 
-Players who also opt in to zip uploads send Questionable's troubleshooting zip when a quest errors. The zip is kept in R2 under a 6-character code for 30 days; D1 keeps the code, the same salted character hash, quest, problem kind, Questionable version, size and time.
+Players who also opt in to zip uploads send Questionable's troubleshooting zip when a quest errors. The zip is kept in R2 under a 6-character code for 30 days; D1 keeps the code, the same salted character hash, quest, problem kind, Questionable version, size and time. From clients that put a `report.json` in the zip, D1 also keeps the sequence, step, path fingerprint, step type, territory, failed task and error text, and the error with its numbers and positions taken out (`error_group`), so zips that failed the same way can be listed together.
 
 History records keep their own IDs. Resolving an old report therefore cannot accidentally resolve a later report from the same character. Admin verification records the admin, time and viewed report cutoff for one exact path fingerprint; it does not add successful player reports.
 
@@ -63,7 +63,8 @@ PowerShell for a random salt: `$b = [byte[]]::new(32); [Security.Cryptography.Ra
 | `POST /v2/admin/resolve` | admins | `{ quest, id }`; resolves that report ID only, preserving history. |
 | `POST /v2/admin/verify` | admins | `{ quest, path, snapshot }`; records verification and atomically resolves that path's problems through the viewed snapshot. Newer reports stay open. |
 | `POST /v2/logs?character=&quest=&kind=&version=` | players | Body: the zip (must contain `report.txt`, at most 10 MB); `quest`, `kind` and `version` are optional; a `version` below 16.0.0.0 is refused with 400. Returns `{ code }`. 1 per minute per IP. |
-| `GET /v2/admin/logs` | admins, viewers | `{ zips, next, total }` (total = every zip the filters match): newest 100; `?quest=<quest>`, `?kind=path\|mtr\|death\|step\|other\|none` (none = no problem sent), `?from=<version>` for this QST version or newer (e.g. `16.0.0.4`), `?before=<next>` for the next page; `?code=<code>` for one zip. |
+| `GET /v2/admin/logs` | admins, viewers | `{ zips, next, total }` (total = every zip the filters match): newest 100; `?quest=<quest>`, `?kind=path\|mtr\|death\|step\|other\|none` (none = no problem sent), `?from=<version>` for this QST version or newer (e.g. `16.0.0.4`), `?group=<error_group>` for one error group, `?before=<next>` for the next page; `?code=<code>` for one zip. Each zip also has `sequence`, `step`, `path`, `interaction`, `territory`, `task`, `error` and `error_group`, null for zips without a `report.json`. |
+| `GET /v2/admin/logs/groups` | admins, viewers | `{ groups }`: up to 100 error groups, most zips first, each `{ group, zips, quests, players, kinds, first, latest, example }`; `players` counts distinct characters. Takes the same `quest`, `kind` and `from` filters. The status page shows them with "Group by error". |
 | `GET /v2/admin/logs/<code>` | admins, viewers | The zip as a download. |
 | `DELETE /v2/admin/logs/<code>` | admins | Deletes the zip and its row; 404 if it's already gone. |
 
@@ -78,6 +79,8 @@ The client gives recent unresolved problems priority over verification, then use
 Status aggregation reads each character/path's latest meaningful pointer, not the full 180-day event history. Ordinary reads share the 10-minute cache; a new successful run does not force every client to rebuild it. Fresh reads are not cached and do not overwrite shared snapshots, so a delayed cache rebuild cannot replace the acting admin's response. Mutations also invalidate the current location's status cache; other locations age out normally.
 
 ## Upgrade an existing deployment
+
+For error groups: apply `0004_zip_summary.sql`, then deploy. It only adds nullable columns, so the old Worker keeps working until the new one is deployed, and zips uploaded before stay without an error.
 
 For zip uploads: create the R2 bucket (above), then apply `0003_report_zips.sql` and deploy. Older Workers ignore the new table and column.
 

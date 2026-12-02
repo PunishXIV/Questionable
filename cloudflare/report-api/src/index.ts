@@ -1,5 +1,5 @@
 import { DASHBOARD } from "./dashboard";
-import { deleteZip, downloadZip, listZips, postZip, pruneZips } from "./logs";
+import { deleteZip, downloadZip, listGroups, listZips, postZip, pruneZips } from "./logs";
 import { validateReport } from "./validate";
 import { getCachedStatus, getReportPage, resetStatusCache, resolveReport, verifyPath } from "./status";
 
@@ -220,6 +220,10 @@ export default {
         }
         if (url.pathname === "/v2/admin/logs" && request.method === "GET") {
           return await listZips(env, url.searchParams);
+        }
+        // Before the download route: "groups" would otherwise be read as a zip code.
+        if (url.pathname === "/v2/admin/logs/groups" && request.method === "GET") {
+          return await listGroups(env, url.searchParams);
         }
         if (url.pathname.startsWith("/v2/admin/logs/") && request.method === "GET") {
           return await downloadZip(env, url.pathname.slice("/v2/admin/logs/".length).toUpperCase());
