@@ -25,6 +25,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuestPaths.JsonValidator", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Questionable.Tests", "Questionable.Tests\Questionable.Tests.csproj", "{CFB271AE-8557-6098-8158-9687CC3566C8}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PunishLib", "PunishLib\PunishLib\PunishLib.csproj", "{89E6EF8A-F144-4874-AD0C-484327B3D658}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -63,6 +65,10 @@ Global
 		{CFB271AE-8557-6098-8158-9687CC3566C8}.Debug|x64.Build.0 = Debug|x64
 		{CFB271AE-8557-6098-8158-9687CC3566C8}.Release|x64.ActiveCfg = Release|x64
 		{CFB271AE-8557-6098-8158-9687CC3566C8}.Release|x64.Build.0 = Release|x64
+		{89E6EF8A-F144-4874-AD0C-484327B3D658}.Debug|x64.ActiveCfg = Debug|x64
+		{89E6EF8A-F144-4874-AD0C-484327B3D658}.Debug|x64.Build.0 = Debug|x64
+		{89E6EF8A-F144-4874-AD0C-484327B3D658}.Release|x64.ActiveCfg = Release|x64
+		{89E6EF8A-F144-4874-AD0C-484327B3D658}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
