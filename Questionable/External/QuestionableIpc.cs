@@ -28,6 +28,7 @@ internal sealed class QuestionableIpc : IDisposable
     private const string IpcGetStopReason = "Questionable.GetStopReason";
     private const string IpcStartEventQuests = "Questionable.StartEventQuests";
     private const string IpcGetStopKind = "Questionable.GetStopKind";
+    private const string IpcGetSetAsideQuests = "Questionable.GetSetAsideQuests";
     private const string IpcIsWaitingOnPlayer = "Questionable.IsWaitingOnPlayer";
     private const string IpcHasQuestPath = "Questionable.HasQuestPath";
     private const string IpcSkipStep = "Questionable.SkipStep";
@@ -59,6 +60,7 @@ internal sealed class QuestionableIpc : IDisposable
     private readonly ICallGateProvider<string, bool> _setSessionProfile;
     private readonly ICallGateProvider<bool> _clearSessionProfile;
     private readonly ICallGateProvider<string> _getStopKind;
+    private readonly ICallGateProvider<List<string>> _getSetAsideQuests;
     private readonly ICallGateProvider<bool> _isWaitingOnPlayer;
     private readonly ICallGateProvider<string, bool> _hasQuestPath;
     private readonly ICallGateProvider<bool> _skipStep;
@@ -203,6 +205,9 @@ internal sealed class QuestionableIpc : IDisposable
 
         _getStopKind = pluginInterface.GetIpcProvider<string>(IpcGetStopKind);
         _getStopKind.RegisterFunc(() => questController.StopKind);
+
+        _getSetAsideQuests = pluginInterface.GetIpcProvider<List<string>>(IpcGetSetAsideQuests);
+        _getSetAsideQuests.RegisterFunc(() => [.. SetAsideQuests.All.Keys.Select(x => x.ToString())]);
 
         _isWaitingOnPlayer = pluginInterface.GetIpcProvider<bool>(IpcIsWaitingOnPlayer);
         _isWaitingOnPlayer.RegisterFunc(() => questController.IsWaitingOnPlayer);
@@ -370,6 +375,7 @@ internal sealed class QuestionableIpc : IDisposable
         _getStopReason.UnregisterFunc();
         _startEventQuests.UnregisterFunc();
         _getStopKind.UnregisterFunc();
+        _getSetAsideQuests.UnregisterFunc();
         _isWaitingOnPlayer.UnregisterFunc();
         _hasQuestPath.UnregisterFunc();
         _skipStep.UnregisterFunc();
