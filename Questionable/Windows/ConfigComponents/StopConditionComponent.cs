@@ -122,6 +122,15 @@ internal sealed class StopConditionComponent : ConfigComponent
 
         ImGuiComponents.HelpMarker(_L("Questionable only does your Priority Quests, then stops instead of going on with the story or other quests."));
 
+        bool beforeRankUpQuests = Configuration.Stop.BeforeRankUpQuests;
+        if (ImGui.Checkbox(_L("Stop Do dailies before unlock and rank-up quests"), ref beforeRankUpQuests))
+        {
+            Configuration.Stop.BeforeRankUpQuests = beforeRankUpQuests;
+            Save();
+        }
+
+        ImGuiComponents.HelpMarker(_L("Do dailies stops when a society's unlock or rank-up quest is next, so you can play it yourself. Start dailies again afterwards and it carries on."));
+
         ImGui.Spacing();
 
         DrawQuestStopSection(

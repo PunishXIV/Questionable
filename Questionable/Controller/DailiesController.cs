@@ -126,6 +126,7 @@ internal sealed class DailiesController(
 
             int added = entries.Count;
             string? lockedReason = null;
+            bool byHand = configuration.Stop is { Enabled: true, BeforeRankUpQuests: true };
             EAlliedSocietyRank? newRank = locked ? null : societyQuests.NewRankToday(society);
             foreach (QuestInfo info in quests)
             {
@@ -168,6 +169,8 @@ internal sealed class DailiesController(
 
                 if (manualBattle)
                     blocked = _LF("Do dailies stopped: the rank-up quest {0} has a quest battle that cannot run automatically. Complete it manually, then start dailies again.", info.Name);
+                if (blocked == null && StopsBeforeStory(byHand, info.IsRepeatable, accepted || (ready && hasJob)))
+                    blocked = _LF("Do dailies stopped before {0}: unlock and rank-up quests are set to be played by hand on the Stopping page. Play it yourself, then start dailies again.", info.Name);
                 entries.Add(new(id, society, info.IsRepeatable, accepted, ready && hasJob, info.AlliedSocietyRank,
                     sequence, target?.TerritoryId ?? 0, target?.Position, craftReady, blocked,
                     current?.Quest.Id == id && accepted && quest != null && questFunctions.KeepDaily(quest, sequence),
@@ -243,6 +246,8 @@ internal sealed class DailiesController(
         logger.LogInformation("Dailies {Status}: {Dailies} dailies, {Stories} rank-ups, {Skipped} skipped, {Blocked} not accepted",
             status, plan.FinishedDailies, plan.FinishedStories, plan.Skipped.Count, plan.Blocked.Count);
     }
+
+    internal static bool StopsBeforeStory(bool byHand, bool daily, bool next) => byHand && !daily && next;
 
     // A Realm Reborn societies offer three dailies per rank; without a cap one of them takes all 12 allowances.
     internal const int ArrDailies = 3;

@@ -177,6 +177,27 @@ public sealed class DailiesSafetyTests
     public void SnipeDaily_NeedsAutoSnipe(bool autoSnipe, bool needsPlayer) =>
         Assert.Equal(needsPlayer, QuestFunctions.NeedsPlayer(Load(2991, EAlliedSociety.Kojin, repeatable: true), autoSnipe));
 
+    [Theory]
+    [InlineData(true, false, true, true)]
+    [InlineData(false, false, true, false)]
+    [InlineData(true, true, true, false)]
+    [InlineData(true, false, false, false)]
+    public void ByHandSetting_StopsBeforeStory(bool byHand, bool daily, bool next, bool expected) =>
+        Assert.Equal(expected, DailiesController.StopsBeforeStory(byHand, daily, next));
+
+    [Fact]
+    public void BlockedStory_EndsTheRun()
+    {
+        var plan = new DailiesPlan([EAlliedSociety.VanuVanu]);
+        var story = new DailiesPlan.Entry(new(2165), EAlliedSociety.VanuVanu, false, false, true,
+            EAlliedSocietyRank.Neutral, 0, 401, Vector3.Zero, BlockReason: "play it yourself");
+        var daily = new DailiesPlan.Entry(new(2173), EAlliedSociety.VanuVanu, true, false, true,
+            EAlliedSocietyRank.Neutral, 0, 401, Vector3.Zero);
+
+        Assert.Null(plan.Choose([story, daily], 12, 401, Vector3.Zero));
+        Assert.Equal("play it yourself", plan.StopReason);
+    }
+
     [Fact]
     public void ManualStory_NotSkipped() =>
         Assert.False(QuestFunctions.NeedsPlayer(Load(2974, EAlliedSociety.Kojin), autoSnipe: false));

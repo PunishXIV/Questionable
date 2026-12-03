@@ -4705,6 +4705,11 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/DailiesController.cs -->
+    <Key>Do dailies stopped before {0}: unlock and rank-up quests are set to be played by hand on the Stopping page. Play it yourself, then start dailies again.</Key>
+    <Value lang="en">Do dailies stopped before {0}: unlock and rank-up quests are set to be played by hand on the Stopping page. Play it yourself, then start dailies again.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/DailiesController.cs -->
     <Key>Do dailies {0}: {1} dailies and {2} unlock or rank-up quests completed; {3} left unfinished; {4} not accepted.</Key>
     <Value lang="en">Do dailies {0}: {1} dailies and {2} unlock or rank-up quests completed; {3} left unfinished; {4} not accepted.</Value>
     <Value lang="ja-jp">デイリー{0}：デイリー{1}件、解放・ランクアップクエスト{2}件完了、未完了{3}件、未受注{4}件。</Value>
@@ -7134,6 +7139,16 @@
     <Value lang="ja-jp">優先クエストが空になったら停止</Value>
     <Value lang="zh-cn">优先任务列表为空时停止</Value>
     <Value lang="zh-tw">優先任務清單為空時停止</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/StopConditionComponent.cs -->
+    <Key>Stop Do dailies before unlock and rank-up quests</Key>
+    <Value lang="en">Stop Do dailies before unlock and rank-up quests</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/StopConditionComponent.cs -->
+    <Key>Do dailies stops when a society's unlock or rank-up quest is next, so you can play it yourself. Start dailies again afterwards and it carries on.</Key>
+    <Value lang="en">Do dailies stops when a society's unlock or rank-up quest is next, so you can play it yourself. Start dailies again afterwards and it carries on.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/StopConditionComponent.cs -->
