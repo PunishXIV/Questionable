@@ -90,6 +90,13 @@ public sealed class TravelTests
         Assert.Equal(expected, Travel.Executor.FightBrokeRoute(faulted, inCombat));
 
     [Theory]
+    [InlineData(true, false, true)]
+    [InlineData(true, true, false)]
+    [InlineData(false, false, false)]
+    public void InDuty_WaitsBeforeLeavingZone(bool inDuty, bool inStepZone, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.WaitsInDuty(inDuty, inStepZone));
+
+    [Theory]
     [InlineData(60f, true, 9.5f, true)]
     [InlineData(60f, true, 80f, false)]
     [InlineData(60f, false, 9.5f, false)]

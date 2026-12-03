@@ -205,7 +205,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
         catch (Exception e)
         {
             MarkFailed(session, e);
-            throw e is NeedsPlayerException && !session.ProviderLost
+            throw e is NeedsPlayerException || session.ProviderLost
                 ? new NeedsPlayerException(session.Reason!, e)
                 : new TaskException(session.Reason!, e);
         }
@@ -236,7 +236,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
         if (_session is not { } session)
             throw new TaskException("Questionable's BossMod preset is no longer active.");
         if (session.Stopping)
-            throw session.ControlLost && !session.ProviderLost
+            throw session.ControlLost || session.ProviderLost
                 ? new NeedsPlayerException(session.Reason!)
                 : new TaskException(session.Reason!);
         try
@@ -277,7 +277,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
         {
             MarkFailed(session, e);
             // Another plugin's preset is the player's setup, not a bug worth an error zip.
-            throw e is NeedsPlayerException && !session.ProviderLost
+            throw e is NeedsPlayerException || session.ProviderLost
                 ? new NeedsPlayerException(session.Reason!, e)
                 : new TaskException(session.Reason!, e);
         }
@@ -416,7 +416,8 @@ internal sealed class BossModIpc : Ipc, IDisposable
         if (session.ProviderLost || !ProviderAvailable())
         {
             session.ProviderLost = true;
-            throw new TaskException(ProviderLostReason);
+            // Boss Mod was unloaded or updated mid-fight; that is the player's setup, not an error worth a zip.
+            throw new NeedsPlayerException(ProviderLostReason);
         }
     }
 

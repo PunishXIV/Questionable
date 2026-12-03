@@ -127,6 +127,8 @@ internal static class Travel
             Task.Position is { } spot && objectTable[0] is { } player &&
             IsHeldBack(Task.StopWithin, _zone == Task.TerritoryId, Vector3.Distance(player.Position, spot));
 
+        internal static bool WaitsInDuty(bool inDuty, bool inStepZone) => inDuty && !inStepZone;
+
         internal static bool IsHeldBack(float stopWithin, bool inStepZone, float gap) =>
             stopWithin > 0 && inStepZone && gap <= stopWithin;
 
@@ -154,6 +156,9 @@ internal static class Travel
         {
             if (DateTime.Now < _readyAfter || !navmesh.IsReady() ||
                 WaitsForOldRoute(mappingTheRealm.GetPathing() == true, DateTime.Now - _readyAfter))
+                return;
+            // There is no route out of a duty, and a quest often moves on before the player is out of it (261, 1640).
+            if (WaitsInDuty(condition[ConditionFlag.BoundByDuty], clientState.TerritoryType == Task.TerritoryId))
                 return;
 
             _waiting = false;

@@ -67,8 +67,8 @@ internal static class Fish
                 return false;
             if (Task.GatheredItem is not { } item)
                 throw new NeedsPlayerException("This fishing step has no fish for Feesh to catch. Fish manually, then restart Questionable.");
-            if (UnsupportedReason() is { } reason)
-                throw new TaskException(reason);
+            if (!_feeshIpc.IsAvailable())
+                throw NeedsPlayerException.PluginMissing("Feesh (WahTools)", "fishing");
 
             int missing = item.ItemCount - CountEligibleInInventory(item);
             FeeshStartResult result = _feeshIpc.StartCatch(item.ItemId, Math.Max(1, missing), item.Collectability, out string message);
@@ -84,13 +84,6 @@ internal static class Fish
                 });
             _logger.LogInformation("Started Feesh catch job {Id} for quest {QuestId}", _operationId, Task.Quest.Id);
             return true;
-        }
-
-        private string? UnsupportedReason()
-        {
-            if (!_feeshIpc.IsAvailable())
-                return "Fishing needs Feesh from WahTools. Install it or fish manually, then restart Questionable.";
-            return null;
         }
 
         public override ETaskResult Update()
