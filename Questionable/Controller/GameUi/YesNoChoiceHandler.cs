@@ -162,6 +162,9 @@ internal sealed class YesNoChoiceHandler : IDisposable
         QuestController.QuestProgress? nextQuest = _questController.NextQuest;
         if (nextQuest != null && CheckQuestYesNo(addonSelectYesno, nextQuest, actualPrompt, checkAllSteps))
             return;
+
+        if (!checkAllSteps)
+            _logger.LogInformation("No answer for the yes/no prompt: {Prompt}", actualPrompt);
     }
 
     private unsafe bool CheckQuestYesNo(AddonSelectYesno* addonSelectYesno, QuestController.QuestProgress currentQuest,

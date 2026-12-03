@@ -6,9 +6,10 @@ namespace Questionable.Controller.Steps;
 
 internal static class QuestCleanUp
 {
-    internal static bool UsesSocietyMount(Quest quest) =>
-        quest.AllSteps().Any(x => (x.Step.Action is { } action && action.RequiresMount()) ||
-            (x.Step.InteractionType == EInteractionType.Combat && x.Step.KillEnemyDataIds.Contains(8593)));
+    internal static bool UsesSocietyMount(Quest quest, int from = 0) =>
+        quest.AllSteps().Any(x => x.Sequence.Sequence >= from &&
+            ((x.Step.Action is { } action && action.RequiresMount()) ||
+             (x.Step.InteractionType == EInteractionType.Combat && x.Step.KillEnemyDataIds.Contains(8593))));
 
     internal static QuestStep? Issuer(Quest quest, QuestSequence sequence, IEnumerable<uint> issuers) =>
         quest.AllSequences()

@@ -372,7 +372,8 @@ internal sealed class QuestFunctions
 
         return quest.AllSteps().Any(x => x.Sequence.Sequence > 0 && x.Sequence.Sequence < sequence &&
                    x.Step.DataId is { } dataId && mount.IssuerDataIds.Contains(dataId)) &&
-               Controller.Steps.QuestCleanUp.UsesSocietyMount(quest);
+               // Once only the hand-in is left the mount is no longer needed; holding on hands dailies in one at a time.
+               Controller.Steps.QuestCleanUp.UsesSocietyMount(quest, sequence);
     }
 
     public bool CanQueueSociety(ElementId questId) =>

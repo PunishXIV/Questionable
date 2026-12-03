@@ -57,7 +57,8 @@ public static class DataManagerExtensions
                 return Regex.Escape(payload.ToString());
 
             return "(.*)";
-        })), RegexOptions.CultureInvariant, matchTimeout: TimeSpan.FromMilliseconds(1000));
+            // Singleline: a list the game fills in (over-cap rewards, Addon 4609) arrives with real line breaks.
+        })), RegexOptions.CultureInvariant | RegexOptions.Singleline, matchTimeout: TimeSpan.FromMilliseconds(1000));
     }
 
     public static string WithMacrosReplaced(this ReadOnlySeString text)

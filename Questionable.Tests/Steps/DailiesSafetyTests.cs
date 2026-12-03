@@ -63,9 +63,22 @@ public sealed class DailiesSafetyTests
         Assert.Equal(mounted.Id, plan.Choose(entries, 0, 401, position, mounted.Id)!.Id);
     }
 
+    [Fact]
+    public void Sanuwa_FinishedDailyWaitsForOthers()
+    {
+        Quest mounted = Load(2173, EAlliedSociety.VanuVanu);
+        Quest nearby = Load(2185, EAlliedSociety.VanuVanu);
+        _state.Accepted.UnionWith([2173, 2185]);
+        _state.CurrentMountId = 66;
+        var plan = new DailiesPlan([EAlliedSociety.VanuVanu]);
+
+        Assert.False(_functions.KeepDaily(mounted, 255));
+        Assert.Equal(nearby.Id, plan.Choose([Entry(mounted, 255), Entry(nearby, 1)], 0, 401,
+            Vector3.Zero, mounted.Id)!.Id);
+    }
+
     [Theory]
     [InlineData(2)]
-    [InlineData(255)]
     public void Sanuwa_KeepsQuestBeforeRankUp(byte sequence)
     {
         Quest mounted = Load(2173, EAlliedSociety.VanuVanu);
