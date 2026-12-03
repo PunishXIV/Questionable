@@ -811,7 +811,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
                 ElementId questId = StartedQuest.Quest.Id;
                 _stopPolicy.ReportStopAfterQuest(StartedQuest.Quest);
                 StartedQuest = null;
-                StopFinished($"Stop after quest [{questId}]");
+                StopArmed($"Stop after quest [{questId}]");
                 return true;
             }
         }
@@ -1182,7 +1182,10 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
             _stopPolicy.ReportAcceptStop(quest, configStop);
 
         StartedQuest = null;
-        StopFinished(configStop ? $"Accept stopping point [{questId}] reached" : $"Stop after accept [{questId}]");
+        if (configStop)
+            StopFinished($"Accept stopping point [{questId}] reached");
+        else
+            StopArmed($"Stop after accept [{questId}]");
     }
 
     public override void Stop(string label) => Stop(label, clearQuest: true);
@@ -1190,6 +1193,13 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
     public void StopFromUi(string label) => Stop(label, clearQuest: true, policyReason: QuestStopPolicy.UiStopReason);
 
     internal void StopFinished(string label) => Stop(label, clearQuest: true, finished: true);
+
+    // The quest window's one-shot stops are the player's own; with the list option they end the whole character list.
+    private void StopArmed(string label)
+    {
+        _stopPolicy.EndsList = _configuration.Characters.StopButtonsEndList;
+        StopFinished(label);
+    }
 
     internal (ElementId Id, string Name)? ReachedStopQuest() =>
         _selection.ReachedStopQuest(SelectionState) is { } id
@@ -1416,7 +1426,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         if (AttuneStopDue)
         {
             _movementController.Stop();
-            StopFinished("Stop after attune");
+            StopArmed("Stop after attune");
             return;
         }
 
@@ -1434,7 +1444,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
             {
                 _stopPolicy.ReportStopBeforeTeleport(teleport);
                 _movementController.Stop();
-                StopFinished("Stop before teleport");
+                StopArmed("Stop before teleport");
                 return;
             }
         }

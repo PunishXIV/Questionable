@@ -9663,6 +9663,16 @@ Right click: Copy without .json</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
+    <Key>Quest window stop buttons end the whole list</Key>
+    <Value lang="en">Quest window stop buttons end the whole list</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
+    <Key>Only while questing through the character list. A stop you arm in the quest window (after this quest, after the next accept, before the next zone trip, after attuning) normally ends just this character and the list moves on. With this on, the list ends there.</Key>
+    <Value lang="en">Only while questing through the character list. A stop you arm in the quest window (after this quest, after the next accept, before the next zone trip, after attuning) normally ends just this character and the list moves on. With this on, the list ends there.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
     <Key>Only while questing through the character list. For duties such as Thornmarch: each character stops there and the list moves on to the next, so you can run them together later. Applies even if the duty could be run unsynced.</Key>
     <Value lang="en">Only while questing through the character list. For duties such as Thornmarch: each character stops there and the list moves on to the next, so you can run them together later. Applies even if the duty could be run unsynced.</Value>
   </Entry>

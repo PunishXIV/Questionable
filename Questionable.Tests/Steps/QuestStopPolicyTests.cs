@@ -121,6 +121,26 @@ public sealed class QuestStopPolicyTests
     }
 
     [Theory]
+    [InlineData(false, true)]
+    [InlineData(true, false)]
+    public void ArmedStop_CanEndTheList(bool endsList, bool expectedAsk)
+    {
+        bool? asked = null;
+        var policy = new QuestStopPolicy(Config(), _ => { }, _ => { }, _ => { },
+            Substitute.For<IChatGui>(), NullLogger<QuestStopPolicy>.Instance)
+        {
+            IsListRun = true,
+            EndsList = endsList,
+            StopHandler = canContinue => (asked = canContinue).Value,
+        };
+
+        policy.Apply("Stop after quest [1]", true, finished: true);
+
+        Assert.Equal(expectedAsk, asked);
+        Assert.False(policy.EndsList);
+    }
+
+    [Theory]
     [InlineData("Skip", true, true, true, "notify,/after-stop")]
     [InlineData("Skip", true, true, false, "notify,/after-stop,/logout")]
     [InlineData("Skip", false, false, true, "notify")]

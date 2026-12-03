@@ -435,6 +435,7 @@ internal sealed class Configuration : IPluginConfiguration
         public List<ulong> EnabledIds { get; set; } = [];
         public Dictionary<ulong, uint> EmptyMailCount { get; set; } = [];
         public bool StopAtGroupDuties { get; set; }
+        public bool StopButtonsEndList { get; set; }
         public bool ApplyShare { get; set; }
         public string ShareCode { get; set; } = string.Empty;
         public uint ShareCategories { get; set; }

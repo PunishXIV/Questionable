@@ -73,9 +73,13 @@ internal sealed class QuestStopPolicy
 
     internal bool IsListRun { get; set; }
 
+    internal bool EndsList { get; set; }
+
     public void Apply(string label, bool wasAutomatic, bool finished = false, EEndAction? endAction = null,
         bool idle = false, bool requested = false)
     {
+        bool endsList = EndsList;
+        EndsList = false;
         if (!wasAutomatic)
             return;
 
@@ -104,7 +108,7 @@ internal sealed class QuestStopPolicy
             return;
         }
 
-        bool nextCharacter = StopHandler?.Invoke(true) == true;
+        bool nextCharacter = StopHandler?.Invoke(!endsList) == true;
         EEndAction action = endAction ?? stop.EndAction;
         string? final = nextCharacter ? null : GetCommand(action);
         string? travel = GetCommand(stop.Destination);

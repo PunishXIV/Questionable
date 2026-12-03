@@ -171,6 +171,14 @@ internal sealed class ProfilesConfigComponent
         }
 
         ImGuiComponents.HelpMarker(_L("Only while questing through the character list. For duties such as Thornmarch: each character stops there and the list moves on to the next, so you can run them together later. Applies even if the duty could be run unsynced."));
+        bool stopButtonsEndList = Configuration.Characters.StopButtonsEndList;
+        if (ImGui.Checkbox(_L("Quest window stop buttons end the whole list"), ref stopButtonsEndList))
+        {
+            Configuration.Characters.StopButtonsEndList = stopButtonsEndList;
+            Save();
+        }
+
+        ImGuiComponents.HelpMarker(_L("Only while questing through the character list. A stop you arm in the quest window (after this quest, after the next accept, before the next zone trip, after attuning) normally ends just this character and the list moves on. With this on, the list ends there."));
         DrawRun();
         DrawTable([.. _characters.Select(x => (x.ContentId.ToString(CultureInfo.InvariantCulture), $"{x.Name}@{x.World}"))],
             canTick: true);
