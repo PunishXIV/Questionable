@@ -28,7 +28,7 @@ public sealed class MailTests
         configuration.Profiles["a"] = new() { ["General"] = new JObject { ["ClaimMail"] = false } };
         configuration.Profiles["b"] = new()
         {
-            ["General"] = new JObject { ["ClaimMail"] = false, ["UseEscToCancelQuesting"] = false },
+            ["General"] = new JObject { ["ClaimMail"] = false, ["SummonChocobo"] = false },
         };
 
         configuration.TurnOnClaimMail();
@@ -36,6 +36,6 @@ public sealed class MailTests
         Assert.True(configuration.BaseGeneral.ClaimMail);
         Assert.False(configuration.Profiles["a"].ContainsKey("General"));
         Assert.False(configuration.Profiles["b"]["General"].ContainsKey("ClaimMail"));
-        Assert.True(configuration.Profiles["b"]["General"].ContainsKey("UseEscToCancelQuesting"));
+        Assert.True(configuration.Profiles["b"]["General"].ContainsKey("SummonChocobo"));
     }
 }

@@ -28,21 +28,6 @@ internal sealed class QuestRecoveryController(
             return true;
         }
 
-        if (host.HasQueuedTasks || IsRecovering)
-        {
-            if (host.EscapeRequested)
-            {
-                Stop(host, "ESC pressed", all: true);
-                return true;
-            }
-
-            if (host.PlayerMoved)
-            {
-                Stop(host, "Player moved", all: true);
-                return true;
-            }
-        }
-
         if (host.IsUnconscious)
         {
             if (host.ProviderHandlesDeath)

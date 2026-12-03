@@ -19,7 +19,6 @@ public sealed class QuestionablePlugin(
     IChatGui chatGui,
     ICommandManager commandManager,
     IAddonLifecycle addonLifecycle,
-    IKeyState keyState,
     IContextMenu contextMenu,
     IToastGui toastGui,
     IGameInteropProvider gameInteropProvider,
@@ -176,7 +175,6 @@ public sealed class QuestionablePlugin(
         serviceCollection.AddSingleton(chatGui);
         serviceCollection.AddSingleton(commandManager);
         serviceCollection.AddSingleton(addonLifecycle);
-        serviceCollection.AddSingleton(keyState);
         serviceCollection.AddSingleton(contextMenu);
         serviceCollection.AddSingleton(toastGui);
         serviceCollection.AddSingleton(gameInteropProvider);

@@ -16,7 +16,7 @@ internal sealed class QuestStopPolicy
     internal const string UiStopReason = "UI stop";
     internal const string CommandStopReason = "Stop command";
 
-    public static IReadOnlyList<string> ExcludedStopReasons { get; } = Array.AsReadOnly<string>([UiStopReason, "ESC pressed", "Player moved"]);
+    public static IReadOnlyList<string> ExcludedStopReasons { get; } = Array.AsReadOnly<string>([UiStopReason]);
 
     private readonly Configuration _configuration;
     private readonly Action<string> _notifyOnFailure;

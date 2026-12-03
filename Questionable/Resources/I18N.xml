@@ -1590,15 +1590,6 @@
     <Value lang="ko">모든 인스턴스 임무에서 퀘스트 창 숨김</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
-    <Key>Use ESC to cancel questing/movement</Key>
-    <Value lang="en">Use ESC to cancel questing/movement</Value>
-    <Value lang="ja-jp">ESCキーでクエスト/移動をキャンセル</Value>
-    <Value lang="zh-cn">使用 ESC 取消任务/移动</Value>
-    <Value lang="zh-tw">使用 ESC 取消任務/移動</Value>
-    <Value lang="ko">ESC 키를 사용해 퀘스트 진행 및 이동 취소</Value>
-  </Entry>
-  <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigWindow.cs -->
     <Key>Questing</Key>
     <Value lang="en">Questing</Value>
@@ -6361,14 +6352,6 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
-    <Key>Pressing a movement key while Questionable runs stops it. Typing in chat doesn't count.</Key>
-    <Value lang="en">Pressing a movement key while Questionable runs stops it. Typing in chat doesn't count.</Value>
-    <Value lang="ja-jp">Questionable実行中に移動キーを押すと停止します。チャット入力は対象外です。</Value>
-    <Value lang="zh-cn">Questionable 运行时按移动键将停止。聊天输入不计入。</Value>
-    <Value lang="zh-tw">Questionable 執行時按移動鍵將停止。聊天輸入不計入。</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Quest reward choice</Key>
     <Value lang="en">Quest reward choice</Value>
     <Value lang="ja-jp">クエスト報酬の選択</Value>
@@ -6494,14 +6477,6 @@
     <Value lang="ja-jp">一部の任意クエスト（風脈、新生アライアンスレイド）はコンテンツ攻略が必要です。有効にすると攻略を待たず他のクエストへ進みます。</Value>
     <Value lang="zh-cn">部分可选任务（风脉、新生团队任务）需要完成副本。勾选后，Questionable 会继续其他任务，不等待您完成副本。</Value>
     <Value lang="zh-tw">部分選擇性任務（風脈、新生團隊任務）需要完成副本。勾選後，Questionable 會繼續其他任務，不等待您完成副本。</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
-    <Key>Stop when you move your character</Key>
-    <Value lang="en">Stop when you move your character</Value>
-    <Value lang="ja-jp">キャラクターを動かしたら停止</Value>
-    <Value lang="zh-cn">移动角色时停止</Value>
-    <Value lang="zh-tw">移動角色時停止</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
@@ -10310,11 +10285,6 @@ Right click: Copy without .json</Value>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>TextAdvance still accepts and turns in quests, but you watch cutscenes and click through dialogue yourself.</Key>
     <Value lang="en">TextAdvance still accepts and turns in quests, but you watch cutscenes and click through dialogue yourself.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
-    <Key>Pressing Escape stops Questionable and its movement.</Key>
-    <Value lang="en">Pressing Escape stops Questionable and its movement.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->

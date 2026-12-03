@@ -37,19 +37,6 @@ internal sealed unsafe partial class GameFunctions
         .ToDictionary(x => x.RowId, x => x.AetherCurrentCompFlgSet.RowId)
         .AsReadOnly();
 
-    // Input ids follow the player's keybinds; typing in chat doesn't count.
-    public static bool IsMovementInputHeld()
-    {
-        UIInputData* input = UIInputData.Instance();
-        RaptureAtkModule* atkModule = RaptureAtkModule.Instance();
-        if (input == null || atkModule == null || atkModule->IsTextInputActive())
-            return false;
-
-        return input->IsInputIdDown(InputId.MOVE_FORE) || input->IsInputIdDown(InputId.MOVE_BACK) ||
-               input->IsInputIdDown(InputId.MOVE_LEFT) || input->IsInputIdDown(InputId.MOVE_RIGHT) ||
-               input->IsInputIdDown(InputId.MOVE_STRIFE_L) || input->IsInputIdDown(InputId.MOVE_STRIFE_R);
-    }
-
     public static bool IsFlyingUnlocked(uint territoryId)
     {
         if (Configuration.Instance().Advanced.NeverFly)

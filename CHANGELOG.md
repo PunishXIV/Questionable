@@ -1,2 +1,3 @@
 - Bug fix: Do dailies finishes a society's dailies before handing them in again; dailies done on a society mount (Vanu Vanu, Vath) were handed in one at a time. -Kage
 - Bug fix: 'Keep going when a reward goes over a currency cap' now also answers the prompt that lists the rewards (Allagan tomestones on society dailies); it used to leave that one open. -Kage
+- Change: Removed the 'Use ESC to cancel questing/movement' and 'Stop when you move your character' options; stop a run with the Stop button or `/qst stop`. -Kage

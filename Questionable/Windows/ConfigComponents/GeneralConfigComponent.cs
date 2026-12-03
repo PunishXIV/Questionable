@@ -341,24 +341,6 @@ internal sealed class GeneralConfigComponent : ConfigComponent
                     ImGuiComponents.HelpMarker(_L("TextAdvance still accepts and turns in quests, but you watch cutscenes and click through dialogue yourself."));
                 }
             }
-            bool useEscToCancelQuesting = Configuration.General.UseEscToCancelQuesting;
-            if (ImGui.Checkbox(_L("Use ESC to cancel questing/movement"), ref useEscToCancelQuesting))
-            {
-                Configuration.General.UseEscToCancelQuesting = useEscToCancelQuesting;
-                Save();
-            }
-
-            ImGuiComponents.HelpMarker(_L("Pressing Escape stops Questionable and its movement."));
-
-            bool stopOnPlayerMove = Configuration.General.StopOnPlayerMove;
-            if (ImGui.Checkbox(_L("Stop when you move your character"), ref stopOnPlayerMove))
-            {
-                Configuration.General.StopOnPlayerMove = stopOnPlayerMove;
-                Save();
-            }
-
-            ImGuiComponents.HelpMarker(_L("Pressing a movement key while Questionable runs stops it. Typing in chat doesn't count."));
-
             bool confirmCurrencyOverCap = Configuration.General.ConfirmCurrencyOverCap;
             if (ImGui.Checkbox(_L("Keep going when a reward goes over a currency cap"), ref confirmCurrencyOverCap))
             {

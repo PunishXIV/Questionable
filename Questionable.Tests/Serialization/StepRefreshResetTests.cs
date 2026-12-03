@@ -16,7 +16,7 @@ public sealed class StepRefreshResetTests
         };
         configuration.Profiles["b"] = new()
         {
-            ["General"] = new JObject { ["AutoStepRefreshEnabled"] = true, ["UseEscToCancelQuesting"] = false },
+            ["General"] = new JObject { ["AutoStepRefreshEnabled"] = true, ["SummonChocobo"] = false },
         };
 
         configuration.ResetAutoStepRefresh();
@@ -25,6 +25,6 @@ public sealed class StepRefreshResetTests
         Assert.False(configuration.Profiles["a"].ContainsKey("General"));
         JObject kept = configuration.Profiles["b"]["General"];
         Assert.False(kept.ContainsKey("AutoStepRefreshEnabled"));
-        Assert.True(kept.ContainsKey("UseEscToCancelQuesting"));
+        Assert.True(kept.ContainsKey("SummonChocobo"));
     }
 }

@@ -15,7 +15,6 @@ public sealed class QuestStopPolicyTests
 {
     [Theory]
     [InlineData("UI stop", true, false)]
-    [InlineData("ESC pressed", true, false)]
     [InlineData("Skip", true, true)]
     [InlineData("Task failed to update", true, true)]
     [InlineData("Logged out", true, true)]
@@ -85,7 +84,7 @@ public sealed class QuestStopPolicyTests
 
     [Theory]
     [InlineData("Stop command", true)]
-    [InlineData("Player moved", false)]
+    [InlineData("UI stop", false)]
     public void RequestedStop_SkipsEndActions(string label, bool requested)
     {
         var configuration = Config();

@@ -8,37 +8,11 @@ namespace Questionable.Tests.Steps;
 
 public sealed class QuestDeathRecoveryTests
 {
-    [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public void Escape_StopsBeforeOtherWork(bool unconscious)
-    {
-        var host = new RecoveryHost { HasQueuedTasks = true, IsUnconscious = unconscious, EscapePressed = true };
-
-        Assert.True(host.Recovery.Update(host));
-
-        host.AssertStopped();
-        Assert.Equal(["stop-all:ESC pressed"], host.Effects);
-    }
-
-    [Theory]
-    [InlineData(true, true)]
-    [InlineData(false, false)]
-    public void PlayerMove_StopsOnlyWhileRunning(bool running, bool stops)
-    {
-        var host = new RecoveryHost { HasQueuedTasks = running, PlayerMoved = true };
-
-        Assert.Equal(stops, host.Recovery.Update(host));
-
-        Assert.Equal(stops ? ["stop-all:Player moved"] : [], host.Effects);
-    }
-
     [Fact]
-    public void DisabledEscape_KeepsRecoveryAndGrace()
+    public void Recovery_KeepsGraceAfterRevive()
     {
-        var host = new RecoveryHost { EscapeEnabled = false };
+        var host = new RecoveryHost();
         host.BeginRecovery();
-        host.EscapePressed = true;
 
         Assert.True(host.Recovery.Update(host));
         Assert.True(host.Recovery.IsRecovering);
@@ -49,10 +23,8 @@ public sealed class QuestDeathRecoveryTests
         Assert.Equal(0, host.Retries);
     }
 
-    [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public void DutyRun_HandlesDeathUntilStopped(bool escape)
+    [Fact]
+    public void DutyRun_HandlesDeath()
     {
         var host = new RecoveryHost
         {
@@ -60,22 +32,13 @@ public sealed class QuestDeathRecoveryTests
             IsUnconscious = true,
             ProviderHandlesDeath = true,
             HasExternalOperation = true,
-            EscapePressed = escape,
         };
 
-        Assert.Equal(escape, host.Recovery.Update(host));
+        Assert.False(host.Recovery.Update(host));
 
         Assert.False(host.Recovery.IsRecovering);
-        if (escape)
-        {
-            host.AssertStopped();
-            Assert.Equal(["stop-all:ESC pressed"], host.Effects);
-        }
-        else
-        {
-            Assert.True(host.HasQueuedTasks);
-            Assert.Empty(host.Effects);
-        }
+        Assert.True(host.HasQueuedTasks);
+        Assert.Empty(host.Effects);
     }
 
     [Fact]
@@ -165,10 +128,6 @@ public sealed class QuestDeathRecoveryTests
         public bool IsQuestWindowOpen { get; set; } = true;
         public bool HasQueuedTasks { get; set; }
         public bool IsLoggedIn { get; set; } = true;
-        public bool EscapeEnabled { get; set; } = true;
-        public bool EscapePressed { get; set; }
-        public bool EscapeRequested => EscapeEnabled && EscapePressed;
-        public bool PlayerMoved { get; set; }
         public bool IsUnconscious { get; set; }
         public bool ProviderHandlesDeath { get; set; }
         public bool HasExternalOperation { get; set; }

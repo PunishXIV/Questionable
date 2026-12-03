@@ -1,5 +1,4 @@
-﻿using Dalamud.Game.ClientState.Keys;
-using Dalamud.Game.ClientState.Objects.SubKinds;
+﻿using Dalamud.Game.ClientState.Objects.SubKinds;
 using ECommons.GameFunctions;
 using ECommons.UIHelpers.AddonMasterImplementations;
 using FFXIVClientStructs.FFXIV.Client.Game;
@@ -53,7 +52,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
     private readonly QuestRecoveryController _recovery;
     private readonly QuestBattle.RetryCounter _questBattleRetries;
     private readonly HighlightObject _highlightObject;
-    private readonly IKeyState _keyState;
     private readonly ILogger<QuestController> _logger;
     private readonly MovementController _movementController;
     private readonly IObjectTable _objectTable;
@@ -261,7 +259,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         QuestRegistry questRegistry,
         QuestPriorityManager priorityManager,
         QuestProgressTracker tracker,
-        IKeyState keyState,
         IChatGui chatGui,
         ICondition condition,
         IToastGui toastGui,
@@ -300,7 +297,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         _questRegistry = questRegistry;
         _priorityManager = priorityManager;
         _tracker = tracker;
-        _keyState = keyState;
         _condition = condition;
         _toastGui = toastGui;
         _configuration = configuration;
@@ -1307,9 +1303,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
     bool IQuestRecoveryHost.IsManual => AutomationType == EAutomationType.Manual;
     bool IQuestRecoveryHost.HasQueuedTasks => IsRunning;
     bool IQuestRecoveryHost.IsLoggedIn => _clientState.IsLoggedIn;
-    bool IQuestRecoveryHost.EscapeRequested =>
-        _configuration.General.UseEscToCancelQuesting && _keyState[VirtualKey.ESCAPE];
-    bool IQuestRecoveryHost.PlayerMoved => _configuration.General.StopOnPlayerMove && GameFunctions.IsMovementInputHeld();
     bool IQuestRecoveryHost.IsUnconscious => _condition[ConditionFlag.Unconscious];
     bool IQuestRecoveryHost.ProviderHandlesDeath => _externalOperations.HandlesPlayerDeath(_taskQueue.CurrentTaskExecutor);
     bool IQuestRecoveryHost.IsZoning => _condition[ConditionFlag.BetweenAreas] || _condition[ConditionFlag.BetweenAreas51];
