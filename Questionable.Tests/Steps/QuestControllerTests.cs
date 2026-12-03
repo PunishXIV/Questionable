@@ -1,4 +1,5 @@
 using Questionable.Controller;
+using Questionable.Functions;
 using Xunit;
 
 namespace Questionable.Tests.Steps;
@@ -12,6 +13,13 @@ public sealed class QuestControllerTests
         Assert.Equal("Finished", QuestController.StopKindName(null, finished: true));
         Assert.Equal("", QuestController.StopKindName(null, finished: false));
     }
+
+    [Theory]
+    [InlineData(MainScenarioQuestState.Unavailable, false, true)]
+    [InlineData(MainScenarioQuestState.Unavailable, true, false)]
+    [InlineData(MainScenarioQuestState.Available, false, false)]
+    public void FinishedQuest_NotKeptAsCurrent(MainScenarioQuestState msqState, bool finished, bool expected) =>
+        Assert.Equal(expected, QuestController.KeepsStarted(msqState, finished));
 
     [Fact]
     public void StopCommand_IsPlayerStopped()

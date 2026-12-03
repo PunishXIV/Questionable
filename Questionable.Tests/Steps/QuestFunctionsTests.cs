@@ -113,6 +113,16 @@ public sealed class QuestFunctionsTests
     }
 
     [Fact]
+    public void LockedAetheryte_NeverLocksStory()
+    {
+        _catalog.Add(TestQuestInfo.Create(1, mainScenario: true), QuestTestData.Seq(0, new QuestStep { TerritoryId = 1185 }));
+        _state.Aetherytes[1185] = [EAetheryteLocation.Tuliyollal];
+        _state.LockedAetherytes.Add(EAetheryteLocation.Tuliyollal);
+
+        Assert.Empty(LockReasons(1));
+    }
+
+    [Fact]
     public void LockedAetheryte_WalkInRegionIsFine()
     {
         _catalog.Add(TestQuestInfo.Create(1), QuestTestData.Seq(0, new QuestStep { TerritoryId = 134 }));
@@ -137,6 +147,24 @@ public sealed class QuestFunctionsTests
         _state.LockedAetherytes.Add(EAetheryteLocation.Eulmore);
 
         Assert.Equal(expected, _functions.GetFirstLockedAetheryte(quest, strict));
+    }
+
+    [Theory]
+    [InlineData(false, false, true)]
+    [InlineData(true, false, false)]
+    [InlineData(false, true, false)]
+    public void AcceptedClassQuest_SkippedIfHiddenOrLocked(bool hidden, bool locked, bool expected)
+    {
+        _catalog.Add(TestQuestInfo.Create(1), QuestTestData.Seq(0, new QuestStep { TerritoryId = 820 }));
+        _state.Accepted.Add(1);
+        if (hidden)
+            _state.Hidden.Add(1);
+        _state.TerritoryType = 819;
+        _state.Aetherytes[820] = [EAetheryteLocation.Eulmore];
+        if (locked)
+            _state.LockedAetherytes.Add(EAetheryteLocation.Eulmore);
+
+        Assert.Equal(expected, _functions.CanContinue(new QuestId(1)));
     }
 
     private static Quest Travels(params QuestStep[] steps) =>

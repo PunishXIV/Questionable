@@ -8,4 +8,7 @@
 - Feature: Character list option 'Quest window stop buttons end the whole list', so a stop you arm by hand no longer moves on to the next character. -Kage
 - Feature: New stop condition 'Stop Do dailies before unlock and rank-up quests' (off by default), for playing those quests yourself. -Kage
 - Bug fix: Class and role quests are no longer started, or put ahead of the main story, while their zone isn't unlocked yet (the level 74 role quests that begin in Eulmore). -Kage
+- Bug fix: A class or role quest you hid in the game's journal is no longer picked up again before each main story quest. -Kage
+- Bug fix: Main story quests are no longer shown as "Aetheryte locked" and skipped when the story itself takes you to the new zone (the start of Dawntrail, A New World to Explore). -Kage
+- Bug fix: A quest you already finished no longer stays listed as the current quest ("Not accepted") while the main story is unavailable. -Kage
 - Bug fix: Some Bad News, The Hunter Becomes the Kweh, The Man with Too Many Scars and Battle Scars reach their off-mesh spots again instead of stopping with "No MappingTheRealm route was found". -Kage

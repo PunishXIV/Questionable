@@ -863,7 +863,10 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         {
             if (StartedQuest != null)
             {
-                if (msqState == MainScenarioQuestState.Unavailable)
+                // A finished quest stayed listed as the current one while the story was unavailable (1162 next to a locked 4860).
+                bool finished = !StartedQuest.Quest.Info.IsRepeatable && _questFunctions.IsQuestComplete(StartedQuest.Quest.Id) &&
+                                !_questFunctions.IsQuestAccepted(StartedQuest.Quest.Id);
+                if (KeepsStarted(msqState, finished))
                 {
                     return false;
                 }
@@ -1191,6 +1194,9 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
     public override void Stop(string label) => Stop(label, clearQuest: true);
 
     public void StopFromUi(string label) => Stop(label, clearQuest: true, policyReason: QuestStopPolicy.UiStopReason);
+
+    internal static bool KeepsStarted(MainScenarioQuestState msqState, bool finished) =>
+        msqState == MainScenarioQuestState.Unavailable && !finished;
 
     internal void StopFinished(string label) => Stop(label, clearQuest: true, finished: true);
 

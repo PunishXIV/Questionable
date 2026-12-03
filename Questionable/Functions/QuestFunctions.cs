@@ -543,13 +543,13 @@ internal sealed class QuestFunctions
     private ElementId? GetClassQuestFirst(ElementId msq)
     {
         if (_classQuestFirst is { } kept && kept.Msq == msq &&
-            (IsReachable(kept.Quest) || NextPriorityQuests.Any(x => x.QuestId == kept.Quest && x.IsAvailable)))
+            (CanContinue(kept.Quest) || NextPriorityQuests.Any(x => x.QuestId == kept.Quest && x.IsAvailable)))
             return kept.Quest;
         _classQuestFirst = null;
 
         List<ElementId> classQuests = GetPriorityQuests(onlyClassAndRoleQuests: true);
         QuestStep? msqStart = catalog.TryGetQuest(msq, out Quest? msqData) ? msqData.FindSequence(0)?.FindStep(0) : null;
-        ElementId? pick = classQuests.FirstOrDefault(IsReachable) ?? NextPriorityQuests
+        ElementId? pick = classQuests.FirstOrDefault(CanContinue) ?? NextPriorityQuests
             .Where(x => x.IsAvailable && classQuests.Contains(x.QuestId) && IsFreeClassQuestDetour(x.QuestId, msqStart))
             .Select(x => x.QuestId)
             .FirstOrDefault();
@@ -562,9 +562,10 @@ internal sealed class QuestFunctions
         return pick;
     }
 
-    // An accepted role quest whose zone the story hasn't opened yet would hold up the story itself (3245, Eulmore).
-    private bool IsReachable(ElementId questId) =>
-        IsQuestAccepted(questId) &&
+    // An accepted role quest whose zone the story hasn't opened yet would hold up the story itself (3245, Eulmore);
+    // one the player hid in the game's journal is left alone, like a hidden story quest.
+    internal bool CanContinue(ElementId questId) =>
+        IsQuestAccepted(questId) && state.GetQuestProgress(questId.Value)?.IsHidden != true &&
         !(catalog.TryGetQuest(questId, out Quest? quest) && GetFirstLockedAetheryte(quest, strict: true) != null);
 
     public byte GetQuestSequence(ElementId questId) => state.GetQuestSequence(questId.Value);
@@ -875,7 +876,8 @@ internal sealed class QuestFunctions
         if (!ArePreviousInstancesMet(questInfo))
             lockedReason.Add(_L("Previous duty"));
 
-        if (catalog.TryGetQuest(questId, out Quest? quest) &&
+        // The story carries the player into new zones itself (4860 ends in Tuliyollal before its aetheryte can be attuned).
+        if (!questInfo.IsMainScenarioQuest && catalog.TryGetQuest(questId, out Quest? quest) &&
             GetFirstLockedAetheryte(quest) is EAetheryteLocation firstLockedAetheryte)
             lockedReason.Add(_LF("Aetheryte locked: {0}", firstLockedAetheryte));
 
