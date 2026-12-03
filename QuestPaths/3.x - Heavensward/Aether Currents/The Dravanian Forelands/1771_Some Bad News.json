@@ -12,10 +12,52 @@
       "TerritoryId": 398,
       "Steps": [
         {
+          "Position": [627.76666, -26.098835, -408.3923],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [643.6058, -17.959486, -409.5136]
+          },
+          "Comment": "The NPC's ledge isn't connected to the navmesh; straight up the slope",
+          "SkipConditions": {
+            "StepIf": {
+              "Flying": "Unlocked",
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
+            }
+          }
+        },
+        {
+          "Position": [643.6058, -17.959486, -409.5136],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [681.08307, -23.861216, -313.61807]
+          },
+          "Comment": "Straight along the ledge towards the NPC",
+          "SkipConditions": {
+            "StepIf": {
+              "Flying": "Unlocked",
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
+            }
+          }
+        },
+        {
           "DataId": 1011932,
           "Position": [685.96924, -24.382862, -269.06238],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
+        },
+        {
+          "Position": [698.47815, -24.308271, -262.69476],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [725.30743, -43.07919, -208.64124]
+          },
+          "Comment": "Straight down off the ledge",
+          "SkipConditions": {
+            "StepIf": {
+              "Flying": "Unlocked",
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
+            }
+          }
         },
         {
           "DataId": 1011924,

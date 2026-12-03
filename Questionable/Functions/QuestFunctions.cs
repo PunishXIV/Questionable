@@ -529,7 +529,7 @@ internal sealed class QuestFunctions
                     }
                 }
 
-                EAetheryteLocation? firstLockedAetheryte = GetFirstLockedAetheryte(quest);
+                EAetheryteLocation? firstLockedAetheryte = GetFirstLockedAetheryte(quest, strict: true);
                 if (firstLockedAetheryte != null)
                     return new(x, _LF("Aetheryte locked: {0}", firstLockedAetheryte));
 
@@ -543,13 +543,13 @@ internal sealed class QuestFunctions
     private ElementId? GetClassQuestFirst(ElementId msq)
     {
         if (_classQuestFirst is { } kept && kept.Msq == msq &&
-            (IsQuestAccepted(kept.Quest) || NextPriorityQuests.Any(x => x.QuestId == kept.Quest && x.IsAvailable)))
+            (IsReachable(kept.Quest) || NextPriorityQuests.Any(x => x.QuestId == kept.Quest && x.IsAvailable)))
             return kept.Quest;
         _classQuestFirst = null;
 
         List<ElementId> classQuests = GetPriorityQuests(onlyClassAndRoleQuests: true);
         QuestStep? msqStart = catalog.TryGetQuest(msq, out Quest? msqData) ? msqData.FindSequence(0)?.FindStep(0) : null;
-        ElementId? pick = classQuests.FirstOrDefault(IsQuestAccepted) ?? NextPriorityQuests
+        ElementId? pick = classQuests.FirstOrDefault(IsReachable) ?? NextPriorityQuests
             .Where(x => x.IsAvailable && classQuests.Contains(x.QuestId) && IsFreeClassQuestDetour(x.QuestId, msqStart))
             .Select(x => x.QuestId)
             .FirstOrDefault();
@@ -561,6 +561,11 @@ internal sealed class QuestFunctions
 
         return pick;
     }
+
+    // An accepted role quest whose zone the story hasn't opened yet would hold up the story itself (3245, Eulmore).
+    private bool IsReachable(ElementId questId) =>
+        IsQuestAccepted(questId) &&
+        !(catalog.TryGetQuest(questId, out Quest? quest) && GetFirstLockedAetheryte(quest, strict: true) != null);
 
     public byte GetQuestSequence(ElementId questId) => state.GetQuestSequence(questId.Value);
 
@@ -584,11 +589,16 @@ internal sealed class QuestFunctions
 
     private bool IsWalk((uint From, uint To) change) => state.RegionOf(change.From) == state.RegionOf(change.To);
 
+    // Only La Noscea, the Black Shroud and Thanalan connect on foot; later regions are opened zone by zone by the story.
+    private static readonly uint[] OpenRegions = [22, 23, 24];
+
+    private bool IsOpenWalk((uint From, uint To) change) => IsWalk(change) && OpenRegions.Contains(state.RegionOf(change.To));
+
     // A new character's level 1 class quest starts in another part of the city than the opening quests.
     internal bool CanBeDoneWithoutTeleport(Quest quest) =>
         quest.FindSequence(0)?.FindStep(0)?.TerritoryId == state.TerritoryType && ZoneChanges(quest).All(IsWalk);
 
-    internal EAetheryteLocation? GetFirstLockedAetheryte(Quest quest)
+    internal EAetheryteLocation? GetFirstLockedAetheryte(Quest quest, bool strict = false)
     {
         HashSet<EAetheryteLocation> attunedByQuest =
         [
@@ -598,7 +608,7 @@ internal sealed class QuestFunctions
                 .Select(x => x.Aetheryte!.Value)
         ];
 
-        foreach ((uint From, uint To) change in ZoneChanges(quest).Where(x => !IsWalk(x)))
+        foreach ((uint From, uint To) change in ZoneChanges(quest).Where(x => strict ? !IsOpenWalk(x) : !IsWalk(x)))
         {
             IReadOnlyList<EAetheryteLocation> aetherytes = state.AetherytesIn(change.To);
             if (aetherytes.Count > 0 && aetherytes.All(x => !state.IsAetheryteUnlocked(x) && !attunedByQuest.Contains(x)))

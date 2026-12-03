@@ -6,3 +6,5 @@
 - Feature: Other plugins can ask which quests were set aside (`Questionable.GetSetAsideQuests`). -Kage
 - Bug fix: Rroneek Seeker (Shaaloani aether currents) reaches the current on the plateau again instead of stopping with "No MappingTheRealm route was found". -Kage
 - Feature: New stop condition 'Stop Do dailies before unlock and rank-up quests' (off by default), for playing those quests yourself. -Kage
+- Bug fix: Class and role quests are no longer started, or put ahead of the main story, while their zone isn't unlocked yet (the level 74 role quests that begin in Eulmore). -Kage
+- Bug fix: Some Bad News, The Hunter Becomes the Kweh, The Man with Too Many Scars and Battle Scars reach their off-mesh spots again instead of stopping with "No MappingTheRealm route was found". -Kage

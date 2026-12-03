@@ -24,6 +24,16 @@
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         },
         {
+          "Position": [-301.2062, 35.646942, 273.47797],
+          "InteractionType": "WalkTo",
+          "Comment": "The object can't be reached on the navmesh; it is in range from this ledge",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
+            }
+          }
+        },
+        {
           "DataId": 2002060,
           "Position": [-298.2987, 33.89026, 276.53918],
           "InteractionType": "Interact",

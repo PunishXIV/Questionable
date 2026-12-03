@@ -124,6 +124,21 @@ public sealed class QuestFunctionsTests
         Assert.Empty(LockReasons(1));
     }
 
+    [Theory]
+    [InlineData(2950u, false, null)]
+    [InlineData(2950u, true, EAetheryteLocation.Eulmore)]
+    [InlineData(22u, true, null)]
+    public void PriorityQuest_NeedsAetheryteBeyondOldRegions(uint region, bool strict, EAetheryteLocation? expected)
+    {
+        Quest quest = Travels(new QuestStep { TerritoryId = 820 });
+        _state.TerritoryType = 819;
+        _state.Regions[819] = _state.Regions[820] = region;
+        _state.Aetherytes[820] = [EAetheryteLocation.Eulmore];
+        _state.LockedAetherytes.Add(EAetheryteLocation.Eulmore);
+
+        Assert.Equal(expected, _functions.GetFirstLockedAetheryte(quest, strict));
+    }
+
     private static Quest Travels(params QuestStep[] steps) =>
         QuestTestData.CreateQuest(new QuestId(1), QuestTestData.Seq(0, steps));
 
