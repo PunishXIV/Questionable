@@ -31,10 +31,40 @@
           "AetherCurrentId": 2818458
         },
         {
+          "Position": [198.9425, 6.210067, -53.1092],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [183.88635, 11.917236, -59.342346]
+          },
+          "Comment": "The current's plateau isn't connected to the navmesh; run straight up onto it",
+          "SkipConditions": {
+            "StepIf": {
+              "AetherCurrentUnlocked": 2818457
+            }
+          }
+        },
+        {
           "DataId": 2013962,
           "Position": [183.88635, 11.917236, -59.342346],
           "InteractionType": "AttuneAetherCurrent",
           "AetherCurrentId": 2818457
+        },
+        {
+          "Position": [183.88635, 11.917236, -59.342346],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [198.9425, 6.210067, -53.1092]
+          },
+          "Comment": "Back down off the plateau",
+          "SkipConditions": {
+            "StepIf": {
+              "NotNearPosition": {
+                "Position": [183.88635, 11.917236, -59.342346],
+                "TerritoryId": 1190,
+                "MaximumDistance": 10
+              }
+            }
+          }
         },
         {
           "DataId": 1050656,

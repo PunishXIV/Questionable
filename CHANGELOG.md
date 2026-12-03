@@ -4,3 +4,4 @@
 - Change: A fishing step without Feesh installed, and Boss Mod being unloaded during a fight, now stop with a message instead of counting as an error. -Kage
 - Bug fix: When a quest moves on while you are still inside a duty or quest battle, Questionable waits until you are out instead of failing with "No MappingTheRealm route was found". -Kage
 - Feature: Other plugins can ask which quests were set aside (`Questionable.GetSetAsideQuests`). -Kage
+- Bug fix: Rroneek Seeker (Shaaloani aether currents) reaches the current on the plateau again instead of stopping with "No MappingTheRealm route was found". -Kage
