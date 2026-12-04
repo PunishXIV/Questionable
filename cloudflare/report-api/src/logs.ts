@@ -1,3 +1,4 @@
+import type { ZipNotice } from "./discord";
 import { CHARACTER, QUEST } from "./validate";
 
 export const MAX_ZIP_BYTES = 10 * 1024 * 1024;
@@ -205,7 +206,7 @@ export function errorGroup(error: string | null): string | null {
 }
 
 export async function postZip(request: Request, env: Env, url: URL,
-  hashCharacter: (character: string) => Promise<string>): Promise<Response> {
+  hashCharacter: (character: string) => Promise<string>, onStored?: (zip: ZipNotice) => void): Promise<Response> {
   // Errors between quests have no quest.
   const quest = url.searchParams.get("quest");
   const character = url.searchParams.get("character") ?? "";
@@ -252,6 +253,8 @@ export async function postZip(request: Request, env: Env, url: URL,
         await env.DB.prepare("DELETE FROM zips WHERE code = ?").bind(code).run();
         throw error;
       }
+      onStored?.({ code, quest, kind, version, size: bytes.byteLength, sequence: summary.sequence, step: summary.step,
+        territory: summary.territory, task: summary.task, error: summary.error });
       return json({ code });
     }
   }

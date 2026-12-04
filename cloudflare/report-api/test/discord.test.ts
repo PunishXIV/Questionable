@@ -1,0 +1,178 @@
+import { env } from "cloudflare:workers";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  type DailyCounts, notifyZip, postDailySummary, statusGroups, summaryMessage, type ZipNotice, zipMessage,
+} from "../src/discord";
+import { postZip } from "../src/logs";
+import { resetStatusCache, type PathStatus } from "../src/status";
+import { zip } from "./zip";
+
+const DAY = 24 * 60 * 60 * 1000;
+const NOW = 1_000 * DAY;
+const WEBHOOK = "https://discord.test/api/webhooks/1/token";
+const CHARACTER = "c".repeat(64);
+
+const NOTICE: ZipNotice = {
+  code: "ABC234", quest: "1189", kind: "mtr", version: "16.0.0.18", size: 4096,
+  sequence: 2, step: 3, territory: 205, task: "MoveTo", error: "No route was found",
+};
+
+type Sent = { url: string; body: { embeds: { title: string; description?: string; fields: { name: string; value: string }[] }[]; allowed_mentions: unknown } };
+
+// Answers Discord and XIVAPI, and records what went to Discord.
+function mockFetch(): Sent[] {
+  const sent: Sent[] = [];
+  vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+    const url = input instanceof Request ? input.url : String(input);
+    if (url.startsWith("https://v2.xivapi.com/")) {
+      return Response.json({ rows: [{ row_id: 65536 + 1189, fields: { Name: "The Lotus Stand" } }] });
+    }
+    sent.push({ url, body: JSON.parse(String(init?.body)) });
+    return new Response(null, { status: 204 });
+  });
+  return sent;
+}
+
+function withWebhook(): Env {
+  return { ...env, DISCORD_WEBHOOK_URL: WEBHOOK };
+}
+
+beforeEach(async () => {
+  await env.DB.batch([
+    env.DB.prepare("DELETE FROM reports"),
+    env.DB.prepare("DELETE FROM report_events"),
+    env.DB.prepare("DELETE FROM verifications"),
+    env.DB.prepare("DELETE FROM paths"),
+    env.DB.prepare("DELETE FROM zips"),
+  ]);
+  await resetStatusCache();
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+describe("zip messages", () => {
+  it("shows the zip's quest, problem, step and error", () => {
+    const { embeds: [embed], allowed_mentions } = zipMessage(NOTICE, { "1189": "The Lotus Stand" });
+    expect(allowed_mentions).toEqual({ parse: [] });
+    expect(embed.title).toBe("Error zip ABC234");
+    expect(embed.description).toBe("```\nNo route was found\n```");
+    expect(embed.fields).toEqual(expect.arrayContaining([
+      { name: "Quest", value: "The Lotus Stand (1189)", inline: true },
+      { name: "Problem", value: "mtr", inline: true },
+      { name: "Step", value: "sequence 2, step 3", inline: true },
+    ]));
+  });
+
+  it("keeps player text inside its code block and under Discord's limits", () => {
+    const { embeds: [embed] } = zipMessage({ ...NOTICE, error: "```@everyone" + "x".repeat(5000) });
+    const description = embed.description as string;
+    expect(description.length).toBeLessThan(1100);
+    expect(description.match(/```/g)).toHaveLength(2);
+  });
+
+  it("says when a zip came from between quests", () => {
+    const { embeds: [embed] } = zipMessage({ ...NOTICE, quest: null, error: null });
+    expect(embed.description).toBeUndefined();
+    expect(embed.fields).toContainEqual({ name: "Quest", value: "between quests", inline: true });
+  });
+});
+
+describe("zip notices", () => {
+  it("posts a stored zip to the webhook", async () => {
+    const sent = mockFetch();
+    await notifyZip(withWebhook(), NOTICE);
+    expect(sent).toHaveLength(1);
+    expect(sent[0].url).toBe(WEBHOOK);
+    expect(sent[0].body.embeds[0].fields[0].value).toBe("The Lotus Stand (1189)");
+  });
+
+  it("sends nothing without a webhook", async () => {
+    const sent = mockFetch();
+    await notifyZip(env, NOTICE);
+    await postDailySummary(env, NOW);
+    expect(sent).toHaveLength(0);
+  });
+
+  it("survives Discord failing", async () => {
+    vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("down"));
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    await expect(notifyZip(withWebhook(), NOTICE)).resolves.toBeUndefined();
+  });
+
+  it("hands the upload's details to the notice", async () => {
+    const stored: ZipNotice[] = [];
+    const body = zip({
+      "report.txt": "QST v16.0.0.18",
+      "report.json": JSON.stringify({ sequence: 2, step: 3, territory: 205, task: "MoveTo", error: "No route was found" }),
+    });
+    const response = await postZip(
+      new Request("https://reports.test/v2/logs", { method: "POST", body }), env,
+      new URL(`https://reports.test/v2/logs?quest=1189&character=${CHARACTER}&kind=mtr&version=16.0.0.18`),
+      async character => character, zip => stored.push(zip));
+
+    expect(response.status).toBe(200);
+    const { code } = await response.json<{ code: string }>();
+    expect(stored).toEqual([{ ...NOTICE, code, size: body.byteLength }]);
+  });
+});
+
+describe("daily summary", () => {
+  const status = (overrides: Partial<PathStatus>): PathStatus => ({
+    worked: 0, total: 0, recentWorked: 0, recentProblems: 0, lastReportAt: null, lastWorkedAt: null,
+    fifthWorkedAt: null, lastProblemAt: null, lastProblemVersion: null, verifiedAt: null, ...overrides,
+  });
+
+  it("sorts quests like the status page", () => {
+    expect(statusGroups({
+      "1": { a: status({ lastReportAt: NOW, lastProblemAt: NOW }) },
+      "2": { a: status({ lastReportAt: NOW, fifthWorkedAt: NOW }) },
+      "3": { a: status({ lastReportAt: NOW - 40 * DAY, verifiedAt: NOW - 40 * DAY }) },
+      // Only the newest path counts: the old problem was on a path that's since been replaced.
+      "4": { old: status({ lastReportAt: NOW - 2 * DAY, lastProblemAt: NOW - 2 * DAY }), new: status({ lastReportAt: NOW }) },
+    }, NOW)).toEqual({ issues: 1, review: 2, verified: 1 });
+  });
+
+  it("counts the last day's reports and zips", async () => {
+    const sent = mockFetch();
+    const insert = (character: string, worked: number, kind: string | null, at: number) =>
+      env.DB.prepare(`INSERT INTO reports (character, quest_id, path_hash, worked, kind, created_at)
+        VALUES (?, '1189', '1111111111111111', ?, ?, ?)`).bind(character, worked, kind, at);
+    const zipRow = (code: string, group: string, at: number) =>
+      env.DB.prepare("INSERT INTO zips (code, character, quest_id, size, created_at, error_group) VALUES (?, 'x', '1189', 1, ?, ?)")
+        .bind(code, at, group);
+    await env.DB.batch([
+      insert("a", 0, "mtr", NOW - DAY / 2),
+      insert("b", 0, "mtr", NOW - DAY / 2),
+      insert("c", 0, "playerStopped", NOW - DAY / 2),
+      insert("d", 1, null, NOW - DAY / 2),
+      insert("e", 0, "mtr", NOW - 3 * DAY),
+      zipRow("AAAAAA", "No route to T#", NOW - DAY / 2),
+      zipRow("BBBBBB", "No route to T#", NOW - DAY / 2),
+      zipRow("CCCCCC", "Something else", NOW - DAY / 2),
+    ]);
+
+    await postDailySummary(withWebhook(), NOW);
+
+    expect(sent).toHaveLength(1);
+    const fields = Object.fromEntries(sent[0].body.embeds[0].fields.map(f => [f.name, f.value]));
+    expect(fields["Last 24 hours"]).toBe("2 problem reports · 1 worked · 3 error zips");
+    expect(fields["Status page"]).toBe("1 with issues · 0 need verification · 0 verified");
+    expect(fields["Most problems"]).toBe("The Lotus Stand (1189): 2");
+    expect(fields["Repeated errors"]).toBe("2× ```\nNo route to T#\n```");
+  });
+
+  it("skips a day with nothing in it", async () => {
+    const sent = mockFetch();
+    await postDailySummary(withWebhook(), NOW);
+    expect(sent).toHaveLength(0);
+  });
+
+  it("leaves out empty sections", () => {
+    const counts: DailyCounts = {
+      problems: 0, worked: 3, zips: 0, problemQuests: [], errorGroups: [], issues: 0, review: 1, verified: 2,
+    };
+    expect(summaryMessage(counts).embeds[0].fields).toHaveLength(2);
+  });
+});
