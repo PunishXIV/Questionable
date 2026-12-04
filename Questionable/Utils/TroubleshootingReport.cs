@@ -192,7 +192,8 @@ internal static class TroubleshootingReport
     {
         foreach (string privateText in privateTexts)
         {
-            if (privateText.Length > 0)
+            // A one-letter Windows user name would hide that letter everywhere.
+            if (privateText.Length > 2)
                 text = text.Replace(privateText, "(hidden)", StringComparison.OrdinalIgnoreCase);
         }
 

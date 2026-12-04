@@ -122,6 +122,19 @@ public sealed class TroubleshootingReportTests
     }
 
     [Fact]
+    public void ShortUserName_KeepsReportReadable()
+    {
+        string report = TroubleshootingReport.Build(new()
+        {
+            Facts = [@"MappingTheRealm failed, see C:\Users\M\log"],
+            PrivateTexts = [@"C:\Users\M", "M"],
+            NowUtc = Now,
+        });
+
+        Assert.Contains(@"MappingTheRealm failed, see (hidden)\log", report, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void ChangedSettings_HideFreeText()
     {
         Configuration configuration = new();

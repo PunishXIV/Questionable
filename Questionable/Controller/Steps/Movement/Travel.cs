@@ -305,6 +305,8 @@ internal static class Travel
 
         internal static bool IsNoRoute(string message) => message.Contains("No MappingTheRealm route", StringComparison.Ordinal);
 
+        internal static bool IsUnindexed(string message) => message.Contains("no indexed location", StringComparison.Ordinal);
+
         private bool AtTarget(float reach = NearTarget)
         {
             Vector3? target = Task.DataId is { } id && gameFunctions.FindObjectByDataId(id) is { } found
@@ -375,8 +377,9 @@ internal static class Travel
                 return ETaskResult.TaskComplete;
             }
 
-            // Unindexed objects fail by id at once; a retry after moving hides why.
-            if (_route is { IsFaulted: true } byId && !_started && UseId && Task.Position != null && _retries++ < 1)
+            // A retry after moving hides why; a creature without a known location can take seconds to fail (1516).
+            if (_route is { IsFaulted: true } byId && UseId && Task.Position != null &&
+                (!_started || IsUnindexed(byId.Exception!.GetBaseException().Message)) && _retries++ < 1)
             {
                 logger.LogInformation("MappingTheRealm couldn't route to {DataId} ({Reason}), trying the step's position",
                     Task.DataId, byId.Exception!.GetBaseException().Message);

@@ -66,6 +66,12 @@ public sealed class TravelTests
         Assert.Equal(expected, Travel.RedoAfterFight(new QuestStep { InteractionType = type }));
 
     [Theory]
+    [InlineData("MappingTheRealm has no indexed location for base ID 395 in T155 (Coerthas Central Highlands).", true)]
+    [InlineData("vnavmesh stopped following the path at <25.2, 1.0, 0.4>", false)]
+    public void UnindexedTarget_UsesPosition(string message, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.IsUnindexed(message));
+
+    [Theory]
     [InlineData("No MappingTheRealm route was found to T205 (Lotus Stand) <4.899, -1.929, -0.17>.", true)]
     [InlineData("vnavmesh stopped following the path at <25.2, 1.0, 0.4>", false)]
     public void PartialRoute_OnlyWithoutFullRoute(string message, bool expected) =>
