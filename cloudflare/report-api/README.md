@@ -24,8 +24,18 @@ npx wrangler d1 create qst-reports           # copy the database_id into wrangle
 npx wrangler r2 bucket create qst-report-zips
 npm run db:migrate:remote
 npx wrangler secret put CHARACTER_SALT       # any long random string; never change it
+npx wrangler secret put DISCORD_WEBHOOK_URL  # optional, see Discord below
 npm run deploy
 ```
+
+## Discord
+
+With a `DISCORD_WEBHOOK_URL` secret, the Worker posts to that channel:
+
+- each uploaded error zip: its code, quest, problem, QST version, step, territory, task and error, after the upload has answered;
+- a daily summary from the 03:17 UTC cron: the last 24 hours' problem reports, worked reports and zips, the status page's counts, the quests with the most problems and errors seen in more than one zip. Days with no reports and no zips are skipped.
+
+Make the webhook in the channel's settings (Integrations → Webhooks → New Webhook → Copy Webhook URL). Without the secret nothing is sent. A failed post is logged and never fails an upload or the clean-up. No character hashes are sent, and player text can't ping anyone.
 
 ## Admins
 
