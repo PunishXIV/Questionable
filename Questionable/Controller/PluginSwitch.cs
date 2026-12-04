@@ -3,7 +3,6 @@ namespace Questionable.Controller;
 [RegisterSingleton]
 internal sealed class PluginSwitch : IDisposable
 {
-    // Questionable stops and starts itself (AutoRetainer pass, character list); don't flip it back on in between.
     private static readonly TimeSpan GiveBackAfter = TimeSpan.FromSeconds(30);
 
     private readonly QuestController _questController;
@@ -33,7 +32,7 @@ internal sealed class PluginSwitch : IDisposable
             new("WigglyQuest", () => true,
                 () => _L("WigglyQuest is switched off while Questionable runs; it comes back on when Questionable stops."),
                 () => _configuration.WigglyQuestOffIn, x => _configuration.WigglyQuestOffIn = x),
-            // Reborn answers Boss Mod's IPC names too, so Boss Mod's setting reads fail while both are loaded.
+            // Reborn answers Boss Mod's IPC names too.
             new("BossModReborn", () => IsLoaded("BossMod"),
                 () => _L("Boss Mod Reborn is switched off while Questionable runs; it comes back on when Questionable stops."),
                 () => _configuration.BossModRebornOffIn, x => _configuration.BossModRebornOffIn = x),
@@ -73,7 +72,7 @@ internal sealed class PluginSwitch : IDisposable
             SwitchBackOn();
     }
 
-    // A temporary disable lasts until the game closes, so a reload of Questionable in the same game still owes the switch back.
+    // A temporary disable lasts until the game closes, so a reload still owes the switch back.
     private static bool SwitchedOff(Target target) => target.OffIn() == Environment.ProcessId;
 
     private bool IsLoaded(string internalName) =>
@@ -99,7 +98,7 @@ internal sealed class PluginSwitch : IDisposable
         Disabled,
     }
 
-    // Reborn answers Boss Mod's IPC names, so its unload removes Boss Mod's IPC too until Boss Mod loads again.
+    // Reborn's unload removes Boss Mod's IPC too, until Boss Mod reloads.
     internal static (EReload Next, string? Command) Reload(EReload state, bool rebornLoaded, bool bossModLoaded) => state switch
     {
         EReload.Pending when !rebornLoaded && bossModLoaded => (EReload.Disabled, "/xldisableplugintemp \"BossMod\""),

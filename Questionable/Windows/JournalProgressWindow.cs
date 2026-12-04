@@ -44,7 +44,7 @@ internal sealed class JournalProgressWindow : LWindow, IDisposable
         _travelUnlockComponent = travelUnlockComponent;
         _pluginInterface = pluginInterface;
 
-        // Page ids are saved as the last open page; don't rename them.
+        // Saved as the last open page; don't rename.
         string completion = _L("Completion"), browse = _L("Browse"), societies = _L("Societies & deliveries");
         _pages =
         [

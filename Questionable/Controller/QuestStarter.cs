@@ -63,7 +63,6 @@ internal sealed class QuestStarter(
             return;
         }
 
-        // Before the first step's tasks are made, so a start-of-questing detour can join them.
         Started?.Invoke(this, EventArgs.Empty);
         questController.ExecuteNextStep();
     }

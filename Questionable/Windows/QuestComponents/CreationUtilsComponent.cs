@@ -201,7 +201,7 @@ internal sealed class CreationUtilsComponent
 
     internal void DrawPathEditorButton(ElementId? questId, bool sameLine = false)
     {
-        // Without a quest nothing is drawn, so a hover check would read the previous button.
+        // Without a quest a hover check would read the previous button.
         if (questId == null)
             return;
 

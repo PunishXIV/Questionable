@@ -64,12 +64,12 @@ internal sealed class TextAdvanceIpc : Ipc, IDisposable
         QuestController.QuestProgress? progress = _questController.CurrentQuest;
         bool completeQuests = CompletesQuestHere(progress?.FindStep(),
             progress?.Quest.Info is QuestInfo { CompletesInstantly: true });
-        // A missing or unloading TextAdvance must not throw from every framework update.
+        // A missing TextAdvance must not throw from every framework update.
         if (_configuration.General.ConfigureTextAdvance && hasActiveQuest)
         {
             if (_hasControl && (dontSkipCutscenes != _sentDontSkipCutscenes || completeQuests != _sentCompleteQuests))
             {
-                // Keep control throughout, or TextAdvance's own auto-interact/cutscene settings take over.
+                // Otherwise TextAdvance's own settings take over.
                 if (IpcInvoke.SafeFunc(() => _enableExternalControl(
                         _pluginName, CreateConfig(dontSkipCutscenes, completeQuests)), fallback: false))
                 {
@@ -106,10 +106,10 @@ internal sealed class TextAdvanceIpc : Ipc, IDisposable
         }
     }
 
-    // Another plugin can pause TextAdvance even while we control it; Accept then waits forever.
+    // Another plugin can pause TextAdvance even while we control it.
     private void WarnIfPaused()
     {
-        // MappingTheRealm pauses TextAdvance while it walks, and teleports pause it briefly.
+        // MappingTheRealm and teleports pause TextAdvance briefly.
         string[] pausers = _stopRequests.Count == 0
             ? []
             : OutsidePausers([.. _stopRequests],
@@ -132,7 +132,7 @@ internal sealed class TextAdvanceIpc : Ipc, IDisposable
             CommandHandler.MessageTag, CommandHandler.TagColor);
     }
 
-    // Plugins Questionable runs pause TextAdvance while they work (Knightshopper buying, Lifestream travelling).
+    // Knightshopper and Lifestream pause TextAdvance while they work.
     internal static string[] OutsidePausers(IEnumerable<string> names, IReadOnlyList<(string InternalName, string Name)> installed) =>
     [
         .. names.Where(name => !QuestReporter.TrackedPlugins.Contains(
@@ -140,7 +140,7 @@ internal sealed class TextAdvanceIpc : Ipc, IDisposable
             StringComparer.OrdinalIgnoreCase))
     ];
 
-    // Talking to a giver for a middle step would otherwise turn in another finished quest of theirs.
+    // A middle step's talk would otherwise turn in another finished quest.
     internal static bool CompletesQuestHere(QuestStep? step, bool completesInstantly) =>
         step == null || step.InteractionType == EInteractionType.CompleteQuest || step.TurnInQuestId != null ||
         (step.InteractionType == EInteractionType.AcceptQuest && completesInstantly);

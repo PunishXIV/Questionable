@@ -63,7 +63,6 @@ internal sealed class StoryCatchUp(
         string reason = _LF("'{0}' needs item level {1} (you have {2})", duty.Name, duty.RequiredItemLevel, itemLevel);
         int tomestones = Tomestones();
         List<ITask> buys = AccessoryBuys(playerLevel);
-        // Tries again only once the tomestones changed, so an upgrade it can't afford yet doesn't loop.
         if (buys.Count > 0 && _boughtAt.GetValueOrDefault(duty.Id, -1) != tomestones)
         {
             _boughtAt[duty.Id] = tomestones;

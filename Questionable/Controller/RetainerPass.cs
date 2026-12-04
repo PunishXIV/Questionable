@@ -18,10 +18,9 @@ internal sealed class RetainerPass : IDisposable
     }
 
     private static readonly TimeSpan Gap = TimeSpan.FromMinutes(30);
-    // Alts' ventures finish minutes apart, so without a wait every accept started another pass.
     private static readonly TimeSpan MinGap = TimeSpan.FromMinutes(10);
     private static readonly TimeSpan PassTimeout = TimeSpan.FromHours(2);
-    // AutoRetainer may refuse to turn multi-mode on (e.g. in a duty); then the pass counts as done.
+    // AutoRetainer may refuse multi-mode (e.g. in a duty).
     private static readonly TimeSpan TurnOnTime = TimeSpan.FromMinutes(1);
     private static readonly TimeSpan SettleTime = TimeSpan.FromSeconds(5);
     private static readonly TimeSpan RetryTime = TimeSpan.FromSeconds(2);
@@ -105,7 +104,6 @@ internal sealed class RetainerPass : IDisposable
         ? _LF("AutoRetainer multi-mode pass, then back to {0}", _home.Name)
         : null;
 
-    // Only what the pass sends counts; a sub back during a retainers-only pass would start a pass every time.
     internal static bool AnyReady(IEnumerable<Character> characters, Func<ulong, bool> retainersReady,
         Func<ulong, bool> vesselsReady, AutoRetainerIpc.EPassType? type) =>
         characters.Any(x => type != AutoRetainerIpc.EPassType.Submersibles && x.Enabled && retainersReady(x.ContentId) ||
@@ -176,7 +174,7 @@ internal sealed class RetainerPass : IDisposable
             State = EState.Waiting;
             if (_autoRetainer.StartPass(PassType))
             {
-                // A pass with nothing to do turns multi-mode off again before the next frame.
+                // A pass with nothing to do turns multi-mode off before the next frame.
                 _seenOn = _autoRetainer.IsMultiModeOn;
                 Print(_L("AutoRetainer is doing one multi-mode pass; questing carries on afterwards."));
             }
@@ -271,7 +269,6 @@ internal sealed class RetainerPass : IDisposable
 
     private void Return(DateTime now)
     {
-        // Something AutoRetainer left alone (e.g. subs while it only does retainers) would start a pass at every accept.
         bool leftOver = AnyReady(_autoRetainer.GetCharacters(), _autoRetainer.RetainersReady, _autoRetainer.VesselsReady,
             PassType);
         _nextPass = NextPass(now, leftOver);

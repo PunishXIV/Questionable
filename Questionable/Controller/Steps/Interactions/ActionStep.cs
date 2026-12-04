@@ -62,7 +62,6 @@ internal static class ActionStep
         private const int MaxAttempts = 10;
         private const int BlueMageSlots = 24;
 
-        // The game accepting an action doesn't mean it went off, so give the server time to confirm before retrying.
         private static readonly TimeSpan AcceptedRetryDelay = TimeSpan.FromSeconds(3);
 
         private static DateTime _mountRetry = DateTime.MinValue;
@@ -85,7 +84,7 @@ internal static class ActionStep
             _retryAt = DateTime.MinValue;
             if (SetBlueMageSpell())
             {
-                // The spell can't be used until the server has the new action list.
+                // The spell can't be used until the server has the new list.
                 _continueAt = DateTime.Now.AddSeconds(1);
                 return true;
             }
@@ -168,7 +167,7 @@ internal static class ActionStep
             if (DateTime.Now < _retryAt || condition[ConditionFlag.Casting])
                 return ETaskResult.StillRunning;
 
-            // Some society mount actions are refused in the air (Namazu Wasshoi, 3115); a dismount while flying only lands.
+            // Some society mount actions are refused in the air (3115).
             if (LandsFirst(_accepted, condition[ConditionFlag.Mounted] && condition[ConditionFlag.InFlight], _landings))
             {
                 _landings++;
@@ -178,7 +177,7 @@ internal static class ActionStep
                 return ETaskResult.StillRunning;
             }
 
-            // Landing just above the ground dismounts completely (Trample, 3038); the step's planning goes back for the mount.
+            // Landing just above the ground dismounts completely (3038).
             if (LostMount(Task.Action, _landings, condition[ConditionFlag.Mounted], _accepted) &&
                 DateTime.Now - _mountRetry > TimeSpan.FromMinutes(2))
             {
@@ -249,7 +248,7 @@ internal static class ActionStep
 
         internal void RecordAttempt(bool accepted, InterruptHandler.ActionRequest? request, long afterVersion)
         {
-            // Hooks can queue a native request while returning false. Its matching spell/target still proves execution.
+            // Hooks can queue a request while returning false.
             if (request != null)
                 _requests.Add((accepted ? request : request with { SourceSequence = null }, afterVersion));
             _attempts++;

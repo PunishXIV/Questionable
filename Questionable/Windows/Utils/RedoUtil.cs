@@ -73,7 +73,6 @@ internal unsafe sealed class RedoUtil
             Chapters[chapter] = cache;
         }
 
-        // The journal asks for every drawn row each frame; first chapter and first position win, as a scan would.
         foreach (RedoCache cache in Chapters.Values)
         {
             for (int i = 0; i < cache.Quests.Count; i++)
@@ -88,7 +87,7 @@ internal unsafe sealed class RedoUtil
     public RedoIndex GetChapter(ushort questId) =>
         _byQuest.TryGetValue(questId, out RedoIndex? found) ? found : new(default(QuestRedoChapterUI), -1);
 
-    // While NG+ is active this sends 0, which turns it off; callers then send the chapter again.
+    // While NG+ is active this turns it off.
     internal void SendCommand(QuestRedoChapterUI? questRedoChapter = null)
     {
         int chapterIndex = IsActive() ? 0 : (int)(questRedoChapter?.RowId ?? 0);

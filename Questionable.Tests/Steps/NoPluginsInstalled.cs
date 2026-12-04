@@ -7,7 +7,7 @@ using NSubstitute;
 
 namespace Questionable.Tests.Steps;
 
-// EzIPC binds through ECommons' static Svc, so tests that build plugin classes need it set.
+// Plugin classes need ECommons' Svc to be set.
 internal static class NoPluginsInstalled
 {
     private static readonly Lazy<bool> Installed = new(() =>
@@ -29,7 +29,7 @@ internal static class NoPluginsInstalled
     }
 }
 
-// DispatchProxy subclasses its proxy types, so these can't be sealed.
+// Can't be sealed: DispatchProxy inherits from these.
 public class NoPluginsInterface : DispatchProxy
 {
     protected override object? Invoke(MethodInfo? targetMethod, object?[]? args)

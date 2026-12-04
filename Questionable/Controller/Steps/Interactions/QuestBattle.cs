@@ -116,7 +116,7 @@ internal static class QuestBattle
                 : ETaskResult.StillRunning;
         }
 
-        // An attack outside cancels the start; fight it, then the entry is clicked again (4521).
+        // An attack outside cancels the start (4521).
         public override bool ShouldInterruptOnDamage() => !condition[ConditionFlag.BoundByDuty];
 
         internal static bool CanConfirmEntry(uint requestedContent, uint poppedContent, bool regularDuty) =>
@@ -249,7 +249,7 @@ internal static class QuestBattle
             if (DateTime.Now - _readyAt < GracePeriod)
                 return ETaskResult.StillRunning;
 
-            // If the sequence advanced, the duty succeeded and UpdateCurrentQuest clears this task; keep waiting.
+            // If the sequence advanced, UpdateCurrentQuest clears this task.
             QuestProgressInfo? progress = gameState.GetQuestProgressInfo(Task.QuestId);
             if (progress == null || progress.Sequence != Task.StartSequence)
                 return ETaskResult.StillRunning;

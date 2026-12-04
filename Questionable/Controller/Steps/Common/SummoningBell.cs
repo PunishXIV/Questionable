@@ -162,7 +162,7 @@ internal static class SummoningBell
         ILogger<SendExecutor> logger) : TaskExecutor<Send>, IStoppable
     {
         private static readonly TimeSpan GiveUpAfter = TimeSpan.FromMinutes(5);
-        // AutoRetainer starts a moment after it's switched on; if it never gets busy there was nothing to do.
+        // AutoRetainer starts a moment after it's switched on.
         private static readonly TimeSpan StartTime = TimeSpan.FromSeconds(10);
 
         private DateTime _giveUpAt;
@@ -238,7 +238,7 @@ internal static class SummoningBell
             if (_sentAt == null)
                 return;
 
-            // AutoDuty switches it off again too; left on, AutoRetainer acts at every bell you open.
+            // Left on, AutoRetainer acts at every bell you open.
             commandManager.ProcessCommand("/autoretainer d");
             _sentAt = null;
             CloseBell();

@@ -17,7 +17,6 @@ internal sealed class QuestTooltipComponent
     QuestReporter questReporter)
 {
 
-    // List entries that aren't game quests (aether current zones, Fantasias) have none of the quest details.
     private void DrawEntry(IQuestInfo entry)
     {
         (Vector4 color, FontAwesomeIcon _, string status) = uiUtils.GetQuestStyle(entry.QuestId);

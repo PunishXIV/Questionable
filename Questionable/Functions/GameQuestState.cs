@@ -52,7 +52,7 @@ internal sealed unsafe class GameQuestState(
 
     public IReadOnlyList<(ushort Id, ushort Phase)> ActiveFestivals => _festivals.Get(ReadFestivals);
 
-    // Inns and other indoor zones report no festivals even while an event runs.
+    // Indoor zones report no festivals even while an event runs.
     private IReadOnlyList<(ushort Id, ushort Phase)> ReadFestivals()
     {
         GameMain* gameMain = GameMain.Instance();
@@ -238,7 +238,7 @@ internal sealed unsafe class GameQuestState(
 
         if (gameGui.TryGetAddonByName<AtkUnitBase>("QuestRedoHud", out AtkUnitBase* addon) &&
             addon->AtkValuesCount == 4 &&
-            // 0 active, 1 paused, 2 before e.g. 'Alzadaal's Legacy', 3 /ng+ open while active, 4 suspended or just turned in.
+            // 0 active, 1 paused, 2 before e.g. 'Alzadaal's Legacy', 3 /ng+ open, 4 suspended or just turned in.
             addon->AtkValues[0].UInt is 0 or 2 or 3 or 4)
             return MemoryHelper.Read<ushort>((nint)questRedoHud + offset);
 

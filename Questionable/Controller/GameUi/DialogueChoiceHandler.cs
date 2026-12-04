@@ -515,7 +515,6 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
         }
     }
 
-    // Answer is null for a yes/no prompt; Yes says which of the two this row is.
     internal sealed record DialogueOption(string Prompt, string PromptText, string? Answer, string AnswerText, bool Yes);
 
     internal static List<DialogueOption> QuestDialogue(IDataManager dataManager, ElementId questId)

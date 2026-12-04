@@ -10,7 +10,7 @@ internal sealed class TravelDestinationResolver(
 {
     public ushort? FindTargetTerritory(QuestController.QuestProgress currentQuest)
     {
-        // Manual triggers need the step count increased; automatic ones come a frame later, already counted.
+        // Automatic triggers come a frame later, with the step already counted.
         QuestSequence? sequence = currentQuest.FindSequence();
         if (sequence == null)
             return null;
@@ -31,7 +31,7 @@ internal sealed class TravelDestinationResolver(
     public bool TryFindWarp(ushort targetTerritoryId, string actualPrompt, [NotNullWhen(true)] out uint? warpId,
         [NotNullWhen(true)] out string? warpText)
     {
-        // Island Sanctuary workaround; off once on the island, where it would answer every menu.
+        // Off on the island, where it would answer every menu.
         if (targetTerritoryId == 1055 && clientState?.TerritoryType != 1055)
         {
             warpId = 131497;

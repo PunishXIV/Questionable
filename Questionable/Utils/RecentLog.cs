@@ -20,7 +20,7 @@ internal sealed class RecentLog(Func<string, string>? category = null) : ILogger
             return [.. _entries];
     }
 
-    // dalamud.log stops growing at Dalamud's 100 MB limit, so long sessions need Questionable's own copy.
+    // dalamud.log stops growing at 100 MB.
     internal IReadOnlyList<string> GetLines()
     {
         lock (_lines)
@@ -31,7 +31,6 @@ internal sealed class RecentLog(Func<string, string>? category = null) : ILogger
     {
         lock (_entries)
         {
-            // Errors are what reports need most, so routine lines go first when the log is full.
             if (_entries.Count == Capacity)
             {
                 LogLevel lowest = _entries.Min(x => x.Level);

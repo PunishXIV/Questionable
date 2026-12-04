@@ -14,12 +14,10 @@ internal static class SummonChocobo
     private const uint OpenWorld = 1; // the companion can't be called in towns or duties
     private const int RestockTo = 99;
 
-    // One try per window, so a place that refuses the summon doesn't cost a dismount on every step.
     private static readonly TimeSpan RetryAfter = TimeSpan.FromMinutes(2);
     private static DateTime _retryAt = DateTime.MinValue;
     private static bool _warnedNoGreens;
 
-    // A failed restock is skipped with Knightshopper's reason; don't walk to the vendor again right away.
     private static readonly TimeSpan RestockRetryAfter = TimeSpan.FromMinutes(30);
     private static DateTime _restockRetryAt = DateTime.MinValue;
 
@@ -65,7 +63,6 @@ internal static class SummonChocobo
                     BetweenQuests.CanDetour(quest, step, questFunctions, condition, gameFunctions, priorityManager))
                 {
                     _restockRetryAt = DateTime.Now.Add(RestockRetryAfter);
-                    // Knightshopper may leave us in another zone, so the step is planned again afterwards.
                     return [new Purchase.BuyTask(GysahlGreens, RestockTo, Optional: true), new Restocked()];
                 }
 

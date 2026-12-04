@@ -132,7 +132,7 @@ internal sealed class CombatController : IDisposable
         }
         _logger.LogInformation("Combat module: {CombatModule}", combatModule);
 
-        // Record cleanup first: a throwing or rejected start can still hold resources.
+        // Record cleanup first: a throwing start can still hold resources.
         _pendingCleanup = combatModule;
         try
         {
@@ -376,7 +376,7 @@ internal sealed class CombatController : IDisposable
                 _currentFight.Data.SpawnType != EEnemySpawnType.FateEnemies)
                 return (null, "FATE mob");
 
-            // The same kind of enemy can roam outside the FATE, and those kills don't count.
+            // The same enemy also roams outside the FATE, where kills don't count.
             if (_currentFight.Data.SpawnType == EEnemySpawnType.FateEnemies && gameObjectStruct->FateId == 0)
                 return (0, "Not in FATE");
 
@@ -422,7 +422,6 @@ internal sealed class CombatController : IDisposable
 
             if (battleNpc.BattleNpcKind is BattleNpcSubKind.BNpcPart or BattleNpcSubKind.Combatant)
             {
-                // FATE and turn-in NPCs the game marks as hostile.
                 if (gameObjectStruct->NamePlateIconId is 60093 or 60732)
                     return (null, "FATE NPC");
 
@@ -435,7 +434,6 @@ internal sealed class CombatController : IDisposable
         return (null, "Not BattleNpc");
     }
 
-    // Entries without quest markers count only our kills; other players make that count unreliable.
     private void CountKillOfLastTarget()
     {
         if (_currentFight?.LastTargetId is not { } lastTargetId)
@@ -523,7 +521,7 @@ internal sealed class CombatController : IDisposable
 
     private void MoveToTarget(IGameObject gameObject)
     {
-        // A route of ours fights Boss Mod's own movement and fails, which stops the quest (1204 FATE).
+        // A route of ours fights Boss Mod's movement and fails (1204).
         IGameObject? player = _objectTable[0];
         if (player == null || _currentFight?.Module.MovesPlayer == true)
             return;

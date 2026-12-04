@@ -53,7 +53,7 @@ internal static class Jump
             if ((objectTable[0]!.Position - Task.Destination.Position).Length() <= stopDistance)
                 return false;
 
-            // MappingTheRealm only follows the navmesh and can't jump; the run-up has to be a straight line.
+            // MappingTheRealm can't jump.
             if (!navmesh.MoveStraight(Task.Destination.Position))
                 throw new TaskException("vnavmesh couldn't start the run-up for the jump");
             _startedAt = DateTime.Now;

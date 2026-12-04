@@ -14,7 +14,6 @@ internal sealed class JournalTable(
     QuestReporter questReporter,
     Configuration configuration)
 {
-    // Journal tables are never nested, so the open table's optional columns are kept here for its rows.
     private bool _repColumn;
     private bool _owned;
 
@@ -31,7 +30,6 @@ internal sealed class JournalTable(
         return issues.Count > 0 ? EPathSupport.Issues : EPathSupport.Supported;
     }
 
-    // pinHeader scrolls the table instead of the window; only for the last thing on its tab.
     public ImRaii.TableDisposable Begin(string id, bool repColumn = false,
         bool pinHeader = false, bool owned = false)
     {
@@ -72,7 +70,6 @@ internal sealed class JournalTable(
         float right = ImGui.GetCursorScreenPos().X - ImGui.GetStyle().CellPadding.X;
         ImGui.TableSetColumnIndex(0);
 
-        // Keeps the top and bottom of the current clip, so rows still slide under a pinned header.
         ImDrawListPtr drawList = ImGui.GetWindowDrawList();
         ImGui.PushClipRect(drawList.GetClipRectMin(), new Vector2(right, drawList.GetClipRectMax().Y), false);
         return default;

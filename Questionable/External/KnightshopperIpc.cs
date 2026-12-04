@@ -41,7 +41,6 @@ internal sealed class KnightshopperIpc : Ipc, IDisposable
     }
 
     public override string InternalName => "Knightshopper";
-    // Only the current Knightshopper is supported; answering at all means it is loaded.
     public override bool IsReady() => GetBusy() != null;
 
     public async Task<uint?> FindVendor(int currency, uint itemId)
@@ -72,7 +71,7 @@ internal sealed class KnightshopperIpc : Ipc, IDisposable
         if (busy != false)
             return busy == true ? EStartResult.Busy : EStartResult.NotReady;
 
-        // Record ownership before invoking a provider: an exception can occur after acceptance.
+        // An exception can occur after the request was accepted.
         Guid id = _operation.BeginRequest();
         try
         {
@@ -188,7 +187,6 @@ internal sealed class KnightshopperProvider(
         return busy == true || (busy == null && knightshopperIpc.IsReady());
     }
 
-    // Walk steps before a purchase keep their travel; only the purchase step's own travel is skipped.
     public override bool HandlesTravel(QuestStep step) =>
         Purchase.IsHandledByKnightshopper(step, shopData, tomestoneShopData);
 
@@ -202,7 +200,7 @@ internal sealed class KnightshopperProvider(
     public override OperationPill? GetTitleBarPill() =>
         TitleBarPill(_L("Check Knightshopper"), _L("Purchasing"), _L("Stopping purchase"));
 
-    // Manual Knightshopper work has no id here, so block on busy or unreadable status.
+    // Manual Knightshopper work has no id here.
     public override string? GetStartBlockReason() =>
         knightshopperIpc.IsReady() && knightshopperIpc.GetBusy() != false
             ? _L("Knightshopper is busy or its status is unavailable. Finish its current work before starting questing.")

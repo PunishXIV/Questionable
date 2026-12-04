@@ -158,7 +158,6 @@ internal sealed class QuickAccessComponent
 
     internal void Export(bool auto, ProblemEventArgs? problem = null)
     {
-        // Retry loops fail the same way over and over; one zip covers them.
         if (objectTable[0] == null || auto && DateTime.Now - _lastAutoExport < AutoExportGap)
             return;
 
@@ -171,7 +170,6 @@ internal sealed class QuickAccessComponent
             : null;
         if (auto)
             _lastAutoExport = DateTime.Now;
-        // Reading a whole dalamud.log takes a moment; WahTools exports off the game thread too.
         if (Interlocked.Exchange(ref _exporting, 1) == 0)
             Task.Run(() => WriteReportFile(report, summary, input.PrivateTexts, contentId, auto, upload));
     }
@@ -204,7 +202,6 @@ internal sealed class QuickAccessComponent
     private static readonly string[] HelperPlugins =
         ["Artisan", "AutoDuty", "GatherChill", "Mogmail", "RotationSolver", "vnavmesh", "WahTools", "WrathCombo"];
 
-    // Boss Mod's debug lines run to thousands per session; its warnings and errors say why its calls stopped answering.
     private static readonly string[] ProblemPlugins = ["BossMod", "BossModReborn"];
 
     private async Task WriteReportFile(string report, string summary, IReadOnlyList<string> privateTexts, string? contentId,
@@ -342,7 +339,7 @@ internal sealed class QuickAccessComponent
             StepJson = step == null ? null : StepJson(step),
             Settings = TroubleshootingReport.ChangedSettings(config),
             Log = recentLog.GetEntries(),
-            // The file's log lines can name alts (character list, AutoRetainer pass).
+            // Log lines can name alts.
             PrivateTexts = [player.Name.TextValue, Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), Environment.UserName,
                 .. autoRetainer.GetCharacters().Select(x => x.Name)],
             NowUtc = DateTime.UtcNow,

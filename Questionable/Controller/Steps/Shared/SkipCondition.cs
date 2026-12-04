@@ -26,7 +26,7 @@ internal static class SkipCondition
                 return null;
 
             IReadOnlyList<GatheredItem> fishAhead = Fish.FishAhead(sequence, step);
-            // Ixal crafts use materials from the quest NPC, so items left from an earlier attempt must not skip them.
+            // Items left from an earlier attempt must not skip Ixal crafts.
             bool skipWhenOwned = step is { InteractionType: EInteractionType.Craft or EInteractionType.PurchaseItem, ItemId: not null } &&
                                  quest.Info.AlliedSociety != EAlliedSociety.Ixal;
 
@@ -154,7 +154,6 @@ internal static class SkipCondition
 
         private bool CheckFishInBags(QuestStep step)
         {
-            // Feesh buys its own bait; buying it first only costs gil and a trip.
             if (Task.FishAhead is { Count: > 0 } && step.InteractionType == EInteractionType.PurchaseItem &&
                 step.ItemId is { } bait && IsFishingTackle(bait) && feeshIpc.IsAvailable())
             {

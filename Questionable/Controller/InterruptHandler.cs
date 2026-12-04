@@ -72,7 +72,7 @@ internal sealed unsafe class InterruptHandler : IDisposable, ITaskInterruptionSo
     {
         try
         {
-            // A non-zero source sequence means the client requested the action (not an auto-attack).
+            // Only a non-zero source sequence was asked for by the client.
             if (sourceId == _objectTable[0]?.EntityId && effectHeader->SourceSequence != 0)
             {
                 uint[] targets = new uint[effectHeader->NumTargets];

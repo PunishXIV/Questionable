@@ -11,7 +11,7 @@ internal static partial class GameStringComparison
     public static bool AreEqual(string? left, string? right) =>
         left == null ? right == null : right != null && Normalize(left) == Normalize(right);
 
-    // A macro like <string(gstr1)> is text the game fills in (the player's name), so it matches anything.
+    // A macro like <string(gstr1)> is text the game fills in.
     public static bool Matches(string? left, string? right)
     {
         if (AreEqual(left, right))

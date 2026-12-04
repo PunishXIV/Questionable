@@ -37,7 +37,7 @@ internal sealed class TaskQueue(ILogger logger)
         if (CurrentTaskExecutor != null)
             throw new InvalidOperationException("A task is already running.");
 
-        // Keep the executor during startup so partial acquisitions can be cleaned up.
+        // Keep the executor during startup so partial work can be cleaned up.
         CurrentTaskExecutor = executor;
         try
         {
@@ -58,7 +58,7 @@ internal sealed class TaskQueue(ILogger logger)
     {
         CancelFailed = false;
         ITaskExecutor? executor = CurrentTaskExecutor;
-        // Clear it before calling external code, including reentrant or throwing cleanup.
+        // Clear it first: the cleanup can throw or call back in.
         CurrentTaskExecutor = null;
         try
         {

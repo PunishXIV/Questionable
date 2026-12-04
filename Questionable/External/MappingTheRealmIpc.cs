@@ -32,11 +32,10 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     public override string InternalName => "MappingTheRealm";
     public override bool IsReady() => IpcInvoke.SafeFunc<int?>(() => _apiVersion(), null) != null;
 
-    // Any plugin's route, not only ours.
     public bool? GetPathing() => IpcInvoke.SafeFunc<bool?>(() => _isPathing(), null);
 
-    // A range above 0 is yalms to the loaded object; 0 is the game's interaction range.
-    // keepMount leaves the mount alone: a society's quest mount must not be swapped for the travel mount.
+    // Above 0 is yalms to the loaded object; 0 is the game's interaction range.
+    // A society's quest mount must not be swapped for the travel mount.
     public Task Travel(uint territoryId, Vector3? position, uint? dataId, float range = 0, MovementOptions? options = null,
         bool keepMount = false)
     {
@@ -61,7 +60,6 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
         return Track(() => _pathToArea(territoryId, center, radius, withHeight, options));
     }
 
-    // Ranks every known placement of these objects by route cost, across zones.
     public Task TravelToNearest(uint[] objectIds)
     {
         _logger.LogDebug("Asking MappingTheRealm for a route to the nearest of {Objects}", string.Join(", ", objectIds));
@@ -95,7 +93,7 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
             return Task.FromException(e);
         }
 
-        // A route that's replaced before it fails would otherwise log "Unobserved exception in Task".
+        // Otherwise a replaced route logs "Unobserved exception in Task".
         route.ContinueWith(static t => _ = t.Exception, CancellationToken.None, TaskContinuationOptions.OnlyOnFaulted,
             TaskScheduler.Default);
         return route;
@@ -104,7 +102,6 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     public Task<bool> CanReach(uint territoryId, Vector3 position, CancellationToken token) =>
         _canReach(territoryId, position, token, null);
 
-    // Only cancels a route Questionable started.
     public void Stop() => IpcInvoke.SafeAction(() => _stop(), _logger, "Could not stop MappingTheRealm");
 
     public void Dispose() => DisposeAll(_disposalTokens);

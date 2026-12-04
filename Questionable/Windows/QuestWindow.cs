@@ -108,7 +108,6 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
         _quickAccessComponent.Reload += OnReload;
         _questController.IsQuestWindowOpenFunction = () => IsOpen;
     }
-    // Start minimized sets this directly, so the button icon follows the property, not the click.
     public bool IsMinimized
     {
         get => _isMinimized;

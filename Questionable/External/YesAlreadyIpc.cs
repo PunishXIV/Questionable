@@ -20,7 +20,7 @@ internal sealed class YesAlreadyIpc : Ipc, IDisposable
     private readonly QuestController _questController;
     private readonly TerritoryData _territoryData;
 
-    // Only true while YesAlready is off because Questionable turned it off; the user's own state is never restored over.
+    // Only true while Questionable turned YesAlready off.
     private bool _disabledByQuestionable;
 
     public YesAlreadyIpc(IFramework framework,
@@ -76,7 +76,6 @@ internal sealed class YesAlreadyIpc : Ipc, IDisposable
     {
         if (hasActiveQuest)
         {
-            // A user re-enabling YesAlready mid-run is respected until the run ends.
             if (isEnabled && !disabledByQuestionable)
                 return (false, true);
             return (null, disabledByQuestionable);

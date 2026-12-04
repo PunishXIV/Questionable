@@ -10,10 +10,8 @@ namespace Questionable.Utils;
 
 internal static class TroubleshootingReport
 {
-    // The zip goes to the Worker, not a chat message, so only single lines are cut; the error and step print in full.
     private const int MaxLineLength = 400;
 
-    // A navigation failure from another quest an hour ago says nothing about this error.
     internal static readonly TimeSpan FailureAge = TimeSpan.FromMinutes(10);
 
     private static readonly JsonSerializerOptions SummaryJson = new()
@@ -37,7 +35,6 @@ internal static class TroubleshootingReport
         public DateTime NowUtc { get; init; }
     }
 
-    // report.json: the Worker stores these fields so zips can be sorted by error.
     internal sealed record Summary
     {
         public string? Version { get; init; }
@@ -107,7 +104,7 @@ internal static class TroubleshootingReport
         "UseMountRoulette",
     ];
 
-    // Only these rows: the rest of MappingTheRealm's file has other characters' ids.
+    // The rest of the file has other characters' ids.
     internal static string TravelSettings(string json, string? contentId)
     {
         JObject config = JObject.Parse(json);
@@ -151,7 +148,7 @@ internal static class TroubleshootingReport
         return string.Join(" | ", parts.OfType<string>());
     }
 
-    // Free text is never copied: a player can put anything in a text setting, and the report is uploaded.
+    // Text settings can hold anything, and the report is uploaded.
     internal static List<string> ChangedSettings(Configuration configuration)
     {
         Configuration defaults = new();

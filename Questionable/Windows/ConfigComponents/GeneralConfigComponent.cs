@@ -238,7 +238,6 @@ internal sealed class GeneralConfigComponent : ConfigComponent
                 Configuration.General.GearsetUpdateSource = gearsetSource;
                 Save();
             }
-            // A missing Stylist keeps the saved choice; gear steps use Vanilla until it is installed again.
         }
         ImGui.EndGroup();
         if (!StylistIpc.IsInstalled && ImGui.IsItemHovered())
@@ -636,7 +635,7 @@ internal sealed class GeneralConfigComponent : ConfigComponent
         _ => _L("Highest vendor value"),
     };
 
-    // The settings store "skip", so a ticked box means the quest is picked up.
+    // The settings store "skip".
     private void DrawPickUp(string label, Func<bool> getSkip, Action<bool> setSkip, string help) =>
         DrawCheckbox(label, () => !getSkip(), value => setSkip(!value), help);
 

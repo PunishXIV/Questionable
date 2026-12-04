@@ -19,7 +19,6 @@ internal static class EquipRecommended
         {
             ref readonly InventoryItem item = ref equipped[i];
             ref RaptureGearsetModule.GearsetItem recorded = ref saved.Items[i];
-            // Equipped slots normally hold real items. Let the game handle unresolved linked items.
             if (item.IsSymbolic)
                 return false;
             uint itemId = item.ItemId;
@@ -94,7 +93,7 @@ internal static class EquipRecommended
         private DateTime _continueAt = DateTime.MinValue;
         private readonly TimeProvider _clock = timeProvider ?? TimeProvider.System;
         private long? _stylistBusySince;
-        // The source for this task only; a missing Stylist must not overwrite the saved preference.
+        // A missing Stylist must not overwrite the saved preference.
         private EGearsetUpdateSource _source;
 
         protected override bool Start()
@@ -196,7 +195,6 @@ internal static class EquipRecommended
             if (busy)
             {
                 _stylistBusySince ??= _clock.GetTimestamp();
-                // Stylist may still be changing equipment; do not start a competing Vanilla update.
                 if (_clock.GetElapsedTime(_stylistBusySince.Value) < TimeSpan.FromSeconds(30))
                     return ETaskResult.StillRunning;
 

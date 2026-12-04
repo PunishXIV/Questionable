@@ -52,7 +52,7 @@ internal static class Repair
         return worn;
     }
 
-    // Same rule as Artisan and AutoDuty: the repair class within 10 levels of the item and that Dark Matter grade or better.
+    // Needs the repair class within 10 levels of the item, and that Dark Matter grade or better.
     private static unsafe bool CanSelfRepair(IDataManager dataManager, uint itemId)
     {
         if (dataManager.GetExcelSheet<Item>().GetRowOrDefault(itemId) is not { } item ||
@@ -107,7 +107,6 @@ internal static class Repair
         }
     }
 
-    // NpcId 0 repairs with Dark Matter.
     internal sealed record Take(uint NpcId, int BelowPercent) : ITask
     {
         public override string ToString() => NpcId == 0 ? "SelfRepair" : $"Repair({NpcId})";
@@ -172,7 +171,6 @@ internal static class Repair
                 return ETaskResult.StillRunning;
             }
 
-            // The headquarters menders list "Repair" first.
             if (GenericHelpers.TryGetAddonMaster<AddonMaster.SelectIconString>(out var iconMenu) && iconMenu.IsAddonReady)
             {
                 iconMenu.Entries[0].Select();

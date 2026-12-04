@@ -57,7 +57,7 @@ public static class DataManagerExtensions
                 return Regex.Escape(payload.ToString());
 
             return "(.*)";
-            // Singleline: a list the game fills in (over-cap rewards, Addon 4609) arrives with real line breaks.
+            // Game-filled lists arrive with real line breaks (Addon 4609).
         })), RegexOptions.CultureInvariant | RegexOptions.Singleline, matchTimeout: TimeSpan.FromMilliseconds(1000));
     }
 

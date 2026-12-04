@@ -52,7 +52,6 @@ internal sealed class Configuration : IPluginConfiguration
     public bool ProblemStopApplied { get; set; }
     public bool ClaimMailOnApplied { get; set; }
 
-    // Null for users from before the window existed.
     public string? WhatsNewVersion { get; set; }
 
     public Dictionary<string, Dictionary<string, JObject>> Profiles { get; set; } = [];
@@ -190,7 +189,7 @@ internal sealed class Configuration : IPluginConfiguration
                     return null;
 
                 JObject merged = JObject.FromObject(@base);
-                // A null over a list or object setting would load fine and crash quest selection later.
+                // A null over a list or object setting loads fine and crashes quest selection later.
                 if (patch.Properties().Any(x => merged.Property(x.Name, StringComparison.Ordinal) is not { } setting ||
                                                 (x.Value.Type == JTokenType.Null && setting.Value.Type != JTokenType.Null)))
                     return null;
@@ -213,7 +212,7 @@ internal sealed class Configuration : IPluginConfiguration
             return false;
 
         bool active = ActiveProfileName == profileName;
-        // Otherwise re-applying it first saves the old settings over the new patches.
+        // Re-applying it first would save the old settings over the new patches.
         if (active)
             ActiveProfileName = null;
         Profiles[profileName] = patches;
@@ -396,7 +395,7 @@ internal sealed class Configuration : IPluginConfiguration
         public EDestination Destination { get; set; }
         public int WaitSeconds { get; set; }
 
-        // A list, so a profile replaces it as a whole when merged.
+        // A list, so a profile replaces it as a whole.
         public List<StopPreset> PresetsAfterQuest { get; set; } = [];
 
         internal string? GetPreset(ElementId questId)
@@ -414,7 +413,6 @@ internal sealed class Configuration : IPluginConfiguration
         }
     }
 
-    // Outside the profiles: the player's answer and the admin token belong to this install.
     internal sealed class ReportConfiguration
     {
         public bool? Share { get; set; }
@@ -423,10 +421,8 @@ internal sealed class Configuration : IPluginConfiguration
         public bool ReportProjectPaths { get; set; }
     }
 
-    // Outside the profile sections, so each character keeps its own record.
     internal sealed class JobGearConfiguration
     {
-        // Content id to the sets already collected, as "<job>:<level>".
         public Dictionary<string, List<string>> Collected { get; set; } = [];
     }
 
@@ -448,7 +444,7 @@ internal sealed class Configuration : IPluginConfiguration
         public string Preset { get; set; } = string.Empty;
     }
 
-    // Values are Satisfy's run kinds: 0 craft, 1 gather, 2 fish.
+    // Satisfy's run kinds: 0 craft, 1 gather, 2 fish.
     internal enum EDeliveryItem
     {
         Craft,
@@ -566,7 +562,7 @@ internal sealed class Configuration : IPluginConfiguration
         }
     }
 
-    // The old auto refresh was hidden in 2025 with some users' saved value still on.
+    // Some users still have the hidden old setting saved as on.
     internal void ResetAutoStepRefresh()
     {
         _general.AutoStepRefreshEnabled = false;
@@ -582,7 +578,7 @@ internal sealed class Configuration : IPluginConfiguration
         }
     }
 
-    // The stop command used to run after problem stops too; keep that for setups that already use it.
+    // Setups that already used the stop command keep it after problem stops.
     internal void KeepProblemStop()
     {
         _stop.RunAfterProblemStop = _stop.RunCommandAfterStop;
@@ -596,7 +592,7 @@ internal sealed class Configuration : IPluginConfiguration
         }
     }
 
-    // Claiming reward mail was saved as off while it had no setting; it is on by default now.
+    // Saved as off before it had a setting.
     internal void TurnOnClaimMail()
     {
         _general.ClaimMail = true;

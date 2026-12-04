@@ -32,7 +32,7 @@ internal sealed unsafe class AetheryteFunctions
         .GroupBy(x => x.Crystal)
         .ToDictionary(g => g.Key, g => g.First().RowId);
 
-    // From ICE (Ices-Cosmic-Exploration, AgentWKSMissionEx.IsWKSAetheryteUnlocked): bit (row - 1) is set once unlocked; ClientStructs doesn't name +0xECC.
+    // From ICE: bit (row - 1) is set once unlocked; ClientStructs doesn't name +0xECC.
     public bool? IsCosmicAethernetUnlocked(uint dataId)
     {
         if (!CosmicAethernets().TryGetValue(dataId, out uint row))

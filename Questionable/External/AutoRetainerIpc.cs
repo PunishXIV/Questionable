@@ -88,7 +88,7 @@ internal sealed class AutoRetainerIpc : Ipc, IDisposable
 
     public void Dispose() => DisposeAll(_disposalTokens);
 
-    // A local copy of the few fields needed; Dalamud converts AutoRetainer's own type by name.
+    // Dalamud converts AutoRetainer's own type by field name.
     internal sealed class Character
     {
         [JsonProperty("CID")] public ulong ContentId { get; set; }

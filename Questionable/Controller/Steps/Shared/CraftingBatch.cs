@@ -24,7 +24,6 @@ internal static class CraftingBatch
         var outputs = new Dictionary<uint, CraftingItem>();
         foreach (var craft in crafts)
         {
-            // Subcrafts can be consumed by the list; only final outputs belong in its objective.
             if (!requiredItemIds.Contains(craft.Step.ItemId!.Value))
                 continue;
 
@@ -65,7 +64,7 @@ internal static class CraftingBatch
         if (previous.Quality != item.Quality && previous.Quality != EItemQuality.Any && item.Quality != EItemQuality.Any)
             return false;
 
-        // A larger Any threshold must not increase how many NQ/HQ items are required.
+        // A larger Any threshold must not raise the NQ/HQ ones.
         if (previous.Quality != item.Quality &&
             ((previous.Quality == EItemQuality.Any && previous.ItemCount > item.ItemCount) ||
              (item.Quality == EItemQuality.Any && item.ItemCount > previous.ItemCount)))

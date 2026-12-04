@@ -51,7 +51,7 @@ internal static class UpdateGearset
                 throw new TaskException("Cannot update gearset while in combat");
             }
 
-            // The game's current set can belong to another job after an EquipItem job change; never update that one.
+            // The game's current set can belong to another job.
             byte job = Task.TargetClass is { } target
                 ? (byte)target
                 : FFXIVClientStructs.FFXIV.Client.Game.UI.PlayerState.Instance()->CurrentClassJobId;

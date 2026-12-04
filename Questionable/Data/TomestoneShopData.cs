@@ -4,7 +4,7 @@ namespace Questionable.Data;
 [RegisterSingleton]
 internal sealed class TomestoneShopData(IDataManager dataManager)
 {
-    // Shops of this type name a tomestone by its row in the Tomestones sheet, not by its item id.
+    // These shops name a tomestone by its Tomestones row, not its item id.
     private const int TomestoneShopType = 4;
 
     private readonly Lazy<HashSet<uint>> _tomestoneRows = new(() =>

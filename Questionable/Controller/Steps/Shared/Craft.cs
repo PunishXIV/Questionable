@@ -36,7 +36,6 @@ internal static class Craft
 
     internal const int MaxRetries = 10;
 
-    // Society crafts: the NPC that handed out the quest's materials hands them out again (Yok Huy 5348).
     internal static QuestStep? MaterialsGiver(Quest quest, byte craftSequence) =>
         quest.AllSequences()
             .Where(x => x.Sequence < craftSequence)
@@ -65,7 +64,6 @@ internal static class Craft
         return crafts.Count == 0 ? null : crafts;
     }
 
-    // A part a later craft uses is only needed as far as that craft still needs it, so a finished item needs nothing.
     internal static Dictionary<uint, int> Demand(IReadOnlyList<Need> crafts)
     {
         Dictionary<uint, int> needed = [];
@@ -75,7 +73,6 @@ internal static class Craft
             int wanted = needed.TryGetValue(craft.ItemId, out int later) ? Math.Min(craft.Count, later) : craft.Count;
             int missing = Math.Max(0, wanted - craft.Owned);
             int perCraft = Math.Max(1, craft.Yield);
-            // A zero entry still marks the part as used, so a finished item needs none of it.
             int runs = (missing + perCraft - 1) / perCraft;
             foreach (var (itemId, amount) in craft.Ingredients.Where(x => x.ItemId != 0 && x.Amount > 0))
                 needed[itemId] = needed.GetValueOrDefault(itemId) + runs * amount;
@@ -121,7 +118,7 @@ internal static class Craft
     internal static readonly TimeSpan SettleTime = TimeSpan.FromSeconds(1);
     internal static readonly TimeSpan WaitTimeout = TimeSpan.FromSeconds(30);
 
-    // Artisan isn't idle for a moment after a quest dialog, or while it solves a recipe another plugin just opened.
+    // Artisan isn't idle for a moment after a quest dialog.
     internal static bool IsSettled(ArtisanStatus status, ref TimeSpan? idleSince, TimeSpan elapsed)
     {
         ThrowIfHeld(status);
@@ -305,7 +302,6 @@ internal static class Craft
                     .Select(x => (x.ScriptInstruction.ExtractText(), x.ScriptArg)));
             }
 
-            // Quest-given materials (Ixal) mean the craft is still due; items left from an abandoned attempt don't count.
             bool questMaterials = Task.Quest.Info.AlliedSociety == EAlliedSociety.Ixal &&
                                   questFunctions.HasCraftMaterials(Task.ItemId!.Value);
             IReadOnlyList<CraftingItem>? listTargets = questMaterials ? null : CraftingBatch.Resolve(Task, requiredItemIds);
@@ -315,7 +311,6 @@ internal static class Craft
                 return false;
             }
 
-            // The step's own item keeps the recipe path below, which owns HQ retries and quest-given materials.
             bool single = Task.Try > 0 || questMaterials ||
                           Task.Quest.Info.AlliedSociety != EAlliedSociety.None || listTargets is not { Count: > 1 };
             IReadOnlyList<CraftingItem> targets = single ? _itemTargets : listTargets ?? _itemTargets;
@@ -379,7 +374,7 @@ internal static class Craft
 
         private bool StartTracking()
         {
-            // IsBusy includes queued startup/cleanup. SetStopRequest only pauses lists; Artisan has no cancel for just our work.
+            // Artisan has no cancel for just our work.
             _elapsed.Restart();
             _operationId = state.Id ??
                 throw new TaskException("Crafting work was not tracked; check Artisan before restarting");
@@ -492,7 +487,6 @@ internal static class Craft
             PlayerState* playerState = PlayerState.Instance();
             Job job = questWork != null && questWork.ClassJob.IsCrafter() ? questWork.ClassJob
                 : playerState != null ? (Job)playerState->CurrentClassJobId : Job.ADV;
-            // Artisan and Gather & Chill switch jobs through gearsets, so a job without one can't make or gather anything.
             Dictionary<Job, short> levels = classJobUtils.GetJobGearSets(combatOnly: false)
                 .GroupBy(x => x.ClassJob).ToDictionary(x => x.Key, x => x.First().Level);
             Func<Job, int> level = x => levels.GetValueOrDefault(x);
@@ -559,7 +553,6 @@ internal static class Craft
             return tasks;
         }
 
-        // One planned item: Artisan makes the given recipe until the inventory holds the part's total.
         private bool StartPart(CraftingItem part)
         {
             _itemTargets = [part];
@@ -666,7 +659,6 @@ internal static class Craft
             return Inventory.Count(item.ItemId, item.Quality, collectables: true);
         }
 
-        // On a crafting class combat doesn't make sense, and we can't change classes in combat.
         public override bool ShouldInterruptOnDamage() => false;
     }
 }

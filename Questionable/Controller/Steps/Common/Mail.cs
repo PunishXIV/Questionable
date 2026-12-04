@@ -16,7 +16,7 @@ internal static class Mail
     internal static bool HasMail(Configuration configuration) =>
         Waiting(MogmailIpc.RewardLetters, CharacterRun.CurrentId, configuration.Characters.EmptyMailCount);
 
-    // The game's purchase-letter count can stay up with an empty mailbox; saved so list runs don't send every alt to the moogle.
+    // The game's purchase-letter count can stay up with an empty mailbox.
     internal static bool Waiting(uint? letters, ulong? characterId, Dictionary<ulong, uint> emptyCounts)
     {
         if (characterId is not { } id || !emptyCounts.TryGetValue(id, out uint empty))
@@ -38,7 +38,6 @@ internal static class Mail
 
     internal sealed record Moogle(EAetheryteLocation City, uint NpcId, uint TerritoryId, Vector3 Position);
 
-    // From the zones' event layouts; New Gridania and Limsa's Lower Decks have none.
     internal static readonly Moogle[] CityMoogles =
     [
         new(EAetheryteLocation.Limsa, 1003567, 128, new(18.515f, 44.5f, 159.012f)),
@@ -65,7 +64,6 @@ internal static class Mail
         IQuestGameState gameState,
         ILogger<Factory> logger) : ITaskFactory
     {
-        // /qst mail: the player asked, so it may travel to the grand company's city.
         public List<ITask>? CommandTasks()
         {
             if (!mogmail.IsInstalled)
@@ -94,7 +92,6 @@ internal static class Mail
                 return Claim(new Moogle(EAetheryteLocation.None, nearby.BaseId, clientState.TerritoryType, nearby.Position));
             }
 
-            // Mail comes in batches; travelling to a city for each one costs a teleport every time.
             if (CityMoogles.FirstOrDefault(x => x.TerritoryId == clientState.TerritoryType) is not { } moogle)
                 return [];
 
@@ -122,7 +119,6 @@ internal static class Mail
         ILogger<TakeExecutor> logger) : TaskExecutor<Take>, IStoppable
     {
         private static readonly TimeSpan GiveUpAfter = TimeSpan.FromMinutes(2);
-        // The letter list loads after the mailbox opens; an early claim finds nothing to take.
         private static readonly TimeSpan ListLoadTime = TimeSpan.FromSeconds(5);
         private DateTime _giveUpAt;
         private DateTime _nextTry;
@@ -176,7 +172,7 @@ internal static class Mail
             return ETaskResult.StillRunning;
         }
 
-        // Auto Pop starts right after the claim ends, so Mogmail must stay idle for two checks in a row.
+        // Auto Pop starts right after the claim ends.
         private ETaskResult WaitForMogmail()
         {
             if (mogmail.IsBusy)
@@ -216,7 +212,6 @@ internal static class Mail
             Finish();
         }
 
-        // Only a run QST started; Mogmail's own runs are left alone.
         private void StopMogmail()
         {
             if (_claiming && mogmail.IsBusy && mogmail.Stop())

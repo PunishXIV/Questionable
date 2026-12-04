@@ -80,7 +80,6 @@ internal sealed class GameIcons(
             string.Create(CultureInfo.InvariantCulture, $"Questionable icon {iconId}@{size}"));
     }
 
-    // GPU scaling 80px icons to text height looks grainy, so each pixel averages its source area.
     internal static byte[] Downscale(byte[] bgra, int width, int height, int size)
     {
         byte[] result = new byte[size * size * 4];

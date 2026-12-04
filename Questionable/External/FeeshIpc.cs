@@ -2,7 +2,7 @@ using Questionable.Controller.Steps.Shared;
 
 namespace Questionable.External;
 
-// WahTools runs every IPC catch under one shared owner, so its release and stop reach other plugins' catches too.
+// WahTools' release and stop also reach other plugins' catches.
 [RegisterSingleton]
 internal sealed class FeeshIpc : Ipc, IDisposable
 {
@@ -37,7 +37,6 @@ internal sealed class FeeshIpc : Ipc, IDisposable
     public bool IsAvailable() => ReadStatus() != null;
     public bool? GetBusy() => Read(_isBusy);
 
-    // Catch takes how many more to catch, and keeps them from being discarded until released.
     public FeeshStartResult StartCatch(uint fishId, int additionalCount, int minCollectability, out string message)
     {
         message = "";
@@ -70,7 +69,7 @@ internal sealed class FeeshIpc : Ipc, IDisposable
             }
 
             _operation.AcceptCatch(id);
-            // A release still retrying from an earlier catch would drop this one's hold.
+            // An earlier release still retrying would drop this hold.
             _releaseTriedAt = null;
             _heldFish = fishId;
             return FeeshStartResult.Started;
@@ -143,7 +142,7 @@ internal sealed class FeeshIpc : Ipc, IDisposable
         }
     }
 
-    // QuestController stops polling once the job is released, but the release can still be pending.
+    // QuestController stops polling before the release is through.
     private void OnFrameworkUpdate(IFramework framework) => RetryRelease();
 
     private void RetryRelease(bool force = false)
@@ -157,7 +156,7 @@ internal sealed class FeeshIpc : Ipc, IDisposable
         TryRelease();
     }
 
-    // CatchStatus: "Idle", "fishing <progress>", "finishing <progress>", then "done|partial|failed|stopped <progress>[: why]".
+    // "Idle", "fishing|finishing <progress>", then "done|partial|failed|stopped <progress>[: why]".
     internal static EFeeshJobState ParseState(string? text)
     {
         if (text == null)
@@ -185,7 +184,7 @@ internal sealed class FeeshIpc : Ipc, IDisposable
     [EzIPCEvent("Feesh.CatchDone")]
     private void OnCatchDone(uint fishId, bool done)
     {
-        // May arrive off the framework thread; the next poll applies it. Other plugins' catches report here too.
+        // May arrive off the framework thread.
         lock (_catchDoneLock)
         {
             if (fishId == _requestedFish)
@@ -193,7 +192,7 @@ internal sealed class FeeshIpc : Ipc, IDisposable
         }
     }
 
-    // Stop ends everything Feesh is doing, so it's only sent while a catch job is running.
+    // Stop ends everything Feesh is doing.
     private void SendStop(EFeeshJobState state)
     {
         if (!_operation.TryBeginStop(out Guid id))
@@ -244,7 +243,7 @@ internal sealed class FeeshIpc : Ipc, IDisposable
         DisposeAll(_disposalTokens);
         IpcInvoke.TryOnFrameworkThread(_framework, () => RetryRelease(force: true), _logger);
 
-        // Framework unloading can skip both the final retry and the controller's cancellation.
+        // Unloading can skip the final retry.
         if (_heldFish != null || _releaseTriedAt != null)
             _logger.LogWarning("Feesh still keeps fish caught for Questionable. Release them in WahTools.");
     }
@@ -333,7 +332,6 @@ internal sealed class FishingState(TimeProvider? timeProvider = null)
         return id;
     }
 
-    // Feesh has no job IDs, so the local ID is used for both.
     public void AcceptCatch(Guid id) => AcceptRequest(id, id);
 
     public void ObserveCatch(Guid id, EFeeshJobState state, string message, bool? catchDone, bool? busy)
@@ -347,7 +345,6 @@ internal sealed class FishingState(TimeProvider? timeProvider = null)
             ? ExternalOperationStatus.CancelRequested
             : ExternalOperationStatus.Running;
 
-        // CatchDone fires once the rod is away and travel has stopped.
         if (catchDone is { } met)
         {
             ObserveStatus(id, Final(state, met), message);
@@ -363,7 +360,7 @@ internal sealed class FishingState(TimeProvider? timeProvider = null)
         if (HasStarted && state is EFeeshJobState.Done or EFeeshJobState.Partial or EFeeshJobState.Failed
                 or EFeeshJobState.Cancelled or EFeeshJobState.Stopped)
         {
-            // Without CatchDone, finish once WahTools stays idle. Observe stopping once: it resets the idle streak.
+            // Observe stopping once: it resets the idle streak.
             if (Status != ExternalOperationStatus.CancelRequested)
                 ObserveStatus(id, ExternalOperationStatus.CancelRequested, message);
             ObserveIdle(busy);
@@ -372,7 +369,7 @@ internal sealed class FishingState(TimeProvider? timeProvider = null)
             return;
         }
 
-        // Until our job is seen running, an ended line may be the previous job's.
+        // Until our job runs, an ended line may be the previous job's.
         bool startupTimedOut = !HasStarted && _clock.GetElapsedTime(_requestedAt) >= TimeSpan.FromSeconds(30);
         bool unknown = state is EFeeshJobState.Unavailable or EFeeshJobState.Unrecognized ||
                        (HasStarted && state == EFeeshJobState.None) || startupTimedOut;
@@ -395,7 +392,7 @@ internal sealed class FishingState(TimeProvider? timeProvider = null)
         if (!HasOperation || IsFinished)
             return;
         StopRequested = true;
-        // Unknown stays unknown, and observing stopping again would reset the idle streak.
+        // Observing stopping again would reset the idle streak.
         if (Status is not (ExternalOperationStatus.Unknown or ExternalOperationStatus.CancelRequested))
             ObserveStatus(Id!.Value, ExternalOperationStatus.CancelRequested, "Stopping fishing");
     }
@@ -403,7 +400,6 @@ internal sealed class FishingState(TimeProvider? timeProvider = null)
     public bool TryBeginStop(out Guid id)
     {
         id = Id.GetValueOrDefault();
-        // FeeshIpc only sends Stop while a catch job is running, so this is safe after a lost start reply.
         if (!HasOperation || IsFinished || !(StopRequested || IsAbandoned) || _stopAccepted ||
             (_lastStopAttempt is { } last && _clock.GetElapsedTime(last) < TimeSpan.FromSeconds(2)))
             return false;

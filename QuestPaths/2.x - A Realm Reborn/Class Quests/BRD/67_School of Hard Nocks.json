@@ -24,43 +24,93 @@
       "TerritoryId": 148,
       "Steps": [
         {
+          "Position": [-87.448326, -3.8114734, -77.68485],
+          "InteractionType": "WalkTo"
+        },
+        {
           "DataId": 2001173,
           "Position": [-88.24298, 3.768982, -88.24298],
+          "StopDistance": 15,
           "InteractionType": "Action",
           "Action": "Heavy Shot",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,2]
         },
         {
+          "Position": [-113.806755, -3.824695, -61.20561],
+          "InteractionType": "WalkTo",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,4]
+            }
+          }
+        },
+        {
           "DataId": 2001171,
           "Position": [-115.58716, -3.402832, -51.07196],
+          "StopDistance": 15,
           "InteractionType": "Action",
           "Action": "Heavy Shot",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,4]
         },
         {
+          "Position": [-142.90863, -1.355497, -69.45994],
+          "InteractionType": "WalkTo",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,8]
+            }
+          }
+        },
+        {
           "DataId": 2000940,
           "Position": [-143.32806, -0.41204834, -58.884644],
+          "StopDistance": 15,
           "InteractionType": "Action",
           "Action": "Heavy Shot",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,8]
         },
         {
+          "Position": [-154.95493, 4.0352364, -132.85217],
+          "InteractionType": "WalkTo",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
+            }
+          }
+        },
+        {
           "DataId": 2000939,
           "Position": [-166.97955, 10.2387085, -138.41461],
+          "StopDistance": 15,
           "InteractionType": "Action",
           "Action": "Heavy Shot",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 1}]
         },
         {
+          "Position": [-114.08684, 7.6589117, -173.19547],
+          "InteractionType": "WalkTo",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
+            }
+          }
+        },
+        {
           "DataId": 2000938,
           "Position": [-120.68359, 12.49707, -182.39111],
+          "StopDistance": 15,
           "InteractionType": "Action",
           "Action": "Heavy Shot",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 2}]
         },
         {
+          "Position": [-74.71171, -4, -190.44055],
+          "InteractionType": "WalkTo"
+        },
+        {
           "DataId": 2000937,
           "Position": [-80.76605, -2.3651733, -196.49048],
+          "StopDistance": 15,
           "InteractionType": "Action",
           "Action": "Heavy Shot"
         }

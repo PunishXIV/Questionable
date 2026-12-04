@@ -227,7 +227,6 @@ internal static class Combat
                 return ETaskResult.StillRunning;
             }
 
-            // The last step only progresses when the game moves to a new sequence, so this waits indefinitely.
             if (Task.IsLastStep)
                 return ETaskResult.StillRunning;
 

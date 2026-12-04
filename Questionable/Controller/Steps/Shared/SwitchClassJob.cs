@@ -43,7 +43,7 @@ internal static class SwitchClassJob
         return NeedsSwitch(accepted, current, questJobs, current.Level(), accepted.Level(), questLevel, fights) ? accepted : null;
     }
 
-    // Any-job quests still need a high enough combat job (2012 left on ARC 4; 661's fight started on WVR).
+    // Any-job quests still need a high enough combat job (2012, 661).
     internal static bool NeedsSwitch(Job accepted, Job current, IReadOnlyList<Job> questJobs, int currentLevel,
         int acceptedLevel, int questLevel, bool fights = false) =>
         accepted != Job.ADV && accepted != current && questJobs.Count > 0 &&
@@ -60,7 +60,7 @@ internal static class SwitchClassJob
     internal sealed class Executor(ClassJobUtils classJobUtils, IDataManager dataManager)
         : DelayedTaskExecutor<Task>(TimeSpan.Zero), IToastAware
     {
-        // "Unable to change classes." and "Unable to equip “<gear set>.”", each with "Insufficient Armoury Chest space."
+        // "Insufficient Armoury Chest space."
         private static readonly uint[] ArmoryFullMessages = [722, 759];
         // "Unable to equip “<gear set>.” One or more items missing."
         private const uint ItemsMissingMessage = 760;
@@ -84,7 +84,6 @@ internal static class SwitchClassJob
                 throw new NeedsPlayerException($"The Armoury Chest is full, so the game won't switch to {Task.ClassJob}. Make room in it, then restart Questionable.");
             if (_itemsMissing)
                 throw new NeedsPlayerException($"The {Task.ClassJob} gearset is missing items, so the game won't switch to it. Update the gearset, then restart Questionable.");
-            // A shop or event still closing isn't a failed switch.
             if (!ClassJobUtils.CanSwitchJob)
             {
                 _giveUpAt = null;

@@ -1,13 +1,12 @@
 using Quest = Questionable.Domain.Quest;
 namespace Questionable.Controller.Steps.Shared;
 
-// Zone-leaving detours only start right before an accept, whose replanned step walks back to the giver.
+// Only before an accept: its replanned step walks back to the giver.
 internal static class BetweenQuests
 {
     internal static bool IsAcceptStep(QuestStep step, bool questAccepted) =>
         step is { InteractionType: EInteractionType.AcceptQuest, Position: not null } && !questAccepted;
 
-    // Event quests are a short run of their own; a detour in the middle of one isn't what anyone asked for.
     internal static bool CanDetour(Quest quest, QuestStep step, QuestFunctions questFunctions, ICondition condition,
         GameFunctions gameFunctions, QuestPriorityManager priorityManager) =>
         quest.Info is not QuestInfo { IsSeasonalEvent: true } &&
@@ -19,7 +18,6 @@ internal static class BetweenQuests
         Func<ElementId, bool> isReady) =>
         acceptOnly.Any(isAccepted) && acceptOnly.Any(isReady);
 
-    // Per character and never reset on success, so an on-and-off failure still fades out without blocking the next character.
     internal sealed class Backoff(Func<ulong?>? character = null)
     {
         private readonly Func<ulong?> _character = character ?? (() => CharacterRun.CurrentId);

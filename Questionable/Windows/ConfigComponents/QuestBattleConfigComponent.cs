@@ -91,7 +91,7 @@ internal sealed class QuestBattleConfigComponent : ConfigComponent, IDisposable
             .Where(x => x != Job.ADV && !x.IsCrafter() && !x.IsGatherer() && (x.IsClass() || !x.HasBaseClass()))
             .SelectMany(x => _questRegistry.GetKnownClassJobQuests(x, includeRoleQuests: false)
             .Select(y => (y.QuestId, ClassJob: x)))
-            // Arcanist's follow-up job can be Scholar, which is listed on its own too (1097).
+            // Arcanist's follow-up Scholar is listed on its own too (1097).
             .GroupBy(x => x.QuestId)
             .ToDictionary(x => x.Key, x => x.Last().ClassJob);
         Dictionary<Job, List<BattleInfo>> jobQuestBattles = questIdsToJob.Values.Distinct()
@@ -159,7 +159,6 @@ internal sealed class QuestBattleConfigComponent : ConfigComponent, IDisposable
             .ToImmutableDictionary(x => x.Key,
                 x =>
                     x.Value
-                        // Level 10 class quests share one quest battle, whether the class was the first or picked up later.
                         .DistinctBy(y => y.CfcId)
                         .OrderBy(y => y.JournalGenreId)
                         .ThenBy(y => y.SortKey)

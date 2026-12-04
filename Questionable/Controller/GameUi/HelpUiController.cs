@@ -86,13 +86,13 @@ internal sealed class HelpUiController : IDisposable
     {
         if (_questController.IsRunning || _questController.AutomationType != QuestController.EAutomationType.Manual)
         {
-            // Closing during setup doesn't stick (see EventTutorial), so wait a frame.
+            // Closing during setup doesn't stick, so wait a frame.
             string addonName = args.AddonName;
             _framework.RunOnTick(() => CloseActiveHelp(addonName));
         }
     }
 
-    // A closed addon's id gets reused; the agent then refreshed the Crafting Log as its notice and crashed.
+    // A closed addon's id gets reused, which crashed the Crafting Log.
     private unsafe void CloseActiveHelp(string addonName)
     {
         if (!_gameGui.TryGetAddonByName(addonName, out AtkUnitBase* addon) || !addon->IsVisible)
@@ -129,7 +129,6 @@ internal sealed class HelpUiController : IDisposable
         addon->FireCallbackInt(13);
     }
 
-    // The game can open this when Duty Finder is first opened during Sastasha.
     private unsafe void MultipleHelpPostSetup(AddonEvent type, AddonArgs args)
     {
         if (_questController.StartedQuest?.Quest.Id.Value == 245)

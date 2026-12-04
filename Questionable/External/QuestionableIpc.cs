@@ -335,7 +335,7 @@ internal sealed class QuestionableIpc : IDisposable
         return true;
     }
 
-    // Unknown names fail the whole call, so a typo doesn't quietly drop a society.
+    // Unknown names fail the whole call, so a typo doesn't drop a society.
     internal static List<EAlliedSociety>? ParseSocieties(IEnumerable<string> names)
     {
         List<EAlliedSociety> result = [];
@@ -444,7 +444,7 @@ internal sealed class QuestionableIpc : IDisposable
         return false;
     }
 
-    // Automaton's AutoRetainer x Questionable runs event quests on each character mid-pass; that must not cancel the pass.
+    // Automaton runs event quests mid-pass; that must not cancel the pass.
     private void MarkPassRun()
     {
         if (!_retainerPass.IsActive)

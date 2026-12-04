@@ -4,7 +4,6 @@ internal static class NpcVisit
 {
     internal static void Talk(uint npcId, GameFunctions gameFunctions, ICondition condition, ref DateTime nextTry)
     {
-        // TextAdvance moves the NPC's talk along.
         if (condition[ConditionFlag.OccupiedInEvent] || condition[ConditionFlag.OccupiedInQuestEvent])
             return;
 

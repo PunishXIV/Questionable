@@ -27,7 +27,6 @@ internal sealed class GatherChillIpc : Ipc, IDisposable
     }
 
     public override string InternalName => "GatherChill";
-    // Only the current Gather & Chill is supported; answering at all means it is loaded.
     public bool IsAvailable() => GetBusy() != null;
     public override bool IsReady() => IsAvailable();
     public bool? GetBusy() => Read(_isBusy);
@@ -56,7 +55,6 @@ internal sealed class GatherChillIpc : Ipc, IDisposable
                 return GatherStartResult.Started;
             }
 
-            // Gather & Chill's refusals use the same numbers as GatherStartResult.
             if (result != (int)GatherStartResult.Started && Enum.IsDefined((GatherStartResult)result) &&
                 result >= (int)GatherStartResult.Busy)
             {
@@ -171,7 +169,6 @@ internal sealed class GatherChillProvider(GatherChillIpc gatherChillIpc, Gatheri
         return busy == true || (busy == null && gatherChillIpc.IsAvailable());
     }
 
-    // Gathering always goes through Gather & Chill; steps naming a quest-specific node (e.g. 3833) still walk there.
     public override bool HandlesTravel(QuestStep step) => step is { InteractionType: EInteractionType.Gather, DataId: null };
 
     public override OperationStatusView? GetStatusView() => StatusView(
@@ -206,7 +203,7 @@ internal sealed class GatheringController(
     ICondition condition,
     IDataManager dataManager)
 {
-    // Gather & Chill can circle nodes it never finds valid (Latex on a Lv1 Botanist); QST waited forever.
+    // Gather & Chill can circle nodes it never finds valid.
     internal static readonly TimeSpan NoProgressLimit = TimeSpan.FromMinutes(5);
 
     public enum EStatus
@@ -269,7 +266,7 @@ internal sealed class GatheringController(
         bool satisfied = status == ExternalOperationStatus.Succeeded && GetItemCount(request) >= request.Quantity;
         if (!satisfied && status == ExternalOperationStatus.Succeeded)
         {
-            // The last gathered item can reach the bags after Gather & Chill reports success.
+            // The last item can arrive after Gather & Chill reports success.
             _shortSince ??= TimeProvider.System.GetTimestamp();
             if (TimeProvider.System.GetElapsedTime(_shortSince.Value) < TimeSpan.FromSeconds(2))
                 return EStatus.Gathering;
@@ -318,7 +315,6 @@ internal sealed class GatheringController(
         }
         catch (Exception)
         {
-            // Falls back to the id; the stop message matters more than the name.
         }
 
         return itemId.ToString(CultureInfo.InvariantCulture);
@@ -343,7 +339,7 @@ internal sealed class GatheringController(
         if (inventoryManager == null)
             throw new TaskException("Inventory is unavailable; cannot verify gathering");
 
-        // Quest-only items (EventItem ids) sit in Key Items, which the normal count skips.
+        // EventItem ids sit in Key Items, which the normal count skips.
         if (request.ItemId >= EventItemStart)
             return inventoryManager->GetItemCountInContainer(request.ItemId, InventoryType.KeyItems);
 

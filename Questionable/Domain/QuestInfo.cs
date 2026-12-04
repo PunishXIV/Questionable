@@ -9,7 +9,7 @@ namespace Questionable.Domain;
 
 internal sealed class QuestInfo : IQuestInfo
 {
-    // XIVAPI's formula with ParamGrow at the quest level; synced quests (HW+ society dailies) scale instead.
+    // XIVAPI's formula with ParamGrow at the quest level.
     internal static uint ScaleExperience(ushort expFactor, ushort scaledQuestXp, byte questExpModifier) =>
         (uint)((ulong)expFactor * scaledQuestXp * questExpModifier / 100);
 
@@ -89,7 +89,7 @@ internal sealed class QuestInfo : IQuestInfo
         AlliedSociety = (EAlliedSociety)quest.BeastTribe.RowId;
         AlliedSocietyQuestGroup = quest.DailyQuestPool;
         AlliedSocietyRank = (EAlliedSocietyRank)quest.BeastReputationRank.RowId;
-        // 65535: a rank-up quest that needs a full bar at its rank; 0: open as soon as the rank is reached (Qitari stelae 3800-3805).
+        // 65535: needs a full bar; 0: open as soon as the rank is reached (3800-3805).
         NeedsFullReputation = quest.BeastReputationValue == ushort.MaxValue;
         SocietyRepValue = quest.ReputationReward;
         ClassJobs = QuestInfoUtils.AsList(quest.ClassJobCategory0.ValueNullable!);

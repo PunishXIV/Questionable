@@ -111,7 +111,6 @@ internal sealed class YesNoChoiceHandler : IDisposable
         if (!ShouldHandleUi)
             return;
 
-        // A newly opened dialog is a new start attempt (e.g. after an attack cancelled the last one); only re-checks of an open one may skip it.
         _questBattleConfirmation = null;
         HandleSelectYesno((AddonSelectYesno*)args.Addon.Address, checkAllSteps: false);
     }
@@ -194,7 +193,7 @@ internal sealed class YesNoChoiceHandler : IDisposable
         return false;
     }
 
-    // After a restart the player can already be in a later step's dialogue; only answer an explicit matching choice.
+    // After a restart the player can be in a later step's dialogue; answer only exact matches.
     internal unsafe bool TryHandleStartupDialogue()
     {
         if (_questController.HasExternalOperation || _questController.StartedQuest is not { } quest ||
@@ -269,7 +268,6 @@ internal sealed class YesNoChoiceHandler : IDisposable
             if (dialogueChoice.Type != EDialogChoiceType.YesNo)
                 continue;
 
-            // A null prompt with Yes means the sheet key isn't known yet.
             if (dialogueChoice.Prompt == null && dialogueChoice.Yes)
             {
                 _logger.LogInformation("Forcing Yes because no key for this prompt is currently available.");
@@ -315,14 +313,13 @@ internal sealed class YesNoChoiceHandler : IDisposable
         if (step is { InteractionType: EInteractionType.SinglePlayerDuty } &&
             _bossModIpc.CanRunQuestBattle(questId, step.SinglePlayerDutyOptions))
         {
-            // "Duty calls" yes/no. After a wipe the game uses DifficultySelectYesNo instead.
             return true;
         }
 
         return false;
     }
 
-    // 823 requests the configured difficulty. Click Yes (Normal) if the duty does not start.
+    // Click Yes (Normal) if 823 didn't start the duty.
     private unsafe void ConfirmQuestBattle(AddonSelectYesno* addonSelectYesno, Quest quest,
         QuestStep step, string actualPrompt)
     {
@@ -369,7 +366,7 @@ internal sealed class YesNoChoiceHandler : IDisposable
         if (now < confirmation.NextCheckAt)
             return;
 
-        // The duty prompt can keep OccupiedInCutSceneEvent set, so only loading blocks the confirmation.
+        // The duty prompt can keep OccupiedInCutSceneEvent set.
         bool loading = _condition[ConditionFlag.BetweenAreas] || _condition[ConditionFlag.BetweenAreas51];
         string? prompt = null;
         bool ready = false;

@@ -102,7 +102,7 @@ internal sealed class EventInfoComponent
         x => questFunctions.IsReadyToAcceptQuest(x),
         x => questData.GetQuestInfo(x).PreviousQuests.Select(p => (ElementId)p.QuestId));
 
-    // IPC callers (Automaton) stop at the first quest that won't start, so a locked one is listed only after its unlock.
+    // Automaton stops at the first quest that won't start.
     internal static List<ElementId> GetActiveQuests(IEnumerable<Event> events,
         Func<ElementId, bool> isAccepted, Func<ElementId, bool> isComplete, Func<ElementId, bool> isUnobtainable,
         Func<ElementId, bool> isReady, Func<ElementId, IEnumerable<ElementId>> previous)

@@ -58,7 +58,6 @@ internal sealed class QuestLinesComponent
             DrawNode(questInfo, before);
     }
 
-    // Children are only looked up once a node is opened, so long story chains stay cheap.
     private void DrawNode(IQuestInfo questInfo, bool before)
     {
         using ImRaii.IdDisposable id = ImRaii.PushId(questInfo.QuestId.ToString());

@@ -249,7 +249,7 @@ internal sealed class DailiesController(
 
     internal static bool StopsBeforeStory(bool byHand, bool daily, bool next) => byHand && !daily && next;
 
-    // A Realm Reborn societies offer three dailies per rank; without a cap one of them takes all 12 allowances.
+    // Without a cap one A Realm Reborn society takes all 12 allowances.
     internal const int ArrDailies = 3;
 
     internal static bool IsArr(EAlliedSociety society) => society is >= EAlliedSociety.Amaljaa and <= EAlliedSociety.Ixal;

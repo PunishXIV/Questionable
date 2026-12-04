@@ -13,7 +13,7 @@ internal static class Fish
             if (step.InteractionType != EInteractionType.Fish)
                 yield break;
 
-            // An unavailable provider must not turn an unmet fishing objective into an empty queue.
+            // An unavailable provider must not turn an unmet objective into an empty queue.
             yield return new Task(quest, step.ItemsToGather.FirstOrDefault(), step.CompletionQuestVariablesFlags);
             foreach (GatheredItem item in step.ItemsToGather.Skip(1))
                 yield return new Task(quest, item, step.CompletionQuestVariablesFlags);
@@ -93,14 +93,13 @@ internal static class Fish
 
             if (_state.IsFinished)
             {
-                // Quest flags decide: our stop makes Feesh report failed, and its count can lag one fish.
+                // Our stop makes Feesh report failed, and its count can lag one fish.
                 if (HasCompletedObjectives(Task, _gameState))
                 {
                     Release();
                     return ETaskResult.TaskComplete;
                 }
 
-                // The quest flags can trail the last catch.
                 _completedAt ??= TimeProvider.System.GetTimestamp();
                 if (TimeProvider.System.GetElapsedTime(_completedAt.Value) < TimeSpan.FromSeconds(2))
                     return ETaskResult.StillRunning;
@@ -114,7 +113,7 @@ internal static class Fish
 
             if (_state.NeedsConfirmation)
                 throw new TaskException(_state.BlockReason!);
-            // Stop late: Feesh ends by itself after the last catch, unless it counts differently and fishes on.
+            // Stop late: Feesh ends by itself after the last catch.
             if (HasCompletedObjectives(Task, _gameState) && !_state.StopRequested)
             {
                 _objectivesMetAt ??= TimeProvider.System.GetTimestamp();
@@ -174,7 +173,6 @@ internal static class Fish
 
     private static bool HasCompletedObjectives(Task task, IQuestGameState gameState)
     {
-        // Matching quest flags count as done even for quests whose fish are consumed or are key items.
         if (task.HasCompletionFlags && gameState.GetQuestProgressInfo(task.Quest.Id) is { } work &&
             QuestWorkUtils.Matches(task.CompletionFlags, work))
             return true;

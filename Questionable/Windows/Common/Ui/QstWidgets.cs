@@ -274,7 +274,7 @@ internal static class QstWidgets
         return new PageScope(id, pages.First(x => x.Id == open).Label);
     }
 
-    // The window's own clip rect stops at its padding, so the panel needs a wider one to reach the edges.
+    // The window's own clip rect stops at its padding.
     private static void DrawMenuPanel(float width)
     {
         ImGuiStylePtr style = ImGui.GetStyle();
@@ -374,7 +374,7 @@ internal static class QstWidgets
         return clicked;
     }
 
-    // Easing, sliding bar, page fade, gradients and card depth ported from WrathCombo's UI-Redesign branch (PunishXIV).
+    // Easing, sliding bar, page fade, gradients and card depth are from WrathCombo.
     private static readonly Dictionary<uint, float> Eased = [];
     private static readonly Dictionary<string, Vector2> NavBars = [];
     private static readonly Dictionary<string, (string Key, float Fade)> PageFades = [];

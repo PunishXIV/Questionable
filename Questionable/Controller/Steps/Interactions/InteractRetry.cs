@@ -1,6 +1,6 @@
 namespace Questionable.Controller.Steps.Interactions;
 
-// Mounted, in the air or before the object has loaded, the game takes an interaction without doing it.
+// Mounted, in the air or before the object loads, the game takes an interaction without doing it.
 internal sealed class InteractRetry(DateTime now)
 {
     internal const int MaxTries = 10;

@@ -127,7 +127,6 @@ internal sealed class DalamudInitializer : IDisposable
         }
     }
 
-    // Movement another plugin is doing isn't a failed path.
     internal static bool IsPlayerCaused(MovementController.PathfindingFailureReason reason) =>
         reason is MovementController.PathfindingFailureReason.MovementBlocked;
 
@@ -163,7 +162,7 @@ internal sealed class DalamudInitializer : IDisposable
         }
     }
 
-    // Rotation plugins can raise the same refusal toast many times a second.
+    // Rotation plugins can raise the same toast many times a second.
     internal static bool Repeats(string text, string? last, TimeSpan quiet) => text == last && quiet < TimeSpan.FromSeconds(5);
 
     private void ToggleQuestWindow()

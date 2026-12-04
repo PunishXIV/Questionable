@@ -148,7 +148,7 @@ internal sealed class ReportApi : IDisposable
         long latest = (now ?? DateTimeOffset.UtcNow).AddMinutes(5).ToUnixTimeMilliseconds();
         if (reply is not { At: > 0, Quests: not null } || !ValidTime(reply.At, latest))
             return null;
-        // Report writes and summary reads can be served by different Worker clocks.
+        // Writes and reads can be served by different Worker clocks.
         long evidenceLimit = Math.Min(latest, reply.At + (long)TimeSpan.FromMinutes(5).TotalMilliseconds);
         Dictionary<string, Dictionary<string, PathReports>> quests = [];
         foreach ((string quest, Dictionary<string, PathReports>? paths) in reply.Quests)

@@ -39,14 +39,12 @@ internal static class Interact
         return fallback;
     }
 
-    // The current combat job can usually take a battle society quest too, so the society job has to be forced.
     internal static Job? SocietyJobSwitch(IReadOnlyList<Job> acceptableJobs, Job current, EAlliedSociety society,
         Job societyJob, bool lowest, Func<Job> combatJob)
     {
         if (society != EAlliedSociety.None)
             return societyJob != Job.ADV && current != societyJob && acceptableJobs.Contains(societyJob) ? societyJob : null;
 
-        // With 'Lowest level' the society job keeps changing, so every other quest goes back to the preferred job.
         if (!acceptableJobs.Contains(current) || !lowest && (societyJob == Job.ADV || current != societyJob))
             return null;
 
@@ -54,7 +52,7 @@ internal static class Interact
         return back != Job.ADV && back != current && acceptableJobs.Contains(back) ? back : null;
     }
 
-    // A crafter or gatherer can take most story quests, but the quest's fights then fail (Operation Archon on FSH).
+    // A crafter or gatherer can accept, but the quest's fights then fail.
     internal static bool NeedsCombatJob(Job current, IReadOnlyList<Job> questJobs, EAlliedSociety society) =>
         society == EAlliedSociety.None && current is >= Job.CRP and <= Job.FSH &&
         questJobs.Any(x => x is not (>= Job.CRP and <= Job.FSH or Job.ADV));
@@ -64,7 +62,6 @@ internal static class Interact
 
     internal const int MaxUnmountTries = 3;
 
-    // A mount the game won't let you leave still gets the interaction once the tries run out.
     internal static bool ShouldUnmount(bool mounted, bool isGatheringPoint, int tries) =>
         mounted && !isGatheringPoint && tries < MaxUnmountTries;
 
@@ -83,7 +80,6 @@ internal static class Interact
 
                 if (step.InteractionType is EInteractionType.AcceptQuest && sequence.Sequence > 0 && redoUtil.IsActive())
                 {
-                    // Can't accept other quests during NG+
                     yield break;
                 }
                 if (step.InteractionType is EInteractionType.CompleteQuest ||
@@ -136,7 +132,6 @@ internal static class Interact
             if (!step.DataId.HasValue)
                 throw new ArgumentException($"{nameof(step.DataId)} is missing", nameof(step));
 
-            // if we're fast enough, it is possible to get the smalltalk prompt
             if (sequence.Sequence == 0 && sequence.Steps.IndexOf(step) == 0)
                 yield return new WaitAtEnd.WaitDelay();
 
@@ -215,7 +210,7 @@ internal static class Interact
 
         public override ETaskResult Update()
         {
-            // MappingTheRealm can stop at the edge of the game's range, and a plain retry ends at the same spot.
+            // MappingTheRealm can stop at the edge of the game's range.
             if (_tooFar)
                 return Task.MovedCloser
                     ? throw new TaskException(string.Create(CultureInfo.InvariantCulture,
@@ -256,13 +251,12 @@ internal static class Interact
                 return ETaskResult.StillRunning;
             }
 
-            // The game's own dismount on interact can pass for the finished interaction, so get off the mount first.
+            // The game's own dismount can pass for the finished interaction.
             bool mounted = condition[ConditionFlag.Mounted];
             bool isGatheringPoint = gameObject.ObjectKind == ObjectKind.GatheringPoint;
             // While flying, dismount only makes the mount land.
             if (mounted && !isGatheringPoint && condition[ConditionFlag.InFlight])
             {
-                // The game refuses an interaction in the air, and QST would only notice through the stuck handling.
                 if (_landingTries++ >= 20)
                 {
                     logger.LogWarning("Still flying near {DataId} after trying to land, travelling to it again", Task.DataId);
@@ -292,7 +286,7 @@ internal static class Interact
                 _reportedStillMounted = true;
             }
 
-            // In the air the game rejects the interaction but still reports success.
+            // In the air the game rejects the interaction but reports success.
             if (condition[ConditionFlag.Jumping] || condition[ConditionFlag.Jumping61] || IsFalling())
             {
                 _continueAt = DateTime.Now.AddSeconds(0.25);
@@ -409,7 +403,6 @@ internal static class Interact
             {
                 var jobGearSets = classJobUtils.GetJobGearSets(combatOnly: false);
                 Job currentJob = (Job)player.ClassJob.Value.RowId;
-                // The current job needs no gear set to switch to (152 and 639 on FSH without one).
                 List<Job> acceptableJobs = [.. Task.Quest.Info.ClassJobs
                     .Where(x => jobGearSets.Count == 0 || x == currentJob || jobGearSets.Any(v => v.ClassJob.Equals(x)))
                     .OrderByDescending(x => jobGearSets.Where(v => v.ClassJob.Equals(x)).Select(v => (int)v.Level).DefaultIfEmpty().Max())
@@ -423,7 +416,6 @@ internal static class Interact
                 if (acceptableJobs.Count == 0)
                     throw new NeedsPlayerException(_LF("_JobGearsetError", Task.Quest.Info.ClassJobs[0].ToFriendlyString(), Task.Quest.Info.Name));
 
-                // The game won't offer the quest on a class below its level.
                 List<Job> levelledJobs = [.. acceptableJobs.Where(x => gameState.GetClassJobLevel(x) >= Task.Quest.Info.Level)];
                 if (levelledJobs.Count > 0)
                     acceptableJobs = levelledJobs;
@@ -464,7 +456,7 @@ internal static class Interact
 
         private ETaskResult? SwitchToQuestJob()
         {
-            // Accepted class/job quests must be progressed on their original class; switch back before interacting.
+            // Accepted class quests only progress on their original class.
             if (!_reportedWrongJob && Task.Quest != null &&
                 InteractionType is EInteractionType.CompleteQuest or EInteractionType.Interact &&
                 objectTable[0] is IPlayerCharacter completionPlayer &&
@@ -507,7 +499,7 @@ internal static class Interact
             }
         }
 
-        // The game answers an out-of-range interact with "Too far away." while the call still reports success.
+        // Out of range the call still reports success.
         public bool OnErrorToast(SeString message)
         {
             if (!IsRefusal(_interactionState == EInteractionState.Triggered, _triggeredAt, DateTime.Now) ||

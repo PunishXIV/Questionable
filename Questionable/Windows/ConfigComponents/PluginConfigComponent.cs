@@ -225,7 +225,6 @@ internal sealed class PluginConfigComponent
             ImGui.Separator();
         }
 
-        // The setup window sizes itself to its content, so the table needs a width of its own there.
         DrawTable(CombatPlugins.GetValueOrDefault(_configuration.General.CombatModule),
             combatPicker ? 620 * ImGuiHelpers.GlobalScale : 0);
     }
@@ -448,7 +447,6 @@ internal sealed class PluginConfigComponent
 
     private string _missingRequired = "";
 
-    // The quest window asks every frame; reading the plugin list once a second is enough.
     internal string MissingRequiredPlugins()
     {
         if (!EzThrottler.Throttle("MissingRequiredPlugins", 1000))
@@ -493,7 +491,6 @@ internal sealed class PluginConfigComponent
             Util.OpenLink(plugin.WebsiteUri.ToString());
     }
 
-    // Match URLs without query strings so authenticated puni.sh repositories are reused.
     private string? FindConfiguredRepository(PluginInfo plugin)
     {
         List<string> configured = GetRepositoryUrls();
@@ -623,7 +620,7 @@ internal sealed class PluginConfigComponent
         return false;
     }
 
-    // ECommons' AddPlugin reflection throws "Parameter count mismatch" on Dalamud's optional parameter; bind by name.
+    // ECommons' AddPlugin fails on Dalamud's optional parameter; bind by name.
     private async Task<bool> InstallFromRepositoryAsync(string repoUrl, string internalName)
     {
         var plugins = await DalamudReflector.GetPluginMaster(repoUrl).ConfigureAwait(false);

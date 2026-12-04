@@ -65,7 +65,7 @@ internal sealed unsafe class ChocoboNamingController : IDisposable
         {
             _namePending = false;
 
-            // InputString values: [0 = OK, name, ""]; the SelectYesno after it goes through YesNoChoiceHandler.
+            // InputString values: [0 = OK, name, ""].
             if (_gameGui.TryGetAddonByName(AddonName, out AtkUnitBase* addon))
             {
                 Callback.Fire(addon, updateState: true, 0, GetConfiguredName(), "");

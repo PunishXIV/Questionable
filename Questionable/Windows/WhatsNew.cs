@@ -1,11 +1,10 @@
 namespace Questionable.Windows;
 
-// Shown once per update. Add new entries at the end, with the version that ships them.
+// Add new entries at the end, with the version that ships them.
 internal static class WhatsNew
 {
     internal sealed record Entry(Version Version, Func<string> Title, Func<string> Text, Toggle? Toggle = null);
 
-    // Edits the same setting as the config window, so profiles behave the same way.
     internal sealed record Toggle(Func<string> Label, Func<Configuration, bool> Get, Action<Configuration, bool> Set);
 
     private static readonly Version Rewrite = new(16, 0, 0, 0);
@@ -67,7 +66,7 @@ internal static class WhatsNew
                 x => x.Reports.Share == true, (x, value) => x.Reports.Share = value)),
     ];
 
-    // No saved version means the user had Questionable before this window existed: show everything.
+    // No saved version means the user is from before this window.
     internal static IReadOnlyList<Entry> Unseen(IReadOnlyList<Entry> entries, string? seen) =>
         Version.TryParse(seen, out Version? last)
             ? entries.Where(x => x.Version > last).ToList()

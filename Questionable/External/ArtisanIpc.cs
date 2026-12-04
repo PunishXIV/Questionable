@@ -29,7 +29,7 @@ internal sealed class ArtisanIpc : Ipc, IDisposable
         _disposalTokens = EzIPC.Init(this, InternalName, SafeWrapper.None);
     }
 
-    // Artisan's "pause when Duty Finder is ready" only clears its stop when you leave a duty, so a declined or expired pop leaves it set.
+    // A declined Duty Finder pop leaves Artisan's stop set.
     internal static bool IsLeftoverStop(bool inDutyOrQueue, bool artisanWorking) => !inDutyOrQueue && !artisanWorking;
 
     public bool TryClearLeftoverStop()
@@ -151,7 +151,6 @@ internal sealed class ArtisanIpc : Ipc, IDisposable
 
 internal enum ArtisanStartResult
 {
-    // Artisan's IPC returns nothing, so Sent doesn't mean it ran.
     Sent,
     Busy,
     Unavailable,
@@ -165,7 +164,7 @@ internal enum ArtisanStatus
     Queued,
     Busy,
     Paused,
-    // Artisan sets this itself at a Duty Finder pop (quest battles too) and only clears it after the duty if its resume option is on.
+    // Artisan sets this itself at a Duty Finder pop.
     Stopped,
 }
 
@@ -345,7 +344,7 @@ internal sealed class CraftingState(TimeProvider? timeProvider = null)
         else
             _idleSince = null;
 
-        // A later idle response cannot prove that a replacement provider finished our request.
+        // A late idle answer can't prove a new provider finished our request.
         if (status == ArtisanStatus.Unavailable)
             NeedsConfirmation = true;
     }
