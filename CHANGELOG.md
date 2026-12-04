@@ -1,8 +1,1 @@
-- Questionable now needs MappingTheRealm 1.0.0.20 or newer. With an older version it asks you to update before it starts. -Kage
-- When there is no full route to a quest target, Questionable now gets as close as it can and goes the last bit straight to it, instead of stopping right away. -Kage
-- When a route breaks on the way, Questionable now tries it once more by itself before it stops. -Kage
-- Bug fix: When a fight interrupts attuning to an aether current, aethernet shard or aetheryte, Questionable walks back to it instead of stopping with "The interaction didn't go through". -Kage
-- Bug fix: The Ixal daily "Hot Cross Buns" no longer stops with "no indexed location" on the way to its target. -Kage
-- Bug fix: The Ananta daily "Ants in the Pants" no longer stops when the ants attack: you stay on the quest mount. -Kage
-- Bug fix: When your Armoury Chest is full, Questionable now tells you to make room instead of stopping with an error. -Kage
-- Bug fix: Archer class quests shoot their practice targets from a distance again instead of stopping with "No MappingTheRealm route was found". -Kage
+- Bug fix: When Knightshopper can't buy something because MogVault is missing, Questionable now tells you to install it instead of stopping with an error. -Kage
