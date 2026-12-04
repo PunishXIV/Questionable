@@ -357,6 +357,33 @@ public sealed class QuestFunctionsTests
         Assert.Equal(MainScenarioQuestState.LoadingScreen, _functions.GetMainScenarioQuest().Item1.State);
     }
 
+    [Fact]
+    public void OpeningInstance_OnlyItsOwnQuest()
+    {
+        _catalog.Add(TestQuestInfo.Create(107));
+        _catalog.Add(TestQuestInfo.Create(311));
+        _state.TerritoryType = 181;
+
+        Assert.True(_functions.IsReadyToAcceptQuest(new QuestId(107)));
+        Assert.False(_functions.IsReadyToAcceptQuest(new QuestId(311)));
+        _state.Complete.Add(107);
+        Assert.True(_functions.IsReadyToAcceptQuest(new QuestId(311)));
+    }
+
+    [Fact]
+    public void HiddenTrackedQuest_NotCurrent()
+    {
+        _catalog.Add(TestQuestInfo.Create(1162), QuestTestData.Seq(1, new QuestStep(EInteractionType.Interact, 1, null, 148)));
+        _state.Guide = new(EScenarioGuideState.Ready, 0);
+        _state.TrackedQuestIds = [1162];
+        _state.Accepted.Add(1162);
+        _state.Sequences[1162] = 1;
+        Assert.Equal(new QuestId(1162), _functions.GetCurrentQuestInternal(allowNewMsq: true).CurrentQuest);
+
+        _state.Hidden.Add(1162);
+        Assert.NotEqual(new QuestId(1162), _functions.GetCurrentQuestInternal(allowNewMsq: true).CurrentQuest);
+    }
+
     [Theory]
     [InlineData(147u, 1223)]
     [InlineData(999u, 1222)]

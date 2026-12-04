@@ -1,14 +1,3 @@
-- Bug fix: Do dailies finishes a society's dailies before handing them in again; dailies done on a society mount (Vanu Vanu, Vath) were handed in one at a time. -Kage
-- Bug fix: 'Keep going when a reward goes over a currency cap' now also answers the prompt that lists the rewards (Allagan tomestones on society dailies); it used to leave that one open. -Kage
-- Change: Removed the 'Use ESC to cancel questing/movement' and 'Stop when you move your character' options; stop a run with the Stop button or `/qst stop`. -Kage
-- Change: A fishing step without Feesh installed, and Boss Mod being unloaded during a fight, now stop with a message instead of counting as an error. -Kage
-- Bug fix: When a quest moves on while you are still inside a duty or quest battle, Questionable waits until you are out instead of failing with "No MappingTheRealm route was found". -Kage
-- Feature: Other plugins can ask which quests were set aside (`Questionable.GetSetAsideQuests`). -Kage
-- Bug fix: Rroneek Seeker (Shaaloani aether currents) reaches the current on the plateau again instead of stopping with "No MappingTheRealm route was found". -Kage
-- Feature: Character list option 'Quest window stop buttons end the whole list', so a stop you arm by hand no longer moves on to the next character. -Kage
-- Feature: New stop condition 'Stop Do dailies before unlock and rank-up quests' (off by default), for playing those quests yourself. -Kage
-- Bug fix: Class and role quests are no longer started, or put ahead of the main story, while their zone isn't unlocked yet (the level 74 role quests that begin in Eulmore). -Kage
-- Bug fix: A class or role quest you hid in the game's journal is no longer picked up again before each main story quest. -Kage
-- Bug fix: Main story quests are no longer shown as "Aetheryte locked" and skipped when the story itself takes you to the new zone (the start of Dawntrail, A New World to Explore). -Kage
-- Bug fix: A quest you already finished no longer stays listed as the current quest ("Not accepted") while the main story is unavailable. -Kage
-- Bug fix: Some Bad News, The Hunter Becomes the Kweh, The Man with Too Many Scars and Battle Scars reach their off-mesh spots again instead of stopping with "No MappingTheRealm route was found". -Kage
+- Bug fix: A quest you hid in the game's journal is left alone: it is no longer shown as the current quest or picked up from the Priority Quests list. -Kage
+- Bug fix: The Pulsing Heart leaves the room after the Alexander raid again instead of stopping with "No MappingTheRealm route was found". -Kage
+- Bug fix: New characters finish the opening quest (Coming to Limsa Lominsa, Gridania or Ul'dah) before any other quest is started. -Kage

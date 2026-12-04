@@ -863,10 +863,11 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         {
             if (StartedQuest != null)
             {
-                // A finished quest stayed listed as the current one while the story was unavailable (1162 next to a locked 4860).
-                bool finished = !StartedQuest.Quest.Info.IsRepeatable && _questFunctions.IsQuestComplete(StartedQuest.Quest.Id) &&
-                                !_questFunctions.IsQuestAccepted(StartedQuest.Quest.Id);
-                if (KeepsStarted(msqState, finished))
+                // A finished or hidden quest stayed listed as the current one while the story was unavailable (1162 next to a locked 4860).
+                bool done = _questFunctions.IsQuestHidden(StartedQuest.Quest.Id) ||
+                            (!StartedQuest.Quest.Info.IsRepeatable && _questFunctions.IsQuestComplete(StartedQuest.Quest.Id) &&
+                             !_questFunctions.IsQuestAccepted(StartedQuest.Quest.Id));
+                if (KeepsStarted(msqState, done))
                 {
                     return false;
                 }
@@ -1195,8 +1196,8 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
     public void StopFromUi(string label) => Stop(label, clearQuest: true, policyReason: QuestStopPolicy.UiStopReason);
 
-    internal static bool KeepsStarted(MainScenarioQuestState msqState, bool finished) =>
-        msqState == MainScenarioQuestState.Unavailable && !finished;
+    internal static bool KeepsStarted(MainScenarioQuestState msqState, bool done) =>
+        msqState == MainScenarioQuestState.Unavailable && !done;
 
     internal void StopFinished(string label) => Stop(label, clearQuest: true, finished: true);
 
@@ -1711,6 +1712,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         public bool InDuty => controller._condition[ConditionFlag.BoundByDuty];
         public bool BetweenAreas => controller._condition[ConditionFlag.BetweenAreas] || controller._condition[ConditionFlag.BetweenAreas51];
         public bool IsAccepted(ElementId questId) => controller._questFunctions.IsQuestAccepted(questId);
+        public bool IsHidden(ElementId questId) => controller._questFunctions.IsQuestHidden(questId);
         // A daily's permanent completion bit stays set from earlier days; stops must use today's flag.
         public bool IsComplete(ElementId questId) => controller._questFunctions.IsPriorityQuestDone(questId);
         public bool IsReadyToAccept(ElementId questId, bool ignoreLevel = false) =>

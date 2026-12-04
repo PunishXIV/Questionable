@@ -43,6 +43,13 @@ internal sealed class QuestFunctions
         }
     }
 
+    private static readonly Dictionary<uint, ushort> OpeningQuests = new()
+    {
+        [181] = 107, // Limsa Lominsa
+        [182] = 594, // Ul'dah
+        [183] = 39, // Gridania
+    };
+
     private ushort? _randomCompanyQuest;
     [SuppressMessage("Security", "CA5394:Do not use insecure randomness", Justification = "<Pending>")]
     public QuestReference GetCurrentQuest(bool allowNewMsq = true, bool skipPriority = false)
@@ -52,20 +59,8 @@ internal sealed class QuestFunctions
 
         if (currentQuest == null || currentQuest.Value == 0)
         {
-            if (state.TerritoryType == 181) // Starting in Limsa
-            {
-                return new(new QuestId(107), 0, MainScenarioQuestState.Available);
-            }
-
-            if (state.TerritoryType == 182) // Starting in Ul'dah
-            {
-                return new(new QuestId(594), 0, MainScenarioQuestState.Available);
-            }
-
-            if (state.TerritoryType == 183) // Starting in Gridania
-            {
-                return new(new QuestId(39), 0, MainScenarioQuestState.Available);
-            }
+            if (OpeningQuests.TryGetValue(state.TerritoryType, out ushort opening))
+                return new(new QuestId(opening), 0, MainScenarioQuestState.Available);
 
             return QuestReference.NoQuest(questState);
         }
@@ -153,7 +148,7 @@ internal sealed class QuestFunctions
         {
             ElementId currentQuest = new QuestId(trackedQuestId);
             byte sequence = state.GetQuestSequence(trackedQuestId);
-            if (catalog.IsKnownQuest(currentQuest) && !SetAsideQuests.Contains(currentQuest, sequence))
+            if (catalog.IsKnownQuest(currentQuest) && !SetAsideQuests.Contains(currentQuest, sequence) && !IsQuestHidden(currentQuest))
                 trackedQuests.Add((currentQuest, sequence));
         }
 
@@ -565,7 +560,7 @@ internal sealed class QuestFunctions
     // An accepted role quest whose zone the story hasn't opened yet would hold up the story itself (3245, Eulmore);
     // one the player hid in the game's journal is left alone, like a hidden story quest.
     internal bool CanContinue(ElementId questId) =>
-        IsQuestAccepted(questId) && state.GetQuestProgress(questId.Value)?.IsHidden != true &&
+        IsQuestAccepted(questId) && !IsQuestHidden(questId) &&
         !(catalog.TryGetQuest(questId, out Quest? quest) && GetFirstLockedAetheryte(quest, strict: true) != null);
 
     public byte GetQuestSequence(ElementId questId) => state.GetQuestSequence(questId.Value);
@@ -695,6 +690,11 @@ internal sealed class QuestFunctions
 
     public bool IsReadyToAcceptQuest(ElementId questId, bool ignoreLevel = false)
     {
+        // There is no way out of the opening instance before its quest is done (311).
+        if (OpeningQuests.TryGetValue(state.TerritoryType, out ushort opening) && questId.Value != opening &&
+            !state.IsQuestComplete(opening))
+            return false;
+
         catalog.TryGetQuest(questId, out Quest? quest);
         IQuestInfo? info = quest?.Info;
         if (info == null)
@@ -755,6 +755,10 @@ internal sealed class QuestFunctions
     }
 
     public bool IsQuestAccepted(QuestId questId) => state.IsQuestAccepted(questId.Value);
+
+    // Hidden in the game's journal: the player's way of saying "leave this quest alone".
+    public bool IsQuestHidden(ElementId elementId) =>
+        elementId is QuestId questId && state.GetQuestProgress(questId.Value)?.IsHidden == true;
 
     public bool IsQuestComplete(ElementId elementId)
     {

@@ -137,6 +137,18 @@ public sealed class QuestSelectionControllerTests
     }
 
     [Fact]
+    public void HiddenPriorityQuest_LeftAlone()
+    {
+        _state.Current = QuestReference.NoQuest(MainScenarioQuestState.Complete);
+        Quest hidden = NewQuest(10);
+        _state.Accepted.Add(hidden.Id);
+        Assert.Equal(hidden.Id, Choose(Slots(), priority: [hidden]).QuestId);
+
+        _state.Hidden.Add(hidden.Id);
+        Assert.NotEqual(EQuestSource.Priority, Choose(Slots(), priority: [hidden]).Source);
+    }
+
+    [Fact]
     public void AcceptOnlyPriority_LeftToAcceptQueue()
     {
         Quest acceptOnly = NewQuest(10);
@@ -555,6 +567,7 @@ public sealed class QuestSelectionControllerTests
         public bool InDuty { get; set; }
         public bool BetweenAreas { get; set; }
         public HashSet<ElementId> Accepted { get; } = [];
+        public HashSet<ElementId> Hidden { get; } = [];
         public HashSet<ElementId> Complete { get; } = [];
         public HashSet<ElementId> Ready { get; } = [];
         public HashSet<ElementId> ReadyIgnoringLevel { get; } = [];
@@ -566,6 +579,7 @@ public sealed class QuestSelectionControllerTests
         public bool? LastAllowNewMainScenario { get; private set; }
 
         public bool IsAccepted(ElementId questId) => Accepted.Contains(questId);
+        public bool IsHidden(ElementId questId) => Hidden.Contains(questId);
         public bool IsComplete(ElementId questId) => Complete.Contains(questId);
 
         public bool IsReadyToAccept(ElementId questId, bool ignoreLevel = false) =>

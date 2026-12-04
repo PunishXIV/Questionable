@@ -25,6 +25,18 @@
       "TerritoryId": 505,
       "Steps": [
         {
+          "DataId": 2006431,
+          "Position": [0, -67, 15.5],
+          "TerritoryId": 505,
+          "TargetTerritoryId": 399,
+          "InteractionType": "Interact",
+          "SkipConditions": {
+            "StepIf": {
+              "NotInTerritory": [505]
+            }
+          }
+        },
+        {
           "DataId": 1014405,
           "Position": [69.62683, 53.404236, 201.5564],
           "TerritoryId": 399,
