@@ -28,8 +28,18 @@
           "Aetheryte": "East Shroud - Hawthorne Hut"
         },
         {
+          "Position": [-326.03064, 9.169003, 323.19617],
+          "InteractionType": "WalkTo",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
+            }
+          }
+        },
+        {
           "DataId": 2000944,
           "Position": [-330.12903, 16.708557, 329.67102],
+          "StopDistance": 20,
           "InteractionType": "Action",
           "Action": "Heavy Shot",
           "CompletionQuestVariablesFlags": [
@@ -44,8 +54,18 @@
           ]
         },
         {
+          "Position": [-321.1917, 0.22361445, 297.61597],
+          "InteractionType": "WalkTo",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
+            }
+          }
+        },
+        {
           "DataId": 2000943,
           "Position": [-330.73932, 9.262146, 290.1808],
+          "StopDistance": 20,
           "InteractionType": "Action",
           "Action": "Heavy Shot",
           "CompletionQuestVariablesFlags": [
@@ -60,8 +80,18 @@
           ]
         },
         {
+          "Position": [-358.00266, 6.9801626, 306.18744],
+          "InteractionType": "WalkTo",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,8]
+            }
+          }
+        },
+        {
           "DataId": 2000945,
           "Position": [-364.55334, 14.480774, 307.60657],
+          "StopDistance": 20,
           "InteractionType": "Action",
           "Action": "Heavy Shot",
           "CompletionQuestVariablesFlags": [
@@ -76,8 +106,18 @@
           ]
         },
         {
+          "Position": [-378.32364, 6.10847, 269.35767],
+          "InteractionType": "WalkTo",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
+            }
+          }
+        },
+        {
           "DataId": 2000942,
           "Position": [-378.53058, 9.048584, 262.68408],
+          "StopDistance": 20,
           "InteractionType": "Action",
           "Action": "Heavy Shot",
           "CompletionQuestVariablesFlags": [
@@ -92,8 +132,18 @@
           ]
         },
         {
+          "Position": [-301.42407, 0.17268503, 257.9185],
+          "InteractionType": "WalkTo",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,2]
+            }
+          }
+        },
+        {
           "DataId": 2001179,
           "Position": [-297.29156, 5.996765, 250.96509],
+          "StopDistance": 20,
           "InteractionType": "Action",
           "Action": "Heavy Shot",
           "CompletionQuestVariablesFlags": [
@@ -108,8 +158,13 @@
           ]
         },
         {
+          "Position": [-264.77237, -3.2272563, 240.00267],
+          "InteractionType": "WalkTo"
+        },
+        {
           "DataId": 2000946,
           "Position": [-269.00134, 4.2266846, 230.45691],
+          "StopDistance": 20,
           "InteractionType": "Action",
           "Action": "Heavy Shot"
         }
