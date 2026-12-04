@@ -189,7 +189,7 @@ describe("pruning", () => {
   it("runs from the cron trigger", async () => {
     await insert(PATH_1, 0, 0);
 
-    await worker.scheduled(createScheduledController({ scheduledTime: 400 * DAY, cron: "17 3 * * *" }), env);
+    await worker.scheduled(createScheduledController({ scheduledTime: 400 * DAY - DAY / 24, cron: "0 23 * * *" }), env);
 
     expect(await remaining()).toEqual([]);
   });
