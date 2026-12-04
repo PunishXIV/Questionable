@@ -223,6 +223,8 @@ internal static class Purchase
                 case ExternalOperationStatus.Cancelled:
                     string message = _state.Message;
                     _state.TryClearFinished(_operationId);
+                    if (message.Contains("MogVault is unavailable", StringComparison.Ordinal))
+                        throw new NeedsPlayerException($"Knightshopper needs the MogVault plugin to buy {ItemName()}. Install or update MogVault, then restart Questionable.");
                     throw new TaskException(string.Create(CultureInfo.InvariantCulture, $"Knightshopper didn't buy {Task.ItemCount}x {Task.ItemId} ({status}): {message}"));
 
                 default:
