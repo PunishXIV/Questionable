@@ -62,7 +62,7 @@ internal static class MoveTo
             yield return Travel.CanTravel(step)
                 ? new Travel.Task(step.TerritoryId, destination, Travel.InteractTarget(step), Travel.StopRange(step), Travel.Follows(step),
                     step is { InteractionType: EInteractionType.WalkTo, Mount: false } ? step.DataId : null, OnFoot: step.Mount == false,
-                    StopWithin: Travel.HoldBack(step))
+                    StopWithin: Travel.HoldBack(step), Redo: Travel.RedoAfterFight(step))
                 : new Task(step, destination);
         }
     }

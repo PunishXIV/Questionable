@@ -26,6 +26,11 @@ internal static class Travel
     // MappingTheRealm otherwise stops at interaction range (2001481).
     internal static float StopRange(QuestStep step) => step.InteractionType == EInteractionType.Action ? step.StopDistance ?? 3f : 0;
 
+    // A fight can end out of reach, and attuning doesn't move closer on its own (4875).
+    internal static bool RedoAfterFight(QuestStep step) => step.InteractionType is EInteractionType.AttuneAetherCurrent
+        or EInteractionType.AttuneAethernetShard or EInteractionType.AttuneAetheryte
+        or EInteractionType.RegisterFreeOrFavoredAetheryte;
+
     // Walking onto the NPC's waypoint gets the player seen (4886).
     internal static float HoldBack(QuestStep step) =>
         step is { InteractionType: EInteractionType.WalkTo or EInteractionType.WaitForNpcAtPosition, StopDistance: { } distance }
@@ -33,8 +38,10 @@ internal static class Travel
             : 0;
 
     internal sealed record Task(uint TerritoryId, Vector3? Position, uint? DataId, float Range = 0, bool Walk = false,
-        uint? Leader = null, bool OnFoot = false, uint[]? AnyOf = null, float StopWithin = 0) : ITask
+        uint? Leader = null, bool OnFoot = false, uint[]? AnyOf = null, float StopWithin = 0, bool Redo = false) : ITask
     {
+        public bool ShouldRedoOnInterrupt() => Redo;
+
         public override string ToString() => AnyOf != null
             ? $"Travel(nearest of {string.Join(", ", AnyOf)})"
             : $"Travel({TerritoryData.GetNameAndId(TerritoryId)})";
@@ -66,6 +73,7 @@ internal static class Travel
         private bool _started;
         private uint _zone;
         private bool _byPosition;
+        private string? _noRoute;
         private bool _escort;
         private bool _escortTried;
         private DateTime? _catchUpSince;
@@ -98,6 +106,7 @@ internal static class Travel
                 return false;
 
             _byPosition = false;
+            _noRoute = null;
             _escort = Task.DataId is { } escorted && NearPlayer(escorted);
             _escortTried = _escort;
             _catchUpSince = null;
@@ -118,7 +127,11 @@ internal static class Travel
             return true;
         }
 
+        internal bool AllowsPartial => _noRoute != null;
+
         private bool UseId => Task.DataId != null && !_byPosition;
+
+        private bool OnQuestMount => GameFunctions.GetMountId() is { } mount && alliedSocietyData.Mounts.ContainsKey(mount);
 
         private bool HeldBack() =>
             Task.Position is { } spot && objectTable[0] is { } player &&
@@ -165,7 +178,7 @@ internal static class Travel
                 return;
             }
 
-            bool questMount = GameFunctions.GetMountId() is { } mount && alliedSocietyData.Mounts.ContainsKey(mount);
+            bool questMount = OnQuestMount;
             bool here = clientState.TerritoryType == Task.TerritoryId;
 
             // shortcut: MappingTheRealm doesn't use the free Vesper Bay ticket yet; drop this once it does.
@@ -217,8 +230,9 @@ internal static class Travel
             else if (WalksHere(Task.Walk, Task.OnFoot, here))
                 options = Task.Walk ? WalkOptions : OnFootOptions;
             // With a position MappingTheRealm only looks for the id on the way.
-            _route = _escort
-                ? mappingTheRealm.Travel(Task.TerritoryId, Task.Position, null, options: options, keepMount: questMount)
+            _route = _escort || _noRoute != null
+                ? mappingTheRealm.Travel(Task.TerritoryId, Task.Position, null, options: options, keepMount: questMount,
+                    allowPartial: _noRoute != null)
                 : mappingTheRealm.Travel(Task.TerritoryId, UseId ? null : Task.Position, Task.DataId, Task.Range, options, questMount);
         }
 
@@ -286,15 +300,18 @@ internal static class Travel
 
         internal static bool KeepsRoute(bool routeOpen, bool pathing) => routeOpen && pathing;
 
-        internal static bool CloseEnough(Vector3 here, Vector3 target) => Vector3.Distance(here, target) <= NearTarget;
+        internal static bool CloseEnough(Vector3 here, Vector3 target, float reach = NearTarget) =>
+            Vector3.Distance(here, target) <= reach;
 
-        private bool AtTarget()
+        internal static bool IsNoRoute(string message) => message.Contains("No MappingTheRealm route", StringComparison.Ordinal);
+
+        private bool AtTarget(float reach = NearTarget)
         {
             Vector3? target = Task.DataId is { } id && gameFunctions.FindObjectByDataId(id) is { } found
                 ? found.Position
                 : Task.Position;
             return clientState.TerritoryType == Task.TerritoryId && target is { } goal &&
-                objectTable[0]?.Position is { } here && CloseEnough(here, goal);
+                objectTable[0]?.Position is { } here && CloseEnough(here, goal, reach);
         }
 
         // MappingTheRealm refuses a new route until the stopped one's teleport ends.
@@ -376,15 +393,27 @@ internal static class Travel
                 return ETaskResult.StillRunning;
             }
 
+            if (_route is { IsFaulted: true } noRoute && _noRoute == null && Task.Position != null &&
+                (!Task.Walk || clientState.TerritoryType == Task.TerritoryId) &&
+                IsNoRoute(noRoute.Exception!.GetBaseException().Message))
+            {
+                _noRoute = noRoute.Exception!.GetBaseException().Message;
+                logger.LogWarning("MappingTheRealm found no full route ({Reason}), trying PathToAllowPartial", _noRoute);
+                Restart(TimeSpan.Zero);
+                return ETaskResult.StillRunning;
+            }
+
             if (_route is { IsFaulted: true } faulted)
-                throw new TaskException(
-                    $"MappingTheRealm couldn't reach {TerritoryData.GetNameAndId(Task.TerritoryId)}: {faulted.Exception!.GetBaseException().Message}");
+                throw Unreachable(faulted.Exception!.GetBaseException().Message);
             if (_route is { IsCanceled: true })
                 throw new NeedsPlayerException("The route was cancelled in MappingTheRealm. Press Start to carry on.");
 
             // IsPathing reads false for a moment before the route starts.
             if (!_started && _route is not { IsCompleted: true })
                 return ETaskResult.StillRunning;
+
+            if (_noRoute != null && !AtTarget(Math.Max(Task.Range, NearTarget)))
+                throw Unreachable("the route stopped short of the target");
 
             // An escort away from the step only walks once the player reaches it (4797).
             if (!_escortTried && Task.DataId is { } escorted && NearPlayer(escorted))
@@ -408,8 +437,7 @@ internal static class Travel
             }
 
             // A society quest mount is lost on dismount.
-            if (GetsOff(Task.OnFoot, condition[ConditionFlag.Mounted], clientState.TerritoryType == Task.TerritoryId,
-                    GameFunctions.GetMountId() is { } mount && alliedSocietyData.Mounts.ContainsKey(mount)))
+            if (GetsOff(Task.OnFoot, condition[ConditionFlag.Mounted], clientState.TerritoryType == Task.TerritoryId, OnQuestMount))
             {
                 if (EzThrottler.Throttle("Travel.GetOff", 1000))
                     gameFunctions.Unmount();
@@ -419,6 +447,10 @@ internal static class Travel
             LogArrival();
             return ETaskResult.TaskComplete;
         }
+
+        private TaskException Unreachable(string reason) =>
+            new($"MappingTheRealm couldn't reach {TerritoryData.GetNameAndId(Task.TerritoryId)}" +
+                (_noRoute == null ? $": {reason}" : $" (PathToAllowPartial): {reason}. Full route: {_noRoute}"));
 
         internal static bool GetsOff(bool onFoot, bool mounted, bool inStepZone, bool questMount) =>
             onFoot && mounted && inStepZone && !questMount;
@@ -448,13 +480,14 @@ internal static class Travel
         // MappingTheRealm refuses to teleport in combat.
         internal static bool BeforeRoute(bool started, bool vnav) => !started && !vnav;
 
-        public override bool ShouldInterruptOnDamage() => BeforeRoute(_started, _vnav);
+        // Fighting back takes away the quest mount the next step needs (3061).
+        public override bool ShouldInterruptOnDamage() => BeforeRoute(_started, _vnav) && !OnQuestMount;
 
         // MappingTheRealm doesn't retry a route a fight broke.
         internal static bool FightBrokeRoute(bool faulted, bool inCombat) => faulted && inCombat;
 
         public override bool WasInterrupted() =>
-            (BeforeRoute(_started, _vnav) && (condition[ConditionFlag.InCombat] || base.WasInterrupted())) ||
+            (BeforeRoute(_started, _vnav) && !OnQuestMount && (condition[ConditionFlag.InCombat] || base.WasInterrupted())) ||
             FightBrokeRoute(_route is { IsFaulted: true }, condition[ConditionFlag.InCombat]);
     }
 }

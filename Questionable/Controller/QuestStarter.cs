@@ -16,6 +16,7 @@ internal sealed class QuestStarter(
     SatisfyIpc satisfy,
     CustomDeliveries customDeliveries,
     BossModIpc bossMod,
+    MappingTheRealmIpc mappingTheRealm,
     Configuration configuration,
     IDataManager dataManager,
     IChatGui chatGui,
@@ -27,6 +28,14 @@ internal sealed class QuestStarter(
 
     public bool CanStartQuest(string label)
     {
+        if (mappingTheRealm.IsOutdated())
+        {
+            logger.LogWarning("Quest start {Label} blocked: MappingTheRealm is too old", label);
+            chatGui.PrintError(_L("Your MappingTheRealm is too old. Update it to 1.0.0.20 or newer in the plugin installer, then start Questionable again."),
+                CommandHandler.MessageTag, CommandHandler.TagColor);
+            return false;
+        }
+
         if (questController.CanPrepareQuestTasks())
         {
             if (bossMod.RebornWithoutBossMod())

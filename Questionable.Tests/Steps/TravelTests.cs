@@ -59,6 +59,19 @@ public sealed class TravelTests
         Assert.Equal(expected, Travel.Executor.CloseEnough(new(10, 0, 10), new(10, gap, 10)));
 
     [Theory]
+    [InlineData(EInteractionType.AttuneAetherCurrent, true)]
+    [InlineData(EInteractionType.AttuneAethernetShard, true)]
+    [InlineData(EInteractionType.Interact, false)]
+    public void AttuneAfterFight_TravelsBack(EInteractionType type, bool expected) =>
+        Assert.Equal(expected, Travel.RedoAfterFight(new QuestStep { InteractionType = type }));
+
+    [Theory]
+    [InlineData("No MappingTheRealm route was found to T205 (Lotus Stand) <4.899, -1.929, -0.17>.", true)]
+    [InlineData("vnavmesh stopped following the path at <25.2, 1.0, 0.4>", false)]
+    public void PartialRoute_OnlyWithoutFullRoute(string message, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.IsNoRoute(message));
+
+    [Theory]
     [InlineData(true, 0, true)]
     [InlineData(true, 14, true)]
     [InlineData(true, 15, false)]

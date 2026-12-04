@@ -10361,4 +10361,9 @@ Right click: Copy without .json</Value>
     <Key>Data ID, Position and Shop aren't needed: Knightshopper buys gil items on its own.</Key>
     <Value lang="en">Data ID, Position and Shop aren't needed: Knightshopper buys gil items on its own.</Value>
   </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/QuestStarter.cs -->
+    <Key>Your MappingTheRealm is too old. Update it to 1.0.0.20 or newer in the plugin installer, then start Questionable again.</Key>
+    <Value lang="en">Your MappingTheRealm is too old. Update it to 1.0.0.20 or newer in the plugin installer, then start Questionable again.</Value>
+  </Entry>
 </I18N>

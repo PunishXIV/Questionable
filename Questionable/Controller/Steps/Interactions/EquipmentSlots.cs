@@ -73,6 +73,7 @@ internal static class EquipmentSlots
         private const int MaxAttempts = 3;
 
         private int _attempts;
+        private bool _armoryFull;
         private DateTime _continueAt = DateTime.MaxValue;
 
         protected Item Item { get; private set; }
@@ -99,9 +100,7 @@ internal static class EquipmentSlots
 
         public bool OnErrorToast(SeString message)
         {
-            if (IsArmoryFullToast(dataManager, message))
-                _attempts = MaxAttempts;
-
+            _armoryFull |= IsArmoryFullToast(dataManager, message);
             return false;
         }
 
@@ -129,6 +128,9 @@ internal static class EquipmentSlots
 
         private unsafe void TryMove()
         {
+            if (_armoryFull)
+                throw new NeedsPlayerException("The Armoury Chest is full, so the game won't change your gear. Make room in it, then restart Questionable.");
+
             ++_attempts;
             if (_attempts > MaxAttempts)
                 throw new TaskException(FailureText);

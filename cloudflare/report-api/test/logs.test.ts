@@ -24,7 +24,7 @@ function summaryZip(summary: Record<string, unknown>): Uint8Array {
   return zip({ "report.txt": "QST v16.0.0.18", "report.json": JSON.stringify(summary) });
 }
 
-function upload(body: BodyInit, query = `quest=1130&character=${CHARACTER}&kind=mtr&version=16.0.0.3`): Promise<Response> {
+function upload(body: BodyInit, query = `quest=1130&character=${CHARACTER}&kind=mtr&version=16.0.0.19`): Promise<Response> {
   return exports.default.fetch(`https://reports.test/v2/logs?${query}`, {
     method: "POST",
     headers: { "Content-Type": "application/zip", "CF-Connecting-IP": `zip-${++requestNumber}` },
@@ -68,7 +68,7 @@ describe("zip uploads", () => {
 
     const row = await env.DB.prepare("SELECT quest_id, kind, version, size, character FROM zips WHERE code = ?")
       .bind(code).first<{ quest_id: string; kind: string; version: string; size: number; character: string }>();
-    expect(row).toMatchObject({ quest_id: "1130", kind: "mtr", version: "16.0.0.3", size: QST_ZIP.byteLength });
+    expect(row).toMatchObject({ quest_id: "1130", kind: "mtr", version: "16.0.0.19", size: QST_ZIP.byteLength });
     expect(row!.character).toBe(await sha256Hex(`test-salt:${CHARACTER}`));
     expect(new Uint8Array(await (await env.ZIPS.get(code))!.arrayBuffer())).toEqual(QST_ZIP);
   });
@@ -82,11 +82,12 @@ describe("zip uploads", () => {
     expect((await env.DB.prepare("SELECT COUNT(*) AS n FROM zips").first<{ n: number }>())!.n).toBe(0);
   });
 
-  it("refuses zips from builds before 16.0.0.0", async () => {
+  it("refuses zips from builds before 16.0.0.19", async () => {
     const old = await upload(QST_ZIP, `quest=1130&character=${CHARACTER}&kind=mtr&version=15.756.3.1673`);
     expect(old.status).toBe(400);
     expect(await old.json()).toEqual({ error: "unsupported Questionable version" });
-    expect((await upload(QST_ZIP, `quest=1130&character=${CHARACTER}&kind=mtr&version=16.0.0.9`)).status).toBe(200);
+    expect((await upload(QST_ZIP, `quest=1130&character=${CHARACTER}&kind=mtr&version=16.0.0.18`)).status).toBe(400);
+    expect((await upload(QST_ZIP, `quest=1130&character=${CHARACTER}&kind=mtr&version=16.0.0.19`)).status).toBe(200);
   });
 
   it("rejects zips over the size limit", async () => {
@@ -103,7 +104,7 @@ describe("zip uploads", () => {
   });
 
   it("keeps the fields of a deflated report.json", async () => {
-    const { code } = await (await upload(SUMMARY_ZIP, `quest=1189&character=${CHARACTER}&kind=mtr&version=16.0.0.18`)).json<{ code: string }>();
+    const { code } = await (await upload(SUMMARY_ZIP, `quest=1189&character=${CHARACTER}&kind=mtr&version=16.0.0.20`)).json<{ code: string }>();
     const row = await env.DB.prepare("SELECT sequence, step, path, interaction, territory, task, error, error_group FROM zips WHERE code = ?")
       .bind(code).first();
     expect(row).toEqual({
@@ -173,8 +174,8 @@ describe("zip admin", () => {
   it("groups zips by error and lists one group", async () => {
     const lotus = (at: string) => summaryZip({ error: LOTUS_ERROR.replace("<4.899, -1.929, -0.17>", at) });
     const { code } = await (await upload(lotus("<1, 2, 3>"))).json<{ code: string }>();
-    await upload(lotus("<4, 5, 6>"), `quest=1191&character=${"d".repeat(64)}&kind=mtr&version=16.0.0.18`);
-    await upload(summaryZip({ error: "Unable to use action Trample" }), `quest=3038&character=${CHARACTER}&kind=step&version=16.0.0.18`);
+    await upload(lotus("<4, 5, 6>"), `quest=1191&character=${"d".repeat(64)}&kind=mtr&version=16.0.0.20`);
+    await upload(summaryZip({ error: "Unable to use action Trample" }), `quest=3038&character=${CHARACTER}&kind=step&version=16.0.0.20`);
     await upload(QST_ZIP);
     const viewer = await token("knightmore", "viewer");
 
@@ -188,7 +189,7 @@ describe("zip admin", () => {
 
     const step = await (await admin("/v2/admin/logs/groups?kind=step", viewer)).json<{ groups: unknown[] }>();
     expect(step.groups).toHaveLength(1);
-    const newer = await (await admin("/v2/admin/logs/groups?from=16.0.0.18", viewer)).json<{ groups: { zips: number }[] }>();
+    const newer = await (await admin("/v2/admin/logs/groups?from=16.0.0.20", viewer)).json<{ groups: { zips: number }[] }>();
     expect(newer.groups.map(x => x.zips)).toEqual([1, 1]);
     const none = await (await admin("/v2/admin/logs/groups?from=17", viewer)).json<{ groups: unknown[] }>();
     expect(none.groups).toEqual([]);

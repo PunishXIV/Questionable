@@ -348,12 +348,12 @@ internal sealed class QuestStopPolicy
         Print(_LF("No progress for {0} s, retrying the step ({1}/{2}).", seconds, attempt, maxTries));
     }
 
-    public void ReportStuckLimit(Quest quest, int retries, bool traveling = false)
+    public void ReportStuckLimit(Quest quest, int retries, bool traveling = false, bool partialPath = false)
     {
         _logger.LogWarning("Still stuck after {Retries} retries (quest: {QuestId})", retries, quest.Id);
         PrintError(_LF("Stopped: still stuck on '{0}' after {1} retries. Report it with Stuck? if it keeps happening.",
             quest.Info.Name, retries), traveling ? EErrorKind.MappingTheRealm : EErrorKind.Step,
-            string.Create(CultureInfo.InvariantCulture, $"Still stuck after {retries} retries{(traveling ? " while travelling" : "")}"));
+            string.Create(CultureInfo.InvariantCulture, $"Still stuck after {retries} retries{(traveling ? " while travelling" : "")}{(partialPath ? " (PathToAllowPartial)" : "")}"));
     }
 
     public void ReportDeathLimit(int deaths) =>

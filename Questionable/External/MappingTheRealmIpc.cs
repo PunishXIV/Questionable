@@ -10,6 +10,7 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     [EzIPC("IsPathing")] private readonly Func<bool> _isPathing = null!;
     [EzIPC("PathToTerritory")] private readonly Func<uint, MovementOptions?, Task> _pathToTerritory = null!;
     [EzIPC("PathTo")] private readonly Func<uint, Vector3, MovementOptions?, Task> _pathTo = null!;
+    [EzIPC("PathToAllowPartial")] private readonly Func<uint, Vector3, MovementOptions?, Task<(bool ReachedDestination, uint TerritoryId, Vector3 Position)>> _pathToAllowPartial = null!;
     [EzIPC("PathToArea")] private readonly Func<uint, Vector3, float, bool, MovementOptions?, Task> _pathToArea = null!;
     [EzIPC("PathToInteractable")] private readonly Func<uint, Vector3, uint, float, MovementOptions?, Task> _pathToInteractable = null!;
     [EzIPC("PathToInteractableById")] private readonly Func<uint, uint, float, MovementOptions?, Task> _pathToInteractableById = null!;
@@ -19,6 +20,7 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
 
     internal const uint OwnMount = 0;
     internal const uint RouletteMount = uint.MaxValue;
+    private const int MinApiVersion = 8;
 
     private readonly Configuration _configuration;
 
@@ -30,14 +32,19 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     }
 
     public override string InternalName => "MappingTheRealm";
-    public override bool IsReady() => IpcInvoke.SafeFunc<int?>(() => _apiVersion(), null) != null;
+    public override bool IsReady() => GetApiVersion() >= MinApiVersion;
+    public bool IsOutdated() => IsTooOld(GetApiVersion());
+
+    internal static bool IsTooOld(int? apiVersion) => apiVersion < MinApiVersion;
+
+    private int? GetApiVersion() => IpcInvoke.SafeFunc<int?>(() => _apiVersion(), null);
 
     public bool? GetPathing() => IpcInvoke.SafeFunc<bool?>(() => _isPathing(), null);
 
     // Above 0 is yalms to the loaded object; 0 is the game's interaction range.
     // A society's quest mount must not be swapped for the travel mount.
     public Task Travel(uint territoryId, Vector3? position, uint? dataId, float range = 0, MovementOptions? options = null,
-        bool keepMount = false)
+        bool keepMount = false, bool allowPartial = false)
     {
         options = keepMount ? WithoutFlight(options, _configuration.Advanced.NeverFly) : Options(options);
         _logger.LogDebug("Asking MappingTheRealm for a route to T{TerritoryId}, position {Position}, object {DataId}, range {Range}{Options}",
@@ -46,6 +53,7 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
         return Track(() => (position, dataId) switch
         {
             ({ } at, { } id) => _pathToInteractable(territoryId, at, id, range, options),
+            ({ } at, _) when allowPartial => _pathToAllowPartial(territoryId, at, options),
             ({ } at, _) => _pathTo(territoryId, at, options),
             (_, { } id) => _pathToInteractableById(territoryId, id, range, options),
             _ => _pathToTerritory(territoryId, options),

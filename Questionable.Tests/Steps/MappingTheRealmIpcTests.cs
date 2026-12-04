@@ -6,6 +6,13 @@ namespace Questionable.Tests.Steps;
 
 public sealed class MappingTheRealmIpcTests
 {
+    [Theory]
+    [InlineData(7, true)]
+    [InlineData(8, false)]
+    [InlineData(null, false)]
+    public void OldApi_IsTooOld(int? apiVersion, bool expected) =>
+        Assert.Equal(expected, MappingTheRealmIpc.IsTooOld(apiVersion));
+
     [Fact]
     public void OwnMount_LeavesOptionsAlone() =>
         Assert.Null(MappingTheRealmIpc.WithMount(null, MappingTheRealmIpc.OwnMount));

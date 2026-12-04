@@ -177,12 +177,12 @@ internal static class ActionStep
                 return ETaskResult.StillRunning;
             }
 
-            // Landing just above the ground dismounts completely (3038).
-            if (LostMount(Task.Action, _landings, condition[ConditionFlag.Mounted], _accepted) &&
+            // Landing just above the ground (3038) or a fight can take the quest mount away.
+            if (LostMount(Task.Action, condition[ConditionFlag.Mounted], _accepted) &&
                 DateTime.Now - _mountRetry > TimeSpan.FromMinutes(2))
             {
                 _mountRetry = DateTime.Now;
-                logger.LogWarning("Landing for {Action} took the mount away, going back for it", Task.Action);
+                logger.LogWarning("Lost the mount for {Action}, going back for it", Task.Action);
                 return ETaskResult.RetryStep;
             }
 
@@ -229,8 +229,8 @@ internal static class ActionStep
 
         internal static bool LandsFirst(bool accepted, bool flying, int landings) => !accepted && flying && landings < 5;
 
-        internal static bool LostMount(EAction action, int landings, bool mounted, bool accepted) =>
-            action.RequiresMount() && landings > 0 && !mounted && !accepted;
+        internal static bool LostMount(EAction action, bool mounted, bool accepted) =>
+            action.RequiresMount() && !mounted && !accepted;
 
         internal static int? BlueMageSlot(IReadOnlyList<uint> slots, uint actionId) =>
             slots.Contains(actionId) ? null : slots.ToList().IndexOf(0);
@@ -275,7 +275,7 @@ internal static class ActionStep
                 : ETaskResult.StillRunning;
         }
 
-        public override bool ShouldInterruptOnDamage() => true;
+        public override bool ShouldInterruptOnDamage() => !Task.Action.RequiresMount();
     }
 
     internal sealed record UseMudraOnObject
