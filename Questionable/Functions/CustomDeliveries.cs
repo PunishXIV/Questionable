@@ -17,7 +17,6 @@ internal sealed unsafe class CustomDeliveries : IDisposable
     private readonly ILogger<CustomDeliveries> _logger;
     private readonly Hook<GameAchievement.Delegates.ReceiveAchievementProgress> _achievementHook;
 
-    // Achievement progress isn't sent while delivering, so keep the count from before this week's deliveries.
     private readonly Dictionary<uint, (uint Start, uint Max)> _achievements = [];
     private Dictionary<uint, uint>? _achievementIds;
     private readonly HashSet<uint> _asked = [];
@@ -41,7 +40,6 @@ internal sealed unsafe class CustomDeliveries : IDisposable
         IpcInvoke.TryOnFrameworkThread(_framework, () => _achievementHook.Dispose(), _logger);
     }
 
-    // The 12 weekly deliveries are shared by every NPC.
     public static int WeeklyLeft => SatisfactionSupplyManager.Instance()->GetRemainingAllowances();
 
     internal static int TurnInsLeft(int left, int current, int needed, int perTurnIn) =>
@@ -49,7 +47,6 @@ internal sealed unsafe class CustomDeliveries : IDisposable
             ? Math.Min(left, (int)Math.Ceiling((needed - current) / (float)perTurnIn))
             : left;
 
-    // Also asks the server for achievement progress it doesn't have yet, one per call.
     public List<DeliveryNpc> GetNpcs()
     {
         SatisfactionSupplyManager* inst = SatisfactionSupplyManager.Instance();
@@ -85,7 +82,6 @@ internal sealed unsafe class CustomDeliveries : IDisposable
                     if (picked[slot] >= subrows.Count)
                         continue;
                     SatisfactionSupply supply = subrows[(int)picked[slot]];
-                    // A guaranteed bonus swaps in the bonus item of the same slot.
                     if (forced[slot] && !supply.IsBonus)
                         supply = subrows.FirstOrDefault(x => x.Slot == supply.Slot && x.IsBonus, supply);
                     bool isBonus = forced[slot] || supply.IsBonus;
@@ -113,13 +109,11 @@ internal sealed unsafe class CustomDeliveries : IDisposable
         return result;
     }
 
-    // Top collectability; a bonus request multiplies it (x1.5 in the sheet).
     private static ScripReward[] Scrips(SatisfactionSupplyReward? reward, bool bonus) => reward is not { } row
         ? []
         : [.. row.SatisfactionSupplyRewardData.Where(x => x.RewardCurrency != 0)
             .Select(x => new ScripReward((byte)x.RewardCurrency, x.QuantityHigh * (bonus ? row.BonusMultiplier : 100) / 100))];
 
-    // Satisfy runs the ticked NPCs in id order, and they share the 12 weekly deliveries.
     internal static Dictionary<byte, int> EstimateScrips(IEnumerable<(int TurnIns, ScripReward[] Scrips)> deliveries,
         int weeklyLeft)
     {
@@ -191,7 +185,7 @@ internal sealed unsafe class CustomDeliveries : IDisposable
         }
     }
 
-    // The sheets don't link an NPC to its 150 deliveries achievement; matched like Satisfy's clib does.
+    // The sheets don't link an NPC to its achievement.
     private Dictionary<uint, uint> AchievementIds()
     {
         if (_achievementIds != null)
@@ -240,7 +234,7 @@ internal sealed unsafe class CustomDeliveries : IDisposable
         return (timestamp - 1657008000) / 604800 % _dataManager.GetExcelSheet<SatisfactionBonusGuarantee>().Count;
     }
 
-    // See SatisfactionSupplyManager.onSatisfactionSupplyRead: picks one request per slot from the weekly seed.
+    // Same pick as the game's SatisfactionSupplyManager.onSatisfactionSupplyRead.
     internal static uint[] RequestedItems(SubrowCollection<SatisfactionSupply> subrows, uint supplyIndex, uint seed)
     {
         uint h1 = (0x03CEA65Cu * supplyIndex) ^ (0x1A0DD20Eu * seed);

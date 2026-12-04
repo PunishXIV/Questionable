@@ -64,7 +64,7 @@ internal abstract class PluginOperationProvider(PluginOperationState operation) 
             return false;
         }
 
-        // Stop scheduling before polling can release an abandoned operation at terminal status.
+        // Stop scheduling first: polling can release an abandoned operation.
         if ((operation.IsAbandoned || operation.NeedsConfirmation || !hasMatchingExecutor) && host.IsActive)
             host.Stop("External operation no longer active");
 
@@ -108,12 +108,11 @@ internal abstract class PluginOperationProvider(PluginOperationState operation) 
         if (!operation.NeedsConfirmation || host.IsActive)
             return false;
 
-        // Refresh both, so a newly running operation isn't confirmed from a stale status.
+        // Refresh both, or a running operation is confirmed from a stale status.
         if (!context.TryCleanup(PollOperation, "external operation confirmation status") ||
             !context.TryCleanup(ObserveIdle, "external operation idle confirmation"))
             return false;
 
-        // Polling may already have released an abandoned operation on a terminal result.
         if (operation.HasOperation && !operation.TryConfirmIdle())
             return false;
 

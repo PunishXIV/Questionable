@@ -6,7 +6,6 @@ namespace Questionable.Windows.QuestComponents;
 [RegisterSingleton]
 internal sealed class QueueComponent
 {
-    // Quest journal menus compare against this to tell the queue's own rows apart.
     internal const string Source = "PriorityWindow";
 
     private readonly IChatGui _chatGui;
@@ -66,7 +65,6 @@ internal sealed class QueueComponent
         Job currentJob = (Job)(PlayerState.Instance()->CurrentClassJobId);
         if (_lastKnownJob != null && currentJob != _lastKnownJob && _jobQuestsReplace is { } replace)
         {
-            // Finished quests leave the list; anything added by hand means the player took it over.
             if (_questController.PriorityManager.Quests.All(x => _jobQuestsLoaded.Contains(x.Id)))
                 LoadPreset(_presets.JobQuestsName, replace);
             else
@@ -139,7 +137,6 @@ internal sealed class QueueComponent
         if (priorityQuests.Count == 0)
             return;
 
-        // Long lists (Unlock all jobs) would push the window off screen.
         int rows = Math.Min(priorityQuests.Count, MaxVisibleRows);
         using ImRaii.ChildDisposable child = ImRaii.Child("##PriorityList",
             new Vector2(0, rows * ImGui.GetFrameHeightWithSpacing()), border: priorityQuests.Count > MaxVisibleRows);
@@ -233,7 +230,7 @@ internal sealed class QueueComponent
     {
         Dictionary<string, List<string>> userLists = _configuration.Priority.Presets;
 
-        // Wider buttons than reserved here make the auto-resizing quest window grow every frame.
+        // Wider buttons make the auto-resizing window grow every frame.
         bool empty = _questController.PriorityManager.IsEmpty;
         string replaceLabel = _L("Replace");
         string addLabel = _L("Add");

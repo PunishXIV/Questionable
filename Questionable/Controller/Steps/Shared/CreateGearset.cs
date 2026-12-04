@@ -53,7 +53,7 @@ internal static class CreateGearset
                 if (gearset != null && gearset->Flags.HasFlag(RaptureGearsetModule.GearsetFlag.Exists) &&
                     gearset->ClassJob == job)
                 {
-                    // Equipping a job's weapon leaves another job's set marked as current; switch to this job's set.
+                    // Equipping a job's weapon leaves another job's set marked as current.
                     if (gearsetModule->CurrentGearsetIndex == i)
                     {
                         logger.LogInformation("Gearset {GearsetId} already exists for the current job", i);

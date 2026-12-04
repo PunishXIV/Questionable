@@ -7,7 +7,7 @@ using FFXIVClientStructs.FFXIV.Component.GUI;
 
 namespace Questionable.Controller;
 
-// Drives the game's Config Share window; adapted from Knightmore's draft, whose offsets and event ids are his reverse engineering.
+// Adapted from Knightmore's draft; the offsets and event ids are his reverse engineering.
 [RegisterSingleton]
 internal sealed unsafe class ConfigShare : IDisposable
 {

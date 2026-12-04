@@ -39,7 +39,7 @@ internal abstract class MiniTaskController<T> : IDisposable
         {
             try
             {
-                // An event accessor can attach the handler before reporting a failure.
+                // An event accessor can attach the handler and still throw.
                 Unsubscribe();
             }
             catch (Exception cleanupError)
@@ -100,7 +100,7 @@ internal abstract class MiniTaskController<T> : IDisposable
             return;
         }
 
-        // Updating a task can stop automation or replace the queue (e.g. stopping on quest acceptance).
+        // Updating a task can stop automation or replace the queue.
         if (!ReferenceEquals(_taskQueue.CurrentTaskExecutor, currentExecutor))
             return;
 
@@ -200,7 +200,6 @@ internal abstract class MiniTaskController<T> : IDisposable
     private static LogLevel LogLevelFor(ITask task) =>
         task is WaitAtEnd.WaitDelay or WaitAtEnd.NextStep or SkipCondition.Task ? LogLevel.Debug : LogLevel.Information;
 
-    // Created on first use: tests build controllers without running constructors.
     private Queue<string>? _recentTasks;
 
     internal IReadOnlyList<string> RecentTasks => _recentTasks is { } tasks ? [.. tasks] : [];
@@ -272,7 +271,6 @@ internal abstract class MiniTaskController<T> : IDisposable
         else
             _logger.LogError(e, "Failed to update task {TaskName}", task.ToString());
 
-        // Game messages already end in a period.
         string reason = e.Message.TrimEnd('.');
         string msg = starting
             ? _LF("Could not start '{0}': {1}.", task, reason)
@@ -287,7 +285,6 @@ internal abstract class MiniTaskController<T> : IDisposable
     {
     }
 
-    // The time matches dalamud.log, so a report's chat line can be found in its log.
     private string InChat(string message) => FailedIn is { } where
         ? _LF("[{0}] {1}: {2}", DateTime.Now.ToString("HH:mm:ss", CultureInfo.InvariantCulture), where, message)
         : _LF("[{0}] {1}", DateTime.Now.ToString("HH:mm:ss", CultureInfo.InvariantCulture), message);
@@ -345,7 +342,7 @@ internal abstract class MiniTaskController<T> : IDisposable
             tasks.Add(Combat.Factory.CreateTask(elementId: null, -1, isLastStep: false, EEnemySpawnType.QuestInterruption, [], [], [], combatItemUse: null));
         }
         tasks.Add(new WaitAtEnd.WaitDelay());
-        // Damage can arrive before InCombat is set, so check again before replaying the interaction.
+        // Damage can arrive before InCombat is set.
         if (!inCombat)
             tasks.Add(new Combat.Recheck());
         if (!_taskQueue.InterruptWith(tasks))
@@ -359,11 +356,10 @@ internal abstract class MiniTaskController<T> : IDisposable
 
     private void InterruptWithoutCombat()
     {
-        // Unrelated manual toasts must not wake an idle queue or replay completed interactions.
+        // Unrelated toasts must not replay completed interactions.
         if (_taskQueue.AllTasksComplete)
             return;
 
-        // Duty providers handle their own interruptions; don't cancel the run for them.
         if (_taskQueue.CurrentTaskExecutor is QuestBattle.WaitForExitExecutor
             or Duty.StartAutoDutyExecutor)
             return;

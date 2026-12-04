@@ -82,7 +82,6 @@ internal abstract class PluginOperationState(string providerName, string activit
         else
         {
             _unknownSince = null;
-            // Running contradicts an idle report, so idle has to be observed afresh.
             _idleSince = _lastIdleObservation = null;
         }
 

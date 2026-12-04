@@ -90,6 +90,13 @@ public sealed class TravelTests
         Assert.Equal(expected, Travel.Executor.FightBrokeRoute(faulted, inCombat));
 
     [Theory]
+    [InlineData(EInteractionType.Action, null, 3f)]
+    [InlineData(EInteractionType.Action, 20f, 20f)]
+    [InlineData(EInteractionType.Interact, 20f, 0f)]
+    public void StopRange_ShootsFromTheStepsDistance(EInteractionType type, float? distance, float expected) =>
+        Assert.Equal(expected, Travel.StopRange(new QuestStep { InteractionType = type, StopDistance = distance }));
+
+    [Theory]
     [InlineData(true, false, true)]
     [InlineData(true, true, false)]
     [InlineData(false, false, false)]

@@ -2,7 +2,7 @@ namespace Questionable;
 
 internal sealed class PluginLifetime : IAsyncDisposable
 {
-#pragma warning disable CA2213 // Retained for repeated/concurrent disposal; no wait handle is created.
+#pragma warning disable CA2213 // Dispose can run more than once, so this is kept.
     private readonly SemaphoreSlim _gate = new(1, 1);
 #pragma warning restore CA2213
     private IAsyncDisposable? _services;
@@ -110,7 +110,7 @@ internal sealed class PluginLifetime : IAsyncDisposable
         }
         catch
         {
-            // A logging failure must not replace the startup exception or skip remaining cleanup.
+            // A logging failure must not skip the remaining cleanup.
         }
     }
 }

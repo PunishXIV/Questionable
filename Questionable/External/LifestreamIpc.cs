@@ -67,7 +67,7 @@ internal sealed class LifestreamIpc : Ipc, IDisposable
         _ => true,
     }, fallback: null);
 
-    // Logs out first when in game; AutoRetainer's own relog call only works at the title screen.
+    // AutoRetainer's own relog call only works at the title screen.
     public bool ChangeCharacter(string name, string world)
     {
         ErrorCode result = IpcInvoke.SafeFunc(() => _changeCharacter(name, world), ErrorCode.Plugin_is_busy, _logger,

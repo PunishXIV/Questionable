@@ -2,7 +2,7 @@ using System.Text;
 
 namespace Questionable.Windows.Common;
 
-// The prefix and format are shared with other players' copied lists and the priority IPC; keep them stable.
+// Other players' copied lists and the priority IPC use this format.
 internal static class QuestClipboard
 {
     private const string Prefix = "qst:priority:";

@@ -16,7 +16,6 @@ internal sealed class StuckWatch(TimeProvider? timeProvider = null)
 
     public int Tries { get; private set; }
 
-    // A new task instance counts as progress; the retry count only resets on a new step.
     public EResult Update((ElementId QuestId, byte Sequence, int Step) step, ITask? task, Vector3 position,
         bool paused, TimeSpan delay, int maxTries)
     {
@@ -48,15 +47,13 @@ internal sealed class StuckWatch(TimeProvider? timeProvider = null)
         Tries = 0;
     }
 
-    // Interactions are only redone where doing them twice is harmless (no item use, purchases, abandons, combat or duties).
     internal static bool CanRetry(EInteractionType? stepType, ITask? task) =>
         IsMovement(task) || (stepType is { } type && SafeSteps.Contains(type) && IsInteraction(task));
 
-    // After the last step QST waits for the game to start the next sequence; an interaction it didn't count leaves no task to retry.
+    // An interaction the game didn't count leaves no task to retry.
     internal static bool CanRedoSequence(QuestSequence? sequence) =>
         sequence is { Steps.Count: > 0 } && sequence.Steps.All(x => SafeSteps.Contains(x.InteractionType));
 
-    // The redo can't interrupt anything (every step already ran), so it doesn't wait for the opt-in step retry.
     internal static bool Acts(bool stepRetry, bool redoSequence, bool canRetryStep) =>
         redoSequence || (stepRetry && canRetryStep);
 

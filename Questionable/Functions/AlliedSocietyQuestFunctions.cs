@@ -121,7 +121,7 @@ internal sealed class AlliedSocietyQuestFunctions
         return Pools(rank, (rankData & 0x80) != 0).Count > 1 ? (EAlliedSocietyRank)rank : null;
     }
 
-    // On a rank-up day the giver still offers the set rolled at reset with the old rank, next to the new rank's quests.
+    // On a rank-up day the giver offers the old rank's set too.
     internal static List<(byte Rank, bool NewRank)> Pools(byte currentRank, bool rankedUp) =>
         rankedUp && currentRank > 1 ? [((byte)(currentRank - 1), false), (currentRank, true)] : [(currentRank, false)];
 

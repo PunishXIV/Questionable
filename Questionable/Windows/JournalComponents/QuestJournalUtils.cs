@@ -30,7 +30,7 @@ internal sealed class QuestJournalUtils
         if (!popup)
             return;
 
-        // Only worked out while the menu is open: this runs for every row on every frame.
+        // Runs for every row on every frame.
         List<IQuestInfo> prereqs = [];
         if (questFunctions.prereqCache.TryGetValue(questInfo.QuestId.Value, out HashSet<IQuestInfo>? value))
             prereqs = value.Where(q => !questFunctions.IsQuestComplete(q.QuestId)).ToList();
@@ -259,7 +259,6 @@ internal sealed class QuestJournalUtils
         {
             foreach (IQuestInfo quest in quests)
             {
-                // Only quests we can accept now; another class's level is enough, the accept step switches to it.
                 if (questFunctions.CanQueueSociety(quest.QuestId) &&
                     questFunctions.IsReadyToAcceptQuest(quest.QuestId, ignoreLevel: true) &&
                     questFunctions.HasClassJobAtQuestLevel(quest.QuestId))
@@ -306,7 +305,7 @@ internal sealed class QuestJournalUtils
         var _ = gameGui.OpenMapWithMapLink(mapLink);
         if (!travel)
             return;
-        // Thrown from window drawing it breaks the whole window (another plugin moving, MappingTheRealm missing).
+        // Thrown from window drawing it breaks the whole window.
         try
         {
             movementController.NavigateTo(EMovementType.None, questInfo.IssuerDataId, location.Position, new()

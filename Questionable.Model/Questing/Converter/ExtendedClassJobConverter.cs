@@ -6,7 +6,7 @@ internal sealed class ExtendedClassJobConverter() : EnumConverter<EExtendedClass
 {
     private static readonly Dictionary<EExtendedClassJob, string> Values = new()
     {
-        // members whose JSON name equals the enum name are filled in by EnumConverter
+        // EnumConverter fills in the names that match the enum.
         { EExtendedClassJob.None, "None" },
         { EExtendedClassJob.WhiteMage, "White Mage" },
         { EExtendedClassJob.BlackMage, "Black Mage" },

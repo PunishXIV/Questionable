@@ -50,7 +50,7 @@ internal sealed class CraftworksSupplyController : IDisposable
         if (!_questController.IsRunning || !EzThrottler.Throttle("CraftworksSupply", 700))
             return;
 
-        // The first delivery opens the game's help on top, and a hand-over made under it is lost (4158).
+        // The game's help opens on top, and a hand-over made under it is lost (4158).
         foreach (string help in HelpAddons)
         {
             if (_gameGui.TryGetAddonByName(help, out AtkUnitBase* helpAddon) && helpAddon->IsVisible)

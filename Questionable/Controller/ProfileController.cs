@@ -58,7 +58,6 @@ internal sealed unsafe class ProfileController : IDisposable
         return true;
     }
 
-    // The profiles page treats "Default" as no profile and trims names.
     internal static bool IsValidName(string profileName) =>
         profileName.Length > 0 && profileName == profileName.Trim() &&
         !string.Equals(profileName, "Default", StringComparison.OrdinalIgnoreCase) && profileName != _L("Default");
@@ -105,7 +104,7 @@ internal sealed unsafe class ProfileController : IDisposable
 
     private void OnLogout(int type, int code)
     {
-        // The next character in a list run would otherwise show and prune this one's set-aside quests.
+        // The next character would otherwise use this one's set-aside quests.
         SetAsideQuests.Clear();
         _configuration.SessionProfile = null;
         _configuration.ClearActiveProfile();

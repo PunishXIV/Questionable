@@ -65,7 +65,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
     public bool HasPendingCleanup => _session is { Stopping: true };
     public string? CleanupReason => _session?.Reason;
 
-    // GetActive alone cannot establish idle: Boss Mod also returns null for multiple presets.
+    // Boss Mod also returns null for multiple presets.
     public bool CanConfirmStopped
     {
         get
@@ -88,7 +88,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
         if (!CanConfirmStopped)
             return false;
 
-        // The old BossMod is gone; don't restore its snapshot into the new one.
+        // The old Boss Mod is gone; don't restore its snapshot into the new one.
         _session = null;
         TryRemovePresets();
         return true;
@@ -140,7 +140,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
         return definition;
     }
 
-    // Not per fight: every BossMod create or delete rewrites its whole preset file.
+    // Every create or delete rewrites Boss Mod's whole preset file.
     public void RemovePresets()
     {
         _removePending = true;
@@ -157,7 +157,6 @@ internal sealed class BossModIpc : Ipc, IDisposable
         {
             if (_written.Count > 0)
             {
-                // Still active after cleanup means it was the user's own active preset before QST started.
                 List<string> active = _getActivePresets();
                 foreach (string name in _written.Where(x => !active.Contains(x)))
                     _deletePreset(name);
@@ -167,7 +166,6 @@ internal sealed class BossModIpc : Ipc, IDisposable
         }
         catch (Exception)
         {
-            // Retried after the next cleanup.
         }
     }
 
@@ -187,7 +185,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
                 OverrideSetting(session, "ZoneModuleConfig", "EnableQuestBattles", true);
             }
             PresetDefinition definition = AddPreset(preset);
-            // Boss Mod's old AI fights the presets, so it is switched off for good and never put back.
+            // Boss Mod's old AI fights the presets.
             if (ReadSetting("AIConfig", "Enabled"))
                 WriteSetting("AIConfig", "Enabled", false);
 
@@ -222,7 +220,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
             return _session;
         }
 
-        // Reborn answers Boss Mod's IPC names too, and its replies fail the setting reads (AIConfig.Enabled).
+        // Reborn answers Boss Mod's IPC names, and its replies fail these reads.
         if (IsRebornInstalled())
             throw new NeedsPlayerException("Boss Mod Reborn is loaded and answers Boss Mod's calls. Disable Boss Mod Reborn and use Boss Mod.");
         if (!ProviderAvailable())
@@ -251,7 +249,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
                 session.SwitchedBack = true;
                 _logger.LogWarning("Another plugin switched BossMod away from {Preset} (active: {Active}); switching it back once",
                     session.ExpectedPreset, PresetNames(active));
-                // Boss Mod re-adds its AI preset on every rebuild while its AI is on (/vbm ai on), so the AI goes off again too.
+                // Boss Mod re-adds its AI preset on every rebuild while its AI is on.
                 if (active.Contains(AiPreset) && ReadSetting("AIConfig", "Enabled"))
                 {
                     WriteSetting("AIConfig", "Enabled", false);
@@ -276,7 +274,6 @@ internal sealed class BossModIpc : Ipc, IDisposable
         catch (Exception e)
         {
             MarkFailed(session, e);
-            // Another plugin's preset is the player's setup, not a bug worth an error zip.
             throw e is NeedsPlayerException || session.ProviderLost
                 ? new NeedsPlayerException(session.Reason!, e)
                 : new TaskException(session.Reason!, e);
@@ -372,7 +369,6 @@ internal sealed class BossModIpc : Ipc, IDisposable
         Lost,
     }
 
-    // Another plugin may switch the preset once per fight and gets switched back; a second switch is a real conflict.
     private const string AiPreset = "VBM Multibox";
 
     internal static string PresetNames(IReadOnlyList<string> active) =>
@@ -385,7 +381,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
         return switchedBack || expected == null ? EPresetCheck.Lost : EPresetCheck.SwitchBack;
     }
 
-    // ClearActive returns false when no preset is active, which is already the state we want.
+    // False also means no preset was active.
     private bool ClearPreset() =>
         _clearPreset() ||
         (_getActivePreset() == null && ActivePresetCount() is null or 0);
@@ -416,7 +412,6 @@ internal sealed class BossModIpc : Ipc, IDisposable
         if (session.ProviderLost || !ProviderAvailable())
         {
             session.ProviderLost = true;
-            // Boss Mod was unloaded or updated mid-fight; that is the player's setup, not an error worth a zip.
             throw new NeedsPlayerException(ProviderLostReason);
         }
     }
@@ -469,7 +464,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
 
     private bool ReadSetting(string type, string field)
     {
-        // BossMod's Configuration endpoint calls ConfigRoot.ConsoleCommand directly, without "cfg".
+        // This endpoint takes the command without "cfg".
         IReadOnlyList<string> result = _configurationCommand([type, field], false);
         if (result.Count != 1 || !bool.TryParse(result[0], out bool value))
         {

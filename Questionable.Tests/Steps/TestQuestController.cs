@@ -23,7 +23,7 @@ internal static class TestQuestController
     {
         var controller = (QuestController)RuntimeHelpers.GetUninitializedObject(typeof(QuestController));
         configuration ??= new();
-        // Created untyped: boxing a typed Lock warns (CS9216), and the field is set by reflection anyway.
+        // Not typed as Lock: boxing one warns (CS9216).
         Set(controller, "_progressLock", Activator.CreateInstance(typeof(Lock))!);
         Set(controller, "_logger", NullLogger<QuestController>.Instance);
         Set(controller, "_configuration", configuration);

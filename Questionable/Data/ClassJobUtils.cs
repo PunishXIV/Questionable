@@ -237,7 +237,7 @@ internal sealed class ClassJobUtils
         return (null, null);
     }
 
-    // The game refuses a job change in these and prints an error for every try (callers retry each frame).
+    // The game prints an error for every refused try.
     private static readonly ConditionFlag[] SwitchBlockers =
     [
         ConditionFlag.InCombat, ConditionFlag.Casting, ConditionFlag.Occupied, ConditionFlag.Occupied30,

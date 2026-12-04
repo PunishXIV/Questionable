@@ -54,7 +54,7 @@ internal static class QuestCleanUp
                 EAetheryteLocation targetAetheryte = mountConfiguration.ClosestAetheryte;
                 AetheryteShortcut.Task teleportTask = new(quest.Id, targetAetheryte, aetheryteData.TerritoryIds[targetAetheryte]);
 
-                // turn-in step can never be done while mounted on an allied society mount
+                // The turn-in can't be done on a society mount.
                 if (sequence.Sequence == 255)
                 {
                     logger.LogInformation("Mount can't be used to finish quest, teleporting to {Aetheryte}", mountConfiguration.ClosestAetheryte);

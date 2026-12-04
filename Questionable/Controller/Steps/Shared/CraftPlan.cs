@@ -22,17 +22,14 @@ internal static class CraftPlan
         Missing,
     }
 
-    // Total is what the player should own afterwards: Knightshopper and Gather & Chill both fetch only the gap.
     internal sealed record Material(uint ItemId, int Amount, int Total, ESource Source);
 
     internal sealed record Step(uint ItemId, uint RecipeId, int Runs, int Yield);
 
-    // Crafts are in the order Artisan must make them: parts before what they go into.
     internal sealed record Result(List<Material> Materials, List<Step> Crafts);
 
     private const int MaxDepth = 8;
 
-    // Recipes unlock in five-level bands, as in the crafting log.
     internal static int UnlockLevel(int recipeLevel) => recipeLevel <= 1 ? 1 : (recipeLevel - 1) / 5 * 5 + 1;
 
     internal static Result Make(IEnumerable<(uint ItemId, int Missing)> targets, Job preferredJob, Sources sources)

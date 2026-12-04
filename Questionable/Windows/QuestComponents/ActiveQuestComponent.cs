@@ -873,7 +873,6 @@ internal sealed partial class ActiveQuestComponent
         else
         {
             rowEmpty = true;
-            // Hidden on a sequence's last step, where skipping only leaves QST waiting for the game.
             if (questController.CanSkipStep())
             {
                 bool colored = currentStep is { InteractionType: EInteractionType.Instruction }

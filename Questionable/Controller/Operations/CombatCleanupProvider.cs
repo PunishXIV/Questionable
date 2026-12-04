@@ -30,7 +30,7 @@ internal sealed class CombatCleanupProvider(
 
     public bool Update(IExternalOperationHost host, IOperationContext context)
     {
-        // Clear scheduling before a cleanup retry can release the retained owner.
+        // Clear scheduling first: a cleanup retry can release the owner.
         if (HasOperation && host.IsActive)
             host.Stop("Combat cleanup is unresolved");
 

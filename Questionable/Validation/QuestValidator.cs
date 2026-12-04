@@ -36,7 +36,6 @@ internal sealed class QuestValidator
     {
         lock (_lock)
         {
-            // A reload during a run would otherwise keep the old issues.
             if (Running)
             {
                 _pending = quests;

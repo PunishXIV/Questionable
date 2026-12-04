@@ -169,7 +169,6 @@ internal static class Duty
         protected override bool Start()
         {
             _operationId = null;
-            // Keep QST's combat and death handling until AutoDuty can take over.
             if (!condition[ConditionFlag.InCombat])
                 StartDuty();
             return true;
@@ -211,7 +210,7 @@ internal static class Duty
             }
             finally
             {
-                // A lost Run reply can still have started work, so keep ownership.
+                // A lost Run reply can still have started work.
                 if (previousId == null)
                     _operationId = autoDuty.Operation.Id;
             }
@@ -286,7 +285,6 @@ internal static class Duty
         public override string ToString() => $"GroupStop({CfcId})";
     }
 
-    // QuestController ends the run while this task is current, as a finished stop so the list moves on.
     internal sealed class GroupStopExecutor(TerritoryData territoryData, IChatGui chatGui, ILogger<GroupStopExecutor> logger)
         : TaskExecutor<GroupStopTask>
     {

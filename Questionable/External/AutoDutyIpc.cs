@@ -33,7 +33,7 @@ internal sealed class AutoDutyIpc : Ipc, IDisposable
         }
         catch (Exception)
         {
-            // A failed status read does not prove absence; protect possible manual work.
+            // A failed read doesn't prove AutoDuty is idle.
             return true;
         }
     }
@@ -151,7 +151,7 @@ internal sealed class AutoDutyProvider : PluginOperationProvider, IDisposable
         _loggedSwitchBackFailure = false;
         try
         {
-            // Before SetConfig, so it writes to our profile instead of the user's.
+            // Before SetConfig, so it writes to our profile.
             _ipc.PluginConfig(ProfileName, true);
         }
         catch (Exception e) when (IpcInvoke.IsMissing(e))
@@ -179,7 +179,6 @@ internal sealed class AutoDutyProvider : PluginOperationProvider, IDisposable
             }
             Operation.MarkRunRequested();
             _ipc.RunForPlugin(ProfileName, data.TerritoryId, 1, true);
-            // RunForPlugin returns nothing; watch for activity instead of retrying it.
             PollOperation();
         }
         catch (Exception e)
@@ -237,7 +236,6 @@ internal sealed class AutoDutyProvider : PluginOperationProvider, IDisposable
         try
         {
             var state = GameState();
-            // An unknown vnav state counts as moving.
             if (_navmesh.GetPathRunning() is not { } running ||
                 _navmesh.GetPathfindInProgress() is not { } pathfinding ||
                 _navmesh.GetSimpleMoveInProgress() is not { } simpleMove)
@@ -250,7 +248,7 @@ internal sealed class AutoDutyProvider : PluginOperationProvider, IDisposable
         }
     }
 
-    // Read first: every write makes AutoDuty save the profile to disk, and an unknown key reads back empty.
+    // Every write saves the profile to disk, and an unknown key reads back empty.
     private void ApplySetting(string key, string value)
     {
         string current = _ipc.GetConfig(key) ?? string.Empty;
@@ -267,7 +265,7 @@ internal sealed class AutoDutyProvider : PluginOperationProvider, IDisposable
     private static bool Matches(string? actual, string expected) =>
         string.Equals(actual, expected, StringComparison.OrdinalIgnoreCase);
 
-    // AutoDuty switches back itself when a run stops, but a run it refuses or setup that fails leaves our profile on.
+    // A run AutoDuty refuses leaves our profile on.
     private bool SwitchProfileBack()
     {
         try
@@ -316,7 +314,7 @@ internal sealed class AutoDutyState(TimeProvider? timeProvider = null)
     public bool CanSwitchProfileBack => HasOperation && _stopped == true && IdleSettled &&
         (NeedsConfirmation || _observedStop || !RunRequested);
 
-    // Hall of the Novice exercises may not report a duty completion; leaving one counts as done.
+    // Hall of the Novice exercises may not report a completion.
     public Guid BeginRequest(uint territoryId, bool exitIsDone = false)
     {
         Guid id = base.BeginRequest();
@@ -386,12 +384,11 @@ internal sealed class AutoDutyState(TimeProvider? timeProvider = null)
             else if (stopped == true && ObservedRunning)
             {
                 _observedStop = true;
-                // A normal stop can be followed by a long cutscene or load; only a cancel starts the deadline.
+                // A normal stop can be followed by a long cutscene.
                 SetStatus(IsAbandoned ? ExternalOperationStatus.CancelRequested : ExternalOperationStatus.Running,
                     "Waiting for duty, movement and profile cleanup");
             }
 
-            // A real queue or loading screen is progress, even when it takes hours.
             if (game.Available && (game.InQueue || game.Loading))
                 _entryWaitSince = _clock.GetTimestamp();
             else if (RunRequested && (!ObservedRunning || !EnteredDuty) &&
@@ -426,7 +423,7 @@ internal sealed class AutoDutyState(TimeProvider? timeProvider = null)
 
     private void SetStatus(ExternalOperationStatus status, string message)
     {
-        // Repeating a non-Unknown status would reset PluginOperationState's idle streak.
+        // Repeating a status would reset the idle streak.
         if (Id is { } id && (Status != status || Message != message))
             ObserveStatus(id, status, message);
     }

@@ -120,7 +120,7 @@ internal sealed class PathEditorSession(QuestRegistry questRegistry, QuestData q
             return null;
         }
 
-        // The schema allows unknown properties, and a misspelled one would vanish on Apply. "$" is a path comment.
+        // A misspelled property would vanish on Apply.
         JsonTypeInfo stepInfo = JsonOptions.Default.GetTypeInfo(typeof(QuestStep));
         errors.AddRange(stepObject
             .Select(x => x.Key)

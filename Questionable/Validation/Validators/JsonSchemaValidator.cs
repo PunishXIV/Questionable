@@ -55,7 +55,6 @@ internal sealed class JsonSchemaValidator : IQuestValidator
         }
     }
 
-    // The schema describes whole quest files, so the step is checked inside a minimal one.
     internal List<string> CheckStep(JsonNode step)
     {
         JsonObject quest = new()

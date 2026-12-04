@@ -9,7 +9,7 @@ public sealed class QuestSequence : IJsonOnDeserialized
     [AlwaysSerialize]
     public byte Sequence { get; set; }
 
-    // File-only default for steps that leave out their own TerritoryId; cleared once copied into them.
+    // The zone for steps that don't name their own; cleared once copied into them.
     public uint? TerritoryId { get; set; }
 
     public string? Comment { get; set; }

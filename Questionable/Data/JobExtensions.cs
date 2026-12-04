@@ -6,7 +6,7 @@ namespace Questionable.Data;
 
 internal static class JobExtensions
 {
-    // SelectRecipe indexes these by job, so the order must stay CRP to CUL with RowId 0 for missing recipes.
+    // SelectRecipe indexes these by job; keep the order CRP to CUL.
     public static RowRef<Recipe>[] ByCrafter(this RecipeLookup lookup) =>
         [lookup.CRP, lookup.BSM, lookup.ARM, lookup.GSM, lookup.LTW, lookup.WVR, lookup.ALC, lookup.CUL];
 
@@ -91,7 +91,7 @@ internal static class JobExtensions
 
     public static bool IsGatherer(this Job classJob) => classJob.IsDol();
 
-    // The game's own name in the client language; the sheet writes English names in lower case.
+    // The sheet writes English names in lower case.
     public static string ToFriendlyString(this Job classJob) =>
         Svc.Data.GetExcelSheet<ClassJob>().GetRowOrDefault((uint)classJob)?.Name.ExtractText() is { Length: > 0 } name
             ? CultureInfo.CurrentCulture.TextInfo.ToTitleCase(name)

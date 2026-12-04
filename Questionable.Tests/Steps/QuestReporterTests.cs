@@ -76,7 +76,7 @@ public sealed class QuestReporterTests
         Assert.DoesNotContain("12345", hash, StringComparison.Ordinal);
     }
 
-    // Quest.ESource is internal, so the cases pass its number.
+    // Quest.ESource is internal, so these pass its number.
     [Theory]
     [InlineData((int)Quest.ESource.DownloadedBundle, false, true)]
     [InlineData((int)Quest.ESource.Assembly, false, true)]

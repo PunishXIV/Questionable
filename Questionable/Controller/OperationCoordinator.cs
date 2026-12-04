@@ -52,7 +52,6 @@ internal sealed class OperationCoordinator : IOperationContext
         if (stopMovement)
             success &= TryCleanup(_movementController.Stop, "movement");
 
-        // A provider can still be cleaning up without having failed; don't queue replacements yet.
         return success && !HasOperation;
     }
 

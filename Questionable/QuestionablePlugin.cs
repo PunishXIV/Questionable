@@ -26,7 +26,7 @@ public sealed class QuestionablePlugin(
 {
     private readonly PluginLifetime _lifetime = new();
     private readonly CancellationTokenSource _buildCancel = new();
-#pragma warning disable CA2213 // These captured references are owned and disposed by PluginLifetime's DI container.
+#pragma warning disable CA2213 // PluginLifetime disposes these.
     private DalamudInitializer? _initializer;
     private QuestController? _questController;
     private PathDataUpdater? _pathDataUpdater;
@@ -48,7 +48,7 @@ public sealed class QuestionablePlugin(
     {
         try
         {
-            // Off the thread-pool thread LoadAsync runs on; Dalamud warns against blocking there.
+            // Dalamud warns against blocking LoadAsync's thread.
             await _lifetime.InitializeAsync(
                 () => Task.Run(BuildAndInitialize, _buildCancel.Token), StopEventSourcesAsync, ReleaseGlobals,
                 e => pluginLog.Error(e, "Unable to finish plugin cleanup"), _buildCancel.Token).ConfigureAwait(false);
@@ -83,8 +83,8 @@ public sealed class QuestionablePlugin(
         var questController = Interlocked.Exchange(ref _questController, null);
         try
         {
-            // Stop background mutations before the container starts disposing their dependencies.
-#pragma warning disable CA1849 // Cancel now; the DI container awaits updater disposal after event sources are stopped.
+            // Stop background work before its dependencies are disposed.
+#pragma warning disable CA1849 // Only cancel here; it is disposed once events have stopped.
             Interlocked.Exchange(ref _pathDataUpdater, null)?.Dispose();
 #pragma warning restore CA1849
         }
@@ -108,9 +108,9 @@ public sealed class QuestionablePlugin(
                 }
                 catch
                 {
-                    // Dispatch can fail during framework shutdown; still detach the event sources.
+                    // Dispatch can fail during shutdown; still detach the events.
                     initializer?.Dispose();
-#pragma warning disable CA2219 // PluginLifetime logs this failure and still runs container/global cleanup.
+#pragma warning disable CA2219 // PluginLifetime logs this and still cleans up.
                     throw;
 #pragma warning restore CA2219
                 }
@@ -159,7 +159,7 @@ public sealed class QuestionablePlugin(
         serviceCollection.AddSingleton(_ => new RecentLog(t => LogCategory(t, namespaces)));
         serviceCollection.AddSingleton<ILoggerProvider>(x => x.GetRequiredService<RecentLog>());
 
-        // Dalamud services supplied to the plugin constructor - Injectio can't discover these.
+        // Injectio can't discover these.
         serviceCollection.AddSingleton<IAsyncDalamudPlugin>(this);
         serviceCollection.AddSingleton(pluginInterface);
         serviceCollection.AddSingleton(clientState);
@@ -231,12 +231,12 @@ public sealed class QuestionablePlugin(
         serviceCollection.AddSingleton(sp =>
             new QuestGameData(sp.GetRequiredService<IDataManager>().GameData));
 
-        // Same instance: JsonSchemaValidator is also the IQuestValidator singleton.
+        // Must be the same instance as IQuestValidator.
         serviceCollection.AddSingleton<IQuestValidator>(sp => sp.GetRequiredService<JsonSchemaValidator>());
 
         // Breaks the QuestController <-> MovementController constructor cycle.
         serviceCollection.AddSingleton(sp => new Lazy<QuestController>(sp.GetRequiredService<QuestController>));
-        // Same for MovementController <-> operation providers (combat cleanup needs CombatController, which moves).
+        // Breaks the MovementController <-> operation providers cycle.
         serviceCollection.AddSingleton(sp =>
             new Lazy<OperationCoordinator>(sp.GetRequiredService<OperationCoordinator>));
 
@@ -267,7 +267,7 @@ public sealed class QuestionablePlugin(
         LoadStage("schemas");
         serviceProvider.GetRequiredService<QuestValidator>();
         LoadStage("validators");
-        // Resolve before the registry loads: it discards a bundle left by an older plugin version.
+        // Before the registry loads: it discards a bundle from an older version.
         _pathDataUpdater = serviceProvider.GetRequiredService<PathDataUpdater>();
         LoadStage("path updater");
         serviceProvider.GetRequiredService<QuestRegistry>().Reload(projectInBackground: true);
@@ -280,7 +280,7 @@ public sealed class QuestionablePlugin(
         serviceProvider.GetRequiredService<PluginSwitch>();
         serviceProvider.GetRequiredService<ErrorZip>();
         serviceProvider.GetRequiredService<BossModPresetCleanup>();
-        // MovementController.Dispose reads this; resolve it now so unloading never reaches into a disposed container.
+        // Resolve now, so unloading never reaches into a disposed container.
         _ = serviceProvider.GetRequiredService<Lazy<OperationCoordinator>>().Value;
         serviceProvider.GetRequiredService<CommandHandler>();
         serviceProvider.GetRequiredService<ContextMenuController>();

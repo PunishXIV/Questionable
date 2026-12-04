@@ -54,7 +54,7 @@ internal sealed class QuestStopPolicy
         _saveConfig = saveConfig;
     }
 
-    // Saved right away; otherwise the quest comes back after a reload unless another setting is saved first.
+    // Otherwise the quest comes back after a reload.
     internal void RemoveStopQuest(ElementId questId)
     {
         _configuration.Stop.QuestsToStopAfter.Remove(questId);
@@ -348,7 +348,6 @@ internal sealed class QuestStopPolicy
         Print(_LF("No progress for {0} s, retrying the step ({1}/{2}).", seconds, attempt, maxTries));
     }
 
-    // Stuck while travelling means MappingTheRealm's route never moved or failed, so the zip goes with its problems.
     public void ReportStuckLimit(Quest quest, int retries, bool traveling = false)
     {
         _logger.LogWarning("Still stuck after {Retries} retries (quest: {QuestId})", retries, quest.Id);

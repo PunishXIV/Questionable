@@ -17,7 +17,7 @@ internal enum EErrorKind
 
 internal static class ErrorKinds
 {
-    // Failures another plugin reports start with its name; QST's own checks must not, or they leave the "step" zips.
+    // A message starting with a plugin's name counts as that plugin's failure.
     private static readonly (string Prefix, EErrorKind Kind)[] Plugins =
     [
         ("MappingTheRealm", EErrorKind.MappingTheRealm),

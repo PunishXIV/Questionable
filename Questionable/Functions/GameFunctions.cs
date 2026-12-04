@@ -73,7 +73,7 @@ internal sealed unsafe partial class GameFunctions
                playerState->IsAetherCurrentUnlocked(aetherCurrentId);
     }
 
-    // Several objects can share a data id (mobs, quest props); the nearest one is the one the step means.
+    // Several objects can share a data id; the step means the nearest one.
     public IGameObject? FindObjectByDataId(uint dataId, ObjectKind? kind = null)
     {
         Vector3? here = objectTable[0]?.Position;
@@ -255,7 +255,7 @@ internal sealed unsafe partial class GameFunctions
 
     private static InterruptHandler.ActionRequest CreateActionRequest(ActionType type, uint actionId, uint? targetId)
     {
-        // Duty-action buttons send the underlying spell's ID and type in their action effect.
+        // Duty actions send the underlying spell's ID.
         if (type == ActionType.GeneralAction && ActionManager.GetSpellIdForAction(type, actionId) is > 0 and var spellId)
             return new((byte)ActionType.Action, spellId, targetId);
         return new((byte)type, actionId, targetId);
@@ -336,7 +336,6 @@ internal sealed unsafe partial class GameFunctions
         }
     }
 
-    // Can't preselect a dungeon, so the player picks it.
     public void OpenVariantDF()
     {
         AgentInterface* agent = AgentModule.Instance()->GetAgentByInternalId(AgentId.VVDFinder);

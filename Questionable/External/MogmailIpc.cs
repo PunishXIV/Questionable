@@ -29,7 +29,7 @@ internal sealed class MogmailIpc : Ipc, IDisposable
 
     public bool IsMailboxOpen => IpcInvoke.SafeFunc(() => _isMailboxOpen(), fallback: false);
 
-    // Mog Station and reward letters; the game counts these apart from player mail, without opening the mailbox.
+    // Mog Station and reward letters, not player mail.
     public static unsafe uint? RewardLetters
     {
         get

@@ -3,7 +3,7 @@ namespace Questionable.Controller.Steps.Movement;
 
 internal static class MoveTo
 {
-    // Steps without a position in these (Waking Sands, Rising Stones, city halves) still have to be there.
+    // Steps without a position in these zones still have to be there.
     private static readonly HashSet<uint> PlaceBoundTerritories = [212, 351, 128, 131, 133, 419];
 
     internal sealed class Factory
@@ -19,7 +19,7 @@ internal static class MoveTo
             if (ProviderTravel.IsHandled(sequence, step, operationProviders))
                 return [];
 
-            // A walk onto a zone line zones the player mid-route, which MappingTheRealm counts as a failed move.
+            // A walk onto a zone line counts as a failed move.
             if (step is { InteractionType: EInteractionType.WalkTo, TargetTerritoryId: { } nextZone } &&
                 nextZone != step.TerritoryId && Travel.CanTravel(step))
                 return [new Travel.Task(nextZone, null, null)];

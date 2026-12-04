@@ -114,7 +114,7 @@ internal static class IpcInvoke
     internal static bool IsSafeFailure(Exception e) =>
         e is IpcError or TargetInvocationException;
 
-    // EzIPC can't ask whether an endpoint exists; a call that nobody registered throws this.
+    // EzIPC can't ask whether an endpoint exists.
     internal static bool IsMissing(Exception e) => e is IpcNotReadyError || e.InnerException is IpcNotReadyError;
 }
 

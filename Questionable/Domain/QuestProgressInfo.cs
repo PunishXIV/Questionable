@@ -40,7 +40,7 @@ internal sealed class QuestProgressInfo
                 text += "   ";
         }
 
-        // Combat progress increments per kill and resets when the sequence advances; kills across waves count together.
+        // Combat progress resets when the sequence advances.
         _asString = $"QW: {text.Trim()}";
     }
 

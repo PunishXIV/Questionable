@@ -33,7 +33,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
     private const float AnimationLockGraceSeconds = 1f;
 
-    // The quest-accept addon can fail to appear at sequence 0/step 0.
     private const int AcceptStallSeconds = 15;
     private (ElementId? Quest, int Count) _acceptStalls;
 
@@ -123,19 +122,19 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         }
         if (!wasAccepted)
             return false;
-        // Daily completion uses today's flag, not the permanent repeatable completion bit.
+        // The permanent bit stays set for repeatable quests.
         if (_questFunctions.IsPriorityQuestDone(id))
         {
             NoteDailyCompleted(id);
             return true;
         }
 
-        // Accepted and completed state can arrive in separate game updates. Do not replan in between.
+        // Accepted and completed state can arrive in separate updates.
         _dailyMissingSince ??= DateTime.UtcNow;
         if (DateTime.UtcNow < _dailyMissingSince.Value.AddSeconds(10))
             return false;
 
-        // A daily accepted before the reset and handed in after it never gets today's flag (3069).
+        // A daily handed in after the reset never gets today's flag (3069).
         if (current.Sequence == 255)
         {
             NoteDailyCompleted(id);
@@ -342,7 +341,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
     public event EventHandler<StopEventArgs>? Stopped;
     public event EventHandler<QuestCompletedEventArgs>? QuestCompleted;
 
-    // A long walk to the giver used up the 15 s before the accept was even tried (182).
+    // A long walk to the giver used up the 15 s before the accept (182).
     internal static DateTime AcceptStallStart(DateTime stepStart, DateTime? waitStart) =>
         waitStart is { } wait && wait > stepStart ? wait : stepStart;
 
@@ -438,7 +437,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
     public bool IsRunning => !_taskQueue.AllTasksComplete;
     public bool HasExternalOperation => _externalOperations.HasOperation;
 
-    // Steps that work an NPC's own windows set these flags, so quest dialogue answers stay out of them.
     public bool CanAnswerDialogue => !HasExternalOperation && !JobGear.Active && !Steps.Common.Mail.Active &&
                                      !Steps.Common.SummoningBell.Active && !Repair.Active;
     internal string? ExternalBlockReason => _externalOperations.BlockReason;
@@ -495,7 +493,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
     {
         if (_dailies != null && !_clientState.IsLoggedIn)
             Stop("Logged out during dailies");
-        // Success can replace the outcome task before its next update; observe it independently.
+        // Success can replace the outcome task before its next update.
         _questBattleRetries.Observe(_clientState.IsLoggedIn ? ProfileController.CurrentContentId : null,
             questId => _questFunctions.GetQuestProgressInfo(questId)?.Sequence);
 
@@ -600,7 +598,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
     {
         Configuration.GeneralConfiguration general = _configuration.General;
         ITask? task = _taskQueue.CurrentTaskExecutor?.CurrentTask;
-        // After the last step the queue is empty, so IsRunning alone would never redo a sequence the game didn't count.
+        // After the last step the queue is empty, so IsRunning alone would never redo it.
         bool redoSequence = CurrentQuest is { Step: CompletedStep } finished && task == null &&
                             StuckWatch.CanRedoSequence(finished.FindSequence());
         if (!(general.AutoStepRefreshEnabled || redoSequence) || AutomationType != EAutomationType.Automatic ||
@@ -639,7 +637,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
                 bool traveling = _taskQueue.CurrentTaskExecutor is Steps.Movement.Travel.Executor;
                 _stopPolicy.ReportStuckLimit(current.Quest, maxTries, traveling);
-                // A route that never moves is MappingTheRealm's problem, not the path's.
                 if (!traveling)
                     _reports.Problem(EProblemKind.Stuck);
                 _stuckWatch.Reset();
@@ -667,7 +664,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
     {
         lock (_progressLock)
         {
-            // Let the running executor verify its objective before quest or sequence changes discard it.
+            // The executor must verify its objective before a quest change discards it.
             if (HasExternalOperation)
                 return;
 
@@ -745,7 +742,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
     private bool UpdateAcceptedQuests()
     {
-        // Observe expected acceptances before quest selection or a sequence change replaces the queue.
+        // Observe acceptances before a quest or sequence change replaces the queue.
         bool wasRunning = AutomationType != EAutomationType.Manual;
         _acceptance.ObserveQueued(_taskQueue, _questFunctions.IsQuestAccepted, TryStopOnQuestAccepted);
         if (wasRunning && AutomationType == EAutomationType.Manual)
@@ -785,7 +782,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         {
             if (!StopAfterCurrentQuest)
             {
-                // Left as started, the finished quest can keep the preset's quests from being picked.
+                // Left as started, the finished quest blocks the preset's quests.
                 StartedQuest = null;
                 return false;
             }
@@ -841,7 +838,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
     private bool TryGetQuestToRun(QuestChoice choice, out QuestProgress? questToRun)
     {
-        // A wait left from an earlier journal frame would let the next one switch at once (5290).
+        // An old wait would let the next journal frame switch at once (5290).
         if (choice.Source != EQuestSource.Journal)
             _journalSince = null;
 
@@ -863,7 +860,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         {
             if (StartedQuest != null)
             {
-                // A finished or hidden quest stayed listed as the current one while the story was unavailable (1162 next to a locked 4860).
+                // A finished or hidden quest would stay as the current one (1162).
                 bool done = _questFunctions.IsQuestHidden(StartedQuest.Quest.Id) ||
                             (!StartedQuest.Quest.Info.IsRepeatable && _questFunctions.IsQuestComplete(StartedQuest.Quest.Id) &&
                              !_questFunctions.IsQuestAccepted(StartedQuest.Quest.Id));
@@ -877,7 +874,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
                     return false;
                 }
 
-                // A quest done on accept (guild join 183) empties the journal for a frame before the next appears.
+                // A quest done on accept empties the journal for a frame (183).
                 _emptySince ??= DateTime.Now;
                 if (QuestSelectionController.IsSettling(_emptySince.Value, DateTime.Now))
                     return false;
@@ -906,10 +903,10 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         return true;
     }
 
-    // The next priority quest unlocks a frame after a turn-in, so the journal's quest would win that frame (2012 level stop).
+    // The next priority quest unlocks a frame after a turn-in (2012).
     private bool ShouldSettle(QuestChoice choice)
     {
-        // The journal can show another quest for under a second and QST switched job for it.
+        // The journal can show another quest for under a second.
         if (choice.Source != EQuestSource.Journal ||
             (StartedQuest == null && !_priorityManager.Quests.Any(x => !_questFunctions.IsQuestComplete(x.Id))))
         {
@@ -917,7 +914,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
             return false;
         }
 
-        // The second can run out during the turn-in cutscene, before the next quest can unlock.
+        // The second can run out during the turn-in cutscene.
         if (_gameFunctions.IsOccupied())
         {
             _journalSince = null;
@@ -1052,7 +1049,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         {
             case EStepState.UnknownSequence:
                 DebugState = $"Sequence {questToRun.Sequence} not found";
-                // Quest battles move the quest on before they end (2977 sequence 4); the path picks up afterwards.
+                // Quest battles move the quest on before they end (2977).
                 if (_condition[ConditionFlag.BoundByDuty])
                     return;
 
@@ -1201,7 +1198,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
     internal void StopFinished(string label) => Stop(label, clearQuest: true, finished: true);
 
-    // The quest window's one-shot stops are the player's own; with the list option they end the whole character list.
     private void StopArmed(string label)
     {
         _stopPolicy.EndsList = _configuration.Characters.StopButtonsEndList;
@@ -1277,7 +1273,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
     {
         bool hadExternalOperation = HasExternalOperation;
         Stop(label, clearQuest: true, requested: requested);
-        // Our own movement is already stopped; a plugin request still running doesn't allow stopping a manual route.
+        // A plugin request still running doesn't allow stopping a manual route.
         if (hadExternalOperation || HasExternalOperation)
             return;
 
@@ -1290,7 +1286,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
     {
         if (!CanPrepareQuestTasks())
         {
-            // The old queue must not continue while another provider blocks its replacement.
+            // The old queue must not continue while its replacement is blocked.
             Stop("Quest replan blocked");
             return;
         }
@@ -1392,7 +1388,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         return ready;
     }
 
-    // Only on a player start: right after the last step the game is still moving the quest on.
+    // Only on a player start: after the last step the game is still moving the quest on.
     internal void RedoFinishedSequence()
     {
         lock (_progressLock)
@@ -1422,9 +1418,8 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
             return;
 
         if (_gameFunctions.IsOccupied() && provider?.CanUpdateWhileOccupied != true &&
-            // Outcome polling resets its grace timer before returning while occupied.
+            // Outcome polling resets its grace timer while occupied.
             _taskQueue.CurrentTaskExecutor is not QuestBattle.WaitForOutcomeExecutor &&
-            // The job gear shop and the mailbox are open (and the player occupied) while they're used.
             _taskQueue.CurrentTaskExecutor is not JobGear.TakeExecutor &&
             _taskQueue.CurrentTaskExecutor is not Mail.TakeExecutor &&
             _taskQueue.CurrentTaskExecutor is not Repair.TakeExecutor)
@@ -1498,7 +1493,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
             SimulatedQuest = StartedQuest = null;
         }
 
-        // Only a finished attune counts: already-attuned aetherytes get no task, and shards are a different task.
         if (StopAfterAttune && task is Aetheryte.Attune attune)
         {
             _stopPolicy.ReportStopAfterAttune(attune.AetheryteLocation);
@@ -1526,7 +1520,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
     internal void ExecuteNextStep()
     {
-        // Factories and movement cleanup can have side effects before an executor starts.
         if (!CanPrepareQuestTasks())
         {
             Stop("Quest replan blocked");
@@ -1603,7 +1596,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         return false;
     }
 
-    // The last step of a sequence moves on with the game; skipping it would only leave QST waiting.
     internal static bool CanSkipStep(QuestProgress? current) =>
         current != null && current.FindStep() != current.FindSequence()?.Steps.LastOrDefault();
 
@@ -1677,7 +1669,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         ExecuteNextStep();
     }
 
-    // A full Stop would run the stop policy (notifications, stop commands) on every sim move.
+    // A full Stop would run the stop policy on every sim move.
     public bool MoveSimulation(byte sequence, int step)
     {
         lock (_progressLock)
@@ -1713,7 +1705,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         public bool BetweenAreas => controller._condition[ConditionFlag.BetweenAreas] || controller._condition[ConditionFlag.BetweenAreas51];
         public bool IsAccepted(ElementId questId) => controller._questFunctions.IsQuestAccepted(questId);
         public bool IsHidden(ElementId questId) => controller._questFunctions.IsQuestHidden(questId);
-        // A daily's permanent completion bit stays set from earlier days; stops must use today's flag.
+        // The permanent bit stays set from earlier days.
         public bool IsComplete(ElementId questId) => controller._questFunctions.IsPriorityQuestDone(questId);
         public bool IsReadyToAccept(ElementId questId, bool ignoreLevel = false) =>
             controller._questFunctions.IsReadyToAcceptQuest(questId, ignoreLevel);
@@ -1748,7 +1740,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
             return false;
         }
 
-        // SetNextQuest resets Step to 0, which would restart the accept every step boundary forever.
+        // SetNextQuest resets Step to 0, which would restart the accept forever.
         if (NextQuest?.Quest.Id == next.Id)
             return true;
 
@@ -1887,7 +1879,7 @@ internal sealed class AutomationEventArgs(QuestController.EAutomationType automa
     public QuestController.EAutomationType AutomationType { get; } = automationType;
 }
 
-// Error is the untranslated reason, so zips from every client language group together.
+// Untranslated, so zips from every client language group together.
 internal sealed class ProblemEventArgs(EErrorKind kind, string error, string? task = null) : EventArgs
 {
     public EErrorKind Kind { get; } = kind;

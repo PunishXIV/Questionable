@@ -100,7 +100,7 @@ internal static class RedeemRewardItems
             }
         }
 
-        // Coffers last, so the MGP cards and unlock items they give are picked up afterwards.
+        // Coffers last, so what they give is picked up afterwards.
         return tasks.Count != 0
             ? [new MountStep.UnmountTask(), .. tasks.OrderBy(x => x is Task { ItemReward.Type: EItemRewardType.Coffer })]
             : tasks;
@@ -156,7 +156,7 @@ internal static class RedeemRewardItems
             {
                 if (timedOut)
                 {
-                    // The game refused it the whole time ("already acquired"); don't queue it again until the stack changes.
+                    // Don't queue a refused item again until the stack changes.
                     AttemptedItems[Task.ItemReward.ItemId] = inventoryManager->GetInventoryItemCount(Task.ItemReward.ItemId);
                     logger.LogInformation("Couldn't use {Item}, skipping it", Task.ItemReward.Name);
                     return ETaskResult.TaskComplete;
@@ -202,7 +202,7 @@ internal static class RedeemRewardItems
                 return ETaskResult.StillRunning;
             }
 
-            // UseItem can report success without consuming the item; retry until the count drops so no reward is skipped.
+            // UseItem can report success without using the item.
             if (!used && !timedOut)
             {
                 _usedItem = false;
@@ -216,11 +216,11 @@ internal static class RedeemRewardItems
                 return ETaskResult.StillRunning;
             }
 
-            // A teleport asked for during the item's animation lock never starts, and MappingTheRealm waits for it (Sub Alt 12:18).
+            // A teleport asked for during the animation lock never starts.
             if (used && !timedOut && !SettledAfterUse())
                 return ETaskResult.StillRunning;
 
-            // Only a use that timed out counts as refused; a stop mid-cast must not hide the rest of the stack.
+            // A stop mid-cast must not hide the rest of the stack.
             if (!used)
                 AttemptedItems[Task.ItemReward.ItemId] = _itemCountBeforeUse;
             return used && Task.ItemReward.Type is EItemRewardType.Coffer ? ETaskResult.CreateNewTasks : ETaskResult.TaskComplete;
@@ -257,7 +257,7 @@ internal static class RedeemRewardItems
             if (condition[ConditionFlag.Mounted])
                 return false;
 
-            // A use during the last item's animation lock is refused ("Cannot execute at this time") and costs the 4 s wait.
+            // A use during the last item's animation lock is refused.
             if (IsAnimationLocked())
                 return false;
 

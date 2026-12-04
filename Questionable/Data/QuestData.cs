@@ -284,7 +284,7 @@ internal sealed class QuestData
 
         AddPreviousQuest(new(5008), new(4933));
         AddPreviousQuest(new(5012), new(4959));
-        // workaround because the game doesn't require completion of the CT questline through normal means
+        // The game doesn't require the Crystal Tower quests through the sheet.
         AddPreviousQuest(new(425), new(495));
 
         // white wolf gate
@@ -343,7 +343,7 @@ internal sealed class QuestData
         AddPreviousQuest(new(4163), new(4398));
         AddPreviousQuest(new(4165), new(4438));
         AddPreviousQuest(new(4473), new(inscrutableTastes));
-        // The game's three previous-quest slots hold the crafter faculties; the gatherer ones are required too.
+        // The sheet only has room for the crafter faculties.
         AddPreviousQuest(new(4474), new(4159));
         AddPreviousQuest(new(4474), new(4166));
         AddPreviousQuest(new(4650), new(2374));
@@ -374,7 +374,7 @@ internal sealed class QuestData
         AddPreviousQuest(new(4967), new(5002)); // Fish Fancies Donuhanu
         AddPreviousQuest(new(4967), new(5250)); // Crossroads
 
-        // Required in game but missing from the sheet (checked against the wiki 2026-11-28).
+        // Required in game but missing from the sheet.
         AddPreviousQuest(new(359), new(1140));
         AddPreviousQuest(new(417), new(411));
         AddPreviousQuest(new(1092), new(857));
@@ -631,7 +631,7 @@ internal sealed class QuestData
         if (startingClass == Job.ADV)
             return [];
 
-        // Starting as another class adds "So you want to be a XX" before "Way of the XX"; the level 10 quests differ too.
+        // Starting as another class adds "So you want to be a XX".
         List<List<ushort>> startingClassQuests =
         [
             startingClass == Job.GLA ? [177, 285, 286, 288] : [253, 261],

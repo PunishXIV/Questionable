@@ -73,7 +73,6 @@ internal sealed class DailiesPlan(IReadOnlyList<EAlliedSociety> societies,
         if (work.Count == 0)
             return null;
 
-        // Ixal craft materials carry a timed buff.
         Entry? craft = Travel(work.Where(x => x.Accepted && x.CraftReady), territory, position).FirstOrDefault();
         if (craft != null)
             return Pick(craft);
@@ -97,14 +96,14 @@ internal sealed class DailiesPlan(IReadOnlyList<EAlliedSociety> societies,
     private List<QuestId> PlanDailies(List<Entry> available, int allowances, Func<EAlliedSociety, int> accepted) =>
         DailiesController.Plan(societies,
             society => available.Where(x => x.Society == society && x.Daily && !x.Accepted && x.Ready && x.BlockReason == null)
-                // The giver offers the new rank's dailies only once the day's set is accepted.
+                // The new rank's dailies are only offered once the day's set is accepted.
                 .Select(x => (x.Id, x.Later ? EAlliedSocietyRank.None : x.Rank)), _ => true, allowances,
             society => DailiesController.Room(society, accepted(society), arrLimits));
 
     internal sealed record Outlook(List<QuestId> RankUps, List<QuestId> Dailies, Dictionary<QuestId, string> Unfinished,
         Dictionary<QuestId, string> NotAccepted, string? StopReason);
 
-    // Mirrors Choose: a blocked unlock or rank-up quest ends the run; the run orders the rest by travel.
+    // Mirrors Choose; keep them in step.
     public Outlook Preview(IReadOnlyList<Entry> entries, int allowances)
     {
         List<Entry> available = [.. entries.Where(x => societies.Contains(x.Society) && (x.Accepted || x.Ready || x.BlockReason != null))];

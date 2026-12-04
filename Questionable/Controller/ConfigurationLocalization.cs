@@ -45,7 +45,7 @@ internal sealed class ConfigurationLocalization : IDisposable
 
                     _applyLanguage(language);
                     _appliedLanguage = language;
-                    // A profile can change while localization loads, including from the callback itself.
+                    // A profile can change while localization loads.
                 }
             }
             finally

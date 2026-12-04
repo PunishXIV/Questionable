@@ -170,7 +170,7 @@ internal sealed class StopConditionComponent : ConfigComponent
         ImGui.TextUnformatted(_L("Go to"));
         ImGui.SameLine();
         ImGui.SetNextItemWidth(200 * ImGuiHelpers.GlobalScale);
-        // A saved pick that is no longer offered stays listed, so it isn't reset.
+        // A saved pick that is no longer offered must not be reset.
         Configuration.EDestination[] destinations = Destinations.Contains(Configuration.Stop.Destination)
             ? Destinations
             : [.. Destinations, Configuration.Stop.Destination];

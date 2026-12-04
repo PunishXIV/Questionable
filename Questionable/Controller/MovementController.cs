@@ -20,7 +20,7 @@ internal sealed class MovementController
 
     private Task? _route;
 
-    // Stays true until Update has seen how the route ended, so a failed route can't pass as arrival.
+    // True until Update has seen how the route ended, so a failed route can't pass as arrival.
     public bool IsPathRunning => _route != null;
     public DestinationData? Destination { get; private set; }
     public NavigationFailureSnapshot? LastFailure { get; private set; }
@@ -102,7 +102,7 @@ internal sealed class MovementController
 
         logger.LogInformation("Moving to {Destination}", Destination);
         float range = Destination.StopDistance;
-        // MappingTheRealm only documents zone changes for its position and id routes; journal issuers can be anywhere.
+        // MappingTheRealm only changes zones for position and id routes.
         bool elsewhere = territory != clientState.TerritoryType;
         _route = dataId is { } id && (elsewhere || ById(gameFunctions.FindObjectByDataId(id)?.ObjectKind))
             ? mappingTheRealm.Travel(territory, to, id, range)
@@ -112,7 +112,6 @@ internal sealed class MovementController
         StartedAt = DateTime.Now;
     }
 
-    // MappingTheRealm only looks up aetherytes, NPCs and objects by id; enemies get an area route.
     internal static bool ById(ObjectKind? kind) => kind is ObjectKind.EventNpc or ObjectKind.EventObj or ObjectKind.Aetheryte;
 
     private bool CanNavigate()

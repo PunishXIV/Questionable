@@ -21,7 +21,6 @@ internal sealed class WhatsNewWindow : LWindow
 
         AllowPinning = false;
         AllowClickthrough = false;
-        // Setup comes first; anything unseen waits for the next start.
         IsOpen = configuration.IsPluginSetupComplete() && _entries.Count > 0;
     }
 
@@ -51,7 +50,6 @@ internal sealed class WhatsNewWindow : LWindow
             IsOpen = false;
     }
 
-    // Closing the window any way counts as seen, so it does not come back every start.
     public override void OnClose()
     {
         _configuration.WhatsNewVersion = WhatsNew.Current;

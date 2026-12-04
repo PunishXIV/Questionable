@@ -25,7 +25,7 @@ internal sealed class PathDataManifest
     [JsonPropertyName("generatedAt")]
     public DateTimeOffset? GeneratedAt { get; set; }
 
-    // An older bundle (1.x paths) would replace this build's own paths, so only the same format loads.
+    // An older bundle would replace this build's own paths.
     public bool IsCompatibleWith(int pluginDataFormat) =>
         MinPluginDataFormat == pluginDataFormat &&
         (MaxPluginDataFormat == null || pluginDataFormat <= MaxPluginDataFormat.Value);

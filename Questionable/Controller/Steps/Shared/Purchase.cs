@@ -7,12 +7,10 @@ namespace Questionable.Controller.Steps.Shared;
 
 internal static class Purchase
 {
-    // Knightshopper's currency ids, from the IPC docs it ships with.
     internal const int CompanySeals = 1;
     internal const int Gil = 2;
     internal const int Tomestone = 7;
 
-    // Null leaves the purchase to the quest path: special shops that take anything but tomestones.
     public static int? GetCurrency(QuestStep step, ShopData shopData, TomestoneShopData tomestoneShopData)
     {
         if (step is not { InteractionType: EInteractionType.PurchaseItem, ItemId: { } itemId })
@@ -149,7 +147,7 @@ internal static class Purchase
 
             _movementController.Stop();
             long now = TimeProvider.System.GetTimestamp();
-            // A route Questionable just stopped runs on for a moment, and MappingTheRealm refuses Knightshopper's until it ends (1509).
+            // MappingTheRealm refuses Knightshopper's route until the stopped one ends (1509).
             _routeSeen ??= now;
             if (Travel.Executor.WaitsForOldRoute(_mappingTheRealm?.GetPathing() == true, TimeProvider.System.GetElapsedTime(_routeSeen.Value)))
                 return true;
@@ -185,7 +183,6 @@ internal static class Purchase
             };
         }
 
-        // Knightshopper answers NotReady while it loads vendor data right after being enabled.
         internal static bool WaitsForLoad(KnightshopperIpc.EStartResult result, TimeSpan waited) =>
             result == KnightshopperIpc.EStartResult.NotReady && waited < LoadWait;
 
@@ -215,7 +212,7 @@ internal static class Purchase
                         return ETaskResult.TaskComplete;
                     }
 
-                    // Allow the final inventory update to arrive after the provider's result.
+                    // The last items can arrive after the provider's result.
                     _completedAt ??= TimeProvider.System.GetTimestamp();
                     if (TimeProvider.System.GetElapsedTime(_completedAt.Value) < TimeSpan.FromSeconds(2))
                         return ETaskResult.StillRunning;
@@ -233,7 +230,7 @@ internal static class Purchase
             }
         }
 
-        // Knightshopper reports a purchase it couldn't afford as finished, which hides the reason.
+        // Knightshopper reports a purchase it couldn't afford as finished.
         private unsafe void CheckGil(int count)
         {
             uint price = _dataManager?.GetExcelSheet<LuminaItem>().GetRowOrDefault(Task.ItemId)?.PriceMid ?? 0;
@@ -258,7 +255,6 @@ internal static class Purchase
             if (InventoryManager.Instance() == null)
                 throw new TaskException("Inventory is unavailable; cannot verify the purchase");
 
-            // Bought gear can be equipped as an upgrade right away; it still counts as bought.
             return Inventory.Count(task.ItemId, task.Quality, equipped: true);
         }
     }

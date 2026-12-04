@@ -9,7 +9,7 @@ public class NamespaceShadowingTests
     [Fact]
     public void MainAssembly_HasNoTypesInModelNamespace()
     {
-        // Reflection resolves dependencies unavailable to this test; inspect PE metadata instead.
+        // Reflection needs the game's files, so read the metadata instead.
         string path = Path.Combine(AppContext.BaseDirectory, "Questionable.dll");
         Assert.True(File.Exists(path), $"Questionable.dll not found at {path}");
 
@@ -22,7 +22,7 @@ public class NamespaceShadowingTests
         {
             TypeDefinition td = md.GetTypeDefinition(handle);
 
-            // Nested types have an empty namespace in metadata; their enclosing type carries it.
+            // Nested types have no namespace of their own.
             if (td.IsNested)
                 continue;
 

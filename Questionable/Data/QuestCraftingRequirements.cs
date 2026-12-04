@@ -21,7 +21,7 @@ internal static class QuestCraftingRequirements
         };
     }
 
-    // From LuminaSupplemental.Excel 4.3.3's QuestRequiredItem.csv; WVR 590 and seven Namazu entries checked in quest Lua.
+    // From LuminaSupplemental.Excel 4.3.3's QuestRequiredItem.csv.
     private static readonly Dictionary<ushort, IReadOnlyList<CraftingItem>> Items =
         new()
         {

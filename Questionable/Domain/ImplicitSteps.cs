@@ -9,7 +9,7 @@ internal static class ImplicitSteps
 
     private static bool IsEmpty(QuestSequence sequence) => sequence.Sequence is 0 or 255 && sequence.Steps.Count == 0;
 
-    // An empty sequence 0 or 255 means "plain accept/turn-in at the quest giver"; a missing one stays missing.
+    // An empty sequence 0 or 255 means "plain accept/turn-in"; a missing one stays missing.
     internal static bool Fill(QuestRoot root, uint issuer, uint turnIn, Vector3 position, uint territory)
     {
         bool filled = true;

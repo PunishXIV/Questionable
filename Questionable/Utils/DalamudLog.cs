@@ -15,20 +15,18 @@ internal static class DalamudLog
         "[EzIPC Subscriber] Attempting to assign IPC method",
     ];
 
-    // XIVLauncher writes dalamud.log next to pluginConfigs; XIVLauncher.Core (Linux, Steam Deck) writes it to logs/.
+    // XIVLauncher.Core writes dalamud.log to logs/.
     internal static string? FindFolder(string? root, Func<string, bool> exists) =>
         root == null ? null : new[] { root, Path.Combine(root, "logs") }.FirstOrDefault(x => exists(Path.Combine(x, "dalamud.log")));
 
-    // Dalamud's file sink has a 100 MB limit and no rollover: past it nothing more is written.
+    // Past 100 MB Dalamud writes nothing more.
     internal static bool IsFull(string path) => File.Exists(path) && new FileInfo(path).Length >= 100L * 1024 * 1024;
 
-    // Keeps the zip under the report worker's 10 MB limit when a helper plugin logs a lot.
     internal const int HelperEntries = 2000;
 
     internal static List<string> Read(string path, IReadOnlyCollection<string> plugins, IReadOnlyCollection<string> helpers,
         IReadOnlyCollection<string> problemsOnly)
     {
-        // Dalamud keeps the file open for writing.
         using FileStream stream = new(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
         using StreamReader reader = new(stream, Encoding.UTF8);
         return Filter(Lines(reader), plugins, helpers, problemsOnly);
@@ -78,14 +76,14 @@ internal static class DalamudLog
         return result;
     }
 
-    // Wrath writes thousands of verbose lines, which would push the reason it stopped out of the kept entries.
+    // Wrath's verbose lines would push out the reason it stopped.
     private static bool Chatty(string line) => line.Contains(" [VRB] ", StringComparison.Ordinal);
 
     private static bool Problem(string line) =>
         line.Contains(" [WRN] ", StringComparison.Ordinal) || line.Contains(" [ERR] ", StringComparison.Ordinal) ||
         line.Contains(" [FTL] ", StringComparison.Ordinal);
 
-    // Dalamud's own load and unload errors for a plugin are tagged LocalPlugin; WahTools keeps those too.
+    // Dalamud tags a plugin's load errors LocalPlugin.
     private static bool Tagged(string line, IReadOnlyCollection<string> plugins) =>
         plugins.Any(x => line.Contains($"[{x}]", StringComparison.Ordinal) ||
                          line.Contains("[LocalPlugin]", StringComparison.Ordinal) && line.Contains(x, StringComparison.Ordinal));

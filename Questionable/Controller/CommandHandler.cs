@@ -373,7 +373,6 @@ internal sealed class CommandHandler : IDisposable
                         if (!uiState->IsChocoboTaxiStandUnlocked(i + 0x120000u) && taxiStandNames.HasRow(i + 0x120000u))
                         {
                             ChocoboTaxiStand row = taxiStandNames.GetRow(i + 0x120000u);
-                            // 0 and 1 are unused
                             if (row.TargetLocations[0].RowId >= 2)
                                 taxiStands.Add(string.Create(CultureInfo.InvariantCulture, $"{row.PlaceName} ({i})"));
                         }

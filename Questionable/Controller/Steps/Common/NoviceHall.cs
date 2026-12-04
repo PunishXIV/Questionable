@@ -12,11 +12,9 @@ internal static class NoviceHall
     internal static readonly uint[] Exercises = [1012, 1013, 1014];
     internal const uint NeophytesRing = 44410;
     internal const int MinLevel = 49;
-    // The ring's EXP bonus stops at 60.
     internal const int MaxLevel = 59;
     private static readonly HashSet<ulong?> Failed = [];
 
-    // The game has no readable exercise-done flag; the ring from the last exercise stands in for it.
     internal static bool Wanted(Job job, int level, bool hasRing) =>
         !hasRing && level is >= MinLevel and <= MaxLevel &&
         job is not (Job.ADV or Job.BLU or (>= Job.CRP and <= Job.FSH));
@@ -49,7 +47,7 @@ internal static class NoviceHall
                 !Wanted((Job)playerState->CurrentClassJobId, playerState->CurrentLevel, HasRing()))
                 return [];
 
-            // AutoDuty only knows it has a path; the game refuses a locked exercise ("Unable to use at this time").
+            // The game refuses a locked exercise even when AutoDuty has a path.
             if (!Exercises.All(x => autoDuty.CanRunDuty(new DutyOptions { ContentFinderConditionId = x, Enabled = true }) &&
                                     gameFunctions.CfcToContentId.TryGetValue(x, out uint content) &&
                                     UIState.IsInstanceContentUnlocked(content)))

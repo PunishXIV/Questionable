@@ -47,7 +47,7 @@ internal sealed class StepFormComponent(
     private readonly Lazy<(ElementId?[] Ids, string[] Labels)> _quests = new(() => QuestList(questData));
     private readonly Lazy<(uint[] Ids, string[] Labels)> _items = new(() => ItemList(dataManager));
     private uint _hoveredItem;
-    // Typed text that doesn't parse yet (a trailing comma, half an id) would be lost if redrawn from the step.
+    // Text that doesn't parse yet would be lost if redrawn from the step.
     private readonly Dictionary<string, string> _texts = [];
     private QuestStep? _textsFor;
     private List<DialogueOption> _dialogue = [];
@@ -333,7 +333,7 @@ internal sealed class StepFormComponent(
         Tip(_L("How many; 0 leaves it to the step type's default."));
     }
 
-    // An id missing from the list would otherwise show as the first entry.
+    // An id missing from the list would show as the first entry.
     private static void Unlisted<T>(T[] ids, T value)
     {
         if (value is null || Array.IndexOf(ids, value) >= 0)
@@ -359,7 +359,6 @@ internal sealed class StepFormComponent(
 
     private static (uint[] Ids, string[] Labels) ZoneList(TerritoryData territoryData)
     {
-        // Territory 1 marks steps that must not travel.
         List<(uint Id, string Label)> zones =
         [
             (1, _L("No travel (1)")),

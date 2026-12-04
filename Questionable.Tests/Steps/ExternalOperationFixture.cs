@@ -59,7 +59,7 @@ internal sealed class ExternalOperationFixture : IDisposable
         GatheringController = new(Gather, Gathering, Movement, Condition, Substitute.For<IDataManager>());
         _dutyProvider = new(AutoDuty, new Configuration(), null!, NullLogger<AutoDutyProvider>.Instance,
             new(), Client, Condition, Substitute.For<IDutyState>(), Navmesh);
-        // Deliberately not in run order: the coordinator sorts by Order.
+        // Out of order on purpose: the coordinator sorts them.
         Providers =
         [
             new CombatCleanupProvider(Combat, BossMod, NullLogger<CombatCleanupProvider>.Instance),

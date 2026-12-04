@@ -234,7 +234,6 @@ internal sealed class CharacterRun : IDisposable
                 if (!IsCurrent(target) || !IsPlayerReady() || !_questController.CanPrepareQuestTasks())
                     break;
 
-                // Shared settings first; Config Share's own steps can take longer than one try.
                 if (_configShare.IsBusy || _lifestream.IsBusy)
                 {
                     _deadline = now + Timeout;
@@ -249,7 +248,6 @@ internal sealed class CharacterRun : IDisposable
         }
     }
 
-    // A new character has no city or inn to go to until it reaches its starting city; it gets the settings on a later run.
     private bool LeftStartingArea() =>
         _aetheryteFunctions.IsAetheryteUnlocked(EAetheryteLocation.Limsa) ||
         _aetheryteFunctions.IsAetheryteUnlocked(EAetheryteLocation.Gridania) ||
@@ -263,7 +261,6 @@ internal sealed class CharacterRun : IDisposable
         Inn,
     }
 
-    // One inn try: Lifestream answers a locked inn in red each time.
     internal static EShareTrip ShareTrip(bool homeWorld, bool sanctuary, int trips, bool innTried) =>
         homeWorld && sanctuary ? EShareTrip.Apply
         : trips >= 3 || innTried ? EShareTrip.Skip

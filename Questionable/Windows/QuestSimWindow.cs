@@ -77,7 +77,7 @@ internal sealed class QuestSimWindow : LWindow
         if (here == null)
             ImGui.TextColored(QstTheme.TextMuted, _L("Not accepted yet: start the sim in sequence 0 to accept it."));
 
-        // A different quest can't take over while QST is busy; its queued tasks would run against the new sim.
+        // Queued tasks would run against the new sim.
         bool canStart = !_questController.HasExternalOperation && (sim != null || !_questController.IsRunning);
         foreach (QuestSequence sequence in _quest.Root.QuestSequence.OrderBy(x => x.Sequence))
         {

@@ -112,7 +112,6 @@ internal static class ImGuiComponentsLocal
         ImGui.InputTextWithHint("##filter", "Search...", ref searchString, 256);
 
         bool picked = false;
-        // A fixed-height child keeps the search box visible; SetItemDefaultFocus then scrolls the child.
         int visibleRows = Math.Clamp(labels.Length, 1, 12);
         var listSize = ImGui.GetContentRegionAvail() with { Y = ImGui.GetTextLineHeightWithSpacing() * visibleRows };
         using (var child = ImRaii.Child("##searchableComboList", listSize))
@@ -125,7 +124,7 @@ internal static class ImGuiComponentsLocal
                     if (!string.IsNullOrEmpty(searchString) &&
                         !labels[i].Contains(searchString, StringComparison.CurrentCultureIgnoreCase))
                         continue;
-                    // Drawing every row of a big sheet (items) each frame stalls the game.
+                    // Drawing every row of a big sheet stalls the game.
                     if (limit > 0 && shown++ >= limit)
                     {
                         ImGui.TextDisabled(_L("Type to narrow down the list."));

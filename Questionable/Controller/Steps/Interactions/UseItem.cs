@@ -113,7 +113,7 @@ internal static class UseItem
             _continueAt = DateTime.Now.Add(GetRetryDelay());
         }
 
-        // The game refuses some uses (in combat, wrong area, busy) with an error toast while UseItem still reports success.
+        // The game refuses some uses while UseItem still reports success.
         internal static bool IsRefusalOfLastUse(bool usedItem, DateTime? usedAt, DateTime now) =>
             usedItem && usedAt is { } at && now - at <= RefusalWindow;
 
@@ -262,7 +262,7 @@ internal static class UseItem
             return true;
         }
 
-        // MappingTheRealm may mount for the walk, and the game refuses items while mounted.
+        // The game refuses items while mounted.
         internal static bool WaitsForApproach(int approaches, bool walking, bool mounted) =>
             approaches > 0 && (walking || mounted);
 

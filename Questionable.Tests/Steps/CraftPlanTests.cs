@@ -6,7 +6,7 @@ namespace Questionable.Tests.Steps;
 
 public sealed class CraftPlanTests
 {
-    // Lance (1) = 2 Ingot (2, BSM 10) + 1 Leather (3, LTW 10) + 1 Log (4); Ingot = 3 Ore (5); Leather = 1 Hide (6).
+    // Lance (1) = 2 Ingot (2) + 1 Leather (3) + 1 Log (4); Ingot = 3 Ore (5); Leather = 1 Hide (6).
     private static readonly Dictionary<uint, Recipe[]> Book = new()
     {
         [1] = [new(101, Job.CRP, 10, 1, [(2, 2), (3, 1), (4, 1)])],

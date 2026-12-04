@@ -226,8 +226,6 @@ internal sealed class QuestSelectionWindow : LWindow
 
             if (ImGui.TableNextColumn())
             {
-                // If button is added/removed, update buttonCount
-
                 using ImRaii.IdDisposable id = ImRaii.PushId(questId);
 
                 if (knownQuest != null)
