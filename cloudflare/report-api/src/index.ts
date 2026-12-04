@@ -1,5 +1,5 @@
 import { DASHBOARD } from "./dashboard";
-import { notifyZip, postDailySummary } from "./discord";
+import { isSummaryTime, notifyZip, postDailySummary } from "./discord";
 import { deleteZip, downloadZip, listGroups, listZips, postZip, pruneZips } from "./logs";
 import { validateReport } from "./validate";
 import { getCachedStatus, getReportPage, resetStatusCache, resolveReport, verifyPath } from "./status";
@@ -246,7 +246,11 @@ export default {
     }
   },
 
+  // Two crons cover summer and winter time; only the one at local midnight does anything.
   async scheduled(controller, env): Promise<void> {
+    if (!isSummaryTime(controller.scheduledTime)) {
+      return;
+    }
     await prune(env, controller.scheduledTime);
     await postDailySummary(env, controller.scheduledTime);
   },

@@ -12,10 +12,12 @@
 			"head_sampling_rate": 1
 		}
 	},
-	// Daily clean-up of old reports.
+	// Daily clean-up of old reports, then the Discord summary, at midnight Central European time
+	// (23:00 UTC in winter, 22:00 UTC in summer; the Worker runs on whichever is midnight there).
 	"triggers": {
 		"crons": [
-			"17 3 * * *"
+			"0 22 * * *",
+			"0 23 * * *"
 		]
 	},
 	"ratelimits": [

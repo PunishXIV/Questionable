@@ -1,7 +1,9 @@
 import { env } from "cloudflare:workers";
+import { createScheduledController } from "cloudflare:test";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import worker from "../src/index";
 import {
-  type DailyCounts, notifyZip, postDailySummary, statusGroups, summaryMessage, type ZipNotice, zipMessage,
+  type DailyCounts, isSummaryTime, notifyZip, postDailySummary, statusGroups, summaryMessage, type ZipNotice, zipMessage,
 } from "../src/discord";
 import { postZip } from "../src/logs";
 import { resetStatusCache, type PathStatus } from "../src/status";
@@ -174,5 +176,28 @@ describe("daily summary", () => {
       problems: 0, worked: 3, zips: 0, problemQuests: [], errorGroups: [], issues: 0, review: 1, verified: 2,
     };
     expect(summaryMessage(counts).embeds[0].fields).toHaveLength(2);
+  });
+});
+
+describe("summary time", () => {
+  it("is midnight in Brussels, summer or winter", () => {
+    expect(isSummaryTime(Date.UTC(2026, 11, 4, 23))).toBe(true);
+    expect(isSummaryTime(Date.UTC(2026, 11, 4, 22))).toBe(false);
+    expect(isSummaryTime(Date.UTC(2027, 6, 4, 22))).toBe(true);
+    expect(isSummaryTime(Date.UTC(2027, 6, 4, 23))).toBe(false);
+  });
+
+  it("posts only from the midnight run", async () => {
+    const run = (at: number, cron: string) =>
+      worker.scheduled(createScheduledController({ scheduledTime: at, cron }), withWebhook());
+    const sent = mockFetch();
+    await env.DB.prepare(`INSERT INTO reports (character, quest_id, path_hash, worked, kind, created_at)
+      VALUES ('a', '1189', '1111111111111111', 0, 'mtr', ?)`).bind(Date.UTC(2026, 11, 4, 20)).run();
+
+    await run(Date.UTC(2026, 11, 4, 22), "0 22 * * *");
+    expect(sent).toHaveLength(0);
+
+    await run(Date.UTC(2026, 11, 4, 23), "0 23 * * *");
+    expect(sent).toHaveLength(1);
   });
 });
