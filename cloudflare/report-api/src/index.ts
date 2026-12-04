@@ -1,4 +1,5 @@
 import { DASHBOARD } from "./dashboard";
+import { notifyZip, postDailySummary } from "./discord";
 import { deleteZip, downloadZip, listGroups, listZips, postZip, pruneZips } from "./logs";
 import { validateReport } from "./validate";
 import { getCachedStatus, getReportPage, resetStatusCache, resolveReport, verifyPath } from "./status";
@@ -168,7 +169,8 @@ export default {
           return json({ error: "not configured" }, 503);
         }
         const limited = await rateLimited(env.ZIP_IP_LIMITER, request);
-        return limited ?? await postZip(request, env, url, character => sha256Hex(`${env.CHARACTER_SALT}:${character}`));
+        return limited ?? await postZip(request, env, url, character => sha256Hex(`${env.CHARACTER_SALT}:${character}`),
+          zip => ctx.waitUntil(notifyZip(env, zip)));
       }
 
       if (url.pathname === "/" && request.method === "GET") {
@@ -246,5 +248,6 @@ export default {
 
   async scheduled(controller, env): Promise<void> {
     await prune(env, controller.scheduledTime);
+    await postDailySummary(env, controller.scheduledTime);
   },
 } satisfies ExportedHandler<Env>;
