@@ -55,6 +55,18 @@ public sealed class QuestPrerequisiteTests
     }
 
     [Theory]
+    [InlineData(3, false)]
+    [InlineData(4, true)]
+    public void CustomDelivery_NeedsRank(byte rank, bool met)
+    {
+        _state.DeliveryRanks[2] = rank;
+
+        string? reason = new DeliveryRankPrerequisite(2, 4).GetUnmetReason(_state);
+
+        Assert.Equal(met ? null : "Needs custom delivery rank 4", reason);
+    }
+
+    [Theory]
     [InlineData(null, false)]
     [InlineData((byte)74, false)]
     [InlineData((byte)75, true)]
@@ -82,9 +94,11 @@ public sealed class QuestPrerequisiteTests
         public HashSet<int> Achievements { get; } = [];
         public HashSet<ushort> Mounts { get; } = [];
         public HashSet<ushort> UnlockLinks { get; } = [];
+        public Dictionary<byte, byte> DeliveryRanks { get; } = [];
         public byte ChocoboRacingRank { get; set; }
         public byte? DomanEnclaveMilestone { get; set; }
 
+        public byte GetDeliveryRank(byte npcRowId) => DeliveryRanks.GetValueOrDefault(npcRowId);
         public bool IsAchievementComplete(int[] achievementIds) => achievementIds.All(Achievements.Contains);
         public bool IsMountUnlocked(ushort mountId) => Mounts.Contains(mountId);
         public bool IsUnlockLinkUnlocked(ushort unlockLinkId) => UnlockLinks.Contains(unlockLinkId);

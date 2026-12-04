@@ -13,7 +13,7 @@ internal sealed class QuestInfo : IQuestInfo
     internal static uint ScaleExperience(ushort expFactor, ushort scaledQuestXp, byte questExpModifier) =>
         (uint)((ulong)expFactor * scaledQuestXp * questExpModifier / 100);
 
-    public QuestInfo(ExcelQuest quest, uint newGamePlusChapter, byte startingCity, JournalGenreOverrides journalGenreOverrides,
+    public QuestInfo(ExcelQuest quest, uint newGamePlusChapter, JournalGenreOverrides journalGenreOverrides,
         IEnumerable<Item> tripleTriadCardItems, uint experience)
     {
         QuestId = QQuestId.FromRowId(quest.RowId);
@@ -98,8 +98,13 @@ internal sealed class QuestInfo : IQuestInfo
         FestivalId = (ushort)quest.Festival.RowId;
         FestivalBegin = quest.FestivalBegin;
         FestivalEnd = quest.FestivalEnd;
+        if (quest.MountRequired.RowId != 0)
+            Prerequisites.Add(new MountsPrerequisite((ushort)quest.MountRequired.RowId));
+        if (quest.SatisfactionNpc.RowId != 0 && quest.SatisfactionLevel != 0)
+            Prerequisites.Add(new DeliveryRankPrerequisite((byte)quest.SatisfactionNpc.RowId, quest.SatisfactionLevel));
         NewGamePlusChapter = newGamePlusChapter;
-        StartingCity = startingCity;
+        ClassUnlock = (Job)quest.ClassJobUnlock.RowId;
+        NotForFirstClass = quest.Unknown9 == 4;
         MoogleDeliveryLevel = (byte)quest.DeliveryQuest.RowId;
         ItemRewardsRaw = quest.OptionalItemReward
             .Where(x => x.RowId > 0)
@@ -153,7 +158,8 @@ internal sealed class QuestInfo : IQuestInfo
     public bool IsRunning(IReadOnlyList<(ushort Id, ushort Phase)> festivals) =>
         festivals.Any(x => x.Id == FestivalId && x.Phase >= FestivalBegin && (FestivalEnd == 0 || x.Phase < FestivalEnd));
     public uint NewGamePlusChapter { get; }
-    public byte StartingCity { get; set; }
+    public Job ClassUnlock { get; }
+    public bool NotForFirstClass { get; }
     public byte MoogleDeliveryLevel { get; }
     public bool IsMoogleDeliveryQuest => JournalGenre == 87;
     public IReadOnlyList<uint> ItemRewardsRaw { get; }
@@ -199,6 +205,8 @@ internal sealed class QuestInfo : IQuestInfo
             var _ => questId
         };
     }
+
+    public List<QuestPrerequisite> Prerequisites { get; } = [];
 
     public void AddPreviousQuest(PreviousQuestInfo previous) => PreviousQuests = [.. PreviousQuests, previous];
 

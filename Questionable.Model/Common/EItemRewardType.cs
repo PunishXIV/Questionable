@@ -13,4 +13,6 @@ public enum EItemRewardType
     RecipeBook,
     FolkloreBook,
     Mgp,
+    Barding,
+    FramersKit,
 }

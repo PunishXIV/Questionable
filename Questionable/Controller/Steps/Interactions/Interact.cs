@@ -175,7 +175,6 @@ internal static class Interact
     internal sealed class Executor
     (
         GameFunctions gameFunctions,
-        CameraFunctions cameraFunctions,
         Configuration configuration,
         IChatGui chatGui,
         ICondition condition,
@@ -194,7 +193,6 @@ internal static class Interact
         private DateTime? _triggeredAt;
         private bool _tooFar;
         private EInteractionState _interactionState = EInteractionState.None;
-        private bool _needsFacing;
         private bool _needsUnmount;
         private int _unmountTries;
         private int _landingTries;
@@ -227,14 +225,6 @@ internal static class Interact
             IGameObject? gameObject = gameFunctions.FindObjectByDataId(Task.DataId);
             if (gameObject == null)
                 return ETaskResult.StillRunning;
-
-            if (_needsFacing)
-            {
-                cameraFunctions.Face(gameObject.Position);
-                _continueAt = DateTime.Now.AddSeconds(0.2);
-                _needsFacing = false;
-                return ETaskResult.StillRunning;
-            }
 
             if (SwitchToAcceptJob() is { } acceptResult)
                 return acceptResult;
@@ -533,7 +523,6 @@ internal static class Interact
             _landingTries = 0;
             _reportedStillMounted = false;
 
-            _needsFacing = true;
             IGameObject? gameObject = gameFunctions.FindObjectByDataId(Task.DataId);
             if (gameObject == null)
             {

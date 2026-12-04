@@ -42,6 +42,12 @@ internal sealed record UnlockLinkPrerequisite(ushort UnlockLinkId) : QuestPrereq
         state.IsUnlockLinkUnlocked(UnlockLinkId) ? null : _L("Needs an earlier unlock");
 }
 
+internal sealed record DeliveryRankPrerequisite(byte NpcRowId, byte Rank) : QuestPrerequisite
+{
+    public override string? GetUnmetReason(IPrerequisiteState state) =>
+        state.GetDeliveryRank(NpcRowId) >= Rank ? null : _LF("Needs custom delivery rank {0}", Rank);
+}
+
 internal sealed record DomanEnclavePrerequisite(byte Milestone) : QuestPrerequisite
 {
     public override string? GetUnmetReason(IPrerequisiteState state) =>
@@ -74,6 +80,7 @@ internal interface IPrerequisiteState
     // Null while the game hasn't loaded the enclave's state.
     byte? DomanEnclaveMilestone { get; }
 
+    byte GetDeliveryRank(byte npcRowId);
     bool IsAchievementComplete(int[] achievementIds);
     bool IsMountUnlocked(ushort mountId);
     bool IsUnlockLinkUnlocked(ushort unlockLinkId);

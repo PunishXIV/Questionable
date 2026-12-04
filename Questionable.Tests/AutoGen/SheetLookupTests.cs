@@ -1,6 +1,7 @@
 using Lumina.Excel.Sheets;
 using Questionable.Data;
 using Questionable.Domain;
+using Questionable.Model.Common;
 using Questionable.Model.Questing;
 using Xunit;
 
@@ -22,13 +23,12 @@ public sealed class SheetLookupTests(GameDataFixture fixture) : IClassFixture<Ga
     }
 
     [GameDataFact]
-    public void Facewear_UsesGlassesRow()
+    public void BardingsAndKits_AreRewards()
     {
-        var goggles = fixture.GameData!.Quests.Module.GetSheet<Item>().GetRow(52447);
+        var items = fixture.GameData!.Quests.Module.GetSheet<Item>();
 
-        var reward = Assert.IsType<ItemReward.FacewearReward>(ItemReward.Create(goggles, new QuestId(1)));
-
-        Assert.Equal(709, reward.GlassesId);
+        Assert.Equal(EItemRewardType.Barding, ItemReward.Create(items.GetRow(41470), new QuestId(1))?.Type);
+        Assert.Equal(EItemRewardType.FramersKit, ItemReward.Create(items.GetRow(40500), new QuestId(1))?.Type);
     }
 
     [GameDataFact]

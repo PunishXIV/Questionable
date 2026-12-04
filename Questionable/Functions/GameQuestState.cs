@@ -25,13 +25,6 @@ internal sealed unsafe class GameQuestState(
 {
     private const int TurnInIcon = 71025;
 
-    private readonly AchievementCache _achievements = new(
-        () => ProfileController.CurrentContentId,
-        () => Achievement.Instance()->IsLoaded(),
-        id => Achievement.Instance()->IsComplete(id),
-        () => AgentAchievement.Instance()->Show(),
-        () => AgentAchievement.Instance()->Hide());
-
     public bool HasQuestManager => QuestManager.Instance() != null;
     public bool IsQuestAccepted(ushort questId) => QuestManager.Instance()->IsQuestAccepted(questId);
     public bool IsQuestComplete(ushort questId) => QuestManager.IsQuestComplete(questId);
@@ -256,7 +249,20 @@ internal sealed unsafe class GameQuestState(
         }
     }
 
-    public bool IsAchievementComplete(int[] achievementIds) => _achievements.IsComplete(achievementIds);
+    public byte GetDeliveryRank(byte npcRowId)
+    {
+        Span<byte> ranks = SatisfactionSupplyManager.Instance()->SatisfactionRanks;
+        return npcRowId >= 1 && npcRowId <= ranks.Length ? ranks[npcRowId - 1] : (byte)0;
+    }
+
+    public bool IsAchievementComplete(int[] achievementIds)
+    {
+        if (HasPlayer && Achievement.Instance()->State == Achievement.AchievementState.Invalid)
+            Achievement.Instance()->RequestCompletedAchievements();
+
+        return achievementIds.All(x => Achievement.Instance()->IsComplete(x));
+    }
+
     public bool IsMountUnlocked(ushort mountId) => PlayerState.Instance()->IsMountUnlocked(mountId);
     public bool IsUnlockLinkUnlocked(ushort unlockLinkId) => UIState.Instance()->IsUnlockLinkUnlocked(unlockLinkId);
     public bool IsAetherCurrentUnlocked(uint aetherCurrentId) => PlayerState.Instance()->IsAetherCurrentUnlocked(aetherCurrentId);

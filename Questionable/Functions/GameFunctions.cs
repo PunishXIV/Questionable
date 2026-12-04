@@ -1,6 +1,7 @@
 ﻿using System.Collections.ObjectModel;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Control;
+using FFXIVClientStructs.FFXIV.Client.Game.Event;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Client.System.Input;
@@ -136,6 +137,15 @@ internal sealed unsafe partial class GameFunctions
         logger.LogDebug("Interact result: {Result}", result);
         return result != 7 && result > 0;
     }
+
+    public bool IsInInteractRange(IGameObject target) =>
+        objectTable[0] is { } player &&
+        EventFramework.Instance()->CheckInteractRange((GameObject*)player.Address, (GameObject*)target.Address, 1, false);
+
+    public bool IsOutOfSkillRange(IGameObject target, EAction action) =>
+        ((uint)action & 0x10000) == 0 && objectTable[0] is { } player &&
+        ActionManager.GetActionInRangeOrLoS(ActionManager.Instance()->GetAdjustedActionId((uint)action),
+            (GameObject*)player.Address, (GameObject*)target.Address) is 562 or 566; // not in line of sight, not in range
 
     public bool UseItem(uint itemId)
     {

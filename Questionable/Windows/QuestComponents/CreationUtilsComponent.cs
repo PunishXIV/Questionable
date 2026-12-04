@@ -16,7 +16,6 @@ internal sealed class CreationUtilsComponent
     GameFunctions gameFunctions,
     QuestRegistry questRegistry,
     QuestFunctions questFunctions,
-    CameraFunctions cameraFunctions,
     QuestData questData,
     QuestSelectionWindow questSelectionWindow,
     QueueComponent queueComponent,
@@ -354,7 +353,6 @@ internal sealed class CreationUtilsComponent
                 bool interact = ImGuiComponentsLocal.IconButton(FontAwesomeIcon.MousePointer);
                 if (interact)
                 {
-                    cameraFunctions.Face(target.Position);
                     ulong result = TargetSystem.Instance()->InteractWithObject(
                         (GameObject*)target.Address, checkLineOfSight: false);
                     logger.LogInformation("Interaction Result: {Result}", result);

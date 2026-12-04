@@ -5477,6 +5477,11 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Data/QuestPrerequisite.cs -->
+    <Key>Needs custom delivery rank {0}</Key>
+    <Value lang="en">Needs custom delivery rank {0}</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Data/QuestPrerequisite.cs -->
     <Key>Needs chocobo racing rank {0}</Key>
     <Value lang="en">Needs chocobo racing rank {0}</Value>
     <Value lang="ja-jp">チョコボレースランク{0}が必要</Value>

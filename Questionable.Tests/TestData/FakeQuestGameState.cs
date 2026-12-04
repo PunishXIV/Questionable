@@ -5,6 +5,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using ECommons.ExcelServices;
 using FFXIVClientStructs.FFXIV.Application.Network.WorkDefinitions;
+using Questionable.Data;
 using Questionable.Domain;
 using Questionable.Functions;
 using Questionable.Model;
@@ -89,6 +90,7 @@ internal sealed class FakeQuestGameState : IQuestGameState
     public byte? DomanEnclaveMilestone { get; set; }
     public bool IsAchievementComplete(int[] achievementIds) => false;
     public bool IsMountUnlocked(ushort mountId) => false;
+    public byte GetDeliveryRank(byte npcRowId) => 0;
     public bool IsUnlockLinkUnlocked(ushort unlockLinkId) => UnlockLinks.Contains(unlockLinkId);
     public bool IsAetherCurrentUnlocked(uint aetherCurrentId) => AetherCurrents.Contains(aetherCurrentId);
     public string AchievementName(int achievementId) => string.Create(CultureInfo.InvariantCulture, $"A{achievementId}");
@@ -121,7 +123,7 @@ internal sealed class FakeQuestCatalog : IQuestCatalog
     public IQuestInfo GetQuestInfo(ElementId elementId) => _quests[elementId].Info;
     public IReadOnlyList<QuestInfo> MainScenarioQuests => [.. _quests.Values.Select(x => x.Info).OfType<QuestInfo>().Where(x => x.IsMainScenarioQuest)];
     public QuestId LastMainScenarioQuestId { get; set; } = new(9999);
-    public IReadOnlyCollection<QuestId> GetLockedClassQuests() => [];
+    public IReadOnlySet<ElementId> GetLockedClassQuests(Job firstClass) => new HashSet<ElementId>();
 
     public bool TryGetQuest(ElementId questId, [NotNullWhen(true)] out Quest? quest) => _quests.TryGetValue(questId, out quest);
     public bool IsKnownQuest(ElementId questId) => _quests.ContainsKey(questId);
@@ -145,6 +147,7 @@ internal static class TestQuestInfo
         Set(info, nameof(QuestInfo.PreviousQuestJoin), previousJoin);
         Set(info, nameof(QuestInfo.QuestLocks), ImmutableList<QuestId>.Empty);
         Set(info, nameof(QuestInfo.PreviousInstanceContent), new List<ushort>());
+        Set(info, nameof(QuestInfo.Prerequisites), new List<QuestPrerequisite>());
         Set(info, nameof(QuestInfo.ClassJobs), (IReadOnlyList<Job>)[]);
         Set(info, nameof(QuestInfo.ActionUnlock), new List<string>());
         Set(info, nameof(QuestInfo.ToDoLocations), new List<QuestInfo.SheetLevel>());

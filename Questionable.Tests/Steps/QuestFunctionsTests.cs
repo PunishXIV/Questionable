@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Dalamud.Plugin.Services;
 using ECommons.ExcelServices;
 using NSubstitute;
@@ -41,6 +42,39 @@ public sealed class QuestFunctionsTests
         Assert.Equal(["Needs quest: Sage Council"], LockReasons(3));
         _state.Complete.Add(2);
         Assert.Empty(LockReasons(3));
+    }
+
+    [Fact]
+    public void AcceptedAlternative_LocksQuest()
+    {
+        _catalog.Add(TestQuestInfo.Create(680)
+            .With(nameof(QuestInfo.Expansion), EExpansionVersion.ARealmReborn)
+            .With(nameof(QuestInfo.QuestLockJoin), EQuestJoin.AtLeastOne)
+            .With(nameof(QuestInfo.QuestLocks), ImmutableList.Create(new QuestId(681))));
+
+        Assert.False(_functions.IsQuestUnobtainable(new QuestId(680)));
+        _state.Accepted.Add(681);
+        Assert.True(_functions.IsQuestUnobtainable(new QuestId(680)));
+    }
+
+    [Fact]
+    public void FirstClass_LocksOtherStarts()
+    {
+        QuestInfo[] quests =
+        [
+            TestQuestInfo.Create(107), // Limsa Lominsa
+            TestQuestInfo.Create(39), // Gridania
+            TestQuestInfo.Create(1, previous: [new(new QuestId(39))]),
+            TestQuestInfo.Create(108, previous: [new(new QuestId(107))]).With(nameof(QuestInfo.ClassUnlock), Job.MRD),
+            TestQuestInfo.Create(109, previous: [new(new QuestId(107))]).With(nameof(QuestInfo.ClassUnlock), Job.ACN),
+            TestQuestInfo.Create(122, previousJoin: EQuestJoin.AtLeastOne, previous: [new(new QuestId(108)), new(new QuestId(109))]),
+            TestQuestInfo.Create(179).With(nameof(QuestInfo.ClassUnlock), Job.MRD).With(nameof(QuestInfo.NotForFirstClass), true),
+            TestQuestInfo.Create(180).With(nameof(QuestInfo.ClassUnlock), Job.LNC).With(nameof(QuestInfo.NotForFirstClass), true),
+        ];
+
+        Assert.Equal([1, 39, 109, 179],
+            QuestData.FindLockedClassQuests(quests, Job.MRD).Select(x => (int)x.Value).Order());
+        Assert.Empty(QuestData.FindLockedClassQuests(quests, Job.ADV));
     }
 
     [Fact]
@@ -253,6 +287,18 @@ public sealed class QuestFunctionsTests
         _state.CurrentLevel = (short)playerLevel;
 
         Assert.Equal(ready, _functions.IsReadyToAcceptQuest(new QuestId(1), ignoreLevel));
+    }
+
+    [Fact]
+    public void ReadyToAccept_NeedsPrerequisites()
+    {
+        QuestInfo quest = TestQuestInfo.Create(1);
+        quest.Prerequisites.Add(new UnlockLinkPrerequisite(226));
+        _catalog.Add(quest);
+        Assert.False(_functions.IsReadyToAcceptQuest(new QuestId(1)));
+
+        _state.UnlockLinks.Add(226);
+        Assert.True(_functions.IsReadyToAcceptQuest(new QuestId(1)));
     }
 
     [Fact]

@@ -281,8 +281,7 @@ internal sealed class QuestFunctions
                 return (QuestReference.NoQuest(MainScenarioQuestState.Complete), _L("Main Scenario is complete"));
 
             List<QuestInfo> potentialQuests = catalog.MainScenarioQuests
-                    .Where(x => (x.StartingCity == 0 || x.StartingCity == state.StartTown) &&
-                                IsReadyToAcceptQuest(x.QuestId, ignoreLevel: true) &&
+                    .Where(x => IsReadyToAcceptQuest(x.QuestId, ignoreLevel: true) &&
                                 x.Expansion <= (EExpansionVersion)state.MaxExpansion)
                     .ToList();
             if (potentialQuests.Count == 0)
@@ -873,6 +872,7 @@ internal sealed class QuestFunctions
         if (QuestData.SpecialPrerequisites.TryGetValue(questId.Value, out QuestPrerequisite? prerequisite) &&
             prerequisite.GetUnmetReason(state) is { } unmetReason)
             lockedReason.Add(unmetReason);
+        lockedReason.AddRange(questInfo.Prerequisites.Select(x => x.GetUnmetReason(state)).OfType<string>());
 
         if (questInfo.IsSeasonalEvent && !questInfo.IsRunning(state.ActiveFestivals))
             lockedReason.Add(_L("Limited time event"));
@@ -953,46 +953,16 @@ internal sealed class QuestFunctions
 
         if (questInfo.QuestLocks.Count > 0)
         {
-            int completedQuests = questInfo.QuestLocks.Count(x => IsQuestComplete(x) || x.Equals(extraCompletedQuest));
-            if (questInfo.QuestLockJoin == EQuestJoin.All && questInfo.QuestLocks.Count == completedQuests)
+            int startedQuests = questInfo.QuestLocks.Count(x => IsQuestAcceptedOrComplete(x) || x.Equals(extraCompletedQuest));
+            if (questInfo.QuestLockJoin == EQuestJoin.All && questInfo.QuestLocks.Count == startedQuests)
                 return true;
 
-            if (questInfo.QuestLockJoin == EQuestJoin.AtLeastOne && completedQuests > 0)
-                return true;
-        }
-
-        if (catalog.GetLockedClassQuests().Contains(questId))
-            return true;
-
-        byte startingCity = state.StartTown;
-        if (questInfo.StartingCity > 0 && questInfo.StartingCity != startingCity)
-            return true;
-
-        if (questId.Value == 674 && startingCity == 3)
-            return true;
-        if (questId.Value == 673 && startingCity != 3)
-            return true;
-
-        Dictionary<ushort, Job> closeToHomeQuests = new()
-        {
-            { 108, Job.MRD },
-            { 109, Job.ACN },
-            { 85, Job.LNC },
-            { 123, Job.ARC },
-            { 124, Job.CNJ },
-            { 568, Job.GLA },
-            { 569, Job.PGL },
-            { 570, Job.THM }
-        };
-
-        // Once one Close to Home quest started, the others are unavailable.
-        if (closeToHomeQuests.TryGetValue(questId.Value, out Job neededStartingClass) &&
-            closeToHomeQuests.Any(x => IsQuestAcceptedOrComplete(new QuestId(x.Key))))
-        {
-            Job actualStartingClass = (Job)state.FirstClass;
-            if (actualStartingClass != neededStartingClass)
+            if (questInfo.QuestLockJoin == EQuestJoin.AtLeastOne && startedQuests > 0)
                 return true;
         }
+
+        if (catalog.GetLockedClassQuests((Job)state.FirstClass).Contains(questId))
+            return true;
 
         if (IsQuestRemoved(questId))
             return true;

@@ -1,6 +1,6 @@
-﻿using System.Collections.Immutable;
+﻿using System.Collections.Concurrent;
+using System.Collections.Immutable;
 using ECommons.ExcelServices;
-using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using Lumina.Excel.Sheets;
 using Quest = Lumina.Excel.Sheets.Quest;
 
@@ -27,19 +27,6 @@ internal sealed class QuestData
             [1557] = new AchievementPrerequisite(1580),
             [3131] = new AchievementPrerequisite(1580),
             [5459] = new AchievementPrerequisite(3892, 3893, 3894),
-            [3006] = new AchievementPrerequisite(1972), // mnaago
-            [3140] = new AchievementPrerequisite(2070), // kurenai
-            [3178] = new AchievementPrerequisite(2186), // adkiragh
-            [3730] = new AchievementPrerequisite(2428), // kai-shirr
-            [3731] = new AchievementPrerequisite(2429),
-            [3890] = new AchievementPrerequisite(2627), // ehll tou
-            [4080] = new AchievementPrerequisite(2837), // charlemend
-            [4524] = new AchievementPrerequisite(3062), // ameliance
-            [4525] = new AchievementPrerequisite(3063),
-            [4716] = new AchievementPrerequisite(3167), // anden
-            [4816] = new AchievementPrerequisite(3355), // margrat
-            [5240] = new AchievementPrerequisite(3596), // nitowikwe
-            [5461] = new AchievementPrerequisite(3990), // aunt tii
             [3153] = new DomanEnclavePrerequisite(75),
         }.ToImmutableDictionary();
 
@@ -196,6 +183,7 @@ internal sealed class QuestData
 
     private readonly Dictionary<ElementId, IQuestInfo> _quests;
     private readonly HashSet<uint> _issuers;
+    private readonly ConcurrentDictionary<Job, HashSet<ElementId>> _lockedClassQuests = [];
 
     public QuestData(IServiceProvider serviceProvider, IDataManager dataManager, ClassJobUtils classJobUtils, IPluginLog? pluginLog = null)
     {
@@ -221,14 +209,6 @@ internal sealed class QuestData
                 .Where(x => x.RowId > 0 && x.Quest.RowId > 0)
                 .ToDictionary(x => x.Quest.RowId, x => x.Redo.RowId);
 
-        Dictionary<uint, byte> startingCities = [];
-        for (byte redoChapter = 1; redoChapter <= 3; ++redoChapter)
-        {
-            QuestRedo questRedo = dataManager.GetExcelSheet<QuestRedo>().GetRow(redoChapter);
-            foreach (QuestRedo.QuestRedoParamStruct quest in questRedo.QuestRedoParam.Where(x => x.Quest.IsValid))
-                startingCities[quest.Quest.RowId] = redoChapter;
-        }
-
         Stage("chapters");
         ILookup<uint, Item> cardItemsByQuest = CreateCardRewardLookup(
             dataManager.GetExcelSheet<TripleTriadCardResident>(), dataManager.GetExcelSheet<Item>());
@@ -240,7 +220,7 @@ internal sealed class QuestData
             ..dataManager.GetExcelSheet<Quest>()
                 .Where(x => x.RowId > 0 && x.IssuerLocation.RowId > 0)
                 .Select(x => new QuestInfo(x, questChapters.GetValueOrDefault(x.RowId),
-                    startingCities.GetValueOrDefault(x.RowId), journalGenreOverrides, cardItemsByQuest[x.RowId],
+                    journalGenreOverrides, cardItemsByQuest[x.RowId],
                     paramGrow.GetRowOrDefault(x.ClassJobLevel[0]) is { } grow
                         ? QuestInfo.ScaleExperience(x.ExpFactor, grow.ScaledQuestXP, grow.QuestExpModifier)
                         : 0)),
@@ -282,10 +262,8 @@ internal sealed class QuestData
         _quests = quests.ToDictionary(x => x.QuestId, x => x);
         Stage("aether currents");
 
+        AddExtraConditions(dataManager.GetExcelSheet<QuestAcceptAdditionCondition>());
         AddPreviousQuest(new(5008), new(4933));
-        AddPreviousQuest(new(5012), new(4959));
-        // The game doesn't require the Crystal Tower quests through the sheet.
-        AddPreviousQuest(new(425), new(495));
 
         // white wolf gate
         AddPreviousQuest(new(803), new(802));
@@ -332,47 +310,12 @@ internal sealed class QuestData
         AddPreviousQuest(new(3241), new(3648));
         AddPreviousQuest(new(3628), new(3301));
         AddPreviousQuest(new(3655), new(inscrutableTastes));
-        AddPreviousQuest(new(3771), new(495));
-        AddPreviousQuest(new(4068), new(1658));
-        AddPreviousQuest(new(4078), new(1583));
-        AddPreviousQuest(new(4150), new(4417));
-        AddPreviousQuest(new(4155), new(4383));
-        AddPreviousQuest(new(4156), new(3326));
-        AddPreviousQuest(new(4158), new(4434));
-        AddPreviousQuest(new(4159), new(4464));
-        AddPreviousQuest(new(4163), new(4398));
-        AddPreviousQuest(new(4165), new(4438));
-        AddPreviousQuest(new(4473), new(inscrutableTastes));
-        // The sheet only has room for the crafter faculties.
-        AddPreviousQuest(new(4474), new(4159));
-        AddPreviousQuest(new(4474), new(4166));
-        AddPreviousQuest(new(4650), new(2374));
-        AddPreviousQuest(new(4662), new(3166));
-        AddPreviousQuest(new(4761), new(4032));
-        AddPreviousQuest(new(4812), new(4750));
-        AddPreviousQuest(new(4851), new(2446));
-        AddPreviousQuest(new(4856), new(1669));
-        AddPreviousQuest(new(4857), new(2553));
-        AddPreviousQuest(new(4979), new(4896));
-        AddPreviousQuest(new(4980), new(4911));
-        AddPreviousQuest(new(4985), new(4903));
-        AddPreviousQuest(new(4987), new(4912));
-        AddPreviousQuest(new(4988), new(4942));
-        AddPreviousQuest(new(4992), new(4912));
-        AddPreviousQuest(new(4999), new(4908));
-        AddPreviousQuest(new(4966), new(inscrutableTastes));
-        AddPreviousQuest(new(5000), new(4908));
-        AddPreviousQuest(new(5001), new(4912));
-        AddPreviousQuest(new(5443), new(434));
         AddPreviousQuest(new(3242), new(3654));
         AddPreviousQuest(new(3242), new(3229)); // Facet of Forging
         AddPreviousQuest(new(3242), new(3232)); // Facet of Crafting
         AddPreviousQuest(new(3242), new(3235)); // Facet of Nourishing
         AddPreviousQuest(new(3242), new(3238)); // Facet of Gathering
         AddPreviousQuest(new(3242), new(3241)); // Facet of Fishing
-        AddPreviousQuest(new(4967), new(4995)); // Shunye's Apothecary
-        AddPreviousQuest(new(4967), new(5002)); // Fish Fancies Donuhanu
-        AddPreviousQuest(new(4967), new(5250)); // Crossroads
 
         // Required in game but missing from the sheet.
         AddPreviousQuest(new(359), new(1140));
@@ -392,27 +335,11 @@ internal sealed class QuestData
         AddPreviousQuest(new(2382), new(2327));
         AddPreviousQuest(new(3077), new(2113));
         AddPreviousQuest(new(3629), new(3654));
-        AddPreviousQuest(new(4156), new(4400));
-        AddPreviousQuest(new(4166), new(4464));
-        AddPreviousQuest(new(4166), new(2088));
         AddPreviousQuest(new(4175), new(4378));
         AddPreviousQuest(new(4176), new(3600));
-        AddPreviousQuest(new(4177), new(4396));
-        AddPreviousQuest(new(4178), new(4452));
-        AddPreviousQuest(new(4579), new(4464));
-        AddPreviousQuest(new(4579), new(4131));
-        AddPreviousQuest(new(4579), new(4125));
-        AddPreviousQuest(new(4846), new(4912));
-        AddPreviousQuest(new(4973), new(4922));
-        AddPreviousQuest(new(5002), new(4939));
         AddPreviousQuest(new(5003), new(4170));
         AddPreviousQuest(new(5007), new(4933));
         AddPreviousQuest(new(5009), new(4179));
-        AddPreviousQuest(new(5010), new(4897));
-        AddPreviousQuest(new(5011), new(4948));
-        AddPreviousQuest(new(5295), new(5250));
-        AddPreviousQuest(new(5459), new(5441));
-        AddPreviousQuest(new(5506), new(5518));
         AddPreviousQuest(new(3153), new(3141));
 
         AddPreviousQuest(new(1465), new(1221)); // amaljaa
@@ -446,26 +373,6 @@ internal sealed class QuestData
         AddPreviousQuest(new(3986), new(2333));
         AddPreviousQuest(new(3986), new(2395));
         AddPreviousQuest(new(3986), new(3985));
-
-        // Picking up the Torch lists half the quests in the sheets
-        AddPreviousQuest(new(5188), new(4841));
-        AddPreviousQuest(new(5188), new(4847));
-        AddPreviousQuest(new(5188), new(4959));
-
-        ushort[] limsaSideQuests =
-            [107, 111, 112, 122, 663, 475, 472, 476, 470, 473, 474, 477, 486, 478, 479, 59, 400, 401, 693, 405];
-        foreach (ushort questId in limsaSideQuests)
-            ((QuestInfo)_quests[new QuestId(questId)]).StartingCity = 1;
-
-        ushort[] gridaniaQuests =
-            [39, 1, 32, 34, 37, 172, 127, 130, 60, 220, 378];
-        foreach (ushort questId in gridaniaQuests)
-            ((QuestInfo)_quests[new QuestId(questId)]).StartingCity = 2;
-
-        ushort[] uldahSideQuests =
-            [594, 389, 390, 321, 304, 322, 388, 308, 326, 58, 687, 341, 504, 531, 506, 530, 573, 342, 505];
-        foreach (ushort questId in uldahSideQuests)
-            ((QuestInfo)_quests[new QuestId(questId)]).StartingCity = 3;
 
         AddGcFollowUpQuests();
 
@@ -526,6 +433,26 @@ internal sealed class QuestData
     public IReadOnlyList<QuestInfo> SeasonalQuests { get; }
     public ImmutableHashSet<ItemReward> RedeemableItems { get; }
     public QuestId LastMainScenarioQuestId { get; }
+
+    private void AddExtraConditions(IEnumerable<QuestAcceptAdditionCondition> conditions)
+    {
+        foreach (QuestAcceptAdditionCondition condition in conditions)
+        {
+            // Unknown2 means one of them is enough, and the Quest sheet lists those itself (5322).
+            if (condition.Unknown2 || !_quests.TryGetValue(QuestId.FromRowId(condition.RowId), out IQuestInfo? info) ||
+                info is not QuestInfo quest)
+                continue;
+
+            foreach (uint id in new[] { condition.Requirement0.RowId, condition.Requirement1.RowId, condition.Unknown0 })
+            {
+                if (id > ushort.MaxValue)
+                    quest.AddPreviousQuest(new(QuestId.FromRowId(id)));
+                // A wrong lock would stop the main story.
+                else if (id != 0 && !quest.IsMainScenarioQuest)
+                    quest.Prerequisites.Add(new UnlockLinkPrerequisite((ushort)id));
+            }
+        }
+    }
 
     private void AddPreviousQuest(QuestId questToUpdate, QuestId requiredQuestId)
     {
@@ -618,31 +545,35 @@ internal sealed class QuestData
             .ToList();
     }
 
-    public List<QuestId> GetLockedClassQuests()
-    {
-        Job startingClass = Job.ADV;
-        unsafe
-        {
-            PlayerState* playerState = PlayerState.Instance();
-            if (playerState != null)
-                startingClass = (Job)playerState->FirstClass;
-        }
+    public IReadOnlySet<ElementId> GetLockedClassQuests(Job firstClass) =>
+        _lockedClassQuests.GetOrAdd(firstClass, x => FindLockedClassQuests([.. _quests.Values.OfType<QuestInfo>()], x));
 
-        if (startingClass == Job.ADV)
+    internal static HashSet<ElementId> FindLockedClassQuests(IReadOnlyList<QuestInfo> quests, Job firstClass)
+    {
+        if (firstClass == Job.ADV)
             return [];
 
-        // Starting as another class adds "So you want to be a XX".
-        List<List<ushort>> startingClassQuests =
-        [
-            startingClass == Job.GLA ? [177, 285, 286, 288] : [253, 261],
-            startingClass == Job.PGL ? [178, 532, 553, 698] : [533, 555],
-            startingClass == Job.MRD ? [179, 310, 312, 315] : [311, 314],
-            startingClass == Job.LNC ? [180, 132, 218, 143] : [23, 35],
-            startingClass == Job.ARC ? [181, 131, 219, 134] : [21, 67],
-            startingClass == Job.CNJ ? [182, 133, 211, 147] : [22, 91],
-            startingClass == Job.THM ? [183, 344, 346, 349] : [345, 348],
-            startingClass == Job.ACN ? [451, 452, 454, 457] : [453, 456]
-        ];
-        return startingClassQuests.SelectMany(x => x).Select(x => new QuestId(x)).ToList();
+        HashSet<ElementId> locked = [.. quests.Where(IsLocked).Select(x => x.QuestId)];
+        int count;
+        do
+        {
+            count = locked.Count;
+            locked.UnionWith(quests.Where(FollowsLocked).Select(x => x.QuestId));
+        } while (locked.Count > count);
+
+        return locked;
+
+        bool IsLocked(QuestInfo quest) => quest.QuestId.Value switch
+        {
+            107 or 405 or 470 => firstClass is not (Job.MRD or Job.ACN), // Limsa Lominsa
+            39 => firstClass is not (Job.LNC or Job.ARC or Job.CNJ), // Gridania
+            594 => firstClass is not (Job.GLA or Job.PGL or Job.THM), // Ul'dah
+            _ => quest.ClassUnlock != Job.ADV && quest.NotForFirstClass == (quest.ClassUnlock == firstClass),
+        };
+
+        bool FollowsLocked(QuestInfo quest) => quest.PreviousQuests.Count > 0 &&
+            (quest.PreviousQuestJoin == EQuestJoin.AtLeastOne
+                ? quest.PreviousQuests.All(x => locked.Contains(x.QuestId))
+                : quest.PreviousQuests.Any(x => locked.Contains(x.QuestId)));
     }
 }

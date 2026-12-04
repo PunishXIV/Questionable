@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using ECommons.ExcelServices;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
+using Questionable.Controller.Steps.Movement;
 using AozAction = Lumina.Excel.Sheets.AozAction;
 namespace Questionable.Controller.Steps.Interactions;
 
@@ -44,7 +45,8 @@ internal static class ActionStep
         EAction Action,
         List<QuestWorkValue?>? CompletionFlags,
         bool IgnoreResult = false,
-        float Timeout = 0.5f) : ITask
+        float Timeout = 0.5f,
+        bool MovedCloser = false) : ITask
     {
         public bool ShouldRedoOnInterrupt() => true;
         public override string ToString() => $"Action({Action})";
@@ -57,7 +59,8 @@ internal static class ActionStep
         ICondition condition,
         ILogger<UseOnObjectExecutor> logger,
         IQuestGameState gameState,
-        IDataManager dataManager) : TaskExecutor<UseOnObject>
+        IDataManager dataManager,
+        IClientState clientState) : TaskExecutor<UseOnObject>, ITaskExecutor.IExtraTaskCreator
     {
         private const int MaxAttempts = 10;
         private const int BlueMageSlots = 24;
@@ -192,6 +195,12 @@ internal static class ActionStep
                 if (gameObject == null || !gameObject.IsTargetable)
                     return ETaskResult.StillRunning;
 
+                if (!WasStarted && !Task.MovedCloser && gameFunctions.IsOutOfSkillRange(gameObject, Task.Action))
+                {
+                    logger.LogInformation("{Action} can't reach {DataId} from here, moving closer", Task.Action, Task.DataId);
+                    return ETaskResult.CreateNewTasks;
+                }
+
                 TryUseAction(gameObject);
             }
             else
@@ -199,6 +208,13 @@ internal static class ActionStep
 
             return ETaskResult.StillRunning;
         }
+
+        public IEnumerable<ITask> CreateExtraTasks() =>
+        [
+            new Travel.Task(clientState.TerritoryType, gameFunctions.FindObjectByDataId(Task.DataId!.Value)?.Position,
+                Task.DataId, QuestStep.DefaultStopDistance),
+            Task with { MovedCloser = true },
+        ];
 
         // Based on WrathCombo's BlueMageService.
         private unsafe bool SetBlueMageSpell()
@@ -234,6 +250,9 @@ internal static class ActionStep
 
         internal static int? BlueMageSlot(IReadOnlyList<uint> slots, uint actionId) =>
             slots.Contains(actionId) ? null : slots.ToList().IndexOf(0);
+
+        // A queued skill is accepted without a range check.
+        internal bool WasStarted => _requests.Any(x => x.Request.SourceSequence != null);
 
         private void TryUseAction(IGameObject? gameObject)
         {

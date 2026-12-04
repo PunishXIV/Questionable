@@ -291,7 +291,7 @@ public sealed class DailiesSafetyTests
             call[1] = info;
             return true;
         });
-        catalog.GetLockedClassQuests().Returns([]);
+        catalog.GetLockedClassQuests(default).ReturnsForAnyArgs(new HashSet<ElementId>());
         var functions = new QuestFunctions(catalog, _state, new AlliedSocietyData(),
             new Configuration(), Substitute.For<IChatGui>());
         _state.Complete.Add(id.Value);

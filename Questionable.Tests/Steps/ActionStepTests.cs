@@ -99,6 +99,17 @@ public sealed class ActionStepTests
     }
 
     [Fact]
+    public void QueuedAction_IsNotStarted()
+    {
+        var executor = CreateExecutor();
+        executor.RecordAttempt(true, Request(), _confirmations.Version);
+        Assert.False(executor.WasStarted);
+
+        executor.RecordAttempt(true, Request(41), _confirmations.Version);
+        Assert.True(executor.WasStarted);
+    }
+
+    [Fact]
     public void ConfirmedWithFlags_WaitsForFlags()
     {
         var executor = CreateExecutor(withFlags: true);
@@ -167,7 +178,7 @@ public sealed class ActionStepTests
         var condition = Substitute.For<ICondition>();
         condition[ConditionFlag.Casting].Returns(true);
         var executor = new ActionStep.UseOnObjectExecutor(null!, interrupt, condition,
-            NullLogger<ActionStep.UseOnObjectExecutor>.Instance, new FakeQuestGameState(), null!);
+            NullLogger<ActionStep.UseOnObjectExecutor>.Instance, new FakeQuestGameState(), null!, null!);
         var task = new ActionStep.UseOnObject(123, QuestTestData.CreateQuest(new QuestId(92)), EAction.Cure,
             withFlags ? [new QuestWorkValue(16), null, null, null, null, null] : []);
         typeof(TaskExecutor<ActionStep.UseOnObject>).GetProperty("Task", BindingFlags.Instance | BindingFlags.NonPublic)!

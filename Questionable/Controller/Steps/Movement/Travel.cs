@@ -87,6 +87,7 @@ internal static class Travel
         private DateTime _readyAfter;
         private int _retries;
         private bool _resumed;
+        private bool _closedIn;
         private bool _vnav;
         private bool _ticketTried;
         private DateTime? _idleSince;
@@ -97,6 +98,7 @@ internal static class Travel
             _started = false;
             _retries = 0;
             _resumed = false;
+            _closedIn = false;
             _vnav = false;
             _ticketTried = false;
             _paused = false;
@@ -320,24 +322,30 @@ internal static class Travel
 
         private float Reach => Math.Max(Task.Range, NearTarget);
 
+        // Range 0 means the game's own interaction range; an escorted NPC is always close by.
+        private bool? InInteractRange =>
+            !_escort && Task.Range == 0 && Task.DataId is { } id && gameFunctions.FindObjectByDataId(id) is { } target
+                ? gameFunctions.IsInInteractRange(target)
+                : null;
+
         private bool AtTarget(float reach = NearTarget) =>
-            clientState.TerritoryType == Task.TerritoryId && Goal is { } goal &&
-            objectTable[0]?.Position is { } here && CloseEnough(here, goal, reach);
+            clientState.TerritoryType == Task.TerritoryId &&
+            (InInteractRange ?? (Goal is { } goal && objectTable[0]?.Position is { } here && CloseEnough(here, goal, reach)));
 
         internal static bool CanWalkStraight(Vector3 here, Vector3 goal) =>
             Vector2.Distance(new(here.X, here.Z), new(goal.X, goal.Z)) <= 20 && MathF.Abs(here.Y - goal.Y) <= 10;
 
         // A partial route ends at the last walkable point, not at the target.
-        private ETaskResult WalkStraight(string reason)
+        private bool WalkStraight(string reason)
         {
             if (clientState.TerritoryType != Task.TerritoryId || Goal is not { } goal ||
                 objectTable[0]?.Position is not { } here || !CanWalkStraight(here, goal) || !navmesh.MoveStraight(goal))
-                throw Unreachable(reason);
+                return false;
 
             logger.LogInformation("Walking the last {Distance:F0} y straight to the target ({Reason})",
                 Vector3.Distance(here, goal), reason);
             _straightSince = DateTime.Now;
-            return ETaskResult.StillRunning;
+            return true;
         }
 
         private ETaskResult FinishStraight(TimeSpan walked)
@@ -348,8 +356,8 @@ internal static class Travel
                 return ETaskResult.StillRunning;
 
             navmesh.Stop();
-            if (!arrived)
-                throw Unreachable("walking straight to the target didn't get there");
+            if (!arrived && _noRoute != null)
+                throw Unreachable("walking straight to the target didn't get there.");
 
             _straightSince = null;
             _route = Route.CompletedTask;
@@ -448,7 +456,8 @@ internal static class Travel
                 return ETaskResult.StillRunning;
             }
 
-            if (_route is { IsFaulted: true } broken && _started && !_resumed)
+            if (_route is { IsFaulted: true } broken && _started && !_resumed &&
+                !IsNoRoute(broken.Exception!.GetBaseException().Message))
             {
                 _resumed = true;
                 logger.LogWarning("MappingTheRealm's route broke on the way ({Reason}), trying it once more",
@@ -458,9 +467,11 @@ internal static class Travel
             }
 
             if (_route is { IsFaulted: true } faulted)
-                return _noRoute != null
-                    ? WalkStraight(faulted.Exception!.GetBaseException().Message)
-                    : throw Unreachable(faulted.Exception!.GetBaseException().Message);
+            {
+                string reason = faulted.Exception!.GetBaseException().Message;
+                return _noRoute != null && WalkStraight(reason) ? ETaskResult.StillRunning : throw Unreachable(reason);
+            }
+
             if (_route is { IsCanceled: true })
                 throw new NeedsPlayerException("The route was cancelled in MappingTheRealm. Press Start to carry on.");
 
@@ -469,7 +480,19 @@ internal static class Travel
                 return ETaskResult.StillRunning;
 
             if (_noRoute != null && !AtTarget(Reach))
-                return WalkStraight("the route stopped short of the target");
+            {
+                const string reason = "the route stopped short of the target.";
+                return WalkStraight(reason) ? ETaskResult.StillRunning : throw Unreachable(reason);
+            }
+
+            // A route can end below an aethernet shard (2473); in the air the player lands first.
+            if (_noRoute == null && !_closedIn && InInteractRange == false &&
+                !condition[ConditionFlag.InFlight] && !condition[ConditionFlag.Diving])
+            {
+                _closedIn = true;
+                if (WalkStraight("the route ended out of reach."))
+                    return ETaskResult.StillRunning;
+            }
 
             // An escort away from the step only walks once the player reaches it (4797).
             if (!_escortTried && Task.DataId is { } escorted && NearPlayer(escorted))
@@ -506,7 +529,7 @@ internal static class Travel
 
         private TaskException Unreachable(string reason) =>
             new($"MappingTheRealm couldn't reach {TerritoryData.GetNameAndId(Task.TerritoryId)} ({Call}): {reason}" +
-                (_noRoute == null ? "" : $". Full route: {_noRoute}"));
+                (_noRoute == null ? "" : $" Full route: {_noRoute}"));
 
         internal static bool GetsOff(bool onFoot, bool mounted, bool inStepZone, bool questMount) =>
             onFoot && mounted && inStepZone && !questMount;

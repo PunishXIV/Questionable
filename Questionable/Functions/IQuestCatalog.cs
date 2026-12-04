@@ -9,7 +9,7 @@ internal interface IQuestCatalog
     IQuestInfo GetQuestInfo(ElementId elementId);
     IReadOnlyList<QuestInfo> MainScenarioQuests { get; }
     QuestId LastMainScenarioQuestId { get; }
-    IReadOnlyCollection<QuestId> GetLockedClassQuests();
+    IReadOnlySet<ElementId> GetLockedClassQuests(Job firstClass);
 
     bool TryGetQuest(ElementId questId, [NotNullWhen(true)] out Quest? quest);
     bool IsKnownQuest(ElementId questId);
@@ -26,7 +26,7 @@ internal sealed class QuestCatalog(QuestData questData, QuestRegistry questRegis
     public IQuestInfo GetQuestInfo(ElementId elementId) => questData.GetQuestInfo(elementId);
     public IReadOnlyList<QuestInfo> MainScenarioQuests => questData.MainScenarioQuests;
     public QuestId LastMainScenarioQuestId => questData.LastMainScenarioQuestId;
-    public IReadOnlyCollection<QuestId> GetLockedClassQuests() => questData.GetLockedClassQuests();
+    public IReadOnlySet<ElementId> GetLockedClassQuests(Job firstClass) => questData.GetLockedClassQuests(firstClass);
 
     public bool TryGetQuest(ElementId questId, [NotNullWhen(true)] out Quest? quest) => questRegistry.TryGetQuest(questId, out quest);
     public bool IsKnownQuest(ElementId questId) => questRegistry.IsKnownQuest(questId);
