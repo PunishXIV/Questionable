@@ -1,3 +1,4 @@
 - Bug fix: A quest you hid in the game's journal is left alone: it is no longer shown as the current quest or picked up from the Priority Quests list. -Kage
 - Bug fix: The Pulsing Heart leaves the room after the Alexander raid again instead of stopping with "No MappingTheRealm route was found". -Kage
 - Bug fix: New characters finish the opening quest (Coming to Limsa Lominsa, Gridania or Ul'dah) before any other quest is started. -Kage
+- Change: Cancelling a route in MappingTheRealm now just stops Questionable instead of counting as an error. -Kage

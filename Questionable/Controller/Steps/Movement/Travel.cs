@@ -385,7 +385,7 @@ internal static class Travel
                 throw new TaskException(
                     $"MappingTheRealm couldn't reach {TerritoryData.GetNameAndId(Task.TerritoryId)}: {faulted.Exception!.GetBaseException().Message}");
             if (_route is { IsCanceled: true })
-                throw new TaskException("MappingTheRealm's route was cancelled");
+                throw new NeedsPlayerException("The route was cancelled in MappingTheRealm. Press Start to carry on.");
 
             // IsPathing reads false for a moment before the route starts.
             if (!_started && _route is not { IsCompleted: true })
