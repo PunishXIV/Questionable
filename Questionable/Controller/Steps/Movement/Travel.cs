@@ -74,6 +74,7 @@ internal static class Travel
         private uint _zone;
         private bool _byPosition;
         private string? _noRoute;
+        private DateTime? _straightSince;
         private bool _escort;
         private bool _escortTried;
         private DateTime? _catchUpSince;
@@ -85,6 +86,7 @@ internal static class Travel
         private bool _waiting;
         private DateTime _readyAfter;
         private int _retries;
+        private bool _resumed;
         private bool _vnav;
         private bool _ticketTried;
         private DateTime? _idleSince;
@@ -94,6 +96,7 @@ internal static class Travel
             _route = null;
             _started = false;
             _retries = 0;
+            _resumed = false;
             _vnav = false;
             _ticketTried = false;
             _paused = false;
@@ -107,6 +110,7 @@ internal static class Travel
 
             _byPosition = false;
             _noRoute = null;
+            _straightSince = null;
             _escort = Task.DataId is { } escorted && NearPlayer(escorted);
             _escortTried = _escort;
             _catchUpSince = null;
@@ -127,7 +131,7 @@ internal static class Travel
             return true;
         }
 
-        internal bool AllowsPartial => _noRoute != null;
+        internal string Call => mappingTheRealm.LastCall;
 
         private bool UseId => Task.DataId != null && !_byPosition;
 
@@ -156,6 +160,7 @@ internal static class Travel
         {
             _route = null;
             _started = false;
+            _straightSince = null;
             _idleSince = null;
             _waiting = true;
             _readyAfter = DateTime.Now + settle;
@@ -303,17 +308,52 @@ internal static class Travel
         internal static bool CloseEnough(Vector3 here, Vector3 target, float reach = NearTarget) =>
             Vector3.Distance(here, target) <= reach;
 
-        internal static bool IsNoRoute(string message) => message.Contains("No MappingTheRealm route", StringComparison.Ordinal);
+        internal static bool IsNoRoute(string message) =>
+            message.Contains("No MappingTheRealm route", StringComparison.Ordinal) ||
+            message.Contains("No alternative route", StringComparison.Ordinal);
 
         internal static bool IsUnindexed(string message) => message.Contains("no indexed location", StringComparison.Ordinal);
 
-        private bool AtTarget(float reach = NearTarget)
+        private Vector3? Goal => Task.DataId is { } id && gameFunctions.FindObjectByDataId(id) is { } found
+            ? found.Position
+            : Task.Position;
+
+        private float Reach => Math.Max(Task.Range, NearTarget);
+
+        private bool AtTarget(float reach = NearTarget) =>
+            clientState.TerritoryType == Task.TerritoryId && Goal is { } goal &&
+            objectTable[0]?.Position is { } here && CloseEnough(here, goal, reach);
+
+        internal static bool CanWalkStraight(Vector3 here, Vector3 goal) =>
+            Vector2.Distance(new(here.X, here.Z), new(goal.X, goal.Z)) <= 20 && MathF.Abs(here.Y - goal.Y) <= 10;
+
+        // A partial route ends at the last walkable point, not at the target.
+        private ETaskResult WalkStraight(string reason)
         {
-            Vector3? target = Task.DataId is { } id && gameFunctions.FindObjectByDataId(id) is { } found
-                ? found.Position
-                : Task.Position;
-            return clientState.TerritoryType == Task.TerritoryId && target is { } goal &&
-                objectTable[0]?.Position is { } here && CloseEnough(here, goal, reach);
+            if (clientState.TerritoryType != Task.TerritoryId || Goal is not { } goal ||
+                objectTable[0]?.Position is not { } here || !CanWalkStraight(here, goal) || !navmesh.MoveStraight(goal))
+                throw Unreachable(reason);
+
+            logger.LogInformation("Walking the last {Distance:F0} y straight to the target ({Reason})",
+                Vector3.Distance(here, goal), reason);
+            _straightSince = DateTime.Now;
+            return ETaskResult.StillRunning;
+        }
+
+        private ETaskResult FinishStraight(TimeSpan walked)
+        {
+            bool arrived = AtTarget(Reach);
+            if (!arrived && (walked < TimeSpan.FromSeconds(1) ||
+                (navmesh.GetPathRunning() == true && walked < TimeSpan.FromSeconds(10))))
+                return ETaskResult.StillRunning;
+
+            navmesh.Stop();
+            if (!arrived)
+                throw Unreachable("walking straight to the target didn't get there");
+
+            _straightSince = null;
+            _route = Route.CompletedTask;
+            return ETaskResult.StillRunning;
         }
 
         // MappingTheRealm refuses a new route until the stopped one's teleport ends.
@@ -353,6 +393,8 @@ internal static class Travel
 
             if (_vnav)
                 return FollowLeader();
+            if (_straightSince is { } straightSince)
+                return FinishStraight(DateTime.Now - straightSince);
 
             if (mappingTheRealm.GetPathing() == true)
             {
@@ -406,8 +448,19 @@ internal static class Travel
                 return ETaskResult.StillRunning;
             }
 
+            if (_route is { IsFaulted: true } broken && _started && !_resumed)
+            {
+                _resumed = true;
+                logger.LogWarning("MappingTheRealm's route broke on the way ({Reason}), trying it once more",
+                    broken.Exception!.GetBaseException().Message);
+                Restart(TimeSpan.FromSeconds(1));
+                return ETaskResult.StillRunning;
+            }
+
             if (_route is { IsFaulted: true } faulted)
-                throw Unreachable(faulted.Exception!.GetBaseException().Message);
+                return _noRoute != null
+                    ? WalkStraight(faulted.Exception!.GetBaseException().Message)
+                    : throw Unreachable(faulted.Exception!.GetBaseException().Message);
             if (_route is { IsCanceled: true })
                 throw new NeedsPlayerException("The route was cancelled in MappingTheRealm. Press Start to carry on.");
 
@@ -415,8 +468,8 @@ internal static class Travel
             if (!_started && _route is not { IsCompleted: true })
                 return ETaskResult.StillRunning;
 
-            if (_noRoute != null && !AtTarget(Math.Max(Task.Range, NearTarget)))
-                throw Unreachable("the route stopped short of the target");
+            if (_noRoute != null && !AtTarget(Reach))
+                return WalkStraight("the route stopped short of the target");
 
             // An escort away from the step only walks once the player reaches it (4797).
             if (!_escortTried && Task.DataId is { } escorted && NearPlayer(escorted))
@@ -452,18 +505,15 @@ internal static class Travel
         }
 
         private TaskException Unreachable(string reason) =>
-            new($"MappingTheRealm couldn't reach {TerritoryData.GetNameAndId(Task.TerritoryId)}" +
-                (_noRoute == null ? $": {reason}" : $" (PathToAllowPartial): {reason}. Full route: {_noRoute}"));
+            new($"MappingTheRealm couldn't reach {TerritoryData.GetNameAndId(Task.TerritoryId)} ({Call}): {reason}" +
+                (_noRoute == null ? "" : $". Full route: {_noRoute}"));
 
         internal static bool GetsOff(bool onFoot, bool mounted, bool inStepZone, bool questMount) =>
             onFoot && mounted && inStepZone && !questMount;
 
         private void LogArrival()
         {
-            Vector3? target = Task.DataId is { } id && gameFunctions.FindObjectByDataId(id) is { } found
-                ? found.Position
-                : Task.Position;
-            if (target is not { } goal || objectTable[0]?.Position is not { } here || clientState.TerritoryType != Task.TerritoryId)
+            if (Goal is not { } goal || objectTable[0]?.Position is not { } here || clientState.TerritoryType != Task.TerritoryId)
                 return;
 
             float across = Vector2.Distance(new(here.X, here.Z), new(goal.X, goal.Z));
@@ -476,7 +526,7 @@ internal static class Travel
         {
             if (_route != null)
                 mappingTheRealm.Stop();
-            if (_vnav)
+            if (_vnav || _straightSince != null)
                 navmesh.Stop();
         }
 

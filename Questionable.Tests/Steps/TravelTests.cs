@@ -66,6 +66,13 @@ public sealed class TravelTests
         Assert.Equal(expected, Travel.RedoAfterFight(new QuestStep { InteractionType = type }));
 
     [Theory]
+    [InlineData(17, 4, true)]
+    [InlineData(57, 0, false)]
+    [InlineData(15, 43, false)]
+    public void PartialRoute_WalksLastBit(float across, float height, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.CanWalkStraight(default, new(across, height, 0)));
+
+    [Theory]
     [InlineData("MappingTheRealm has no indexed location for base ID 395 in T155 (Coerthas Central Highlands).", true)]
     [InlineData("vnavmesh stopped following the path at <25.2, 1.0, 0.4>", false)]
     public void UnindexedTarget_UsesPosition(string message, bool expected) =>
@@ -73,6 +80,7 @@ public sealed class TravelTests
 
     [Theory]
     [InlineData("No MappingTheRealm route was found to T205 (Lotus Stand) <4.899, -1.929, -0.17>.", true)]
+    [InlineData("Move to ExitRange: no. No alternative route was found to T759 (The Doman Enclave) <-0.949, -0, 7.232>.", true)]
     [InlineData("vnavmesh stopped following the path at <25.2, 1.0, 0.4>", false)]
     public void PartialRoute_OnlyWithoutFullRoute(string message, bool expected) =>
         Assert.Equal(expected, Travel.Executor.IsNoRoute(message));

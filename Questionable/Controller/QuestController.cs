@@ -635,10 +635,9 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
                     return true;
                 }
 
-                var travel = _taskQueue.CurrentTaskExecutor as Steps.Movement.Travel.Executor;
-                bool traveling = travel != null;
-                _stopPolicy.ReportStuckLimit(current.Quest, maxTries, traveling, travel?.AllowsPartial == true);
-                if (!traveling)
+                string? route = (_taskQueue.CurrentTaskExecutor as Steps.Movement.Travel.Executor)?.Call;
+                _stopPolicy.ReportStuckLimit(current.Quest, maxTries, route);
+                if (route == null)
                     _reports.Problem(EProblemKind.Stuck);
                 _stuckWatch.Reset();
                 if (TryDailyFailure("Stuck after retries"))

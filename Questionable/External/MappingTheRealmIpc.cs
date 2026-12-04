@@ -39,6 +39,8 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
 
     private int? GetApiVersion() => IpcInvoke.SafeFunc<int?>(() => _apiVersion(), null);
 
+    public string LastCall { get; private set; } = "";
+
     public bool? GetPathing() => IpcInvoke.SafeFunc<bool?>(() => _isPathing(), null);
 
     // Above 0 is yalms to the loaded object; 0 is the game's interaction range.
@@ -47,17 +49,18 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
         bool keepMount = false, bool allowPartial = false)
     {
         options = keepMount ? WithoutFlight(options, _configuration.Advanced.NeverFly) : Options(options);
-        _logger.LogDebug("Asking MappingTheRealm for a route to T{TerritoryId}, position {Position}, object {DataId}, range {Range}{Options}",
-            territoryId, position?.ToString("G5", CultureInfo.InvariantCulture) ?? "-", dataId?.ToString(CultureInfo.InvariantCulture) ?? "-", range,
-            options is null ? "" : $", {options}");
-        return Track(() => (position, dataId) switch
+        (LastCall, Func<Task> start) = ((string, Func<Task>))((position, dataId) switch
         {
-            ({ } at, { } id) => _pathToInteractable(territoryId, at, id, range, options),
-            ({ } at, _) when allowPartial => _pathToAllowPartial(territoryId, at, options),
-            ({ } at, _) => _pathTo(territoryId, at, options),
-            (_, { } id) => _pathToInteractableById(territoryId, id, range, options),
-            _ => _pathToTerritory(territoryId, options),
+            ({ } at, { } id) => ("PathToInteractable", () => _pathToInteractable(territoryId, at, id, range, options)),
+            ({ } at, _) when allowPartial => ("PathToAllowPartial", () => _pathToAllowPartial(territoryId, at, options)),
+            ({ } at, _) => ("PathTo", () => _pathTo(territoryId, at, options)),
+            (_, { } id) => ("PathToInteractableById", () => _pathToInteractableById(territoryId, id, range, options)),
+            _ => ("PathToTerritory", () => _pathToTerritory(territoryId, options)),
         });
+        _logger.LogDebug("Asking MappingTheRealm ({Call}) for a route to T{TerritoryId}, position {Position}, object {DataId}, range {Range}{Options}",
+            LastCall, territoryId, position?.ToString("G5", CultureInfo.InvariantCulture) ?? "-", dataId?.ToString(CultureInfo.InvariantCulture) ?? "-", range,
+            options is null ? "" : $", {options}");
+        return Track(start);
     }
 
     public Task TravelNear(uint territoryId, Vector3 center, float radius, bool withHeight)
@@ -65,6 +68,7 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
         _logger.LogDebug("Asking MappingTheRealm for ground within {Radius} of {Center} in T{TerritoryId}", radius,
             center.ToString("G5", CultureInfo.InvariantCulture), territoryId);
         MovementOptions? options = Options(null);
+        LastCall = "PathToArea";
         return Track(() => _pathToArea(territoryId, center, radius, withHeight, options));
     }
 
@@ -72,6 +76,7 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     {
         _logger.LogDebug("Asking MappingTheRealm for a route to the nearest of {Objects}", string.Join(", ", objectIds));
         MovementOptions? options = Options(null);
+        LastCall = "PathToNearestEobj";
         return Track(() => _pathToNearestEobj(objectIds, options));
     }
 
