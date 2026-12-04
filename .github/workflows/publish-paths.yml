@@ -146,12 +146,13 @@ jobs:
           # Cap the list so the Discord message stays under the 2000-char limit.
           MAX=5
           TOTAL=$(printf '%s\n' "$NUMSTAT" | sed '/^$/d' | wc -l)
-          BULLETS=$(printf '%s\n' "$FILES" | sed '/^$/d' | head -n $MAX | sed 's|.*/||; s|^|- |')
+          BULLETS=$(printf '%s\n' "$FILES" | sed '/^$/d' | head -n $MAX | sed 's|.*/||; s|^|- `|; s|$|`|')
           if [ "$TOTAL" -gt "$MAX" ]; then
             REMAINING=$((TOTAL - MAX))
             BULLETS="${BULLETS}"$'\n'"- …and ${REMAINING} more"
           fi
 
+          echo "before=$BEFORE" >> $GITHUB_OUTPUT
           {
             echo "files<<CHANGED_EOF"
             echo "$BULLETS"
@@ -161,14 +162,37 @@ jobs:
           echo "Changed path files ($TOTAL):"
           echo "$BULLETS"
 
-      - name: Github Releases To Discord
-        if: steps.channel.outputs.channel == 'latest'
-        env:
-          APPRISE_URL: "${{ secrets.APPRISE_URL }}&url=https://github.com/PunishXIV/Questionable/releases/tag/paths-${{ steps.channel.outputs.channel }}"
-          TITLE: Questionable Paths v${{ steps.meta.outputs.data_version }}
-          MESSAGE: |
-            New path data bundle has been released. This will be automatically downloaded by the plugin, or you can click "Check for path updates now" in Settings>Advanced.
+      # Lines added to PATHS_CHANGELOG.md in this push, grouped like the plugin changelog.
+      - name: Path changelog for posts
+        id: notes
+        run: |
+          BEFORE="${{ steps.changes.outputs.before }}"
+          if [ -n "$BEFORE" ]; then
+            git diff --unified=0 "$BEFORE" HEAD -- PATHS_CHANGELOG.md | grep '^+' | grep -v '^+++' | cut -c2- > notes.md || true
+          else
+            : > notes.md
+          fi
+          {
+            echo "grouped<<NOTES_EOF"
+            if grep -q '[^[:space:]]' notes.md; then
+              python3 .github/format_changelog.py notes.md
+            fi
+            echo "NOTES_EOF"
+          } >> "$GITHUB_OUTPUT"
+          cat notes.md
 
-            Changed files:
-            ${{ steps.changes.outputs.files }}
-        run: pipx run apprise -t "$TITLE" -b "$MESSAGE" "$APPRISE_URL"
+      # -i markdown and overflow=upstream as in release.yml: one embed, bold group titles.
+      - name: Github Releases To Discord
+        env:
+          APPRISE_URL: "${{ secrets.APPRISE_URL }}&overflow=upstream&url=https://github.com/PunishXIV/Questionable/releases/tag/paths-${{ steps.channel.outputs.channel }}"
+          TITLE: "Questionable Paths v${{ steps.meta.outputs.data_version }}${{ steps.channel.outputs.channel == 'testing' && ' (testing)' || '' }}"
+          INTRO: New path data bundle has been released. This will be automatically downloaded by the plugin, or you can click "Check for path updates now" in Settings>Advanced.
+          NOTES: ${{ steps.notes.outputs.grouped }}
+          FILES: ${{ steps.changes.outputs.files }}
+        run: |
+          if [ -n "$NOTES" ]; then
+            BODY="$INTRO"$'\n\n'"$NOTES"
+          else
+            BODY="$INTRO"$'\n\n'"Changed files:"$'\n'"$FILES"
+          fi
+          pipx run apprise -i markdown -t "$TITLE" -b "$BODY" "$APPRISE_URL"
