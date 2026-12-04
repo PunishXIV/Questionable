@@ -8,7 +8,6 @@ const MAX_ERROR_LENGTH = 1000;
 const TOP_QUESTS = 5;
 const TOP_ERRORS = 3;
 const NAME_TIMEOUT_MS = 3000;
-// Cron only runs in UTC; the summary goes out at midnight here, summer time included.
 const SUMMARY_TIME_ZONE = "Europe/Brussels";
 const LOCAL_HOUR = new Intl.DateTimeFormat("en-GB", { timeZone: SUMMARY_TIME_ZONE, hour: "2-digit", hourCycle: "h23" });
 

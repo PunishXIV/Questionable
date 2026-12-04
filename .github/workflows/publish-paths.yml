@@ -162,7 +162,6 @@ jobs:
           echo "Changed path files ($TOTAL):"
           echo "$BULLETS"
 
-      # Lines added to PATHS_CHANGELOG.md in this push, grouped like the plugin changelog.
       - name: Path changelog for posts
         id: notes
         run: |
@@ -181,7 +180,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
           cat notes.md
 
-      # -i markdown and overflow=upstream as in release.yml: one embed, bold group titles.
+      # Without -i markdown and overflow=upstream the post splits up and loses its formatting.
       - name: Github Releases To Discord
         env:
           APPRISE_URL: "${{ secrets.APPRISE_URL }}&overflow=upstream&url=https://github.com/PunishXIV/Questionable/releases/tag/paths-${{ steps.channel.outputs.channel }}"

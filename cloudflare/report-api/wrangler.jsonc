@@ -12,8 +12,7 @@
 			"head_sampling_rate": 1
 		}
 	},
-	// Daily clean-up of old reports, then the Discord summary, at midnight Central European time
-	// (23:00 UTC in winter, 22:00 UTC in summer; the Worker runs on whichever is midnight there).
+	// Both are needed: midnight here is 22:00 UTC in summer and 23:00 UTC in winter.
 	"triggers": {
 		"crons": [
 			"0 22 * * *",

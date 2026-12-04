@@ -419,7 +419,7 @@ internal static class Travel
                 return ETaskResult.TaskComplete;
             }
 
-            // A retry after moving hides why; a creature without a known location can take seconds to fail (1516).
+            // Some targets have no known location; only the step's position works for them (1516).
             if (_route is { IsFaulted: true } byId && UseId && Task.Position != null &&
                 (!_started || IsUnindexed(byId.Exception!.GetBaseException().Message)) && _retries++ < 1)
             {
