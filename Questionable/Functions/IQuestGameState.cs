@@ -18,7 +18,7 @@ internal interface IQuestGameState : IPrerequisiteState
 
     IReadOnlyList<ushort> TrackedQuestIds { get; }
     IReadOnlyList<(ushort QuestId, byte Sequence, bool IsHidden)> NormalQuests { get; }
-    bool IsReadyToTurnIn(string questName);
+    bool IsReadyToTurnIn(ushort questId);
     bool HasCraftMaterials(uint itemId);
 
     short CurrentLevel { get; }
@@ -51,6 +51,7 @@ internal interface IQuestGameState : IPrerequisiteState
     uint TerritoryType { get; }
     bool HasPlayer { get; }
     ushort CurrentMountId { get; }
+    bool IsCarrying { get; }
 
     ScenarioGuide ReadScenarioGuide();
     ushort? NewGamePlusQuestId { get; }

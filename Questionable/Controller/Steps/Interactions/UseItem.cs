@@ -55,6 +55,9 @@ internal static class UseItem
 
     }
 
+    // The game can still refuse an item up to 2 s after its use.
+    internal static TimeSpan UseTime(int castSeconds) => TimeSpan.FromSeconds(Math.Max(castSeconds, 2) + 1);
+
     internal interface IUseTask : ITask
     {
         ElementId? QuestId { get; }
@@ -110,7 +113,7 @@ internal static class UseItem
         {
             ProgressContext = InteractionProgressContext.FromActionUseOrDefault(() => _usedItem = Use());
             _usedAt = DateTime.Now;
-            _continueAt = DateTime.Now.Add(GetRetryDelay());
+            _continueAt = DateTime.Now.Add(UseTime(dataManager.ItemCastSeconds(ItemId)));
         }
 
         // The game refuses some uses while UseItem still reports success.
@@ -167,8 +170,6 @@ internal static class UseItem
 
             return ETaskResult.TaskComplete;
         }
-
-        private static TimeSpan GetRetryDelay() => TimeSpan.FromSeconds(5);
 
         protected virtual bool Approach() => false;
 

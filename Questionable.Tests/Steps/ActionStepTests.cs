@@ -98,6 +98,13 @@ public sealed class ActionStepTests
         Assert.Equal(ETaskResult.StillRunning, executor.Update());
     }
 
+    [Theory]
+    [InlineData(0, 3)]
+    [InlineData(3, 4)]
+    [InlineData(10, 11)]
+    public void ItemUse_WaitsForItsCast(int castSeconds, int expected) =>
+        Assert.Equal(TimeSpan.FromSeconds(expected), UseItem.UseTime(castSeconds));
+
     [Fact]
     public void QueuedAction_IsNotStarted()
     {

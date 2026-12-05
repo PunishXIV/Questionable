@@ -447,6 +447,27 @@ public sealed class QuestFunctionsTests
     }
 
     [Theory]
+    [InlineData(true, 1)]
+    [InlineData(true, 255)]
+    [InlineData(false, 1)]
+    public void Carrying_KeepsSameDaily(bool carrying, byte sequence)
+    {
+        _catalog.Add(Daily(1222, EAlliedSociety.Amaljaa), QuestTestData.Seq(1, new QuestStep(EInteractionType.Interact, 1, null, 146)));
+        _catalog.Add(Daily(1223, EAlliedSociety.Amaljaa), QuestTestData.Seq(1, new QuestStep(EInteractionType.Interact, 2, null, 147)));
+        _state.Guide = new(EScenarioGuideState.Ready, 0);
+        _state.TrackedQuestIds = [1222, 1223];
+        _state.Sequences[1222] = 1;
+        _state.Sequences[1223] = 1;
+        _state.TerritoryType = 147;
+        Assert.Equal(new QuestId(1223), _functions.GetCurrentQuestInternal(allowNewMsq: true).CurrentQuest);
+
+        _state.IsCarrying = carrying;
+        _state.Sequences[1223] = sequence;
+        _state.TerritoryType = 146;
+        Assert.Equal(new QuestId((ushort)(carrying ? 1223 : 1222)), _functions.GetCurrentQuestInternal(allowNewMsq: true).CurrentQuest);
+    }
+
+    [Theory]
     [InlineData(147u, 1223)]
     [InlineData(148u, 1224)]
     [InlineData(999u, 1223)]

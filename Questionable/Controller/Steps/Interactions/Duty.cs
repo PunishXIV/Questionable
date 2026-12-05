@@ -42,7 +42,8 @@ internal static class Duty
             if (step.DutyOptions == null)
                 throw new ArgumentException($"{nameof(step.DutyOptions)} is missing", nameof(step));
 
-            bool variant = quest.Id is QuestId { Value: 4646 or 4733 or 4789 or 5441 };
+            bool variant = territoryData.TryGetCfc(step.DutyOptions.ContentFinderConditionId, out TerritoryData.CfcData? cfc) &&
+                           cfc.ContentType == EContentType.Variant;
             if (!variant && StopsInList(stopPolicy.IsListRun, configuration.Characters.StopAtGroupDuties,
                     territoryData.HasDutySupport(step.DutyOptions.ContentFinderConditionId)))
             {

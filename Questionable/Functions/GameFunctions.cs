@@ -280,6 +280,7 @@ internal sealed unsafe partial class GameFunctions
     internal bool IsMountOrSprintBlocked()
     {
         return HasStatus(565) || // Transfiguration
+               HasStatus(EStatus.Transfiguration) ||
                HasStatus(416) || // Transparent
                HasStatus(404) || // Transporting
                HasStatus(4376) || // Transporting

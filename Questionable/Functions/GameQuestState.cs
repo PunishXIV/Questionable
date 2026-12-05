@@ -1,4 +1,3 @@
-using System.Text;
 using Dalamud.Memory;
 using ECommons.ExcelServices;
 using FFXIVClientStructs.FFXIV.Application.Network.WorkDefinitions;
@@ -6,7 +5,6 @@ using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Character;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
-using FFXIVClientStructs.FFXIV.Client.UI.Arrays;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using Lumina.Excel.Sheets;
 using Achievement = FFXIVClientStructs.FFXIV.Client.Game.UI.Achievement;
@@ -21,7 +19,8 @@ internal sealed unsafe class GameQuestState(
     IClientState clientState,
     IObjectTable objectTable,
     IDataManager dataManager,
-    GameGuiAdapter gameGui) : IQuestGameState
+    GameGuiAdapter gameGui,
+    GameFunctions gameFunctions) : IQuestGameState
 {
     private const int TurnInIcon = 71025;
 
@@ -102,17 +101,18 @@ internal sealed unsafe class GameQuestState(
         }
     }
 
-    public bool IsReadyToTurnIn(string questName)
+    private readonly Dictionary<ushort, uint> _questIcons = [];
+
+    public bool IsReadyToTurnIn(ushort questId)
     {
-        ToDoListStringArray* toDoStrings = ToDoListStringArray.Instance();
-        ToDoListNumberArray* toDoNumbers = ToDoListNumberArray.Instance();
-        for (int i = 0; i < toDoNumbers->QuestTypeIcon.Length; i++)
+        // The game rebuilds this list after every quest change; an icon is 0 until that's done.
+        foreach (ref readonly QuestTodoList.TrackedQuest quest in UIState.Instance()->QuestTodoList.Todo.TrackedQuests.AsSpan())
         {
-            if (questName == Encoding.UTF8.GetString(toDoStrings->QuestTexts[i].AsSpan()))
-                return toDoNumbers->QuestTypeIcon[i] == TurnInIcon;
+            if (quest.IconId != 0)
+                _questIcons[quest.QuestId] = quest.IconId;
         }
 
-        return false;
+        return _questIcons.GetValueOrDefault(questId) == TurnInIcon;
     }
 
     public bool HasCraftMaterials(uint itemId)
@@ -200,6 +200,8 @@ internal sealed unsafe class GameQuestState(
 
     public uint TerritoryType => clientState.TerritoryType;
     public bool HasPlayer => objectTable[0] != null;
+
+    public bool IsCarrying => gameFunctions.IsMountOrSprintBlocked();
 
     public ushort CurrentMountId
     {

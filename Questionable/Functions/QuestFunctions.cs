@@ -120,6 +120,8 @@ internal sealed class QuestFunctions
         return internalQuest;
     }
 
+    private ElementId? _lastDaily;
+
     public QuestReference GetCurrentQuestInternal(bool allowNewMsq, bool skipPriority = false)
     {
         if (!state.HasQuestManager)
@@ -171,7 +173,12 @@ internal sealed class QuestFunctions
                     .DistinctBy(x => x.Quest)];
                 if (sameSocietyQuests.Count > 0)
                 {
-                    if (GetWaitingCraft([(firstTrackedQuest, firstTrackedSequence), .. sameSocietyQuests]) is { } craft)
+                    List<(ElementId Quest, byte Sequence)> dailies = [(firstTrackedQuest, firstTrackedSequence), .. sameSocietyQuests];
+                    int carried = state.IsCarrying ? dailies.FindIndex(x => x.Quest == _lastDaily) : -1;
+                    if (carried >= 0)
+                        return new(dailies[carried].Quest, dailies[carried].Sequence, msqQuest.State);
+
+                    if (GetWaitingCraft(dailies) is { } craft)
                         return new(craft.Quest, craft.Sequence, msqQuest.State);
 
                     if (firstTrackedSequence == 255)
@@ -181,6 +188,7 @@ internal sealed class QuestFunctions
                         if (unfinished.Count > 0)
                         {
                             (ElementId questId, byte sequence) = PreferThisZone(unfinished);
+                            _lastDaily = questId;
                             return new(questId, sequence, msqQuest.State);
                         }
                     }
@@ -204,6 +212,7 @@ internal sealed class QuestFunctions
                         }
 
                         (ElementId questId, byte sequence) = PreferThisZone([.. sameSocietyQuests.Where(x => x.Sequence < 255)]);
+                        _lastDaily = questId;
                         return new(questId, sequence, msqQuest.State);
                     }
                 }
@@ -352,7 +361,8 @@ internal sealed class QuestFunctions
     {
         if (!IsQuestAccepted(quest.Id))
             return false;
-        if (!quest.Root.Interruptible)
+        // The game refuses another daily's items while carrying something (1275).
+        if (!quest.Root.Interruptible || sequence > 0 && state.IsCarrying)
             return true;
         if (!alliedSocietyData.Mounts.TryGetValue(state.CurrentMountId, out AlliedSocietyMount? mount))
             return false;
@@ -427,7 +437,7 @@ internal sealed class QuestFunctions
         return (stage.Steps.FirstOrDefault(x => x.Position != null) ?? stage.Steps.FirstOrDefault())?.TerritoryId;
     }
 
-    private bool IsReadyToCompleteQuest(Quest quest) => state.IsReadyToTurnIn(quest.Info.Name);
+    private bool IsReadyToCompleteQuest(Quest quest) => state.IsReadyToTurnIn(quest.Id.Value);
 
     public bool OnlyTurnInLeft(Quest quest, byte sequence) =>
         quest.Root.Disabled && sequence == 255 && IsQuestAccepted(quest.Id) && IsReadyToCompleteQuest(quest);

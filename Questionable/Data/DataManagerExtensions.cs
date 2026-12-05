@@ -13,6 +13,10 @@ public static class DataManagerExtensions
         return string.IsNullOrEmpty(name) ? itemId.ToString(CultureInfo.InvariantCulture) : name;
     }
 
+    public static int ItemCastSeconds(this IDataManager dataManager, uint itemId) => itemId >= 2_000_000
+        ? dataManager.GetExcelSheet<Lumina.Excel.Sheets.EventItem>().GetRowOrDefault(itemId)?.CastTime ?? 0
+        : dataManager.GetExcelSheet<Lumina.Excel.Sheets.Item>().GetRowOrDefault(itemId)?.CastTimeSeconds ?? 0;
+
     public static ReadOnlySeString? GetSeString<T>(this IDataManager dataManager, uint rowId, Func<T, ReadOnlySeString?> mapper)
     where T : struct, IExcelRow<T>
     {

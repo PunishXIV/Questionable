@@ -1,7 +1,10 @@
 - Bug fix: Questionable moves closer when an aethernet shard, NPC or object is just out of reach, or when a quest skill can't hit its target. -Kage
 - Bug fix: Questionable no longer goes for a quest that's blocked because you accepted the other version of it. -Kage
+- Bug fix: Questionable notices that a quest is ready to hand in, even if your duty list is set to show only a few quests. -Kage
+- Bug fix: Questionable no longer switches to another allied society daily while you're carrying something. -Kage
+- Bug fix: Right after ranking up with the Amalj'aa, Sylphs, Kobolds or Sahagin, Questionable picks the right dailies for that day. -Kage
 - Bug fix: The Achievements window no longer opens or closes by itself. -Kage
 - Chocobo bardings and framer's kits from quests are now used automatically, like other rewards. -Kage
-- Talking to NPCs is slightly faster, and no longer turns your camera. -Kage
+- Talking to NPCs and using quest items is slightly faster, and talking no longer turns your camera. -Kage
 - Bug fix: Quests with an extra earlier requirement are no longer picked up too soon, e.g. "The Wandering Whale" and "Big Body, Big Beauty". "My Feisty Little Chocobo" waits until you have your chocobo, and custom delivery quests until you have the right rank. -Kage
 - Bug fix: When Knightshopper can't buy something because MogVault is missing, Questionable now tells you to install it instead of stopping with an error. -Kage

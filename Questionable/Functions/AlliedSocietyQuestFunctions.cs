@@ -98,11 +98,7 @@ internal sealed class AlliedSocietyQuestFunctions
                 result.AddRange(questIds);
             else
             {
-                List<QuestId> quests = [];
-                foreach ((byte rank, bool newRank) in Pools(currentRank, rankedUp))
-                    quests.AddRange(CalculateAvailableQuests(npcData.AllQuests, seed,
-                        npcData.AllQuests.All(x => rank > (byte)x.AlliedSocietyRank), rank, newRank));
-                quests = [.. quests.Distinct()];
+                List<QuestId> quests = OfferedQuests(npcData.AllQuests, seed, outranksAll, currentRank, rankedUp);
                 _logger.LogInformation("Available for {Tribe} (Seed: {Seed}, Issuer: {IssuerId}, RankedUp: {RankedUp}): {Quests}", alliedSociety, seed, npcData.IssuerDataId, rankedUp, string.Join(", ", quests));
 
                 _dailyQuests[key] = quests;
@@ -124,6 +120,12 @@ internal sealed class AlliedSocietyQuestFunctions
     // On a rank-up day the giver offers the old rank's set too.
     internal static List<(byte Rank, bool NewRank)> Pools(byte currentRank, bool rankedUp) =>
         rankedUp && currentRank > 1 ? [((byte)(currentRank - 1), false), (currentRank, true)] : [(currentRank, false)];
+
+    internal static List<QuestId> OfferedQuests(List<QuestInfo> allQuests, byte seed, bool outranksAll, byte currentRank,
+        bool rankedUp) =>
+        [.. Pools(currentRank, rankedUp)
+            .SelectMany(x => CalculateAvailableQuests(allQuests, seed, outranksAll, x.Rank, x.NewRank))
+            .Distinct()];
 
     private static List<QuestId> CalculateAvailableQuests(List<QuestInfo> allQuests, byte seed, bool outranksAll,
         byte currentRank, bool rankedUp)

@@ -43,8 +43,8 @@ internal sealed class FakeQuestGameState : IQuestGameState
     public IReadOnlyList<(ushort Id, ushort Phase)> ActiveFestivals { get; set; } = [];
     public IReadOnlyList<ushort> TrackedQuestIds { get; set; } = [];
     public IReadOnlyList<(ushort QuestId, byte Sequence, bool IsHidden)> NormalQuests { get; set; } = [];
-    public HashSet<string> ReadyToTurnIn { get; } = [];
-    public bool IsReadyToTurnIn(string questName) => ReadyToTurnIn.Contains(questName);
+    public HashSet<ushort> ReadyToTurnIn { get; } = [];
+    public bool IsReadyToTurnIn(ushort questId) => ReadyToTurnIn.Contains(questId);
     public HashSet<uint> CraftMaterials { get; } = [];
     public bool HasCraftMaterials(uint itemId) => CraftMaterials.Contains(itemId);
 
@@ -81,6 +81,7 @@ internal sealed class FakeQuestGameState : IQuestGameState
     public uint TerritoryType { get; set; }
     public bool HasPlayer { get; set; } = true;
     public ushort CurrentMountId { get; set; }
+    public bool IsCarrying { get; set; }
 
     public ScenarioGuide Guide { get; set; } = new(EScenarioGuideState.Ready);
     public ScenarioGuide ReadScenarioGuide() => Guide;

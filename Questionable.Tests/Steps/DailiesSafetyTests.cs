@@ -111,6 +111,16 @@ public sealed class DailiesSafetyTests
     }
 
     [Fact]
+    public void Carrying_KeepsStartedDaily()
+    {
+        Quest quest = Load(1275, EAlliedSociety.Sylphs);
+        _state.Accepted.Add(1275);
+        Assert.False(_functions.KeepDaily(quest, 2));
+        _state.IsCarrying = true;
+        Assert.True(_functions.KeepDaily(quest, 2));
+    }
+
+    [Fact]
     public void SylphMount_HoldsAfterIssuer()
     {
         Quest quest = Load(1271, EAlliedSociety.Sylphs);
@@ -155,7 +165,7 @@ public sealed class DailiesSafetyTests
         Assert.False(_functions.OnlyTurnInLeft(quest, 255));
         _state.Accepted.Add(1336);
         Assert.False(_functions.OnlyTurnInLeft(quest, 255));
-        _state.ReadyToTurnIn.Add(quest.Info.Name);
+        _state.ReadyToTurnIn.Add(quest.Id.Value);
         Assert.True(_functions.OnlyTurnInLeft(quest, 255));
         Assert.False(_functions.OnlyTurnInLeft(quest, 0));
     }
