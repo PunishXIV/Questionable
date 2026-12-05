@@ -1370,6 +1370,16 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/DutyConfigComponent.cs -->
+    <Key>Open treasure coffers outside the main story</Key>
+    <Value lang="en">Open treasure coffers outside the main story</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/DutyConfigComponent.cs -->
+    <Key>When off, AutoDuty skips treasure coffers in duties for side quests, job quests and relic steps. Main story duties always open them.</Key>
+    <Value lang="en">When off, AutoDuty skips treasure coffers in duties for side quests, job quests and relic steps. Main story duties always open them.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/DutyConfigComponent.cs -->
     <Key>Run content unsynced where safe</Key>
     <Value lang="en">Run content unsynced where safe</Value>
     <Value lang="ja-jp">安全な場合はシンク解除でコンテンツを実行</Value>

@@ -1,3 +1,1 @@
-- Bug fix: Questionable gets closer to an aethernet shard, aetheryte or aether current when the game says it's too far away, e.g. the Bokairo Inn shard in Kugane. -Kage
-- Bug fix: Amalj'aa dailies on the Amalj'aa mount no longer keep jumping in place, trying to fly. -Kage
-- Bug fix: Quests that need an item used on a knocked-down enemy, like the Amalj'aa daily "Losing One's Tempered", use it on the right enemy. -Kage
+- Feature: New setting to skip treasure coffers in duties outside the main story (Settings > Dungeons & trials), for example while working on relics. -Kage

@@ -478,6 +478,7 @@ internal sealed class Configuration : IPluginConfiguration
         public int UnsyncLevelGap { get; set; } = 15;
         public bool SetAsideManualDuties { get; set; } = true;
         public bool CatchUpForStory { get; set; }
+        public bool LootOutsideMainScenario { get; set; } = true;
         public HashSet<uint> WhitelistedDutyCfcIds { get; set; } = [];
         public HashSet<uint> BlacklistedDutyCfcIds { get; set; } = [];
         public Dictionary<string, bool> ExpansionHeaderStates { get; set; } = [];

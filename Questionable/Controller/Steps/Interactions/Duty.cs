@@ -90,7 +90,7 @@ internal static class Duty
             }
 
             yield return new StartAutoDutyTask(step.DutyOptions.ContentFinderConditionId, dutyMode, allowUnsync,
-                step.DutyOptions.Enabled);
+                step.DutyOptions.Enabled, quest.Info.IsMainScenarioQuest || configuration.Duties.LootOutsideMainScenario);
 
             if (!QuestWorkUtils.HasCompletionFlags(step.CompletionQuestVariablesFlags))
                 yield return new WaitAtEnd.StepOrSequence();
@@ -115,7 +115,8 @@ internal static class Duty
         uint CfcId,
         Mode Mode,
         bool AllowUnsync = true,
-        bool PathEnabled = true)
+        bool PathEnabled = true,
+        bool Loot = true)
         : ITask
     {
         public override string ToString() => $"AutoDuty({CfcId}, {Mode})";
@@ -207,7 +208,7 @@ internal static class Duty
             Guid? previousId = autoDuty.Operation.Id;
             try
             {
-                autoDuty.StartDuty(Task.CfcId, dutyMode, Task.PathEnabled);
+                autoDuty.StartDuty(Task.CfcId, dutyMode, Task.PathEnabled, Task.Loot);
             }
             finally
             {

@@ -134,7 +134,7 @@ internal sealed class AutoDutyProvider : PluginOperationProvider, IDisposable
     private TerritoryData.CfcData? FindContent(uint cfcId) =>
         _territoryData.TryGetCfc(cfcId, out var data) ? data : null;
 
-    public void StartDuty(uint cfcId, Duty.Mode dutyMode, bool pathEnabled = true)
+    public void StartDuty(uint cfcId, Duty.Mode dutyMode, bool pathEnabled = true, bool loot = true)
     {
         if (HasOperation)
             throw new TaskException(BlockReason!);
@@ -170,7 +170,7 @@ internal sealed class AutoDutyProvider : PluginOperationProvider, IDisposable
             ApplySetting("Meta.Unsynced", (dutyMode == Duty.Mode.Regular).ToString());
             ApplySetting("Meta.DutyModeEnum", dutyMode.ToString());
             ApplySetting("DutyConfig.AutoExitDuty", "True");
-            ApplySetting("DutyConfig.LootTreasure", "True");
+            ApplySetting("DutyConfig.LootTreasure", loot.ToString());
             ApplySetting("DutyConfig.LootBossTreasureOnly", "False");
             if (_ipc.GetStopped() != true)
             {
