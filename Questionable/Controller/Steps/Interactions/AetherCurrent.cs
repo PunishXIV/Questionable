@@ -38,7 +38,9 @@ internal static class AetherCurrent
     internal sealed class AttuneExecutor
     (
         GameFunctions gameFunctions,
-        ILogger<AttuneExecutor> logger) : AttuneExecutorBase<Attune>(gameFunctions)
+        MovementController movementController,
+        TaskToastClassifier toastClassifier,
+        ILogger<AttuneExecutor> logger) : AttuneExecutorBase<Attune>(gameFunctions, movementController, toastClassifier)
     {
         protected override bool Start()
         {

@@ -63,6 +63,18 @@
           ]
         },
         {
+          "InteractionType": "Fish",
+          "ItemsToGather": [
+            {
+              "ItemId": 22677,
+              "ItemCount": 1
+            }
+          ],
+          "RequiredQuestAcceptedJob": [
+            "Fisher"
+          ]
+        },
+        {
           "DataId": 1025777,
           "Position": [-596.9177, 64.000984, -285.0843],
           "InteractionType": "Interact"

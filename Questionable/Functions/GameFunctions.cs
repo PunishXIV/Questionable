@@ -56,6 +56,9 @@ internal sealed unsafe partial class GameFunctions
                playerState->IsAetherCurrentZoneComplete(aetherCurrentCompFlgSet);
     }
 
+    public bool CanFly(ushort? mountId) =>
+        mountId is { } id && dataManager.GetExcelSheet<Mount>().GetRowOrDefault(id)?.IsFlying > 0;
+
     public static ushort? GetMountId()
     {
         BattleChara* battleChara = (BattleChara*)(Svc.Objects[0]?.Address ?? 0);

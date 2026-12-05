@@ -45,6 +45,19 @@
           ]
         },
         {
+          "TerritoryId": 1073,
+          "InteractionType": "Fish",
+          "RequiredQuestAcceptedJob": [
+            "Fisher"
+          ],
+          "ItemsToGather": [
+            {
+              "ItemId": 38346,
+              "ItemCount": 1
+            }
+          ]
+        },
+        {
           "DataId": 1044077,
           "Position": [474.9674, 437.00165, 338.094],
           "InteractionType": "Interact"

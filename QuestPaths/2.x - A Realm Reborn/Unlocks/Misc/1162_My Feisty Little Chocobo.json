@@ -45,6 +45,12 @@
       "TerritoryId": 148,
       "Steps": [
         {
+          "InteractionType": "PurchaseItem",
+          "ItemId": 4868,
+          "ItemCount": 1,
+          "ItemQuality": "NQ"
+        },
+        {
           "InteractionType": "UseItem",
           "ItemId": 4868
         },

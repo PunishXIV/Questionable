@@ -26,7 +26,9 @@ internal static class AetheryteFreeOrFavored
     (
         AetheryteFunctions aetheryteFunctions,
         GameFunctions gameFunctions,
-        ILogger<RegisterExecutor> logger) : AttuneExecutorBase<Register>(gameFunctions)
+        MovementController movementController,
+        TaskToastClassifier toastClassifier,
+        ILogger<RegisterExecutor> logger) : AttuneExecutorBase<Register>(gameFunctions, movementController, toastClassifier)
     {
         protected override bool Start()
         {

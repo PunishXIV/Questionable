@@ -229,8 +229,9 @@ internal static class Travel
             }
 
             MappingTheRealmIpc.MovementOptions? options = null;
+            // MappingTheRealm plans flights on the Amalj'aa mount, which can't fly (1226).
             if (questMount)
-                options = QuestMountOptions;
+                options = MappingTheRealmIpc.WithoutFlight(QuestMountOptions, !gameFunctions.CanFly(GameFunctions.GetMountId()));
             else if (WalksCarrying(here, gameFunctions.IsMountOrSprintBlocked()))
                 options = CarryOptions;
             // Follow steps fail when you outrun the NPC.

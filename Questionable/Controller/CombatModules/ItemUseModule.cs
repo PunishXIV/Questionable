@@ -120,6 +120,8 @@ internal sealed class ItemUseModule(IServiceProvider serviceProvider, ICondition
                 if (ShouldUseItem(nextTarget))
                 {
                     StopRotation();
+                    // The item goes to the current target, which a paused rotation can change (1228).
+                    Svc.Targets.Target = nextTarget;
                     unsafe
                     {
                         logger.LogInformation("Using item {ItemId}", _combatData.CombatItemUse.ItemId);

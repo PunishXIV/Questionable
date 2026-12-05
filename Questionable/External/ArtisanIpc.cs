@@ -90,6 +90,8 @@ internal sealed class ArtisanIpc : Ipc, IDisposable
         }
     }
 
+    private bool _stockFailureLogged;
+
     public int RetainerItemCount(uint itemId)
     {
         try
@@ -98,7 +100,9 @@ internal sealed class ArtisanIpc : Ipc, IDisposable
         }
         catch (Exception e)
         {
-            _logger.LogDebug(e, "Unable to read Artisan's retainer stock");
+            if (!_stockFailureLogged)
+                _logger.LogDebug(e, "Unable to read Artisan's retainer stock");
+            _stockFailureLogged = true;
             return 0;
         }
     }

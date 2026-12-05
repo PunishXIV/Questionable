@@ -1,9 +1,14 @@
+using Dalamud.Game.Text.SeStringHandling;
+
 namespace Questionable.Controller.Steps.Interactions;
 
-internal abstract class AttuneExecutorBase<T>(GameFunctions gameFunctions) : TaskExecutor<T>
+internal abstract class AttuneExecutorBase<T>(GameFunctions gameFunctions, MovementController movementController,
+    TaskToastClassifier toastClassifier) : TaskExecutor<T>, IToastAware
     where T : class, ITask
 {
     private readonly InteractRetry _retry = new(DateTime.Now);
+    private DateTime? _interactedAt;
+    private bool _movedCloser;
 
     protected GameFunctions GameFunctions { get; } = gameFunctions;
 
@@ -11,9 +16,15 @@ internal abstract class AttuneExecutorBase<T>(GameFunctions gameFunctions) : Tas
 
     protected abstract bool Interact();
 
+    private bool TryInteract()
+    {
+        _interactedAt = DateTime.Now;
+        return Interact();
+    }
+
     protected bool BeginInteract()
     {
-        ProgressContext = InteractionProgressContext.FromActionUseOrDefault(Interact);
+        ProgressContext = InteractionProgressContext.FromActionUseOrDefault(TryInteract);
         return true;
     }
 
@@ -22,9 +33,24 @@ internal abstract class AttuneExecutorBase<T>(GameFunctions gameFunctions) : Tas
         if (IsDone())
             return ETaskResult.TaskComplete;
 
+        if (movementController.IsPathRunning)
+            return ETaskResult.StillRunning;
+
         if (_retry.Due(DateTime.Now, GameFunctions.IsOccupied()))
-            Interact();
+            TryInteract();
         return ETaskResult.StillRunning;
+    }
+
+    // The game's range check ignores height; a route can end below the target (2473).
+    public bool OnErrorToast(SeString message)
+    {
+        if (_movedCloser || !Steps.Interactions.Interact.Executor.IsRefusal(true, _interactedAt, DateTime.Now) ||
+            !toastClassifier.IsTooFarAway(message.TextValue) || Svc.Targets.Target is not { } target)
+            return false;
+
+        _movedCloser = true;
+        movementController.NavigateTo(EMovementType.Quest, target.BaseId, target.Position, new() { StopDistance = 2f });
+        return false;
     }
 
     public override bool ShouldInterruptOnDamage() => true;
