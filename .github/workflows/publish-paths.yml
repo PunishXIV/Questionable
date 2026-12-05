@@ -185,7 +185,7 @@ jobs:
         env:
           APPRISE_URL: "${{ secrets.APPRISE_URL }}&overflow=upstream&url=https://github.com/PunishXIV/Questionable/releases/tag/paths-${{ steps.channel.outputs.channel }}"
           TITLE: "Questionable Paths v${{ steps.meta.outputs.data_version }}${{ steps.channel.outputs.channel == 'testing' && ' (testing)' || '' }}"
-          INTRO: New path data bundle has been released. This will be automatically downloaded by the plugin, or you can click "Check for path updates now" in Settings>Advanced.
+          INTRO: New path data bundle has been released. This will be automatically downloaded by the plugin, or you can click "Check for path updates now" in Settings > Basics > Updates.
           NOTES: ${{ steps.notes.outputs.grouped }}
           FILES: ${{ steps.changes.outputs.files }}
         run: |
