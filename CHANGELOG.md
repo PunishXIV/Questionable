@@ -1,1 +1,15 @@
 - Feature: New setting to skip treasure coffers in duties outside the main story (Settings > Dungeons & trials), for example while working on relics. -Kage
+- Bug fix: With "Prevent quest completion" on, Questionable no longer stops with "Still stuck" while waiting for you to hand in the quest. -Kage
+- Bug fix: Ananta dailies like "Ants in the Pants" no longer lose the quest mount when attacked on the way and get stuck. -Kage
+- Bug fix: "Nothing to Sneeze At" no longer teleports you to the Hawthorne Hut halfway through. -Kage
+- Bug fix: Story quests no longer get stuck trying to pick up a role quest you can't take yet, like "The Light of Inspiration" for tanks. -Kage
+- Bug fix: With a full inventory, Questionable now stops and tells you to make room instead of retrying the hand-in. -Kage
+- Bug fix: Allied society dailies that gather or fish before the hand-in, like most Qitari, Mamool Ja and Yok Huy dailies, are done together again instead of being handed in one at a time. -Kage
+- Bug fix: Switching job by equipping its weapon or soul crystal no longer fails right after a fight or a conversation; Questionable waits until the game allows it. -Kage
+- Bug fix: When the Armoury Chest is too full to switch class, Questionable now says so instead of a vague equip error. -Kage
+- Bug fix: "Do Dailies" no longer accepts more dailies than needed to reach a society's reputation cap before its rank-up quest. -Kage
+- Bug fix: Quest items you use on yourself, like the milky vitriol in "Ain't Got Time to Breed", no longer fail when an enemy is still targeted. -Kage
+- Bug fix: Battle society dailies now switch to your preferred combat job when "Allied society combat job" is left on "Same as preferred combat job". -Kage
+- Bug fix: Fishing for a normal quest delivery no longer counts collectable fish, so the hand-in doesn't fail with the wrong kind, e.g. "The Icepick Challenge". -Kage
+- Bug fix: Quest skills the game swaps for the start of a combo, like Souleater in a Dark Knight quest, are used as the quest asks. -Kage
+- Bug fix: When a quest skill has to be used from closer by, Questionable now gets off the mount after moving, instead of trying the skill in the air, e.g. Heavy Shot in "Violators Will Be Shot". -Kage

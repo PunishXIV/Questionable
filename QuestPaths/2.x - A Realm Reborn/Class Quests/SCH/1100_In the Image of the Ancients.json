@@ -90,6 +90,23 @@
           "InteractionType": "UpdateGearset"
         },
         {
+          "Comment": "The hand-in checks these are worn; recommended gear picks better pieces",
+          "InteractionType": "EquipItem",
+          "ItemId": 3466
+        },
+        {
+          "InteractionType": "EquipItem",
+          "ItemId": 2905
+        },
+        {
+          "InteractionType": "EquipItem",
+          "ItemId": 3689
+        },
+        {
+          "InteractionType": "EquipItem",
+          "ItemId": 3897
+        },
+        {
           "DataId": 1006757,
           "Position": [-4.4709473, 44.999886, -250.56848],
           "InteractionType": "CompleteQuest",

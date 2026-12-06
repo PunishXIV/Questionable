@@ -23,6 +23,18 @@ public sealed class TaskToastClassifierTests
     }
 
     [Theory]
+    [InlineData("Event canceled. You are unable to carry any more items.", true)]
+    [InlineData("Event canceled.", false)]
+    public void FullBags_OnlyItsOwnText(string text, bool expected)
+    {
+        var classifier = new TaskToastClassifier("Event canceled.", new Regex("^Action canceled\\.$"), null,
+            bagsFullText: "Event canceled. You are unable to carry any more items.");
+
+        Assert.Equal(expected, classifier.IsBagsFull(text));
+        Assert.False(classifier.IsBlockedOrCancelled("Event canceled. You are unable to carry any more items."));
+    }
+
+    [Theory]
     [InlineData("Action canceled. You are under attack.", true)]
     [InlineData(" Action canceled. You are under attack. ", false)]
     [InlineData("Event canceled.", false)]

@@ -143,7 +143,7 @@ internal static class SkipCondition
                 return true;
             }
 
-            if (CheckPickUpTurnIn(step))
+            if (CheckPickUpTurnIn(elementId, step))
                 return true;
 
             if (CheckTaxiStand(step))
@@ -540,13 +540,20 @@ internal static class SkipCondition
             return false;
         }
 
-        private bool CheckPickUpTurnIn(QuestStep step)
+        private bool CheckPickUpTurnIn(ElementId elementId, QuestStep step)
         {
             if (step.PickUpQuestId != null)
             {
                 if (questFunctions.IsQuestAcceptedOrComplete(step.PickUpQuestId))
                 {
                     logger.LogInformation("Skipping step, as we have already picked up the relevant quest");
+                    return true;
+                }
+
+                // Its giver can't be targeted until then (3246 in 3650).
+                if (!questFunctions.ArePreviousQuestsMet(step.PickUpQuestId, elementId))
+                {
+                    logger.LogInformation("Skipping step, {QuestId} needs earlier quests first", step.PickUpQuestId);
                     return true;
                 }
 

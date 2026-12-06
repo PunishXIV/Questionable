@@ -195,5 +195,6 @@ internal static class Fish
     internal static int CountEligibleItems(GatheredItem item, Func<uint, bool, short, int> count) =>
         item.Collectability > 0
             ? count(checked(item.ItemId + 500000), false, checked((short)item.Collectability))
-            : count(item.ItemId, false, 0) + count(item.ItemId, true, 0) + count(checked(item.ItemId + 500000), false, 0);
+            // A normal delivery won't take collectables (2086).
+            : count(item.ItemId, false, 0) + count(item.ItemId, true, 0);
 }

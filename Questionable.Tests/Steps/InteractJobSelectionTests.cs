@@ -103,6 +103,13 @@ public sealed class InteractJobSelectionTests
         Assert.Equal(Job.PLD, Interact.LowestCombatJob([Job.WAR, Job.CRP, Job.PLD, Job.DRG],
             x => x switch { Job.WAR => 100, Job.CRP => 10, Job.PLD => 72, _ => 90 }));
 
+    [Theory]
+    [InlineData(false, Job.ADV, Job.MCH)]
+    [InlineData(false, Job.WAR, Job.WAR)]
+    [InlineData(true, Job.WAR, Job.GLA)]
+    public void SocietyDefault_UsesPreferredCombatJob(bool lowest, Job setting, Job expected) =>
+        Assert.Equal(expected, Interact.SocietyJob(lowest, setting, () => Job.GLA, () => Job.MCH));
+
     private static Job SelectJob(Job[] eligibleJobs, Configuration configuration,
         EAlliedSociety alliedSociety) => Interact.SelectQuestJob(eligibleJobs, configuration, alliedSociety,
         eligibleJobs[0] is Job.CRP or Job.BSM or Job.ARM,

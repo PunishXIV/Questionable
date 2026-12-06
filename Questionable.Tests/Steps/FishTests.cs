@@ -18,6 +18,15 @@ public sealed class FishTests
     };
 
     [Fact]
+    public void NormalDelivery_SkipsCollectables()
+    {
+        var item = new GatheredItem { ItemId = 12713, ItemCount = 3 };
+        int Count(uint id, bool hq, short _) => id == 12713 + 500000 ? 3 : hq ? 1 : 0;
+
+        Assert.Equal(1, Fish.CountEligibleItems(item, Count));
+    }
+
+    [Fact]
     public void BaitAndWalk_LeadToFish()
     {
         QuestStep buy = Buy(), walk = Walk();

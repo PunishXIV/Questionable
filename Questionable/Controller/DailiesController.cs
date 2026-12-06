@@ -80,7 +80,7 @@ internal sealed class DailiesController(
             return null;
         List<DailiesPlan.Entry> entries = Entries(_societies, current, _societyReasons);
         DailiesPlan.Entry? next = _plan.Choose(entries, (int)questFunctions.SocietyAllowances,
-            gameState.TerritoryType, objectTable.LocalPlayer?.Position, current?.Quest.Id);
+            gameState.TerritoryType, objectTable.LocalPlayer?.Position, current?.Quest.Id, RepRoom(_societies));
         if (next == null && _plan.StopReason is { } reason)
             chatGui.Print(reason, CommandHandler.MessageTag, CommandHandler.TagColor);
         return next != null && questRegistry.TryGetQuest(next.Id, out Quest? chosen) ? chosen : null;
@@ -155,6 +155,9 @@ internal sealed class DailiesController(
                     questFunctions.HasCraftMaterials(itemId)) == true;
                 bool hasJob = questFunctions.HasClassJobAtQuestLevel(id);
                 bool turnInReady = accepted && quest != null && questFunctions.OnlyTurnInLeft(quest, sequence);
+                // Some dailies gather or fish in their last stage (Qitari 3827).
+                bool workLeft = accepted && sequence == 255 && !gameState.IsReadyToTurnIn(id.Value) &&
+                                stage?.Steps.Any(x => x.InteractionType != EInteractionType.CompleteQuest) == true;
                 string? blocked = unavailable ?? (turnInReady ? null : GetBlockReason(quest, info, accepted, hasJob,
                     quest != null && questFunctions.NeedsPlayer(quest)));
                 bool manualBattle = !info.IsRepeatable && quest != null && quest.AllSteps().Any(x =>
@@ -174,7 +177,7 @@ internal sealed class DailiesController(
                 entries.Add(new(id, society, info.IsRepeatable, accepted, ready && hasJob, info.AlliedSocietyRank,
                     sequence, target?.TerritoryId ?? 0, target?.Position, craftReady, blocked,
                     current?.Quest.Id == id && accepted && quest != null && questFunctions.KeepDaily(quest, sequence),
-                    info.IsRepeatable && info.AlliedSocietyRank == newRank));
+                    info.IsRepeatable && info.AlliedSocietyRank == newRank, workLeft));
             }
 
             if (locked && entries.Count == added && lockedReason != null)
@@ -191,8 +194,32 @@ internal sealed class DailiesController(
 
         List<EAlliedSociety> distinct = [.. societies.Distinct()];
         return new DailiesPlan(distinct, configuration.Dailies.ArrLimits)
-            .Preview(Entries(distinct, null, societyReasons), (int)questFunctions.SocietyAllowances);
+            .Preview(Entries(distinct, null, societyReasons), (int)questFunctions.SocietyAllowances, RepRoom(distinct));
     }
+
+    // Past the rank's reputation cap a daily gives nothing until the rank-up quest is done.
+    private Dictionary<EAlliedSociety, int> RepRoom(IEnumerable<EAlliedSociety> societies)
+    {
+        Dictionary<EAlliedSociety, int> room = [];
+        foreach (EAlliedSociety society in societies.Distinct())
+        {
+            List<QuestInfo> quests = questData.GetAllByAlliedSociety(society);
+            if (quests.Where(x => !x.IsRepeatable).All(x => questFunctions.IsQuestComplete(x.QuestId)))
+                continue;
+
+            (_, ushort current, ushort needed) = questFunctions.GetRankAndReputation(society);
+            List<QuestInfo> dailies = [.. quests.Where(x => x.IsRepeatable)];
+            int pending = dailies.Where(x => questFunctions.IsQuestAccepted(x.QuestId)).Sum(x => x.SocietyRepValue);
+            int perDaily = dailies.Where(x => questFunctions.IsReadyToAcceptQuest(x.QuestId, ignoreLevel: true))
+                .Select(x => (int)x.SocietyRepValue).DefaultIfEmpty(0).Max();
+            room[society] = DailiesNeeded(needed, current, pending, perDaily);
+        }
+
+        return room;
+    }
+
+    internal static int DailiesNeeded(int needed, int current, int pending, int perDaily) =>
+        needed == 0 || perDaily == 0 ? int.MaxValue : Math.Max(0, needed - current - pending + perDaily - 1) / perDaily;
 
     public string LastResult { get; private set; } = "";
 

@@ -1,7 +1,9 @@
 using System.Numerics;
+using NSubstitute;
 using Questionable.Controller.Steps;
 using Questionable.Controller.Steps.Movement;
 using Questionable.Domain;
+using Questionable.Model.Common;
 using Questionable.Tests.TestData;
 using Questionable.Model.Questing;
 using Xunit;
@@ -22,6 +24,18 @@ public sealed class TravelTests
         Assert.Same(issuer, QuestCleanUp.Issuer(quest, lights, [1052562]));
         Assert.Null(QuestCleanUp.Issuer(quest, quest.FindSequence(1)!, [1052562]));
         Assert.Null(QuestCleanUp.Issuer(quest, lights, [1016087]));
+    }
+
+    [Fact]
+    public void OtherQuestOnMount_NoIssuerNeeded()
+    {
+        QuestSequence sneeze = QuestTestData.Seq(2, new QuestStep(EInteractionType.Action, 2011718, null, 961));
+        Quest quest = QuestTestData.CreateQuest(new QuestId(4279),
+            QuestTestData.Seq(1, new QuestStep(EInteractionType.Interact, 1041521, null, 961)), sneeze);
+
+        Assert.False(QuestCleanUp.MissedIssuer(quest, sneeze, [1008334, 1008332]));
+        quest.Info.AlliedSociety.Returns(EAlliedSociety.Sylphs);
+        Assert.True(QuestCleanUp.MissedIssuer(quest, sneeze, [1008334, 1008332]));
     }
 
     [Theory]
@@ -110,11 +124,12 @@ public sealed class TravelTests
         Assert.Equal(expected, Travel.Executor.BeforeRoute(started, vnav));
 
     [Theory]
-    [InlineData(true, true, true)]
-    [InlineData(true, false, false)]
-    [InlineData(false, true, false)]
-    public void FailedInFight_RetriesAfterFight(bool faulted, bool inCombat, bool expected) =>
-        Assert.Equal(expected, Travel.Executor.FightBrokeRoute(faulted, inCombat));
+    [InlineData(true, true, false, true)]
+    [InlineData(true, false, false, false)]
+    [InlineData(false, true, false, false)]
+    [InlineData(true, true, true, false)]
+    public void FailedInFight_RetriesAfterFight(bool faulted, bool inCombat, bool questMount, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.FightBrokeRoute(faulted, inCombat, questMount));
 
     [Theory]
     [InlineData(EInteractionType.Action, null, 3f)]

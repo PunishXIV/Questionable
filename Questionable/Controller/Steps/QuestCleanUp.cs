@@ -11,6 +11,10 @@ internal static class QuestCleanUp
             ((x.Step.Action is { } action && action.RequiresMount()) ||
              (x.Step.InteractionType == EInteractionType.Combat && x.Step.KillEnemyDataIds.Contains(8593))));
 
+    // Other quests can put you on the same mount (4279).
+    internal static bool MissedIssuer(Quest quest, QuestSequence sequence, IEnumerable<uint> issuers) =>
+        quest.Info.AlliedSociety != EAlliedSociety.None && Issuer(quest, sequence, issuers) == null;
+
     internal static QuestStep? Issuer(Quest quest, QuestSequence sequence, IEnumerable<uint> issuers) =>
         quest.AllSequences()
             .Where(x => x.Sequence > 0 && x.Sequence < sequence.Sequence)
@@ -67,13 +71,7 @@ internal static class QuestCleanUp
                     return new MountStep.UnmountTask();
                 }
 
-                List<QuestStep> previousSteps =
-                    quest.AllSequences()
-                        .Where(x => x.Sequence > 0 // quest accept doesn't ever put us into a mount
-                                    && x.Sequence < sequence.Sequence)
-                        .SelectMany(x => x.Steps)
-                        .ToList();
-                if (!previousSteps.Any(x => x.DataId != null && mountConfiguration.IssuerDataIds.Contains(x.DataId.Value)))
+                if (MissedIssuer(quest, sequence, mountConfiguration.IssuerDataIds))
                 {
                     logger.LogInformation("Haven't talked to mount NPC for this allied society quest; {Aetheryte}", mountConfiguration.ClosestAetheryte);
                     return teleportTask;

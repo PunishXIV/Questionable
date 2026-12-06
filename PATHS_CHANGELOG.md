@@ -1,2 +1,2 @@
-- Bug fix: "My Feisty Little Chocobo" buys a Gysahl Green when you no longer have one, so the quest can be restarted. -Kage
-- Feature: 100 Namazu, Qitari, Omicron and Mamool Ja dailies can now be done as a Fisher. -Kage
+- Bug fix: "Familiar Faces" now attunes to Ok' Zundu before the hand-in, so you can't get stranded on the wrong side of the Sea of Clouds before "Devourer of Worlds". -Kage
+- Bug fix: "In the Image of the Ancients" (Scholar) now puts on the Scholar's gear the hand-in asks for, also when you're over-levelled. -Kage

@@ -189,13 +189,18 @@ internal sealed unsafe partial class GameFunctions
 
     public bool UseAction(EAction action) => UseAction(action, out _);
 
+    // The game can swap a combo skill for the combo's first step (Souleater to Hard Slash, 2918).
+    internal static uint PickActionId(uint own, uint adjusted, Func<uint, bool> usable) =>
+        adjusted != own && usable(own) ? own : adjusted;
+
     public bool UseAction(EAction action, out InterruptHandler.ActionRequest? request)
     {
         request = null;
         uint actionId = (uint)action & 0xFFFF;
         ActionType actionType = ((uint)action & 0x10000) == 0x10000 ? ActionType.GeneralAction : ActionType.Action;
         if (actionType == ActionType.Action)
-            actionId = ActionManager.Instance()->GetAdjustedActionId(actionId);
+            actionId = PickActionId(actionId, ActionManager.Instance()->GetAdjustedActionId(actionId),
+                id => ActionManager.Instance()->GetActionStatus(ActionType.Action, id) == 0);
 
         if (ActionManager.Instance()->GetActionStatus(actionType, actionId) == 0)
         {
@@ -226,7 +231,8 @@ internal sealed unsafe partial class GameFunctions
             return false;
         }
 
-        actionId = ActionManager.Instance()->GetAdjustedActionId(actionId);
+        actionId = PickActionId(actionId, ActionManager.Instance()->GetAdjustedActionId(actionId),
+            id => ActionManager.CanUseActionOnTarget(id, (GameObject*)gameObject.Address));
         if (checkCanUse && !ActionManager.CanUseActionOnTarget(actionId, (GameObject*)gameObject.Address))
         {
             logger.LogWarning("Can not use action {Action} (adjusted: {AdjustedActionId}) on target {Target}", action,

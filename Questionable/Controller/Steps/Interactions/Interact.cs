@@ -52,6 +52,10 @@ internal static class Interact
         return back != Job.ADV && back != current && acceptableJobs.Contains(back) ? back : null;
     }
 
+    // The setting's default reads "Same as preferred combat job".
+    internal static Job SocietyJob(bool lowest, Job setting, Func<Job> lowestJob, Func<Job> combatJob) =>
+        lowest ? lowestJob() : setting == Job.ADV ? combatJob() : setting;
+
     // A crafter or gatherer can accept, but the quest's fights then fail.
     internal static bool NeedsCombatJob(Job current, IReadOnlyList<Job> questJobs, EAlliedSociety society) =>
         society == EAlliedSociety.None && current is >= Job.CRP and <= Job.FSH &&
@@ -192,6 +196,7 @@ internal static class Interact
         private DateTime _continueAt = DateTime.MinValue;
         private DateTime? _triggeredAt;
         private bool _tooFar;
+        private bool _bagsFull;
         private EInteractionState _interactionState = EInteractionState.None;
         private bool _needsUnmount;
         private int _unmountTries;
@@ -208,6 +213,9 @@ internal static class Interact
 
         public override ETaskResult Update()
         {
+            if (_bagsFull)
+                throw new NeedsPlayerException(_L("Your inventory is full, so the game cancelled the quest event. Make room, then start Questionable again."));
+
             // MappingTheRealm can stop at the edge of the game's range.
             if (_tooFar)
                 return Task.MovedCloser
@@ -412,9 +420,11 @@ internal static class Interact
 
                 Job playerJob = (Job)player.ClassJob.Value.RowId;
                 bool lowest = configuration.General.SocietyLowestJob;
+                Func<Job> combatJob = () => classJobUtils.LookupConfiguredJob(EExtendedClassJob.ConfiguredCombatJob);
                 Job? societySwitch = SocietyJobSwitch(acceptableJobs, playerJob, Task.Quest.Info.AlliedSociety,
-                    lowest ? LowestCombatJob(acceptableJobs, gameState.GetClassJobLevel) : configuration.General.SocietyCombatJob,
-                    lowest, () => classJobUtils.LookupConfiguredJob(EExtendedClassJob.ConfiguredCombatJob));
+                    SocietyJob(lowest, configuration.General.SocietyCombatJob,
+                        () => LowestCombatJob(acceptableJobs, gameState.GetClassJobLevel), combatJob),
+                    lowest, combatJob);
                 bool needsCombat = jobGearSets.Count > 0 &&
                     NeedsCombatJob(playerJob, acceptableJobs, Task.Quest.Info.AlliedSociety);
                 if (!acceptableJobs.Contains(playerJob) || societySwitch != null || needsCombat)
@@ -492,6 +502,7 @@ internal static class Interact
         // Out of range the call still reports success.
         public bool OnErrorToast(SeString message)
         {
+            _bagsFull |= toastClassifier.IsBagsFull(message.TextValue);
             if (!IsRefusal(_interactionState == EInteractionState.Triggered, _triggeredAt, DateTime.Now) ||
                 !toastClassifier.IsTooFarAway(message.TextValue))
                 return false;

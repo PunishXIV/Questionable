@@ -560,11 +560,11 @@ internal static class Travel
         // Fighting back takes away the quest mount the next step needs (3061).
         public override bool ShouldInterruptOnDamage() => BeforeRoute(_started, _vnav) && !OnQuestMount;
 
-        // MappingTheRealm doesn't retry a route a fight broke.
-        internal static bool FightBrokeRoute(bool faulted, bool inCombat) => faulted && inCombat;
+        // MappingTheRealm doesn't retry a route a fight broke; on a quest mount the fight's dismount loses the mount (3061).
+        internal static bool FightBrokeRoute(bool faulted, bool inCombat, bool questMount) => faulted && inCombat && !questMount;
 
         public override bool WasInterrupted() =>
             (BeforeRoute(_started, _vnav) && !OnQuestMount && (condition[ConditionFlag.InCombat] || base.WasInterrupted())) ||
-            FightBrokeRoute(_route is { IsFaulted: true }, condition[ConditionFlag.InCombat]);
+            FightBrokeRoute(_route is { IsFaulted: true }, condition[ConditionFlag.InCombat], OnQuestMount);
     }
 }

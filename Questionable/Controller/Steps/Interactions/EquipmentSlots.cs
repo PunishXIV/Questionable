@@ -75,6 +75,7 @@ internal static class EquipmentSlots
         private int _attempts;
         private bool _armoryFull;
         private DateTime _continueAt = DateTime.MaxValue;
+        private DateTime _waitUntil;
 
         protected Item Item { get; private set; }
         protected List<ushort> TargetSlots { get; private set; } = null!;
@@ -113,6 +114,7 @@ internal static class EquipmentSlots
             TargetSlots = For(Item) ?? throw new InvalidOperationException("Not a piece of equipment");
             CheckItem(Item);
 
+            _waitUntil = DateTime.Now.AddSeconds(30);
             TryMove();
             _continueAt = DateTime.Now.AddSeconds(1);
             return true;
@@ -124,22 +126,29 @@ internal static class EquipmentSlots
 
         protected abstract unsafe bool IsDone(InventoryManager* inventoryManager);
 
-        protected abstract unsafe void Move(InventoryManager* inventoryManager);
+        protected abstract unsafe int? Move(InventoryManager* inventoryManager);
+
+        // MoveItemSlot: 10/11 = can't change gear right now (busy, combat), 25 = no Armoury Chest room for what comes off.
+        internal static bool CountsAsTry(int? result, bool waiting) => result is not (10 or 11) || !waiting;
+
+        internal static bool ChestFull(int? result) => result == 25;
 
         private unsafe void TryMove()
         {
             if (_armoryFull)
                 throw new NeedsPlayerException("The Armoury Chest is full, so the game won't change your gear. Make room in it, then restart Questionable.");
 
-            ++_attempts;
-            if (_attempts > MaxAttempts)
+            if (_attempts >= MaxAttempts)
                 throw new TaskException(FailureText);
 
             InventoryManager* inventoryManager = InventoryManager.Instance();
             if (inventoryManager == null)
                 return;
 
-            Move(inventoryManager);
+            int? result = Move(inventoryManager);
+            _armoryFull |= ChestFull(result);
+            if (CountsAsTry(result, DateTime.Now < _waitUntil))
+                ++_attempts;
         }
     }
 }

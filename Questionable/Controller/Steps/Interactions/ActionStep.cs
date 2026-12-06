@@ -209,12 +209,14 @@ internal static class ActionStep
             return ETaskResult.StillRunning;
         }
 
-        public IEnumerable<ITask> CreateExtraTasks() =>
-        [
+        public IEnumerable<ITask> CreateExtraTasks() => MoveCloser(
             new Travel.Task(clientState.TerritoryType, gameFunctions.FindObjectByDataId(Task.DataId!.Value)?.Position,
                 Task.DataId, QuestStep.DefaultStopDistance),
-            Task with { MovedCloser = true },
-        ];
+            Task with { MovedCloser = true });
+
+        // The route there can mount and fly, and a grounded skill is then refused in the air (68).
+        internal static List<ITask> MoveCloser(Travel.Task travel, UseOnObject retry) =>
+            retry.Action.RequiresMount() ? [travel, retry] : [travel, new MountStep.UnmountTask(), retry];
 
         // Based on WrathCombo's BlueMageService.
         private unsafe bool SetBlueMageSpell()

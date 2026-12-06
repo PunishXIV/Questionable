@@ -1000,6 +1000,9 @@ internal sealed class QuestFunctions
 
     private static bool IsQuestRemoved(QuestId questId) => questId.Value is 487 or 1428 or 1429;
 
+    public bool ArePreviousQuestsMet(ElementId questId, ElementId currentQuest) =>
+        !catalog.TryGetQuestInfo(questId, out IQuestInfo? info) || ArePreviousQuestsMet(info, currentQuest);
+
     private bool ArePreviousQuestsMet(IQuestInfo questInfo, ElementId? extraCompletedQuest)
     {
         if (questInfo.PreviousQuests.Count == 0)

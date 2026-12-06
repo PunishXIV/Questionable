@@ -212,6 +212,34 @@ public sealed class DailiesPlanTests
     }
 
     [Fact]
+    public void GatherInLastStage_BeforeHandIn()
+    {
+        var plan = new DailiesPlan([EAlliedSociety.Qitari]);
+        var done = Daily(3826, EAlliedSociety.Qitari, accepted: true, sequence: 255);
+        var gather = Daily(3827, EAlliedSociety.Qitari, accepted: true, sequence: 255) with { WorkLeft = true };
+
+        Assert.Equal(new QuestId(3827), plan.Choose([done, gather], 0, 154, Vector3.Zero)!.Id);
+    }
+
+    [Theory]
+    [InlineData(6000, 5000, 0, 500, 2)]
+    [InlineData(6000, 5000, 500, 500, 1)]
+    [InlineData(6000, 6000, 0, 500, 0)]
+    [InlineData(6000, 5900, 0, 500, 1)]
+    [InlineData(0, 0, 0, 500, int.MaxValue)]
+    public void RepCap_LimitsDailies(int needed, int current, int pending, int perDaily, int expected) =>
+        Assert.Equal(expected, DailiesController.DailiesNeeded(needed, current, pending, perDaily));
+
+    [Fact]
+    public void RepCap_StopsAccepting()
+    {
+        var plan = new DailiesPlan([EAlliedSociety.Qitari]);
+        var dailies = new[] { Daily(3826, EAlliedSociety.Qitari), Daily(3827, EAlliedSociety.Qitari), Daily(3828, EAlliedSociety.Qitari) };
+
+        Assert.Equal(2, plan.Preview(dailies, 12, new Dictionary<EAlliedSociety, int> { [EAlliedSociety.Qitari] = 2 }).Dailies.Count);
+    }
+
+    [Fact]
     public void Batch_AcceptsBeforeDoingQuests()
     {
         var plan = new DailiesPlan([EAlliedSociety.Ixal]);

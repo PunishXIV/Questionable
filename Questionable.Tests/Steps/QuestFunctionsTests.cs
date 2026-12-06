@@ -58,6 +58,17 @@ public sealed class QuestFunctionsTests
     }
 
     [Fact]
+    public void PickUp_NeedsEarlierQuests()
+    {
+        _catalog.Add(TestQuestInfo.Create(3246, previous: [new(new QuestId(3245))]));
+
+        Assert.False(_functions.ArePreviousQuestsMet(new QuestId(3246), new QuestId(3650)));
+        Assert.True(_functions.ArePreviousQuestsMet(new QuestId(3246), new QuestId(3245)));
+        _state.Complete.Add(3245);
+        Assert.True(_functions.ArePreviousQuestsMet(new QuestId(3246), new QuestId(3650)));
+    }
+
+    [Fact]
     public void FirstClass_LocksOtherStarts()
     {
         QuestInfo[] quests =

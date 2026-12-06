@@ -610,8 +610,11 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
         int delay = Math.Clamp(general.AutoStepRefreshDelaySeconds, 30, 180);
         int maxTries = _dailies != null ? 1 : Math.Clamp(general.AutoStepRefreshMaxTries, 1, 10);
-        bool paused = IsStuckPaused() || !StuckWatch.Acts(general.AutoStepRefreshEnabled, redoSequence,
-            StuckWatch.CanRetry(current.FindStep()?.InteractionType, task));
+        EInteractionType? stepType = current.FindStep()?.InteractionType;
+        // With "Prevent quest completion" the player hands in, so waiting for it isn't stuck.
+        bool playerHandsIn = _configuration.Advanced.PreventQuestCompletion && stepType == EInteractionType.CompleteQuest;
+        bool paused = playerHandsIn || IsStuckPaused() || !StuckWatch.Acts(general.AutoStepRefreshEnabled, redoSequence,
+            StuckWatch.CanRetry(stepType, task));
         StuckWatch.EResult result = _stuckWatch.Update((current.Quest.Id, current.Sequence, current.Step),
             task, player.Position, paused, TimeSpan.FromSeconds(delay), maxTries);
         switch (result)

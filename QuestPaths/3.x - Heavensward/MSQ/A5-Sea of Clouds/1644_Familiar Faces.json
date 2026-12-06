@@ -43,6 +43,11 @@
       "TerritoryId": 401,
       "Steps": [
         {
+          "Comment": "1645 starts here; without Ok' Zundu you can't walk back if you leave",
+          "InteractionType": "AttuneAetheryte",
+          "Aetheryte": "The Sea of Clouds - Ok' Zundu"
+        },
+        {
           "DataId": 1013089,
           "Position": [-751.6747, -35.95642, 18.722778],
           "InteractionType": "CompleteQuest"

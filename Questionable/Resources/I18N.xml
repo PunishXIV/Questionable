@@ -4168,6 +4168,11 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Interactions/Interact.cs -->
+    <Key>Your inventory is full, so the game cancelled the quest event. Make room, then start Questionable again.</Key>
+    <Value lang="en">Your inventory is full, so the game cancelled the quest event. Make room, then start Questionable again.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Interactions/Interact.cs -->
     <Key>Quest {0} should be continued as {1}, but you don't have a gear set for that job.</Key>
     <Value lang="en">Quest {0} should be continued as {1}, but you don't have a gear set for that job.</Value>
     <Value lang="ja-jp">クエスト {0} は {1} として続行する必要がありますが、そのジョブのギアセットがありません。</Value>

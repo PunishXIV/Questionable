@@ -213,4 +213,16 @@ public sealed class EquipmentSlotsTests
     {
         Assert.Equal(expected, EquipmentSlots.ArmoryFor(categoryId));
     }
+
+    [Theory]
+    [InlineData(11, true, false)]
+    [InlineData(10, true, false)]
+    [InlineData(11, false, true)]
+    [InlineData(25, true, true)]
+    [InlineData(null, true, true)]
+    public void BusyGameRefusal_WaitsWithoutTry(int? result, bool waiting, bool expected)
+    {
+        Assert.Equal(expected, EquipmentSlots.GearExecutor<EquipItem.Task>.CountsAsTry(result, waiting));
+        Assert.Equal(result == 25, EquipmentSlots.GearExecutor<EquipItem.Task>.ChestFull(result));
+    }
 }

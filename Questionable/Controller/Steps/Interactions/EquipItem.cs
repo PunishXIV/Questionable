@@ -57,15 +57,15 @@ internal static class EquipItem
         protected override unsafe bool IsDone(InventoryManager* inventoryManager) =>
             EquipmentSlots.IsEquipped(inventoryManager, TargetSlots, Task.ItemId);
 
-        protected override unsafe void Move(InventoryManager* inventoryManager)
+        protected override unsafe int? Move(InventoryManager* inventoryManager)
         {
             if (inventoryManager->GetInventoryContainer(InventoryType.EquippedItems) == null)
-                return;
+                return null;
 
             if (IsDone(inventoryManager))
             {
                 logger.LogInformation("Already equipped {Item}, skipping step", Item.Name.ToString(null, CultureInfo.InvariantCulture));
-                return;
+                return null;
             }
 
             foreach (InventoryType sourceInventoryType in SourceInventoryTypes)
@@ -101,7 +101,7 @@ internal static class EquipItem
                     int result = inventoryManager->MoveItemSlot(sourceInventoryType, sourceSlot,
                         InventoryType.EquippedItems, targetSlot, a6: true);
                     logger.LogDebug("MoveItemSlot result: {Result}", result);
-                    return;
+                    return result;
                 }
             }
 

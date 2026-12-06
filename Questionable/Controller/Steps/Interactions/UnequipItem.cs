@@ -41,18 +41,18 @@ internal static class UnequipItem
         protected override unsafe bool IsDone(InventoryManager* inventoryManager) =>
             !EquipmentSlots.IsEquipped(inventoryManager, TargetSlots, Task.ItemId);
 
-        protected override unsafe void Move(InventoryManager* inventoryManager)
+        protected override unsafe int? Move(InventoryManager* inventoryManager)
         {
             if (IsDone(inventoryManager))
             {
                 logger.LogInformation("Already unequipped {Item}, skipping step", Item.Name.ToString(null, CultureInfo.InvariantCulture));
-                return;
+                return null;
             }
 
             InventoryType armoryType = EquipmentSlots.ArmoryFor(Item.EquipSlotCategory.RowId)!.Value;
             InventoryContainer* armoryContainer = inventoryManager->GetInventoryContainer(armoryType);
             if (armoryContainer == null)
-                return;
+                return null;
 
             foreach (ushort equippedSlot in TargetSlots)
             {
@@ -74,8 +74,10 @@ internal static class UnequipItem
                 int result = inventoryManager->MoveItemSlot(InventoryType.EquippedItems, equippedSlot,
                     armoryType, targetSlot, a6: true);
                 logger.LogDebug("MoveItemSlot result: {Result}", result);
-                return;
+                return result;
             }
+
+            return null;
         }
     }
 }

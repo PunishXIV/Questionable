@@ -248,4 +248,22 @@ public sealed class ActionStepTests
     {
         Assert.Equal(expected, UseItem.UseOnObjectExecutor.WaitsForApproach(approaches, walking, mounted));
     }
+
+    [Theory]
+    [InlineData(3632u, 3617u, true, 3632u)]
+    [InlineData(3632u, 3617u, false, 3617u)]
+    [InlineData(3617u, 3617u, true, 3617u)]
+    public void SwappedSkill_TriesOwnFirst(uint own, uint adjusted, bool ownUsable, uint expected) =>
+        Assert.Equal(expected, Questionable.Functions.GameFunctions.PickActionId(own, adjusted, id => id == own && ownUsable));
+
+    [Theory]
+    [InlineData(EAction.HeavyShot, 3)]
+    [InlineData(EAction.Trample, 2)]
+    public void MoveCloser_DismountsForGroundSkill(EAction action, int count)
+    {
+        var tasks = ActionStep.UseOnObjectExecutor.MoveCloser(new Questionable.Controller.Steps.Movement.Travel.Task(152, System.Numerics.Vector3.Zero, 2000943),
+            new ActionStep.UseOnObject(2000943, null, action, null));
+        Assert.Equal(count, tasks.Count);
+        Assert.Equal(count == 3, tasks[1] is Questionable.Controller.Steps.Common.MountStep.UnmountTask);
+    }
 }
