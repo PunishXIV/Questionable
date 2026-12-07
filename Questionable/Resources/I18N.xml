@@ -5468,6 +5468,11 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Data/QuestPrerequisite.cs -->
+    <Key>Needs a level 50 job quest</Key>
+    <Value lang="en">Needs a level 50 job quest</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Data/QuestPrerequisite.cs -->
     <Key>Needs Doman Enclave progress</Key>
     <Value lang="en">Needs Doman Enclave progress</Value>
     <Value lang="ja-jp">ドマ町人地の復興が必要</Value>

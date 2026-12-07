@@ -45,6 +45,10 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
     private readonly ICondition _condition;
     private readonly Configuration _configuration;
     private readonly GameFunctions _gameFunctions;
+    private readonly NavmeshIpc _navmesh;
+    private DateTime _meshCheckedAt;
+    private DateTime? _meshSince;
+    private bool _meshBuilding;
     private readonly GameGuiAdapter _gameGui;
     private readonly GatheringController _gatheringController;
     private readonly OperationCoordinator _externalOperations;
@@ -244,6 +248,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         IClientState clientState,
         IObjectTable objectTable,
         GameFunctions gameFunctions,
+        NavmeshIpc navmesh,
         QuestFunctions questFunctions,
         MovementController movementController,
         CombatController combatController,
@@ -282,6 +287,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         _clientState = clientState;
         _objectTable = objectTable;
         _gameFunctions = gameFunctions;
+        _navmesh = navmesh;
         _gameGui = gameGui;
         _questFunctions = questFunctions;
         _classJobUtils = classJobUtils;
@@ -614,7 +620,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         // With "Prevent quest completion" the player hands in, so waiting for it isn't stuck.
         bool playerHandsIn = _configuration.Advanced.PreventQuestCompletion && stepType == EInteractionType.CompleteQuest;
         bool paused = playerHandsIn || IsStuckPaused() || !StuckWatch.Acts(general.AutoStepRefreshEnabled, redoSequence,
-            StuckWatch.CanRetry(stepType, task));
+            StuckWatch.CanRetry(stepType, task)) || MeshBuilding();
         StuckWatch.EResult result = _stuckWatch.Update((current.Quest.Id, current.Sequence, current.Step),
             task, player.Position, paused, TimeSpan.FromSeconds(delay), maxTries);
         switch (result)
@@ -651,6 +657,25 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
                 return false;
         }
     }
+
+    // A new zone's mesh can take minutes; routes wait for it, so it isn't stuck.
+    private bool MeshBuilding()
+    {
+        DateTime now = DateTime.Now;
+        if (now - _meshCheckedAt >= TimeSpan.FromSeconds(1))
+        {
+            _meshCheckedAt = now;
+            bool building = _navmesh.IsLoaded() && !_navmesh.IsReady();
+            _meshSince = building ? _meshSince ?? now : null;
+            _meshBuilding = MeshWaitAllowed(_meshSince, now);
+        }
+
+        return _meshBuilding;
+    }
+
+    // A build that never finishes must still end in a stop.
+    internal static bool MeshWaitAllowed(DateTime? since, DateTime now) =>
+        since is { } start && now - start < TimeSpan.FromMinutes(5);
 
     private bool IsStuckPaused() =>
         HasExternalOperation || _recovery.IsRecovering || DateTime.Now < _safeAnimationEnd ||

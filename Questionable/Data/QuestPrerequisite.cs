@@ -48,6 +48,12 @@ internal sealed record DeliveryRankPrerequisite(byte NpcRowId, byte Rank) : Ques
         state.GetDeliveryRank(NpcRowId) >= Rank ? null : _LF("Needs custom delivery rank {0}", Rank);
 }
 
+internal sealed record AnyQuestPrerequisite(params ushort[] QuestIds) : QuestPrerequisite
+{
+    public override string? GetUnmetReason(IPrerequisiteState state) =>
+        QuestIds.Any(state.IsQuestComplete) ? null : _L("Needs a level 50 job quest");
+}
+
 internal sealed record DomanEnclavePrerequisite(byte Milestone) : QuestPrerequisite
 {
     public override string? GetUnmetReason(IPrerequisiteState state) =>
@@ -83,6 +89,7 @@ internal interface IPrerequisiteState
     byte GetDeliveryRank(byte npcRowId);
     bool IsAchievementComplete(int[] achievementIds);
     bool IsMountUnlocked(ushort mountId);
+    bool IsQuestComplete(ushort questId);
     bool IsUnlockLinkUnlocked(ushort unlockLinkId);
     string AchievementName(int achievementId);
     string MountName(ushort mountId);

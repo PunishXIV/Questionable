@@ -89,6 +89,17 @@ public sealed class QuestPrerequisiteTests
         Assert.Equal("Needs one of: A, B (+1)", PreviousQuestReason.Format(anyOf: true, ["A", "B", "C"]));
     }
 
+    [Fact]
+    public void DyeQuest_NeedsAnyJobQuest()
+    {
+        var state = new FakeState();
+        var prerequisite = QuestData.SpecialPrerequisites[1558];
+
+        Assert.NotNull(prerequisite.GetUnmetReason(state));
+        state.Quests.Add(1102);
+        Assert.Null(prerequisite.GetUnmetReason(state));
+    }
+
     private sealed class FakeState : IPrerequisiteState
     {
         public HashSet<int> Achievements { get; } = [];
@@ -101,6 +112,8 @@ public sealed class QuestPrerequisiteTests
         public byte GetDeliveryRank(byte npcRowId) => DeliveryRanks.GetValueOrDefault(npcRowId);
         public bool IsAchievementComplete(int[] achievementIds) => achievementIds.All(Achievements.Contains);
         public bool IsMountUnlocked(ushort mountId) => Mounts.Contains(mountId);
+        public HashSet<ushort> Quests { get; } = [];
+        public bool IsQuestComplete(ushort questId) => Quests.Contains(questId);
         public bool IsUnlockLinkUnlocked(ushort unlockLinkId) => UnlockLinks.Contains(unlockLinkId);
         public string AchievementName(int achievementId) => string.Create(CultureInfo.InvariantCulture, $"A{achievementId}");
         public string MountName(ushort mountId) => $"M{mountId}";

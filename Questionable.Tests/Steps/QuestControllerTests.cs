@@ -37,4 +37,13 @@ public sealed class QuestControllerTests
         Assert.Equal(step, QuestController.AcceptStallStart(step, null));
         Assert.Equal(step, QuestController.AcceptStallStart(step, step.AddSeconds(-1)));
     }
+
+    [Fact]
+    public void MeshBuild_WaitsUpToFiveMinutes()
+    {
+        var now = new DateTime(2026, 12, 7, 12, 0, 0);
+        Assert.False(QuestController.MeshWaitAllowed(null, now));
+        Assert.True(QuestController.MeshWaitAllowed(now.AddMinutes(-4), now));
+        Assert.False(QuestController.MeshWaitAllowed(now.AddMinutes(-6), now));
+    }
 }

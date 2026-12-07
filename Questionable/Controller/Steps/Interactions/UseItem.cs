@@ -166,6 +166,9 @@ internal static class UseItem
 
             if (!_usedItem)
             {
+                // A rotation casting in a fight makes the game refuse the item (1001).
+                if (condition[ConditionFlag.Casting])
+                    return ETaskResult.StillRunning;
                 UseNow();
                 return ETaskResult.StillRunning;
             }

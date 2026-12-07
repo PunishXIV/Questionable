@@ -6,7 +6,6 @@ internal interface IQuestGameState : IPrerequisiteState
 {
     bool HasQuestManager { get; }
     bool IsQuestAccepted(ushort questId);
-    bool IsQuestComplete(ushort questId);
     byte GetQuestSequence(ushort questId);
     QuestProgressInfo? GetQuestProgress(ushort questId);
 

@@ -28,6 +28,8 @@ internal sealed class QuestData
             [3131] = new AchievementPrerequisite(1580),
             [5459] = new AchievementPrerequisite(3892, 3893, 3894),
             [3153] = new DomanEnclavePrerequisite(75),
+            // Simply to Dye For needs one level 50 job quest; the game data doesn't list it.
+            [1558] = new AnyQuestPrerequisite(234, 1054, 1060, 1066, 1072, 1078, 1084, 1090, 1096, 1102),
         }.ToImmutableDictionary();
 
     public static readonly IReadOnlyList<QuestId> CrystalTowerQuests =
