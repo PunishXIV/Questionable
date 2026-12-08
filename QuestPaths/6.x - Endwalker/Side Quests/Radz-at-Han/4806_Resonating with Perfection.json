@@ -1,68 +1,27 @@
 {
-  "$schema": "https://qstxiv.github.io/schema/quest-v1.json",
+  "$schema": "https://qstxiv.github.io/schema/quest-v2.json",
   "Author": "Kage",
   "QuestSequence": [
     {
       "Sequence": 0,
-      "Steps": [
-        {
-          "DataId": 1043890,
-          "Position": {
-            "X": 38.0238,
-            "Y": -24.6934,
-            "Z": -205.499
-          },
-          "TerritoryId": 963,
-          "InteractionType": "AcceptQuest",
-          "AetheryteShortcut": "Radz-at-Han",
-          "AethernetShortcut": [
-            "[Radz-at-Han] Aetheryte Plaza",
-            "[Radz-at-Han] The High Crucible of Al-Kimiya"
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
+      "TerritoryId": 963,
       "Steps": [
         {
           "Disabled": true,
           "DataId": 1043892,
-          "Position": {
-            "X": 48.325317,
-            "Y": -0.0003188569,
-            "Z": -12.802368
-          },
-          "TerritoryId": 963,
+          "Position": [48.325317, -0.0003188569, -12.802368],
           "InteractionType": "PurchaseItem",
-          "AethernetShortcut": [
-            "[Radz-at-Han] The High Crucible of Al-Kimiya",
-            "[Radz-at-Han] Aetheryte Plaza"
-          ],
           "ItemId": 41032,
-          "ItemCount": 3,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 3
         },
         {
           "DataId": 1043890,
-          "Position": {
-            "X": 38.0238,
-            "Y": -24.6934,
-            "Z": -205.499
-          },
-          "TerritoryId": 963,
-          "InteractionType": "CompleteQuest",
-          "AetheryteShortcut": "Radz-at-Han",
-          "AethernetShortcut": [
-            "[Radz-at-Han] Aetheryte Plaza",
-            "[Radz-at-Han] The High Crucible of Al-Kimiya"
-          ]
+          "Position": [38.0238, -24.6934, -205.499],
+          "InteractionType": "CompleteQuest"
         }
       ]
     }

@@ -1,103 +1,49 @@
 {
-  "$schema": "https://qstxiv.github.io/schema/quest-v1.json",
+  "$schema": "https://qstxiv.github.io/schema/quest-v2.json",
   "Author": "Kage",
   "QuestSequence": [
     {
       "Sequence": 0,
-      "Steps": [
-        {
-          "DataId": 1043950,
-          "Position": {
-            "X": 29.3919,
-            "Y": 0,
-            "Z": -0.929491
-          },
-          "TerritoryId": 963,
-          "InteractionType": "AcceptQuest",
-          "AetheryteShortcut": "Radz-at-Han"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
+      "TerritoryId": 963,
       "Steps": [
         {
           "DataId": 1043949,
-          "Position": {
-            "X": 40.885,
-            "Y": -24.6934,
-            "Z": -210.659
-          },
-          "TerritoryId": 963,
-          "InteractionType": "Interact",
-          "AetheryteShortcut": "Radz-at-Han",
-          "AethernetShortcut": [
-            "[Radz-at-Han] Aetheryte Plaza",
-            "[Radz-at-Han] The High Crucible of Al-Kimiya"
-          ]
+          "Position": [40.885, -24.6934, -210.659],
+          "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 2,
+      "TerritoryId": 963,
       "Steps": [
         {
           "DataId": 1044227,
-          "Position": {
-            "X": 48.3303,
-            "Y": 0,
-            "Z": -12.7965
-          },
-          "TerritoryId": 963,
-          "InteractionType": "Interact",
-          "AethernetShortcut": [
-            "[Radz-at-Han] The High Crucible of Al-Kimiya",
-            "[Radz-at-Han] Aetheryte Plaza"
-          ]
+          "Position": [48.3303, 0, -12.7965],
+          "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 255,
+      "TerritoryId": 963,
       "Steps": [
         {
           "Disabled": true,
           "DataId": 1043892,
-          "Position": {
-            "X": 48.325317,
-            "Y": -0.0003188569,
-            "Z": -12.802368
-          },
-          "TerritoryId": 963,
+          "Position": [48.325317, -0.0003188569, -12.802368],
           "InteractionType": "PurchaseItem",
-          "AethernetShortcut": [
-            "[Radz-at-Han] The High Crucible of Al-Kimiya",
-            "[Radz-at-Han] Aetheryte Plaza"
-          ],
           "ItemId": 38420,
-          "ItemCount": 3,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 3
         },
         {
           "DataId": 1043954,
-          "Position": {
-            "X": 38.0238,
-            "Y": -24.6934,
-            "Z": -205.499
-          },
-          "TerritoryId": 963,
-          "InteractionType": "CompleteQuest",
-          "AetheryteShortcut": "Radz-at-Han",
-          "AethernetShortcut": [
-            "[Radz-at-Han] Aetheryte Plaza",
-            "[Radz-at-Han] The High Crucible of Al-Kimiya"
-          ]
+          "Position": [38.0238, -24.6934, -205.499],
+          "InteractionType": "CompleteQuest"
         }
       ]
     }
