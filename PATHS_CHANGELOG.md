@@ -1,2 +1,3 @@
 - Bug fix: The "My First..." crafter and gatherer quests (and "My First Cane") no longer stop when you no longer have the starter tool, for example on a class you levelled without its class quests. -Kage
 - Feature: Added the one-time Manderville relic weapon quests "Make It a Manderville", "Well-oiled", "A Spirited Reforging" and "Resonating with Perfection". -Kage
+- Feature: Added the Resistance weapon quests, from "Fire in the Forge" to "Irresistible", and the Bozja story quests they need. Questionable waits for you to enter the Bozjan Southern Front or Zadnor (start it again once you are there), stops at Delubrum Reginae, and waits while you do the "Fit for a Queen" solo duty and the Castrum Lacus Litore critical engagement. -Kage

@@ -3,3 +3,4 @@
 - Bug fix: The Start button on the Priority Quests tab now runs the character list when your character is ticked on it, so Questionable moves on to the next character when the run ends. -Kage
 - New: Japanese, Chinese (Simplified and Traditional) and Korean translations are complete, including error and chat messages. -Kage
 - New: Quests you can repeat at any time (such as the Zodiac and Manderville weapon quests) can be done again by adding them to Priority Quests; they leave the list once done. The journal shows them as Repeatable instead of Complete, and "Add all to Priority Quests" includes them. -Kage
+- Bug fix: When a quest asks which job to take it on (the Resistance weapon quests), Questionable now answers with the job you are on instead of leaving the question open. -Kage

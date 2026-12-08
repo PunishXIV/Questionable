@@ -22,7 +22,8 @@ public sealed class QuestionablePlugin(
     IContextMenu contextMenu,
     IToastGui toastGui,
     IGameInteropProvider gameInteropProvider,
-    ITextureProvider textureProvider) : IAsyncDalamudPlugin
+    ITextureProvider textureProvider,
+    ISeStringEvaluator seStringEvaluator) : IAsyncDalamudPlugin
 {
     private readonly PluginLifetime _lifetime = new();
     private readonly CancellationTokenSource _buildCancel = new();
@@ -179,6 +180,7 @@ public sealed class QuestionablePlugin(
         serviceCollection.AddSingleton(toastGui);
         serviceCollection.AddSingleton(gameInteropProvider);
         serviceCollection.AddSingleton(textureProvider);
+        serviceCollection.AddSingleton(seStringEvaluator);
         serviceCollection.AddSingleton(new WindowSystem(nameof(Questionable)));
 
         var savedConfig = (Configuration?)pluginInterface.GetPluginConfig();
