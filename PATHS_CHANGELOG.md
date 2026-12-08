@@ -1,1 +1,2 @@
 - Bug fix: The "My First..." crafter and gatherer quests (and "My First Cane") no longer stop when you no longer have the starter tool, for example on a class you levelled without its class quests. -Kage
+- Feature: Added the one-time Manderville relic weapon quests "Make It a Manderville", "Well-oiled", "A Spirited Reforging" and "Resonating with Perfection". -Kage
