@@ -48,6 +48,7 @@ internal sealed class QuestInfo : IQuestInfo
         TargetEnd = quest.TargetEnd.RowId;
         IssuerLocation = new(quest.IssuerLocation.Value);
         IsRepeatable = quest.IsRepeatable;
+        RepeatsAnytime = quest.IsRepeatable && quest.RepeatIntervalType == 0;
         PreviousQuests =
             new List<PreviousQuestInfo>
                 {
@@ -174,6 +175,7 @@ internal sealed class QuestInfo : IQuestInfo
     public uint TargetEnd { get; }
     public SheetLevel IssuerLocation { get; }
     public bool IsRepeatable { get; }
+    public bool RepeatsAnytime { get; }
     public ImmutableList<PreviousQuestInfo> PreviousQuests { get; private set; }
     public EQuestJoin PreviousQuestJoin { get; }
     public uint? JournalGenre { get; set; }

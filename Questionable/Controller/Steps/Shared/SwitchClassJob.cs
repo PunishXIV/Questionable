@@ -70,7 +70,7 @@ internal static class SwitchClassJob
         protected override unsafe bool StartInternal()
         {
             if (!classJobUtils.SwitchJob(Task.ClassJob))
-                throw new NeedsPlayerException($"No gearset found for {Task.ClassJob}");
+                throw new NeedsPlayerException(_LE("No gearset found for {0}", Task.ClassJob));
             return true;
         }
 
@@ -81,9 +81,9 @@ internal static class SwitchClassJob
             if (PlayerState.Instance()->CurrentClassJobId == (uint)Task.ClassJob)
                 return ETaskResult.TaskComplete;
             if (_armoryFull)
-                throw new NeedsPlayerException($"The Armoury Chest is full, so the game won't switch to {Task.ClassJob}. Make room in it, then restart Questionable.");
+                throw new NeedsPlayerException(_LE("The Armoury Chest is full, so the game won't switch to {0}. Make room in it, then restart Questionable.", Task.ClassJob));
             if (_itemsMissing)
-                throw new NeedsPlayerException($"The {Task.ClassJob} gearset is missing items, so the game won't switch to it. Update the gearset, then restart Questionable.");
+                throw new NeedsPlayerException(_LE("The {0} gearset is missing items, so the game won't switch to it. Update the gearset, then restart Questionable.", Task.ClassJob));
             if (!ClassJobUtils.CanSwitchJob)
             {
                 _giveUpAt = null;
@@ -91,7 +91,7 @@ internal static class SwitchClassJob
             }
             _giveUpAt ??= DateTime.Now.AddSeconds(15);
             if (DateTime.Now > _giveUpAt)
-                throw new TaskException($"Could not switch to {Task.ClassJob}");
+                throw new TaskException(_LE("Could not switch to {0}", Task.ClassJob));
             if (EzThrottler.Throttle("SwitchJob"))
                 StartInternal();
             return ETaskResult.StillRunning;

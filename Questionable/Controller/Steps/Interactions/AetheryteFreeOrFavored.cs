@@ -33,7 +33,7 @@ internal static class AetheryteFreeOrFavored
         protected override bool Start()
         {
             if (!aetheryteFunctions.IsAetheryteUnlocked(Task.AetheryteLocation))
-                throw new NeedsPlayerException($"Aetheryte {Task.AetheryteLocation} is not attuned");
+                throw new NeedsPlayerException(_LE("Aetheryte {0} is not attuned", Task.AetheryteLocation));
 
             if (aetheryteFunctions.CanRegisterFreeOrFavored(Task.AetheryteLocation) ==
                 AetheryteRegistrationResult.NotPossible)

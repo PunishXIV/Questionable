@@ -35,6 +35,10 @@ internal static class LocalizeShortcut
         return output;
     }
 
+    internal static LocalText _LE(string input, params object[] args) =>
+        new(string.Format(CultureInfo.InvariantCulture, input, args.Select(x => x is LocalText t ? t.English : x).ToArray()),
+            _LF(input, args.Select(x => x is LocalText t ? t.Shown : x).ToArray()));
+
     private static readonly Dictionary<(Type, uint), string> _translatedStrings = [];
     public static string _T<T>(uint rowId) where T : struct, IExcelRow<T>
     {
@@ -62,3 +66,5 @@ internal static class LocalizeShortcut
         return value;
     }
 }
+
+internal readonly record struct LocalText(string English, string Shown);

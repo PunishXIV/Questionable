@@ -35,20 +35,20 @@ internal static class UpdateGearset
             if (!clientState.IsLoggedIn)
             {
                 logger.LogWarning("Cannot update gearset: player is not logged in");
-                throw new TaskException("Player is not logged in");
+                throw new TaskException(_LE("Player is not logged in"));
             }
 
             RaptureGearsetModule* gearsetModule = RaptureGearsetModule.Instance();
             if (gearsetModule == null)
             {
                 logger.LogWarning("Cannot update gearset: RaptureGearsetModule is not available");
-                throw new TaskException("Gearset system is not available");
+                throw new TaskException(_LE("Gearset system is not available"));
             }
 
             if (condition[ConditionFlag.InCombat])
             {
                 logger.LogWarning("Cannot update gearset: player is in combat");
-                throw new TaskException("Cannot update gearset while in combat");
+                throw new TaskException(_LE("Cannot update gearset while in combat"));
             }
 
             // The game's current set can belong to another job.
@@ -67,7 +67,7 @@ internal static class UpdateGearset
             if (gearsetId < 0)
             {
                 logger.LogError("No gearset found for job {ClassJob}", job);
-                throw new NeedsPlayerException($"No gear set found for {(Job)job}");
+                throw new NeedsPlayerException(_LE("No gear set found for {0}", (Job)job));
             }
 
             logger.LogInformation("Updating gearset {GearsetId} for job {ClassJob}", gearsetId, (Job)job);
@@ -76,7 +76,7 @@ internal static class UpdateGearset
             if (result < 0)
             {
                 logger.LogError("Failed to update gearset {GearsetId}", gearsetId);
-                throw new TaskException(string.Create(CultureInfo.InvariantCulture, $"Failed to update gearset {gearsetId}"));
+                throw new TaskException(_LE("Failed to update gearset {0}", gearsetId));
             }
 
             logger.LogInformation("Successfully updated gearset {GearsetId}", gearsetId);

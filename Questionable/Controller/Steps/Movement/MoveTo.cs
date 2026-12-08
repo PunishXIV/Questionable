@@ -142,7 +142,7 @@ internal static class MoveTo
             IGameObject? gameObject = gameFunctions.FindObjectByDataId(Task.DataId);
             if (gameObject == null ||
                 (gameObject.Position - objectTable[0]!.Position).Length() > Task.StopDistance)
-                throw new TaskException("Couldn't find the target nearby, and the step has no position to walk to.");
+                throw new TaskException(_LE("Couldn't find the target nearby, and the step has no position to walk to."));
 
             return ETaskResult.TaskComplete;
         }

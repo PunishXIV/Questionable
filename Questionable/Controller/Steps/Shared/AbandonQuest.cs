@@ -27,7 +27,7 @@ internal static class AbandonQuest
         {
             if (objectTable[0] == null || !clientState.IsLoggedIn || Task.Quest == null)
             {
-                throw new TaskException("Not logged in, or there's no quest to abandon.");
+                throw new TaskException(_LE("Not logged in, or there's no quest to abandon."));
             }
 
             if (condition[ConditionFlag.InCombat] ||
@@ -40,12 +40,12 @@ internal static class AbandonQuest
                 condition[ConditionFlag.BetweenAreas51] ||
                 gameFunctions.IsOccupied())
             {
-                throw new TaskException("Player is busy");
+                throw new TaskException(_LE("Player is busy"));
             }
 
             if (!((QuestInfo)Task.Quest.Info).CanCancel)
             {
-                throw new TaskException("Quest cannot be cancelled");
+                throw new TaskException(_LE("Quest cannot be cancelled"));
             }
 
             SendAbandon();
@@ -57,7 +57,7 @@ internal static class AbandonQuest
             if (Task.Quest == null || !questFunctions.IsQuestAccepted(Task.Quest.Id))
             {
                 logger.LogInformation("Quest abandoned");
-                chatGui.Print($"Quest abandoned{(Task.Quest != null ? $": {Task.Quest.Info.Name}" : "")}");
+                chatGui.Print(Task.Quest != null ? _LF("Quest abandoned: {0}", Task.Quest.Info.Name) : _L("Quest abandoned"));
                 return ETaskResult.TaskComplete;
             }
             if (EzThrottler.Throttle("AbandonQuest")) SendAbandon();
@@ -70,7 +70,7 @@ internal static class AbandonQuest
             {
                 configuration.Advanced.AbandonQuestBeforeCompletion = false;
                 configuration.Save();
-                throw new TaskException("AbandonQuest failed, disabling config option and stopping automatic questing.");
+                throw new TaskException(_LE("AbandonQuest failed, disabling config option and stopping automatic questing."));
             }
             logger.LogInformation("Firing AbandonQuest for {QuestId}", Task.Quest?.Id.Value);
             GameMain.ExecuteCommand((int)GameCommand.AbandonQuest, (int)Task.Quest!.Id.Value);

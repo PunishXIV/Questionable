@@ -214,13 +214,12 @@ internal static class Interact
         public override ETaskResult Update()
         {
             if (_bagsFull)
-                throw new NeedsPlayerException(_L("Your inventory is full, so the game cancelled the quest event. Make room, then start Questionable again."));
+                throw new NeedsPlayerException(_LE("Your inventory is full, so the game cancelled the quest event. Make room, then start Questionable again."));
 
             // MappingTheRealm can stop at the edge of the game's range.
             if (_tooFar)
                 return Task.MovedCloser
-                    ? throw new TaskException(string.Create(CultureInfo.InvariantCulture,
-                        $"Still too far away to interact with {Task.DataId}, even after moving within {CloseRange} yalms"))
+                    ? throw new TaskException(_LE("Still too far away to interact with {0}, even after moving within {1} yalms", Task.DataId, CloseRange))
                     : ETaskResult.CreateNewTasks;
 
             if (DateTime.Now <= _continueAt)
@@ -412,7 +411,7 @@ internal static class Interact
                     logger.LogInformation("{QuestId} acceptableJobs: {AcceptableJobs}", Task.Quest.Id, acceptableJobsText);
                 }
                 if (acceptableJobs.Count == 0)
-                    throw new NeedsPlayerException(_LF("_JobGearsetError", Task.Quest.Info.ClassJobs[0].ToFriendlyString(), Task.Quest.Info.Name));
+                    throw new NeedsPlayerException(_LE("{1} needs a job like {0}, and this character has no gear set for one. Unlock that job and save a gear set for it in the Character window (or equip a missing soul crystal), then restart Questionable.", Task.Quest.Info.ClassJobs[0].ToFriendlyString(), Task.Quest.Info.Name));
 
                 List<Job> levelledJobs = [.. acceptableJobs.Where(x => gameState.GetClassJobLevel(x) >= Task.Quest.Info.Level)];
                 if (levelledJobs.Count > 0)
@@ -443,7 +442,7 @@ internal static class Interact
                     }
 
                     if (!classJobUtils.SwitchJob(candidate) && !_reportedWrongJob)
-                        throw new NeedsPlayerException(_LF("_JobGearsetError", candidate.ToFriendlyString(), Task.Quest.Info.Name));
+                        throw new NeedsPlayerException(_LE("{1} needs a job like {0}, and this character has no gear set for one. Unlock that job and save a gear set for it in the Character window (or equip a missing soul crystal), then restart Questionable.", candidate.ToFriendlyString(), Task.Quest.Info.Name));
                     logger.LogInformation("Switched from {OldJob} to {NewJob}", playerJob, candidate);
 
                     _continueAt = DateTime.Now.AddSeconds(0.2);

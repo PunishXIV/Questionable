@@ -98,7 +98,7 @@ internal sealed class AlliedSocietyComponent
         {
             _dailiesDrag.Handle(societies[i], enabled: societies.Count > 1);
             ImGui.SameLine();
-            ImGui.Text($"{i + 1}. {societies[i]}");
+            ImGui.Text($"{i + 1}. {UiUtils.SocietyName(societies[i])}");
         }
 
         if (_dailiesDrag.End(societies))
@@ -302,7 +302,7 @@ internal sealed class AlliedSocietyComponent
                     continue;
 
                 JournalTable.BeginRow();
-                ImGui.Text($"{(EAlliedSocietyRank)i}");
+                ImGui.Text(UiUtils.RankName((EAlliedSocietyRank)i));
                 foreach (IQuestInfo quest in questsByRank)
                     DrawQuest(quest, addPending);
             }

@@ -13,7 +13,7 @@ public sealed class CombatControllerTests
     [InlineData(ECombatModule.RotationSolverReborn, "Rotation Solver Reborn is the combat plugin")]
     [InlineData(ECombatModule.None, "No combat plugin is set up")]
     public void NoModuleMessage_NamesPickedPlugin(ECombatModule picked, string start) =>
-        Assert.StartsWith(start, CombatController.NoModuleMessage(picked), StringComparison.Ordinal);
+        Assert.StartsWith(start, CombatController.NoModuleMessage(picked).English, StringComparison.Ordinal);
 
     [Theory]
     [InlineData(Job.MIN, true)]

@@ -17,6 +17,26 @@ public sealed class QuestPriorityManagerTests
     private const ushort First = 500, Second = 501, Third = 502;
 
     [Fact]
+    public void Repeatable_DroppedAfterRedo()
+    {
+        QuestPriorityManager manager = CreateManager(id => TestQuestInfo.Create(id)
+            .With(nameof(QuestInfo.IsRepeatable), true)
+            .With(nameof(QuestInfo.RepeatsAnytime), id == First));
+        manager.Add(new QuestId(First));
+        manager.Add(new QuestId(Second));
+        bool accepted = false;
+
+        manager.DropRedone(_ => accepted);
+        Assert.Equal(2, manager.Count);
+        accepted = true;
+        manager.DropRedone(_ => accepted);
+        accepted = false;
+        manager.DropRedone(_ => accepted);
+
+        Assert.Equal([Second], manager.Quests.Select(x => x.Id.Value));
+    }
+
+    [Fact]
     public void ClearAllAcceptOnly_KeepsQuestsInList()
     {
         QuestPriorityManager manager = CreateManager();

@@ -8,6 +8,22 @@ internal sealed class UiUtils(
     IQuestCatalog catalog,
     GameIcons gameIcons)
 {
+    internal static string SocietyName(EAlliedSociety society) =>
+        society == EAlliedSociety.None ? "" : _T<Lumina.Excel.Sheets.BeastTribe>((uint)society);
+
+    internal static string RankName(EAlliedSocietyRank rank) => rank switch
+    {
+        EAlliedSocietyRank.Neutral => _L("Neutral"),
+        EAlliedSocietyRank.Recognized => _L("Recognized"),
+        EAlliedSocietyRank.Friendly => _L("Friendly"),
+        EAlliedSocietyRank.Trusted => _L("Trusted"),
+        EAlliedSocietyRank.Respected => _L("Respected"),
+        EAlliedSocietyRank.Honored => _L("Honored"),
+        EAlliedSocietyRank.Sworn => _L("Sworn"),
+        EAlliedSocietyRank.Allied => _L("Allied"),
+        _ => "",
+    };
+
     public unsafe (Vector4 Color, FontAwesomeIcon Icon, string Status) GetQuestStyle(ElementId elementId)
     {
         string lockedReason = string.Empty;
@@ -55,6 +71,8 @@ internal sealed class UiUtils(
             return (QstTheme.Amber, FontAwesomeIcon.Running, _L("Available"));
         }
 
+        if (questFunctions.CanRedoQuest(elementId))
+            return (QstTheme.Info, FontAwesomeIcon.Running, _L("Repeatable"));
         if (questFunctions.IsQuestAcceptedOrComplete(elementId))
             return (QstTheme.Success, FontAwesomeIcon.Check, _L("Complete"));
         if (questFunctions.IsQuestUnobtainable(elementId))

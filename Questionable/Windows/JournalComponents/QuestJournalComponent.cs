@@ -301,7 +301,6 @@ internal sealed class QuestJournalComponent
         }
     }
 
-    [SuppressMessage("Style", "IDE0060:Remove unused parameter", Justification = "Required by LogoutDelegate signature")]
     internal void ClearCounts(int type, int code)
     {
         foreach (KeyValuePair<JournalData.Genre, Counts> genreCount in _genreCounts.ToList())

@@ -62,7 +62,7 @@ internal static class Capture
         protected override unsafe bool Start()
         {
             if ((Job)PlayerState.Instance()->CurrentClassJobId != Job.BST)
-                throw new TaskException("Switch to Beastmaster first.");
+                throw new TaskException(_LE("Switch to Beastmaster first."));
 
             _step = EStep.Check;
             _nextTry = DateTime.MinValue;
@@ -77,7 +77,7 @@ internal static class Capture
         public override ETaskResult Update()
         {
             if (DateTime.Now > _deadline)
-                throw new TaskException($"Couldn't capture pet {Task.PetId} in 15 minutes; capture it yourself, then restart.");
+                throw new TaskException(_LE("Couldn't capture pet {0} in 15 minutes; capture it yourself, then restart.", Task.PetId));
             if (DateTime.Now < _nextTry || condition[ConditionFlag.Casting])
                 return ETaskResult.StillRunning;
 
@@ -120,7 +120,7 @@ internal static class Capture
             if (slot < 0)
                 logger.LogWarning("Pet {Pet} isn't listed in the Master's Bestiary; treating it as not caught", Task.PetId);
             if (_tries >= MaxTries)
-                throw new TaskException($"Capture failed {MaxTries} times for pet {Task.PetId}; capture it yourself, then restart.");
+                throw new TaskException(_LE("Capture failed {0} times for pet {1}; capture it yourself, then restart.", MaxTries, Task.PetId));
 
             _checkAfter = false;
             _step = EStep.Hunt;

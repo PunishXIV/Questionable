@@ -31,7 +31,7 @@ internal sealed class ItemUseModule(IServiceProvider serviceProvider, ICondition
     {
         _combatData = combatData;
         if (_delegate == null || !_delegate.Start(combatData))
-            throw new TaskException("Unable to start rotation for combat item use.");
+            throw new TaskException(_LE("Unable to start rotation for combat item use."));
         _rotationRunning = true;
         _continueAt = DateTime.Now;
         return true;
@@ -57,14 +57,14 @@ internal sealed class ItemUseModule(IServiceProvider serviceProvider, ICondition
     internal void StartRotation()
     {
         if (_delegate == null || _combatData == null || !_delegate.Resume())
-            throw new TaskException("Unable to start rotation for combat item use.");
+            throw new TaskException(_LE("Unable to start rotation for combat item use."));
         _rotationRunning = true;
     }
 
     internal void StopRotation()
     {
         if (_delegate == null || !_delegate.Pause())
-            throw new TaskException("Waiting for rotation to stop before using a combat item.");
+            throw new TaskException(_LE("Waiting for rotation to stop before using a combat item."));
         _rotationRunning = false;
     }
 

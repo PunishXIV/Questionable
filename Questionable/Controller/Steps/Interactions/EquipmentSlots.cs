@@ -80,7 +80,7 @@ internal static class EquipmentSlots
         protected Item Item { get; private set; }
         protected List<ushort> TargetSlots { get; private set; } = null!;
         protected abstract uint ItemId { get; }
-        protected abstract string FailureText { get; }
+        protected abstract LocalText FailureText { get; }
 
         public override unsafe ETaskResult Update()
         {
@@ -136,7 +136,7 @@ internal static class EquipmentSlots
         private unsafe void TryMove()
         {
             if (_armoryFull)
-                throw new NeedsPlayerException("The Armoury Chest is full, so the game won't change your gear. Make room in it, then restart Questionable.");
+                throw new NeedsPlayerException(_LE("The Armoury Chest is full, so the game won't change your gear. Make room in it, then restart Questionable."));
 
             if (_attempts >= MaxAttempts)
                 throw new TaskException(FailureText);

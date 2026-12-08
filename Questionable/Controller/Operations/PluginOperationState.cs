@@ -1,6 +1,6 @@
 namespace Questionable.Controller.Operations;
 
-internal abstract class PluginOperationState(string providerName, string activity, TimeProvider? timeProvider = null)
+internal abstract class PluginOperationState(string providerName, Func<LocalText> activity, TimeProvider? timeProvider = null)
 {
     private readonly TimeProvider _clock = timeProvider ?? TimeProvider.System;
     private long? _unknownSince;
@@ -18,11 +18,12 @@ internal abstract class PluginOperationState(string providerName, string activit
     public ExternalOperationStatus Status { get; private set; }
     public string Message { get; private set; } = "";
     public bool IsFinished => Status is ExternalOperationStatus.Succeeded or ExternalOperationStatus.Failed or ExternalOperationStatus.Cancelled;
-    public string? BlockReason => !HasOperation ? null : NeedsConfirmation
-        ? $"Check {providerName}: finish or stop its work, then confirm it is stopped."
+    public LocalText? Block => !HasOperation ? null : NeedsConfirmation
+        ? _LE("Check {0}: finish or stop its work, then confirm it is stopped.", providerName)
         : IsAbandoned || Status == ExternalOperationStatus.CancelRequested
-            ? $"Waiting for {providerName} to stop its work."
-            : $"{providerName} is {activity}. Stop Questionable before starting other work.";
+            ? _LE("Waiting for {0} to stop its work.", providerName)
+            : _LE("{0} is {1}. Stop Questionable before starting other work.", providerName, activity());
+    public string? BlockReason => Block?.Shown;
 
     public bool CanConfirmIdle => HasOperation && NeedsConfirmation && Status == ExternalOperationStatus.Unknown && IdleSettled;
 
@@ -34,7 +35,7 @@ internal abstract class PluginOperationState(string providerName, string activit
     public Guid BeginRequest()
     {
         if (HasOperation)
-            throw new TaskException(BlockReason!);
+            throw new TaskException(Block!.Value);
 
         Id = Guid.NewGuid();
         Status = ExternalOperationStatus.Unknown;

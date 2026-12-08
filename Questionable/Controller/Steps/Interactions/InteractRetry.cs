@@ -20,7 +20,7 @@ internal sealed class InteractRetry(DateTime now)
             return false;
 
         if (++_tries > MaxTries)
-            throw new TaskException("The interaction didn't go through after several tries");
+            throw new TaskException(_LE("The interaction didn't go through after several tries"));
 
         _next = now + Interval;
         return true;

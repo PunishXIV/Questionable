@@ -298,8 +298,8 @@ internal sealed class QuestStopPolicy
     {
         _logger.LogInformation("Reached accept stopping point (quest: {QuestId})", quest.Id);
         Print(configStop
-            ? $"Accepted quest '{quest.Info.Name}', which is configured as a stopping point."
-            : $"Accepted quest '{quest.Info.Name}', stopping as requested.");
+            ? _LF("Accepted quest '{0}', which is configured as a stopping point.", quest.Info.Name)
+            : _LF("Accepted quest '{0}', stopping as requested.", quest.Info.Name));
     }
 
     public void ReportLevelTooLow(IQuestInfo quest, int playerLevel)

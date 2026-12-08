@@ -21,7 +21,6 @@ internal sealed class Configuration : IPluginConfiguration
 
     internal static void ClearRuntime(Configuration configuration) =>
         Interlocked.CompareExchange(ref _runtimeInstance, null, configuration);
-    #region Serialised data
     public const int PluginSetupVersion = 6;
     public const int PluginConfigVersion = 2;
     public int PluginSetupCompleteVersion { get; set; }
@@ -57,7 +56,6 @@ internal sealed class Configuration : IPluginConfiguration
     public Dictionary<string, Dictionary<string, JObject>> Profiles { get; set; } = [];
 
     public Dictionary<string, string> CharacterProfiles { get; set; } = [];
-    #endregion
 
     internal bool IsPluginSetupComplete() => PluginSetupCompleteVersion == PluginSetupVersion;
     internal void MarkPluginSetupComplete() => PluginSetupCompleteVersion = PluginSetupVersion;
@@ -72,7 +70,6 @@ internal sealed class Configuration : IPluginConfiguration
     internal GeneralConfiguration BaseGeneral => _general;
     internal AdvancedConfiguration BaseAdvanced => _advanced;
 
-    #region Character Profiles
     internal event EventHandler? LanguageChanged;
 
     internal void SetLanguage(string language)
@@ -311,9 +308,7 @@ internal sealed class Configuration : IPluginConfiguration
         CharacterProfiles.TryGetValue(contentId, out var profileName) && Profiles.ContainsKey(profileName)
             ? profileName
             : null;
-    #endregion
 
-    #region Variables
     // Saved by name in RewardOrder and RewardRulesOff.
     internal enum ERewardRule
     {
@@ -490,7 +485,7 @@ internal sealed class Configuration : IPluginConfiguration
         public bool RetryOnFailure { get; set; } = true;
         public int MaxAttempts { get; set; } = 5;
 
-        [SuppressMessage("Performance", "CA1822", Justification = "Will be fixed when no longer WIP")]
+        [SuppressMessage("Performance", "CA1822")]
         public byte RetryDifficulty => 2;
 
         public HashSet<uint> WhitelistedSinglePlayerDutyCfcIds { get; set; } = [];
@@ -640,7 +635,6 @@ internal sealed class Configuration : IPluginConfiguration
 
         public DateTimeOffset? LastCheck { get; set; }
     }
-    #endregion
     public sealed class ElementIdNConverter : JsonConverter<ElementId>
     {
         public override void WriteJson(JsonWriter writer, ElementId? value, JsonSerializer serializer) => writer.WriteValue(value?.ToString());

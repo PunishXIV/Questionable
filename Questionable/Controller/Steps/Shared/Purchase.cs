@@ -121,29 +121,29 @@ internal static class Purchase
         {
             string item = ItemName();
             _logger?.LogWarning("Skipped buying {Count}x {Item}: {Reason}", Task.ItemCount, item, e.Message);
-            _chatGui?.Print(_LF("Skipped buying {0}: {1}", item, e.Message), CommandHandler.MessageTag,
+            _chatGui?.Print(_LF("Skipped buying {0}: {1}", item, e.Shown), CommandHandler.MessageTag,
                 CommandHandler.TagColor);
         }
 
         private bool StartBuying()
         {
             if (_state.HasOperation)
-                throw new TaskException(_state.BlockReason!);
+                throw new TaskException(_state.Block!.Value);
             int owned = CountInInventory(Task);
             if (owned >= Task.ItemCount)
                 return false;
 
             if (Task.Quality == EItemQuality.HQ)
-                throw new TaskException("A shop cannot supply the required HQ quest item");
+                throw new TaskException(_LE("A shop cannot supply the required HQ quest item"));
 
             if (Task.Currency == Gil)
                 CheckGil(Task.ItemCount - owned);
 
             if (!_knightshopperIpc.IsReady())
-                throw NeedsPlayerException.PluginMissing("Knightshopper", "buying quest items");
+                throw NeedsPlayerException.PluginMissing("Knightshopper", _LE("buying quest items"));
 
             if (_knightshopperIpc.GetBusy() != false)
-                throw new NeedsPlayerException("Knightshopper is busy or unavailable; finish its current work before buying quest items");
+                throw new NeedsPlayerException(_LE("Knightshopper is busy or unavailable; finish its current work before buying quest items"));
 
             _movementController.Stop();
             long now = TimeProvider.System.GetTimestamp();
@@ -176,10 +176,10 @@ internal static class Purchase
                 _ when WaitsForLoad(result, TimeProvider.System.GetElapsedTime(_loadingSince ??= now)) => true,
                 KnightshopperIpc.EStartResult.EmptyList when CountInInventory(Task) >= Task.ItemCount => false,
                 KnightshopperIpc.EStartResult.NotAllowed => throw new TaskException(
-                    "Knightshopper blocked the purchase. Enable its IPC permissions and add Questionable to its allowed plugins."),
+                    _LE("Knightshopper blocked the purchase. Enable its IPC permissions and add Questionable to its allowed plugins.")),
                 KnightshopperIpc.EStartResult.InvalidCurrency when Task.Currency == CompanySeals => throw new TaskException(
-                    "This Knightshopper version can't buy with company seals. Update Knightshopper, then restart Questionable."),
-                var _ => throw new TaskException(string.Create(CultureInfo.InvariantCulture, $"Knightshopper didn't buy {Task.ItemCount}x {Task.ItemId} ({result}): {message}"))
+                    _LE("This Knightshopper version can't buy with company seals. Update Knightshopper, then restart Questionable.")),
+                var _ => throw new TaskException(_LE("Knightshopper didn't buy {0}x {1} ({2}): {3}", Task.ItemCount, Task.ItemId, result, message))
             };
         }
 
@@ -200,7 +200,7 @@ internal static class Purchase
             }
 
             if (!_operationId.HasValue || _state.Id != _operationId || _state.NeedsConfirmation)
-                throw new TaskException(_state.BlockReason ?? "Knightshopper is no longer buying for Questionable");
+                throw new TaskException(_state.Block ?? _LE("Knightshopper is no longer buying for Questionable"));
 
             ExternalOperationStatus status = _state.Status;
             switch (status)
@@ -217,15 +217,15 @@ internal static class Purchase
                     if (TimeProvider.System.GetElapsedTime(_completedAt.Value) < TimeSpan.FromSeconds(2))
                         return ETaskResult.StillRunning;
                     _state.TryClearFinished(_operationId);
-                    throw new TaskException(string.Create(CultureInfo.InvariantCulture, $"Knightshopper finished, but the inventory does not contain {Task.ItemCount}x {Task.ItemId}"));
+                    throw new TaskException(_LE("Knightshopper finished, but the inventory does not contain {0}x {1}", Task.ItemCount, Task.ItemId));
 
                 case ExternalOperationStatus.Failed:
                 case ExternalOperationStatus.Cancelled:
                     string message = _state.Message;
                     _state.TryClearFinished(_operationId);
                     if (message.Contains("MogVault is unavailable", StringComparison.Ordinal))
-                        throw new NeedsPlayerException($"Knightshopper needs the MogVault plugin to buy {ItemName()}. Install or update MogVault, then restart Questionable.");
-                    throw new TaskException(string.Create(CultureInfo.InvariantCulture, $"Knightshopper didn't buy {Task.ItemCount}x {Task.ItemId} ({status}): {message}"));
+                        throw new NeedsPlayerException(_LE("Knightshopper needs the MogVault plugin to buy {0}. Install or update MogVault, then restart Questionable.", ItemName()));
+                    throw new TaskException(_LE("Knightshopper didn't buy {0}x {1} ({2}): {3}", Task.ItemCount, Task.ItemId, status, message));
 
                 default:
                     return ETaskResult.StillRunning;
@@ -255,15 +255,15 @@ internal static class Purchase
         private static unsafe int CountInInventory(BuyTask task)
         {
             if (InventoryManager.Instance() == null)
-                throw new TaskException("Inventory is unavailable; cannot verify the purchase");
+                throw new TaskException(_LE("Inventory is unavailable; cannot verify the purchase"));
 
             return Inventory.Count(task.ItemId, task.Quality, equipped: true);
         }
     }
 
-    internal static string? GilShortage(uint price, int count, uint gil, string item)
+    internal static LocalText? GilShortage(uint price, int count, uint gil, string item)
     {
         long need = (long)price * count;
-        return need > gil ? string.Create(CultureInfo.InvariantCulture, $"Not enough gil to buy {count}x {item}: it costs {need} gil and you have {gil}.") : null;
+        return need > gil ? _LE("Not enough gil to buy {0}x {1}: it costs {2} gil and you have {3}.", count, item, need, gil) : null;
     }
 }

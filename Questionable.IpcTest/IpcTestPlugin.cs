@@ -7,7 +7,6 @@ using Dalamud.Plugin.Ipc;
 using Dalamud.Plugin.Services;
 namespace Questionable.IpcTest;
 
-// ReSharper disable once InconsistentNaming
 public sealed class IpcTestPlugin : IDalamudPlugin
 {
     private readonly IChatGui _chatGui;
@@ -91,7 +90,6 @@ public sealed class IpcTestPlugin : IDalamudPlugin
             _chatGui.PrintError("Unknown subcommand");
     }
 
-    // ReSharper disable once InconsistentNaming
     private sealed class IpcStepData
     {
         public required string InteractionType { get; set; }

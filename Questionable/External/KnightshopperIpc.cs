@@ -209,7 +209,7 @@ internal sealed class KnightshopperProvider(
 
 [RegisterSingleton]
 internal sealed class PurchaseState(TimeProvider? timeProvider = null)
-    : PluginOperationState("Knightshopper", "buying quest items", timeProvider)
+    : PluginOperationState("Knightshopper", () => _LE("buying quest items"), timeProvider)
 {
     public void ObservePurchase(Guid id, ExternalOperationStatus status, string message) =>
         ObserveStatus(id, status, message);

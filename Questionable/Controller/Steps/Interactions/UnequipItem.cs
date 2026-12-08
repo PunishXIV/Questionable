@@ -30,7 +30,7 @@ internal static class UnequipItem
         ILogger<Executor> logger) : EquipmentSlots.GearExecutor<Task>(dataManager)
     {
         protected override uint ItemId => Task.ItemId;
-        protected override string FailureText => "Unable to unequip gear.";
+        protected override LocalText FailureText => _LE("Unable to unequip gear.");
 
         protected override void CheckItem(Item item)
         {
@@ -64,7 +64,7 @@ internal static class UnequipItem
                 {
                     logger.LogWarning("Armory container {ArmoryType} is full, cannot unequip item {ItemId}",
                         armoryType, Task.ItemId);
-                    throw new NeedsPlayerException("Unable to unequip gear - armory chest is full.");
+                    throw new NeedsPlayerException(_LE("Unable to unequip gear - armory chest is full."));
                 }
 
                 logger.LogInformation(

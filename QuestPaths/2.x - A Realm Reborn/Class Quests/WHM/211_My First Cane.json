@@ -11,7 +11,13 @@
         {
           "InteractionType": "EquipItem",
           "ItemId": 1995,
-          "SkipConditions": {"StepIf": {"ExtraCondition": "NewGamePlus"}}
+          "SkipConditions": {
+            "StepIf": {
+              "Item": {
+                "NotInInventory": true
+              }
+            }
+          }
         },
         {
           "InteractionType": "CreateGearset",

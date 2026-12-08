@@ -379,6 +379,36 @@ public sealed class QuestFunctionsTests
     }
 
     [Fact]
+    public void Repeatable_RedoOnlyWhenDone()
+    {
+        _catalog.Add(TestQuestInfo.Create(357).With(nameof(QuestInfo.IsRepeatable), true).With(nameof(QuestInfo.RepeatsAnytime), true));
+        _catalog.Add(TestQuestInfo.Create(358).With(nameof(QuestInfo.IsRepeatable), true));
+        _state.Complete.Add(357);
+        _state.Complete.Add(358);
+
+        Assert.False(_functions.IsReadyToAcceptQuest(new QuestId(357)));
+        Assert.True(_functions.CanRedoQuest(new QuestId(357)));
+        Assert.False(_functions.CanRedoQuest(new QuestId(358)));
+        _state.Accepted.Add(357);
+        Assert.False(_functions.CanRedoQuest(new QuestId(357)));
+    }
+
+    [Fact]
+    public void ChocoboQuest_FirstOnceSealsReady()
+    {
+        GuideShows(513);
+        _state.GrandCompany = 1;
+        _state.CurrentClassJobId = (byte)Job.MRD;
+        _catalog.Add(TestQuestInfo.Create(701));
+        _catalog.ClassJobQuests.Add((QuestInfo)_catalog.Add(TestQuestInfo.Create(313)).Info);
+        _state.CompanySeals = 199;
+        Assert.Equal(new QuestId(513), _functions.GetCurrentQuestInternal(allowNewMsq: true).CurrentQuest);
+
+        _state.CompanySeals = 200;
+        Assert.Equal(new QuestId(701), _functions.GetCurrentQuestInternal(allowNewMsq: true).CurrentQuest);
+    }
+
+    [Fact]
     public void MainScenario_SkipsDoneOrHidden()
     {
         GuideShows(10);

@@ -109,7 +109,7 @@ internal static class EquipRecommended
             {
                 if (!stylist.WarnedMissing)
                 {
-                    chatGui.Print("You've set Stylist to manage equipped gear, but it is not installed. Using Vanilla until it is.", CommandHandler.MessageTag, CommandHandler.TagColor);
+                    chatGui.Print(_L("You've set Stylist to manage equipped gear, but it is not installed. Using Vanilla until it is."), CommandHandler.MessageTag, CommandHandler.TagColor);
                     stylist.WarnedMissing = true;
                 }
 
@@ -134,7 +134,7 @@ internal static class EquipRecommended
             InventoryManager* inventory = InventoryManager.Instance();
             PlayerState* player = PlayerState.Instance();
             if (gearsets == null || inventory == null || player == null)
-                throw new TaskException("Current equipment is unavailable.");
+                throw new TaskException(_LE("Current equipment is unavailable."));
 
             int index = gearsets->CurrentGearsetIndex;
             if (index < 0 || index >= gearsets->Entries.Length || !gearsets->IsValidGearset(index))
@@ -142,7 +142,7 @@ internal static class EquipRecommended
 
             InventoryContainer* equipped = inventory->GetInventoryContainer(InventoryType.EquippedItems);
             if (equipped == null || equipped->Items == null)
-                throw new TaskException("Current equipment is unavailable.");
+                throw new TaskException(_LE("Current equipment is unavailable."));
 
             if (!GearsetMatches(ref gearsets->Entries[index],
                     new ReadOnlySpan<InventoryItem>(equipped->Items, equipped->Size), player->CurrentClassJobId))
@@ -171,7 +171,7 @@ internal static class EquipRecommended
                     {
                         if (!IsRecommendedGearEquipped())
                         {
-                            chatGui.Print("Equipping recommended gear.", CommandHandler.MessageTag, CommandHandler.TagColor);
+                            chatGui.Print(_L("Equipping recommended gear."), CommandHandler.MessageTag, CommandHandler.TagColor);
                             recommendedEquipModule->EquipRecommendedGear();
                             _continueAt = DateTime.Now.AddSeconds(0.25);
                         }
@@ -199,7 +199,7 @@ internal static class EquipRecommended
                     return ETaskResult.StillRunning;
 
                 logger.LogWarning("Stylist stayed busy for 30 seconds; skipping the gear update");
-                chatGui.Print("Stylist stayed busy for 30 seconds, so the gear update was skipped this time.",
+                chatGui.Print(_L("Stylist stayed busy for 30 seconds, so the gear update was skipped this time."),
                     CommandHandler.MessageTag, CommandHandler.TagColor);
                 return ETaskResult.TaskComplete;
             }

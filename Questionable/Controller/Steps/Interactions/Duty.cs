@@ -143,14 +143,14 @@ internal static class Duty
 
             var operation = autoDuty.Operation;
             if (_operationId == null || operation.Id != _operationId)
-                throw new TaskException("AutoDuty is no longer running Questionable's duty.");
+                throw new TaskException(_LE("AutoDuty is no longer running Questionable's duty."));
             if (operation.NeedsConfirmation || operation.IsAbandoned)
-                throw new TaskException(operation.Message);
+                throw new TaskException(operation.Text);
             if (!operation.IsFinished)
                 return ETaskResult.StillRunning;
 
             bool completed = operation.Status == ExternalOperationStatus.Succeeded;
-            string message = operation.Message;
+            LocalText message = operation.Text;
             operation.TryClearFinished(_operationId);
             if (!completed)
                 throw new TaskException(message);
@@ -179,18 +179,18 @@ internal static class Duty
         private void StartDuty()
         {
             if (!territoryData.TryGetCfc(Task.CfcId, out var cfcData))
-                throw new TaskException("Failed to get territory ID for content finder condition");
+                throw new TaskException(_LE("Failed to get territory ID for content finder condition"));
 
             // Otherwise AutoDuty keeps queueing and the duty finder keeps refusing.
             if (GetPlayerLevel() is { } playerLevel && playerLevel > 0 && cfcData.RequiredLevel > playerLevel)
-                throw new NeedsPlayerException(_LF("Stopped: '{0}' needs level {1} (you're level {2}).",
+                throw new NeedsPlayerException(_LE("Stopped: '{0}' needs level {1} (you're level {2}).",
                     cfcData.Name, cfcData.RequiredLevel, playerLevel));
 
             Mode dutyMode = Task.Mode;
-            short currentItemLevel = GetItemLevel(gearStatsCalculator) ?? throw new TaskException("Equipped items unavailable");
+            short currentItemLevel = GetItemLevel(gearStatsCalculator) ?? throw new TaskException(_LE("Equipped items unavailable"));
             if (cfcData.RequiredItemLevel > currentItemLevel)
                 throw new NeedsPlayerException(
-                    string.Create(CultureInfo.InvariantCulture, $"Could not use AutoDuty to queue for {cfcData.Name}, required item level: {cfcData.RequiredItemLevel}, current item level: {currentItemLevel}."));
+                    _LE("Could not use AutoDuty to queue for {0}, required item level: {1}, current item level: {2}.", cfcData.Name, cfcData.RequiredItemLevel, currentItemLevel));
             if (dutyMode == Mode.Regular &&
                 (!Task.AllowUnsync || !configuration.Duties.RunUnsynced))
                 dutyMode = Mode.Support;
@@ -201,7 +201,7 @@ internal static class Duty
             if (NeedsDutyFinder(dutyMode, territoryData.HasDutySupport(Task.CfcId)))
             {
                 gameFunctions.OpenDutyFinder(Task.CfcId);
-                throw new NeedsPlayerException(_LF("Stopped: '{0}' has no Duty Support. Queue for it in the Duty Finder, then start again.",
+                throw new NeedsPlayerException(_LE("Stopped: '{0}' has no Duty Support. Queue for it in the Duty Finder, then start again.",
                     cfcData.Name));
             }
 

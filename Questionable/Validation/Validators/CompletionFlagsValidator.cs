@@ -21,7 +21,7 @@ internal sealed class CompletionFlagsValidator : IQuestValidator
                                 if (value == null)
                                     return 0;
 
-                                // this isn't perfect, as it assumes {High: 1, Low: null} == {High: 1, Low: 0}
+                                // Treats {High: 1, Low: null} the same as {High: 1, Low: 0}.
                                 return (long)BitOperations.RotateLeft(
                                     (ulong)(value.High.GetValueOrDefault() * 16 + value.Low.GetValueOrDefault()), 8 * y);
                             })

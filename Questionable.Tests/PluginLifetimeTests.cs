@@ -1,8 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Xunit;
 
-#pragma warning disable CA2007
-
 namespace Questionable.Tests;
 
 public sealed class PluginLifetimeTests

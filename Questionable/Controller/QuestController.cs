@@ -638,7 +638,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
                 ExecuteNextStep();
                 return true;
             case StuckWatch.EResult.Stop:
-                if (task != null && TryFailOptionalGroup(new TaskException("No progress after retries"), task))
+                if (task != null && TryFailOptionalGroup(new TaskException(_LE("No progress after retries")), task))
                 {
                     _stuckWatch.Reset();
                     return true;
@@ -701,7 +701,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
             if (!_clientState.IsLoggedIn)
             {
                 ResetState();
-                DebugState = "Not logged in";
+                DebugState = _L("Not logged in");
                 return;
             }
 
@@ -722,7 +722,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
             if (QuestSelectionController.ShouldHoldStartedQuest(StartedQuest, SelectionState.BetweenAreas))
             {
-                DebugState = "Loading";
+                DebugState = _L("Loading");
                 return;
             }
 
@@ -745,7 +745,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
                 _manualTasks &= IsRunning;
                 if (_manualTasks && AutomationType == EAutomationType.Manual)
                 {
-                    DebugState = "Manual tasks";
+                    DebugState = _L("Manual tasks");
                     return;
                 }
 
@@ -772,6 +772,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
     {
         // Observe acceptances before a quest or sequence change replaces the queue.
         bool wasRunning = AutomationType != EAutomationType.Manual;
+        _priorityManager.DropRedone(_questFunctions.IsQuestAccepted);
         _acceptance.ObserveQueued(_taskQueue, _questFunctions.IsQuestAccepted, TryStopOnQuestAccepted);
         if (wasRunning && AutomationType == EAutomationType.Manual)
             return true;
@@ -780,7 +781,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         {
             if (!_questFunctions.IsQuestAccepted(PendingQuest.Quest.Id))
             {
-                DebugState = $"Waiting for Leve {PendingQuest.Quest.Id}";
+                DebugState = _LF("Waiting for Leve {0}", PendingQuest.Quest.Id);
                 return true;
             }
 
@@ -946,14 +947,14 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         if (_gameFunctions.IsOccupied())
         {
             _journalSince = null;
-            DebugState = "Waiting for the next priority quest";
+            DebugState = _L("Waiting for the next priority quest");
             return true;
         }
 
         _journalSince ??= DateTime.Now;
         if (QuestSelectionController.IsSettling(_journalSince.Value, DateTime.Now))
         {
-            DebugState = "Waiting for the next priority quest";
+            DebugState = _L("Waiting for the next priority quest");
             return true;
         }
 
@@ -1024,7 +1025,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
     private void StopWithNoQuest()
     {
-        DebugState = "No quest active";
+        DebugState = _L("No quest active");
         if (AutomationType != EAutomationType.Manual &&
             _questFunctions.LevelLockedMainScenario() is var (lockedMsq, playerLevel))
         {
@@ -1052,19 +1053,19 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
     {
         if (_gameFunctions.IsOccupied())
         {
-            DebugState = "Occupied";
+            DebugState = _L("Occupied");
             return true;
         }
 
         if (_movementController.IsPathRunning)
         {
-            DebugState = "Path is running";
+            DebugState = _L("Path is running");
             return true;
         }
 
         if (DateTime.Now < _safeAnimationEnd)
         {
-            DebugState = "Waiting for Animation";
+            DebugState = _L("Waiting for Animation");
             return true;
         }
 
@@ -1076,7 +1077,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         switch (QuestStepPlanner.CheckStep(questToRun))
         {
             case EStepState.UnknownSequence:
-                DebugState = $"Sequence {questToRun.Sequence} not found";
+                DebugState = _LF("Sequence {0} not found", questToRun.Sequence);
                 // Quest battles move the quest on before they end (2977).
                 if (_condition[ConditionFlag.BoundByDuty])
                     return;
@@ -1090,7 +1091,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
                 return;
 
             case EStepState.Completed:
-                DebugState = "Step completed";
+                DebugState = _L("Step completed");
                 if (!_taskQueue.AllTasksComplete)
                     CheckNextTasks("Step complete");
                 else if (AutomationType != EAutomationType.Manual && questToRun.Quest.Id is AetherCurrentId zoneId &&
@@ -1102,7 +1103,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
                 return;
 
             case EStepState.UnknownStep:
-                DebugState = "Step not found";
+                DebugState = _L("Step not found");
                 if (AutomationType != EAutomationType.Manual)
                 {
                     _stopPolicy.ReportNoStep(questToRun);
@@ -1737,6 +1738,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         public bool IsComplete(ElementId questId) => controller._questFunctions.IsPriorityQuestDone(questId);
         public bool IsReadyToAccept(ElementId questId, bool ignoreLevel = false) =>
             controller._questFunctions.IsReadyToAcceptQuest(questId, ignoreLevel);
+        public bool CanRedo(ElementId questId) => controller._questFunctions.CanRedoQuest(questId);
         public bool HasClassJobAtQuestLevel(ElementId questId) => controller._questFunctions.HasClassJobAtQuestLevel(questId);
         public byte GetSequence(ElementId questId) => controller._questFunctions.GetQuestProgressInfo(questId)?.Sequence ?? 0;
         public QuestReference GetCurrentQuest(bool allowNewMsq, bool skipPriority = false) =>

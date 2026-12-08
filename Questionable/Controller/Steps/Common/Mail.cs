@@ -140,7 +140,7 @@ internal static class Mail
             {
                 StopMogmail();
                 Finish();
-                throw new TaskException(string.Create(CultureInfo.InvariantCulture, $"Mogmail didn't finish claiming within {GiveUpAfter.TotalMinutes} minutes"));
+                throw new TaskException(_LE("Mogmail didn't finish claiming within {0} minutes", GiveUpAfter.TotalMinutes));
             }
 
             if (DateTime.Now < _nextTry)

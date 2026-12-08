@@ -224,15 +224,15 @@ internal sealed class WrathComboModule : ICombatModule, IDisposable
     {
         _bossModIpc.VerifyPreset();
         if (_lease == null)
-            throw new TaskException("Wrath Combo stopped letting Questionable control it.");
+            throw new TaskException(_LE("Wrath Combo stopped letting Questionable control it."));
         try
         {
             if (!WrathIPCWrapper.IPCReady())
-                throw NeedsPlayerException.PluginMissing("WrathCombo", "combat");
+                throw NeedsPlayerException.PluginMissing("WrathCombo", _LE("combat"));
         }
         catch (Exception e) when (e is not TaskException)
         {
-            throw NeedsPlayerException.PluginMissing("WrathCombo", "combat", e);
+            throw NeedsPlayerException.PluginMissing("WrathCombo", _LE("combat"), e);
         }
     }
 

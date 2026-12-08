@@ -165,7 +165,7 @@ internal sealed class QuestRegistry : IDisposable
                 {
                     _quests.Clear();
 
-                    _chatGui.PrintError($"Unable to load quests - {e.GetType().Name}: {e.Message}", CommandHandler.MessageTag, CommandHandler.TagColor);
+                    _chatGui.PrintError(_LF("Unable to load quests - {0}: {1}", e.GetType().Name, e.Message), CommandHandler.MessageTag, CommandHandler.TagColor);
                     _logger.LogError(e, "Failed to load quests from project directory");
                 }
             }
@@ -201,7 +201,7 @@ internal sealed class QuestRegistry : IDisposable
             {
                 _logger.LogError(e, "Failed to load quests from project directory");
                 _ = _framework.RunOnFrameworkThread(() => _chatGui.PrintError(
-                    $"Unable to load quests from the project folder - {e.GetType().Name}: {e.Message}",
+                    _LF("Unable to load quests from the project folder - {0}: {1}", e.GetType().Name, e.Message),
                     CommandHandler.MessageTag, CommandHandler.TagColor));
             }
         }, token);

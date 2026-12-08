@@ -106,7 +106,7 @@ internal sealed class TextAdvanceIpc : Ipc, IDisposable
         }
     }
 
-    // Another plugin can pause TextAdvance even while we control it.
+    // Another plugin can pause TextAdvance even while Questionable controls it.
     private void WarnIfPaused()
     {
         // MappingTheRealm and teleports pause TextAdvance briefly.

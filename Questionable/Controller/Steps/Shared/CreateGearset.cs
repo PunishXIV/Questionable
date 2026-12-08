@@ -30,20 +30,20 @@ internal static class CreateGearset
             if (!clientState.IsLoggedIn)
             {
                 logger.LogWarning("Cannot create gearset: player is not logged in");
-                throw new TaskException("Player is not logged in");
+                throw new TaskException(_LE("Player is not logged in"));
             }
 
             RaptureGearsetModule* gearsetModule = RaptureGearsetModule.Instance();
             if (gearsetModule == null)
             {
                 logger.LogWarning("Cannot create gearset: RaptureGearsetModule is not available");
-                throw new TaskException("Gearset system is not available");
+                throw new TaskException(_LE("Gearset system is not available"));
             }
 
             if (condition[ConditionFlag.InCombat])
             {
                 logger.LogWarning("Cannot create gearset: player is in combat");
-                throw new TaskException("Cannot create gearset while in combat");
+                throw new TaskException(_LE("Cannot create gearset while in combat"));
             }
 
             byte job = FFXIVClientStructs.FFXIV.Client.Game.UI.PlayerState.Instance()->CurrentClassJobId;
@@ -71,7 +71,7 @@ internal static class CreateGearset
             if (gearsetId < 0)
             {
                 logger.LogError("Failed to create gearset (all slots may be full)");
-                throw new NeedsPlayerException("Failed to create gearset - all slots may be full");
+                throw new NeedsPlayerException(_LE("Failed to create gearset - all slots may be full"));
             }
 
             logger.LogInformation("Successfully created gearset in slot {GearsetId}", gearsetId);

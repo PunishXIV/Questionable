@@ -70,7 +70,7 @@ internal sealed class QuestTooltipComponent
             ImGui.TextUnformatted(_L("Event"));
         }
 
-        if (questInfo.IsRepeatable)
+        if (questInfo.IsRepeatable && tooltipText != _L("Repeatable"))
         {
             ImGui.SameLine();
             ImGui.TextUnformatted(_L("Repeatable"));
@@ -128,10 +128,12 @@ internal sealed class QuestTooltipComponent
         ImGui.Text(_LF("Job: {0}", category));
 
         if (questInfo.AlliedSociety != EAlliedSociety.None)
-            ImGui.Text(_LF("Society: {0}", questInfo.AlliedSociety));
+            ImGui.Text(_LF("Society: {0}", UiUtils.SocietyName(questInfo.AlliedSociety)));
 
         if (info.AlliedSocietyRank != EAlliedSocietyRank.None)
-            ImGui.Text(_LF("Rank: {0}{1}", info.AlliedSocietyRank, (info.NeedsFullReputation ? " (maxed)" : "")));
+            ImGui.Text(info.NeedsFullReputation
+                ? _LF("Rank: {0} (maxed)", UiUtils.RankName(info.AlliedSocietyRank))
+                : _LF("Rank: {0}", UiUtils.RankName(info.AlliedSocietyRank)));
 
         DrawQuestUnlocks(questInfo, 0, showItemRewards);
     }

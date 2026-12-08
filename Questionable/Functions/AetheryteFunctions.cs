@@ -98,7 +98,7 @@ internal sealed unsafe class AetheryteFunctions
 
             if (ActionManager.Instance()->GetActionStatus(ActionType.Action, TeleportAction) == 0)
             {
-                // fallback if return isn't available or (more likely) on a different aetheryte
+                // Return isn't available or goes to another aetheryte.
                 _logger.LogInformation("Teleporting to aetheryte {AetheryteId}", aetheryteId);
                 return Telepo.Instance()->Teleport(aetheryteId, subIndex);
             }

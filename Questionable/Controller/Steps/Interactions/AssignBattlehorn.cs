@@ -72,7 +72,7 @@ internal static class AssignBattlehorn
 
             if (DateTime.Now > _deadline)
                 throw new TaskException(
-                    $"Couldn't put pet {Task.PetId} on battlehorn {Task.Battlehorn}; assign it in the Master's Bestiary, then restart.");
+                    _LE("Couldn't put pet {0} on battlehorn {1}; assign it in the Master's Bestiary, then restart.", Task.PetId, Task.Battlehorn));
             if (DateTime.Now < _nextTry)
                 return ETaskResult.StillRunning;
             _nextTry = DateTime.Now.AddSeconds(1);
@@ -93,7 +93,7 @@ internal static class AssignBattlehorn
                     {
                         if (reader.PageCount == 0 || ++_pagesTried > reader.PageCount)
                             throw new TaskException(
-                                $"Pet {Task.PetId} isn't in the Master's Bestiary (clear its filter if one is set).");
+                                _LE("Pet {0} isn't in the Master's Bestiary (clear its filter if one is set).", Task.PetId));
                         Bestiary.NextPage(bestiary, reader);
                         _step = EStep.Find;
                         return ETaskResult.StillRunning;
@@ -118,7 +118,7 @@ internal static class AssignBattlehorn
                     int index = Array.FindIndex(entries, x => GameFunctions.GameStringEquals(x.Text, label));
                     if (index < 0)
                         throw new TaskException(
-                            $"The pet's menu has no '{label}' ({string.Join(", ", entries.Select(x => x.Text))}).");
+                            _LE("The pet's menu has no '{0}' ({1}).", label, string.Join(", ", entries.Select(x => x.Text))));
 
                     logger.LogInformation("Choosing '{Label}'", label);
                     if (entries[index].Select())

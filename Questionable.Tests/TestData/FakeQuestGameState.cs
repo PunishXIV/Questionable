@@ -73,6 +73,7 @@ internal sealed class FakeQuestGameState : IQuestGameState
     public bool IsAetheryteUnlocked(EAetheryteLocation aetheryte) => !LockedAetherytes.Contains(aetheryte);
     public bool IsTeleportUnlocked { get; set; } = true;
     public int Gil { get; set; } = 100_000;
+    public int CompanySeals { get; set; }
     public IReadOnlyDictionary<uint, uint>? TeleportCosts { get; set; }
     public Dictionary<uint, List<EAetheryteLocation>> Aetherytes { get; } = [];
     public IReadOnlyList<EAetheryteLocation> AetherytesIn(uint territoryId) => Aetherytes.GetValueOrDefault(territoryId) ?? [];

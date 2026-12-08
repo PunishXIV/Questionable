@@ -7,8 +7,6 @@ using Questionable.Model;
 using Questionable.PathData;
 using Xunit;
 
-#pragma warning disable CA2007
-
 namespace Questionable.Tests.PathData;
 
 public sealed class PathDataUpdaterLifetimeTests

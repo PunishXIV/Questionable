@@ -23,7 +23,7 @@ internal sealed class NavCheck(
     public void Stop()
     {
         if (_cancel == null)
-            Print("No nav check is running.");
+            Print(_L("No nav check is running."));
         else
             _cancel.Cancel();
     }
@@ -32,13 +32,13 @@ internal sealed class NavCheck(
     {
         if (_cancel != null)
         {
-            Print("A nav check is already running; /qst navcheck stop ends it.");
+            Print(_L("A nav check is already running; /qst navcheck stop ends it."));
             return;
         }
 
         if (!mappingTheRealm.IsReady())
         {
-            Print("MappingTheRealm isn't loaded.");
+            Print(_L("MappingTheRealm isn't loaded."));
             return;
         }
 
@@ -50,14 +50,14 @@ internal sealed class NavCheck(
             .ToList();
         if (steps.Count == 0)
         {
-            Print("No positioned steps to check.");
+            Print(_L("No positioned steps to check."));
             return;
         }
 
         _cancel = new CancellationTokenSource();
         CancellationToken token = _cancel.Token;
         string path = Path.Combine(pluginInterface.ConfigDirectory.FullName, "navcheck", $"{reportName}.tsv");
-        Print($"Checking {steps.Count} steps...");
+        Print(_LF("Checking {0} steps...", steps.Count));
         _ = Task.Run(async () =>
         {
             try
@@ -77,17 +77,17 @@ internal sealed class NavCheck(
 
                 Directory.CreateDirectory(Path.GetDirectoryName(path)!);
                 await File.WriteAllLinesAsync(path, rows, token).ConfigureAwait(false);
-                await PrintOnFramework(string.Create(CultureInfo.InvariantCulture, $"Nav check done: {steps.Count - unreachable}/{steps.Count} reachable. Report: {path}"))
+                await PrintOnFramework(_LF("Nav check done: {0}/{1} reachable. Report: {2}", steps.Count - unreachable, steps.Count, path))
                     .ConfigureAwait(false);
             }
             catch (OperationCanceledException)
             {
-                await PrintOnFramework("Nav check cancelled.").ConfigureAwait(false);
+                await PrintOnFramework(_L("Nav check cancelled.")).ConfigureAwait(false);
             }
             catch (Exception e)
             {
                 logger.LogError(e, "Nav check failed");
-                await PrintOnFramework($"Nav check stopped: {e.Message}").ConfigureAwait(false);
+                await PrintOnFramework(_LF("Nav check stopped: {0}", e.Message)).ConfigureAwait(false);
             }
             finally
             {

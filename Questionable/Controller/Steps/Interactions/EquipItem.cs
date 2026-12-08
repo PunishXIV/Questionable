@@ -52,7 +52,7 @@ internal static class EquipItem
         ];
 
         protected override uint ItemId => Task.ItemId;
-        protected override string FailureText => "Unable to equip gear.";
+        protected override LocalText FailureText => _LE("Unable to equip gear.");
 
         protected override unsafe bool IsDone(InventoryManager* inventoryManager) =>
             EquipmentSlots.IsEquipped(inventoryManager, TargetSlots, Task.ItemId);
@@ -105,7 +105,7 @@ internal static class EquipItem
                 }
             }
 
-            throw new TaskException($"Could not equip item {Task.ItemId}.");
+            throw new TaskException(_LE("Could not equip item {0}.", Task.ItemId));
         }
     }
 }

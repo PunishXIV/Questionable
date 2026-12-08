@@ -288,9 +288,10 @@ internal sealed class CraftingState(TimeProvider? timeProvider = null)
     public bool HasOperation => Id.HasValue;
     public bool NeedsConfirmation { get; private set; }
 
-    public string? BlockReason => !HasOperation ? null : NeedsConfirmation
-        ? "Artisan may still have crafting work. Finish or stop it in Artisan, then confirm it is stopped."
-        : "Artisan is handling a crafting request. Stop Questionable before starting other work.";
+    public LocalText? Block => !HasOperation ? null : NeedsConfirmation
+        ? _LE("Artisan may still have crafting work. Finish or stop it in Artisan, then confirm it is stopped.")
+        : _LE("Artisan is handling a crafting request. Stop Questionable before starting other work.");
+    public string? BlockReason => Block?.Shown;
 
     public bool CanConfirmIdle => HasOperation && NeedsConfirmation && IdleSettled;
 
@@ -302,7 +303,7 @@ internal sealed class CraftingState(TimeProvider? timeProvider = null)
     public Guid BeginRequest()
     {
         if (HasOperation)
-            throw new TaskException(BlockReason!);
+            throw new TaskException(Block!.Value);
 
         Id = Guid.NewGuid();
         NeedsConfirmation = false;

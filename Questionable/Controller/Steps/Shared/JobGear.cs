@@ -95,7 +95,9 @@ internal static class JobGear
                     gearStats.CalculateAverageItemLevel(equipped));
             if (choice == null)
             {
-                reason = string.Create(CultureInfo.InvariantCulture, $"No unlocked job gear set that {job} at level {playerLevel} can wear{(level != null ? string.Create(CultureInfo.InvariantCulture, $" at level {level}") : "")}.");
+                reason = level != null
+                    ? _LF("No unlocked job gear set that {0} at level {1} can wear at level {2}.", job, playerLevel, level)
+                    : _LF("No unlocked job gear set that {0} at level {1} can wear.", job, playerLevel);
                 return [];
             }
 
@@ -109,7 +111,7 @@ internal static class JobGear
             {
                 Remember(configuration, contentId, job, choice.Level);
                 pluginInterface.SavePluginConfig(configuration);
-                reason = string.Create(CultureInfo.InvariantCulture, $"You already have every piece of the level {choice.Level} set for {job}.");
+                reason = _LF("You already have every piece of the level {0} set for {1}.", choice.Level, job);
                 return [];
             }
 
@@ -124,7 +126,7 @@ internal static class JobGear
 
             logger.LogInformation("Collecting level {Level} job gear from {Shop}: {Items}", choice.Level,
                 chosen.ShopName, string.Join(", ", missing));
-            reason = string.Create(CultureInfo.InvariantCulture, $"Collecting the level {choice.Level} set for {job} from {chosen.ShopName} ({missing.Count} pieces).");
+            reason = _LF("Collecting the level {0} set for {1} from {2} ({3} pieces).", choice.Level, job, chosen.ShopName, missing.Count);
             return
             [
                 new Travel.Task(chosen.Vendor.TerritoryId, chosen.Vendor.Position, chosen.Vendor.NpcId),
@@ -186,7 +188,7 @@ internal static class JobGear
             if (DateTime.Now > _giveUpAt)
             {
                 Finish();
-                throw new TaskException(string.Create(CultureInfo.InvariantCulture, $"the vendor's shop didn't hand out the gear within {GiveUpAfter.TotalSeconds} seconds"));
+                throw new TaskException(_LE("the vendor's shop didn't hand out the gear within {0} seconds", GiveUpAfter.TotalSeconds));
             }
 
             if (DateTime.Now < _nextTry)
@@ -226,7 +228,7 @@ internal static class JobGear
                 if (!missing.Contains(item.ItemId))
                     continue;
                 if (item.IsOwned || item.IsUnavailable)
-                    throw new TaskException($"the shop won't hand out item {item.ItemId} (owned: {item.IsOwned})");
+                    throw new TaskException(_LE("the shop won't hand out item {0} (owned: {1})", item.ItemId, item.IsOwned));
 
                 logger.LogInformation("Taking {ItemId} from {Shop}", item.ItemId, Task.ShopName);
                 AtkValue result = new();
@@ -240,14 +242,14 @@ internal static class JobGear
                 return ETaskResult.StillRunning;
             }
 
-            throw new TaskException($"item {missing[0]} isn't in '{Task.ShopName}'");
+            throw new TaskException(_LE("item {0} isn't in '{1}'", missing[0], Task.ShopName));
         }
 
         private unsafe ETaskResult PickShop(AtkUnitBase* addon, List<string> entries)
         {
             int index = entries.FindIndex(x => GameFunctions.GameStringEquals(x, Task.ShopName));
             if (index < 0)
-                throw new TaskException($"the vendor's menu has no '{Task.ShopName}' ({string.Join(", ", entries)})");
+                throw new TaskException(_LE("the vendor's menu has no '{0}' ({1})", Task.ShopName, string.Join(", ", entries)));
 
             logger.LogInformation("Picking {Shop} in the vendor's menu", Task.ShopName);
             addon->FireCallbackInt(index);

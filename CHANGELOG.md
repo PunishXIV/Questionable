@@ -1,3 +1,5 @@
-- Bug fix: Questionable no longer gives up with "Still stuck" while vnavmesh is still building the map of a new zone. -Kage
-- Bug fix: "Simply to Dye For" is no longer started before you have finished a level 50 job quest, which the game needs before it offers it. -Kage
-- Bug fix: Quest items are no longer refused with "Cannot use while casting" during a fight; Questionable waits for a gap between your rotation's casts. -Kage
+- Bug fix: "My Little Chocobo" now comes first as soon as you have 200 company seals, so you get your chocobo before Questionable sends you around on foot for class quests. -Kage
+- Bug fix: Crafting quests no longer try to buy materials from a shop you haven't unlocked yet (such as Linen Yarn from the sylphic vendor); Questionable gathers them or tells you what's missing. -Kage
+- Bug fix: The Start button on the Priority Quests tab now runs the character list when your character is ticked on it, so Questionable moves on to the next character when the run ends. -Kage
+- New: Japanese, Chinese (Simplified and Traditional) and Korean translations are complete, including error and chat messages. -Kage
+- New: Quests you can repeat at any time (such as the Zodiac and Manderville weapon quests) can be done again by adding them to Priority Quests; they leave the list once done. The journal shows them as Repeatable instead of Complete, and "Add all to Priority Quests" includes them. -Kage

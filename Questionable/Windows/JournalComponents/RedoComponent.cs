@@ -65,7 +65,7 @@ internal sealed class RedoComponent
         ImGui.Text(_L("Active:"));
         ImGui.SameLine();
         redoUtil.TryGetActiveChapter(out var activeChapter);
-        ImGui.Text(activeChapter?.ChapterName.ToString(null, CultureInfo.CurrentCulture) ?? ("None"));
+        ImGui.Text(activeChapter?.ChapterName.ToString(null, CultureInfo.CurrentCulture) ?? _L("None"));
         ImGui.SameLine();
         ImGui.SetNextItemWidth(230 * ImGui.GetIO().FontGlobalScale);
         _ = ImGui.InputTextWithHint("###RedoComponentFilter", _L("Filter NG+ categories"), ref _filter, maxLength: 20);

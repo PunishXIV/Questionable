@@ -20,7 +20,7 @@ internal static class AetherCurrent
             if (!aetherCurrentData.IsValid(step.TerritoryId, step.AetherCurrentId.Value))
             {
                 chatGui.PrintError(
-                    $"Aether current with id {step.AetherCurrentId} is referencing an invalid aether current, will skip attunement",
+                    _LF("Aether current with id {0} is referencing an invalid aether current, will skip attunement", step.AetherCurrentId),
                     CommandHandler.MessageTag, CommandHandler.TagColor);
                 return null;
             }

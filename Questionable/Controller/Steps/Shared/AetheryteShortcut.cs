@@ -55,7 +55,7 @@ internal static class AetheryteShortcut
             if (!aetheryteFunctions.CanTeleport(Task.TargetAetheryte))
             {
                 if (!aetheryteFunctions.IsTeleportUnlocked())
-                    throw new NeedsPlayerException("Teleport is not unlocked, attune to any aetheryte first.");
+                    throw new NeedsPlayerException(_LE("Teleport is not unlocked, attune to any aetheryte first."));
 
                 _continueAt = DateTime.Now.AddSeconds(1);
                 return false;
@@ -65,7 +65,7 @@ internal static class AetheryteShortcut
 
             if (!aetheryteFunctions.IsAetheryteUnlocked(Task.TargetAetheryte))
             {
-                throw new NeedsPlayerException("Aetheryte is not unlocked");
+                throw new NeedsPlayerException(_LE("Aetheryte is not unlocked"));
             }
 
             if (!_societyPause && Task.ElementId != null && questRegistry.TryGetQuest(Task.ElementId, out Quest? quest) && quest.Info.AlliedSociety != EAlliedSociety.None)
@@ -82,7 +82,7 @@ internal static class AetheryteShortcut
                 return true;
             }
 
-            throw new TaskException("Unable to teleport to aetheryte");
+            throw new TaskException(_LE("Unable to teleport to aetheryte"));
         }
 
         public override bool WasInterrupted() => condition[ConditionFlag.InCombat] || base.WasInterrupted();

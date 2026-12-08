@@ -313,7 +313,7 @@ internal sealed class FeeshProvider(FeeshIpc feeshIpc, FishingState operation)
 
 [RegisterSingleton]
 internal sealed class FishingState(TimeProvider? timeProvider = null)
-    : PluginOperationState("Feesh", "fishing for quest items", timeProvider)
+    : PluginOperationState("Feesh", () => _LE("fishing for quest items"), timeProvider)
 {
     private readonly TimeProvider _clock = timeProvider ?? TimeProvider.System;
     private long _requestedAt;

@@ -55,7 +55,7 @@ internal static class Jump
 
             // MappingTheRealm can't jump.
             if (!navmesh.MoveStraight(Task.Destination.Position))
-                throw new TaskException("vnavmesh couldn't start the run-up for the jump");
+                throw new TaskException(_LE("vnavmesh couldn't start the run-up for the jump"));
             _startedAt = DateTime.Now;
             framework.RunOnTick(() =>
                 {
@@ -143,7 +143,7 @@ internal static class Jump
             }
 
             if (_attempts >= 50)
-                throw new TaskException("Tried to jump too many times, didn't reach the target");
+                throw new TaskException(_LE("Tried to jump too many times, didn't reach the target"));
 
             _continueAt = DateTime.Now + TimeSpan.FromSeconds(Task.Destination.DelaySeconds ?? 0.5f);
             return ETaskResult.StillRunning;

@@ -22,7 +22,6 @@ public class NamespaceShadowingTests
         {
             TypeDefinition td = md.GetTypeDefinition(handle);
 
-            // Nested types have no namespace of their own.
             if (td.IsNested)
                 continue;
 

@@ -8,24 +8,24 @@ internal sealed class AlliedSocietyData
     public ReadOnlyDictionary<ushort, AlliedSocietyMount> Mounts { get; } =
         new Dictionary<ushort, AlliedSocietyMount>
         {
-            { 23, new([1008327, 1005848, 1005860, 1005581], EAetheryteLocation.SouthernThanalanLittleAlaMhigo) }, // amaljaa
-            { 24, new([1008334, 1008332], EAetheryteLocation.EastShroudHawthorneHut) }, // sylphs
-            { 66, new([1016093, 1016087], EAetheryteLocation.SeaOfCloudsOkZundu) }, //vanu
-            { 79, new([1017031, 1016837, 1016838], EAetheryteLocation.DravanianForelandsAnyxTrine) }, //vath
-            { 88, new([1017470, 1017432], EAetheryteLocation.ChurningMistsZenith) }, //moogle
-            { 89, new([1017322], EAetheryteLocation.ChurningMistsZenith) }, //moogle
-            { 137, new([1024218], EAetheryteLocation.RubySeaTamamizu) }, //Kojin  
-            { 147, new([1024777, 1024912], EAetheryteLocation.FringesPeeringStones) }, //ananta marid
-            { 149, new([1024775, 1024900], EAetheryteLocation.FringesPeeringStones) }, //ananta griffin
-            { 165, new([1025610, 1025707], EAetheryteLocation.AzimSteppeDhoroIloh) }, //namazu
-            { 210, new([1031811], EAetheryteLocation.IlMhegLydhaLran) }, //Pixie
-            { 221, new([1032663], EAetheryteLocation.RaktikaFanow) }, //Qitari Done
-            { 227, new([1033715], EAetheryteLocation.LakelandOstallImperative) }, //Dwarf
-            { 296, new([1042302], EAetheryteLocation.ThavnairYedlihmad) }, //Arkadosa
-            { 307, new([1044060, 1044072, 1044066], EAetheryteLocation.UltimaThuleBaseOmicron) }, //Omicron
-            { 309, new([1044408, 1044403], EAetheryteLocation.MareLamentorumBestwaysBurrow) }, // rabbits
-            { 369, new([1051798], EAetheryteLocation.KozamaukaDockPoga) }, //pelu
-            { 391, new([1052562], EAetheryteLocation.YakTelMamook) }, //mamook
+            { 23, new([1008327, 1005848, 1005860, 1005581], EAetheryteLocation.SouthernThanalanLittleAlaMhigo) }, // Amalj'aa
+            { 24, new([1008334, 1008332], EAetheryteLocation.EastShroudHawthorneHut) }, // Sylphs
+            { 66, new([1016093, 1016087], EAetheryteLocation.SeaOfCloudsOkZundu) }, // Vanu Vanu
+            { 79, new([1017031, 1016837, 1016838], EAetheryteLocation.DravanianForelandsAnyxTrine) }, // Vath
+            { 88, new([1017470, 1017432], EAetheryteLocation.ChurningMistsZenith) }, // Moogles
+            { 89, new([1017322], EAetheryteLocation.ChurningMistsZenith) }, // Moogles
+            { 137, new([1024218], EAetheryteLocation.RubySeaTamamizu) }, // Kojin
+            { 147, new([1024777, 1024912], EAetheryteLocation.FringesPeeringStones) }, // Ananta (marid)
+            { 149, new([1024775, 1024900], EAetheryteLocation.FringesPeeringStones) }, // Ananta (griffin)
+            { 165, new([1025610, 1025707], EAetheryteLocation.AzimSteppeDhoroIloh) }, // Namazu
+            { 210, new([1031811], EAetheryteLocation.IlMhegLydhaLran) }, // Pixies
+            { 221, new([1032663], EAetheryteLocation.RaktikaFanow) }, // Qitari
+            { 227, new([1033715], EAetheryteLocation.LakelandOstallImperative) }, // Dwarves
+            { 296, new([1042302], EAetheryteLocation.ThavnairYedlihmad) }, // Arkasodara
+            { 307, new([1044060, 1044072, 1044066], EAetheryteLocation.UltimaThuleBaseOmicron) }, // Omicrons
+            { 309, new([1044408, 1044403], EAetheryteLocation.MareLamentorumBestwaysBurrow) }, // Loporrits
+            { 369, new([1051798], EAetheryteLocation.KozamaukaDockPoga) }, // Pelupelu
+            { 391, new([1052562], EAetheryteLocation.YakTelMamook) }, // Mamool Ja
         }.AsReadOnly();
     // Sylph 1257 has always been left out; Ixal 1569 Deliverance isn't a normal daily.
     private static readonly ushort[] NotBatched = [1257, 1569];

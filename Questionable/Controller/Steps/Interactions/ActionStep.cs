@@ -158,7 +158,7 @@ internal static class ActionStep
                         return checkCompletionFlags();
                     }
 
-                    throw new TaskException($"Unable to use action {Task.Action}");
+                    throw new TaskException(_LE("Unable to use action {0}", Task.Action));
                 }
 
                 // Some actions never send an action effect.
@@ -232,7 +232,7 @@ internal static class ActionStep
             if (slot == null)
                 return false;
             if (slot < 0)
-                throw new TaskException($"Your Blue Mage action list is full; free a slot for {Task.Action}.");
+                throw new TaskException(_LE("Your Blue Mage action list is full; free a slot for {0}.", Task.Action));
 
             logger.LogInformation("Putting {Action} in Blue Mage slot {Slot}", Task.Action, slot.Value + 1);
             actionManager->AssignBlueMageActionToSlot(slot.Value, actionId);

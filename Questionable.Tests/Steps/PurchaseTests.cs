@@ -10,7 +10,7 @@ public sealed class PurchaseTests
     public void ShortGil_NamesPriceAndGil()
     {
         Assert.Equal("Not enough gil to buy 1x Leather Eyepatch: it costs 141 gil and you have 138.",
-            Purchase.GilShortage(141, 1, 138, "Leather Eyepatch"));
+            Purchase.GilShortage(141, 1, 138, "Leather Eyepatch")?.English);
     }
 
     [Theory]

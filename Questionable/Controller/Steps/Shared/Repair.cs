@@ -139,7 +139,7 @@ internal static class Repair
             if (DateTime.Now > _giveUpAt)
             {
                 Finish();
-                throw new TaskException(string.Create(CultureInfo.InvariantCulture, $"the gear wasn't repaired within {GiveUpAfter.TotalSeconds} seconds"));
+                throw new TaskException(_LE("the gear wasn't repaired within {0} seconds", GiveUpAfter.TotalSeconds));
             }
 
             if (DateTime.Now < _nextTry)

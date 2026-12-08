@@ -32,7 +32,7 @@ internal static class NextQuest
             if (questFunctions.GetPriorityQuests(onlyClassAndRoleQuests: true).Contains(nextQuestId))
                 return null;
 
-            if (questController.PriorityManager.Quests.Any(q => questFunctions.IsReadyToAcceptQuest(q.Id)))
+            if (questController.PriorityManager.Quests.Any(q => questFunctions.IsReadyToAcceptQuest(q.Id) || questFunctions.CanRedoQuest(q.Id)))
                 return null;
 
             return new SetQuestTask(nextQuestId, quest.Id);

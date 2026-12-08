@@ -43,6 +43,7 @@ internal interface IQuestGameState : IPrerequisiteState
     bool IsAetherCurrentUnlocked(uint aetherCurrentId);
     bool IsTeleportUnlocked { get; }
     int Gil { get; }
+    int CompanySeals { get; }
     IReadOnlyDictionary<uint, uint>? TeleportCosts { get; }
     IReadOnlyList<EAetheryteLocation> AetherytesIn(uint territoryId);
     uint RegionOf(uint territoryId);

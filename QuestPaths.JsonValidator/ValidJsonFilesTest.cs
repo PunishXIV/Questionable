@@ -57,7 +57,6 @@ public sealed partial class ValidJsonFilesTest
         }
     }
 
-    // Otherwise validation errors are full of escape codes.
     private static string Unescape(string value) =>
         UnicodeEscapeRegex.Replace(value, match => ((char)Convert.ToInt32(match.Groups[1].Value, 16)).ToString());
     [GeneratedRegex(@"\\u([0-9a-fA-F]{4})", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: 1000)]

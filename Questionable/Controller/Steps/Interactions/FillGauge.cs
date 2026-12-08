@@ -35,7 +35,7 @@ internal static class FillGauge
         protected override unsafe bool Start()
         {
             if ((Job)PlayerState.Instance()->CurrentClassJobId != Job.BST)
-                throw new TaskException("Switch to Beastmaster first.");
+                throw new TaskException(_LE("Switch to Beastmaster first."));
             return true;
         }
 

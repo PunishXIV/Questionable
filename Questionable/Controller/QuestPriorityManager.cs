@@ -12,6 +12,7 @@ internal sealed class QuestPriorityManager(
     private readonly List<Quest> _quests = [];
 
     private readonly HashSet<ElementId> _acceptOnly = [];
+    private readonly HashSet<ElementId> _redoing = [];
 
     public IReadOnlyList<Quest> Quests => _quests;
 
@@ -137,6 +138,18 @@ internal sealed class QuestPriorityManager(
         Quest quest = _quests[oldIndex];
         _quests.RemoveAt(oldIndex);
         _quests.Insert(newIndex, quest);
+    }
+
+    // A repeatable stays complete in the game, so a redone one is dropped once it leaves the journal.
+    public void DropRedone(Func<ElementId, bool> isAccepted)
+    {
+        foreach (Quest quest in _quests.Where(x => x.Info is QuestInfo { RepeatsAnytime: true }).ToList())
+        {
+            if (isAccepted(quest.Id))
+                _redoing.Add(quest.Id);
+            else if (_redoing.Remove(quest.Id))
+                Remove(quest.Id);
+        }
     }
 
     public void RemoveCompleted(Func<ElementId, bool> isComplete, Func<ElementId, bool> isAccepted)

@@ -262,8 +262,8 @@ internal abstract class MiniTaskController<T> : IDisposable
         if (e is NeedsPlayerException)
         {
             _logger.LogInformation("{TaskName} needs the player: {Reason}", task.ToString(), e.Message);
-            _chatGui.Print(InChat(e.Message), CommandHandler.MessageTag, CommandHandler.TagColor);
-            return e.Message;
+            _chatGui.Print(InChat(TaskException.ShownText(e)), CommandHandler.MessageTag, CommandHandler.TagColor);
+            return TaskException.ShownText(e);
         }
 
         if (starting)
@@ -271,7 +271,7 @@ internal abstract class MiniTaskController<T> : IDisposable
         else
             _logger.LogError(e, "Failed to update task {TaskName}", task.ToString());
 
-        string reason = e.Message.TrimEnd('.');
+        string reason = TaskException.ShownText(e).TrimEnd('.', '。');
         string msg = starting
             ? _LF("Could not start '{0}': {1}.", task, reason)
             : _LF("Could not complete '{0}': {1}.", task, reason);

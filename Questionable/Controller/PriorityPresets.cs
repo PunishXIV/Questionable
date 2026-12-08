@@ -276,8 +276,8 @@ internal sealed class PriorityPresets(
             Role("RoleQuestsMelee", 1084, Job.MNK),
             Role("RoleQuestsRanged", 1085, Job.BRD),
             Role("RoleQuestsCaster", 1086, Job.BLM),
-            new("GilSacks", "Experimental: Available quests rewarding silver/gold gil sacks", gilSackQuests, EGroup.Experimental),
-            new("HealthPercent", "Experimental: Quests that require a mob to be damaged to a certain health%", healthPercentQuests,
+            new("GilSacks", _L("Experimental: Available quests rewarding silver/gold gil sacks"), gilSackQuests, EGroup.Experimental),
+            new("HealthPercent", _L("Experimental: Quests that require a mob to be damaged to a certain health%"), healthPercentQuests,
                 EGroup.Experimental),
         ];
 

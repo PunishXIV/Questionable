@@ -173,7 +173,7 @@ internal sealed class QuestSelectionController(Configuration configuration)
         {
             Quest? candidate = context.PriorityQuests
                 .FirstOrDefault(x => !context.IsAcceptOnly(x.Id) && !SetAsideQuests.Contains(x.Id, context.State.GetSequence(x.Id)) &&
-                    (context.State.IsReadyToAccept(x.Id, ignoreLevel: true) ||
+                    (context.State.IsReadyToAccept(x.Id, ignoreLevel: true) || context.State.CanRedo(x.Id) ||
                      (context.State.IsAccepted(x.Id) && !context.State.IsHidden(x.Id))));
             if (candidate == null || !CanSwitchToPriorityQuest(context.Slots.Started, candidate.Id, context.State.InDuty))
                 return null;
@@ -207,6 +207,7 @@ internal interface IQuestSelectionState
     bool IsHidden(ElementId questId) => false;
     bool IsComplete(ElementId questId);
     bool IsReadyToAccept(ElementId questId, bool ignoreLevel = false);
+    bool CanRedo(ElementId questId) => false;
     bool HasClassJobAtQuestLevel(ElementId questId);
     byte GetSequence(ElementId questId);
     QuestReference GetCurrentQuest(bool allowNewMsq, bool skipPriority = false);

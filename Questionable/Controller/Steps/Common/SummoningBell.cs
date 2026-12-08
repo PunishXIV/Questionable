@@ -119,7 +119,7 @@ internal static class SummoningBell
         {
             _giveUpAt = DateTime.Now + GiveUpAfter;
             if (lifestream.HasProperty(Type) == false)
-                throw new TaskException(string.Create(CultureInfo.InvariantCulture, $"Lifestream doesn't know a {Type} for this character"));
+                throw new TaskException(_LE("Lifestream doesn't know a {0} for this character", Type));
             return true;
         }
 
@@ -130,13 +130,12 @@ internal static class SummoningBell
                 return ETaskResult.TaskComplete;
 
             if (DateTime.Now > _giveUpAt)
-                throw new TaskException(string.Create(CultureInfo.InvariantCulture,
-                    $"Lifestream didn't get you to the bell within {GiveUpAfter.TotalMinutes} minutes"));
+                throw new TaskException(_LE("Lifestream didn't get you to the bell within {0} minutes", GiveUpAfter.TotalMinutes));
 
             if (!moving && !_asked)
             {
                 if (!lifestream.GoInside(Type))
-                    throw NeedsPlayerException.PluginMissing("Lifestream", "reaching your house or inn bell");
+                    throw NeedsPlayerException.PluginMissing("Lifestream", _LE("reaching your house or inn bell"));
                 _asked = true;
             }
 
@@ -183,8 +182,7 @@ internal static class SummoningBell
             if (DateTime.Now > _giveUpAt)
             {
                 Finish();
-                throw new TaskException(string.Create(CultureInfo.InvariantCulture,
-                    $"AutoRetainer didn't finish within {GiveUpAfter.TotalMinutes} minutes"));
+                throw new TaskException(_LE("AutoRetainer didn't finish within {0} minutes", GiveUpAfter.TotalMinutes));
             }
 
             if (DateTime.Now < _nextTry)
@@ -281,8 +279,7 @@ internal static class SummoningBell
         public override ETaskResult Update()
         {
             if (DateTime.Now > _giveUpAt)
-                throw new TaskException(string.Create(CultureInfo.InvariantCulture,
-                    $"Artisan didn't finish taking items from your retainers within {GiveUpAfter.TotalMinutes} minutes"));
+                throw new TaskException(_LE("Artisan didn't finish taking items from your retainers within {0} minutes", GiveUpAfter.TotalMinutes));
 
             if (_sentAt != null)
             {

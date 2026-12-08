@@ -102,10 +102,10 @@ internal static class UseItem
         {
             InventoryManager* inventoryManager = InventoryManager.Instance();
             if (inventoryManager == null)
-                throw new TaskException("No InventoryManager");
+                throw new TaskException(_LE("No InventoryManager"));
 
             if (inventoryManager->GetInventoryItemCount(ItemId) == 0)
-                throw new NeedsPlayerException($"You don't have any {dataManager.ItemName(ItemId)} (normal quality) in your inventory.");
+                throw new NeedsPlayerException(_LE("You don't have any {0} (normal quality) in your inventory.", dataManager.ItemName(ItemId)));
 
             UseNow();
             return true;
@@ -159,7 +159,7 @@ internal static class UseItem
                 return ETaskResult.StillRunning;
 
             if (_refusals >= MaxRefusals)
-                throw new TaskException($"The game refused to use {dataManager.ItemName(ItemId)}: {_lastRefusal}");
+                throw new TaskException(_LE("The game refused to use {0}: {1}", dataManager.ItemName(ItemId), _lastRefusal ?? ""));
 
             if (StartingCombat && condition[ConditionFlag.InCombat])
                 return ETaskResult.TaskComplete;

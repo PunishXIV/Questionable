@@ -51,7 +51,7 @@ internal sealed class QuestFunctions
     };
 
     private ushort? _randomCompanyQuest;
-    [SuppressMessage("Security", "CA5394:Do not use insecure randomness", Justification = "<Pending>")]
+    [SuppressMessage("Security", "CA5394")]
     public QuestReference GetCurrentQuest(bool allowNewMsq = true, bool skipPriority = false)
     {
         QuestReference internalQuest = GetCurrentQuestInternal(allowNewMsq, skipPriority);
@@ -88,16 +88,9 @@ internal sealed class QuestFunctions
             };
         }
 
-        if (currentQuest.Value == 3856 && !state.IsMountUnlocked(1)) // we come in peace
+        if (currentQuest.Value == 3856 && !state.IsMountUnlocked(1)) // We Come in Peace
         {
-            ushort chocoboQuest = (GrandCompany)state.GrandCompany switch
-            {
-                GrandCompany.TwinAdder => 700,
-                GrandCompany.Maelstrom => 701,
-                GrandCompany.ImmortalFlames => 702,
-                var _ => 0
-            };
-
+            ushort chocoboQuest = ChocoboQuest();
             if (chocoboQuest != 0 && !state.IsQuestComplete(chocoboQuest))
                 return new(new QuestId(chocoboQuest), state.GetQuestSequence(chocoboQuest), questState);
         }
@@ -122,6 +115,24 @@ internal sealed class QuestFunctions
 
     private ElementId? _lastDaily;
 
+    private ushort ChocoboQuest() => (GrandCompany)state.GrandCompany switch
+    {
+        GrandCompany.TwinAdder => 700,
+        GrandCompany.Maelstrom => 701,
+        GrandCompany.ImmortalFlames => 702,
+        var _ => 0
+    };
+
+    // The Chocobo Issuance costs 200 seals.
+    private QuestId? ChocoboFirst()
+    {
+        ushort quest = ChocoboQuest();
+        return quest != 0 && !state.IsMountUnlocked(1) && state.CompanySeals >= 200 &&
+               catalog.IsKnownQuest(new QuestId(quest)) && IsReadyToAcceptQuest(new QuestId(quest))
+            ? new QuestId(quest)
+            : null;
+    }
+
     public QuestReference GetCurrentQuestInternal(bool allowNewMsq, bool skipPriority = false)
     {
         if (!state.HasQuestManager)
@@ -135,6 +146,8 @@ internal sealed class QuestFunctions
 
         if (msqQuest.CurrentQuest != null && !IsQuestAccepted(msqQuest.CurrentQuest))
         {
+            if (allowNewMsq && ChocoboFirst() is { } chocobo)
+                return new(chocobo, state.GetQuestSequence(chocobo.Value), msqQuest.State);
             if (allowNewMsq)
                 return !skipPriority && GetClassQuestFirst(msqQuest.CurrentQuest) is { } classQuest
                     ? new(classQuest, state.GetQuestSequence(classQuest.Value), msqQuest.State)
@@ -221,7 +234,7 @@ internal sealed class QuestFunctions
             return new(firstTrackedQuest, firstTrackedSequence, msqQuest.State);
         }
 
-        ElementId? priorityQuest = skipPriority ? null : NextPriorityQuests
+        ElementId? priorityQuest = skipPriority ? null : ChocoboFirst() ?? NextPriorityQuests
             .Where(x => x.IsAvailable && !SetAsideQuests.Contains(x.QuestId, state.GetQuestSequence(x.QuestId.Value)))
             .Select(x => x.QuestId)
             .FirstOrDefault();
@@ -573,7 +586,7 @@ internal sealed class QuestFunctions
         uint current = state.TerritoryType;
         foreach ((QuestSequence _, int _, QuestStep step) in quest.AllSteps())
         {
-            // territory 1 marks steps that never travel
+            // Territory 1 marks steps that never travel.
             if (step.TerritoryId is 0 or 1)
                 continue;
             if (step.TerritoryId != current)
@@ -683,7 +696,7 @@ internal sealed class QuestFunctions
             .ToList();
     }
 
-    public bool IsReadyToAcceptQuest(ElementId questId, bool ignoreLevel = false)
+    public bool IsReadyToAcceptQuest(ElementId questId, bool ignoreLevel = false, bool redo = false)
     {
         // There is no way out of the opening instance (311).
         if (OpeningQuests.TryGetValue(state.TerritoryType, out ushort opening) && questId.Value != opening &&
@@ -709,7 +722,7 @@ internal sealed class QuestFunctions
             }
             else
             {
-                if (IsQuestComplete(questId))
+                if (IsQuestComplete(questId) && !redo)
                     return false;
             }
         }
@@ -734,6 +747,11 @@ internal sealed class QuestFunctions
 
         return true;
     }
+
+    // The game keeps a repeatable quest marked complete; it is only redone from the priority list.
+    public bool CanRedoQuest(ElementId elementId) =>
+        catalog.TryGetQuest(elementId, out Quest? quest) && quest.Info is QuestInfo { RepeatsAnytime: true } &&
+        IsQuestComplete(elementId) && IsReadyToAcceptQuest(elementId, ignoreLevel: true, redo: true);
 
     public bool IsQuestAcceptedOrComplete(ElementId elementId) => IsQuestComplete(elementId) || IsQuestAccepted(elementId);
 
@@ -858,7 +876,7 @@ internal sealed class QuestFunctions
                 lockedReason.Add(_L("Carrier level"));
         }
 
-        // "an ill-conceived venture" requires to have retainers unlocked
+        // "An Ill-conceived Venture" needs retainers unlocked.
         if ((new ushort[] { 1432, 1433, 1434 }).Contains(questId.Value))
         {
             if (!state.HasRetainers)
@@ -1050,7 +1068,6 @@ internal sealed class QuestFunctions
 
         return false;
     }
-
 
     public bool HasClassJobAtQuestLevel(ElementId questId)
     {

@@ -15,6 +15,7 @@ internal sealed class QueueComponent
 
     private readonly QuestController _questController;
     private readonly QuestStarter _questStarter;
+    private readonly CharacterRun _characterRun;
     private readonly QuestFunctions _questFunctions;
     private readonly PriorityPresets _presets;
     private readonly QuestSelector _questSelector;
@@ -33,10 +34,11 @@ internal sealed class QueueComponent
     public QueueComponent(QuestController questController, QuestFunctions questFunctions, QuestSelector questSelector,
         QuestTooltipComponent questTooltipComponent, UiUtils uiUtils, IChatGui chatGui, PriorityPresets presets,
         IDalamudPluginInterface pluginInterface, Configuration configuration, QuestJournalUtils questJournalUtils,
-        OpenQuestCleanUp openQuestCleanUp, QuestStarter questStarter)
+        OpenQuestCleanUp openQuestCleanUp, QuestStarter questStarter, CharacterRun characterRun)
     {
         _questController = questController;
         _questStarter = questStarter;
+        _characterRun = characterRun;
         _questFunctions = questFunctions;
         _questSelector = questSelector;
         _questTooltipComponent = questTooltipComponent;
@@ -382,11 +384,18 @@ internal sealed class QueueComponent
                                _questController.HasExternalOperation))
         {
             if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Play, _L("Start"), QstTheme.Accent))
-                _questStarter.Start("Priority start");
+            {
+                if (_characterRun.StartsList)
+                    _characterRun.Start();
+                else
+                    _questStarter.Start("Priority start");
+            }
         }
 
         if (ImGui.IsItemHovered())
-            QstWidgets.Tooltip(_L("Start questing. Quests in this list go first."));
+            QstWidgets.Tooltip(_characterRun.StartsList
+                ? _L("On the character list: when this run ends, Questionable switches to the next ticked character.")
+                : _L("Start questing. Quests in this list go first."));
     }
 
     private void LoadPreset(string name, bool replace)

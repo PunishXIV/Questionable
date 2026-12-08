@@ -171,6 +171,7 @@ internal sealed unsafe class GameQuestState(
     public bool IsAetheryteUnlocked(EAetheryteLocation aetheryte) => aetheryteFunctions.IsAetheryteUnlocked(aetheryte);
     public bool IsTeleportUnlocked => aetheryteFunctions.IsTeleportUnlocked();
     public int Gil => InventoryManager.Instance()->GetItemCountInContainer(1, InventoryType.Currency);
+    public int CompanySeals => (int)InventoryManager.Instance()->GetCompanySeals(PlayerState.Instance()->GrandCompany);
 
     public IReadOnlyDictionary<uint, uint>? TeleportCosts
     {

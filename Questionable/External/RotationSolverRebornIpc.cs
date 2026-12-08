@@ -49,7 +49,7 @@ internal sealed class RotationSolverRebornIpc : Ipc
     public void VerifyActive()
     {
         if (_controlling && !IsReady())
-            throw NeedsPlayerException.PluginMissing("RotationSolverReborn", "combat");
+            throw NeedsPlayerException.PluginMissing("RotationSolverReborn", _LE("combat"));
     }
 
     private bool SetMode(StateCommandType mode)

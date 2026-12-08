@@ -125,7 +125,7 @@ internal static class Travel
                 logger.LogInformation("Walking behind {Leader}", Task.Leader);
 
             if (!mappingTheRealm.IsReady())
-                throw NeedsPlayerException.PluginMissing("MappingTheRealm", "travel between zones");
+                throw NeedsPlayerException.PluginMissing("MappingTheRealm", _LE("travel between zones"));
 
             // A route from a stopped run can still be moving.
             mappingTheRealm.Stop();
@@ -275,7 +275,7 @@ internal static class Travel
                 if (_heading is not { } heading || Vector3.Distance(heading, npc) > 2)
                 {
                     if (!navmesh.WalkTo(npc))
-                        throw new TaskException("vnavmesh couldn't find a path on foot");
+                        throw new TaskException(_LE("vnavmesh couldn't find a path on foot"));
                     _heading = npc;
                 }
             }
@@ -358,7 +358,7 @@ internal static class Travel
 
             navmesh.Stop();
             if (!arrived && _noRoute != null)
-                throw Unreachable("walking straight to the target didn't get there.");
+                throw Unreachable(_LE("walking straight to the target didn't get there."));
 
             _straightSince = null;
             _route = Route.CompletedTask;
@@ -470,11 +470,11 @@ internal static class Travel
             if (_route is { IsFaulted: true } faulted)
             {
                 string reason = faulted.Exception!.GetBaseException().Message;
-                return _noRoute != null && WalkStraight(reason) ? ETaskResult.StillRunning : throw Unreachable(reason);
+                return _noRoute != null && WalkStraight(reason) ? ETaskResult.StillRunning : throw Unreachable(new(reason, reason));
             }
 
             if (_route is { IsCanceled: true })
-                throw new NeedsPlayerException("The route was cancelled in MappingTheRealm. Press Start to carry on.");
+                throw new NeedsPlayerException(_LE("The route was cancelled in MappingTheRealm. Press Start to carry on."));
 
             // IsPathing reads false for a moment before the route starts.
             if (!_started && _route is not { IsCompleted: true })
@@ -482,8 +482,8 @@ internal static class Travel
 
             if (_noRoute != null && !AtTarget(Reach))
             {
-                const string reason = "the route stopped short of the target.";
-                return WalkStraight(reason) ? ETaskResult.StillRunning : throw Unreachable(reason);
+                LocalText reason = _LE("the route stopped short of the target.");
+                return WalkStraight(reason.English) ? ETaskResult.StillRunning : throw Unreachable(reason);
             }
 
             // A route can end below an aethernet shard (2473); in the air the player lands first.
@@ -528,9 +528,9 @@ internal static class Travel
             return ETaskResult.TaskComplete;
         }
 
-        private TaskException Unreachable(string reason) =>
-            new($"MappingTheRealm couldn't reach {TerritoryData.GetNameAndId(Task.TerritoryId)} ({Call}): {reason}" +
-                (_noRoute == null ? "" : $" Full route: {_noRoute}"));
+        private TaskException Unreachable(LocalText reason) => new(_noRoute == null
+            ? _LE("MappingTheRealm couldn't reach {0} ({1}): {2}", TerritoryData.GetNameAndId(Task.TerritoryId), Call, reason)
+            : _LE("MappingTheRealm couldn't reach {0} ({1}): {2} Full route: {3}", TerritoryData.GetNameAndId(Task.TerritoryId), Call, reason, _noRoute));
 
         internal static bool GetsOff(bool onFoot, bool mounted, bool inStepZone, bool questMount) =>
             onFoot && mounted && inStepZone && !questMount;
