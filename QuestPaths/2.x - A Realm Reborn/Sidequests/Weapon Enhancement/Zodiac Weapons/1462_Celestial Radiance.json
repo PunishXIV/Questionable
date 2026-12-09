@@ -1,0 +1,69 @@
+{
+  "$schema": "https://qstxiv.github.io/schema/quest-v2.json",
+  "Author": "Kage",
+  "QuestSequence": [
+    {
+      "Sequence": 0,
+      "Steps": []
+    },
+    {
+      "Sequence": 1,
+      "TerritoryId": 141,
+      "Steps": [
+        {
+          "DataId": 1001425,
+          "Position": [115.12927, 31.876099, -392.2027],
+          "InteractionType": "Interact"
+        }
+      ]
+    },
+    {
+      "Sequence": 2,
+      "TerritoryId": 141,
+      "Steps": [
+        {
+          "DataId": 1009151,
+          "Position": [105.363, 30.9041, -385.135],
+          "InteractionType": "Interact"
+        }
+      ]
+    },
+    {
+      "Sequence": 3,
+      "TerritoryId": 156,
+      "Steps": [
+        {
+          "DataId": 1001304,
+          "Position": [25.589355, 29, -825.37573],
+          "InteractionType": "Interact"
+        }
+      ]
+    },
+    {
+      "Sequence": 255,
+      "TerritoryId": 141,
+      "Steps": [
+        {
+          "DataId": 1009151,
+          "Position": [105.363, 30.9041, -385.135],
+          "InteractionType": "Instruction",
+          "Comment": "Get three bottles of superior enchanted ink, then start Questionable again",
+          "ItemId": 7885,
+          "ItemCount": 3,
+          "SkipConditions": {
+            "StepIf": {
+              "Item": {
+                "NotInInventory": false
+              }
+            }
+          }
+        },
+        {
+          "DataId": 1009151,
+          "Position": [105.363, 30.9041, -385.135],
+          "InteractionType": "CompleteQuest"
+        }
+      ]
+    }
+  ]
+}
