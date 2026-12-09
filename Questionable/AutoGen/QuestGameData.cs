@@ -5,6 +5,8 @@ using Lumina;
 using Lumina.Data;
 using Lumina.Data.Files;
 using Lumina.Data.Parsing.Layer;
+using Lumina.Excel;
+using Lumina.Excel.Exceptions;
 using Lumina.Excel.Sheets;
 using Questionable.AutoGen.Lua;
 using Quest = Lumina.Excel.Sheets.Quest;
@@ -190,7 +192,7 @@ internal sealed class QuestGameData : IDisposable
         ExcelSheet<QuestDialogueText>? sheet;
         try
         {
-            sheet = _gameData.Excel.GetSheet<QuestDialogueText>(name: $"quest/{id.Substring(underscore + 1, 3)}/{id}");
+            sheet = TextSheet<QuestDialogueText>($"quest/{id.Substring(underscore + 1, 3)}/{id}");
         }
         catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or NotSupportedException)
         {
@@ -225,7 +227,7 @@ internal sealed class QuestGameData : IDisposable
 
     private Dictionary<string, EEmote> BuildEmoteIndex()
     {
-        ExcelSheet<Emote>? emotes = _gameData.GetExcelSheet<Emote>();
+        ExcelSheet<Emote>? emotes = TextSheet<Emote>();
         if (emotes == null)
             return [];
 
@@ -250,7 +252,20 @@ internal sealed class QuestGameData : IDisposable
     }
 
     internal string EventItemName(uint itemId) =>
-        _gameData.GetExcelSheet<EventItem>()?.GetRowOrDefault(itemId)?.Singular.ExtractText() ?? string.Empty;
+        TextSheet<EventItem>()?.GetRowOrDefault(itemId)?.Singular.ExtractText() ?? string.Empty;
+
+    // The generator matches English words; Chinese and Korean clients have no English text.
+    private ExcelSheet<T>? TextSheet<T>(string? name = null) where T : struct, IExcelRow<T>
+    {
+        try
+        {
+            return _gameData.Excel.GetSheet<T>(Language.English, name);
+        }
+        catch (UnsupportedLanguageException)
+        {
+            return _gameData.Excel.GetSheet<T>(name: name);
+        }
+    }
 
     internal int EventItemStackSize(uint itemId) =>
         _gameData.GetExcelSheet<EventItem>()?.GetRowOrDefault(itemId)?.StackSize is { } size and > 0

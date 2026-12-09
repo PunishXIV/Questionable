@@ -75,7 +75,8 @@ internal static class SkipCondition
         ExtraConditionUtils extraConditionUtils,
         ClassJobUtils classJobUtils,
         IDataManager dataManager,
-        FeeshIpc feeshIpc) : TaskExecutor<Task>
+        FeeshIpc feeshIpc,
+        QuestData questData) : TaskExecutor<Task>
     {
         protected override bool Start()
         {
@@ -557,7 +558,7 @@ internal static class SkipCondition
                     return true;
                 }
 
-                if (step.PickUpQuestId is QuestId pickUpQuest && QuestData.AetherCurrentQuests.Contains(pickUpQuest) &&
+                if (step.PickUpQuestId is QuestId pickUpQuest && questData.AetherCurrentQuests.Contains(pickUpQuest) &&
                     (configuration.Advanced.SkipAetherCurrents ||
                      GameFunctions.IsFlyingUnlocked(step.TerritoryId))) // story skip makes 1748 impossible to complete
                 {

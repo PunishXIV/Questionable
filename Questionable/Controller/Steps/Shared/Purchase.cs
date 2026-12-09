@@ -216,6 +216,7 @@ internal static class Purchase
                     _completedAt ??= TimeProvider.System.GetTimestamp();
                     if (TimeProvider.System.GetElapsedTime(_completedAt.Value) < TimeSpan.FromSeconds(2))
                         return ETaskResult.StillRunning;
+                    _logger?.LogWarning("Knightshopper reported success for {ItemId} without the items: {Message}", Task.ItemId, _state.Message);
                     _state.TryClearFinished(_operationId);
                     throw new TaskException(_LE("Knightshopper finished, but the inventory does not contain {0}x {1}", Task.ItemCount, Task.ItemId));
 

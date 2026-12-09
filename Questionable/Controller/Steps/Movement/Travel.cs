@@ -48,7 +48,7 @@ internal static class Travel
     }
 
     internal sealed class Executor(MappingTheRealmIpc mappingTheRealm, NavmeshIpc navmesh, IClientState clientState,
-        ICondition condition, IObjectTable objectTable, GameFunctions gameFunctions, AlliedSocietyData alliedSocietyData,
+        ICondition condition, IObjectTable objectTable, GameFunctions gameFunctions,
         ILogger<Executor> logger)
         : TaskExecutor<Task>, IStoppable
     {
@@ -137,7 +137,7 @@ internal static class Travel
 
         private bool UseId => Task.DataId != null && !_byPosition;
 
-        private bool OnQuestMount => GameFunctions.GetMountId() is { } mount && alliedSocietyData.Mounts.ContainsKey(mount);
+        private bool OnQuestMount => gameFunctions.IsQuestMount(GameFunctions.GetMountId());
 
         private bool HeldBack() =>
             Task.Position is { } spot && objectTable[0] is { } player &&

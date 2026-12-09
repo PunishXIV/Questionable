@@ -39,11 +39,7 @@ internal sealed class QuestPathAutoGenerator(QuestGameData gameData, string auth
 
         List<QuestSequence> sequences = [BuildAcceptSequence(quest)];
         foreach (byte sequence in CollectSequences(quest, symbols, analysis))
-        {
-            QuestSequence? seq = BuildSequence(quest, symbols, analysis, sequence);
-            if (seq != null)
-                sequences.Add(seq);
-        }
+            sequences.Add(BuildSequence(quest, symbols, analysis, sequence));
         sequences.Add(BuildCompleteSequence(quest, symbols, analysis));
         ApplyEventItemUses(quest, symbols, analysis, sequences);
 
@@ -105,7 +101,7 @@ internal sealed class QuestPathAutoGenerator(QuestGameData gameData, string auth
         return sequence;
     }
 
-    private QuestSequence? BuildSequence(Quest quest, QuestSymbols symbols, QuestScriptAnalysis analysis, byte number)
+    private QuestSequence BuildSequence(Quest quest, QuestSymbols symbols, QuestScriptAnalysis analysis, byte number)
     {
         QuestSequence sequence = new() { Sequence = number };
 
@@ -172,8 +168,6 @@ internal sealed class QuestPathAutoGenerator(QuestGameData gameData, string auth
                 sequence.Steps.Add(step);
             }
         }
-        if (sequence.Steps.Count == 0)
-            return null;
 
         return sequence;
     }
@@ -481,8 +475,8 @@ internal sealed class QuestPathAutoGenerator(QuestGameData gameData, string auth
             return (0, null);
 
         // Type 9 is BNpcBase; anything else in the Level sheet is not an enemy placement.
-        if (gameData.FindLevel(value) is { Type: 9, Object.RowId: > 0 } level)
-            return (level.Object.RowId, level);
+        if (gameData.FindLevel(value) is { } level)
+            return level is { Type: 9, Object.RowId: > 0 } ? (level.Object.RowId, level) : (0, null);
 
         return (value, null);
     }

@@ -15,6 +15,7 @@ internal sealed class PluginSwitch : IDisposable
     private readonly Target[] _targets;
     private DateTime _idleSince = DateTime.MinValue;
     private EReload _reload;
+    private DateTime _parkedAt = DateTime.MinValue;
 
     public PluginSwitch(QuestController questController, Configuration configuration,
         IDalamudPluginInterface pluginInterface, ICommandManager commandManager, IFramework framework,
@@ -57,6 +58,15 @@ internal sealed class PluginSwitch : IDisposable
         if (running)
         {
             _idleSince = DateTime.MinValue;
+            if (_configuration.BossModOffIn == Environment.ProcessId)
+            {
+                if (!IsLoaded("BossMod"))
+                    _commandManager.ProcessCommand("/xlenableplugintemp \"BossMod\"");
+                _logger.LogInformation("Switched BossMod back on for Questionable");
+                _configuration.BossModOffIn = 0;
+                _pluginInterface.SavePluginConfig(_configuration);
+            }
+
             foreach (Target target in _targets)
                 if (IsLoaded(target.InternalName) && target.When())
                     SwitchOff(target);
@@ -68,9 +78,28 @@ internal sealed class PluginSwitch : IDisposable
 
         if (_idleSince == DateTime.MinValue)
             _idleSince = DateTime.Now;
-        if (DateTime.Now - _idleSince >= GiveBackAfter)
+        if (DateTime.Now - _idleSince < GiveBackAfter)
+            return;
+
+        bool rebornOff = _targets.Any(x => x.InternalName == "BossModReborn" && SwitchedOff(x));
+        if (ParksBossMod(rebornOff, IsLoaded("BossMod"), _configuration.BossModOffIn == Environment.ProcessId))
+        {
+            _commandManager.ProcessCommand("/xldisableplugintemp \"BossMod\"");
+            _logger.LogInformation("Switched BossMod off before giving Boss Mod Reborn back");
+            _configuration.BossModOffIn = Environment.ProcessId;
+            _pluginInterface.SavePluginConfig(_configuration);
+            _parkedAt = DateTime.Now;
+            return;
+        }
+
+        // Boss Mod's unload takes Reborn's IPC with it, so Reborn loads after.
+        if (!IsLoaded("BossMod") || DateTime.Now - _parkedAt >= TimeSpan.FromSeconds(10))
             SwitchBackOn();
     }
+
+    // Both loaded answer the same IPC, so Reborn runs alone once Questionable stops.
+    internal static bool ParksBossMod(bool rebornOff, bool bossModLoaded, bool bossModParked) =>
+        rebornOff && bossModLoaded && !bossModParked;
 
     // A temporary disable lasts until the game closes, so a reload still owes the switch back.
     private static bool SwitchedOff(Target target) => target.OffIn() == Environment.ProcessId;

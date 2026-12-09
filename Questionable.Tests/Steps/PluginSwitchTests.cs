@@ -18,6 +18,15 @@ public sealed class PluginSwitchTests
     }
 
     [Fact]
+    public void GiveBack_SwitchesBossModOffOnce()
+    {
+        Assert.True(PluginSwitch.ParksBossMod(rebornOff: true, bossModLoaded: true, bossModParked: false));
+        Assert.False(PluginSwitch.ParksBossMod(rebornOff: true, bossModLoaded: true, bossModParked: true));
+        Assert.False(PluginSwitch.ParksBossMod(rebornOff: false, bossModLoaded: true, bossModParked: false));
+        Assert.False(PluginSwitch.ParksBossMod(rebornOff: true, bossModLoaded: false, bossModParked: false));
+    }
+
+    [Fact]
     public void NoBossMod_NothingToReload() =>
         Assert.Equal((EReload.None, (string?)null), PluginSwitch.Reload(EReload.Pending, false, bossModLoaded: false));
 }

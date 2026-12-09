@@ -51,12 +51,12 @@
           "ItemQuality": "NQ"
         },
         {
-          "InteractionType": "UseItem",
+          "Position": [-301.59653, 62.76247, -52.496593],
+          "InteractionType": "WalkTo",
           "ItemId": 4868
         },
         {
-          "Position": [-301.59653, 62.76247, -52.496593],
-          "InteractionType": "WalkTo",
+          "InteractionType": "UseItem",
           "ItemId": 4868
         },
         {

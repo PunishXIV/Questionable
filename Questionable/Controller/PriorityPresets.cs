@@ -125,7 +125,22 @@ internal sealed class PriorityPresets(
             835, 903, 916, 918, 919, 920, 929, 928, 930, 931, 932, 945, 1010, 1011, 1015, 1017, 1019, 1553, 1021, 1023,
             1024, 1025, 1026, 1027, 1028, 1029, 1030, 1031, 1032, 1033, 1034, 1035
         ]).FromNumericListOfQuests();
+        ushort[] craftersGatherers =
+        [
+            184,138,205, // Carpenter
+            188,105,209, // Leatherworker
+            193,3,208, // Botanist
+            1134,1107,1108, // Fisher
+            185,291,292, // Blacksmith
+            186,273,274, // Armorer
+            191,271,254, // Culinarian
+            187,608,610, // Goldsmith
+            189,534,535, // Weaver
+            190,575,577, // Alchemist
+            192,597,599, // Miner
+        ];
         List<ElementId> dohDolUnlocks = ((ushort[])[
+            .. craftersGatherers,
             152,  // desynth
             639,  // melding
             3018, 1422, // craft glamour prisms (blocks the other)
@@ -205,23 +220,13 @@ internal sealed class PriorityPresets(
             181,131,219, // Archer
             180,132,218, // Lancer
             182,133,211, // Conjurer
-            184,138,205, // Carpenter
-            188,105,209, // Leatherworker
-            193,3,208, // Botanist
             179,310,312, // Marauder
             451,452,454, // Arcanist
             101,102,104, // Rogue
-            1134,1107,1108, // Fisher
-            185,291,292, // Blacksmith
-            186,273,274, // Armorer
-            191,271,254, // Culinarian
             177,285,286, // Gladiator
             183,344,346, // Thaumaturge
             178,532,553, // Pugilist
-            187,608,610, // Goldsmith
-            189,534,535, // Weaver
-            190,575,577, // Alchemist
-            192,597,599, // Miner
+            .. craftersGatherers,
         ]).FromNumericListOfQuests();
         List<ElementId> unlockCustomDeliveries = ((ushort[])[
             2095,2097,2098,1551,                                // zhloe aliapoh
@@ -294,10 +299,10 @@ internal sealed class PriorityPresets(
         }
     }
 
-    private static List<ElementId> GetAetherCurrentQuests(params uint[] territories)
+    private List<ElementId> GetAetherCurrentQuests(params uint[] territories)
     {
         return territories
-            .SelectMany(t => GetZoneEntry(t).Concat(QuestData.AetherCurrentQuestsByTerritory.GetValueOrDefault(t, [])))
+            .SelectMany(t => GetZoneEntry(t).Concat(questData.AetherCurrentQuestsByTerritory.GetValueOrDefault(t, [])))
             .ToList();
 
         static IEnumerable<ElementId> GetZoneEntry(uint territory) =>

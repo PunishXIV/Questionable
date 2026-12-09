@@ -43,12 +43,9 @@ internal sealed unsafe partial class GameFunctions
         if (Configuration.Instance().Advanced.NeverFly)
             return false;
 
-        if (QuestManager.Instance()->IsQuestAccepted(3304) && Svc.Condition[ConditionFlag.Mounted])
-        {
-            // Special quest Amaro (mount 198), not the normal one.
-            if (GetMountId() == 198)
-                return true;
-        }
+        // The game lets FlyingCondition 3 fly without aether currents (quest 3304's Amaro, mount 198).
+        if (GetMountId() is { } mount && Svc.Data.GetExcelSheet<Mount>().GetRowOrDefault(mount)?.IsFlying == 3)
+            return true;
 
         PlayerState* playerState = PlayerState.Instance();
         return playerState != null &&
@@ -58,6 +55,9 @@ internal sealed unsafe partial class GameFunctions
 
     public bool CanFly(ushort? mountId) =>
         mountId is { } id && dataManager.GetExcelSheet<Mount>().GetRowOrDefault(id)?.IsFlying > 0;
+
+    public bool IsQuestMount(ushort? mountId) =>
+        mountId is { } id && dataManager.GetExcelSheet<Mount>().GetRowOrDefault(id)?.Order < 0;
 
     public static ushort? GetMountId()
     {

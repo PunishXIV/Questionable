@@ -236,7 +236,7 @@ internal sealed class QuestSelectionWindow : LWindow
                     if (priority)
                         _questController.PriorityManager.Add(quest.QuestId);
                 }
-                else
+                else if (_draftQuestPathService.CanGenerateDrafts)
                 {
                     if (ImGuiComponentsLocal.IconButton(FontAwesomeIcon.ArrowAltCircleRight))
                         _draftQuestPathService.GenerateDraft(quest);

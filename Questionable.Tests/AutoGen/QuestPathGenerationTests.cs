@@ -4,6 +4,7 @@ using System.Globalization;
 
 using System.Numerics;
 using System.Text.Json;
+using Questionable.AutoGen;
 using Questionable.AutoGen.Generation;
 using Questionable.Model.Questing;
 using Xunit;
@@ -38,6 +39,22 @@ public sealed class QuestPathGenerationTests(GameDataFixture fixture)
             Assert.Equal(EInteractionType.UseItem, step.InteractionType);
             Assert.Equal(2000437u, step.ItemId);
         });
+    }
+
+    [GameDataFact]
+    public void GermanClient_StillFindsItemUse()
+    {
+        string sqPack = GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!;
+        using var german = new Lumina.GameData(sqPack, new Lumina.LuminaOptions
+        {
+            PanicOnSheetChecksumMismatch = false,
+            DefaultExcelLanguage = Lumina.Data.Language.German,
+        });
+        QuestPathResult? result = new QuestPathGeneratorFactory(new QuestGameData(german)).GenerateById(481, GameDataFixture.Author);
+
+        Assert.NotNull(result);
+        Assert.All(SequenceOf(result.Root, 2).Steps, step => Assert.Equal(EInteractionType.UseItem, step.InteractionType));
     }
 
     [GameDataFact]

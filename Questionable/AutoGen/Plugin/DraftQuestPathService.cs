@@ -22,6 +22,9 @@ internal sealed class DraftQuestPathService(
 
     internal void GenerateDraft(IQuestInfo questInfo)
     {
+        if (!CanGenerateDrafts)
+            return;
+
         try
         {
             if (questInfo.QuestId is not QuestId questId)
@@ -40,22 +43,26 @@ internal sealed class DraftQuestPathService(
                 return;
             }
 
-            string? userQuestsDirectory = QuestRegistry.GetFullPath(questInfo, withFilename: false);
-            if (userQuestsDirectory != null)
+            string path = QuestRegistry.GetFullPath(questInfo, withFilename: true);
+            if (File.Exists(path))
             {
-                FileInfo file = QuestPathWriter.Write(result, userQuestsDirectory);
-
-                chatGui.Print(
-                    _LF("Generated draft path: {0} ({1} sequences). Review it before trusting it.",
-                        file.Name, result.Root.QuestSequence.Count),
+                chatGui.PrintError(_LF("A path for this quest already exists: {0}", Path.GetFileName(path)),
                     CommandHandler.MessageTag, CommandHandler.TagColor);
-                foreach (string note in result.Notes)
-                    chatGui.Print($"- {note}", CommandHandler.MessageTag, CommandHandler.TagColor);
-
-                chatGui.PrintError(
-                    _L("Experimental: expect wrong targets and stalls. Watch the quest while it runs - do not go AFK."),
-                    CommandHandler.MessageTag, CommandHandler.TagColor);
+                return;
             }
+
+            FileInfo file = QuestPathWriter.Write(result, path);
+
+            chatGui.Print(
+                _LF("Generated draft path: {0} ({1} sequences). Review it before trusting it.",
+                    file.Name, result.Root.QuestSequence.Count),
+                CommandHandler.MessageTag, CommandHandler.TagColor);
+            foreach (string note in result.Notes)
+                chatGui.Print($"- {note}", CommandHandler.MessageTag, CommandHandler.TagColor);
+
+            chatGui.PrintError(
+                _L("Experimental: expect wrong targets and stalls. Watch the quest while it runs - do not go AFK."),
+                CommandHandler.MessageTag, CommandHandler.TagColor);
         }
 #pragma warning disable CA1031
         catch (Exception e)

@@ -23,6 +23,27 @@ public sealed class SheetLookupTests(GameDataFixture fixture) : IClassFixture<Ga
     }
 
     [GameDataFact]
+    public void RequiresMount_MatchesMountActionSheet()
+    {
+        var mountActions = fixture.GameData!.Quests.Module.GetSheet<MountAction>()
+            .SelectMany(x => x.Action).Select(x => x.RowId).Where(x => x != 0).ToHashSet();
+
+        foreach (EAction action in Enum.GetValues<EAction>())
+            Assert.True(mountActions.Contains((uint)action) == action.RequiresMount(), action.ToString());
+    }
+
+    [GameDataFact]
+    public void MountSheet_MarksQuestAndAmaroMounts()
+    {
+        var mounts = fixture.GameData!.Quests.Module.GetSheet<Mount>();
+
+        Assert.Equal(3, mounts.GetRow(198).IsFlying);
+        Assert.Equal(2, mounts.GetRow(1).IsFlying);
+        Assert.True(mounts.GetRow(14).Order < 0);
+        Assert.True(mounts.GetRow(1).Order >= 0);
+    }
+
+    [GameDataFact]
     public void BardingsAndKits_AreRewards()
     {
         var items = fixture.GameData!.Quests.Module.GetSheet<Item>();

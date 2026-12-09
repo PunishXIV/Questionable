@@ -3501,6 +3501,11 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/AutoGen/Plugin/DraftQuestPathService.cs -->
+    <Key>A path for this quest already exists: {0}</Key>
+    <Value lang="en">A path for this quest already exists: {0}</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/AutoGen/Plugin/DraftQuestPathService.cs -->
     <Key>Generated draft path: {0} ({1} sequences). Review it before trusting it.</Key>
     <Value lang="en">Generated draft path: {0} ({1} sequences). Review it before trusting it.</Value>
     <Value lang="ja-jp">ドラフトパスを生成しました: {0}（{1} シーケンス）。使用前に必ず確認してください。</Value>

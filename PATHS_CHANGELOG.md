@@ -1,1 +1,4 @@
-- Bug fix: The "My First..." crafter and gatherer quests (and "My First Cane") no longer stop when you no longer have the starter tool, for example on a class you levelled without its class quests. -Kage
+- Bug fix: "Ain't Got Time to Breed" (Sahagin daily) throws the milky vitriol at the elbst sire instead of whatever you have targeted, so it no longer fails next to a FATE. -Kage
+- Bug fix: "My Feisty Little Chocobo" goes to the Central Shroud before using the Gysahl Greens, so it no longer fails when you start it from a zone where you can't call your chocobo. -Kage
+- New: Paths for "Natural Repellent", "Chocobo's Last Stand", "The Unceasing Gardener" and "Search and Rescue", the Heavensward side quests that give aether currents. -Kage
+- Bug fix: "Waterbringer" (Sylph daily) remembers which plants you already watered, so restarting it no longer fails with "Invalid target". -Kage

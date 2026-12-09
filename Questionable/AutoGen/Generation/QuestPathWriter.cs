@@ -30,17 +30,6 @@ internal static class QuestPathWriter
         }
     };
 
-    internal static string FileName(Quest quest) =>
-        $"{quest.RowId & 0xFFFF}_{SimplifyName(QuestGameData.QuestName(quest))}.json";
-
-    private static string SimplifyName(string name)
-    {
-        foreach (char invalid in new[] { '.', '*', '"', '/', '\\', '<', '>', '|', ':', '?' })
-            name = name.Replace(invalid.ToString(), string.Empty, StringComparison.Ordinal);
-
-        return name.Trim();
-    }
-
     internal static string Serialize(QuestPathResult result)
     {
         JsonObject output = (JsonObject)JsonSerializer.SerializeToNode(result.Root, Options)!;
@@ -48,13 +37,10 @@ internal static class QuestPathWriter
         return QuestPathJson.Write(output, Options);
     }
 
-    internal static bool Exists(Quest quest, string directory) =>
-        File.Exists(Path.Combine(directory, FileName(quest)));
-
-    internal static FileInfo Write(QuestPathResult result, string directory)
+    internal static FileInfo Write(QuestPathResult result, string path)
     {
-        Directory.CreateDirectory(directory);
-        FileInfo file = new(Path.Combine(directory, FileName(result.Quest)));
+        FileInfo file = new(path);
+        file.Directory?.Create();
         File.WriteAllText(file.FullName, Serialize(result) + Environment.NewLine);
         return file;
     }
