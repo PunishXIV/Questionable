@@ -4,3 +4,9 @@
 - The "DoH/DoL unlocks" priority list now starts with the crafter and gatherer class unlock quests. -Kage
 - Quest report status now shows a quest as having issues when several players stopped it by hand at the same step, even if it was verified before. -Kage
 - Bug fix: Questionable no longer buys or fetches a piece of gear you're already wearing when a step only needs you to have it. -Kage
+- Bug fix: "My Little Chocobo" now comes first as soon as you have 200 company seals, so you get your chocobo before Questionable sends you around on foot for class quests. -Kage
+- Bug fix: Crafting quests no longer try to buy materials from a shop you haven't unlocked yet (such as Linen Yarn from the sylphic vendor); Questionable gathers them or tells you what's missing. -Kage
+- Bug fix: The Start button on the Priority Quests tab now runs the character list when your character is ticked on it, so Questionable moves on to the next character when the run ends. -Kage
+- New: Japanese, Chinese (Simplified and Traditional) and Korean translations are complete, including error and chat messages. -Kage
+- New: Quests you can repeat at any time (such as the Zodiac and Manderville weapon quests) can be done again by adding them to Priority Quests; they leave the list once done. The journal shows them as Repeatable instead of Complete, and "Add all to Priority Quests" includes them. -Kage
+- Bug fix: When a quest asks which job to take it on (the Resistance weapon quests), Questionable now answers with the job you are on instead of leaving the question open. -Kage

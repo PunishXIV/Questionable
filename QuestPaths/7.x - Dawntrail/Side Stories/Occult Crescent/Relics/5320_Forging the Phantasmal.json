@@ -4,7 +4,21 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "Steps": []
+      "TerritoryId": 1278,
+      "Steps": [
+        {
+          "DataId": 1053906,
+          "Position": [25.8305, 0, 13.3915],
+          "InteractionType": "AcceptQuest",
+          "DialogueChoices": [
+            {
+              "Type": "List",
+              "Prompt": "TEXT_KINGKW002_05320_Q1_000_000",
+              "Answer": "TEXT_KINGKW002_05320_A1_000_002"
+            }
+          ]
+        }
+      ]
     },
     {
       "Sequence": 1,
@@ -24,7 +38,7 @@
       "TerritoryId": 1278,
       "Steps": [
         {
-          "DataId": 1053905,
+          "DataId": 1053909,
           "Position": [29.55664, 0, 10.788086],
           "InteractionType": "CompleteQuest"
         }

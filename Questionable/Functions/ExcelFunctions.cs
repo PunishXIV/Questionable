@@ -1,6 +1,7 @@
 ﻿using Dalamud.Utility;
 using Lumina.Excel.Exceptions;
 using Lumina.Excel.Sheets;
+using Lumina.Text.Payloads;
 using Lumina.Text.ReadOnly;
 using GimmickYesNo = Lumina.Excel.Sheets.GimmickYesNo;
 using Quest = Questionable.Domain.Quest;
@@ -8,7 +9,7 @@ using Quest = Questionable.Domain.Quest;
 namespace Questionable.Functions;
 
 [RegisterSingleton]
-internal sealed class ExcelFunctions(IDataManager dataManager, ILogger<ExcelFunctions> logger)
+internal sealed class ExcelFunctions(IDataManager dataManager, ISeStringEvaluator seStringEvaluator, ILogger<ExcelFunctions> logger)
 {
     private readonly IDataManager _dataManager = dataManager;
     private readonly ILogger<ExcelFunctions> _logger = logger;
@@ -25,8 +26,15 @@ internal sealed class ExcelFunctions(IDataManager dataManager, ILogger<ExcelFunc
         if (isRegex)
             return new(seString.Value.ToRegex());
 
-        return new(seString.Value.WithMacrosReplaced());
+        return new(Render(seString.Value, x => seStringEvaluator.Evaluate(x).ExtractText()));
     }
+
+    internal static string Render(ReadOnlySeString text, Func<ReadOnlySeString, string> evaluate) =>
+        HasGameMacros(text) ? evaluate(text) : text.WithMacrosReplaced();
+
+    internal static bool HasGameMacros(ReadOnlySeString text) =>
+        text.Any(x => x.Type == ReadOnlySePayloadType.Macro &&
+                      x.MacroCode is not (MacroCode.NewLine or MacroCode.NonBreakingSpace or MacroCode.Hyphen or MacroCode.SoftHyphen));
 
     public ReadOnlySeString? GetRawDialogueText(Quest? currentQuest, string? excelSheetName, string key)
     {

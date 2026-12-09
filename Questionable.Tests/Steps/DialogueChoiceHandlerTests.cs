@@ -1,11 +1,13 @@
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using Dalamud.Plugin.Services;
+using Lumina.Text.ReadOnly;
 using Microsoft.Extensions.Logging.Abstractions;
 using NSubstitute;
 using Questionable.Controller;
 using Questionable.Controller.GameUi;
 using Questionable.Data;
+using Questionable.Domain;
 using Questionable.Functions;
 using Questionable.Model.Questing;
 using Questionable.Tests.AutoGen;
@@ -102,6 +104,37 @@ public sealed class DialogueChoiceHandlerTests
             .Invoke(handler, [null, answers, checkAllSteps]);
 
         Assert.Equal(nextReady ? 2 : (int?)null, result);
+    }
+
+    [Fact]
+    public void JobAnswer_SkipsAnotherJob()
+    {
+        List<string?> answers = ["Undertake this quest as another job.", "Undertake this quest as a Paladin."];
+        ReadOnlySeString job = ReadOnlySeString.FromMacroString(
+            "Undertake this quest as <if([gnum68==10],an <sheet(ClassJob,gnum68,0)>,a <sheet(ClassJob,gnum68,0)>)>.",
+            new Lumina.Text.Parse.MacroStringParseOptions());
+        ReadOnlySeString other = ReadOnlySeString.FromMacroString("Undertake this quest as another job.",
+            new Lumina.Text.Parse.MacroStringParseOptions());
+
+        string jobText = ExcelFunctions.Render(job, _ => "Undertake this quest as a Paladin.");
+        string otherText = ExcelFunctions.Render(other, _ => throw new InvalidOperationException());
+
+        Assert.Equal(1, DialogueChoiceHandler.FindAnswer(answers, new StringOrRegex(jobText)));
+        Assert.Equal(0, DialogueChoiceHandler.FindAnswer(answers, new StringOrRegex(otherText)));
+        Assert.Equal(0, DialogueChoiceHandler.FindAnswer(answers, new StringOrRegex(job.ToRegex())));
+    }
+
+    [GameDataFact]
+    public void WeaponQuestJob_IsAGameMacro()
+    {
+        string? directory = GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory);
+        using var data = new Lumina.GameData(directory!, new Lumina.LuminaOptions { PanicOnSheetChecksumMismatch = false });
+        var rows = data.Excel.GetSheet<QuestDialogueText>(name: "quest/038/LucKsa051_03845")
+            .ToDictionary(x => x.Key.ExtractText(), x => x.Value);
+
+        Assert.True(ExcelFunctions.HasGameMacros(rows["TEXT_LUCKSA051_03845_A2_800_000"]));
+        Assert.False(ExcelFunctions.HasGameMacros(rows["TEXT_LUCKSA051_03845_A1_800_000"]));
     }
 
     [Fact]

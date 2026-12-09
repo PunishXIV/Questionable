@@ -1,0 +1,205 @@
+{
+  "$schema": "https://qstxiv.github.io/schema/quest-v2.json",
+  "Author": "Kage",
+  "QuestSequence": [
+    {
+      "Sequence": 0,
+      "TerritoryId": 402,
+      "Steps": [
+        {
+          "DataId": 1016135,
+          "Position": [-754.696, -182.971, -550.744],
+          "InteractionType": "AcceptQuest",
+          "DialogueChoices": [
+            {
+              "Type": "List",
+              "Prompt": "TEXT_JOBREL102_02213_Q1_100_000",
+              "Answer": "TEXT_JOBREL102_02213_A2_100_000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Sequence": 1,
+      "TerritoryId": 402,
+      "Steps": [
+        {
+          "InteractionType": "Duty",
+          "DutyOptions": {
+            "ContentFinderConditionId": 27,
+            "Enabled": true
+          }
+        }
+      ]
+    },
+    {
+      "Sequence": 2,
+      "TerritoryId": 402,
+      "Steps": [
+        {
+          "InteractionType": "Duty",
+          "DutyOptions": {
+            "ContentFinderConditionId": 28,
+            "Enabled": true
+          }
+        }
+      ]
+    },
+    {
+      "Sequence": 3,
+      "TerritoryId": 402,
+      "Steps": [
+        {
+          "InteractionType": "Duty",
+          "DutyOptions": {
+            "ContentFinderConditionId": 26,
+            "Enabled": true
+          }
+        }
+      ]
+    },
+    {
+      "Sequence": 4,
+      "TerritoryId": 146,
+      "Steps": [
+        {
+          "DataId": 1016517,
+          "Position": [175.053, 12.3562, -451.892],
+          "InteractionType": "Interact"
+        }
+      ]
+    },
+    {
+      "Sequence": 5,
+      "TerritoryId": 146,
+      "Steps": [
+        {
+          "InteractionType": "Duty",
+          "DutyOptions": {
+            "ContentFinderConditionId": 32,
+            "Enabled": true
+          }
+        }
+      ]
+    },
+    {
+      "Sequence": 6,
+      "TerritoryId": 146,
+      "Steps": [
+        {
+          "InteractionType": "Duty",
+          "DutyOptions": {
+            "ContentFinderConditionId": 30,
+            "Enabled": true
+          }
+        }
+      ]
+    },
+    {
+      "Sequence": 7,
+      "TerritoryId": 146,
+      "Steps": [
+        {
+          "InteractionType": "Duty",
+          "DutyOptions": {
+            "ContentFinderConditionId": 29,
+            "Enabled": true
+          }
+        }
+      ]
+    },
+    {
+      "Sequence": 8,
+      "TerritoryId": 153,
+      "Steps": [
+        {
+          "DataId": 1016518,
+          "Position": [126.334, 24.7739, 178.422],
+          "InteractionType": "Interact"
+        }
+      ]
+    },
+    {
+      "Sequence": 9,
+      "TerritoryId": 153,
+      "Steps": [
+        {
+          "InteractionType": "Duty",
+          "DutyOptions": {
+            "ContentFinderConditionId": 36,
+            "Enabled": true
+          }
+        }
+      ]
+    },
+    {
+      "Sequence": 10,
+      "TerritoryId": 153,
+      "Steps": [
+        {
+          "InteractionType": "Duty",
+          "DutyOptions": {
+            "ContentFinderConditionId": 37,
+            "Enabled": true
+          }
+        }
+      ]
+    },
+    {
+      "Sequence": 11,
+      "TerritoryId": 153,
+      "Steps": [
+        {
+          "InteractionType": "Duty",
+          "DutyOptions": {
+            "ContentFinderConditionId": 39,
+            "Enabled": true
+          }
+        }
+      ]
+    },
+    {
+      "Sequence": 12,
+      "TerritoryId": 153,
+      "Steps": [
+        {
+          "InteractionType": "Duty",
+          "DutyOptions": {
+            "ContentFinderConditionId": 34,
+            "Enabled": true
+          }
+        }
+      ]
+    },
+    {
+      "Sequence": 13,
+      "TerritoryId": 419,
+      "Steps": [
+        {
+          "DataId": 1016519,
+          "Position": [-20.9902, 27.9639, -147.77],
+          "InteractionType": "Interact"
+        }
+      ]
+    },
+    {
+      "Sequence": 255,
+      "TerritoryId": 402,
+      "Steps": [
+        {
+          "DataId": 1016135,
+          "Position": [-754.696, -182.971, -550.744],
+          "InteractionType": "CompleteQuest",
+          "DialogueChoices": [
+            {
+              "Type": "List",
+              "Prompt": "TEXT_JOBREL102_02213_Q1_000_000",
+              "Answer": "TEXT_JOBREL102_02213_A1_000_010"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

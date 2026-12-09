@@ -68,7 +68,7 @@ public sealed class NextQuestValidatorTests
 public sealed class DialogueChoiceValidatorTests
 {
     private readonly DialogueChoiceValidator _validator = new(
-        new ExcelFunctions(Substitute.For<IDataManager>(), NullLogger<ExcelFunctions>.Instance));
+        new ExcelFunctions(Substitute.For<IDataManager>(), null!, NullLogger<ExcelFunctions>.Instance));
 
     [Fact]
     public void InvalidRowId_ReturnsError()

@@ -250,11 +250,8 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
             if (!TryGetExpectedAnswer(quest, dialogueChoice, actualPrompt, out StringOrRegex? excelAnswer))
                 continue;
 
-            for (int i = 0; i < answers.Count; ++i)
-            {
-                if (DialogueReferenceResolver.IsMatch(answers[i], excelAnswer))
-                    return UseAnswer(actualPrompt, answers[i], i);
-            }
+            if (FindAnswer(answers, excelAnswer) is { } index)
+                return UseAnswer(actualPrompt, answers[index], index);
         }
 
         _logger.LogInformation("No matching answer found for {Prompt}.", actualPrompt);
@@ -484,6 +481,12 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
             excelAnswer = new(answer.Replace(@"\<click>", "<click>", StringComparison.Ordinal));
 
         return true;
+    }
+
+    internal static int? FindAnswer(List<string?> answers, StringOrRegex? expected)
+    {
+        int index = answers.FindIndex(x => DialogueReferenceResolver.IsMatch(x, expected));
+        return index >= 0 ? index : null;
     }
 
     private int? UseAnswer(string? actualPrompt, string? answer, int index)

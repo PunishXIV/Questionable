@@ -1,0 +1,54 @@
+{
+  "$schema": "https://qstxiv.github.io/schema/quest-v2.json",
+  "Author": "Kage",
+  "QuestSequence": [
+    {
+      "Sequence": 0,
+      "TerritoryId": 963,
+      "Steps": [
+        {
+          "DataId": 1043890,
+          "Position": [38.0238, -24.6934, -205.499],
+          "InteractionType": "AcceptQuest",
+          "DialogueChoices": [
+            {
+              "Type": "List",
+              "Prompt": "TEXT_CHRHDY301_04771_Q4_000_001",
+              "Answer": "TEXT_CHRHDY301_04771_A4_000_003"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Sequence": 1,
+      "TerritoryId": 963,
+      "Steps": [
+        {
+          "DataId": 2013384,
+          "Position": [-22.9096, 1.51, -192.963],
+          "InteractionType": "Interact"
+        }
+      ]
+    },
+    {
+      "Sequence": 255,
+      "TerritoryId": 963,
+      "Steps": [
+        {
+          "Disabled": true,
+          "DataId": 1043892,
+          "Position": [48.325317, -0.0003188569, -12.802368],
+          "InteractionType": "PurchaseItem",
+          "ItemId": 40322,
+          "ItemCount": 3
+        },
+        {
+          "DataId": 1043890,
+          "Position": [38.0238, -24.6934, -205.499],
+          "InteractionType": "CompleteQuest"
+        }
+      ]
+    }
+  ]
+}
