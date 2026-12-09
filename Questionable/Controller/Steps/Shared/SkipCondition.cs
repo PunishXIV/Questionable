@@ -339,8 +339,9 @@ internal static class SkipCondition
             if (target == null)
                 return false;
 
+            // Worn gear is owned too (1100's hand-in pieces).
             int itemCount = Inventory.Count(target.ItemId, target.Quality,
-                collectables: step.InteractionType == EInteractionType.Craft);
+                collectables: step.InteractionType == EInteractionType.Craft, equipped: true);
 
             SkipItemConditions? item = skipConditions.Item ?? (Task.SkipWhenOwned ? new SkipItemConditions() : null);
             if (itemCount == 0 && item is { NotInInventory: true })

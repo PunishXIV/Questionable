@@ -123,7 +123,7 @@ describe("zip notices", () => {
 describe("daily summary", () => {
   const status = (overrides: Partial<PathStatus>): PathStatus => ({
     worked: 0, total: 0, recentWorked: 0, recentProblems: 0, lastReportAt: null, lastWorkedAt: null,
-    fifthWorkedAt: null, lastProblemAt: null, lastProblemVersion: null, verifiedAt: null, ...overrides,
+    fifthWorkedAt: null, lastProblemAt: null, lastProblemVersion: null, verifiedAt: null, repeatStopAt: null, ...overrides,
   });
 
   it("sorts quests like the status page", () => {
@@ -133,7 +133,9 @@ describe("daily summary", () => {
       "3": { a: status({ lastReportAt: NOW - 40 * DAY, verifiedAt: NOW - 40 * DAY }) },
       // Only the newest path counts: the old problem was on a path that's since been replaced.
       "4": { old: status({ lastReportAt: NOW - 2 * DAY, lastProblemAt: NOW - 2 * DAY }), new: status({ lastReportAt: NOW }) },
-    }, NOW)).toEqual({ issues: 1, review: 2, verified: 1 });
+      // Players stopping by hand at the same step outweigh a verification.
+      "5": { a: status({ lastReportAt: NOW, verifiedAt: NOW, repeatStopAt: NOW }) },
+    }, NOW)).toEqual({ issues: 2, review: 2, verified: 1 });
   });
 
   it("counts the last day's reports and zips", async () => {

@@ -19,9 +19,10 @@ internal sealed record ReportStatus(EReportState State, EReportReason Reason, bo
         long cutoff = now.AddDays(-RecentDays).ToUnixTimeMilliseconds();
         bool Recent(long? at) => at is { } time && time >= cutoff;
 
-        if (reports == null || (reports.LastReportAt == null && reports.VerifiedAt == null))
+        if (reports == null || (reports.LastReportAt == null && reports.VerifiedAt == null && reports.RepeatStopAt == null))
             return new(EReportState.Unknown, EReportReason.NoReports, true, reports);
-        if (Recent(reports.LastProblemAt))
+        // Several players stopping by hand at the same step counts too (1005).
+        if (Recent(reports.LastProblemAt) || Recent(reports.RepeatStopAt))
             return new(EReportState.Problems, EReportReason.Problems, true, reports);
         if (Recent(reports.VerifiedAt))
             return new(EReportState.Working, EReportReason.Verified, true, reports);

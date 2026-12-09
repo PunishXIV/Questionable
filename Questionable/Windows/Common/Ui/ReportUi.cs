@@ -37,6 +37,8 @@ internal static class ReportUi
                 text += "\n" + _LF("Latest report: {0}", Date(last));
             if (reports.VerifiedAt is { } verified)
                 text += "\n" + _LF("Verified working: {0}", Date(verified));
+            if (reports.RepeatStopAt is { } stopped)
+                text += "\n" + _LF("Several players stopped at the same step: {0}", Date(stopped));
         }
         return text;
     }

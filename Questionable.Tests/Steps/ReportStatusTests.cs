@@ -70,6 +70,13 @@ public sealed class ReportStatusTests
     }
 
     [Fact]
+    public void RepeatStops_WinOverVerification()
+    {
+        ReportStatus status = Status(Reports with { RepeatStopAt = At(), VerifiedAt = At() });
+        Assert.Equal(EReportState.Problems, status.State);
+    }
+
+    [Fact]
     public void ConcurrentProblem_StillWins()
     {
         ReportStatus status = Status(Reports with { LastProblemAt = At(0.001), VerifiedAt = At() });

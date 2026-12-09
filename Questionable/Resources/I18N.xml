@@ -6386,6 +6386,11 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/Common/Ui/ReportUi.cs -->
+    <Key>Several players stopped at the same step: {0}</Key>
+    <Value lang="en">Several players stopped at the same step: {0}</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/Common/Ui/ReportUi.cs -->
     <Key>Working</Key>
     <Value lang="en">Working</Value>
     <Value lang="ja-jp">正常動作</Value>

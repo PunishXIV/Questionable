@@ -19,6 +19,7 @@ export interface PathStatus {
   lastProblemAt: number | null;
   lastProblemVersion: string | null;
   verifiedAt: number | null;
+  repeatStopAt: number | null;
 }
 
 type StatusRow = PathStatus & { quest_id: string; path_hash: string };
@@ -100,19 +101,29 @@ export async function getStatus(env: Env, now?: number): Promise<Response> {
     ), history AS (
       SELECT quest_id, path_hash, MAX(created_at) AS lastReportAt
       FROM latest GROUP BY quest_id, path_hash
+    ), stops AS (
+      -- Players stopping by hand at the same sequence is how an unreported break shows up (1005).
+      SELECT e.quest_id, e.path_hash, MAX(e.created_at) AS at
+      FROM reports r JOIN report_events e ON e.id = r.event_id
+      WHERE e.worked = 0 AND e.kind = 'playerStopped' AND e.resolved_at IS NULL AND e.created_at >= ?1
+      GROUP BY e.quest_id, e.path_hash, e.sequence HAVING COUNT(DISTINCT e.character) >= 3
+    ), repeated AS (
+      SELECT quest_id, path_hash, MAX(at) AS repeatStopAt FROM stops GROUP BY quest_id, path_hash
     ), keys AS (
       SELECT quest_id, path_hash FROM history UNION SELECT quest_id, path_hash FROM verifications
+      UNION SELECT quest_id, path_hash FROM repeated
     )
     SELECT k.quest_id, k.path_hash, COALESCE(c.worked, 0) AS worked, COALESCE(c.total, 0) AS total,
       COALESCE(c.recentWorked, 0) AS recentWorked, COALESCE(c.recentProblems, 0) AS recentProblems,
       h.lastReportAt, c.lastWorkedAt, s.created_at AS fifthWorkedAt, c.lastProblemAt,
-      p.version AS lastProblemVersion, v.verified_at AS verifiedAt
+      p.version AS lastProblemVersion, v.verified_at AS verifiedAt, rs.repeatStopAt
     FROM keys k
     LEFT JOIN counts c USING (quest_id, path_hash)
     LEFT JOIN history h USING (quest_id, path_hash)
     LEFT JOIN success s ON s.quest_id = k.quest_id AND s.path_hash = k.path_hash AND s.position = 5
     LEFT JOIN problem p ON p.quest_id = k.quest_id AND p.path_hash = k.path_hash AND p.position = 1
-    LEFT JOIN verifications v USING (quest_id, path_hash)`)
+    LEFT JOIN verifications v USING (quest_id, path_hash)
+    LEFT JOIN repeated rs USING (quest_id, path_hash)`)
     .bind(cutoff).all<StatusRow>();
 
   const quests: Record<string, Record<string, PathStatus>> = {};

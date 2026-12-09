@@ -2,3 +2,4 @@
 - Bug fix: "My Feisty Little Chocobo" goes to the Central Shroud before using the Gysahl Greens, so it no longer fails when you start it from a zone where you can't call your chocobo. -Kage
 - New: Paths for "Natural Repellent", "Chocobo's Last Stand", "The Unceasing Gardener" and "Search and Rescue", the Heavensward side quests that give aether currents. -Kage
 - Bug fix: "Waterbringer" (Sylph daily) remembers which plants you already watered, so restarting it no longer fails with "Invalid target". -Kage
+- Bug fix: "In the Image of the Ancients" (Scholar 50) gets a missing scholar artifact piece back from the NPC who hands it out before equipping it, instead of stopping with "Could not equip item". -Kage

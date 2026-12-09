@@ -6,6 +6,7 @@ import { getStatus, resetStatusCache, type PathStatus } from "../src/status";
 
 const CHARACTER_A = "a".repeat(64);
 const CHARACTER_B = "b".repeat(64);
+const CHARACTER_C = "c".repeat(64);
 const PATH_1 = "1".repeat(16);
 const PATH_2 = "2".repeat(16);
 const DAY = 24 * 60 * 60 * 1000;
@@ -316,6 +317,30 @@ describe("report status", () => {
     expect(health[PATH_1]).toMatchObject({ worked: 0, total: 1, recentWorked: 0, recentProblems: 1 });
     expect(health[PATH_1].lastProblemAt).not.toBeNull();
     expect(health[PATH_2]).toBeUndefined();
+  });
+
+  it("flags three players stopping by hand at the same sequence", async () => {
+    await post(report(CHARACTER_A, PATH_1, "worked"));
+    await post(report(CHARACTER_A, PATH_1, "problem", { kind: "playerStopped", sequence: 5, step: 0 }));
+    await post(report(CHARACTER_B, PATH_1, "problem", { kind: "playerStopped", sequence: 5, step: 0 }));
+    expect((await status()).quests["1190"][PATH_1].repeatStopAt).toBeNull();
+
+    await post(report(CHARACTER_C, PATH_1, "problem", { kind: "playerStopped", sequence: 5, step: 0 }));
+    expect((await status()).quests["1190"][PATH_1].repeatStopAt).not.toBeNull();
+  });
+
+  it("ignores stops at different sequences or followed by a run that worked", async () => {
+    await post(report(CHARACTER_A, PATH_1, "problem", { kind: "playerStopped", sequence: 5, step: 0 }));
+    await post(report(CHARACTER_B, PATH_1, "problem", { kind: "playerStopped", sequence: 6, step: 0 }));
+    await post(report(CHARACTER_C, PATH_1, "problem", { kind: "playerStopped", sequence: 5, step: 0 }));
+    await post(report(CHARACTER_A, PATH_2, "problem", { kind: "playerStopped", sequence: 5, step: 0 }));
+    await post(report(CHARACTER_B, PATH_2, "problem", { kind: "playerStopped", sequence: 5, step: 0 }));
+    await post(report(CHARACTER_C, PATH_2, "problem", { kind: "playerStopped", sequence: 5, step: 0 }));
+    await post(report(CHARACTER_C, PATH_2, "worked"));
+
+    const health = (await status()).quests["1190"] ?? {};
+    expect(health[PATH_1]?.repeatStopAt ?? null).toBeNull();
+    expect(health[PATH_2]?.repeatStopAt ?? null).toBeNull();
   });
 
   it("keeps concurrent submissions and latest pointers consistent", async () => {

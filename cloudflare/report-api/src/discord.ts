@@ -127,10 +127,10 @@ export function statusGroups(quests: Record<string, Record<string, PathStatus>>,
   for (const paths of Object.values(quests)) {
     const s = Object.values(paths).sort((a, b) =>
       (b.lastReportAt ?? b.verifiedAt ?? 0) - (a.lastReportAt ?? a.verifiedAt ?? 0))[0];
-    if (!s || (s.lastReportAt === null && s.verifiedAt === null)) {
+    if (!s || (s.lastReportAt === null && s.verifiedAt === null && s.repeatStopAt === null)) {
       continue;
     }
-    if (recent(s.lastProblemAt)) {
+    if (recent(s.lastProblemAt) || recent(s.repeatStopAt)) {
       counts.issues++;
     } else if (recent(s.verifiedAt) || recent(s.fifthWorkedAt)) {
       counts.verified++;
