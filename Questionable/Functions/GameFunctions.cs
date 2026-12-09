@@ -44,7 +44,7 @@ internal sealed unsafe partial class GameFunctions
             return false;
 
         // The game lets FlyingCondition 3 fly without aether currents (quest 3304's Amaro, mount 198).
-        if (GetMountId() is { } mount && Svc.Data.GetExcelSheet<Mount>().GetRowOrDefault(mount)?.IsFlying == 3)
+        if (GetMountId() is { } mount && Svc.Data.GetExcelSheet<Mount>().GetRowOrDefault(mount)?.FlyingCondition.RowId == 3)
             return true;
 
         PlayerState* playerState = PlayerState.Instance();

@@ -43,7 +43,8 @@ internal sealed class DraftQuestPathService(
                 return;
             }
 
-            string path = QuestRegistry.GetFullPath(questInfo, withFilename: true);
+            if (QuestRegistry.GetFullPath(questInfo, withFilename: true) is not { } path)
+                return;
             if (File.Exists(path))
             {
                 chatGui.PrintError(_LF("A path for this quest already exists: {0}", Path.GetFileName(path)),

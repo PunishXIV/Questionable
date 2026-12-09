@@ -5,8 +5,6 @@ namespace Questionable.AutoGen.Lua;
 
 internal sealed class LuaProto
 {
-    internal string? Source { get; init; }
-    internal int LineDefined { get; init; }
     internal IReadOnlyList<uint> Code { get; init; } = [];
     internal IReadOnlyList<object?> Constants { get; init; } = [];
     internal IReadOnlyList<LuaProto> Protos { get; init; } = [];

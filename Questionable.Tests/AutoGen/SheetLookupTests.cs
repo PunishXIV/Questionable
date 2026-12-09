@@ -37,8 +37,8 @@ public sealed class SheetLookupTests(GameDataFixture fixture) : IClassFixture<Ga
     {
         var mounts = fixture.GameData!.Quests.Module.GetSheet<Mount>();
 
-        Assert.Equal(3, mounts.GetRow(198).IsFlying);
-        Assert.Equal(2, mounts.GetRow(1).IsFlying);
+        Assert.Equal(3u, mounts.GetRow(198).FlyingCondition.RowId);
+        Assert.Equal(2u, mounts.GetRow(1).FlyingCondition.RowId);
         Assert.True(mounts.GetRow(14).Order < 0);
         Assert.True(mounts.GetRow(1).Order >= 0);
     }

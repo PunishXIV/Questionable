@@ -103,18 +103,18 @@ internal sealed class QuestScriptAnalysis
                         HintFor(activeSequence).IsNpcTrade = true;
                 }
             }
-            else if (isTrade && !tookItem && IsItemSymbol(symbol) && symbols.Value(symbol) is > 0)
+            else if (isTrade && !tookItem && QuestSymbols.IsItemSymbol(symbol) && symbols.Value(symbol) is > 0)
             {
                 tookItem = true;
                 SequenceHint hint = HintFor(activeSequence);
                 hint.AddTradeItem(symbol);
                 hint.IsNpcTrade = true;
             }
-            else if (isHeldItems && IsItemSymbol(symbol) && symbols.Value(symbol) is > 0)
+            else if (isHeldItems && QuestSymbols.IsItemSymbol(symbol) && symbols.Value(symbol) is > 0)
             {
                 HintFor(activeSequence).AddHeldItem(symbol);
             }
-            else if (isUsableItems && IsItemSymbol(symbol) && symbols.Value(symbol) is > 0)
+            else if (isUsableItems && QuestSymbols.IsItemSymbol(symbol) && symbols.Value(symbol) is > 0)
             {
                 HintFor(activeSequence).AddUsableItem(symbol);
             }
@@ -145,10 +145,6 @@ internal sealed class QuestScriptAnalysis
                 hint.AddTarget(symbol);
         }
     }
-
-    private static bool IsItemSymbol(string symbol) =>
-        symbol.StartsWith("ITEM", StringComparison.Ordinal) ||
-        symbol.StartsWith("EVENTITEM", StringComparison.Ordinal);
 
     private SequenceHint HintFor(byte sequence)
     {

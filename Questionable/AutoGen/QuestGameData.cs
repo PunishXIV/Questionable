@@ -54,17 +54,8 @@ internal sealed class QuestGameData : IDisposable
     internal ExcelSheet<Quest> Quests => _gameData.GetExcelSheet<Quest>()
                                        ?? throw new InvalidOperationException("Quest sheet unavailable.");
 
-    internal Quest? FindByQuestId(ushort questId)
-    {
-        // Journal ids omit the Quest row's high bits.
-        foreach (Quest quest in Quests)
-        {
-            if ((quest.RowId & 0xFFFF) == questId && !quest.Name.IsEmpty)
-                return quest;
-        }
-
-        return null;
-    }
+    internal Quest? FindByQuestId(ushort questId) =>
+        Quests.GetRowOrDefault(questId + 0x10000u) is { Name.IsEmpty: false } quest ? quest : null;
 
     public void Dispose()
     {
@@ -72,28 +63,24 @@ internal sealed class QuestGameData : IDisposable
             _gameData.Dispose();
     }
 
-    internal IEnumerable<Quest> PreviousQuests(Quest quest)
-    {
-        foreach (var previous in quest.PreviousQuest)
-        {
-            if (previous.RowId != 0 && Quests.GetRowOrDefault(previous.RowId) is { } row && !row.Name.IsEmpty)
-                yield return row;
-        }
-    }
-
     internal static string QuestName(Quest quest) => TrimJournalIcons(quest.Name.ExtractText());
 
     private static string TrimJournalIcons(string name) =>
         name.TrimStart(QuestSyncIcon, QuestRepeatableIcon, ' ');
 
-    internal LuaProto? LoadScript(Quest quest)
+    private static string? QuestFolder(Quest quest, out string id)
     {
-        string id = quest.Id.ExtractText();
+        id = quest.Id.ExtractText();
         int underscore = id.LastIndexOf('_');
-        if (underscore < 0 || underscore + 4 > id.Length)
+        return underscore < 0 || underscore + 4 > id.Length ? null : id.Substring(underscore + 1, 3);
+    }
+
+    internal LuaProto? LoadScript(Quest quest, out bool unreadable)
+    {
+        unreadable = false;
+        if (QuestFolder(quest, out string id) is not { } folder)
             return null;
 
-        string folder = id.Substring(underscore + 1, 3);
         var file = _gameData.GetFile($"game_script/quest/{folder}/{id}.luab");
         if (file == null)
             return null;
@@ -102,8 +89,9 @@ internal sealed class QuestGameData : IDisposable
         {
             return LuaBytecode.Parse(file.Data);
         }
-        catch (InvalidDataException)
+        catch (Exception e) when (e is InvalidDataException or ArgumentException or IndexOutOfRangeException)
         {
+            unreadable = true;
             return null;
         }
     }
@@ -184,15 +172,13 @@ internal sealed class QuestGameData : IDisposable
 
     internal IReadOnlyList<string> TodoTexts(Quest quest)
     {
-        string id = quest.Id.ExtractText();
-        int underscore = id.LastIndexOf('_');
-        if (underscore < 0 || underscore + 4 > id.Length)
+        if (QuestFolder(quest, out string id) is not { } folder)
             return [];
 
         ExcelSheet<QuestDialogueText>? sheet;
         try
         {
-            sheet = TextSheet<QuestDialogueText>($"quest/{id.Substring(underscore + 1, 3)}/{id}");
+            sheet = TextSheet<QuestDialogueText>($"quest/{folder}/{id}");
         }
         catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or NotSupportedException)
         {
