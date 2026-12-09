@@ -4,7 +4,21 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "Steps": []
+      "TerritoryId": 963,
+      "Steps": [
+        {
+          "DataId": 1043890,
+          "Position": [38.0238, -24.6934, -205.499],
+          "InteractionType": "AcceptQuest",
+          "DialogueChoices": [
+            {
+              "Type": "List",
+              "Prompt": "TEXT_CHRHDY401_04806_Q4_000_001",
+              "Answer": "TEXT_CHRHDY401_04806_A4_000_003"
+            }
+          ]
+        }
+      ]
     },
     {
       "Sequence": 255,
