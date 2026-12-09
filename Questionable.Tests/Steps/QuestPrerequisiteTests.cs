@@ -93,7 +93,7 @@ public sealed class QuestPrerequisiteTests
     public void DyeQuest_NeedsAnyJobQuest()
     {
         var state = new FakeState();
-        var prerequisite = QuestData.SpecialPrerequisites[1558];
+        var prerequisite = new AnyQuestPrerequisite(1060, 1102);
 
         Assert.NotNull(prerequisite.GetUnmetReason(state));
         state.Quests.Add(1102);

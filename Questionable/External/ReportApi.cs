@@ -172,7 +172,7 @@ internal sealed class ReportApi : IDisposable
         (reports.FifthWorkedAt == null || reports.Worked >= QuestReporter.MinReports) &&
         ValidTime(reports.LastReportAt, evidenceLimit) && ValidTime(reports.LastWorkedAt, evidenceLimit) &&
         ValidTime(reports.FifthWorkedAt, evidenceLimit) && ValidTime(reports.LastProblemAt, evidenceLimit) &&
-        ValidTime(reports.VerifiedAt, evidenceLimit);
+        ValidTime(reports.VerifiedAt, evidenceLimit) && ValidTime(reports.RepeatStopAt, evidenceLimit);
 
     private static bool ValidTime(long? at, long latest) =>
         at == null || (at is >= 0 and <= 253402300799999 && at <= latest);
@@ -210,5 +210,6 @@ internal sealed class ReportApi : IDisposable
     internal sealed record StatusReply(long At, Dictionary<string, Dictionary<string, PathReports>> Quests);
 
     internal sealed record PathReports(int Worked, int Total, int RecentWorked, int RecentProblems,
-        long? LastReportAt, long? LastWorkedAt, long? FifthWorkedAt, long? LastProblemAt, long? VerifiedAt);
+        long? LastReportAt, long? LastWorkedAt, long? FifthWorkedAt, long? LastProblemAt, long? VerifiedAt,
+        long? RepeatStopAt = null);
 }

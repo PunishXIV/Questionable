@@ -75,7 +75,8 @@ internal static class SkipCondition
         ExtraConditionUtils extraConditionUtils,
         ClassJobUtils classJobUtils,
         IDataManager dataManager,
-        FeeshIpc feeshIpc) : TaskExecutor<Task>
+        FeeshIpc feeshIpc,
+        QuestData questData) : TaskExecutor<Task>
     {
         protected override bool Start()
         {
@@ -338,8 +339,9 @@ internal static class SkipCondition
             if (target == null)
                 return false;
 
+            // Worn gear is owned too (1100's hand-in pieces).
             int itemCount = Inventory.Count(target.ItemId, target.Quality,
-                collectables: step.InteractionType == EInteractionType.Craft);
+                collectables: step.InteractionType == EInteractionType.Craft, equipped: true);
 
             SkipItemConditions? item = skipConditions.Item ?? (Task.SkipWhenOwned ? new SkipItemConditions() : null);
             if (itemCount == 0 && item is { NotInInventory: true })
@@ -557,7 +559,7 @@ internal static class SkipCondition
                     return true;
                 }
 
-                if (step.PickUpQuestId is QuestId pickUpQuest && QuestData.AetherCurrentQuests.Contains(pickUpQuest) &&
+                if (step.PickUpQuestId is QuestId pickUpQuest && questData.AetherCurrentQuests.Contains(pickUpQuest) &&
                     (configuration.Advanced.SkipAetherCurrents ||
                      GameFunctions.IsFlyingUnlocked(step.TerritoryId))) // story skip makes 1748 impossible to complete
                 {

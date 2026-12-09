@@ -90,6 +90,66 @@
           "InteractionType": "UpdateGearset"
         },
         {
+          "DataId": 1003818,
+          "Position": [157.36621, 7.7920074, 98.924194],
+          "TerritoryId": 131,
+          "InteractionType": "Interact",
+          "ItemId": 3466,
+          "ItemCount": 1,
+          "SkipConditions": {
+            "StepIf": {
+              "Item": {
+                "NotInInventory": false
+              }
+            }
+          }
+        },
+        {
+          "DataId": 1004093,
+          "Position": [-25.162231, 12.200003, 110.795654],
+          "TerritoryId": 131,
+          "InteractionType": "Interact",
+          "ItemId": 2905,
+          "ItemCount": 1,
+          "SkipConditions": {
+            "StepIf": {
+              "Item": {
+                "NotInInventory": false
+              }
+            }
+          }
+        },
+        {
+          "DataId": 1000691,
+          "Position": [71.97681, 8, -166.52173],
+          "TerritoryId": 133,
+          "InteractionType": "Interact",
+          "ItemId": 3689,
+          "ItemCount": 1,
+          "SkipConditions": {
+            "StepIf": {
+              "Item": {
+                "NotInInventory": false
+              }
+            }
+          }
+        },
+        {
+          "DataId": 1000357,
+          "Position": [68.314575, 8.199997, -170.51965],
+          "TerritoryId": 133,
+          "InteractionType": "Interact",
+          "ItemId": 3897,
+          "ItemCount": 1,
+          "SkipConditions": {
+            "StepIf": {
+              "Item": {
+                "NotInInventory": false
+              }
+            }
+          }
+        },
+        {
           "Comment": "The hand-in checks these are worn; recommended gear picks better pieces",
           "InteractionType": "EquipItem",
           "ItemId": 3466

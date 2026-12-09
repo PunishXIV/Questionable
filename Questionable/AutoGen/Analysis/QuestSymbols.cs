@@ -53,17 +53,17 @@ internal sealed class QuestSymbols
 
     internal static bool IsEnemySymbol(string symbol) => symbol.StartsWith("ENEMY", StringComparison.Ordinal);
 
+    internal static bool IsItemSymbol(string symbol) =>
+        symbol.StartsWith("ITEM", StringComparison.Ordinal) ||
+        symbol.StartsWith("EVENTITEM", StringComparison.Ordinal);
+
     internal uint? SoleEventItem()
     {
         uint? only = null;
         foreach ((string symbol, uint value) in _values)
         {
-            if (value == 0 ||
-                (!symbol.StartsWith("ITEM", StringComparison.Ordinal) &&
-                 !symbol.StartsWith("EVENTITEM", StringComparison.Ordinal)))
-            {
+            if (value == 0 || !IsItemSymbol(symbol))
                 continue;
-            }
 
             if (only != null && only != value)
                 return null;

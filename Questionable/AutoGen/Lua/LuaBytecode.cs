@@ -30,8 +30,7 @@ internal static class LuaBytecode
 
     private static LuaProto ReadFunction(byte[] data, ref int position, int sizeOfSizeT)
     {
-        string? source = ReadString(data, ref position, sizeOfSizeT);
-        int lineDefined = BitConverter.ToInt32(data, position);
+        ReadString(data, ref position, sizeOfSizeT); // source
         position += 4; // linedefined
         position += 4; // lastlinedefined
         position += 4; // nups, numparams, is_vararg, maxstacksize
@@ -82,8 +81,6 @@ internal static class LuaBytecode
 
         return new LuaProto
         {
-            Source = source,
-            LineDefined = lineDefined,
             Code = code,
             Constants = constants,
             Protos = protos
@@ -124,27 +121,30 @@ internal static class LuaBytecode
 
     private static void AssignNames(LuaProto proto)
     {
-        int? pendingProto = null;
+        // A closure is named by the SETGLOBAL or SETTABLE that stores its own register.
+        (int Index, int Register)? pending = null;
         foreach (uint instruction in proto.Code)
         {
             LuaOp op = LuaInstruction.Op(instruction);
             switch (op)
             {
                 case LuaOp.Closure:
-                    pendingProto = LuaInstruction.Bx(instruction);
+                    pending = (LuaInstruction.Bx(instruction), LuaInstruction.A(instruction));
                     break;
 
-                case LuaOp.SetGlobal when pendingProto is { } index && index < proto.Protos.Count:
-                    proto.Protos[index].Name ??= proto.ConstantString(LuaInstruction.Bx(instruction));
-                    pendingProto = null;
+                case LuaOp.SetGlobal when pending is { } p && p.Index < proto.Protos.Count &&
+                                          LuaInstruction.A(instruction) == p.Register:
+                    proto.Protos[p.Index].Name ??= proto.ConstantString(LuaInstruction.Bx(instruction));
+                    pending = null;
                     break;
 
-                case LuaOp.SetTable when pendingProto is { } index && index < proto.Protos.Count:
+                case LuaOp.SetTable when pending is { } p && p.Index < proto.Protos.Count &&
+                                         LuaInstruction.C(instruction) == p.Register:
                     {
                         int b = LuaInstruction.B(instruction);
                         if (LuaInstruction.IsConstant(b))
-                            proto.Protos[index].Name ??= proto.ConstantString(LuaInstruction.ConstantIndex(b));
-                        pendingProto = null;
+                            proto.Protos[p.Index].Name ??= proto.ConstantString(LuaInstruction.ConstantIndex(b));
+                        pending = null;
                         break;
                     }
             }

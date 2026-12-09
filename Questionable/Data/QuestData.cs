@@ -28,52 +28,10 @@ internal sealed class QuestData
             [3131] = new AchievementPrerequisite(1580),
             [5459] = new AchievementPrerequisite(3892, 3893, 3894),
             [3153] = new DomanEnclavePrerequisite(75),
-            // Simply to Dye For needs one level 50 job quest; the game data doesn't list it.
-            [1558] = new AnyQuestPrerequisite(234, 1054, 1060, 1066, 1072, 1078, 1084, 1090, 1096, 1102),
         }.ToImmutableDictionary();
 
     public static readonly IReadOnlyList<QuestId> CrystalTowerQuests =
         [new(1709), new(1200), new(1201), new(1202), new(1203), new(1474), new(494), new(495)];
-
-    public static readonly ImmutableDictionary<uint, ImmutableList<QuestId>> AetherCurrentQuestsByTerritory =
-        new Dictionary<uint, List<ushort>>
-            {
-                { 397, [1744, 1759, 1760, 2111] },
-                { 398, [1771, 1790, 1797, 1802] },
-                { 399, [1936, 1945, 1963, 1966] },
-                { 400, [1819, 1823, 1828, 1835] },
-                { 401, [1748, 1874, 1909, 1910] },
-
-                { 612, [2639, 2661, 2816, 2821] },
-                { 613, [2632, 2673, 2687, 2693] },
-                { 614, [2724, 2728, 2730, 2733] },
-                { 620, [2655, 2842, 2851, 2860] },
-                { 621, [2877, 2880, 2881, 2883] },
-                { 622, [2760, 2771, 2782, 2791] },
-
-                { 813, [3380, 3384, 3385, 3386] },
-                { 814, [3360, 3371, 3537, 3556] },
-                { 815, [3375, 3503, 3511, 3525] },
-                { 816, [3395, 3398, 3404, 3427] },
-                { 817, [3444, 3467, 3478, 3656] },
-                { 818, [3588, 3592, 3593, 3594] },
-
-                { 956, [4320, 4329, 4480, 4484] },
-                { 957, [4203, 4257, 4259, 4489] },
-                { 958, [4216, 4232, 4498, 4502] },
-                { 959, [4240, 4241, 4253, 4516] },
-                { 960, [4342, 4346, 4354, 4355] },
-                { 961, [4288, 4313, 4507, 4511] },
-
-                { 1187, [5039, 5047, 5051, 5055] },
-                { 1188, [5064, 5074, 5081, 5085] },
-                { 1189, [5094, 5103, 5110, 5114] },
-                { 1190, [5130, 5138, 5140, 5144] },
-                { 1191, [5153, 5156, 5159, 5160] },
-                { 1192, [5174, 5176, 5178, 5179] }
-            }
-            .ToImmutableDictionary(x => x.Key, x => x.Value.Select(y => new QuestId(y)).ToImmutableList());
-
 
     internal static readonly ImmutableDictionary<Job, ImmutableList<uint>> JobToClassQuestChapterIds = new Dictionary<Job, ImmutableList<uint>>()
     {
@@ -130,6 +88,9 @@ internal sealed class QuestData
             1210,
             1204
         ]).FromNumericListOfQuests();
+
+    public ImmutableDictionary<uint, ImmutableList<QuestId>> AetherCurrentQuestsByTerritory { get; }
+
     internal static readonly IReadOnlyDictionary<ushort, ushort[]> AetherCurrentZoneQuests = new Dictionary<ushort, ushort[]>
     {
         [397] = [1604, 1606, 1608],
@@ -262,13 +223,21 @@ internal sealed class QuestData
                 [.. AetherCurrentZoneQuests[(ushort)x.Territory.RowId].Select(q => new PreviousQuestInfo(new QuestId(q)))])));
 
         _quests = quests.ToDictionary(x => x.QuestId, x => x);
+        AetherCurrentQuestsByTerritory = dataManager.GetExcelSheet<AetherCurrentCompFlgSet>()
+            .Where(x => x.Territory.RowId != 0)
+            .GroupBy(x => x.Territory.RowId)
+            .ToImmutableDictionary(x => x.Key, x => x
+                .SelectMany(y => y.AetherCurrents)
+                .Where(y => y.RowId != 0 && y.Value.Quest.RowId != 0)
+                .SelectMany(y => WithSideLeadIns(QuestId.FromRowId(y.Value.Quest.RowId)))
+                .Distinct()
+                .ToImmutableList());
+        AetherCurrentQuests = AetherCurrentQuestsByTerritory.Values.SelectMany(x => x).ToImmutableHashSet();
         Stage("aether currents");
 
         AddExtraConditions(dataManager.GetExcelSheet<QuestAcceptAdditionCondition>());
+        AddDyeQuestCondition(dataManager.GetExcelSheet<ClassJob>());
         AddPreviousQuest(new(5008), new(4933));
-
-        // white wolf gate
-        AddPreviousQuest(new(803), new(802));
 
         // "In order to undertake this quest" [...]
         const int mountaintopDiplomacy = 1619;
@@ -428,8 +397,7 @@ internal sealed class QuestData
     public List<ElementId> GetQuestsWithItemReward(bool onlyAvailable = true, params uint[] itemId)
         => GetQuestsMatching(x => x.ItemRewardsRaw.ContainsAny(itemId), onlyAvailable: onlyAvailable);
 
-    public static ImmutableHashSet<QuestId> AetherCurrentQuests { get; } =
-        AetherCurrentQuestsByTerritory.Values.SelectMany(x => x).ToImmutableHashSet();
+    public ImmutableHashSet<QuestId> AetherCurrentQuests { get; }
 
     public IReadOnlyList<QuestInfo> MainScenarioQuests { get; }
     public IReadOnlyList<QuestInfo> SeasonalQuests { get; }
@@ -454,6 +422,20 @@ internal sealed class QuestData
                     quest.Prerequisites.Add(new UnlockLinkPrerequisite((ushort)id));
             }
         }
+    }
+
+    // The priority list skips a quest until its previous quest is done (1792 needs 1790).
+    private IEnumerable<QuestId> WithSideLeadIns(QuestId questId) =>
+        _quests.TryGetValue(questId, out IQuestInfo? info) && info is QuestInfo { IsMainScenarioQuest: false } quest
+            ? quest.PreviousQuests.SelectMany(x => WithSideLeadIns(x.QuestId)).Append(questId)
+            : [];
+
+    // Only the game's accept check asks for this, not the quest sheets.
+    private void AddDyeQuestCondition(IEnumerable<ClassJob> jobs)
+    {
+        if (_quests.TryGetValue(new QuestId(1558), out IQuestInfo? info) && info is QuestInfo quest)
+            quest.Prerequisites.Add(new AnyQuestPrerequisite(
+                [.. jobs.Where(x => x.Prerequisite.RowId != 0).Select(x => QuestId.FromRowId(x.Prerequisite.RowId).Value)]));
     }
 
     private void AddPreviousQuest(QuestId questToUpdate, QuestId requiredQuestId)

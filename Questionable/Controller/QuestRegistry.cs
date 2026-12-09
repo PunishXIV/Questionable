@@ -6,7 +6,6 @@ using ECommons.ExcelServices;
 using FFXIVClientStructs.FFXIV.Application.Network.WorkDefinitions;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
-using Questionable.AutoGen.Plugin;
 using static Questionable.Domain.QuestInfo;
 using static Questionable.Utils.CacheUtils;
 using Sheets = Lumina.Excel.Sheets;
@@ -26,7 +25,6 @@ internal sealed class QuestRegistry : IDisposable
     private readonly Dictionary<ElementId, Quest> _quests = [];
     private readonly QuestValidator _questValidator;
     private readonly Configuration _configuration;
-    private readonly DraftQuestPathService _draftQuestPathService;
 
     private readonly ICallGateProvider<object> _reloadDataIpc;
     private readonly TerritoryData _territoryData;
@@ -40,7 +38,6 @@ internal sealed class QuestRegistry : IDisposable
         ILogger<QuestRegistry> logger,
         TerritoryData territoryData,
         Configuration configuration,
-        DraftQuestPathService draftQuestPathService,
         IFramework framework,
         IChatGui chatGui)
     {
@@ -53,7 +50,6 @@ internal sealed class QuestRegistry : IDisposable
         _territoryData = territoryData;
         _chatGui = chatGui;
         _configuration = configuration;
-        _draftQuestPathService = draftQuestPathService;
         _reloadDataIpc = _pluginInterface.GetIpcProvider<object>("Questionable.ReloadData");
     }
 

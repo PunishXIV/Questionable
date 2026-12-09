@@ -1,3 +1,9 @@
+- Bug fix: Questionable no longer swaps a mount a quest gives you (such as Wedge's magitek reaper in "Every Little Thing She Does Is Magitek") for your own mount while travelling. -Kage
+- Bug fix: The aether current priority lists now include the side quests that actually give the current, along with the quest that leads into each; three Heavensward zones and Thavnair were missing one. -Kage
+- Bug fix: If you have both Boss Mod and Boss Mod Reborn installed, Questionable now switches Boss Mod off when it gives Boss Mod Reborn back, so the two no longer run at the same time after Questionable stops. Boss Mod comes back on the next time Questionable starts. -Kage
+- The "DoH/DoL unlocks" priority list now starts with the crafter and gatherer class unlock quests. -Kage
+- Quest report status now shows a quest as having issues when several players stopped it by hand at the same step, even if it was verified before. -Kage
+- Bug fix: Questionable no longer buys or fetches a piece of gear you're already wearing when a step only needs you to have it. -Kage
 - Bug fix: "My Little Chocobo" now comes first as soon as you have 200 company seals, so you get your chocobo before Questionable sends you around on foot for class quests. -Kage
 - Bug fix: Crafting quests no longer try to buy materials from a shop you haven't unlocked yet (such as Linen Yarn from the sylphic vendor); Questionable gathers them or tells you what's missing. -Kage
 - Bug fix: The Start button on the Priority Quests tab now runs the character list when your character is ticked on it, so Questionable moves on to the next character when the run ends. -Kage

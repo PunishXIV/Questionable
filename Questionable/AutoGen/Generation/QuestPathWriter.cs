@@ -1,60 +1,25 @@
 // Authored with LLM assistance, changes must be reviewed and owned by a human.
 // Initial version reviewed and owned by @Deckerz
 
-using System.Collections;
-using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using System.Text.Json.Serialization;
-using System.Text.Json.Serialization.Metadata;
-using Quest = Lumina.Excel.Sheets.Quest;
+using Questionable.Utils;
 
 namespace Questionable.AutoGen.Generation;
 
 internal static class QuestPathWriter
 {
-    private static readonly JsonSerializerOptions Options = new()
-    {
-        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
-        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingDefault,
-        WriteIndented = true,
-        TypeInfoResolver = new DefaultJsonTypeInfoResolver
-        {
-            Modifiers =
-            {
-                NoEmptyCollectionModifier,
-                AlwaysSerializeModifier,
-                DefaultTrueModifier,
-                SkipDefaultObjectModifier
-            }
-        }
-    };
-
-    internal static string FileName(Quest quest) =>
-        $"{quest.RowId & 0xFFFF}_{SimplifyName(QuestGameData.QuestName(quest))}.json";
-
-    private static string SimplifyName(string name)
-    {
-        foreach (char invalid in new[] { '.', '*', '"', '/', '\\', '<', '>', '|', ':', '?' })
-            name = name.Replace(invalid.ToString(), string.Empty, StringComparison.Ordinal);
-
-        return name.Trim();
-    }
-
     internal static string Serialize(QuestPathResult result)
     {
-        JsonObject output = (JsonObject)JsonSerializer.SerializeToNode(result.Root, Options)!;
+        JsonObject output = (JsonObject)JsonSerializer.SerializeToNode(result.Root, JsonOptions.Default)!;
         InjectDevComments(output, result);
-        return QuestPathJson.Write(output, Options);
+        return QuestPathJson.Write(output, JsonOptions.Default);
     }
 
-    internal static bool Exists(Quest quest, string directory) =>
-        File.Exists(Path.Combine(directory, FileName(quest)));
-
-    internal static FileInfo Write(QuestPathResult result, string directory)
+    internal static FileInfo Write(QuestPathResult result, string path)
     {
-        Directory.CreateDirectory(directory);
-        FileInfo file = new(Path.Combine(directory, FileName(result.Quest)));
+        FileInfo file = new(path);
+        file.Directory?.Create();
         File.WriteAllText(file.FullName, Serialize(result) + Environment.NewLine);
         return file;
     }
@@ -78,70 +43,6 @@ internal static class QuestPathWriter
                 if (steps[j] is JsonObject stepNode && result.Provenance.TryGetValue(sequence.Steps[j], out string? note))
                     stepNode["$"] = note;
             }
-        }
-    }
-
-    private static void NoEmptyCollectionModifier(JsonTypeInfo typeInfo)
-    {
-        foreach (JsonPropertyInfo property in typeInfo.Properties)
-        {
-            // IList<T> properties aren't assignable to ICollection, but their values are.
-            if (typeof(ICollection).IsAssignableFrom(property.PropertyType) || IsGenericCollection(property.PropertyType))
-                property.ShouldSerialize = (_, value) => value is ICollection { Count: > 0 };
-        }
-    }
-
-    private static bool IsGenericCollection(Type type) =>
-        Array.Exists(type.GetInterfaces(),
-            x => x.IsGenericType && x.GetGenericTypeDefinition() == typeof(ICollection<>));
-
-    private static void AlwaysSerializeModifier(JsonTypeInfo typeInfo)
-    {
-        foreach (JsonPropertyInfo property in typeInfo.Properties)
-        {
-            if (property.AttributeProvider?
-                    .GetCustomAttributes(typeof(AlwaysSerializeAttribute), inherit: false)
-                    .Length > 0)
-            {
-                property.ShouldSerialize = (_, _) => true;
-            }
-        }
-    }
-
-    private static void DefaultTrueModifier(JsonTypeInfo typeInfo)
-    {
-        foreach (JsonPropertyInfo property in typeInfo.Properties)
-        {
-            if (property.AttributeProvider?
-                    .GetCustomAttributes(typeof(DefaultTrueAttribute), inherit: false)
-                    .Length > 0)
-            {
-                property.ShouldSerialize = (_, value) => value is false;
-            }
-        }
-    }
-
-    private static void SkipDefaultObjectModifier(JsonTypeInfo typeInfo)
-    {
-        foreach (JsonPropertyInfo property in typeInfo.Properties)
-        {
-            if (property.AttributeProvider?
-                    .GetCustomAttributes(typeof(IgnoreWhenDefaultInstanceAttribute), inherit: false)
-                    .Length == 0)
-                continue;
-
-            object? defaultInstance;
-            try
-            {
-                defaultInstance = Activator.CreateInstance(property.PropertyType);
-            }
-            catch (Exception ex) when (ex is MissingMethodException or MemberAccessException)
-            {
-                continue;
-            }
-
-            string defaultJson = JsonSerializer.Serialize(defaultInstance, Options);
-            property.ShouldSerialize = (_, value) => JsonSerializer.Serialize(value, Options) != defaultJson;
         }
     }
 }

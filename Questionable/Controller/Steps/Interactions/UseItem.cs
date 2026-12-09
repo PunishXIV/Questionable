@@ -91,7 +91,6 @@ internal static class UseItem
 
         protected abstract bool Use();
 
-        protected bool WasRefused => _refusals > 0;
 
         protected bool IsMounted => condition[ConditionFlag.Mounted];
 
@@ -303,12 +302,6 @@ internal static class UseItem
         TaskToastClassifier toastClassifier)
         : ExecutorBase<UseOnSelf>(condition, logger, gameState, dataManager, toastClassifier)
     {
-        protected override bool Use()
-        {
-            // A targeted enemy makes the game refuse a self-use item (1391).
-            if (WasRefused)
-                Svc.Targets.Target = null;
-            return gameFunctions.UseItem(ItemId);
-        }
+        protected override bool Use() => gameFunctions.UseItem(ItemId);
     }
 }

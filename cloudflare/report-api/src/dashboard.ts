@@ -93,7 +93,7 @@ export const DASHBOARD = `<!doctype html>
 <script>
 const DAY = 86400000, RECENT_DAYS = 30;
 const GROUPS = [
-  { key: "problems", title: "Has issues", cls: "red", note: "Unresolved problem reported in the last 30 days" },
+  { key: "problems", title: "Has issues", cls: "red", note: "Unresolved problem, or 3+ players stopping at the same step, in the last 30 days" },
   { key: "review", title: "Needs verification", cls: "amber", note: "Fewer than 5 recent successful runs and no recent verification" },
   { key: "working", title: "Verified", cls: "green", note: "Verified by an admin or 5 players' runs worked in the last 30 days" },
 ];
@@ -102,8 +102,9 @@ let rows = [], names = {};
 
 function evaluate(s, cutoff) {
   const recent = at => at != null && at >= cutoff;
-  if (s.lastReportAt == null && s.verifiedAt == null) return null;
+  if (s.lastReportAt == null && s.verifiedAt == null && s.repeatStopAt == null) return null;
   if (recent(s.lastProblemAt)) return ["problems", "Problems"];
+  if (recent(s.repeatStopAt)) return ["problems", "Players stop here"];
   if (recent(s.verifiedAt)) return ["working", "Verified by admin"];
   if (recent(s.fifthWorkedAt)) return ["working", "5 players"];
   return ["review", recent(s.lastReportAt) ? "Few reports" : "Old reports"];

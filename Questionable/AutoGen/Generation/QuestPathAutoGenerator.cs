@@ -13,19 +13,23 @@ internal sealed class QuestPathAutoGenerator(QuestGameData gameData, string auth
     private readonly Dictionary<QuestStep, string> _provenance = new(ReferenceEqualityComparer.Instance);
 
     private readonly List<string> _unattributedEnemies = [];
+    private IReadOnlyList<string>? _todoTexts;
 
     internal QuestPathResult Generate(Quest quest)
     {
         _provenance.Clear();
+        _todoTexts = null;
 
         QuestSymbols symbols = QuestSymbols.From(quest);
-        LuaProto? script = gameData.LoadScript(quest);
+        LuaProto? script = gameData.LoadScript(quest, out bool unreadable);
         QuestScriptAnalysis analysis = script != null
             ? QuestScriptAnalysis.Analyze(script, symbols)
             : QuestScriptAnalysis.Empty();
 
         List<string> notes = [];
-        if (!analysis.HasScript)
+        if (unreadable)
+            notes.Add("The Lua script couldn't be read; sequence targets come from the Quest sheet alone.");
+        else if (!analysis.HasScript)
             notes.Add("No Lua script found; sequence targets come from the Quest sheet alone.");
 
         HashSet<string> attributed =
@@ -39,11 +43,7 @@ internal sealed class QuestPathAutoGenerator(QuestGameData gameData, string auth
 
         List<QuestSequence> sequences = [BuildAcceptSequence(quest)];
         foreach (byte sequence in CollectSequences(quest, symbols, analysis))
-        {
-            QuestSequence? seq = BuildSequence(quest, symbols, analysis, sequence);
-            if (seq != null)
-                sequences.Add(seq);
-        }
+            sequences.Add(BuildSequence(quest, symbols, analysis, sequence));
         sequences.Add(BuildCompleteSequence(quest, symbols, analysis));
         ApplyEventItemUses(quest, symbols, analysis, sequences);
 
@@ -105,7 +105,7 @@ internal sealed class QuestPathAutoGenerator(QuestGameData gameData, string auth
         return sequence;
     }
 
-    private QuestSequence? BuildSequence(Quest quest, QuestSymbols symbols, QuestScriptAnalysis analysis, byte number)
+    private QuestSequence BuildSequence(Quest quest, QuestSymbols symbols, QuestScriptAnalysis analysis, byte number)
     {
         QuestSequence sequence = new() { Sequence = number };
 
@@ -172,8 +172,6 @@ internal sealed class QuestPathAutoGenerator(QuestGameData gameData, string auth
                 sequence.Steps.Add(step);
             }
         }
-        if (sequence.Steps.Count == 0)
-            return null;
 
         return sequence;
     }
@@ -305,7 +303,7 @@ internal sealed class QuestPathAutoGenerator(QuestGameData gameData, string auth
                 continue;
             }
 
-            if (actors.FirstOrDefault(x => !used.Contains(x.DataId) && x.DataId != 0) is not { DataId: not 0 } spare)
+            if (actors.FirstOrDefault(x => !used.Contains(x.DataId)) is not { DataId: not 0 } spare)
                 continue;
 
             used.Add(spare.DataId);
@@ -415,7 +413,7 @@ internal sealed class QuestPathAutoGenerator(QuestGameData gameData, string auth
         if (name.Length == 0)
             return null;
 
-        IReadOnlyList<string> todoTexts = gameData.TodoTexts(quest);
+        IReadOnlyList<string> todoTexts = _todoTexts ??= gameData.TodoTexts(quest);
         for (int i = 0; i < quest.TodoParams.Count && i < todoTexts.Count; i++)
         {
             string text = todoTexts[i];
@@ -481,8 +479,8 @@ internal sealed class QuestPathAutoGenerator(QuestGameData gameData, string auth
             return (0, null);
 
         // Type 9 is BNpcBase; anything else in the Level sheet is not an enemy placement.
-        if (gameData.FindLevel(value) is { Type: 9, Object.RowId: > 0 } level)
-            return (level.Object.RowId, level);
+        if (gameData.FindLevel(value) is { } level)
+            return level is { Type: 9, Object.RowId: > 0 } ? (level.Object.RowId, level) : (0, null);
 
         return (value, null);
     }
@@ -586,7 +584,7 @@ internal sealed class QuestPathAutoGenerator(QuestGameData gameData, string auth
         if (sequence.Steps.Count == 0)
             return;
 
-        IReadOnlyList<string> todoTexts = gameData.TodoTexts(quest);
+        IReadOnlyList<string> todoTexts = _todoTexts ??= gameData.TodoTexts(quest);
         if (todoTexts.Count == 0)
             return;
 

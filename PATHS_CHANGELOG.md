@@ -1,3 +1,9 @@
+- Bug fix: "Ain't Got Time to Breed" (Sahagin daily) throws the milky vitriol at the elbst sire instead of whatever you have targeted, so it no longer fails next to a FATE. -Kage
+- Bug fix: "My Feisty Little Chocobo" goes to the Central Shroud before using the Gysahl Greens, so it no longer fails when you start it from a zone where you can't call your chocobo. -Kage
+- New: Paths for "Natural Repellent", "Chocobo's Last Stand", "The Unceasing Gardener" and "Search and Rescue", the Heavensward side quests that give aether currents. -Kage
+- Bug fix: "Waterbringer" (Sylph daily) remembers which plants you already watered, so restarting it no longer fails with "Invalid target". -Kage
+- Bug fix: "In the Image of the Ancients" (Scholar 50) gets a missing scholar artifact piece back from the NPC who hands it out before equipping it, instead of stopping with "Could not equip item". -Kage
+- Bug fix: "The Path Infernal" (FF16 event) goes straight to Torgal when he has already set off, instead of running back to where he started and getting stuck. -Kage
 - Bug fix: The "My First..." crafter and gatherer quests (and "My First Cane") no longer stop when you no longer have the starter tool, for example on a class you levelled without its class quests. -Kage
 - Feature: Added the one-time Manderville relic weapon quests "Make It a Manderville", "Well-oiled", "A Spirited Reforging" and "Resonating with Perfection". -Kage
 - Feature: Added the Resistance weapon quests, from "Fire in the Forge" to "Irresistible", and the Bozja story quests they need. Questionable waits for you to enter the Bozjan Southern Front or Zadnor (start it again once you are there), stops at Delubrum Reginae, and waits while you do the "Fit for a Queen" solo duty and the Castrum Lacus Litore critical engagement. -Kage

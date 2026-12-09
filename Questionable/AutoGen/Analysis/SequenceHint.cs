@@ -24,17 +24,9 @@ internal sealed class SequenceHint(byte sequence)
     private readonly List<string> _heldItemSymbols = [];
     private readonly List<string> _usableItemSymbols = [];
 
-    internal void AddHeldItem(string symbol)
-    {
-        if (!_heldItemSymbols.Contains(symbol, StringComparer.Ordinal))
-            _heldItemSymbols.Add(symbol);
-    }
+    internal void AddHeldItem(string symbol) => AddOnce(_heldItemSymbols, symbol);
 
-    internal void AddUsableItem(string symbol)
-    {
-        if (!_usableItemSymbols.Contains(symbol, StringComparer.Ordinal))
-            _usableItemSymbols.Add(symbol);
-    }
+    internal void AddUsableItem(string symbol) => AddOnce(_usableItemSymbols, symbol);
 
     internal bool IsNpcTrade { get; set; }
 
@@ -48,21 +40,15 @@ internal sealed class SequenceHint(byte sequence)
             _enemyPairs.Add((actor, enemy));
     }
 
-    internal void AddTarget(string symbol)
-    {
-        if (!_targetSymbols.Contains(symbol, StringComparer.Ordinal))
-            _targetSymbols.Add(symbol);
-    }
+    internal void AddTarget(string symbol) => AddOnce(_targetSymbols, symbol);
 
-    internal void AddCandidate(string symbol)
-    {
-        if (!_candidateSymbols.Contains(symbol, StringComparer.Ordinal))
-            _candidateSymbols.Add(symbol);
-    }
+    internal void AddCandidate(string symbol) => AddOnce(_candidateSymbols, symbol);
 
-    internal void AddTradeItem(string symbol)
+    internal void AddTradeItem(string symbol) => AddOnce(_tradeItemSymbols, symbol);
+
+    private static void AddOnce(List<string> symbols, string symbol)
     {
-        if (!_tradeItemSymbols.Contains(symbol, StringComparer.Ordinal))
-            _tradeItemSymbols.Add(symbol);
+        if (!symbols.Contains(symbol, StringComparer.Ordinal))
+            symbols.Add(symbol);
     }
 }

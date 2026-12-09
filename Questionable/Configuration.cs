@@ -45,6 +45,7 @@ internal sealed class Configuration : IPluginConfiguration
     public int Version { get; set; } = PluginConfigVersion;
     public int WigglyQuestOffIn { get; set; }
     public int BossModRebornOffIn { get; set; }
+    public int BossModOffIn { get; set; }
 
     public bool AutoRedeemOffResetApplied { get; set; }
     public bool StepRefreshResetApplied { get; set; }
