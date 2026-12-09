@@ -51,7 +51,8 @@ public sealed class QuestPathGenerationTests(GameDataFixture fixture)
             PanicOnSheetChecksumMismatch = false,
             DefaultExcelLanguage = Lumina.Data.Language.German,
         });
-        QuestPathResult? result = new QuestPathGeneratorFactory(new QuestGameData(german)).GenerateById(481, GameDataFixture.Author);
+        using var gameData = new QuestGameData(german);
+        QuestPathResult? result = new QuestPathGeneratorFactory(gameData).GenerateById(481, GameDataFixture.Author);
 
         Assert.NotNull(result);
         Assert.All(SequenceOf(result.Root, 2).Steps, step => Assert.Equal(EInteractionType.UseItem, step.InteractionType));

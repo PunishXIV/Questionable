@@ -2,3 +2,5 @@
 - Bug fix: The aether current priority lists now include the side quests that actually give the current, along with the quest that leads into each; three Heavensward zones and Thavnair were missing one. -Kage
 - Bug fix: If you have both Boss Mod and Boss Mod Reborn installed, Questionable now switches Boss Mod off when it gives Boss Mod Reborn back, so the two no longer run at the same time after Questionable stops. Boss Mod comes back on the next time Questionable starts. -Kage
 - The "DoH/DoL unlocks" priority list now starts with the crafter and gatherer class unlock quests. -Kage
+- Quest report status now shows a quest as having issues when several players stopped it by hand at the same step, even if it was verified before. -Kage
+- Bug fix: Questionable no longer buys or fetches a piece of gear you're already wearing when a step only needs you to have it. -Kage
