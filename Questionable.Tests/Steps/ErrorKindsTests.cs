@@ -1,4 +1,5 @@
 using Questionable.Controller;
+using Questionable.Controller.Steps;
 using Xunit;
 
 namespace Questionable.Tests.Steps;
@@ -19,4 +20,12 @@ public sealed class ErrorKindsTests
     [InlineData("Crafting from an Artisan quest list requires a normal quest ID", "Step")]
     public void Message_PicksPluginKind(string message, string kind) =>
         Assert.Equal(kind, ErrorKinds.FromMessage(message).ToString());
+
+    [Fact]
+    public void TaskKind_BeatsMessage()
+    {
+        const string message = "MappingTheRealm couldn't reach X: the route stopped short of the target.";
+        Assert.Equal(EErrorKind.Path, ErrorKinds.Of(new TaskException(message) { Kind = EErrorKind.Path }));
+        Assert.Equal(EErrorKind.MappingTheRealm, ErrorKinds.Of(new TaskException(message)));
+    }
 }

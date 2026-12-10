@@ -27,6 +27,8 @@ public class TaskException : Exception
 
     public string Shown { get; }
 
+    internal EErrorKind? Kind { get; init; }
+
     internal static LocalText TextOf(Exception e) => new(e.Message, e is TaskException t ? t.Shown : e.Message);
 
     internal static string ShownText(Exception e) => TextOf(e).Shown;

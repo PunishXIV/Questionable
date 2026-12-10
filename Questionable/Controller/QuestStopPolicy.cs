@@ -351,8 +351,9 @@ internal sealed class QuestStopPolicy
     public void ReportStuckLimit(Quest quest, int retries, string? route = null)
     {
         _logger.LogWarning("Still stuck after {Retries} retries (quest: {QuestId})", retries, quest.Id);
+        // No retry runs while MappingTheRealm routes, so being stuck mid-travel is Questionable's own walking.
         PrintError(_LF("Stopped: still stuck on '{0}' after {1} retries. Report it with Stuck? if it keeps happening.",
-            quest.Info.Name, retries), route != null ? EErrorKind.MappingTheRealm : EErrorKind.Step,
+            quest.Info.Name, retries), EErrorKind.Step,
             string.Create(CultureInfo.InvariantCulture, $"Still stuck after {retries} retries{(route != null ? $" while travelling ({route})" : "")}"));
     }
 

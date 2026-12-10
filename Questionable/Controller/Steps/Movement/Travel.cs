@@ -530,9 +530,13 @@ internal static class Travel
             return ETaskResult.TaskComplete;
         }
 
+        // No full route to the step's position mostly meant a missing jump or step in the path, not a MappingTheRealm bug.
         private TaskException Unreachable(LocalText reason) => new(_noRoute == null
             ? _LE("MappingTheRealm couldn't reach {0} ({1}): {2}", TerritoryData.GetNameAndId(Task.TerritoryId), Call, reason)
-            : _LE("MappingTheRealm couldn't reach {0} ({1}): {2} Full route: {3}", TerritoryData.GetNameAndId(Task.TerritoryId), Call, reason, _noRoute));
+            : _LE("MappingTheRealm couldn't reach {0} ({1}): {2} Full route: {3}", TerritoryData.GetNameAndId(Task.TerritoryId), Call, reason, _noRoute))
+        {
+            Kind = _noRoute == null ? null : EErrorKind.Path,
+        };
 
         internal static bool GetsOff(bool onFoot, bool mounted, bool inStepZone, bool questMount) =>
             onFoot && mounted && inStepZone && !questMount;
