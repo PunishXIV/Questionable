@@ -53,7 +53,7 @@ internal static class DalamudLog
                 string? helper = null;
                 if (Tagged(line, plugins) ||
                     !Chatty(line) && (helper = helpers?.FirstOrDefault(x => Tagged(line, [x]))) != null ||
-                    Problem(line) && (helper = problemsOnly?.FirstOrDefault(x => Tagged(line, [x]))) != null)
+                    (Problem(line) || PluginEvent(line)) && (helper = problemsOnly?.FirstOrDefault(x => Tagged(line, [x]))) != null)
                 {
                     current = new(line);
                     entries.Add((current, helper));
@@ -82,6 +82,9 @@ internal static class DalamudLog
     private static bool Problem(string line) =>
         line.Contains(" [WRN] ", StringComparison.Ordinal) || line.Contains(" [ERR] ", StringComparison.Ordinal) ||
         line.Contains(" [FTL] ", StringComparison.Ordinal);
+
+    // Boss Mod and Reborn share IPC names, so the order they loaded in matters (2902).
+    private static bool PluginEvent(string line) => line.Contains("[LocalPlugin]", StringComparison.Ordinal);
 
     // Dalamud tags a plugin's load errors LocalPlugin.
     private static bool Tagged(string line, IReadOnlyCollection<string> plugins) =>

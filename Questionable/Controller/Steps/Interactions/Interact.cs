@@ -192,11 +192,14 @@ internal static class Interact
     {
         private static readonly TimeSpan RefusalWindow = TimeSpan.FromSeconds(2);
         private const float CloseRange = 2f;
+        private const int MaxBusyTries = 5;
 
         private DateTime _continueAt = DateTime.MinValue;
         private DateTime? _triggeredAt;
         private bool _tooFar;
         private bool _bagsFull;
+        private int _busyTries;
+        private string? _refused;
         private EInteractionState _interactionState = EInteractionState.None;
         private bool _needsUnmount;
         private int _unmountTries;
@@ -221,6 +224,9 @@ internal static class Interact
                 return Task.MovedCloser
                     ? throw new TaskException(_LE("Still too far away to interact with {0}, even after moving within {1} yalms", Task.DataId, CloseRange))
                     : ETaskResult.CreateNewTasks;
+
+            if (_refused != null)
+                throw new TaskException(_LE("The game kept refusing to interact with {0}: {1}", Task.DataId, _refused));
 
             if (DateTime.Now <= _continueAt)
                 return ETaskResult.StillRunning;
@@ -502,14 +508,30 @@ internal static class Interact
         public bool OnErrorToast(SeString message)
         {
             _bagsFull |= toastClassifier.IsBagsFull(message.TextValue);
-            if (!IsRefusal(_interactionState == EInteractionState.Triggered, _triggeredAt, DateTime.Now) ||
-                !toastClassifier.IsTooFarAway(message.TextValue))
+            if (!IsRefusal(_interactionState == EInteractionState.Triggered, _triggeredAt, DateTime.Now))
                 return false;
 
-            logger.LogInformation("Too far away to interact with {DataId}, travelling to it again", Task.DataId);
+            if (toastClassifier.IsTooFarAway(message.TextValue))
+            {
+                logger.LogInformation("Too far away to interact with {DataId}, travelling to it again", Task.DataId);
+                _tooFar = true;
+            }
+            // A refused interaction still reports success, so it passed for done (2902).
+            else if (toastClassifier.IsBusy(message.TextValue))
+            {
+                if (++_busyTries > MaxBusyTries)
+                    _refused = message.TextValue;
+                else
+                    logger.LogInformation("The game refused to interact with {DataId} ({Reason}), trying again",
+                        Task.DataId, message.TextValue);
+                _continueAt = DateTime.Now.AddSeconds(1);
+            }
+            else
+                return false;
+
             ProgressContext = null;
             _interactionState = EInteractionState.None;
-            _tooFar = true;
+            _delayedFinalCheck = false;
             return false;
         }
 
@@ -530,6 +552,8 @@ internal static class Interact
             InteractionType = Task.InteractionType;
             _loggedAcceptableJobs = null;
             _unmountTries = 0;
+            _busyTries = 0;
+            _refused = null;
             _landingTries = 0;
             _reportedStillMounted = false;
 

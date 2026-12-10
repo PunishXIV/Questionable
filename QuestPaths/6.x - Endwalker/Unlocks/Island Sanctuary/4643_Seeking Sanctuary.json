@@ -48,6 +48,35 @@
       "TerritoryId": 1055,
       "Steps": [
         {
+          "DataId": 1043621,
+          "Position": [174.12073, 14.095924, 667.5669],
+          "TerritoryId": 135,
+          "InteractionType": "Interact",
+          "TargetTerritoryId": 1055,
+          "DialogueChoices": [
+            {
+              "Type": "List",
+              "ExcelSheet": "custom/007/CtsMjiEntrance_00798",
+              "Prompt": "TEXT_CTSMJIENTRANCE_00798_SYSTEM_000_000",
+              "Answer": "TEXT_CTSMJIENTRANCE_00798_Q1_000_000"
+            },
+            {
+              "Type": "YesNo",
+              "ExcelSheet": "custom/007/CtsMjiEntrance_00798",
+              "Prompt": "TEXT_CTSMJIENTRANCE_00798_SYSTEM_000_005",
+              "Yes": true
+            }
+          ],
+          "SkipConditions": {
+            "StepIf": {
+              "InTerritory": [
+                1055
+              ]
+            }
+          },
+          "Comment": "Back to the island after leaving it"
+        },
+        {
           "DataId": 1043622,
           "Position": [-389.85278, 3.250122, 238.36108],
           "InteractionType": "Interact",

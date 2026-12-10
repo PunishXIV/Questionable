@@ -12584,6 +12584,11 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Interactions/Interact.cs -->
+    <Key>The game kept refusing to interact with {0}: {1}</Key>
+    <Value lang="en">The game kept refusing to interact with {0}: {1}</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Interactions/Interact.cs -->
     <Key>Still too far away to interact with {0}, even after moving within {1} yalms</Key>
     <Value lang="en">Still too far away to interact with {0}, even after moving within {1} yalms</Value>
     <Value lang="ja-jp">{1}ヤルム以内に近づいても、まだ{0}と対話するには遠すぎます</Value>

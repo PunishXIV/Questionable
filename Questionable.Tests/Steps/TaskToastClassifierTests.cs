@@ -85,4 +85,15 @@ public sealed class TaskToastClassifierTests
     [InlineData("First", "first", false)]
     public void GameTextComparison_KeepsNullAndCaseRules(string? left, string? right, bool expected) =>
         Assert.Equal(expected, GameStringComparison.AreEqual(left, right));
+
+    [Theory]
+    [InlineData("Cannot execute at this time.", true)]
+    [InlineData("Too far away.", false)]
+    public void BusyRefusal_OnlyItsOwnTexts(string text, bool expected)
+    {
+        var classifier = new TaskToastClassifier("Event canceled.", new Regex("^Action canceled\\.$"), null,
+            busyTexts: ["Cannot execute at this time.", "Target is preoccupied. Unable to interact."]);
+
+        Assert.Equal(expected, classifier.IsBusy(text));
+    }
 }

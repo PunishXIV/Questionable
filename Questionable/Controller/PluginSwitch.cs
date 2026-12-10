@@ -4,6 +4,7 @@ namespace Questionable.Controller;
 internal sealed class PluginSwitch : IDisposable
 {
     private static readonly TimeSpan GiveBackAfter = TimeSpan.FromSeconds(30);
+    private static readonly TimeSpan RepairEvery = TimeSpan.FromMinutes(5);
 
     private readonly QuestController _questController;
     private readonly Configuration _configuration;
@@ -12,15 +13,18 @@ internal sealed class PluginSwitch : IDisposable
     private readonly IFramework _framework;
     private readonly IChatGui _chatGui;
     private readonly ILogger<PluginSwitch> _logger;
+    private readonly BossModIpc _bossMod;
     private readonly Target[] _targets;
     private DateTime _idleSince = DateTime.MinValue;
     private EReload _reload;
     private DateTime _parkedAt = DateTime.MinValue;
+    private DateTime _repairedAt = DateTime.MinValue;
 
     public PluginSwitch(QuestController questController, Configuration configuration,
         IDalamudPluginInterface pluginInterface, ICommandManager commandManager, IFramework framework,
-        IChatGui chatGui, ILogger<PluginSwitch> logger)
+        IChatGui chatGui, ILogger<PluginSwitch> logger, BossModIpc bossMod)
     {
+        _bossMod = bossMod;
         _questController = questController;
         _configuration = configuration;
         _pluginInterface = pluginInterface;
@@ -51,6 +55,7 @@ internal sealed class PluginSwitch : IDisposable
         {
             _logger.LogInformation("Reloading Boss Mod after Boss Mod Reborn: {Command}", command);
             _commandManager.ProcessCommand(command);
+            _repairedAt = DateTime.Now;
         }
 
         bool running = _questController.IsRunning ||
@@ -70,6 +75,16 @@ internal sealed class PluginSwitch : IDisposable
             foreach (Target target in _targets)
                 if (IsLoaded(target.InternalName) && target.When())
                     SwitchOff(target);
+
+            if (RepairsBossMod(IsLoaded("BossMod"), IsLoaded("BossModReborn"), !_bossMod.IsSupported(), _reload,
+                    DateTime.Now - _repairedAt))
+            {
+                _logger.LogWarning("Boss Mod is loaded but its IPC is gone, reloading it");
+                _commandManager.ProcessCommand("/xldisableplugintemp \"BossMod\"");
+                _reload = EReload.Disabled;
+                _repairedAt = DateTime.Now;
+            }
+
             return;
         }
 
@@ -93,9 +108,18 @@ internal sealed class PluginSwitch : IDisposable
         }
 
         // Boss Mod's unload takes Reborn's IPC with it, so Reborn loads after.
-        if (!IsLoaded("BossMod") || DateTime.Now - _parkedAt >= TimeSpan.FromSeconds(10))
+        if (GivesRebornBack(IsLoaded("BossMod"), !_bossMod.IsSupported(), DateTime.Now - _parkedAt))
             SwitchBackOn();
     }
+
+    // Boss Mod counts as unloaded before its cleanup empties the shared IPC names (3324).
+    internal static bool GivesRebornBack(bool bossModLoaded, bool ipcGone, TimeSpan parked) =>
+        parked >= TimeSpan.FromSeconds(10) || (!bossModLoaded && ipcGone && parked >= TimeSpan.FromSeconds(2));
+
+    // Either plugin's unload empties the IPC names both use, so the one left loaded has none (2902).
+    internal static bool RepairsBossMod(bool bossModLoaded, bool rebornLoaded, bool ipcGone, EReload state,
+        TimeSpan sinceRepair) =>
+        bossModLoaded && !rebornLoaded && ipcGone && state == EReload.None && sinceRepair >= RepairEvery;
 
     // Both loaded answer the same IPC, so Reborn runs alone once Questionable stops.
     internal static bool ParksBossMod(bool rebornOff, bool bossModLoaded, bool bossModParked) =>
@@ -110,13 +134,13 @@ internal sealed class PluginSwitch : IDisposable
     private void SwitchOff(Target target)
     {
         _commandManager.ProcessCommand($"/xldisableplugintemp \"{target.InternalName}\"");
+        if (target.InternalName == "BossModReborn" && _reload == EReload.None)
+            _reload = EReload.Pending;
         if (!SwitchedOff(target))
         {
             _logger.LogInformation("Switched {Plugin} off while Questionable runs", target.InternalName);
             _chatGui.Print(target.Message(), CommandHandler.MessageTag, CommandHandler.TagColor);
             Remember(target, Environment.ProcessId);
-            if (target.InternalName == "BossModReborn")
-                _reload = EReload.Pending;
         }
     }
 

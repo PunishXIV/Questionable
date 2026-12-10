@@ -337,6 +337,9 @@ internal sealed class CharacterRun : IDisposable
 
     private void End(string? message)
     {
+        if (State != EState.Idle)
+            _logger.LogInformation("Character list ended at character {Index} of {Count}: {Message}", _index + 1,
+                _queue.Count, message ?? "failed");
         State = EState.Idle;
         _queue = [];
         _index = 0;

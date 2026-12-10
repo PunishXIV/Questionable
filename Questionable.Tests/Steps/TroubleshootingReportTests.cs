@@ -255,6 +255,22 @@ public sealed class TroubleshootingReportTests
     }
 
     [Fact]
+    public void ProblemPlugin_KeepsLoadAndUnload()
+    {
+        string[] log =
+        [
+            "2026-12-10 02:46:45.300 -05:00 [INF] [LocalPlugin] Unloading BossMod",
+            "2026-12-10 02:46:45.800 -05:00 [INF] [LocalPlugin] Loading BossModReborn.dll",
+            "2026-12-10 02:46:46.000 -05:00 [INF] [LocalPlugin] Loading Artisan.dll",
+        ];
+
+        List<string> kept = DalamudLog.Filter(log, ["Questionable"], null, ["BossMod", "BossModReborn"]);
+
+        Assert.Equal(2, kept.Count);
+        Assert.EndsWith("BossModReborn.dll", kept[1], StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void RecentLog_LinesKeepDebug()
     {
         using RecentLog log = new(x => x[(x.LastIndexOf('.') + 1)..]);

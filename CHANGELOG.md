@@ -4,3 +4,5 @@
 - Bug fix: Stopping Questionable while it waits for you no longer counts as a problem in the quest report status. -Kage
 - Bug fix: Questionable no longer cancels and restarts MappingTheRealm's route after 30 seconds while MappingTheRealm is still working it out or following it. -Kage
 - Bug fix: The first-time setup window no longer fills the whole screen height; its plugin list scrolls instead. -Kage
+- Bug fix: When the game refuses to let you use a quest object or talk to an NPC ("Cannot execute at this time"), for example right after a fight or a dismount, Questionable tries again instead of skipping the step. -Kage
+- Bug fix: When Boss Mod is loaded but stops answering, for example after Boss Mod Reborn was switched on or off, Questionable reloads it instead of stopping at every fight with "Boss Mod didn't take this fight". Handing Boss Mod Reborn back after Questionable stops also no longer leaves Reborn unreachable for other plugins. -Kage

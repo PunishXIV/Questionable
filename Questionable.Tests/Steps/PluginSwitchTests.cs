@@ -29,4 +29,24 @@ public sealed class PluginSwitchTests
     [Fact]
     public void NoBossMod_NothingToReload() =>
         Assert.Equal((EReload.None, (string?)null), PluginSwitch.Reload(EReload.Pending, false, bossModLoaded: false));
+
+    [Fact]
+    public void GiveBack_WaitsForBossModCleanup()
+    {
+        Assert.False(PluginSwitch.GivesRebornBack(bossModLoaded: false, ipcGone: false, TimeSpan.FromSeconds(1)));
+        Assert.False(PluginSwitch.GivesRebornBack(bossModLoaded: false, ipcGone: true, TimeSpan.FromSeconds(1)));
+        Assert.True(PluginSwitch.GivesRebornBack(bossModLoaded: false, ipcGone: true, TimeSpan.FromSeconds(2)));
+        Assert.True(PluginSwitch.GivesRebornBack(bossModLoaded: true, ipcGone: false, TimeSpan.FromSeconds(10)));
+    }
+
+    [Fact]
+    public void MissingIpc_ReloadsBossModOnce()
+    {
+        TimeSpan later = TimeSpan.FromMinutes(10);
+        Assert.True(PluginSwitch.RepairsBossMod(true, rebornLoaded: false, ipcGone: true, EReload.None, later));
+        Assert.False(PluginSwitch.RepairsBossMod(true, rebornLoaded: true, ipcGone: true, EReload.None, later));
+        Assert.False(PluginSwitch.RepairsBossMod(true, false, ipcGone: false, EReload.None, later));
+        Assert.False(PluginSwitch.RepairsBossMod(true, false, true, EReload.Disabled, later));
+        Assert.False(PluginSwitch.RepairsBossMod(true, false, true, EReload.None, TimeSpan.FromMinutes(1)));
+    }
 }
