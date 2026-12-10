@@ -67,6 +67,15 @@
       "TerritoryId": 155,
       "Steps": [
         {
+          "Position": [-399.05286, 228.68446, 445.9758],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-397.54333, 229.15173, 448.32532],
+            "StopDistance": 7
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+        },
+        {
           "DataId": 1006519,
           "Position": [-397.54333, 229.15173, 448.32532],
           "InteractionType": "Interact"
@@ -77,6 +86,14 @@
       "Sequence": 255,
       "TerritoryId": 155,
       "Steps": [
+        {
+          "Position": [-688.1699, 241.99994, 355.80283],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-692.2779, 242.18399, 366.4715]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Monument Tower (inside)"
+        },
         {
           "DataId": 1006521,
           "Position": [-697.04736, 242.18399, 380.63623],

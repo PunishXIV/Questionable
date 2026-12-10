@@ -57,6 +57,15 @@
       "TerritoryId": 612,
       "Steps": [
         {
+          "Position": [-271.97974, 43.28432, -289.64096],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-278.45758, 18.711428, -291.00757],
+            "StopDistance": 2.5
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. auto: lua enemies spawn here -> 7507"
+        },
+        {
           "Position": [-278.45758, 18.711428, -291.00757],
           "InteractionType": "Combat",
           "EnemySpawnType": "AutoOnEnterArea",

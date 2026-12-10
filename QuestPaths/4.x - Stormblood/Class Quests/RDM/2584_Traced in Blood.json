@@ -43,6 +43,34 @@
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },
         {
+          "Position": [-299.41455, 200.71986, -238.0671],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-299.78412, 202.14117, -229.18993]
+          },
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump",
+          "SkipConditions": {
+            "StepIf": {
+              "Flying": "Unlocked",
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
+            }
+          }
+        },
+        {
+          "Position": [-299.78412, 202.14117, -229.18993],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-292.9197, 203.25142, -222.20459]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
+          "SkipConditions": {
+            "StepIf": {
+              "Flying": "Unlocked",
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
+            }
+          }
+        },
+        {
           "DataId": 2008292,
           "Position": [-262.3789, 106.614746, -206.86658],
           "InteractionType": "Interact",
@@ -52,6 +80,23 @@
           "Position": [-207.53746, 108.3858, -304.68738],
           "Mount": false,
           "InteractionType": "WalkTo",
+          "SkipConditions": {
+            "StepIf": {
+              "Flying": "Unlocked",
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
+            }
+          }
+        },
+        {
+          "Position": [-207.53746, 108.3858, -304.68738],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-210.40668, 109.666504, -299.794],
+            "StopDistance": 0.5,
+            "DelaySeconds": 0.2
+          },
+          "Mount": false,
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump",
           "SkipConditions": {
             "StepIf": {
               "Flying": "Unlocked",
@@ -71,6 +116,19 @@
       "Sequence": 3,
       "TerritoryId": 620,
       "Steps": [
+        {
+          "Position": [-210.40668, 109.666504, -299.794],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-213.96315, 107.1167, -305.87753]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
+          "SkipConditions": {
+            "StepIf": {
+              "Flying": "Unlocked"
+            }
+          }
+        },
         {
           "DataId": 1021781,
           "Position": [-308.43066, 102.62436, -372.2744],

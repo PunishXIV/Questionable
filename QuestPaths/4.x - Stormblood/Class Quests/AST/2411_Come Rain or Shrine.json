@@ -79,6 +79,16 @@
       "TerritoryId": 628,
       "Steps": [
         {
+          "Position": [-53.109528, 15.469519, 22.387312],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-57.846985, -3, 25.16211],
+            "StopDistance": 4,
+            "Type": "RepeatedJumps"
+          },
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump"
+        },
+        {
           "DataId": 1021261,
           "Position": [-57.846985, -3, 25.16211],
           "InteractionType": "SinglePlayerDuty",

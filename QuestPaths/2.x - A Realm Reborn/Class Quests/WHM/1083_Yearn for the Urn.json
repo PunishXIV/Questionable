@@ -9,6 +9,25 @@
       "TerritoryId": 153,
       "Steps": [
         {
+          "Position": [-146.86935, 8.006159, 268.78055],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-137.77051, 7.7094107, 275.28036],
+            "DelaySeconds": 0.75
+          },
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump",
+          "SkipConditions": {
+            "StepIf": {
+              "Flying": "Unlocked",
+              "NearPosition": {
+                "Position": [-139.45221, 8.712891, 281.69678],
+                "MaximumDistance": 3,
+                "TerritoryId": 153
+              }
+            }
+          }
+        },
+        {
           "DataId": 1006751,
           "Position": [-139.45221, 8.712891, 281.69678],
           "InteractionType": "AcceptQuest"
@@ -31,6 +50,20 @@
       "TerritoryId": 153,
       "Steps": [
         {
+          "Position": [47.682095, 9.470074, -98.02502],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [51.224842, 9.313359, -104.32791],
+            "DelaySeconds": 0.2
+          },
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump",
+          "SkipConditions": {
+            "StepIf": {
+              "Flying": "Unlocked"
+            }
+          }
+        },
+        {
           "DataId": 1007853,
           "Position": [53.72693, 8.86706, -111.25354],
           "InteractionType": "Interact"
@@ -41,6 +74,19 @@
       "Sequence": 3,
       "TerritoryId": 153,
       "Steps": [
+        {
+          "Position": [53.72693, 8.86706, -111.25354],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [47.682095, 9.470074, -98.02502]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [{"Low":3},null,null,null,null,null]
+            }
+          }
+        },
         {
           "DataId": 2002403,
           "Position": [151.53735, 18.112427, -127.30603],
@@ -66,6 +112,25 @@
       "Sequence": 255,
       "TerritoryId": 153,
       "Steps": [
+        {
+          "Position": [-146.86935, 8.006159, 268.78055],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-137.77051, 7.7094107, 275.28036],
+            "DelaySeconds": 0.75
+          },
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump",
+          "SkipConditions": {
+            "StepIf": {
+              "Flying": "Unlocked",
+              "NearPosition": {
+                "Position": [-139.45221, 8.712891, 281.69678],
+                "MaximumDistance": 3,
+                "TerritoryId": 153
+              }
+            }
+          }
+        },
         {
           "DataId": 1006751,
           "Position": [-139.45221, 8.712891, 281.69678],

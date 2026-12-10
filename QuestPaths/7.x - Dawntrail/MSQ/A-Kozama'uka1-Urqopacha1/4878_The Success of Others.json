@@ -38,6 +38,14 @@
           "AethernetShard": "[Tuliyollal] Wachumeqimeqi"
         },
         {
+          "Position": [-130.34163, -14.999287, 198.40685],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-122.40268, -19.754322, 202.20439]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+        },
+        {
           "DataId": 1046763,
           "Position": [-114.64105, -19.642736, 201.12915],
           "InteractionType": "Interact"

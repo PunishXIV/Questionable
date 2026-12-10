@@ -24,6 +24,14 @@
       "TerritoryId": 156,
       "Steps": [
         {
+          "Position": [-159.67096, 2.7818115, -634.4776],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-169.94295, 13.794385, -610.4647]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Camp Revenant's Toll (top)"
+        },
+        {
           "DataId": 2002329,
           "Position": [-169.8482, 14.114502, -609.4606],
           "InteractionType": "SinglePlayerDuty",

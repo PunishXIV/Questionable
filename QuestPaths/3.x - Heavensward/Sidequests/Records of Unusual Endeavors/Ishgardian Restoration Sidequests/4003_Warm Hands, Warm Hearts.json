@@ -34,6 +34,14 @@
       "TerritoryId": 886,
       "Steps": [
         {
+          "Position": [106.79607, -20.000002, 152.22177],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [114.673256, -40.000004, 138.72478]
+          },
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump"
+        },
+        {
           "DataId": 1032813,
           "Position": [117.7843, -40, 130.96814],
           "InteractionType": "Interact"

@@ -57,6 +57,14 @@
       "TerritoryId": 612,
       "Steps": [
         {
+          "Position": [447.77588, 61.497482, -543.72473],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [484.6969, 61.72069, -558.6724]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Navmesh rebuilds here because the wall disappears, this skips waiting for that rebuild until later"
+        },
+        {
           "Position": [484.6969, 61.72069, -558.6724],
           "InteractionType": "WalkTo",
           "TargetTerritoryId": 635,

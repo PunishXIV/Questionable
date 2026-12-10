@@ -545,6 +545,8 @@ internal static class Craft
             foreach (CraftPlan.Step step in parts)
             {
                 CraftingItem part = new(step.ItemId, 0, targets.FirstOrDefault(t => t.ItemId == step.ItemId)?.Quality ?? EItemQuality.Any);
+                // Artisan reports Busy for a moment after the previous part (1998).
+                tasks.Add(new WaitTask());
                 tasks.Add(new Task(Task.Quest, Task.Sequence, Task.Step,
                     Part: part with { ItemCount = CountInInventory(part) + step.Runs * step.Yield }, PartRecipe: step.RecipeId));
             }

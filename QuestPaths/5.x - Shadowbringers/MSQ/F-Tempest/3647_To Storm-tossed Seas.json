@@ -23,10 +23,37 @@
       "TerritoryId": 813,
       "Steps": [
         {
+          "Position": [-578.07544, -28.413673, 749.037],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-606.46985, -28.183472, 768.6731],
+            "StopDistance": 2.5
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
+            }
+          }
+        },
+        {
           "DataId": 2010138,
           "Position": [-606.46985, -28.183472, 768.6731],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
+        },
+        {
+          "Position": [-606.46985, -28.183472, 768.6731],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-621.1358, -29.51201, 744.7277]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
+            }
+          }
         },
         {
           "DataId": 2010137,

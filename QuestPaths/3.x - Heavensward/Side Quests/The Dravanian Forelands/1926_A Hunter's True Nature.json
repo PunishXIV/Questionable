@@ -54,6 +54,71 @@
       "TerritoryId": 398,
       "Steps": [
         {
+          "Position": [110.30496, -16.34831, -401.4478],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [118.59972, -20.556011, -389.2515]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Non-flying route 2",
+          "SkipConditions": {
+            "StepIf": {
+              "Flying": "Unlocked"
+            }
+          }
+        },
+        {
+          "Position": [149.07782, -17.796997, -413.46735],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [148.45782, -8.547052, -426.11005]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Non-flying route 4",
+          "SkipConditions": {
+            "StepIf": {
+              "Flying": "Unlocked"
+            }
+          }
+        },
+        {
+          "Position": [148.45782, -8.547052, -426.11005],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [152.01218, -2.9488924, -445.20065]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Non-flying route 5",
+          "SkipConditions": {
+            "StepIf": {
+              "Flying": "Unlocked"
+            }
+          }
+        },
+        {
+          "Position": [152.01218, -2.9488924, -445.20065],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [151.75952, -5.3812466, -454.7163]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Non-flying route 6",
+          "SkipConditions": {
+            "StepIf": {
+              "Flying": "Unlocked"
+            }
+          }
+        },
+        {
+          "Position": [151.61133, -6.1493254, -456.53964],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [151.91422, -5.1268244, -458.4945]
+          },
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Non-flying route 7",
+          "SkipConditions": {
+            "StepIf": {
+              "Flying": "Unlocked"
+            }
+          }
+        },
+        {
           "DataId": 1014508,
           "Position": [98.527466, -2.2554767, -493.12582],
           "InteractionType": "CompleteQuest",

@@ -57,10 +57,37 @@
           "AetherCurrentId": 2818316
         },
         {
+          "Position": [-120.48093, -21.96263, 685.2332],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-124.55376, -19.659834, 686.864],
+            "StopDistance": 0.5,
+            "DelaySeconds": 0.25
+          },
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump"
+        },
+        {
+          "Position": [-124.55376, -19.659834, 686.864],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-128.06903, -20.523438, 676.7223],
+            "StopDistance": 2.5
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+        },
+        {
           "DataId": 2011986,
           "Position": [-128.06903, -20.523438, 676.7223],
           "InteractionType": "AttuneAetherCurrent",
           "AetherCurrentId": 2818317
+        },
+        {
+          "Position": [-128.06903, -20.523438, 676.7223],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-114.01625, -30.313616, 670.05585]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
         },
         {
           "DataId": 1040455,

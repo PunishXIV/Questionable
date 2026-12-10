@@ -57,6 +57,7 @@ internal static class Purchase
         private readonly IDataManager? _dataManager;
         private readonly ILogger<BuyExecutor>? _logger;
         private readonly MappingTheRealmIpc? _mappingTheRealm;
+        private readonly ICondition? _condition;
         private static readonly TimeSpan LoadWait = TimeSpan.FromSeconds(30);
         private static readonly TimeSpan LoadRetry = TimeSpan.FromSeconds(2);
         private static readonly TimeSpan VendorWait = TimeSpan.FromSeconds(10);
@@ -68,11 +69,13 @@ internal static class Purchase
         private long? _completedAt;
         private long? _loadingSince;
         private long _lastTry;
+        private bool _fightFirst;
 
         public BuyExecutor(KnightshopperIpc knightshopperIpc, PurchaseState state,
             MovementController movementController, IChatGui? chatGui = null, IDataManager? dataManager = null,
-            ILogger<BuyExecutor>? logger = null, MappingTheRealmIpc? mappingTheRealm = null)
+            ILogger<BuyExecutor>? logger = null, MappingTheRealmIpc? mappingTheRealm = null, ICondition? condition = null)
         {
+            _condition = condition;
             _mappingTheRealm = mappingTheRealm;
             _knightshopperIpc = knightshopperIpc;
             _state = state;
@@ -89,6 +92,7 @@ internal static class Purchase
             _loadingSince = null;
             _vendor = null;
             _routeSeen = null;
+            _fightFirst = false;
             try
             {
                 return StartBuying();
@@ -145,6 +149,11 @@ internal static class Purchase
             if (_knightshopperIpc.GetBusy() != false)
                 throw new NeedsPlayerException(_LE("Knightshopper is busy or unavailable; finish its current work before buying quest items"));
 
+            // Knightshopper's teleport fails in combat (1162).
+            _fightFirst = FightsFirst(_operationId.HasValue, InCombat);
+            if (_fightFirst)
+                return true;
+
             _movementController.Stop();
             long now = TimeProvider.System.GetTimestamp();
             // MappingTheRealm refuses Knightshopper's route until the stopped one ends (1509).
@@ -188,9 +197,13 @@ internal static class Purchase
 
         internal static bool WaitsForVendor(bool answered, TimeSpan waited) => !answered && waited < VendorWait;
 
+        internal static bool FightsFirst(bool started, bool inCombat) => !started && inCombat;
+
+        private bool InCombat => _condition?[ConditionFlag.InCombat] == true;
+
         private ETaskResult UpdateBuying()
         {
-            if (_operationId == null && (_loadingSince != null || _vendor != null || _routeSeen != null))
+            if (_operationId == null && (_fightFirst || _loadingSince != null || _vendor != null || _routeSeen != null))
             {
                 if (_vendor != null && WaitsForVendor(_vendor.IsCompleted, TimeProvider.System.GetElapsedTime(_vendorAsked)))
                     return ETaskResult.StillRunning;
@@ -251,7 +264,9 @@ internal static class Purchase
                 _knightshopperIpc.CancelWork();
         }
 
-        public override bool ShouldInterruptOnDamage() => false;
+        public override bool ShouldInterruptOnDamage() => !_operationId.HasValue;
+
+        public override bool WasInterrupted() => FightsFirst(_operationId.HasValue, InCombat) || base.WasInterrupted();
 
         private static unsafe int CountInInventory(BuyTask task)
         {

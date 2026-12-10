@@ -35,6 +35,15 @@
       "Comment": "We take a huge detour here to attune to Twine, because dying before that happens puts us at your home aetheryte and we don't have an easy way to recover and get back here",
       "Steps": [
         {
+          "Position": [-341.64484, 46.191288, -244.7952],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-343.80103, 46.98242, -235.43152],
+            "StopDistance": 2.5
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+        },
+        {
           "DataId": 2010050,
           "Position": [-343.80103, 46.98242, -235.43152],
           "InteractionType": "AttuneAetherCurrent",
@@ -43,6 +52,14 @@
         {
           "InteractionType": "AttuneAetheryte",
           "Aetheryte": "Amh Araeng - Twine"
+        },
+        {
+          "Position": [-343.80103, 46.98242, -235.43152],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-341.64484, 46.191288, -244.7952]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
         },
         {
           "DataId": 1027902,

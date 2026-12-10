@@ -37,6 +37,19 @@
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         },
         {
+          "Position": [89.00678, 1.6069314, 67.770386],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [74.918564, -13.879314, 68.86857]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
+            }
+          }
+        },
+        {
           "DataId": 1012251,
           "Position": [12.313965, -12.020877, 40.268433],
           "InteractionType": "Interact",

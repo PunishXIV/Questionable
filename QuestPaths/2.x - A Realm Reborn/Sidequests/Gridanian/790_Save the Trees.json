@@ -54,6 +54,20 @@
           "$": "auto: lua EOBJECT2 -> 2001992 (scarred tree); spawns enemies 40; use item ITEM0=2000620 on it"
         },
         {
+          "Position": [-280.49484, -8.696266, 279.5596],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-282.277, -5.83806, 273.823],
+            "StopDistance": 2.5
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. auto: lua EOBJECT0 -> 2001990 (scarred tree); spawns enemies 40; use item ITEM0=2000620 on it",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High":8}]
+            }
+          }
+        },
+        {
           "DataId": 2001990,
           "Position": [-282.277, -5.83806, 273.823],
           "InteractionType": "Combat",

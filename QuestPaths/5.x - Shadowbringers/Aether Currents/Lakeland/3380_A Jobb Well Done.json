@@ -29,6 +29,19 @@
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },
         {
+          "Position": [703.03595, 21.400166, -29.025133],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [704.28827, 24.192482, -17.380848]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
+            }
+          }
+        },
+        {
           "DataId": 1027339,
           "Position": [709.6819, 24.19248, 1.8157349],
           "InteractionType": "Interact",
@@ -41,6 +54,14 @@
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         },
         {
+          "Position": [702.38794, 21.798542, -81.34589],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [735.5528, 21.146883, -88.66971]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+        },
+        {
           "DataId": 1027341,
           "Position": [805.35596, 30.86825, 7.9804688],
           "InteractionType": "Interact"
@@ -51,6 +72,15 @@
       "Sequence": 255,
       "TerritoryId": 813,
       "Steps": [
+        {
+          "Position": [794.2938, 33.028008, 6.1403913],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [783.8015, 21.431774, 6.478429],
+            "StopDistance": 0.25
+          },
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump"
+        },
         {
           "DataId": 1028280,
           "Position": [784.0542, 21.414852, -9.414856],

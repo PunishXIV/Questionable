@@ -29,10 +29,28 @@
       "TerritoryId": 1191,
       "Steps": [
         {
+          "Position": [-446.79944, 37.14403, -266.62097],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-442.6795, 40.021717, -293.11053],
+            "StopDistance": 1
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+        },
+        {
           "DataId": 17678,
           "Position": [-442.6795, 40.021717, -293.11053],
           "InteractionType": "WaitForNpcAtPosition",
           "NpcWaitDistance": 5
+        },
+        {
+          "Position": [-442.6795, 40.021717, -293.11053],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-447.5891, 42.70318, -318.90863],
+            "StopDistance": 1
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
         },
         {
           "DataId": 17678,
@@ -45,6 +63,15 @@
           "Position": [-498.92047, 40.894764, -325.42456],
           "InteractionType": "WaitForNpcAtPosition",
           "NpcWaitDistance": 5
+        },
+        {
+          "Position": [-498.92047, 40.894764, -325.42456],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-529.6522, 41.341557, -311.63504],
+            "StopDistance": 0.5
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
         },
         {
           "Position": [-529.6522, 41.341557, -311.63504],
@@ -60,10 +87,28 @@
           "CombatDelaySecondsAtStart": 2
         },
         {
+          "Position": [-539.79065, 42.696747, -313.67438],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-549.0783, 38.5679, -342.1571],
+            "StopDistance": 0.5
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+        },
+        {
           "DataId": 17678,
           "Position": [-549.0783, 38.5679, -342.1571],
           "InteractionType": "WaitForNpcAtPosition",
           "NpcWaitDistance": 5
+        },
+        {
+          "Position": [-549.0783, 38.5679, -342.1571],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-558.5067, 35.95048, -376.88058],
+            "StopDistance": 0.5
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
         },
         {
           "DataId": 17678,
@@ -72,10 +117,28 @@
           "NpcWaitDistance": 5
         },
         {
+          "Position": [-558.5067, 35.95048, -376.88058],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-596.211, 30.139477, -387.31094],
+            "StopDistance": 0.5
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+        },
+        {
           "DataId": 17678,
           "Position": [-596.211, 30.139477, -387.31094],
           "InteractionType": "WaitForNpcAtPosition",
           "NpcWaitDistance": 5
+        },
+        {
+          "Position": [-596.211, 30.139477, -387.31094],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-608.17377, 17.933014, -420.98196],
+            "StopDistance": 0.5
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
         },
         {
           "DataId": 17678,
@@ -84,16 +147,43 @@
           "NpcWaitDistance": 5
         },
         {
+          "Position": [-608.17377, 17.933014, -420.98196],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-611.266, 10.040784, -443.45764],
+            "StopDistance": 0.5
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+        },
+        {
           "DataId": 17678,
           "Position": [-611.266, 10.040784, -443.45764],
           "InteractionType": "WaitForNpcAtPosition",
           "NpcWaitDistance": 5
         },
         {
+          "Position": [-611.266, 10.040784, -443.45764],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-609.279, 1.6734335, -468.76624],
+            "StopDistance": 0.5
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+        },
+        {
           "DataId": 17678,
           "Position": [-609.279, 1.6734335, -468.76624],
           "InteractionType": "WaitForNpcAtPosition",
           "NpcWaitDistance": 5
+        },
+        {
+          "Position": [-609.279, 1.6734335, -468.76624],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-592.7062, -2.4803436, -489.28055],
+            "StopDistance": 1
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
         },
         {
           "DataId": 17678,

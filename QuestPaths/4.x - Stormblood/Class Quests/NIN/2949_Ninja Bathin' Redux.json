@@ -90,6 +90,47 @@
       "TerritoryId": 628,
       "Steps": [
         {
+          "Position": [-75.76606, 18, -164.78288],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-70.46664, 19.583387, -163.98515]
+          },
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump"
+        },
+        {
+          "Position": [-70.54904, 19.550425, -163.96664],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-67.09049, 20.600859, -163.70255]
+          },
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump"
+        },
+        {
+          "Position": [-68.15528, 20.696194, -163.4804],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-67.90176, 24.143099, -159.9363]
+          },
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump"
+        },
+        {
+          "Position": [-67.90176, 24.143099, -159.9363],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-39.38211, 20.545578, -156.03827]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+        },
+        {
+          "Position": [-39.38211, 20.545578, -156.03827],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-40.05493, 18.783813, -143.3891],
+            "StopDistance": 2.5
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+        },
+        {
           "DataId": 2008933,
           "Position": [-40.05493, 18.783813, -143.3891],
           "InteractionType": "Interact"
@@ -100,6 +141,14 @@
       "Sequence": 5,
       "TerritoryId": 628,
       "Steps": [
+        {
+          "Position": [-40.05493, 18.783813, -143.3891],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-55.23437, 5.9548235, -144.91388]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+        },
         {
           "DataId": 2008934,
           "Position": [-117.5708, 13.412659, -134.35571],

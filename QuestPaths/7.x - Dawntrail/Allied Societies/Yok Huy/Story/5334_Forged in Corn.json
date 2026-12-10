@@ -103,6 +103,15 @@
           "ItemCount": 1
         },
         {
+          "Position": [493.2173, 142.24991, 783.0471],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [506.70618, 142.24991, 800.2289],
+            "StopDistance": 4
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+        },
+        {
           "DataId": 1054636,
           "Position": [506.70618, 142.24991, 800.2289],
           "InteractionType": "CompleteQuest"

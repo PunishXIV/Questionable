@@ -17,6 +17,24 @@
           "Aetheryte": "Mor Dhona"
         },
         {
+          "Position": [-692.2779, 242.18399, 366.4715],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-688.1699, 241.99994, 355.80283]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Monument Tower (outside)",
+          "SkipConditions": {
+            "StepIf": {
+              "NearPosition": {
+                "Position": [-217.57614, 217.23946, 706.57166],
+                "TerritoryId": 155,
+                "MaximumDistance": 200
+              },
+              "AetheryteUnlocked": "Mor Dhona"
+            }
+          }
+        },
+        {
           "$": "Unlock Mor Dhona taxi",
           "DataId": 1006901,
           "Position": [59.372803, 20.693598, -659.9985],

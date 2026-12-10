@@ -75,6 +75,23 @@
       "TerritoryId": 1185,
       "Steps": [
         {
+          "Position": [-18.715277, -10.00001, 159.6352],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-18.120121, -19.328289, 169.10738]
+          },
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump",
+          "SkipConditions": {
+            "StepIf": {
+              "NearPosition": {
+                "Position": [-19.608326, -19.328289, 189.75145],
+                "TerritoryId": 1185,
+                "MaximumDistance": 5
+              }
+            }
+          }
+        },
+        {
           "DataId": 1058910,
           "Position": [-19.608326, -19.328289, 189.75145],
           "InteractionType": "Interact"

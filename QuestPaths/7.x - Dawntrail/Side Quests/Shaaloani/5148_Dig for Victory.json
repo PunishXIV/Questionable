@@ -96,6 +96,14 @@
       "TerritoryId": 1190,
       "Steps": [
         {
+          "Position": [369.3906, 5.9371996, 417.16574],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [359.11545, 1.9823306, 419.5714]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Shaaloani Hhusatahwi Saloon Stairs (bottom)"
+        },
+        {
           "DataId": 1051321,
           "Position": [357.7782, -1.0164845, 438.37634],
           "InteractionType": "Interact"

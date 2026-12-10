@@ -90,6 +90,39 @@
       "TerritoryId": 820,
       "Steps": [
         {
+          "Position": [60.480736, 82.909546, -37.52441],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [63.647987, 84.80449, -36.65881]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+        },
+        {
+          "Position": [63.647987, 84.80449, -36.65881],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [65.76068, 86.70241, -39.688606]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+        },
+        {
+          "Position": [65.76068, 86.70241, -39.688606],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [64.27692, 86.7024, -40.825073]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+        },
+        {
+          "Position": [64.27692, 86.7024, -40.825073],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [61.212788, 86.7, -40.65704],
+            "StopDistance": 0.5
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+        },
+        {
           "Position": [61.212788, 86.7, -40.65704],
           "InteractionType": "Emote",
           "Emote": "dance"

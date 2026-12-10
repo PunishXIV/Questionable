@@ -12,6 +12,19 @@
       "TerritoryId": 397,
       "Steps": [
         {
+          "Position": [454.75964, 164.27075, -535.00354],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [454.9128, 164.30827, -542.1735]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Gorgagne Mills (inside)",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
+            }
+          }
+        },
+        {
           "DataId": 2005432,
           "Position": [450.85828, 164.29382, -544.79285],
           "InteractionType": "Interact",

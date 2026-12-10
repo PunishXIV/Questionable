@@ -65,6 +65,19 @@
           "SkipConditions": { "StepIf": { "Flying": "Unlocked" } }
         },
         {
+          "Position": [100.875496, 17.536884, 45.384903],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [94.09375, 21.432512, 48.76599]
+          },
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump",
+          "SkipConditions": {
+            "StepIf": {
+              "Flying": "Unlocked"
+            }
+          }
+        },
+        {
           "DataId": 1002305,
           "Position": [14.419739, 22.157166, 72.3125],
           "InteractionType": "Interact"
@@ -94,6 +107,19 @@
           "Position": [103.20799, 17.536886, 38.734856],
           "InteractionType": "WalkTo",
           "SkipConditions": { "StepIf": { "Flying": "Unlocked" } }
+        },
+        {
+          "Position": [100.875496, 17.536884, 45.384903],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [94.09375, 21.432512, 48.76599]
+          },
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump",
+          "SkipConditions": {
+            "StepIf": {
+              "Flying": "Unlocked"
+            }
+          }
         },
         {
           "DataId": 1002305,

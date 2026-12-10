@@ -34,11 +34,39 @@
       "TerritoryId": 813,
       "Steps": [
         {
+          "Position": [-630.4265, -29.862, 752.5597],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-630.4265, -29.862, 752.5597],
+            "StopDistance": 2.5
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
+            }
+          }
+        },
+        {
           "DataId": 2010280,
           "Position": [-630.4265, -29.862, 752.5597],
           "InteractionType": "Interact",
           "$.1": "QuestVariables if done first: 1 0 0 0 0 64",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
+        },
+        {
+          "Position": [-654.167, -41.328938, 741.29126],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-655.5123, -40.299072, 743.22107],
+            "StopDistance": 2.5
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
+            }
+          }
         },
         {
           "DataId": 2010278,

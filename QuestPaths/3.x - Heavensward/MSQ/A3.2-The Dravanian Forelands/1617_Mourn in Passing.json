@@ -34,6 +34,14 @@
           "AetherCurrentId": 2818074
         },
         {
+          "Position": [-480.30823, -5.996826, -425.28424],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-467.55936, -11.599176, -445.6323]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+        },
+        {
           "DataId": 2005448,
           "Position": [-688.38025, 4.8981323, -794.88824],
           "InteractionType": "Interact"

@@ -106,6 +106,31 @@
           "AethernetShard": "[Kugane] Thavnairian Consulate"
         },
         {
+          "Position": [-132.33249, 4.510561, 117.53347],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-131.75923, 6.245034, 123.01645],
+            "StopDistance": 0.5
+          },
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump"
+        },
+        {
+          "Position": [-131.75923, 6.245034, 123.01645],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-125.70999, 8.414458, 123.2643]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+        },
+        {
+          "Position": [-125.70999, 8.414458, 123.2643],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-124.25544, -4.999999, 145.54941]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+        },
+        {
           "DataId": 1020472,
           "Position": [-32.39496, 0.029811792, -68.3147],
           "InteractionType": "CompleteQuest"

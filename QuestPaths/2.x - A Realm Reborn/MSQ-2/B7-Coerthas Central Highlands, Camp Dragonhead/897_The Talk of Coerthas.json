@@ -25,6 +25,19 @@
           ]
         },
         {
+          "Position": [205.61038, 256.0028, 83.6889],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [198.30511, 256.99997, 76.41981]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. NW Skyfire Locks door (inside)",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
+            }
+          }
+        },
+        {
           "DataId": 1006396,
           "Position": [193.1029, 257, 57.87744],
           "InteractionType": "Interact",
@@ -36,6 +49,19 @@
             null,
             64
           ]
+        },
+        {
+          "Position": [198.30511, 256.99997, 76.41981],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [205.61038, 256.0028, 83.6889]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. NW Skyfire Locks door (outside)",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
+            }
+          }
         },
         {
           "DataId": 1006377,

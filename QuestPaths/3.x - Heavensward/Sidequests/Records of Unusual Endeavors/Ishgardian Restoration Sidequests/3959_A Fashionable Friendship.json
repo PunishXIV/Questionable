@@ -12,6 +12,14 @@
       "TerritoryId": 886,
       "Steps": [
         {
+          "Position": [-56.893898, 0, 58.802048],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-44.121605, -20.000002, 47.033604]
+          },
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump"
+        },
+        {
           "DataId": 1034092,
           "Position": [-43.1744, -20, 36.6063],
           "InteractionType": "Interact"
@@ -46,6 +54,14 @@
       "Sequence": 255,
       "TerritoryId": 886,
       "Steps": [
+        {
+          "Position": [-56.893898, 0, 58.802048],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-44.121605, -20.000002, 47.033604]
+          },
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump"
+        },
         {
           "DataId": 1034094,
           "Position": [-41.4959, -20, 35.6603],

@@ -37,6 +37,239 @@
       "TerritoryId": 1186,
       "Steps": [
         {
+          "Position": [-375.93652, 13.992493, 144.06042],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-356.37466, 14.80533, 168.37314]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. 0/12 Cat might have moved left, moving it to the right side"
+        },
+        {
+          "Position": [-356.37466, 14.80533, 168.37314],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-364.96835, 13.725717, 182.23216]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. 0/12"
+        },
+        {
+          "Position": [-364.96835, 13.725717, 182.23216],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-382.49274, 14.130916, 162.61644]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. 0/12"
+        },
+        {
+          "Position": [-382.49274, 14.130916, 162.61644],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-387.2064, 13.725712, 146.00229]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. 1/12 Loop start!"
+        },
+        {
+          "Position": [-387.2064, 13.725712, 146.00229],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-397.9037, 14.000002, 156.51251]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. 1/12"
+        },
+        {
+          "Position": [-397.9037, 14.000002, 156.51251],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-425.60364, 14.029998, 133.26878]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. 1/12"
+        },
+        {
+          "Position": [-387.2064, 13.725712, 146.00229],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-397.9037, 14.000002, 156.51251]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. 2/12"
+        },
+        {
+          "Position": [-397.9037, 14.000002, 156.51251],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-425.60364, 14.029998, 133.26878]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. 2/12"
+        },
+        {
+          "Position": [-387.2064, 13.725712, 146.00229],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-397.9037, 14.000002, 156.51251]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. 3/12"
+        },
+        {
+          "Position": [-397.9037, 14.000002, 156.51251],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-425.60364, 14.029998, 133.26878]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. 3/12"
+        },
+        {
+          "Position": [-387.2064, 13.725712, 146.00229],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-397.9037, 14.000002, 156.51251]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. 4/12"
+        },
+        {
+          "Position": [-397.9037, 14.000002, 156.51251],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-425.60364, 14.029998, 133.26878]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. 4/12"
+        },
+        {
+          "Position": [-387.2064, 13.725712, 146.00229],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-397.9037, 14.000002, 156.51251]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. 5/12"
+        },
+        {
+          "Position": [-397.9037, 14.000002, 156.51251],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-425.60364, 14.029998, 133.26878]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. 5/12"
+        },
+        {
+          "Position": [-387.2064, 13.725712, 146.00229],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-397.9037, 14.000002, 156.51251]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. 6/12"
+        },
+        {
+          "Position": [-397.9037, 14.000002, 156.51251],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-425.60364, 14.029998, 133.26878]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. 6/12"
+        },
+        {
+          "Position": [-387.2064, 13.725712, 146.00229],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-397.9037, 14.000002, 156.51251]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. 7/12"
+        },
+        {
+          "Position": [-397.9037, 14.000002, 156.51251],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-425.60364, 14.029998, 133.26878]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. 7/12"
+        },
+        {
+          "Position": [-387.2064, 13.725712, 146.00229],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-397.9037, 14.000002, 156.51251]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. 8/12"
+        },
+        {
+          "Position": [-397.9037, 14.000002, 156.51251],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-425.60364, 14.029998, 133.26878]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. 8/12"
+        },
+        {
+          "Position": [-387.2064, 13.725712, 146.00229],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-397.9037, 14.000002, 156.51251]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. 9/12"
+        },
+        {
+          "Position": [-397.9037, 14.000002, 156.51251],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-425.60364, 14.029998, 133.26878]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. 9/12"
+        },
+        {
+          "Position": [-387.2064, 13.725712, 146.00229],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-397.9037, 14.000002, 156.51251]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. 10/12"
+        },
+        {
+          "Position": [-397.9037, 14.000002, 156.51251],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-425.60364, 14.029998, 133.26878]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. 10/12"
+        },
+        {
+          "Position": [-387.2064, 13.725712, 146.00229],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-397.9037, 14.000002, 156.51251]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. 11/12"
+        },
+        {
+          "Position": [-397.9037, 14.000002, 156.51251],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-425.60364, 14.029998, 133.26878]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. 11/12"
+        },
+        {
+          "Position": [-387.2064, 13.725712, 146.00229],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-397.9037, 14.000002, 156.51251]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. 12/12"
+        },
+        {
+          "Position": [-397.9037, 14.000002, 156.51251],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-433.56616, 13.999998, 149.38135]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. The cat appears to have grown tired"
+        },
+        {
+          "Position": [-414.64523, 13.999994, 112.81886],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-414.64523, 13.999994, 112.81886],
+            "StopDistance": 0.25
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. The cat appears to have grown tired"
+        },
+        {
           "Comment": "The cat appears to have grown tired",
           "DataId": 1051070,
           "Position": [-414.64523, 13.999994, 112.81886],

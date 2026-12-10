@@ -23,6 +23,14 @@
       "TerritoryId": 957,
       "Steps": [
         {
+          "Position": [574.4025, 55.259148, -679.02185],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [579.50446, 55.259193, -683.829]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Travel to Radz-at-Han"
+        },
+        {
           "DataId": 1040354,
           "Position": [1.8157349, -1.9999962, 95.750244],
           "TerritoryId": 963,

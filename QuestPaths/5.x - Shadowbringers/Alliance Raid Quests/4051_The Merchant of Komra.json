@@ -41,11 +41,54 @@
           "DelaySecondsAtStart": 2
         },
         {
+          "Position": [-264.81836, 20.597822, 72.87652],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-246.3392, 2.727209, 47.629112]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
+            }
+          }
+        },
+        {
+          "Position": [-246.3392, 2.727209, 47.629112],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-233.6004, 2.5177002, 49.637573],
+            "StopDistance": 2.5
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
+            }
+          }
+        },
+        {
           "DataId": 2011477,
           "Position": [-233.6004, 2.5177002, 49.637573],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,null,null,[1,3],null,null],
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
+        },
+        {
+          "Position": [-233.6004, 2.5177002, 49.637573],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-246.3392, 2.727209, 47.629112]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+        },
+        {
+          "Position": [-246.3392, 2.727209, 47.629112],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-233.77907, -3.860001, 31.767477]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
         },
         {
           "Position": [-229.71193, -115.06235, -115.379684],

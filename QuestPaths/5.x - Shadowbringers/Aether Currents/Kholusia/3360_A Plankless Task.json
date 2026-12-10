@@ -23,6 +23,20 @@
       "TerritoryId": 814,
       "Steps": [
         {
+          "Position": [-447.98965, 7.657998, 532.0151],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-443.48367, 8.676657, 532.7491],
+            "DelaySeconds": 0.25
+          },
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
+            }
+          }
+        },
+        {
           "DataId": 2010260,
           "Position": [-444.38855, 8.987488, 532.6771],
           "InteractionType": "UseItem",

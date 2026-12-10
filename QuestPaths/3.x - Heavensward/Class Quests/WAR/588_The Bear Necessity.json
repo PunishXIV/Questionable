@@ -49,6 +49,20 @@
       "TerritoryId": 398,
       "Steps": [
         {
+          "Position": [441.94702, -21.530518, -545.03705],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [441.94702, -21.530518, -545.03705],
+            "StopDistance": 0.25
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
+          "SkipConditions": {
+            "StepIf": {
+              "Flying": "Unlocked"
+            }
+          }
+        },
+        {
           "DataId": 2005573,
           "Position": [441.94702, -21.530518, -545.03705],
           "InteractionType": "Combat",

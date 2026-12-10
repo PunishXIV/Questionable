@@ -56,6 +56,15 @@
           "AethernetShard": "[Ul'dah] Thaumaturges' Guild"
         },
         {
+          "Position": [5.7796226, 30, -21.571625],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [3.6504946, 14.688499, -13.443354],
+            "StopDistance": 5
+          },
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump"
+        },
+        {
           "DataId": 1000972,
           "Position": [20.279175, 40.19993, -6.1189575],
           "TerritoryId": 128,

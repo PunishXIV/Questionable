@@ -40,4 +40,11 @@ public sealed class PurchaseTests
     [InlineData(true, 0, false)]
     public void VendorSearch_WaitsUpTo10Seconds(bool answered, int seconds, bool waits) =>
         Assert.Equal(waits, Purchase.BuyExecutor.WaitsForVendor(answered, TimeSpan.FromSeconds(seconds)));
+
+    [Theory]
+    [InlineData(false, true, true)]
+    [InlineData(false, false, false)]
+    [InlineData(true, true, false)]
+    public void InCombat_FightsBeforeBuying(bool started, bool inCombat, bool fights) =>
+        Assert.Equal(fights, Purchase.BuyExecutor.FightsFirst(started, inCombat));
 }

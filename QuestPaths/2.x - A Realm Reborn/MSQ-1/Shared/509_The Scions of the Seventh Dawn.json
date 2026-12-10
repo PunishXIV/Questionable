@@ -18,6 +18,14 @@
           "TaxiStandId": 1179661
         },
         {
+          "Position": [-396.50018, 23, -351.0944],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-408.92343, 23.167036, -351.16223]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Vesper Bay Gate"
+        },
+        {
           "$": "Unlock Vesper Bay taxi",
           "DataId": 1004036,
           "Position": [-415.7931, 23.11398, -335.71375],

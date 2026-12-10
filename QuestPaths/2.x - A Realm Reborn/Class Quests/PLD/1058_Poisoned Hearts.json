@@ -53,6 +53,19 @@
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },
         {
+          "Position": [137.74304, 10.60498, -420.5539],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [137.70113, 10.371678, -427.45047]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
+            }
+          }
+        },
+        {
           "Position": [137.78966, 10.371678, -427.8172],
           "InteractionType": "Combat",
           "EnemySpawnType": "AutoOnEnterArea",
@@ -60,6 +73,20 @@
             1923,
             1924
           ],
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
+            }
+          }
+        },
+        {
+          "Position": [137.78966, 10.371678, -427.8172],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [137.74304, 10.60498, -420.5539],
+            "StopDistance": 2.5
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
           "SkipConditions": {
             "StepIf": {
               "CompletionQuestVariablesFlags": [null,null,null,null,null,16]

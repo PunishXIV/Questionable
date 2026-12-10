@@ -44,6 +44,20 @@
           "CompletionQuestVariablesFlags": [null,null,null,null,null,8]
         },
         {
+          "Position": [870.3898, -4.715088, 216.23547],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [876.73785, -17.366787, 206.0773]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Walk off ledge if flying not unlocked",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,8],
+              "Flying": "Unlocked"
+            }
+          }
+        },
+        {
           "$": "By tree, low level",
           "DataId": 2006127,
           "Position": [871.88513, -20.615051, 193.59119],

@@ -16,6 +16,14 @@
           "Aetheryte": "Kozama'uka - Many Fires"
         },
         {
+          "Position": [533.37555, 122.98077, 790.01416],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [522.3003, 120.81023, 803.62744]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+        },
+        {
           "DataId": 2013943,
           "Position": [485.89294, 121.3855, 831.29626],
           "InteractionType": "AttuneAetherCurrent",

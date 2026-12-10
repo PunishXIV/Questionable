@@ -16,6 +16,15 @@
       "Steps": [
         {
           "Position": [225.946, 96.971, -59.4212],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [225.946, 96.971, -59.4212]
+          },
+          "Mount": false,
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+        },
+        {
+          "Position": [225.946, 96.971, -59.4212],
           "Mount": false,
           "InteractionType": "WalkTo",
           "DelaySecondsAtStart": 2

@@ -71,6 +71,14 @@
           "PickUpQuestId": 1802
         },
         {
+          "Position": [-30.522272, -32.192017, -84.3334],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-21.787895, -30.428743, -80.12713]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+        },
+        {
           "DataId": 1014544,
           "Position": [56.351562, -50.57729, -142.50409],
           "InteractionType": "CompleteQuest"

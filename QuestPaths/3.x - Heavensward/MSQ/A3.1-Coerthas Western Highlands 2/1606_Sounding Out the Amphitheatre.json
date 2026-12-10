@@ -12,6 +12,15 @@
       "TerritoryId": 397,
       "Steps": [
         {
+          "Position": [616.8997, 78.429, 207.48883],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [617.4868, 78.429, 217.30359],
+            "StopDistance": 2.5
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+        },
+        {
           "DataId": 1011905,
           "Position": [617.4868, 78.429, 217.30359],
           "InteractionType": "SinglePlayerDuty",

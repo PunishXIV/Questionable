@@ -14,6 +14,15 @@
           "Comment": "Attune zone aetheryte"
         },
         {
+          "Position": [882.8706, 258.5, 878.4737],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [875.578, 258.5, 864.439],
+            "StopDistance": 2.5
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. auto: issuer 1059627 (Ketenramm)"
+        },
+        {
           "DataId": 1059627,
           "Position": [875.578, 258.5, 864.439],
           "InteractionType": "AcceptQuest",
@@ -25,6 +34,15 @@
       "Sequence": 255,
       "TerritoryId": 1346,
       "Steps": [
+        {
+          "Position": [875.578, 258.5, 864.439],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [877.365, 258.5, 865.178],
+            "StopDistance": 2.5
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. auto: todo turn-in -> 1059626 (Archive)"
+        },
         {
           "DataId": 1059626,
           "Position": [877.365, 258.5, 865.178],

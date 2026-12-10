@@ -33,10 +33,26 @@
           "TaxiStandId": 1179703
         },
         {
+          "Position": [20.867485, 25.111027, -634.323],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [20.556915, 26.25455, -633.04]
+          },
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump"
+        },
+        {
           "DataId": 2007999,
           "Position": [21.286316, 24.002441, -623.621],
           "InteractionType": "AttuneAetherCurrent",
           "AetherCurrentId": 2818182
+        },
+        {
+          "Position": [20.3128, 26.236794, -629.7924],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [20.867485, 25.111027, -634.323]
+          },
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump"
         },
         {
           "DataId": 1021505,
@@ -86,6 +102,14 @@
       "Sequence": 255,
       "TerritoryId": 613,
       "Steps": [
+        {
+          "Position": [47.88596, 2.0565174, -591.9783],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [47.516483, 8.753822, -612.76074]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+        },
         {
           "DataId": 1019939,
           "Position": [69.53528, 25.007832, -643.6713],

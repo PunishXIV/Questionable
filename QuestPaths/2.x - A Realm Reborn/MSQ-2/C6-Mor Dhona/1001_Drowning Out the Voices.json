@@ -55,6 +55,23 @@
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         },
         {
+          "Position": [-159.67096, 2.7818115, -634.4776],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-169.94295, 13.794385, -610.4647]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Camp Revenant's Toll (top)"
+        },
+        {
+          "Position": [-169.94295, 13.794385, -610.4647],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-175.24794, 10.096513, -605.4419]
+          },
+          "Mount": false,
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Camp Revenant's Toll (after jump)"
+        },
+        {
           "Position": [-175.24794, 10.096513, -605.4419],
           "Mount": false,
           "InteractionType": "WalkTo",

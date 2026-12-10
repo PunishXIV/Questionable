@@ -31,6 +31,14 @@
           "DelaySecondsAtStart": 2
         },
         {
+          "Position": [-366.50647, -241.32147, -311.57397],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-366.558, -249.74661, -301.74612]
+          },
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump"
+        },
+        {
           "DataId": 2011440,
           "Position": [200, -478.47717, -558.8312],
           "InteractionType": "Interact"

@@ -12,6 +12,16 @@
       "TerritoryId": 1187,
       "Steps": [
         {
+          "Position": [-42.179577, 2.4280586, 47.435795],
+          "TerritoryId": 1297,
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-71.61066, 5.9649034, 65.72058],
+            "StopDistance": 2.5
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. 5333 → 1 - QW: 0 0    0 0    0 0"
+        },
+        {
           "$": "5333 → 1 - QW: 0 0    0 0    0 0",
           "DataId": 1054655,
           "Position": [-71.61066, 5.9649034, 65.72058],
@@ -49,6 +59,15 @@
       "TerritoryId": 1187,
       "Steps": [
         {
+          "Position": [493.2173, 142.24991, 783.0471],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [506.70618, 142.24991, 800.2289],
+            "StopDistance": 4
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. 5333 → 4 - QW: 0 0    0 0    0 0"
+        },
+        {
           "$": "5333 → 4 - QW: 0 0    0 0    0 0",
           "DataId": 1054636,
           "Position": [506.70618, 142.24991, 800.2289],
@@ -64,6 +83,15 @@
           "InteractionType": "Craft",
           "ItemId": 46204,
           "ItemCount": 1
+        },
+        {
+          "Position": [493.2173, 142.24991, 783.0471],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [506.70618, 142.24991, 800.2289],
+            "StopDistance": 4
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
         },
         {
           "DataId": 1054636,

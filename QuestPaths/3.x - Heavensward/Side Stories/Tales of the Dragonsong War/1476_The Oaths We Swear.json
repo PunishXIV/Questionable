@@ -34,6 +34,14 @@
       "TerritoryId": 397,
       "Steps": [
         {
+          "Position": [454.75964, 164.27075, -535.00354],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [454.9128, 164.30827, -542.1735]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Gorgagne Mills (inside)"
+        },
+        {
           "DataId": 1017119,
           "Position": [450.7362, 157.40831, -545.0675],
           "InteractionType": "Interact"
@@ -44,6 +52,14 @@
       "Sequence": 4,
       "TerritoryId": 397,
       "Steps": [
+        {
+          "Position": [454.9128, 164.30827, -542.1735],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [454.75964, 164.27075, -535.00354]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Gorgagne Mills (outside)"
+        },
         {
           "DataId": 1011907,
           "Position": [-288.8686, 127.06639, 13.199036],

@@ -67,6 +67,14 @@
       "TerritoryId": 140,
       "Steps": [
         {
+          "Position": [-408.92343, 23.167036, -351.16223],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-375.8867, 23, -352.31714]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+        },
+        {
           "DataId": 2008219,
           "Position": [-326.1311, 22.9953, -348.19562],
           "InteractionType": "Combat",
@@ -79,6 +87,14 @@
       "Sequence": 7,
       "TerritoryId": 140,
       "Steps": [
+        {
+          "Position": [-375.8867, 23, -352.31714],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-408.92343, 23.167036, -351.16223]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Vesper Bay Gate"
+        },
         {
           "DataId": 1021453,
           "Position": [-407.98047, 23.008799, -320.36322],

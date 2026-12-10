@@ -45,10 +45,27 @@
       "TerritoryId": 815,
       "Steps": [
         {
+          "Position": [-341.64484, 46.191288, -244.7952],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-343.80103, 46.98242, -235.43152],
+            "StopDistance": 2.5
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+        },
+        {
           "DataId": 2010050,
           "Position": [-343.80103, 46.98242, -235.43152],
           "InteractionType": "AttuneAetherCurrent",
           "AetherCurrentId": 2818259
+        },
+        {
+          "Position": [-343.80103, 46.98242, -235.43152],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-341.64484, 46.191288, -244.7952]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
         },
         {
           "Position": [-226.30658, 46.19127, -247.21143],

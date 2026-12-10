@@ -12,10 +12,36 @@
       "TerritoryId": 138,
       "Steps": [
         {
+          "Position": [326.6569, -11.008737, 254.36206],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [318.07245, -15.190072, 253.42027]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
+            }
+          }
+        },
+        {
           "DataId": 1006500,
           "Position": [321.1565, -15.187395, 253.52856],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
+        },
+        {
+          "Position": [317.62387, -15.190073, 252.21808],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [313.6114, -24.333132, 252.43187]
+          },
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
+            }
+          }
         },
         {
           "DataId": 1006499,

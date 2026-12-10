@@ -82,6 +82,97 @@
           "PickUpQuestId": 3386
         },
         {
+          "Position": [-780.0622, 149.62582, -337.95224],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-765.9982, 155.44612, -338.81696]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Wooden Skywalk Platform 1",
+          "SkipConditions": {
+            "StepIf": {
+              "Flying": "Unlocked"
+            }
+          }
+        },
+        {
+          "Position": [-765.9982, 155.44612, -338.81696],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-754.08276, 168.09683, -308.96964]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Wooden Skywalk Platform 2",
+          "SkipConditions": {
+            "StepIf": {
+              "Flying": "Unlocked"
+            }
+          }
+        },
+        {
+          "Position": [-754.08276, 168.09683, -308.96964],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-785.5669, 180.77463, -297.20663]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Wooden Skywalk Platform 3",
+          "SkipConditions": {
+            "StepIf": {
+              "Flying": "Unlocked"
+            }
+          }
+        },
+        {
+          "Position": [-785.5669, 180.77463, -297.20663],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-797.36646, 193.39963, -328.5602]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Wooden Skywalk Platform 4",
+          "SkipConditions": {
+            "StepIf": {
+              "Flying": "Unlocked"
+            }
+          }
+        },
+        {
+          "Position": [-797.36646, 193.39963, -328.5602],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-778.27325, 200.46912, -335.60287]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Wooden Skywalk Top",
+          "SkipConditions": {
+            "StepIf": {
+              "Flying": "Unlocked"
+            }
+          }
+        },
+        {
+          "Position": [-778.27325, 200.46912, -335.60287],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-773.5372, 200.21283, -331.92017]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
+          "SkipConditions": {
+            "StepIf": {
+              "Flying": "Unlocked"
+            }
+          }
+        },
+        {
+          "Position": [-764.10376, 200.22963, -332.95276],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-757.3483, 200.13994, -312.77927]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
+          "SkipConditions": {
+            "StepIf": {
+              "Flying": "Unlocked"
+            }
+          }
+        },
+        {
           "DataId": 1028955,
           "Position": [-755.67255, 200.19878, -293.87354],
           "InteractionType": "SinglePlayerDuty",

@@ -23,6 +23,14 @@
       "TerritoryId": 155,
       "Steps": [
         {
+          "Position": [-692.2779, 242.18399, 366.4715],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-688.1699, 241.99994, 355.80283]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Monument Tower (outside)"
+        },
+        {
           "DataId": 2002265,
           "Position": [-693.01904, 253.86426, 506.98096],
           "InteractionType": "Interact"

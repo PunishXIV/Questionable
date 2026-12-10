@@ -199,6 +199,14 @@
           }
         },
         {
+          "Position": [-227.34424, -149.06543, -320.75995],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-229.96237, -168.28922, -329.79776]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+        },
+        {
           "Position": [-237.64621, -168.16484, -336.7267],
           "InteractionType": "WalkTo",
           "DelaySecondsAtStart": 2
@@ -236,6 +244,19 @@
           }
         },
         {
+          "Position": [-367.89325, -241.31789, -313.52274],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-374.37668, -244.75201, -313.43954]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
+          "SkipConditions": {
+            "StepIf": {
+              "NotTargetable": true
+            }
+          }
+        },
+        {
           "DataId": 2011113,
           "Position": [-372.85425, -244.77002, -303.18152],
           "InteractionType": "Interact",
@@ -256,6 +277,14 @@
           }
         },
         {
+          "Position": [-358.27484, -244.75198, -312.8948],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-364.58334, -241.318, -313.35168]
+          },
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+        },
+        {
           "DataId": 2011275,
           "Position": [-366.50647, -241.32147, -311.57397],
           "InteractionType": "Interact"
@@ -266,6 +295,19 @@
       "Sequence": 14,
       "TerritoryId": 928,
       "Steps": [
+        {
+          "Position": [-366.50647, -241.32147, -311.57397],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-366.558, -249.74661, -301.74612]
+          },
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump",
+          "SkipConditions": {
+            "StepIf": {
+              "NotTargetable": true
+            }
+          }
+        },
         {
           "DataId": 2011112,
           "Position": [-366.47595, -249.80548, -318.89832],
