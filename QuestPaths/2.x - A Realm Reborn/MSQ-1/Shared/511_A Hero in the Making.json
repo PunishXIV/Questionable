@@ -20,6 +20,20 @@
       "TerritoryId": 140,
       "Steps": [
         {
+          "DataId": 2001715,
+          "Position": [23.23944, 2.090454, -0.015319824],
+          "TerritoryId": 212,
+          "InteractionType": "Interact",
+          "TargetTerritoryId": 212,
+          "Comment": "Out of the Solar; MappingTheRealm walks into this door",
+          "SkipConditions": {
+            "StepIf": {
+              "ExtraCondition": "WakingSandsMainArea",
+              "NotInTerritory": [212]
+            }
+          }
+        },
+        {
           "DataId": 1003785,
           "Position": [-489.8299, 21.48999, -381.97913],
           "InteractionType": "Interact"

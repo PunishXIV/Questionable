@@ -1,0 +1,1 @@
+- Bug fix: Seven quests that start or end in the Waking Sands (such as "Terror at Fallgourd", "Operation Archon" and "Meeting with the Resistance") go through the door into or out of the Solar instead of getting stuck in front of it. -Kage

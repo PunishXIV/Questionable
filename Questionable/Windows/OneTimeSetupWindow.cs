@@ -14,7 +14,7 @@ internal sealed class OneTimeSetupWindow : LWindow
         IDalamudPluginInterface pluginInterface,
         ILogger<OneTimeSetupWindow> logger)
         : base(_L("Questionable Setup") + "###QuestionableOneTimeSetup",
-            ImGuiWindowFlags.NoCollapse | ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoSavedSettings, forceMainWindow: true)
+            ImGuiWindowFlags.NoCollapse | ImGuiWindowFlags.NoSavedSettings, forceMainWindow: true)
     {
         _pluginConfigComponent = pluginConfigComponent;
         _configuration = configuration;
@@ -25,12 +25,18 @@ internal sealed class OneTimeSetupWindow : LWindow
         ShowCloseButton = false;
         AllowPinning = false;
         AllowClickthrough = false;
+        // Fitting the whole plugin list made it as tall as the screen.
+        Size = new Vector2(680, 560);
+        SizeCondition = ImGuiCond.Appearing;
         IsOpen = !_configuration.IsPluginSetupComplete();
     }
 
     public override void DrawContent()
     {
-        _pluginConfigComponent.Draw(out bool allRequiredInstalled, combatPicker: true);
+        bool allRequiredInstalled;
+        float footer = ImGui.GetFrameHeightWithSpacing() + ImGui.GetStyle().ItemSpacing.Y * 3;
+        using (ImRaii.Child("SetupPlugins", new Vector2(0, -footer)))
+            _pluginConfigComponent.Draw(out allRequiredInstalled, combatPicker: true);
 
         ImGui.Spacing();
         ImGui.Separator();

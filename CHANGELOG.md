@@ -3,3 +3,4 @@
 - Bug fix: Questionable finishes a fight before buying something, instead of failing to teleport to the shop. -Kage
 - Bug fix: Stopping Questionable while it waits for you no longer counts as a problem in the quest report status. -Kage
 - Bug fix: Questionable no longer cancels and restarts MappingTheRealm's route after 30 seconds while MappingTheRealm is still working it out or following it. -Kage
+- Bug fix: The first-time setup window no longer fills the whole screen height; its plugin list scrolls instead. -Kage
