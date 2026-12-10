@@ -619,7 +619,9 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         EInteractionType? stepType = current.FindStep()?.InteractionType;
         // With "Prevent quest completion" the player hands in, so waiting for it isn't stuck.
         bool playerHandsIn = _configuration.Advanced.PreventQuestCompletion && stepType == EInteractionType.CompleteQuest;
-        bool paused = playerHandsIn || IsStuckPaused() || !StuckWatch.Acts(general.AutoStepRefreshEnabled, redoSequence,
+        // A retry would cancel MappingTheRealm's route, which ends a stuck route itself (1089).
+        bool routeBusy = _taskQueue.CurrentTaskExecutor is Steps.Movement.Travel.Executor { RouteBusy: true };
+        bool paused = playerHandsIn || routeBusy || IsStuckPaused() || !StuckWatch.Acts(general.AutoStepRefreshEnabled, redoSequence,
             StuckWatch.CanRetry(stepType, task)) || MeshBuilding();
         StuckWatch.EResult result = _stuckWatch.Update((current.Quest.Id, current.Sequence, current.Step),
             task, player.Position, paused, TimeSpan.FromSeconds(delay), maxTries);
@@ -1262,8 +1264,9 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         bool wasRunning = IsRunning || AutomationType != EAutomationType.Manual;
         bool wasAutomatic = AutomationType == EAutomationType.Automatic;
         QuestProgress? stoppedAt = wasRunning && IsQuestRun() && SimulatedQuest == null ? StartedQuest : null;
+        bool waitingOnPlayer = stoppedAt != null && IsWaitingOnPlayer;
         ClearTasksInternal();
-        EProblemKind? problem = _reports.Stopped(stoppedAt, policyReason ?? label, RecentTasks);
+        EProblemKind? problem = _reports.Stopped(stoppedAt, policyReason ?? label, RecentTasks, waitingOnPlayer);
         if (!wasRunning)
             return;
 

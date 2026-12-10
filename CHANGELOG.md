@@ -1,8 +1,5 @@
-- Bug fix: "My Little Chocobo" now comes first as soon as you have 200 company seals, so you get your chocobo before Questionable sends you around on foot for class quests. -Kage
-- Bug fix: Crafting quests no longer try to buy materials from a shop you haven't unlocked yet (such as Linen Yarn from the sylphic vendor); Questionable gathers them or tells you what's missing. -Kage
-- Bug fix: The Start button on the Priority Quests tab now runs the character list when your character is ticked on it, so Questionable moves on to the next character when the run ends. -Kage
-- New: Japanese, Chinese (Simplified and Traditional) and Korean translations are complete, including error and chat messages. -Kage
-- New: Quests you can repeat at any time (such as the Zodiac and Manderville weapon quests) can be done again by adding them to Priority Quests; they leave the list once done. The journal shows them as Repeatable instead of Complete, and "Add all to Priority Quests" includes them. -Kage
-- Bug fix: When a quest asks which job to take it on (the Resistance weapon quests), Questionable now answers with the job you are on instead of leaving the question open. -Kage
-- Bug fix: Crafting quests that need several parts made first no longer stop with "Artisan (Busy)" between two parts. -Kage
-- Bug fix: When a fight is still going as a step that buys something starts (such as the Gysahl Greens in "My Feisty Little Chocobo"), Questionable finishes the fight first instead of failing to teleport to the shop. -Kage
+- Bug fix: When a quest asks which job to take it on, Questionable answers with your current job. -Kage
+- Bug fix: Crafting quests no longer stop with "Artisan (Busy)" between two crafted parts. -Kage
+- Bug fix: Questionable finishes a fight before buying something, instead of failing to teleport to the shop. -Kage
+- Bug fix: Stopping Questionable while it waits for you no longer counts as a problem in the quest report status. -Kage
+- Bug fix: Questionable no longer cancels and restarts MappingTheRealm's route after 30 seconds while MappingTheRealm is still working it out or following it. -Kage

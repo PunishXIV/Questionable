@@ -46,4 +46,11 @@ public sealed class QuestControllerTests
         Assert.True(QuestController.MeshWaitAllowed(now.AddMinutes(-4), now));
         Assert.False(QuestController.MeshWaitAllowed(now.AddMinutes(-6), now));
     }
+
+    [Theory]
+    [InlineData(true, true, true)]
+    [InlineData(true, false, false)]
+    [InlineData(false, true, false)]
+    public void WaitingStop_IsNotReported(bool byHand, bool waiting, bool skips) =>
+        Assert.Equal(skips, QuestReporter.SkipsReport(byHand ? EProblemKind.PlayerStopped : EProblemKind.Stuck, waiting));
 }

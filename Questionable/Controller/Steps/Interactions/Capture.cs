@@ -164,6 +164,8 @@ internal static class Capture
                 return ETaskResult.StillRunning;
             if (objectTable.SearchById(_targetId) is not IBattleNpc { IsDead: false, CurrentHp: > 0 } target)
             {
+                logger.LogInformation("Target {Target} is gone or dead (capture used: {Used}, in combat: {InCombat})",
+                    _targetId, _captureUsed, condition[ConditionFlag.InCombat]);
                 if (_eligible && !_captureUsed)
                     _killedEarly++;
                 _step = EStep.AfterFight;

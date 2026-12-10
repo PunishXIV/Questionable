@@ -92,6 +92,8 @@ internal static class Travel
         private bool _ticketTried;
         private DateTime? _idleSince;
 
+        internal bool RouteBusy => _route is { IsCompleted: false } && !_vnav && _straightSince == null;
+
         protected override bool Start()
         {
             _route = null;

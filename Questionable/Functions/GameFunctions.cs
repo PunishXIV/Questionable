@@ -242,7 +242,8 @@ internal sealed unsafe partial class GameFunctions
 
         Action actionRow = dataManager.GetExcelSheet<Action>().GetRow(actionId);
         targetManager.Target = gameObject;
-        if (ActionManager.Instance()->GetActionStatus(actionType, actionId, gameObject.GameObjectId) == 0)
+        uint status = ActionManager.Instance()->GetActionStatus(actionType, actionId, gameObject.GameObjectId);
+        if (status == 0)
         {
             ushort previousSequence = ActionManager.Instance()->LastUsedActionSequence;
             request = CreateActionRequest(actionType, actionId, gameObject.EntityId);
@@ -262,6 +263,9 @@ internal sealed unsafe partial class GameFunctions
                 logger.LogInformation(
                     "UseAction {Action} (adjusted: {AdjustedActionId}) on target {Target} result: {Result}", action,
                     actionId, gameObject, result);
+                if (!result && ActionManager.Instance()->ActionQueued)
+                    logger.LogInformation("The game already had action {Queued} queued on {QueuedTarget}",
+                        ActionManager.Instance()->QueuedActionId, ActionManager.Instance()->QueuedTargetId);
             }
 
             if (result && ActionManager.Instance()->LastUsedActionSequence != previousSequence)
@@ -269,8 +273,13 @@ internal sealed unsafe partial class GameFunctions
             return result;
         }
 
+        if ((actionId, gameObject.GameObjectId, status) != _lastRefusal)
+            logger.LogDebug("The game refused action {Action} on {Target} (log message {Status})", actionId, gameObject, status);
+        _lastRefusal = (actionId, gameObject.GameObjectId, status);
         return false;
     }
+
+    private (uint, ulong, uint) _lastRefusal;
 
     private static InterruptHandler.ActionRequest CreateActionRequest(ActionType type, uint actionId, uint? targetId)
     {

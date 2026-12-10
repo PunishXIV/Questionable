@@ -1,1 +1,0 @@
-- Bug fix: About 230 quests get back the jumps and the walks onto ledges they had in the old paths, so Questionable no longer stops below or above a spot it can't walk to, for example "It's Probably Not Pirates", the top of Camp Revenant's Toll in Mor Dhona, Gorgagne Mills and the Rak'tika ledges. -Kage
