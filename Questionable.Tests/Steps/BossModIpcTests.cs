@@ -1,8 +1,10 @@
 using System.Reflection;
+using Dalamud.Plugin.Ipc.Exceptions;
 using Dalamud.Plugin.Services;
 using Microsoft.Extensions.Logging.Abstractions;
 using NSubstitute;
 using Questionable.External;
+using Questionable.Model.Questing;
 using Xunit;
 
 namespace Questionable.Tests.Steps;
@@ -138,6 +140,25 @@ public sealed class BossModIpcTests : IDisposable
 
     private void Add(BossModIpc.EPreset preset) =>
         typeof(BossModIpc).GetMethod("AddPreset", Flags)!.Invoke(_ipc, [preset]);
+
+    [Theory]
+    [InlineData(EInteractionType.SinglePlayerDuty, true, true)]
+    [InlineData(EInteractionType.SinglePlayerDuty, false, false)]
+    [InlineData(EInteractionType.Combat, true, false)]
+    [InlineData(null, true, false)]
+    public void RebornSoloDuty_OnlyQuestBattles(EInteractionType? step, bool rebornAlone, bool shows) =>
+        Assert.Equal(shows, BossModIpc.RebornSoloDuty(step, rebornAlone));
+
+    [Fact]
+    public void NoActiveList_RebornUsesActive()
+    {
+        Func<List<string>> missing = () => throw new IpcNotReadyError("BossMod.Presets.GetActiveList");
+
+        Assert.Equal(["Questionable"], BossModIpc.ActivePresets(missing, () => "Questionable", () => true));
+        Assert.Empty(BossModIpc.ActivePresets(missing, () => null, () => true));
+        Assert.Throws<IpcNotReadyError>(() => BossModIpc.ActivePresets(missing, () => "Questionable", () => false));
+        Assert.Equal(["A", "B"], BossModIpc.ActivePresets(() => ["A", "B"], () => "A", () => true));
+    }
 
     private void Set(string field, object? value) =>
         typeof(BossModIpc).GetField(field, Flags)!.SetValue(_ipc, value);

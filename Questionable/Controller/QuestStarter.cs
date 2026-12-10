@@ -15,7 +15,6 @@ internal sealed class QuestStarter(
     Steps.Common.Mail.Factory mail,
     SatisfyIpc satisfy,
     CustomDeliveries customDeliveries,
-    BossModIpc bossMod,
     MappingTheRealmIpc mappingTheRealm,
     Configuration configuration,
     IDataManager dataManager,
@@ -38,9 +37,6 @@ internal sealed class QuestStarter(
 
         if (questController.CanPrepareQuestTasks())
         {
-            if (bossMod.RebornWithoutBossMod())
-                chatGui.PrintError(_L("Boss Mod Reborn is loaded. Questionable doesn't work with it, so combat and quest battles can fail. Disable Boss Mod Reborn and use Boss Mod instead."),
-                    CommandHandler.MessageTag, CommandHandler.TagColor);
             return true;
         }
 

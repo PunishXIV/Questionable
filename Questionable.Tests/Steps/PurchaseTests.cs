@@ -13,6 +13,15 @@ public sealed class PurchaseTests
             Purchase.GilShortage(141, 1, 138, "Leather Eyepatch")?.English);
     }
 
+    [Fact]
+    public void KnightshopperOutOfGil_IsYourTurn()
+    {
+        Assert.Equal("Not enough gil to buy Leather Eyepatch. Knightshopper said: Insufficient Gil for Leather Eyepatch. Need 141, have 0.",
+            Purchase.OutOfGil("Insufficient Gil for Leather Eyepatch. Need 141, have 0.", "Leather Eyepatch")?.English);
+        Assert.Null(Purchase.OutOfGil("Bought 1x Leather Eyepatch", "Leather Eyepatch"));
+        Assert.Null(Purchase.OutOfGil(null, "Leather Eyepatch"));
+    }
+
     [Theory]
     [InlineData(141u, 1, 141u)]
     [InlineData(10u, 3, 500u)]

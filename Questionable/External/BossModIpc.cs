@@ -10,7 +10,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
     public override bool IsReady() => IpcInvoke.SafeFunc(() =>
         {
             var _ = _getActivePreset();
-            return IsLoaded();
+            return ProviderLoaded();
         }, fallback: false);
     public enum EPreset
     {
@@ -111,7 +111,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
     {
         try
         {
-            return _getActivePresets().Count;
+            return ActivePresets().Count;
         }
         catch (Exception e) when (IpcInvoke.IsMissing(e))
         {
@@ -126,6 +126,32 @@ internal sealed class BossModIpc : Ipc, IDisposable
     }
 
     public bool RebornWithoutBossMod() => IsRebornInstalled() && !IsLoaded();
+
+    private bool ProviderLoaded() => IsLoaded() || RebornWithoutBossMod();
+
+    // Reborn has no AIConfig.Enabled; reading it returns an error text.
+    private bool HasOldAi() => !RebornWithoutBossMod();
+
+    // Reborn has no Presets.GetActiveList, only its one active preset.
+    private List<string> ActivePresets() => ActivePresets(_getActivePresets, _getActivePreset, RebornWithoutBossMod);
+
+    internal static List<string> ActivePresets(Func<List<string>> list, Func<string?> single, Func<bool> rebornAlone)
+    {
+        try
+        {
+            return list();
+        }
+        catch (Exception e) when (IpcInvoke.IsMissing(e) && rebornAlone())
+        {
+            return single() is { } active ? [active] : [];
+        }
+    }
+
+    public bool RebornOnSoloDuty(QuestController.QuestProgress? quest) =>
+        RebornSoloDuty(quest?.FindStep()?.InteractionType, RebornWithoutBossMod());
+
+    internal static bool RebornSoloDuty(EInteractionType? step, bool rebornAlone) =>
+        rebornAlone && step == EInteractionType.SinglePlayerDuty;
 
     private PresetDefinition AddPreset(EPreset preset)
     {
@@ -157,7 +183,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
         {
             if (_written.Count > 0)
             {
-                List<string> active = _getActivePresets();
+                List<string> active = ActivePresets();
                 foreach (string name in _written.Where(x => !active.Contains(x)))
                     _deletePreset(name);
                 _written.Clear();
@@ -186,7 +212,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
             }
             PresetDefinition definition = AddPreset(preset);
             // Boss Mod's old AI fights the presets.
-            if (ReadSetting("AIConfig", "Enabled"))
+            if (HasOldAi() && ReadSetting("AIConfig", "Enabled"))
                 WriteSetting("AIConfig", "Enabled", false);
 
             string? previousExpected = session.ExpectedPreset;
@@ -220,8 +246,8 @@ internal sealed class BossModIpc : Ipc, IDisposable
             return _session;
         }
 
-        // Reborn answers Boss Mod's IPC names, and its replies fail these reads.
-        if (IsRebornInstalled())
+        // With both loaded, either one may answer until PluginSwitch has reloaded Boss Mod.
+        if (IsRebornInstalled() && IsLoaded())
             throw new NeedsPlayerException(_LE("Boss Mod Reborn is loaded and answers Boss Mod's calls. Disable Boss Mod Reborn and use Boss Mod."));
         if (!ProviderAvailable())
             throw new NeedsPlayerException(_LE("Boss Mod isn't answering. Turn Boss Mod off and on again in /xlplugins, then restart Questionable."));
@@ -240,7 +266,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
         try
         {
             EnsureProvider(session);
-            List<string> active = session.PresetPending ? _getActivePresets() : [];
+            List<string> active = session.PresetPending ? ActivePresets() : [];
             EPresetCheck check = session.PresetPending
                 ? CheckPreset(active, session.ExpectedPreset, session.SwitchedBack)
                 : EPresetCheck.Ok;
@@ -250,7 +276,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
                 _logger.LogWarning("Another plugin switched BossMod away from {Preset} (active: {Active}); switching it back once",
                     session.ExpectedPreset, PresetNames(active));
                 // Boss Mod re-adds its AI preset on every rebuild while its AI is on.
-                if (active.Contains(AiPreset) && ReadSetting("AIConfig", "Enabled"))
+                if (active.Contains(AiPreset) && HasOldAi() && ReadSetting("AIConfig", "Enabled"))
                 {
                     WriteSetting("AIConfig", "Enabled", false);
                     _chatGui.Print(_L("Boss Mod's AI was switched on during the fight; Questionable switched it off again, since it fights Questionable's preset."),
@@ -258,7 +284,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
                 }
                 if (_setPreset(session.ExpectedPreset!))
                 {
-                    active = _getActivePresets();
+                    active = ActivePresets();
                     check = CheckPreset(active, session.ExpectedPreset, session.SwitchedBack);
                 }
             }
@@ -393,7 +419,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
         bool available;
         try
         {
-            available = IsLoaded() && IsSupported();
+            available = ProviderLoaded() && IsSupported();
         }
         catch (Exception)
         {

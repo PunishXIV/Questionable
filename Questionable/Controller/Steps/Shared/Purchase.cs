@@ -230,7 +230,10 @@ internal static class Purchase
                     if (TimeProvider.System.GetElapsedTime(_completedAt.Value) < TimeSpan.FromSeconds(2))
                         return ETaskResult.StillRunning;
                     _logger?.LogWarning("Knightshopper reported success for {ItemId} without the items: {Message}", Task.ItemId, _state.Message);
+                    string result = _state.Message;
                     _state.TryClearFinished(_operationId);
+                    if (OutOfGil(result, ItemName()) is { } outOfGil)
+                        throw new NeedsPlayerException(outOfGil);
                     throw new TaskException(_LE("Knightshopper finished, but the inventory does not contain {0}x {1}", Task.ItemCount, Task.ItemId));
 
                 case ExternalOperationStatus.Failed:
@@ -276,6 +279,12 @@ internal static class Purchase
             return Inventory.Count(task.ItemId, task.Quality, equipped: true);
         }
     }
+
+    // Teleporting to the vendor can spend the gil the price check counted on (3852).
+    internal static LocalText? OutOfGil(string? result, string item) =>
+        result?.Contains("Insufficient Gil", StringComparison.Ordinal) == true
+            ? _LE("Not enough gil to buy {0}. Knightshopper said: {1}", item, result)
+            : null;
 
     internal static LocalText? GilShortage(uint price, int count, uint gil, string item)
     {

@@ -50,6 +50,8 @@ internal sealed class QuestFunctions
         [183] = 39, // Gridania
     };
 
+    internal static bool IsOpeningZone(uint territoryId) => OpeningQuests.ContainsKey(territoryId);
+
     private ushort? _randomCompanyQuest;
     [SuppressMessage("Security", "CA5394")]
     public QuestReference GetCurrentQuest(bool allowNewMsq = true, bool skipPriority = false)

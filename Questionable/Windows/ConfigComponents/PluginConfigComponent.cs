@@ -458,7 +458,7 @@ internal sealed class PluginConfigComponent
             : RequiredPlugins.Append(CombatPlugins[combatModule]);
         _missingRequired = string.Join(", ", required
             .Distinct()
-            .Where(plugin => FindInstalledPlugin(plugin, requireLoaded: true) == null)
+            .Where(plugin => !IsLoadedOrStandIn(plugin))
             .Select(plugin => plugin.DisplayName));
         return _missingRequired;
     }
@@ -469,9 +469,13 @@ internal sealed class PluginConfigComponent
     private bool IsCombatPluginReady()
     {
         ECombatModule combatModule = _configuration.General.CombatModule;
-        return combatModule == ECombatModule.None
-               || FindInstalledPlugin(CombatPlugins[combatModule], requireLoaded: true) != null;
+        return combatModule == ECombatModule.None || IsLoadedOrStandIn(CombatPlugins[combatModule]);
     }
+
+    // Boss Mod Reborn answers Boss Mod's calls, so it stands in for Boss Mod.
+    private bool IsLoadedOrStandIn(PluginInfo plugin) =>
+        FindInstalledPlugin(plugin, requireLoaded: true) != null ||
+        plugin.InternalName == "BossMod" && Ipc.IsPluginLoaded("BossModReborn");
 
     private void DrawInstallButtons(PluginInfo plugin)
     {

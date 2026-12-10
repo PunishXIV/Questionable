@@ -12,6 +12,14 @@ namespace Questionable.Tests.Steps;
 
 public sealed class TravelTests
 {
+    [Theory]
+    [InlineData(183u, 132u, true)]
+    [InlineData(183u, 183u, false)]
+    [InlineData(132u, 183u, false)]
+    [InlineData(129u, 128u, false)]
+    public void OpeningZone_NeverRouted(uint target, uint here, bool waits) =>
+        Assert.Equal(waits, Travel.Executor.LeftOpening(target, here));
+
     [Fact]
     public void LostMount_FindsIssuer()
     {

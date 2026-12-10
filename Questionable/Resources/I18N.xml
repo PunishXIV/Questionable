@@ -9445,15 +9445,6 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestWindow.cs -->
-    <Key>Questionable is not compatible with Boss Mod Reborn!</Key>
-    <Value lang="en">Questionable is not compatible with Boss Mod Reborn!</Value>
-    <Value lang="ja-jp">QuestionableはBoss Mod Rebornと互換性がありません！</Value>
-    <Value lang="zh-cn">Questionable 与 Boss Mod Reborn 不兼容！</Value>
-    <Value lang="zh-tw">Questionable 與 Boss Mod Reborn 不相容！</Value>
-    <Value lang="ko">Questionable은 Boss Mod Reborn과 호환되지 않습니다!</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestWindow.cs -->
     <Key>Target tools</Key>
     <Value lang="en">Target tools</Value>
     <Value lang="ja-jp">ターゲットツール</Value>
@@ -9919,15 +9910,6 @@
     <Value lang="zh-cn">任务名称或ID...</Value>
     <Value lang="zh-tw">任務名稱或ID...</Value>
     <Value lang="ko">퀘스트 이름 또는 ID...</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/QuestStarter.cs -->
-    <Key>Boss Mod Reborn is loaded. Questionable doesn't work with it, so combat and quest battles can fail. Disable Boss Mod Reborn and use Boss Mod instead.</Key>
-    <Value lang="en">Boss Mod Reborn is loaded. Questionable doesn't work with it, so combat and quest battles can fail. Disable Boss Mod Reborn and use Boss Mod instead.</Value>
-    <Value lang="ja-jp">Boss Mod Rebornが読み込まれています。QuestionableはBoss Mod Rebornに対応していないため、戦闘やクエストバトルが失敗することがあります。Boss Mod Rebornを無効にしてBoss Modを使ってください。</Value>
-    <Value lang="zh-cn">已加载 Boss Mod Reborn。Questionable 不支持它，战斗和任务战斗可能会失败。请禁用 Boss Mod Reborn 并改用 Boss Mod。</Value>
-    <Value lang="zh-tw">已載入 Boss Mod Reborn。Questionable 不支援它，戰鬥和任務戰鬥可能會失敗。請停用 Boss Mod Reborn 並改用 Boss Mod。</Value>
-    <Value lang="ko">Boss Mod Reborn이 로드되어 있습니다. Questionable은 이를 지원하지 않아 전투와 퀘스트 전투가 실패할 수 있습니다. Boss Mod Reborn을 끄고 Boss Mod를 사용하세요.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestWindow.cs -->
@@ -12581,6 +12563,21 @@
     <Value lang="zh-cn">兵装库已满，游戏无法更换装备。请腾出空间后重新启动 Questionable。</Value>
     <Value lang="zh-tw">兵裝庫已滿，遊戲無法更換裝備。請騰出空間後重新啟動 Questionable。</Value>
     <Value lang="ko">병기고가 가득 차서 게임이 장비를 바꾸지 못합니다. 공간을 비운 뒤 Questionable을 다시 시작하세요.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestWindow.cs -->
+    <Key>Boss Mod Reborn does not have every solo duty supported, do not report anything not working.</Key>
+    <Value lang="en">Boss Mod Reborn does not have every solo duty supported, do not report anything not working.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Shared/Purchase.cs -->
+    <Key>Not enough gil to buy {0}. Knightshopper said: {1}</Key>
+    <Value lang="en">Not enough gil to buy {0}. Knightshopper said: {1}</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Movement/Travel.cs -->
+    <Key>This step is in the opening area, which you can't go back to. Press Start once the next quest shows up.</Key>
+    <Value lang="en">This step is in the opening area, which you can't go back to. Press Start once the next quest shows up.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Interactions/Interact.cs -->

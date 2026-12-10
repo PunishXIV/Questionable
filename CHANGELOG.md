@@ -1,8 +1,3 @@
-- Bug fix: When a quest asks which job to take it on, Questionable answers with your current job. -Kage
-- Bug fix: Crafting quests no longer stop with "Artisan (Busy)" between two crafted parts. -Kage
-- Bug fix: Questionable finishes a fight before buying something, instead of failing to teleport to the shop. -Kage
-- Bug fix: Stopping Questionable while it waits for you no longer counts as a problem in the quest report status. -Kage
-- Bug fix: Questionable no longer cancels and restarts MappingTheRealm's route after 30 seconds while MappingTheRealm is still working it out or following it. -Kage
-- Bug fix: The first-time setup window no longer fills the whole screen height; its plugin list scrolls instead. -Kage
-- Bug fix: When the game refuses to let you use a quest object or talk to an NPC ("Cannot execute at this time"), for example right after a fight or a dismount, Questionable tries again instead of skipping the step. -Kage
-- Bug fix: When Boss Mod is loaded but stops answering, for example after Boss Mod Reborn was switched on or off, Questionable reloads it instead of stopping at every fight with "Boss Mod didn't take this fight". Handing Boss Mod Reborn back after Questionable stops also no longer leaves Reborn unreachable for other plugins. -Kage
+- Boss Mod Reborn: Questionable now uses Boss Mod Reborn for fights and quest battles when it's loaded without Boss Mod, instead of stopping and telling you to switch. Boss Mod Reborn doesn't have every quest battle, so the window says so on quest battles, and no error zip is made when one fails. -Kage
+- Bug fix: When you run out of gil while buying a quest item (for example after the teleport to the shop), Questionable now says you don't have enough gil and hands over to you, instead of an unclear "inventory does not contain" error. -Kage
+- Bug fix: At the end of a city's opening, Questionable no longer stops with "couldn't reach" while the game moves you out of the opening area; it waits for the next quest. -Kage

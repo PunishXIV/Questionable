@@ -90,6 +90,7 @@ internal static class Travel
         private bool _closedIn;
         private bool _vnav;
         private bool _ticketTried;
+        private DateTime? _leftOpening;
         private DateTime? _idleSince;
 
         internal bool RouteBusy => _route is { IsCompleted: false } && !_vnav && _straightSince == null;
@@ -109,6 +110,13 @@ internal static class Travel
             _zone = clientState.TerritoryType;
             if (Task.Position == null && _zone == Task.TerritoryId)
                 return false;
+            // No route leads back into an opening zone; the opening quest finishes a moment after leaving it (39).
+            _leftOpening = LeftOpening(Task.TerritoryId, _zone) ? DateTime.Now : null;
+            if (_leftOpening != null)
+            {
+                logger.LogInformation("{Zone} is an opening zone the player has left, waiting for the quest to move on", Task.TerritoryId);
+                return true;
+            }
             if (HeldBack())
                 return false;
 
@@ -310,6 +318,8 @@ internal static class Travel
 
         internal static bool KeepsRoute(bool routeOpen, bool pathing) => routeOpen && pathing;
 
+        internal static bool LeftOpening(uint target, uint here) => target != here && QuestFunctions.IsOpeningZone(target);
+
         internal static bool CloseEnough(Vector3 here, Vector3 target, float reach = NearTarget) =>
             Vector3.Distance(here, target) <= reach;
 
@@ -372,6 +382,11 @@ internal static class Travel
 
         public override ETaskResult Update()
         {
+            if (_leftOpening is { } leftAt)
+                return DateTime.Now - leftAt < TimeSpan.FromSeconds(10)
+                    ? ETaskResult.StillRunning
+                    : throw new NeedsPlayerException(_LE("This step is in the opening area, which you can't go back to. Press Start once the next quest shows up."));
+
             // MappingTheRealm fails a route once a zone gate moves the player.
             if (clientState.TerritoryType != _zone)
             {
