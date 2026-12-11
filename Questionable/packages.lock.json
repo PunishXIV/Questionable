@@ -25,9 +25,9 @@
       },
       "ECommons": {
         "type": "Direct",
-        "requested": "[3.2.1.26, )",
-        "resolved": "3.2.1.26",
-        "contentHash": "llUY80afPoU11VXKwAKhiAByFHSiiF5OD2BdIeYsHuCz+FRJoku39zga0br7THGY8PzhfH3hVOx8zdFW8d8iEA=="
+        "requested": "[3.2.1.28, )",
+        "resolved": "3.2.1.28",
+        "contentHash": "BV1+/KxqomEGtqiG7HK8u7S5YTalsYtrGn5eA34tW3Eo8yf7TQUPLqr0tKO9UVracfASDHNT5RU6hEa0QF5v2Q=="
       },
       "I18N.DotNet": {
         "type": "Direct",
@@ -139,6 +139,25 @@
         "resolved": "8.0.0",
         "contentHash": "bXJEZrW9ny8vjMF1JV253WeLhpEVzFo1lyaZu1vQ4ZxWUlVvknZ/+ftFgVheLubb4eZPSwwxBeqS1JkCOjxd8g=="
       },
+      "System.IO.Pipelines": {
+        "type": "Transitive",
+        "resolved": "11.0.1",
+        "contentHash": "feMBVdqRSSusRELiA8eS5GTUUbo3nacQMsqlLteqQ1BLkHoW960jgcW8fSwYr483UWn2QL6cZfpp7FFqmvu1tw=="
+      },
+      "System.Text.Encodings.Web": {
+        "type": "Transitive",
+        "resolved": "11.0.1",
+        "contentHash": "v392Ljqdp5GlxJocaEJ+h0md6vf/7aBhSAYki0rMXw4KzZDkhFT6QdVy8njfdrl8T5Xy48GDa0QB0UTgYYzG8g=="
+      },
+      "System.Text.Json": {
+        "type": "Transitive",
+        "resolved": "11.0.1",
+        "contentHash": "kG6MwRvVAzYZyiGYddvC9vqL5FXJva0nGCW69oAsCmWh3zxipvz2QC78o+Z42wH8lSCI4E7vP4Hk9TvhcLmCwA==",
+        "dependencies": {
+          "System.IO.Pipelines": "11.0.1",
+          "System.Text.Encodings.Web": "11.0.1"
+        }
+      },
       "punishlib": {
         "type": "Project",
         "dependencies": {
@@ -146,12 +165,15 @@
         }
       },
       "questionable.model": {
-        "type": "Project"
+        "type": "Project",
+        "dependencies": {
+          "System.Text.Json": "[11.0.1, )"
+        }
       },
       "questpaths": {
         "type": "Project",
         "dependencies": {
-          "Questionable.Model": "[16.0.0.18, )"
+          "Questionable.Model": "[16.0.0.30, )"
         }
       }
     }

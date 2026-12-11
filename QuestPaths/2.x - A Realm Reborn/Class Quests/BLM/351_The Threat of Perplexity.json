@@ -89,6 +89,23 @@
       "TerritoryId": 140,
       "Steps": [
         {
+          "Position": [94.09375, 21.432512, 48.76599],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [100.875496, 17.536884, 45.384903]
+          },
+          "Comment": "The way back down from the jump in sequence 4; MappingTheRealm finds no route back in",
+          "SkipConditions": {
+            "StepIf": {
+              "NotNearPosition": {
+                "Position": [14.419739, 22.157166, 72.3125],
+                "MaximumDistance": 20,
+                "TerritoryId": 140
+              }
+            }
+          }
+        },
+        {
           "DataId": 2001472,
           "Position": [150.71338, 18.783813, -5.7526855],
           "InteractionType": "SinglePlayerDuty",

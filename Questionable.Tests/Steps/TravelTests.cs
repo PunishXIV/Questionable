@@ -124,6 +124,16 @@ public sealed class TravelTests
     public void Follows_OnlyNoMountFollowSteps(EInteractionType type, bool? mount, bool expected) =>
         Assert.Equal(expected, Travel.Follows(new QuestStep { InteractionType = type, Mount = mount }));
 
+    [Fact]
+    public void EscortSequence_WalksBetweenFights()
+    {
+        QuestSequence escort = new() { Steps = [new() { InteractionType = EInteractionType.Combat }, new() { InteractionType = EInteractionType.WaitForNpcAtPosition }] };
+        QuestSequence fight = new() { Steps = [new() { InteractionType = EInteractionType.Combat }] };
+
+        Assert.True(Travel.Escorts(escort));
+        Assert.False(Travel.Escorts(fight));
+    }
+
     [Theory]
     [InlineData(false, false, true)]
     [InlineData(true, false, false)]

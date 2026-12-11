@@ -239,6 +239,8 @@ internal sealed class ProfilesConfigComponent
                 ImGui.TextColored(QstTheme.Accent, name);
             else
                 ImGui.TextUnformatted(name);
+            if (canTick)
+                DrawResult(ulong.Parse(contentId, CultureInfo.InvariantCulture));
 
             ImGui.TableNextColumn();
             int index = Math.Max(0, Array.IndexOf(profiles, Configuration.GetProfileForCharacter(contentId) ?? DefaultLabel));
@@ -251,6 +253,26 @@ internal sealed class ProfilesConfigComponent
                 Save();
             }
         }
+    }
+
+    private void DrawResult(ulong contentId)
+    {
+        if (characterRun.ResultOf(contentId) is not { } result)
+            return;
+
+        (string label, Vector4 color, string tooltip) = result.Result switch
+        {
+            CharacterRun.EResult.Condition => (_L("Stop condition"), QstTheme.Success,
+                _L("Stopped at a stop condition you set, such as a quest or level.")),
+            CharacterRun.EResult.NothingLeft => (_L("Nothing left"), QstTheme.Info,
+                _L("Stopped: no quest left that this character can do now.")),
+            CharacterRun.EResult.Duty => (_L("Duty"), QstTheme.Amber,
+                _L("Stopped at a duty without Duty Support. Run it yourself, then start again.")),
+            _ => (_L("Error"), QstTheme.Danger, _L("Stopped by an error, or stopped by you.")),
+        };
+        ImGui.SameLine();
+        if (QstWidgets.Chip(label, color))
+            QstWidgets.Tooltip($"{tooltip}\n{result.Reason}");
     }
 
     private void DrawAllRow(List<(string ContentId, string Name)> characters, string[] profiles)

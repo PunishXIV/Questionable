@@ -74,13 +74,6 @@
           }
         },
         {
-          "Position": [-38.196537, -35.524384, -534.42535],
-          "InteractionType": "WalkTo",
-          "RequiredQuestVariables": [null,null,null,null,[
-            {"Low": 1}, {"Low": 5}
-            ],null]
-        },
-        {
           "DataId": 2003109,
           "Position": [-42.588013, -35.599304, -533.3181],
           "InteractionType": "Interact",
@@ -92,13 +85,6 @@
               "CompletionQuestVariablesFlags": [null,null,null,null,null,8]
             }
           }
-        },
-        {
-          "Position": [-30.919758, -35.512676, -553.97894],
-          "InteractionType": "WalkTo",
-          "RequiredQuestVariables": [null,null,null,null,[
-            {"Low": 2}, {"Low": 3}, {"Low": 4}
-            ],null]
         },
         {
           "DataId": 2003108,

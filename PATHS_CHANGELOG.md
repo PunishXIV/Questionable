@@ -1,0 +1,3 @@
+- Bug fix: "Once Forged" and "Hide Your Moogles" now walk up to the jump they need instead of stopping in front of it. -Kage
+- Bug fix: "The Resonant" (aether current in The Lochs) and "The Threat of Perplexity" now get to a spot they couldn't reach before. -Kage
+- 12 quests (among them "Battle Scars", "Substitute Tester", "Thin-skinned" and "Sympathy for the Sentinel") no longer walk to a fixed spot next to the NPC or object first; MappingTheRealm takes you there itself. -Kage

@@ -19,19 +19,6 @@
       "TerritoryId": 612,
       "Steps": [
         {
-          "Position": [-524.1742, 122.74836, -452.27313],
-          "InteractionType": "WalkTo",
-          "RequiredQuestVariables": [null,[
-            {"Low": 1}, {"Low": 2}, {"Low": 4}, {"Low": 5}, {"Low": 6}, {"Low": 8}, {"Low": 9}, {"Low": 10}
-            ],null,null,null,null
-          ],
-          "SkipConditions": {
-            "StepIf": {
-              "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-            }
-          }
-        },
-        {
           "DataId": 2009361,
           "Position": [-522.6368, 122.72827, -452.14008],
           "InteractionType": "Interact",
@@ -40,19 +27,6 @@
             ],null,null,null,null
           ],
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        },
-        {
-          "Position": [-411.28598, 131.97496, -481.9826],
-          "InteractionType": "WalkTo",
-          "RequiredQuestVariables": [null,[
-            {"Low": 3}, {"Low": 4}, {"Low": 5}, {"Low": 6}, {"Low": 7}, {"Low": 8}
-            ],null,null,null,null
-          ],
-          "SkipConditions": {
-            "StepIf": {
-              "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-            }
-          }
         },
         {
           "DataId": 2009360,
@@ -65,19 +39,6 @@
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         },
         {
-          "Position": [-394.2737, 128.53287, -511.0367],
-          "InteractionType": "WalkTo",
-          "RequiredQuestVariables": [null,[
-            {"Low": 1}, {"Low": 3}, {"Low": 6}, {"Low": 7}, {"Low": 8}, {"Low": 9}, {"Low": 10}
-            ],null,null,null,null
-          ],
-          "SkipConditions": {
-            "StepIf": {
-              "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-            }
-          }
-        },
-        {
           "DataId": 2009359,
           "Position": [-395.62067, 128.83191, -509.72766],
           "InteractionType": "Interact",
@@ -86,19 +47,6 @@
             ],null,null,null,null
           ],
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "Position": [-476.37286, 97.33316, -344.84885],
-          "InteractionType": "WalkTo",
-          "RequiredQuestVariables": [null,[
-            {"Low": 2}, {"Low": 5}, {"Low": 7}, {"Low": 8}, {"Low": 9}, {"Low": 10}
-            ],null,null,null,null
-          ],
-          "SkipConditions": {
-            "StepIf": {
-              "CompletionQuestVariablesFlags": [null,null,null,null,null,4]
-            }
-          }
         },
         {
           "DataId": 2009364,
@@ -111,19 +59,6 @@
           "CompletionQuestVariablesFlags": [null,null,null,null,null,4]
         },
         {
-          "Position": [-473.84753, 93.84488, -326.1048],
-          "InteractionType": "WalkTo",
-          "RequiredQuestVariables": [null,[
-            {"Low": 1}, {"Low": 2}, {"Low": 3}, {"Low": 4}, {"Low": 6}, {"Low": 9}
-            ],null,null,null,null
-          ],
-          "SkipConditions": {
-            "StepIf": {
-              "CompletionQuestVariablesFlags": [null,null,null,null,null,8]
-            }
-          }
-        },
-        {
           "DataId": 2009363,
           "Position": [-472.43463, 93.43091, -325.76483],
           "InteractionType": "Interact",
@@ -132,19 +67,6 @@
             ],null,null,null,null
           ],
           "CompletionQuestVariablesFlags": [null,null,null,null,null,8]
-        },
-        {
-          "Position": [-556.22284, 104.33577, -310.49774],
-          "InteractionType": "WalkTo",
-          "RequiredQuestVariables": [null,[
-            {"Low": 1}, {"Low": 2}, {"Low": 3}, {"Low": 4}, {"Low": 5}, {"Low": 7}, {"Low": 10}
-            ],null,null,null,null
-          ],
-          "SkipConditions": {
-            "StepIf": {
-              "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
-            }
-          }
         },
         {
           "DataId": 2009362,

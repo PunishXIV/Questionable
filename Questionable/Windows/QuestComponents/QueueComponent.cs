@@ -170,6 +170,17 @@ internal sealed class QueueComponent
                             : _L("Accept only: Questionable picks this quest up but doesn't do it. It's accepted before any other quest here is completed."));
                 }
 
+                if (quest.Info is QuestInfo { RepeatsAnytime: true })
+                {
+                    int times = _questController.PriorityManager.TimesLeft(quest.Id);
+                    ImGui.SameLine();
+                    ImGui.SetNextItemWidth(80 * ImGuiHelpers.GlobalScale);
+                    if (ImGui.InputInt("##Times", ref times, 1))
+                        _questController.PriorityManager.SetTimes(quest.Id, Math.Clamp(times, 1, 99));
+                    if (ImGui.IsItemHovered())
+                        QstWidgets.Tooltip(_L("How many more times to do this repeatable quest before moving on to the next one."));
+                }
+
                 if (priorityQuests.Count > 1)
                 {
                     using (ImRaii.PushFont(UiBuilder.IconFont))

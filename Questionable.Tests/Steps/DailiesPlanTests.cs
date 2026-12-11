@@ -45,6 +45,17 @@ public sealed class DailiesPlanTests
     }
 
     [Fact]
+    public void Restart_CountsTodaysDailies()
+    {
+        var plan = new DailiesPlan([EAlliedSociety.Ixal, EAlliedSociety.Sahagin], null,
+            society => society == EAlliedSociety.Ixal ? 3 : 0);
+        DailiesPlan.Entry ixal = Daily(1, EAlliedSociety.Ixal);
+        DailiesPlan.Entry sahagin = Daily(2, EAlliedSociety.Sahagin, zone: 138);
+
+        Assert.Equal(sahagin, plan.Choose([ixal, sahagin], 12, 154, Vector3.Zero));
+    }
+
+    [Fact]
     public void Result_SplitsDoneAndUnfinished()
     {
         var plan = new DailiesPlan([EAlliedSociety.Pelupelu]);

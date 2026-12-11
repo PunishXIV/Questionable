@@ -337,6 +337,9 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
     }
 
     internal const string FinishedReason = "Finished";
+    internal const string NoQuestReason = "No quest active";
+    internal const string GroupDutyReason = "Duty without Duty Support";
+    internal const string LevelTooHighReason = "Quest level too high";
 
     internal Func<Quest?>? NextInChain { get; set; }
 
@@ -625,6 +628,15 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
             StuckWatch.CanRetry(stepType, task)) || MeshBuilding();
         StuckWatch.EResult result = _stuckWatch.Update((current.Quest.Id, current.Sequence, current.Step),
             task, player.Position, paused, TimeSpan.FromSeconds(delay), maxTries);
+        if (result != StuckWatch.EResult.None && stepType == EInteractionType.CompleteQuest &&
+            _gameFunctions.TurnInBlocker(current.Quest.Id) is { } blocker)
+        {
+            _stuckWatch.Reset();
+            _stopPolicy.ReportTurnInBlocked(blocker);
+            Stop("Turn-in blocked");
+            return true;
+        }
+
         switch (result)
         {
             case StuckWatch.EResult.Retry:
@@ -732,7 +744,8 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
                 _priorityManager.IsAcceptOnly, AutomationType, SelectionState, _priorityManager.CanInterrupt));
             if (AutomationType == EAutomationType.Automatic && _configuration.Stop is { Enabled: true, PriorityListEmpty: true } &&
                 QuestSelectionController.IsPastPriorityList(choice, _priorityManager.Quests,
-                    x => _priorityManager.IsAcceptOnly(x) && !_questFunctions.IsQuestAccepted(x)))
+                    x => (_priorityManager.IsAcceptOnly(x) && !_questFunctions.IsQuestAccepted(x)) ||
+                         _priorityManager.TimesLeft(x) > 1))
             {
                 _stopPolicy.ReportPriorityListDone();
                 StopFinished("Priority list done");
@@ -989,7 +1002,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
                 if (QuestSelectionController.IsLevelTooHigh(playerLevel, quest))
                 {
                     _stopPolicy.ReportLevelTooLow(quest.Info, playerLevel);
-                    StopFinished("Quest level too high");
+                    StopFinished(LevelTooHighReason);
                 }
                 else
                 {
@@ -1048,7 +1061,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         else if (AutomationType != EAutomationType.Manual && SetAsideQuests.Prune(_questFunctions.GetQuestSequence) > 0)
             _stopPolicy.ReportOnlySetAsideLeft(SetAsideQuests.All.Count);
 
-        StopFinished("No quest active");
+        StopFinished(NoQuestReason);
     }
 
     private bool IsWaitingToRun()
@@ -1467,7 +1480,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         if (_taskQueue.CurrentTaskExecutor?.CurrentTask is Duty.GroupStopTask)
         {
             _movementController.Stop();
-            StopFinished("Duty without Duty Support");
+            StopFinished(GroupDutyReason);
             return;
         }
 

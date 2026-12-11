@@ -128,7 +128,8 @@ internal static class Duty
         TerritoryData territoryData,
         Configuration configuration,
         GameFunctions gameFunctions,
-        ICondition condition) : TaskExecutor<StartAutoDutyTask>, IStoppable
+        ICondition condition,
+        IChatGui? chatGui = null) : TaskExecutor<StartAutoDutyTask>, IStoppable
     {
         private Guid? _operationId;
 
@@ -209,6 +210,9 @@ internal static class Duty
             try
             {
                 autoDuty.StartDuty(Task.CfcId, dutyMode, Task.PathEnabled, Task.Loot);
+                // AutoDuty takes a while to queue, which looked like nothing was happening.
+                chatGui?.Print(_LF("Starting '{0}' with AutoDuty. It can take a moment before anything moves.", cfcData.Name),
+                    CommandHandler.MessageTag, CommandHandler.TagColor);
             }
             finally
             {

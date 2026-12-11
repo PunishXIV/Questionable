@@ -13,6 +13,7 @@ internal sealed class QuestPriorityManager(
 
     private readonly HashSet<ElementId> _acceptOnly = [];
     private readonly HashSet<ElementId> _redoing = [];
+    private readonly Dictionary<ElementId, int> _times = [];
 
     public IReadOnlyList<Quest> Quests => _quests;
 
@@ -36,6 +37,16 @@ internal sealed class QuestPriorityManager(
     }
 
     public void ClearAcceptOnly(ElementId elementId) => _acceptOnly.Remove(elementId);
+
+    public int TimesLeft(ElementId elementId) => _times.GetValueOrDefault(elementId, 1);
+
+    public void SetTimes(ElementId elementId, int times)
+    {
+        if (times > 1)
+            _times[elementId] = times;
+        else
+            _times.Remove(elementId);
+    }
 
     public void ClearAllAcceptOnly() => _acceptOnly.Clear();
 
@@ -128,6 +139,7 @@ internal sealed class QuestPriorityManager(
         }
 
         _acceptOnly.Remove(elementId);
+        _times.Remove(elementId);
     }
 
     public void Move(int oldIndex, int newIndex)
@@ -148,21 +160,29 @@ internal sealed class QuestPriorityManager(
             if (isAccepted(quest.Id))
                 _redoing.Add(quest.Id);
             else if (_redoing.Remove(quest.Id))
-                Remove(quest.Id);
+            {
+                if (TimesLeft(quest.Id) > 1)
+                    SetTimes(quest.Id, TimesLeft(quest.Id) - 1);
+                else
+                    Remove(quest.Id);
+            }
         }
     }
 
     public void RemoveCompleted(Func<ElementId, bool> isComplete, Func<ElementId, bool> isAccepted)
     {
-        _quests.RemoveAll(q => isComplete(q.Id));
+        _quests.RemoveAll(q => isComplete(q.Id) && TimesLeft(q.Id) == 1);
         _quests.RemoveAll(q => _acceptOnly.Contains(q.Id) && isAccepted(q.Id));
         _acceptOnly.RemoveWhere(id => _quests.All(q => q.Id != id));
+        foreach (ElementId id in _times.Keys.Where(id => _quests.All(q => q.Id != id)).ToList())
+            _times.Remove(id);
     }
 
     public void Clear()
     {
         _quests.Clear();
         _acceptOnly.Clear();
+        _times.Clear();
     }
 
     public void Import(IEnumerable<ElementId> questIds)

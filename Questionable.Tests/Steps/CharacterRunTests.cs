@@ -51,4 +51,16 @@ public sealed class CharacterRunTests
     public void ShareTrip_TriesTheInnOnce(bool homeWorld, bool sanctuary, int trips, bool innTried,
         int expected) =>
         Assert.Equal(expected, (int)CharacterRun.ShareTrip(homeWorld, sanctuary, trips, innTried));
+
+    [Theory]
+    [InlineData("Finished", "Level stop condition reached [50]", false, 0)]
+    [InlineData("Finished", "No quest active", false, 1)]
+    [InlineData("Finished", "Quest level too high", true, 1)]
+    [InlineData("Finished", "No quest active", true, 2)]
+    [InlineData("Finished", "Duty without Duty Support", false, 2)]
+    [InlineData("Stuck", "Stuck after retries", false, 3)]
+    [InlineData("PlayerStopped", "UI stop", false, 3)]
+    [InlineData("", "Tasks failed to create", false, 3)]
+    public void Result_MatchesStopReason(string kind, string reason, bool setAside, int expected) =>
+        Assert.Equal(expected, (int)CharacterRun.GetResult(kind, reason, setAside));
 }

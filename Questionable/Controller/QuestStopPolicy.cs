@@ -357,6 +357,12 @@ internal sealed class QuestStopPolicy
             string.Create(CultureInfo.InvariantCulture, $"Still stuck after {retries} retries{(route != null ? $" while travelling ({route})" : "")}"));
     }
 
+    public void ReportTurnInBlocked(string message)
+    {
+        _logger.LogWarning("Turn-in blocked: {Message}", message);
+        _chatGui.PrintError(message, CommandHandler.MessageTag, CommandHandler.TagColor);
+    }
+
     public void ReportDeathLimit(int deaths) =>
         PrintError(_LF("Stopped: you died {0} times on this step.", deaths), EErrorKind.Death,
             string.Create(CultureInfo.InvariantCulture, $"Died {deaths} times on this step"));

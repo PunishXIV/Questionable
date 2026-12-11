@@ -19,19 +19,6 @@
       "TerritoryId": 612,
       "Steps": [
         {
-          "Position": [178.82968, 45.361248, 453.55005],
-          "InteractionType": "WalkTo",
-          "RequiredQuestVariables": [null,[
-            {"Low": 1}, {"Low": 2}, {"Low": 4}
-            ],null,null,null,null
-          ],
-          "SkipConditions": {
-            "StepIf": {
-              "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 8}]
-            }
-          }
-        },
-        {
           "DataId": 2009333,
           "Position": [180.4989, 45.609253, 452.78088],
           "InteractionType": "Interact",

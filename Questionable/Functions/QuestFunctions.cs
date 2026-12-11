@@ -61,7 +61,8 @@ internal sealed class QuestFunctions
 
         if (currentQuest == null || currentQuest.Value == 0)
         {
-            if (OpeningQuests.TryGetValue(state.TerritoryType, out ushort opening))
+            // Once it's turned in, accepting it again would wait forever (39).
+            if (OpeningQuests.TryGetValue(state.TerritoryType, out ushort opening) && !state.IsQuestComplete(opening))
                 return new(new QuestId(opening), 0, MainScenarioQuestState.Available);
 
             return QuestReference.NoQuest(questState);

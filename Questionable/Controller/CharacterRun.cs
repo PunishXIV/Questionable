@@ -15,6 +15,14 @@ internal sealed class CharacterRun : IDisposable
         Starting,
     }
 
+    internal enum EResult
+    {
+        Condition,
+        NothingLeft,
+        Duty,
+        Problem,
+    }
+
     // /li auto and a fresh login need a moment before the next step.
     private static readonly TimeSpan SettleTime = TimeSpan.FromSeconds(5);
     private static readonly TimeSpan RetryTime = TimeSpan.FromSeconds(2);
@@ -43,6 +51,7 @@ internal sealed class CharacterRun : IDisposable
     private readonly AetheryteFunctions _aetheryteFunctions;
     private int _shareTrips;
     private bool _innTried;
+    private readonly Dictionary<ulong, (EResult Result, string Reason)> _results = [];
 
     public CharacterRun(Configuration configuration, AutoRetainerIpc autoRetainer, LifestreamIpc lifestream,
         NotificationMasterIpc notifications, QuestController questController, QuestStarter questStarter,
@@ -114,6 +123,15 @@ internal sealed class CharacterRun : IDisposable
     internal static int? NextIndex(bool canContinue, int index, int count) =>
         canContinue && index + 1 < count ? index + 1 : null;
 
+    public (EResult Result, string Reason)? ResultOf(ulong contentId) =>
+        _results.TryGetValue(contentId, out var result) ? result : null;
+
+    internal static EResult GetResult(string stopKind, string reason, bool setAside) =>
+        stopKind != QuestController.FinishedReason ? EResult.Problem
+        : reason == QuestController.GroupDutyReason || (setAside && reason == QuestController.NoQuestReason) ? EResult.Duty
+        : reason is QuestController.NoQuestReason or QuestController.LevelTooHighReason ? EResult.NothingLeft
+        : EResult.Condition;
+
     public void Start()
     {
         if (!CanStart)
@@ -140,6 +158,7 @@ internal sealed class CharacterRun : IDisposable
 
         _queue = queue;
         _index = 0;
+        _results.Clear();
         _stopPolicy.IsListRun = true;
         _logger.LogInformation("Character list started: {Characters}",
             string.Join(", ", queue.Select(x => $"{x.Name}@{x.World}")));
@@ -168,6 +187,9 @@ internal sealed class CharacterRun : IDisposable
         if (State != EState.Questing)
             return false;
 
+        // Read now: a character switch clears the set-aside quests.
+        _results[_queue[_index].ContentId] = (GetResult(_questController.StopKind, _questController.StopReason,
+            SetAsideQuests.All.Count > 0), _questController.StopReason);
         if (NextIndex(canContinue, _index, _queue.Count) is not { } next)
         {
             End(canContinue
@@ -330,6 +352,8 @@ internal sealed class CharacterRun : IDisposable
     private void Fail(string message)
     {
         _logger.LogWarning("Character list failed in state {State}: {Message}", State, message);
+        if (_queue.Count > 0)
+            _results[_queue[_index].ContentId] = (EResult.Problem, message);
         End(null);
         PrintError(message);
         _notifications.NotifyOnFailure(message);

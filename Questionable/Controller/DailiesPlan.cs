@@ -3,7 +3,7 @@ using Newtonsoft.Json;
 namespace Questionable.Controller;
 
 internal sealed class DailiesPlan(IReadOnlyList<EAlliedSociety> societies,
-    IReadOnlyDictionary<EAlliedSociety, int>? arrLimits = null)
+    IReadOnlyDictionary<EAlliedSociety, int>? arrLimits = null, Func<EAlliedSociety, int>? doneToday = null)
 {
     internal sealed record Entry(QuestId Id, EAlliedSociety Society, bool Daily, bool Accepted, bool Ready,
         EAlliedSocietyRank Rank, byte Sequence, uint Territory, Vector3? Position, bool CraftReady = false,
@@ -62,8 +62,7 @@ internal sealed class DailiesPlan(IReadOnlyList<EAlliedSociety> societies,
             return Pick(story);
         }
 
-        List<QuestId> planned = PlanDailies(available, allowances,
-            society => _accepted.Count(x => _societyOf.GetValueOrDefault(x) == society), repRoom);
+        List<QuestId> planned = PlanDailies(available, allowances, Taken, repRoom);
         List<Entry> work = [.. available.Where(x => x.Daily && (x.Accepted || planned.Contains(x.Id)))];
         foreach (Entry blocked in work.Where(x => x.BlockReason != null).ToList())
         {
@@ -93,6 +92,11 @@ internal sealed class DailiesPlan(IReadOnlyList<EAlliedSociety> societies,
         return Pick(Travel(stages.Where(x => x.Territory == zone), territory, position).First());
     }
 
+    // A restart forgets this run's dailies; the game still knows which were done today.
+    private int Taken(EAlliedSociety society) => doneToday == null
+        ? _accepted.Count(x => _societyOf.GetValueOrDefault(x) == society)
+        : doneToday(society) + _accepted.Count(x => _societyOf.GetValueOrDefault(x) == society && !Completed.Contains(x));
+
     private List<QuestId> PlanDailies(List<Entry> available, int allowances, Func<EAlliedSociety, int> accepted,
         IReadOnlyDictionary<EAlliedSociety, int>? repRoom) =>
         DailiesController.Plan(societies,
@@ -115,7 +119,8 @@ internal sealed class DailiesPlan(IReadOnlyList<EAlliedSociety> societies,
         List<QuestId> dailies = stop != null
             ? []
             : [.. available.Where(x => x.Daily && x.Accepted && x.BlockReason == null).Select(x => x.Id),
-                .. PlanDailies(available, allowances, society => available.Count(x => x.Society == society && x.Accepted), repRoom)];
+                .. PlanDailies(available, allowances,
+                    society => available.Count(x => x.Society == society && x.Accepted) + (doneToday?.Invoke(society) ?? 0), repRoom)];
         return new(
             stop != null ? [] : [.. stories.Where(x => x.BlockReason == null).Select(x => x.Id)],
             dailies,

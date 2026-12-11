@@ -175,7 +175,8 @@ internal static class Craft
         bool Prepared = false,
         CraftingItem? Part = null,
         uint PartRecipe = 0,
-        bool Crafted = false) : ITask
+        bool Crafted = false,
+        bool Readied = false) : ITask
     {
         public uint? ItemId => Step.ItemId;
         public int? ItemCount => Step.ItemCount;
@@ -273,7 +274,8 @@ internal static class Craft
         GatheringData gatheringData,
         GatherChillIpc gatherChill,
         Configuration configuration,
-        ClassJobUtils classJobUtils) : TaskExecutor<Task>, ITaskExecutor.IStoppable, ITaskExecutor.IExtraTaskCreator
+        ClassJobUtils classJobUtils,
+        GameFunctions gameFunctions) : TaskExecutor<Task>, ITaskExecutor.IStoppable, ITaskExecutor.IExtraTaskCreator
     {
         private Recipe? _recipe;
         private QuestStep? _giver;
@@ -343,6 +345,15 @@ internal static class Craft
             Recipe recipe = dataManager.GetExcelSheet<Recipe>().GetRowOrDefault(recipeId) ??
                             throw new TaskException(_LE("Recipe {0} does not exist", recipeId));
             _recipe = recipe;
+            if (!Task.Readied && Requirements(recipe) is { } fetch)
+            {
+                _fetch = fetch;
+                _next = Task with { Readied = true };
+                return true;
+            }
+            if (recipe.StatusRequired.RowId != 0 && !gameFunctions.HasStatus(recipe.StatusRequired.RowId))
+                throw new NeedsPlayerException(_LE("Crafting {0} needs the {1} status, and talking to the quest NPC didn't give it back. Get it from them, then press Start.",
+                    ItemName(), recipe.StatusRequired.ValueNullable?.Name.ExtractText() ?? recipe.StatusRequired.RowId.ToString(CultureInfo.InvariantCulture)));
             if (Task.Try > 0 && MaterialCount(recipe) == 0)
                 throw new NeedsPlayerException(_LE("Got no new materials for {0} from the quest NPC; craft it by hand, then restart Questionable.", ItemName()));
             CraftingItem target = _itemTargets.Single();
@@ -578,6 +589,36 @@ internal static class Craft
             string.Join(", ", items.Select(x => string.Create(CultureInfo.InvariantCulture, $"{x.Amount} {dataManager.ItemName(x.ItemId)}")));
 
         private string ItemName() => dataManager.ItemName(Task.ItemId!.Value);
+
+        // Ixal recipes need gloves and a status from the quest NPC, or Artisan can't craft them.
+        private List<ITask>? Requirements(Recipe recipe)
+        {
+            List<ITask> tasks = [];
+            uint gear = recipe.ItemRequired.RowId;
+            if (gear != 0 && !Owns(gear))
+            {
+                logger.LogInformation("Buying {Gear} for {Item}", gear, Task.ItemId);
+                tasks.Add(new Purchase.BuyTask(gear, 1));
+            }
+
+            if (recipe.StatusRequired.RowId != 0 && !gameFunctions.HasStatus(recipe.StatusRequired.RowId) &&
+                MaterialsGiver(Task.Quest, Task.Sequence) is { DataId: { } npc } giver)
+            {
+                logger.LogInformation("Status {Status} is missing, talking to {Npc} again", recipe.StatusRequired.RowId, npc);
+                tasks.Add(new Travel.Task(giver.TerritoryId, giver.Position, npc));
+                tasks.Add(new Interact.Task(npc, Task.Quest, EInteractionType.None, SkipMarkerCheck: true));
+            }
+
+            return tasks.Count > 0 ? tasks : null;
+        }
+
+        private static unsafe bool Owns(uint itemId)
+        {
+            InventoryManager* inventory = InventoryManager.Instance();
+            return inventory != null &&
+                   inventory->GetInventoryItemCount(itemId, isHq: false, checkEquipped: true, checkArmory: true) +
+                   inventory->GetInventoryItemCount(itemId, isHq: true, checkEquipped: true, checkArmory: true) > 0;
+        }
 
         private static unsafe bool CloseCraftingLog()
         {

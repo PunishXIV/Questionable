@@ -25,11 +25,6 @@
         {
           "DataId": 2006201,
           "Position": [-480.30823, -5.996826, -425.28424],
-          "InteractionType": "WalkTo"
-        },
-        {
-          "DataId": 2006201,
-          "Position": [-480.30823, -5.996826, -425.28424],
           "InteractionType": "AttuneAetherCurrent",
           "AetherCurrentId": 2818074
         },

@@ -484,4 +484,28 @@ internal sealed unsafe partial class GameFunctions
         logger.LogInformation("Unlocked unlock links: {UnlockedUnlockLinks}", string.Join(", ", unlockedLinks));
         return unlockedLinks;
     }
+
+    // The game shows no event for a turn-in it won't take, so a retry only repeats it.
+    public string? TurnInBlocker(ElementId questId)
+    {
+        if (questId is not QuestId id ||
+            dataManager.GetExcelSheet<Lumina.Excel.Sheets.Quest>().GetRowOrDefault(id.Value + 65536u) is not { } quest)
+            return null;
+
+        string name = quest.Name.ExtractText();
+        // 100 is a placeholder in 101 dailies, and crafting materials are gone by the turn-in.
+        uint[] items = [.. QuestCraftingRequirements.GetRequiredItemIds(quest.QuestParams
+                .Select(x => (x.ScriptInstruction.ExtractText(), x.ScriptArg)))
+            .Where(x => x is > 100 and < 1_000_000)];
+        if (items.Length > 0 && items.All(x => Inventory.Count(x, collectables: true, equipped: true) == 0))
+            return _LF("'{0}' can't be turned in: you have no {1}. Get it, then press Start.", name,
+                string.Join(", ", items.Select(x => dataManager.GetExcelSheet<Item>().GetRowOrDefault(x)?.Name.ExtractText() ??
+                                                    x.ToString(CultureInfo.InvariantCulture))));
+
+        bool givesItems = quest.Reward.Any(x => x.RowId > 0 && x.Is<Item>()) || quest.OptionalItemReward.Any(x => x.RowId > 0);
+        InventoryManager* inventory = InventoryManager.Instance();
+        return givesItems && inventory != null && inventory->GetEmptySlotsInBag() == 0
+            ? _LF("'{0}' can't be turned in: your inventory is full, so there's no room for the reward. Make room, then press Start.", name)
+            : null;
+    }
 }

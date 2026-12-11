@@ -56,7 +56,7 @@ internal sealed class DailiesController(
         _societies = [.. societies.Distinct()];
         _societyReasons.Clear();
         LastResult = "";
-        _plan = new(_societies, configuration.Dailies.ArrLimits);
+        _plan = new(_societies, configuration.Dailies.ArrLimits, DoneToday);
         if (!questController.BeginDailies(this))
         {
             _plan = null;
@@ -187,13 +187,16 @@ internal sealed class DailiesController(
         return entries;
     }
 
+    private int DoneToday(EAlliedSociety society) => questData.GetAllByAlliedSociety(society)
+        .Count(x => x.QuestId is QuestId id && questFunctions.IsDailyAlliedSocietyQuest(id) && questFunctions.IsPriorityQuestDone(id));
+
     public DailiesPlan.Outlook? Preview(IReadOnlyList<EAlliedSociety> societies, Dictionary<EAlliedSociety, string> societyReasons)
     {
         if (!clientState.IsLoggedIn || societies.Count == 0)
             return null;
 
         List<EAlliedSociety> distinct = [.. societies.Distinct()];
-        return new DailiesPlan(distinct, configuration.Dailies.ArrLimits)
+        return new DailiesPlan(distinct, configuration.Dailies.ArrLimits, DoneToday)
             .Preview(Entries(distinct, null, societyReasons), (int)questFunctions.SocietyAllowances, RepRoom(distinct));
     }
 

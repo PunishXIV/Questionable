@@ -78,12 +78,6 @@
           "NpcWaitDistance": 5
         },
         {
-          "DataId": 1039882,
-          "Position": [67.2465, 0.33215836, 149.8282],
-          "Mount": false,
-          "InteractionType": "WalkTo"
-        },
-        {
           "DataId": 1039880,
           "Position": [66.50907, 0.26087344, 149.46323],
           "InteractionType": "Interact"

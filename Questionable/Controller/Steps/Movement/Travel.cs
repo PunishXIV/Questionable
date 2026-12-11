@@ -12,6 +12,10 @@ internal static class Travel
     internal static bool Follows(QuestStep step) =>
         step is { Mount: false, InteractionType: EInteractionType.WalkTo or EInteractionType.WaitForNpcAtPosition };
 
+    // Mounting between the fights leaves the escorted NPC behind (1190).
+    internal static bool Escorts(QuestSequence sequence) =>
+        sequence.Steps.Any(x => x.InteractionType == EInteractionType.WaitForNpcAtPosition);
+
     internal static uint? InteractTarget(QuestStep step) => step.InteractionType switch
     {
         EInteractionType.AttuneAetheryte or EInteractionType.RegisterFreeOrFavoredAetheryte => (uint?)step.Aetheryte,

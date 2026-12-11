@@ -23,12 +23,6 @@
       "TerritoryId": 813,
       "Steps": [
         {
-          "Position": [-270.43753, 101.31912, -445.69028],
-          "InteractionType": "WalkTo",
-          "RequiredQuestVariables": [null,[ 16, 32, 48, 64, 128 ],null,null,null,null],
-          "Comment": "west of The Stay - landing point"
-        },
-        {
           "Position": [-251.79787, 101.4096, -436.75403],
           "InteractionType": "WalkTo",
           "RequiredQuestVariables": [null,[ 16, 32, 48, 64, 128 ],null,null,null,null],
@@ -41,12 +35,6 @@
           "Action": "Cannonfire",
           "RequiredQuestVariables": [null,[ 16, 32, 48, 64, 128 ],null,null,null,null],
           "Comment": "west of The Stay - fire cannon"
-        },
-        {
-          "Position": [-214.99785, 100.41297, -449.9386],
-          "InteractionType": "WalkTo",
-          "RequiredQuestVariables": [null,[ 16, 32, 80, 96, 112, 128 ],null,null,null,null],
-          "Comment": "inside The Stay - landing point"
         },
         {
           "Position": [-205.86038, 100.41297, -450.21674],
@@ -63,12 +51,6 @@
           "Comment": "inside The Stay - fire cannon"
         },
         {
-          "Position": [-204.52136, 86.09296, -519.285],
-          "InteractionType": "WalkTo",
-          "RequiredQuestVariables": [null,[ 16, 48, 64, 96, 112, 144 ],null,null,null,null],
-          "Comment": "north of The Stay - landing point"
-        },
-        {
           "Position": [-193.84006, 86.09295, -508.64786],
           "InteractionType": "WalkTo",
           "RequiredQuestVariables": [null,[ 16, 48, 64, 96, 112, 144 ],null,null,null,null],
@@ -83,12 +65,6 @@
           "Comment": "north of The Stay - fire cannon"
         },
         {
-          "Position": [-166.87851, 85.39617, -487.57132],
-          "InteractionType": "WalkTo",
-          "RequiredQuestVariables": [null,[ 32, 48, 80, 112, 144 ],null,null,null,null],
-          "Comment": "NE of The Stay - landing point"
-        },
-        {
           "Position": [-151.61143, 85.348495, -488.9138],
           "InteractionType": "WalkTo",
           "RequiredQuestVariables": [null,[ 32, 48, 80, 112, 144 ],null,null,null,null],
@@ -101,12 +77,6 @@
           "Action": "Cannonfire",
           "RequiredQuestVariables": [null,[ 32, 48, 80, 112, 144 ],null,null,null,null],
           "Comment": "NE of The Stay - fire cannon"
-        },
-        {
-          "Position": [-153.4956, 100.40788, -442.20892],
-          "InteractionType": "WalkTo",
-          "RequiredQuestVariables": [null,[ 64, 80, 96, 128, 144 ],null,null,null,null],
-          "Comment": "east of The Stay - landing point"
         },
         {
           "Position": [-135.49406, 103.20949, -442.19656],

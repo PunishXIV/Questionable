@@ -1,3 +1,8 @@
-- Boss Mod Reborn: Questionable now uses Boss Mod Reborn for fights and quest battles when it's loaded without Boss Mod, instead of stopping and telling you to switch. Boss Mod Reborn doesn't have every quest battle, so the window says so on quest battles, and no error zip is made when one fails. -Kage
-- Bug fix: When you run out of gil while buying a quest item (for example after the teleport to the shop), Questionable now says you don't have enough gil and hands over to you, instead of an unclear "inventory does not contain" error. -Kage
-- Bug fix: At the end of a city's opening, Questionable no longer stops with "couldn't reach" while the game moves you out of the opening area; it waits for the next quest. -Kage
+- Bug fix: Escort quests (such as "You Have Selected Regicide") no longer mount or fly between the fights, so the NPC you escort keeps up instead of getting lost. -Kage
+- Ixal quests: before a craft, Questionable now buys the Ehcatl Wristgloves if you don't have them, and talks to the quest NPC again if you lost the crafting facility status, instead of Artisan failing over and over. -Kage
+- Bug fix: Pressing "Do dailies" again after stopping no longer goes back to a society whose 3 dailies you already did today. -Kage
+- When Questionable hands a duty to AutoDuty, it now says so in chat, so you know it's working while AutoDuty queues. -Kage
+- Priority Quests: repeatable quests now have a count, so you can do one several times before Questionable moves on to the next quest in the list. -Kage
+- Character list: each character now shows why it stopped: a stop condition you set, nothing left to do, a duty without Duty Support, or an error (or you stopping it). Hover it for the exact reason. -Kage
+- Bug fix: A quest turn-in that can't go through, because you're missing an item it needs or your inventory is full, now stops with a message saying which, instead of retrying three times and reporting it as stuck. -Kage
+- Bug fix: After "Coming to Gridania", Questionable no longer keeps trying to accept it again. -Kage

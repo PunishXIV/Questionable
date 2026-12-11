@@ -12580,6 +12580,66 @@
     <Value lang="en">This step is in the opening area, which you can't go back to. Press Start once the next quest shows up.</Value>
   </Entry>
   <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Shared/Craft.cs -->
+    <Key>Crafting {0} needs the {1} status, and talking to the quest NPC didn't give it back. Get it from them, then press Start.</Key>
+    <Value lang="en">Crafting {0} needs the {1} status, and talking to the quest NPC didn't give it back. Get it from them, then press Start.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Interactions/Duty.cs -->
+    <Key>Starting '{0}' with AutoDuty. It can take a moment before anything moves.</Key>
+    <Value lang="en">Starting '{0}' with AutoDuty. It can take a moment before anything moves.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Functions/GameFunctions.cs -->
+    <Key>'{0}' can't be turned in: you have no {1}. Get it, then press Start.</Key>
+    <Value lang="en">'{0}' can't be turned in: you have no {1}. Get it, then press Start.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Functions/GameFunctions.cs -->
+    <Key>'{0}' can't be turned in: your inventory is full, so there's no room for the reward. Make room, then press Start.</Key>
+    <Value lang="en">'{0}' can't be turned in: your inventory is full, so there's no room for the reward. Make room, then press Start.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
+    <Key>How many more times to do this repeatable quest before moving on to the next one.</Key>
+    <Value lang="en">How many more times to do this repeatable quest before moving on to the next one.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
+    <Key>Stop condition</Key>
+    <Value lang="en">Stop condition</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
+    <Key>Stopped at a stop condition you set, such as a quest or level.</Key>
+    <Value lang="en">Stopped at a stop condition you set, such as a quest or level.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
+    <Key>Nothing left</Key>
+    <Value lang="en">Nothing left</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
+    <Key>Stopped: no quest left that this character can do now.</Key>
+    <Value lang="en">Stopped: no quest left that this character can do now.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
+    <Key>Stopped at a duty without Duty Support. Run it yourself, then start again.</Key>
+    <Value lang="en">Stopped at a duty without Duty Support. Run it yourself, then start again.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
+    <Key>Error</Key>
+    <Value lang="en">Error</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
+    <Key>Stopped by an error, or stopped by you.</Key>
+    <Value lang="en">Stopped by an error, or stopped by you.</Value>
+  </Entry>
+  <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Interactions/Interact.cs -->
     <Key>The game kept refusing to interact with {0}: {1}</Key>
     <Value lang="en">The game kept refusing to interact with {0}: {1}</Value>

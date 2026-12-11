@@ -458,6 +458,18 @@ public sealed class QuestFunctionsTests
     }
 
     [Fact]
+    public void OpeningQuest_NotCurrentOnceDone()
+    {
+        _catalog.Add(TestQuestInfo.Create(39));
+        _state.Guide = new(EScenarioGuideState.Ready, 0);
+        _state.TerritoryType = 183;
+
+        Assert.Equal(new QuestId(39), _functions.GetCurrentQuest().CurrentQuest);
+        _state.Complete.Add(39);
+        Assert.Null(_functions.GetCurrentQuest().CurrentQuest);
+    }
+
+    [Fact]
     public void HiddenTrackedQuest_NotCurrent()
     {
         _catalog.Add(TestQuestInfo.Create(1162), QuestTestData.Seq(1, new QuestStep(EInteractionType.Interact, 1, null, 148)));

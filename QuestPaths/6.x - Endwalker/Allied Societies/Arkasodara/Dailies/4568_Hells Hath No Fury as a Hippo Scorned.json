@@ -14,11 +14,6 @@
         {
           "DataId": 2012892,
           "Position": [-118.776886, 40.000015, 339.64056],
-          "InteractionType": "WalkTo"
-        },
-        {
-          "DataId": 2012892,
-          "Position": [-118.776886, 40.000015, 339.64056],
           "InteractionType": "Interact"
         }
       ]
