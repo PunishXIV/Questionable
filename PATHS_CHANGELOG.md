@@ -1,1 +1,2 @@
 - Feature: Added the Splendorous tool quests for crafters and gatherers, from "An Original Improvement" to "Dearly Bekettled". Questionable accepts each upgrade quest as your current class and hands it in; bring the old tool and the components yourself. -Kage
+- Feature: Added the remaining Skysteel tool quests for crafters and gatherers: "Ever Skyward", "The Tools of Tomorrow", "The Pinnacle of Possibility" and "Greater Heights". Questionable accepts each upgrade quest as your current class and hands it in; bring the old tool and the components yourself. -Kage
