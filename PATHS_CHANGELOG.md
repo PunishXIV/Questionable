@@ -1,5 +1,1 @@
-- Bug fix: "Once Forged" and "Hide Your Moogles" now walk up to the jump they need instead of stopping in front of it. -Kage
-- Bug fix: "The Resonant" (aether current in The Lochs) and "The Threat of Perplexity" now get to a spot they couldn't reach before. -Kage
-- 12 quests (among them "Battle Scars", "Substitute Tester", "Thin-skinned" and "Sympathy for the Sentinel") no longer walk to a fixed spot next to the NPC or object first; MappingTheRealm takes you there itself. -Kage
-- "Dressed to Call" names the Summerford Farms merchant for its purchase again. -Kage
-- "Escape from Castrum Centri" buys the disguise again if you sold or threw it away, instead of stopping. -Kage
+- Feature: Added the Splendorous tool quests for crafters and gatherers, from "An Original Improvement" to "Dearly Bekettled". Questionable accepts each upgrade quest as your current class and hands it in; bring the old tool and the components yourself. -Kage
