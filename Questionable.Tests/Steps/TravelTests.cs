@@ -125,6 +125,16 @@ public sealed class TravelTests
         Assert.Equal(expected, Travel.Follows(new QuestStep { InteractionType = type, Mount = mount }));
 
     [Fact]
+    public void Arrived_OnlyAtPositionWithoutTarget()
+    {
+        Vector3 goal = new(-175.2f, 10.1f, -605.4f);
+        Assert.True(Travel.Executor.Arrived(new Travel.Task(156, goal, null), 156, goal + new Vector3(1, 0, 0)));
+        Assert.False(Travel.Executor.Arrived(new Travel.Task(156, goal, null), 156, goal + new Vector3(0, -12, 0)));
+        Assert.False(Travel.Executor.Arrived(new Travel.Task(156, goal, 2002231), 156, goal));
+        Assert.False(Travel.Executor.Arrived(new Travel.Task(156, goal, null), 155, goal));
+    }
+
+    [Fact]
     public void EscortSequence_WalksBetweenFights()
     {
         QuestSequence escort = new() { Steps = [new() { InteractionType = EInteractionType.Combat }, new() { InteractionType = EInteractionType.WaitForNpcAtPosition }] };

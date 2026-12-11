@@ -12,6 +12,8 @@
       "TerritoryId": 134,
       "Steps": [
         {
+          "DataId": 1003257,
+          "Position": [201.70898, 98.422874, -206.10364],
           "InteractionType": "PurchaseItem",
           "ItemId": 2653,
           "ItemCount": 1,
@@ -20,6 +22,8 @@
           ]
         },
         {
+          "DataId": 1003257,
+          "Position": [201.70898, 98.422874, -206.10364],
           "InteractionType": "PurchaseItem",
           "ItemId": 2655,
           "ItemCount": 1,

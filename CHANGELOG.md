@@ -6,3 +6,5 @@
 - Character list: each character now shows why it stopped: a stop condition you set, nothing left to do, a duty without Duty Support, or an error (or you stopping it). Hover it for the exact reason. -Kage
 - Bug fix: A quest turn-in that can't go through, because you're missing an item it needs or your inventory is full, now stops with a message saying which, instead of retrying three times and reporting it as stuck. -Kage
 - Bug fix: After "Coming to Gridania", Questionable no longer keeps trying to accept it again. -Kage
+- Bug fix: "Dressed to Call" (Limsa start) buys the eyepatch from the merchant at Summerford Farms again, instead of teleporting to Limsa Lominsa and running short of gil. When a quest names the vendor, Questionable now buys from that one. -Kage
+- Bug fix: After a jump or straight walk onto a ledge (such as in "Drowning Out the Voices"), Questionable no longer walks you back off it on the next step. -Kage

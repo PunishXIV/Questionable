@@ -114,6 +114,9 @@ internal static class Travel
             _zone = clientState.TerritoryType;
             if (Task.Position == null && _zone == Task.TerritoryId)
                 return false;
+            // A straight walk ends off the navmesh, and routing to where the player stands walks them off it (1001).
+            if (objectTable[0] is { } self && Arrived(Task, _zone, self.Position))
+                return false;
             // No route leads back into an opening zone; the opening quest finishes a moment after leaving it (39).
             _leftOpening = LeftOpening(Task.TerritoryId, _zone) ? DateTime.Now : null;
             if (_leftOpening != null)
@@ -308,6 +311,10 @@ internal static class Travel
             objectTable[0] is { } player && gameFunctions.FindObjectByDataId(Task.Leader!.Value) is { } npc
                 ? Pace(Task.Position!.Value, player.Position, npc.Position)
                 : ETaskResult.StillRunning;
+
+        internal static bool Arrived(Task task, uint zone, Vector3 player) =>
+            task is { DataId: null, Leader: null, Position: { } goal } && zone == task.TerritoryId &&
+            Vector3.Distance(player, goal) <= 1.5f;
 
         internal static bool WalksHere(bool walk, bool onFoot, bool inStepZone) => (walk || onFoot) && inStepZone;
 

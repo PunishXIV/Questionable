@@ -38,12 +38,12 @@ internal static class Purchase
                 return [];
 
             return [new BuyTask(step.ItemId!.Value, Math.Max(1, step.ItemCount.GetValueOrDefault(1)), step.ItemQuality,
-                currency)];
+                currency, Vendor: currency == Tomestone ? null : step.DataId)];
         }
     }
 
     internal sealed record BuyTask(uint ItemId, int ItemCount, EItemQuality Quality = EItemQuality.Any,
-        int Currency = Gil, bool Optional = false) : ITask
+        int Currency = Gil, bool Optional = false, uint? Vendor = null) : ITask
     {
         public override string ToString() => $"Buy({ItemCount}x {ItemId})";
     }
@@ -161,17 +161,18 @@ internal static class Purchase
             if (Travel.Executor.WaitsForOldRoute(_mappingTheRealm?.GetPathing() == true, TimeProvider.System.GetElapsedTime(_routeSeen.Value)))
                 return true;
 
-            if (_vendor == null)
+            // Knightshopper's own pick teleported a new Limsa character away from Summerford's vendor (463).
+            if (Task.Vendor == null && _vendor == null)
             {
                 _vendor = _knightshopperIpc.FindVendor(Task.Currency, Task.ItemId);
                 _vendorAsked = now;
             }
 
-            if (WaitsForVendor(_vendor.IsCompleted, TimeProvider.System.GetElapsedTime(_vendorAsked)))
+            if (_vendor != null && WaitsForVendor(_vendor.IsCompleted, TimeProvider.System.GetElapsedTime(_vendorAsked)))
                 return true;
 
             // shortcut: an unanswered search isn't cancelled, upgrade if Knightshopper stays busy after the wait.
-            uint? vendor = _vendor.IsCompletedSuccessfully ? _vendor.Result : null;
+            uint? vendor = Task.Vendor ?? (_vendor is { IsCompletedSuccessfully: true } ? _vendor.Result : null);
             KnightshopperIpc.EStartResult result =
                 _knightshopperIpc.Buy(Task.Currency, Task.ItemId, (uint)Task.ItemCount, vendor, out _, out string message);
             if (result is KnightshopperIpc.EStartResult.Started or KnightshopperIpc.EStartResult.Uncertain)

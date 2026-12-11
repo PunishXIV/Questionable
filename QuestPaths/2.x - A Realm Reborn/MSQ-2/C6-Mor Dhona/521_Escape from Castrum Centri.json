@@ -13,9 +13,21 @@
       "TerritoryId": 156,
       "Steps": [
         {
+          "InteractionType": "PurchaseItem",
+          "ItemId": 6223,
+          "ItemCount": 1,
+          "Comment": "Only when the quest's piece was sold or thrown away"
+        },
+        {
           "InteractionType": "EquipItem",
           "ItemId": 6223,
           "Comment": "Can be re-bought from Glaumunt in Mor Dhona"
+        },
+        {
+          "InteractionType": "PurchaseItem",
+          "ItemId": 6224,
+          "ItemCount": 1,
+          "Comment": "Only when the quest's piece was sold or thrown away"
         },
         {
           "InteractionType": "EquipItem",
