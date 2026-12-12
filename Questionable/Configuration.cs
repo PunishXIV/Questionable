@@ -432,6 +432,14 @@ internal sealed class Configuration : IPluginConfiguration
         public string ShareCode { get; set; } = string.Empty;
         public uint ShareCategories { get; set; }
         public Dictionary<ulong, string> ShareApplied { get; set; } = [];
+        public Dictionary<ulong, CharacterResult> Results { get; set; } = [];
+    }
+
+    internal sealed class CharacterResult
+    {
+        public Controller.CharacterRun.EResult Result { get; set; }
+        public string Reason { get; set; } = string.Empty;
+        public List<ushort> Quests { get; set; } = [];
     }
 
     internal sealed class StopPreset

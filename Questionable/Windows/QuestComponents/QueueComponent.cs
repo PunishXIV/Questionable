@@ -30,6 +30,7 @@ internal sealed class QueueComponent
     private string? _selectedPresetName;
     private bool? _jobQuestsReplace;
     private List<ElementId> _jobQuestsLoaded = [];
+    private float _listWidth;
 
     public QueueComponent(QuestController questController, QuestFunctions questFunctions, QuestSelector questSelector,
         QuestTooltipComponent questTooltipComponent, UiUtils uiUtils, IChatGui chatGui, PriorityPresets presets,
@@ -141,10 +142,26 @@ internal sealed class QueueComponent
 
         int rows = Math.Min(priorityQuests.Count, MaxVisibleRows);
         using ImRaii.ChildDisposable child = ImRaii.Child("##PriorityList",
-            new Vector2(0, rows * ImGui.GetFrameHeightWithSpacing()), border: priorityQuests.Count > MaxVisibleRows);
+            new Vector2(_listWidth > ImGui.GetContentRegionAvail().X ? _listWidth : 0, rows * ImGui.GetFrameHeightWithSpacing()),
+            border: priorityQuests.Count > MaxVisibleRows);
         if (!child)
             return;
 
+        bool canMove = priorityQuests.Count > 1;
+        ImGuiStylePtr style = ImGui.GetStyle();
+        float buttons;
+        using (ImRaii.PushFont(UiBuilder.IconFont))
+        {
+            buttons = ImGui.CalcTextSize(FontAwesomeIcon.Edit.ToIconString()).X +
+                      ImGui.CalcTextSize(FontAwesomeIcon.Times.ToIconString()).X +
+                      style.FramePadding.X * 4 + style.ItemSpacing.X;
+            if (canMove)
+                buttons += ImGui.CalcTextSize(FontAwesomeIcon.ArrowsUpDown.ToIconString()).X +
+                           style.FramePadding.X * 2 + style.ItemSpacing.X;
+        }
+
+        float right = ImGui.GetWindowContentRegionMax().X;
+        float widest = 0;
         Quest? itemToRemove = null;
         for (int i = 0; i < priorityQuests.Count; ++i)
         {
@@ -181,34 +198,13 @@ internal sealed class QueueComponent
                         QstWidgets.Tooltip(_L("How many more times to do this repeatable quest before moving on to the next one."));
                 }
 
-                if (priorityQuests.Count > 1)
+                ImGui.SameLine();
+                widest = Math.Max(widest, ImGui.GetCursorPosX());
+                ImGui.SameLine(right - buttons);
+                if (canMove)
                 {
-                    using (ImRaii.PushFont(UiBuilder.IconFont))
-                    {
-                        int padCount = 8;
-
-                        ImGui.SameLine(ImGui.GetWindowContentRegionMax().X -
-                                       ImGui.CalcTextSize(FontAwesomeIcon.ArrowsUpDown.ToIconString()).X -
-                                       ImGui.CalcTextSize(FontAwesomeIcon.Times.ToIconString()).X -
-                                       ImGui.CalcTextSize(FontAwesomeIcon.Edit.ToIconString()).X -
-                                       ImGui.GetStyle().FramePadding.X * padCount -
-                                       ImGui.GetStyle().ItemSpacing.X);
-                    }
-
                     _drag.Handle(quest.Id);
                     ImGui.SameLine();
-                }
-                else
-                {
-                    using (ImRaii.PushFont(UiBuilder.IconFont))
-                    {
-                        int padCount = 6;
-
-                        ImGui.SameLine(ImGui.GetWindowContentRegionMax().X -
-                                       ImGui.CalcTextSize(FontAwesomeIcon.Times.ToIconString()).X -
-                                       ImGui.CalcTextSize(FontAwesomeIcon.Edit.ToIconString()).X -
-                                       ImGui.GetStyle().FramePadding.X * padCount);
-                    }
                 }
 
                 if (ImGuiComponentsLocal.IconButton(FontAwesomeIcon.Edit))
@@ -223,6 +219,8 @@ internal sealed class QueueComponent
                     QstWidgets.Tooltip(_L("Remove from Priority Quests"));
             }
         }
+
+        _listWidth = widest + buttons + ImGui.GetWindowWidth() - right;
 
         bool move = _drag.End(out int from, out int to);
         if (itemToRemove != null)

@@ -86,7 +86,7 @@ internal sealed unsafe partial class GameFunctions
         foreach (IGameObject gameObject in objectTable)
         {
             if (gameObject.ObjectKind is ObjectKind.Pc or ObjectKind.Companion or ObjectKind.Mount
-                or ObjectKind.Retainer or ObjectKind.HousingEventObject)
+                or ObjectKind.Retainer)
                 continue;
 
             // Several gathering-point objects share a data id; at most one is visible.

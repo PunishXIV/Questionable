@@ -53,6 +53,15 @@ public sealed class CharacterRunTests
         Assert.Equal(expected, (int)CharacterRun.ShareTrip(homeWorld, sanctuary, trips, innTried));
 
     [Theory]
+    [InlineData(new ushort[] { 1, 2 }, new ushort[] { 2, 1 }, true)]
+    [InlineData(new ushort[] { 1, 2 }, new ushort[] { 1, 2, 3 }, false)]
+    [InlineData(new ushort[] { 1, 2 }, new ushort[] { 1 }, false)]
+    [InlineData(new ushort[] { 1 }, new ushort[] { 2 }, false)]
+    [InlineData(new ushort[0], new ushort[0], true)]
+    public void Result_StaysUntilJournalChanges(ushort[] before, ushort[] now, bool same) =>
+        Assert.Equal(same, CharacterRun.SameQuests(before, now));
+
+    [Theory]
     [InlineData("Finished", "Level stop condition reached [50]", false, 0)]
     [InlineData("Finished", "No quest active", false, 1)]
     [InlineData("Finished", "Quest level too high", true, 1)]

@@ -991,44 +991,30 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
             if (AutomationType == EAutomationType.Manual)
                 return;
 
-            unsafe
+            if (StopIfLevelTooLow(quest))
+                return;
+
+            bool finished = false;
+            if (AutomationType == EAutomationType.SingleQuestB)
             {
-                int playerLevel = SwitchClassJob.AcceptedJob(quest.Id, quest.Info.ClassJobs, quest.Info.Level) is { } acceptedJob
-                    ? _questFunctions.GetClassJobLevel(acceptedJob)
-                    : _questFunctions.IsQuestAccepted(quest.Id)
-                        ? PlayerState.Instance()->CurrentLevel
-                        : QuestSelectionController.BestLevel(PlayerState.Instance()->CurrentLevel, quest.Info.ClassJobs,
-                            _classJobUtils.GetJobGearSets(combatOnly: false));
-                if (QuestSelectionController.IsLevelTooHigh(playerLevel, quest))
+                if (NextInChain?.Invoke() is { } next)
                 {
-                    _stopPolicy.ReportLevelTooLow(quest.Info, playerLevel);
-                    StopFinished(LevelTooHighReason);
+                    _logger.LogInformation("Event quest finished, continuing with {QuestId}", next.Id);
+                    SetNextQuest(next);
+                    AutomationType = EAutomationType.SingleQuestA;
                 }
                 else
                 {
-                    bool finished = false;
-                    if (AutomationType == EAutomationType.SingleQuestB)
-                    {
-                        if (NextInChain?.Invoke() is { } next)
-                        {
-                            _logger.LogInformation("Event quest finished, continuing with {QuestId}", next.Id);
-                            SetNextQuest(next);
-                            AutomationType = EAutomationType.SingleQuestA;
-                        }
-                        else
-                        {
-                            _logger.LogInformation("Single quest is finished");
-                            NextInChain = null;
-                            AutomationType = EAutomationType.Manual;
-                            finished = true;
-                        }
-                    }
-
-                    CheckNextTasks("Different Quest");
-                    if (finished)
-                        StopReason = FinishedReason;
+                    _logger.LogInformation("Single quest is finished");
+                    NextInChain = null;
+                    AutomationType = EAutomationType.Manual;
+                    finished = true;
                 }
             }
+
+            CheckNextTasks("Different Quest");
+            if (finished)
+                StopReason = FinishedReason;
         }
         else if (StartedQuest != null)
         {
@@ -1036,6 +1022,22 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
             StartedQuest = null;
             Stop("No active Quest");
         }
+    }
+
+    private unsafe bool StopIfLevelTooLow(Quest quest)
+    {
+        int playerLevel = SwitchClassJob.AcceptedJob(quest.Id, quest.Info.ClassJobs, quest.Info.Level) is { } acceptedJob
+            ? _questFunctions.GetClassJobLevel(acceptedJob)
+            : _questFunctions.IsQuestAccepted(quest.Id)
+                ? PlayerState.Instance()->CurrentLevel
+                : QuestSelectionController.BestLevel(PlayerState.Instance()->CurrentLevel, quest.Info.ClassJobs,
+                    _classJobUtils.GetJobGearSets(combatOnly: false));
+        if (!QuestSelectionController.IsLevelTooHigh(playerLevel, quest))
+            return false;
+
+        _stopPolicy.ReportLevelTooLow(quest.Info, playerLevel);
+        StopFinished(LevelTooHighReason);
+        return true;
     }
 
     private void StopWithNoQuest()
@@ -1597,6 +1599,11 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
             if (CurrentQuest == null || !createTasks)
                 return;
         }
+
+        // A quest already picked when Start is pressed skips SwitchToQuest's check, and its NPC never offers it (1212).
+        if (_dailies == null && SimulatedQuest == null && AutomationType != EAutomationType.Manual &&
+            !_questFunctions.IsQuestAccepted(CurrentQuest.Quest.Id) && StopIfLevelTooLow(CurrentQuest.Quest))
+            return;
 
         _movementController.Stop();
         _combatController.Stop("Execute next step");

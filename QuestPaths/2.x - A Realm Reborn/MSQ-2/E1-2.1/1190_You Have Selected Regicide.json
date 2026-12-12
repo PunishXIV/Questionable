@@ -48,6 +48,18 @@
       "TerritoryId": 152,
       "Steps": [
         {
+          "DataId": 1008276,
+          "Position": [-542.9313, 11.20175, 62.241577],
+          "InteractionType": "Interact",
+          "Comment": "Starts the escort again after it was lost or you logged out; without it the first enemy never appears",
+          "SkipConditions": {
+            "StepIf": {
+              "NotTargetable": true,
+              "NotNamePlateIconId": [71203]
+            }
+          }
+        },
+        {
           "Position": [-496.3975, 7.8566074, 71.93724],
           "Mount": false,
           "InteractionType": "Combat",

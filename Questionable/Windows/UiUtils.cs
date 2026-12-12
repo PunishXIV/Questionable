@@ -81,6 +81,8 @@ internal sealed class UiUtils(
             return (QstTheme.Danger, FontAwesomeIcon.Lock, $"{_L("Locked")}:\n  {lockedReason}");
         if (prerequisites == null)
             return (QstTheme.Info, FontAwesomeIcon.QuestionCircle, _L("Probably available"));
+        if (!questFunctions.HasClassJobAtQuestLevel(elementId))
+            return (QstTheme.Danger, FontAwesomeIcon.Lock, _L("Your job's level is too low"));
 
         return (QstTheme.Amber, FontAwesomeIcon.Running, _L("Available"));
     }

@@ -1,5 +1,6 @@
 using Dalamud.Interface;
 using Dalamud.Plugin.Services;
+using ECommons.ExcelServices;
 using NSubstitute;
 using Questionable.Data;
 using Questionable.Domain;
@@ -107,6 +108,22 @@ public sealed class UiUtilsTests
         var style = _ui.GetQuestStyle(_daily);
         Assert.Equal(FontAwesomeIcon.Running, style.Icon);
         Assert.Equal("Available", style.Status);
+    }
+
+    [Theory]
+    [InlineData(5, 5, true)]
+    [InlineData(5, 10, false)]
+    [InlineData(10, 5, false)]
+    public void LowLevelQuest_IsLocked(short marauder, short fisher, bool locked)
+    {
+        _catalog.Add(TestQuestInfo.Create(1212, level: 10)
+            .With(nameof(QuestInfo.ClassJobs), (IReadOnlyList<Job>)[Job.MRD, Job.FSH]));
+        _state.CurrentLevel = 5;
+        _state.JobLevels[Job.MRD] = marauder;
+        _state.JobLevels[Job.FSH] = fisher;
+        var style = _ui.GetQuestStyle(new QuestId(1212));
+        Assert.Equal(locked ? FontAwesomeIcon.Lock : FontAwesomeIcon.Running, style.Icon);
+        Assert.Equal(locked ? "Your job's level is too low" : "Available", style.Status);
     }
 
     [Fact]

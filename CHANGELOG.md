@@ -1,10 +1,7 @@
-- Bug fix: Escort quests (such as "You Have Selected Regicide") no longer mount or fly between the fights, so the NPC you escort keeps up instead of getting lost. -Kage
-- Ixal quests: before a craft, Questionable now buys the Ehcatl Wristgloves if you don't have them, and talks to the quest NPC again if you lost the crafting facility status, instead of Artisan failing over and over. -Kage
-- Bug fix: Pressing "Do dailies" again after stopping no longer goes back to a society whose 3 dailies you already did today. -Kage
-- When Questionable hands a duty to AutoDuty, it now says so in chat, so you know it's working while AutoDuty queues. -Kage
-- Priority Quests: repeatable quests now have a count, so you can do one several times before Questionable moves on to the next quest in the list. -Kage
-- Character list: each character now shows why it stopped: a stop condition you set, nothing left to do, a duty without Duty Support, or an error (or you stopping it). Hover it for the exact reason. -Kage
-- Bug fix: A quest turn-in that can't go through, because you're missing an item it needs or your inventory is full, now stops with a message saying which, instead of retrying three times and reporting it as stuck. -Kage
-- Bug fix: After "Coming to Gridania", Questionable no longer keeps trying to accept it again. -Kage
-- Bug fix: "Dressed to Call" (Limsa start) buys the eyepatch from the merchant at Summerford Farms again, instead of teleporting to Limsa Lominsa and running short of gil. When a quest names the vendor, Questionable now buys from that one. -Kage
-- Bug fix: After a jump or straight walk onto a ledge (such as in "Drowning Out the Voices"), Questionable no longer walks you back off it on the next step. -Kage
+- Bug fix: When your level is too low for the quest you start, Questionable now says so and stops, instead of waiting forever at an NPC that doesn't offer it yet (such as "Where the Heart Is (The Lavender Beds)", which needs level 10). -Kage
+- Quests your level is too low for now show as locked instead of available, in Priority Quests, the journal and the quest tooltips. -Kage
+- Bug fix: Priority Quests: long quest names and the repeat count no longer end up under the buttons; the window gets wider to fit them. -Kage
+- Bug fix: Sending retainers at your house, free company house or apartment: Questionable now sees the summoning bell inside, so a character that is already there is no longer teleported out to the gate and back in. -Kage
+- Character list: the result next to each character (stop condition, nothing left, duty or error) now stays, even after restarting the game, until that character accepts or completes a quest. -Kage
+- Bug fix: Troubleshooting zips upload again and give you a code, and the community quest status loads again. Both stopped working in 16.0.0.31. -Kage
+- Allied societies: when a society's reputation is full, the normal Start button now also does the rank-up quest before handing in the other dailies, so they count towards the next rank. Until now only "Do dailies" did this. -Kage
