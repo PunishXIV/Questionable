@@ -335,6 +335,8 @@ internal sealed class Configuration : IPluginConfiguration
         public EGearsetUpdateSource GearsetUpdateSource { get; set; } = EGearsetUpdateSource.Vanilla;
         public string ChocoboName { get; set; } = string.Empty;
         public bool SummonChocobo { get; set; }
+        public bool SkipSniping { get; set; } = true;
+        public bool ClearTimeManeuvers { get; set; } = true;
         public bool CollectJobGear { get; set; } = true;
         public string DisplayName { get; set; } = "Anonymous";
         public bool ShowIncompleteSeasonalEvents { get; set; } = true;

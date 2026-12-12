@@ -295,10 +295,12 @@ public sealed class QuestionablePlugin(
         serviceProvider.GetRequiredService<YesNoChoiceHandler>();
         serviceProvider.GetRequiredService<DialogueChoiceHandler>();
         serviceProvider.GetRequiredService<ChocoboNamingController>();
+        serviceProvider.GetRequiredService<ActiveTimeManeuver>();
         serviceProvider.GetRequiredService<QuestionableIpc>();
         _initializer = serviceProvider.GetRequiredService<DalamudInitializer>();
         serviceProvider.GetRequiredService<TextAdvanceIpc>();
         serviceProvider.GetRequiredService<YesAlreadyIpc>();
+        serviceProvider.GetRequiredService<PandorasBoxIpc>();
 
         _pathDataUpdater.CheckForUpdates();
     }

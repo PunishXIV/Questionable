@@ -1681,33 +1681,6 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
-    <Key>'Sniper no sniping' enabled</Key>
-    <Value lang="en">'Sniper no sniping' enabled</Value>
-    <Value lang="ja-jp">'スナイパー無効化'が有効</Value>
-    <Value lang="zh-cn">已启用'禁用狙击'</Value>
-    <Value lang="zh-tw">已啟用'停用狙擊'</Value>
-    <Value lang="ko">'Sniper no sniping' 켜짐</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
-    <Key>Automatically completes sniping tasks introduced in Stormblood</Key>
-    <Value lang="en">Automatically completes sniping tasks introduced in Stormblood</Value>
-    <Value lang="ja-jp">紅蓮篇で追加されたスナイパータスクを自動完了します</Value>
-    <Value lang="zh-cn">自动完成红莲之狂潮中加入的狙击小游戏任务</Value>
-    <Value lang="zh-tw">自動完成紅蓮解放者中加入的狙擊小遊戲任務</Value>
-    <Value lang="ko">홍련에서 도입된 저격 임무를 자동으로 완료합니다</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
-    <Key>'Auto Active Time Maneuver' enabled</Key>
-    <Value lang="en">'Auto Active Time Maneuver' enabled</Value>
-    <Value lang="ja-jp">'アクティブタイムマニューバー自動化'が有効</Value>
-    <Value lang="zh-cn">已启用'自动动态演练'</Value>
-    <Value lang="zh-tw">已啟用'自動動態演練'</Value>
-    <Value lang="ko">'Auto Active Time Maneuver' 켜짐</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
     <Key>All required plugins are installed.</Key>
     <Value lang="en">All required plugins are installed.</Value>
     <Value lang="ja-jp">必要なプラグインはすべてインストール済みです。</Value>
@@ -1814,51 +1787,6 @@
     <Value lang="zh-cn">无法安装 {0}：位于“{1}”的残留文件正在使用中。请关闭游戏或删除该文件夹，然后重试。</Value>
     <Value lang="zh-tw">無法安裝 {0}：位於 '{1}' 的殘留檔案正在使用中。請關閉遊戲或刪除該資料夾後再試一次。</Value>
     <Value lang="ko">{0}을(를) 설치할 수 없습니다: '{1}'에 남은 파일이 사용 중입니다. 게임을 닫거나 그 폴더를 지운 뒤 다시 시도하세요.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
-    <Key>Enabled recommended options on {0}.</Key>
-    <Value lang="en">Enabled recommended options on {0}.</Value>
-    <Value lang="ja-jp">{0} の推奨オプションを有効にしました。</Value>
-    <Value lang="zh-cn">已为 {0} 启用推荐选项。</Value>
-    <Value lang="zh-tw">已在 {0} 上啟用建議選項。</Value>
-    <Value lang="ko">{0}의 추천 옵션을 켰습니다.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
-    <Key>Could not enable recommended options on {0}. Open the plugin's settings to enable them.</Key>
-    <Value lang="en">Could not enable recommended options on {0}. Open the plugin's settings to enable them.</Value>
-    <Value lang="ja-jp">{0} の推奨オプションを有効にできませんでした。プラグイン設定を開いて手動で有効にしてください。</Value>
-    <Value lang="zh-cn">无法为 {0} 启用推荐选项。请打开该插件的设置手动启用。</Value>
-    <Value lang="zh-tw">無法在 {0} 上啟用建議選項。請開啟外掛設定後手動啟用。</Value>
-    <Value lang="ko">{0}의 추천 옵션을 켜지 못했습니다. 플러그인 설정을 열어 직접 켜세요.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
-    <Key>Enable recommended options</Key>
-    <Value lang="en">Enable recommended options</Value>
-    <Value lang="ja-jp">推奨オプションを有効にする</Value>
-    <Value lang="zh-cn">启用推荐选项</Value>
-    <Value lang="zh-tw">啟用建議選項</Value>
-    <Value lang="ko">추천 옵션 켜기</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
-    <Key>Enabling...</Key>
-    <Value lang="en">Enabling...</Value>
-    <Value lang="ja-jp">有効化中...</Value>
-    <Value lang="zh-cn">正在启用…</Value>
-    <Value lang="zh-tw">啟用中...</Value>
-    <Value lang="ko">켜는 중...</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
-    <Key>Enable the recommended options for {0}.</Key>
-    <Value lang="en">Enable the recommended options for {0}.</Value>
-    <Value lang="ja-jp">{0} の推奨オプションを有効にします。</Value>
-    <Value lang="zh-cn">为 {0} 启用推荐选项。</Value>
-    <Value lang="zh-tw">啟用 {0} 的建議選項。</Value>
-    <Value lang="ko">{0}의 추천 옵션을 켭니다.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigWindow.cs -->
@@ -6760,6 +6688,26 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
+    <Key>Skip sniping</Key>
+    <Value lang="en">Skip sniping</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
+    <Key>Skips the sniping minigame in quests while Questionable runs. Off: Questionable waits there so you can do it yourself, and dailies with sniping are skipped.</Key>
+    <Value lang="en">Skips the sniping minigame in quests while Questionable runs. Off: Questionable waits there so you can do it yourself, and dailies with sniping are skipped.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
+    <Key>Do active time maneuvers</Key>
+    <Value lang="en">Do active time maneuvers</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
+    <Key>Presses the buttons for you when a prompt appears in a duty or quest battle while Questionable runs. Off: you press them yourself.</Key>
+    <Value lang="en">Presses the buttons for you when a prompt appears in a duty or quest battle while Questionable runs. Off: you press them yourself.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Keep your chocobo companion summoned</Key>
     <Value lang="en">Keep your chocobo companion summoned</Value>
     <Value lang="ja-jp">チョコボバディを維持</Value>
@@ -7049,24 +6997,6 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
-    <Key>Active time maneuvers</Key>
-    <Value lang="en">Active time maneuvers</Value>
-    <Value lang="ja-jp">アクティブタイムマニューバ</Value>
-    <Value lang="zh-cn">紧急应对</Value>
-    <Value lang="zh-tw">緊急應對</Value>
-    <Value lang="ko">액티브 타임 이벤트</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
-    <Key>Automatically completes active time maneuvers in quest battles, trials and raids</Key>
-    <Value lang="en">Automatically completes active time maneuvers in quest battles, trials and raids</Value>
-    <Value lang="ja-jp">クエストバトル、討伐・討滅戦、レイドのアクティブタイムマニューバを自動完了</Value>
-    <Value lang="zh-cn">自动完成任务战斗、讨伐歼灭战和大型任务中的紧急应对</Value>
-    <Value lang="zh-tw">自動完成任務戰鬥、討伐殲滅戰和大型任務中的緊急應對</Value>
-    <Value lang="ko">퀘스트 전투, 토벌전, 레이드의 액티브 타임 이벤트를 자동으로 처리합니다</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
     <Key>Buying quest items (allow Questionable in its settings)</Key>
     <Value lang="en">Buying quest items (allow Questionable in its settings)</Value>
     <Value lang="ja-jp">クエストアイテムの購入（設定でQuestionableを許可）</Value>
@@ -7244,15 +7174,6 @@
     <Value lang="zh-cn">必需</Value>
     <Value lang="zh-tw">必要</Value>
     <Value lang="ko">필수</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
-    <Key>Stormblood sniping tasks</Key>
-    <Value lang="en">Stormblood sniping tasks</Value>
-    <Value lang="ja-jp">紅蓮の狙撃タスク</Value>
-    <Value lang="zh-cn">红莲狙击任务</Value>
-    <Value lang="zh-tw">紅蓮狙擊任務</Value>
-    <Value lang="ko">홍련 저격 임무</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
@@ -11549,12 +11470,8 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
-    <Key>A snipe point; Automaton's auto-snipe does it, otherwise the player.</Key>
-    <Value lang="en">A snipe point; Automaton's auto-snipe does it, otherwise the player.</Value>
-    <Value lang="ja-jp">スナイプポイント。Automatonの自動スナイプが行い、なければプレイヤーが行います。</Value>
-    <Value lang="zh-cn">狙击点；由 Automaton 的自动狙击完成，否则由玩家完成。</Value>
-    <Value lang="zh-tw">狙擊點；由 Automaton 的自動狙擊完成，否則由玩家完成。</Value>
-    <Value lang="ko">저격 지점. Automaton의 자동 저격이 하고, 없으면 플레이어가 합니다.</Value>
+    <Key>A snipe point; Questionable completes it.</Key>
+    <Value lang="en">A snipe point; Questionable completes it.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->

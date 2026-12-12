@@ -1,5 +1,4 @@
 using System.Collections.Immutable;
-using Dalamud.Plugin.Ipc.Exceptions;
 namespace Questionable.External;
 
 [RegisterSingleton]
@@ -39,7 +38,6 @@ internal sealed class PandorasBoxIpc : Ipc, IDisposable
     private readonly EzIPCDisposalToken[] _disposalTokens;
     private readonly TerritoryData _territoryData;
     private readonly FeatureSuppression _suppression;
-    private bool _loggedIpcError;
 
     public PandorasBoxIpc(IFramework framework,
         QuestController questController,
@@ -54,53 +52,7 @@ internal sealed class PandorasBoxIpc : Ipc, IDisposable
         _logger = logger;
         _suppression = new FeatureSuppression(ConflictingFeatures, logger);
         _disposalTokens = EzIPC.Init(this, InternalName, SafeWrapper.None);
-        logger.LogInformation("Pandora's Box auto active time maneuver enabled: {IsAtmEnabled}",
-            IsAutoActiveTimeManeuverEnabled);
-
         _framework.Update += OnUpdate;
-    }
-
-    public bool IsAutoActiveTimeManeuverEnabled
-    {
-        get
-        {
-            try
-            {
-                return _getFeatureEnabled("Auto Active Time Maneuver") == true;
-            }
-            catch (IpcNotReadyError)
-            {
-                return false;
-            }
-            catch (Exception e) when (IpcInvoke.IsSafeFailure(e))
-            {
-                if (!_loggedIpcError)
-                {
-                    _loggedIpcError = true;
-                    _logger.LogWarning(e, "Could not query pandora's box for feature status, probably not installed");
-                }
-
-                return false;
-            }
-        }
-    }
-
-    public bool SetAutoActiveTimeManeuverEnabled(bool enabled)
-    {
-        try
-        {
-            _setFeatureEnabled("Auto Active Time Maneuver", enabled);
-            return IsAutoActiveTimeManeuverEnabled == enabled;
-        }
-        catch (IpcNotReadyError)
-        {
-            return false;
-        }
-        catch (Exception e) when (IpcInvoke.IsSafeFailure(e))
-        {
-            _logger.LogWarning(e, "Could not set Pandora's Box auto active time maneuver to {Enabled}", enabled);
-            return false;
-        }
     }
 
     public void Dispose()

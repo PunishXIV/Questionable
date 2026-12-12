@@ -13,10 +13,7 @@ internal sealed class PluginConfigComponent
     CombatController combatController,
     ICommandManager commandManager,
     IChatGui chatGui,
-    IFramework framework,
-    ILogger<PluginConfigComponent> logger,
-    AutomatonIpc automatonIpc,
-    PandorasBoxIpc pandorasBoxIpc) : ConfigComponent(pluginInterface, configuration)
+    ILogger<PluginConfigComponent> logger) : ConfigComponent(pluginInterface, configuration)
 {
     private const string NightmareXivRepositoryUrl =
         "https://github.com/NightmareXIV/MyDalamudPlugins/raw/main/pluginmaster.json";
@@ -38,10 +35,8 @@ internal sealed class PluginConfigComponent
     private readonly CombatController _combatController = combatController;
     private readonly ICommandManager _commandManager = commandManager;
     private readonly IChatGui _chatGui = chatGui;
-    private readonly IFramework _framework = framework;
     private readonly ILogger<PluginConfigComponent> _logger = logger;
     private readonly ConcurrentDictionary<string, byte> _installingPlugins = new();
-    private readonly ConcurrentDictionary<string, byte> _enablingOptions = new();
 
     private static readonly ReadOnlyDictionary<ECombatModule, PluginInfo> CombatPlugins =
         new Dictionary<ECombatModule, PluginInfo>
@@ -158,37 +153,12 @@ internal sealed class PluginConfigComponent
             new("https://github.com/Nexaii/Mogmail"),
             new("https://puni.sh/api/repository/nexai"),
             "/mogmail"),
-        new("CBT (formerly known as Automaton)",
-            "Automaton",
-            _L("Stormblood sniping tasks"),
-            new("https://github.com/Jaksuhn/ffxiv-bundleoftweaks"),
-            new("https://puni.sh/api/repository/croizat"),
-            "/cbt",
-            [
-                new(_L("'Sniper no sniping' enabled"),
-                    _L("Automatically completes sniping tasks introduced in Stormblood"),
-                    () => automatonIpc.IsAutoSnipeEnabled,
-                    () => automatonIpc.SetAutoSnipeEnabled(true))
-            ]),
         new("NotificationMaster",
             "NotificationMaster",
             _L("Notifications outside the game"),
             new("https://github.com/NightmareXIV/NotificationMaster"),
             null,
             "/pnotify"),
-        new("Pandora's Box",
-            "PandorasBox",
-            _L("Active time maneuvers"),
-            new("https://github.com/PunishXIV/PandorasBox"),
-            new(PunishRepositoryUrl),
-            "/pandora",
-            [
-                new(_L("'Auto Active Time Maneuver' enabled"),
-                    _L("Automatically completes active time maneuvers in quest battles, trials and raids"),
-                    () => pandorasBoxIpc.IsAutoActiveTimeManeuverEnabled,
-                    () => pandorasBoxIpc.SetAutoActiveTimeManeuverEnabled(enabled: true))
-            ],
-            MirrorUrls: PunishMirrors),
         new("Stylist",
             "Stylist",
             _L("Equipping gear upgrades"),
@@ -305,8 +275,6 @@ internal sealed class PluginConfigComponent
                 plugin.ConfigCommand
             );
 
-        bool allDetailsOk = plugin.DetailsToCheck?.All(x => x.Predicate()) ?? true;
-
         ImGui.TableNextRow();
         ImGui.TableNextColumn();
         DrawStatus(isLoaded);
@@ -328,26 +296,7 @@ internal sealed class PluginConfigComponent
             DrawNote(plugin.Details);
 
         ImGui.TableNextColumn();
-        DrawActions(plugin, installedPlugin, isLoaded, allDetailsOk);
-
-        if (plugin.DetailsToCheck == null)
-            return;
-
-        foreach (PluginDetailInfo detail in plugin.DetailsToCheck)
-        {
-            ImGui.TableNextRow();
-            ImGui.TableNextColumn();
-            ImGui.TableNextColumn();
-            using (ImRaii.PushIndent())
-            {
-                DrawStatus(isLoaded && detail.Predicate());
-                ImGui.SameLine();
-                ImGui.TextUnformatted(detail.DisplayName);
-                DrawNote(detail.Details);
-            }
-
-            ImGui.TableNextColumn();
-        }
+        DrawActions(plugin, installedPlugin, isLoaded);
     }
 
     private static void DrawNote(string text)
@@ -369,32 +318,14 @@ internal sealed class PluginConfigComponent
         }
     }
 
-    private void DrawActions(PluginInfo plugin, IExposedPlugin? installedPlugin, bool isLoaded, bool allDetailsOk)
+    private void DrawActions(PluginInfo plugin, IExposedPlugin? installedPlugin, bool isLoaded)
     {
         if (isLoaded)
         {
-            bool sameLine = false;
-            if (!allDetailsOk && CanEnableOptions(plugin))
-            {
-                bool enabling = _enablingOptions.ContainsKey(plugin.InternalName);
-                using (ImRaii.Disabled(enabling))
-                {
-                    if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.ToggleOn,
-                            enabling ? _L("Enabling...") : _L("Enable recommended options")))
-                        StartEnableOptions(plugin);
-                }
-
-                if (ImGui.IsItemHovered())
-                    QstWidgets.Tooltip(_LF("Enable the recommended options for {0}.", plugin.DisplayName));
-                sameLine = true;
-            }
-
             bool hasCommand = plugin.ConfigCommand is { } command && command.StartsWith('/');
             if (hasCommand || installedPlugin!.HasConfigUi || installedPlugin.HasMainUi)
             {
-                if (sameLine)
-                    ImGui.SameLine();
-                if (ImGuiComponentsLocal.IconButton(FontAwesomeIcon.Cog, allDetailsOk ? null : QstTheme.Accent))
+                if (ImGuiComponentsLocal.IconButton(FontAwesomeIcon.Cog))
                 {
                     if (hasCommand)
                         _commandManager.ProcessCommand(plugin.ConfigCommand!);
@@ -554,7 +485,6 @@ internal sealed class PluginConfigComponent
             {
                 _chatGui.Print(_LF("Installed {0}.", plugin.DisplayName), CommandHandler.MessageTag,
                     CommandHandler.TagColor);
-                await EnableOptionsAsync(plugin).ConfigureAwait(false);
             }
             else if (IsPluginPresent(plugin.InternalName))
             {
@@ -582,7 +512,6 @@ internal sealed class PluginConfigComponent
             {
                 _chatGui.Print(_LF("Removed leftover {0} files and installed the plugin.", plugin.DisplayName),
                     CommandHandler.MessageTag, CommandHandler.TagColor);
-                await EnableOptionsAsync(plugin).ConfigureAwait(false);
                 return;
             }
 
@@ -814,7 +743,6 @@ internal sealed class PluginConfigComponent
         Uri WebsiteUri,
         Uri? DalamudRepositoryUri,
         string? ConfigCommand = null,
-        List<PluginDetailInfo>? DetailsToCheck = null,
         string[]? MirrorUrls = null)
     {
         public IReadOnlyList<string> RepositoryUrls
@@ -831,71 +759,4 @@ internal sealed class PluginConfigComponent
             }
         }
     }
-
-    private static bool CanEnableOptions(PluginInfo plugin)
-        => plugin.DetailsToCheck?.Any(detail => detail.Enable != null) == true;
-
-    private void StartEnableOptions(PluginInfo plugin)
-    {
-        if (!CanEnableOptions(plugin) || _enablingOptions.ContainsKey(plugin.InternalName))
-            return;
-
-        _ = EnableOptionsAsync(plugin);
-    }
-
-    private async Task EnableOptionsAsync(PluginInfo plugin)
-    {
-        if (!_enablingOptions.TryAdd(plugin.InternalName, 0))
-            return;
-
-        try
-        {
-            if (plugin.DetailsToCheck is not { Count: > 0 } details
-                || details.All(detail => detail.Enable == null))
-                return;
-
-            const int maxAttempts = 20;
-            for (int attempt = 0; attempt < maxAttempts; attempt++)
-            {
-                bool allEnabled = await _framework.RunOnTick(() =>
-                {
-                    bool ok = true;
-                    foreach (PluginDetailInfo detail in details)
-                    {
-                        if (detail.Predicate())
-                            continue;
-
-                        ok &= detail.Enable?.Invoke() == true;
-                    }
-
-                    return ok;
-                }).ConfigureAwait(false);
-
-                if (allEnabled)
-                {
-                    _chatGui.Print(_LF("Enabled recommended options on {0}.", plugin.DisplayName),
-                        CommandHandler.MessageTag, CommandHandler.TagColor);
-                    return;
-                }
-
-                await Task.Delay(250).ConfigureAwait(false);
-            }
-
-            _logger.LogWarning("Could not enable recommended options for {Plugin}", plugin.InternalName);
-            _chatGui.PrintError(
-                _LF("Could not enable recommended options on {0}. Open the plugin's settings to enable them.",
-                    plugin.DisplayName),
-                CommandHandler.MessageTag, CommandHandler.TagColor);
-        }
-        finally
-        {
-            _enablingOptions.TryRemove(plugin.InternalName, out _);
-        }
-    }
-
-    private sealed record PluginDetailInfo(
-        string DisplayName,
-        string Details,
-        Func<bool> Predicate,
-        Func<bool>? Enable = null);
 }

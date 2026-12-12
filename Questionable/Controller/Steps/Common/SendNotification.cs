@@ -5,7 +5,7 @@ internal static class SendNotification
 {
     internal sealed class Factory
     (
-        AutomatonIpc automatonIpc,
+        AutoSnipe autoSnipe,
         AutoDutyProvider autoDuty,
         BossModIpc bossModIpc,
         TerritoryData territoryData) : SimpleTaskFactory
@@ -14,7 +14,7 @@ internal static class SendNotification
         {
             return step.InteractionType switch
             {
-                EInteractionType.Snipe when !automatonIpc.IsAutoSnipeEnabled =>
+                EInteractionType.Snipe when !autoSnipe.IsReady =>
                     new(step.InteractionType, step.Comment),
                 EInteractionType.Duty when !autoDuty.CanRunDuty(step.DutyOptions) =>
                     new(step.InteractionType, step.DutyOptions?.ContentFinderConditionId is { } cfcId

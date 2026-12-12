@@ -117,12 +117,6 @@ RotationSolverReborn is a community-made fork of the original RotationSolver plu
 
 The following plugins are recommended, but not required.
 
-- ### [CBT (formerly known as Automaton)](https://github.com/Jaksuhn/Automaton)
-CBT is a tweak collection plugin that largely focuses on automating small and frequent tasks. Questionable uses it for the "Sniper No Sniping" tweak, which automatically completes sniping tasks introduced in Stormblood.
-
-- ### [Pandora's Box](https://github.com/PunishXIV/PandorasBox)
-Pandora's Box is a tweak collection plugin. Questionable uses it for the "Auto Active Time Maneuver" tweak, which automatically completes active time maneuvers in duties.
-
 - ### [Artisan](https://github.com/PunishXIV/Artisan)
 Artisan is a plugin for automating crafting. Questionable uses it for quests that involve crafting.
 

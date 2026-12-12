@@ -1,7 +1,2 @@
-- Bug fix: When your level is too low for the quest you start, Questionable now says so and stops, instead of waiting forever at an NPC that doesn't offer it yet (such as "Where the Heart Is (The Lavender Beds)", which needs level 10). -Kage
-- Quests your level is too low for now show as locked instead of available, in Priority Quests, the journal and the quest tooltips. -Kage
-- Bug fix: Priority Quests: long quest names and the repeat count no longer end up under the buttons; the window gets wider to fit them. -Kage
-- Bug fix: Sending retainers at your house, free company house or apartment: Questionable now sees the summoning bell inside, so a character that is already there is no longer teleported out to the gate and back in. -Kage
-- Character list: the result next to each character (stop condition, nothing left, duty or error) now stays, even after restarting the game, until that character accepts or completes a quest. -Kage
-- Bug fix: Troubleshooting zips upload again and give you a code, and the community quest status loads again. Both stopped working in 16.0.0.31. -Kage
-- Allied societies: when a society's reputation is full, the normal Start button now also does the rank-up quest before handing in the other dailies, so they count towards the next rank. Until now only "Do dailies" did this. -Kage
+- Sniping in quests now works without CBT: Questionable skips it by itself while it's running, so you no longer need to install CBT and turn on "Sniper no sniping" for it. Society dailies with sniping are included too. To do it yourself, turn off "Skip sniping" in the settings. Thanks to croizat for the idea and the original. -Kage
+- Active time maneuvers (the button prompts in quest battles, trials and other duties) are now done by Questionable itself while it's running, so you no longer need Pandora's Box for them. To press the buttons yourself, turn off "Do active time maneuvers" in the settings. -Kage

@@ -407,6 +407,16 @@ internal sealed class GeneralConfigComponent : ConfigComponent
 
             ImGuiComponents.HelpMarker(
                 _L("Summons your chocobo companion in the field with Gysahl Greens when it isn't summoned or has under 5 minutes left (needs 'My Feisty Little Chocobo'). Knightshopper buys 99 more when you run out. Pandora's Box auto-summon pauses while Questionable runs."));
+
+            DrawCheckbox(_L("Skip sniping"),
+                () => Configuration.General.SkipSniping,
+                value => Configuration.General.SkipSniping = value,
+                _L("Skips the sniping minigame in quests while Questionable runs. Off: Questionable waits there so you can do it yourself, and dailies with sniping are skipped."));
+
+            DrawCheckbox(_L("Do active time maneuvers"),
+                () => Configuration.General.ClearTimeManeuvers,
+                value => Configuration.General.ClearTimeManeuvers = value,
+                _L("Presses the buttons for you when a prompt appears in a duty or quest battle while Questionable runs. Off: you press them yourself."));
         }
     }
 

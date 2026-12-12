@@ -69,7 +69,7 @@ internal static class Interact
     internal static bool ShouldUnmount(bool mounted, bool isGatheringPoint, int tries) =>
         mounted && !isGatheringPoint && tries < MaxUnmountTries;
 
-    internal sealed class Factory(AutomatonIpc automatonIpc, BossModIpc bossModIpc, Configuration configuration, RedoUtil redoUtil,
+    internal sealed class Factory(AutoSnipe autoSnipe, BossModIpc bossModIpc, Configuration configuration, RedoUtil redoUtil,
         ShopData shopData,
         TomestoneShopData tomestoneShopData) : ITaskFactory
     {
@@ -116,7 +116,7 @@ internal static class Interact
             }
             else if (step.InteractionType == EInteractionType.Snipe)
             {
-                if (!automatonIpc.IsAutoSnipeEnabled)
+                if (!autoSnipe.IsReady)
                     yield break;
             }
             else if (step.InteractionType == EInteractionType.UnlockTaxiStand)

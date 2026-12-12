@@ -723,7 +723,7 @@ internal sealed class StepFormComponent(
         EInteractionType.Dive => _L("Dives underwater."),
         EInteractionType.Craft => _L("Crafts the item with Artisan."),
         EInteractionType.Gather => _L("Gathers the items with Gather & Chill."),
-        EInteractionType.Snipe => _L("A snipe point; Automaton's auto-snipe does it, otherwise the player."),
+        EInteractionType.Snipe => _L("A snipe point; Questionable completes it."),
         EInteractionType.CreateGearset => _L("Creates a gear set for the current job."),
         EInteractionType.UpdateGearset => _L("Updates the current job's gear set."),
         EInteractionType.SwitchClass => _L("Switches class or job."),
