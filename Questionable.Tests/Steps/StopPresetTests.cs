@@ -4,6 +4,8 @@ using Dalamud.Plugin.Services;
 using Microsoft.Extensions.Logging.Abstractions;
 using NSubstitute;
 using Questionable.Controller;
+using Questionable.Data;
+using Questionable.Functions;
 using Questionable.Model.Questing;
 using Questionable.Tests.TestData;
 using Xunit;
@@ -81,6 +83,8 @@ public sealed class StopPresetTests
         IQuestSelectionState state = Substitute.For<IQuestSelectionState>();
         state.IsComplete(Arg.Any<ElementId>()).Returns(true);
         TestQuestController.Set(_controller, "_selectionState", state);
+        TestQuestController.Set(_controller, "_questFunctions", new QuestFunctions(new FakeQuestCatalog(), new FakeQuestGameState(),
+            new AlliedSocietyData(), _configuration, _chat));
         typeof(QuestController).GetProperty(nameof(QuestController.StartedQuest))!
             .SetValue(_controller, new QuestController.QuestProgress(_quests[new QuestId(Stop)], 0));
 

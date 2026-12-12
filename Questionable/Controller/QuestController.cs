@@ -396,7 +396,12 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
     public QuestProgress? StartedQuest
     {
         get => _tracker.StartedQuest;
-        private set => _tracker.StartedQuest = value;
+        private set
+        {
+            _tracker.StartedQuest = value;
+            if (value != null)
+                _questFunctions.RunningQuest = value.Quest.Id;
+        }
     }
 
     public QuestProgress? SimulatedQuest

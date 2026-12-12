@@ -1,1 +1,1 @@
-- "You Have Selected Regicide" starts the escort again if it was lost or you logged out in between, instead of waiting at the first fight. -Kage
+- "Sylphish Concerns" no longer tries to climb back onto a ledge it's already done with when you start it again halfway. -Kage

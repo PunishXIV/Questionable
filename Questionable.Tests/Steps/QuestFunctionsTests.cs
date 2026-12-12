@@ -513,10 +513,12 @@ public sealed class QuestFunctionsTests
         _state.Sequences[1223] = 1;
         _state.TerritoryType = 147;
         Assert.Equal(new QuestId(1223), _functions.GetCurrentQuestInternal(allowNewMsq: true).CurrentQuest);
+        _functions.RunningQuest = new QuestId(1223);
 
-        _state.IsCarrying = carrying;
         _state.Sequences[1223] = sequence;
         _state.TerritoryType = 146;
+        Assert.Equal(new QuestId(1222), _functions.GetCurrentQuestInternal(allowNewMsq: true).CurrentQuest);
+        _state.IsCarrying = carrying;
         Assert.Equal(new QuestId((ushort)(carrying ? 1223 : 1222)), _functions.GetCurrentQuestInternal(allowNewMsq: true).CurrentQuest);
     }
 

@@ -116,7 +116,8 @@ internal sealed class QuestFunctions
         return internalQuest;
     }
 
-    private ElementId? _lastDaily;
+    // Set on start, not on pick: the carrying status comes a moment after the next pick (1344).
+    internal ElementId? RunningQuest { get; set; }
 
     private ushort ChocoboQuest() => (GrandCompany)state.GrandCompany switch
     {
@@ -190,7 +191,7 @@ internal sealed class QuestFunctions
                 if (sameSocietyQuests.Count > 0)
                 {
                     List<(ElementId Quest, byte Sequence)> dailies = [(firstTrackedQuest, firstTrackedSequence), .. sameSocietyQuests];
-                    int carried = state.IsCarrying ? dailies.FindIndex(x => x.Quest == _lastDaily) : -1;
+                    int carried = state.IsCarrying ? dailies.FindIndex(x => x.Quest == RunningQuest) : -1;
                     if (carried >= 0)
                         return new(dailies[carried].Quest, dailies[carried].Sequence, msqQuest.State);
 
@@ -204,7 +205,6 @@ internal sealed class QuestFunctions
                         if (unfinished.Count > 0)
                         {
                             (ElementId questId, byte sequence) = PreferThisZone(unfinished);
-                            _lastDaily = questId;
                             return new(questId, sequence, msqQuest.State);
                         }
                     }
@@ -228,7 +228,6 @@ internal sealed class QuestFunctions
                         }
 
                         (ElementId questId, byte sequence) = PreferThisZone([.. sameSocietyQuests.Where(x => x.Sequence < 255)]);
-                        _lastDaily = questId;
                         return new(questId, sequence, msqQuest.State);
                     }
                 }

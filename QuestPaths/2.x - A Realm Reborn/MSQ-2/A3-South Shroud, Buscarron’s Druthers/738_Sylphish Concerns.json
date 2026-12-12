@@ -84,7 +84,12 @@
           "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
           "SkipConditions": {
             "StepIf": {
-              "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,16],
+              "NotNearPosition": {
+                "Position": [-84.96217, 6.1436205, -23.793756],
+                "TerritoryId": 153,
+                "MaximumDistance": 4
+              }
             }
           }
         },
