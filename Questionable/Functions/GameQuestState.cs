@@ -241,7 +241,21 @@ internal sealed unsafe class GameQuestState(
         return null;
     }
 
-    public byte ChocoboRacingRank => RaceChocoboManager.Instance()->Rank;
+    public byte ChocoboRacingRank
+    {
+        get
+        {
+            // The game only loads the rank for the Gold Saucer window and racing NPCs; until then it reads 0 (576).
+            RaceChocoboManager* manager = RaceChocoboManager.Instance();
+            if (HasPlayer && manager->State == RaceChocoboManager.RaceChocoboState.Invalid)
+                manager->RequestParameters();
+
+            return manager->Rank;
+        }
+    }
+
+    // Retiring takes rank 40 and leaves no chocobo to read it from; 9579-9596 are the retired registration forms.
+    public bool HasRetiredChocobo => Enumerable.Range(9579, 18).Any(x => Inventory.Count((uint)x) > 0);
 
     public byte? DomanEnclaveMilestone
     {

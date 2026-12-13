@@ -5,3 +5,7 @@
 - Bug fix: some quest items were used a second time after they had already worked, which stopped Questionable (such as the syrup in "Gift for a Fan"). -Kage
 - Bug fix: quest steps that need one exact skill (such as Bootshine on a training stone) now also work when Wrath Combo would turn that skill into the next one of your combo. -Kage
 - When a craft needs a piece of gear that's in your Armoury Chest, Questionable now tells you to move it to your inventory instead of stopping with an unclear Artisan error. -Kage
+- Bug fix: some quest battles never ended after the last enemy died (such as "Shades of Shatotto"), because their opening scene was skipped too early. Questionable now lets the scene start first, so battle scenes are skipped about 3 seconds later. -Kage
+- When Gather & Chill stops because your inventory is nearly full, Questionable now tells you to make room instead of saying there's nothing left to gather. -Kage
+- Some quests want you to weaken an enemy and then use an item on it (such as "Shocking Discoveries"). If your attacks keep killing it first, Questionable now stops after three tries and asks you to do that part yourself. -Kage
+- Bug fix: "Like Sire Like Fledgling" showed as locked even though you could take it, until you had opened the Gold Saucer window or after you had retired your race chocobo. -Kage

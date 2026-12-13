@@ -12006,6 +12006,11 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/CombatModules/ItemUseModule.cs -->
+    <Key>Your attacks kill the enemy before Questionable can use the quest item on it. Weaken it and use the item yourself (a low-level job helps), then restart Questionable.</Key>
+    <Value lang="en">Your attacks kill the enemy before Questionable can use the quest item on it. Weaken it and use the item yourself (a low-level job helps), then restart Questionable.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/CombatModules/ItemUseModule.cs -->
     <Key>Waiting for rotation to stop before using a combat item.</Key>
     <Value lang="en">Waiting for rotation to stop before using a combat item.</Value>
     <Value lang="ja-jp">戦闘アイテムを使う前にローテーションの停止を待っています。</Value>
@@ -13951,6 +13956,11 @@
     <Value lang="zh-cn">Gather &amp; Chill 正忙或不可用；采集任务物品前请先完成它当前的工作</Value>
     <Value lang="zh-tw">Gather &amp; Chill 正忙或無法使用；採集任務物品前請先完成它目前的工作</Value>
     <Value lang="ko">Gather &amp; Chill이 다른 작업 중이거나 사용할 수 없습니다. 퀘스트 아이템을 채집하기 전에 현재 작업을 끝내세요</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/External/GatherChillIpc.cs -->
+    <Key>Gather &amp; Chill stops gathering when your inventory has only one free slot. Make room, then restart Questionable.</Key>
+    <Value lang="en">Gather &amp; Chill stops gathering when your inventory has only one free slot. Make room, then restart Questionable.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/External/GatherChillIpc.cs -->

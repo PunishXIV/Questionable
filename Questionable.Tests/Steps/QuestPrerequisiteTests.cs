@@ -45,6 +45,14 @@ public sealed class QuestPrerequisiteTests
     }
 
     [Fact]
+    public void RetiredChocobo_CountsAsRanked()
+    {
+        _state.HasRetiredChocobo = true;
+
+        Assert.Null(new ChocoboRankPrerequisite(40).GetUnmetReason(_state));
+    }
+
+    [Fact]
     public void UnlockLink_MustBeUnlocked()
     {
         var prerequisite = new UnlockLinkPrerequisite(113);
@@ -107,6 +115,7 @@ public sealed class QuestPrerequisiteTests
         public HashSet<ushort> UnlockLinks { get; } = [];
         public Dictionary<byte, byte> DeliveryRanks { get; } = [];
         public byte ChocoboRacingRank { get; set; }
+        public bool HasRetiredChocobo { get; set; }
         public byte? DomanEnclaveMilestone { get; set; }
 
         public byte GetDeliveryRank(byte npcRowId) => DeliveryRanks.GetValueOrDefault(npcRowId);

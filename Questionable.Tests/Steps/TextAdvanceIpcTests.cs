@@ -31,4 +31,12 @@ public sealed class TextAdvanceIpcTests
 
     [Fact]
     public void AutoComplete_WithoutQuest() => Assert.True(TextAdvanceIpc.CompletesQuestHere(null, false));
+
+    [Theory]
+    [InlineData(null, false, true)]
+    [InlineData(1.5, false, true)]
+    [InlineData(3.0, false, false)]
+    [InlineData(5.0, true, true)]
+    public void BattleScene_SkipWaitsForFade(double? playing, bool fading, bool expected) =>
+        Assert.Equal(expected, TextAdvanceIpc.HoldsSkip(playing is { } seconds ? TimeSpan.FromSeconds(seconds) : null, fading));
 }

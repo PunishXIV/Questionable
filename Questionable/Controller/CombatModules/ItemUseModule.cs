@@ -6,11 +6,16 @@ namespace Questionable.Controller.CombatModules;
 [RegisterSingleton<ICombatModule, ItemUseModule>(Duplicate = DuplicateStrategy.Append)]
 internal sealed class ItemUseModule(IServiceProvider serviceProvider, ICondition condition, MovementController movementController, ILogger<ItemUseModule> logger) : ICombatModule
 {
+    private const int MaxEarlyKills = 3;
+
     private CombatController.CombatData? _combatData;
     private DateTime _continueAt;
 
     private ICombatModule? _delegate;
     private bool _rotationRunning;
+    private ulong? _weakeningId;
+    private int _earlyKills;
+    private (ElementId?, int) _earlyKillsStep;
 
     public string Name => _delegate?.Name ?? "Item use";
 
@@ -34,6 +39,12 @@ internal sealed class ItemUseModule(IServiceProvider serviceProvider, ICondition
             throw new TaskException(_LE("Unable to start rotation for combat item use."));
         _rotationRunning = true;
         _continueAt = DateTime.Now;
+        _weakeningId = null;
+        if (_earlyKillsStep != (combatData.ElementId, combatData.Sequence))
+        {
+            _earlyKillsStep = (combatData.ElementId, combatData.Sequence);
+            _earlyKills = 0;
+        }
         return true;
     }
 
@@ -50,8 +61,41 @@ internal sealed class ItemUseModule(IServiceProvider serviceProvider, ICondition
 
     public void VerifyActive()
     {
-        if (_combatData != null)
-            _delegate!.VerifyActive();
+        if (_combatData == null)
+            return;
+
+        _delegate!.VerifyActive();
+        if (_combatData.CombatItemUse?.Condition == ECombatItemUseCondition.HealthPercent)
+            CheckEarlyKill(_combatData);
+    }
+
+    private static bool IsQuestEnemy(CombatController.CombatData data, IGameObject enemy) =>
+        data.KillEnemyDataIds.Contains(GameFunctions.GetBaseId(enemy)) ||
+        data.ComplexCombatDatas.Any(x => x.DataId == GameFunctions.GetBaseId(enemy) &&
+                                         (x.NameId == null || (enemy is ICharacter character && x.NameId == character.NameId)));
+
+    private void CheckEarlyKill(CombatController.CombatData data)
+    {
+        if (_weakeningId is { } id && Svc.Objects.Any(x => x.GameObjectId == id && x.IsDead))
+        {
+            _weakeningId = null;
+            CountEarlyKill();
+        }
+
+        // Not while the item is being used: a captured enemy would count as killed.
+        if (_rotationRunning && Svc.Targets.Target is { IsDead: false } target && IsQuestEnemy(data, target))
+            _weakeningId = target.GameObjectId;
+    }
+
+    internal void CountEarlyKill()
+    {
+        ++_earlyKills;
+        logger.LogInformation("Enemy died before the item was used ({Kills}/{Max})", _earlyKills, MaxEarlyKills);
+        if (_earlyKills < MaxEarlyKills)
+            return;
+
+        _earlyKills = 0;
+        throw new NeedsPlayerException(_LE("Your attacks kill the enemy before Questionable can use the quest item on it. Weaken it and use the item yourself (a low-level job helps), then restart Questionable."));
     }
 
     internal void StartRotation()
@@ -94,9 +138,7 @@ internal sealed class ItemUseModule(IServiceProvider serviceProvider, ICondition
             return;
         }
 
-        if (_combatData.KillEnemyDataIds.Contains(GameFunctions.GetBaseId(nextTarget)) ||
-            _combatData.ComplexCombatDatas.Any(x => x.DataId == GameFunctions.GetBaseId(nextTarget) &&
-                                                    (x.NameId == null || (nextTarget is ICharacter character && x.NameId == character.NameId))))
+        if (IsQuestEnemy(_combatData, nextTarget))
         {
             if (nextTarget.Position.DistanceToXZ(Svc.Objects[0]!.Position) > 3f)
             {
@@ -128,6 +170,8 @@ internal sealed class ItemUseModule(IServiceProvider serviceProvider, ICondition
                         AgentInventoryContext.Instance()->UseItem(_combatData.CombatItemUse.ItemId);
                     }
 
+                    _weakeningId = null;
+                    _earlyKills = 0;
                     _continueAt = DateTime.Now.AddSeconds(2);
                 }
                 else

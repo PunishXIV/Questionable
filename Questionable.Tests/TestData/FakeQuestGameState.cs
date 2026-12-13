@@ -90,6 +90,7 @@ internal sealed class FakeQuestGameState : IQuestGameState
     public ushort? NewGamePlusQuestId { get; set; }
 
     public byte ChocoboRacingRank { get; set; }
+    public bool HasRetiredChocobo { get; set; }
     public byte? DomanEnclaveMilestone { get; set; }
     public bool IsAchievementComplete(int[] achievementIds) => false;
     public bool IsMountUnlocked(ushort mountId) => false;

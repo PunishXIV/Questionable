@@ -73,4 +73,17 @@ public sealed class ItemUseModuleTests
         Assert.Throws<TaskException>(() => _module.VerifyActive());
         _rotation.Received(2).VerifyActive();
     }
+
+    [Fact]
+    public void ThirdEarlyKill_AsksPlayer()
+    {
+        Assert.True(_module.Start(_data));
+        _module.CountEarlyKill();
+        _module.CountEarlyKill();
+        Assert.True(_module.Stop());
+        Assert.True(_module.CanHandleFight(_data));
+        Assert.True(_module.Start(_data));
+        Assert.Throws<NeedsPlayerException>(_module.CountEarlyKill);
+        _module.CountEarlyKill();
+    }
 }

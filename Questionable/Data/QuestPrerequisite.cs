@@ -33,7 +33,7 @@ internal sealed record MountsPrerequisite(params ushort[] MountIds) : QuestPrere
 internal sealed record ChocoboRankPrerequisite(byte Rank) : QuestPrerequisite
 {
     public override string? GetUnmetReason(IPrerequisiteState state) =>
-        state.ChocoboRacingRank >= Rank ? null : _LF("Needs chocobo racing rank {0}", Rank);
+        state.HasRetiredChocobo || state.ChocoboRacingRank >= Rank ? null : _LF("Needs chocobo racing rank {0}", Rank);
 }
 
 internal sealed record UnlockLinkPrerequisite(ushort UnlockLinkId) : QuestPrerequisite
@@ -82,6 +82,7 @@ internal static class PreviousQuestReason
 internal interface IPrerequisiteState
 {
     byte ChocoboRacingRank { get; }
+    bool HasRetiredChocobo { get; }
 
     // Null while the game hasn't loaded the enclave's state.
     byte? DomanEnclaveMilestone { get; }
