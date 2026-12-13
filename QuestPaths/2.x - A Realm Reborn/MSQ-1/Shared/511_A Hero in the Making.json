@@ -20,8 +20,8 @@
       "TerritoryId": 140,
       "Steps": [
         {
-          "DataId": 2001715,
-          "Position": [23.23944, 2.090454, -0.015319824],
+          "DataId": 2001717,
+          "Position": [25.497803, 2.090454, -0.015319824],
           "TerritoryId": 212,
           "InteractionType": "Interact",
           "TargetTerritoryId": 212,

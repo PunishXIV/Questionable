@@ -4,3 +4,5 @@
 - "Poisoned Hearts" no longer stops before the third fight in Southern Thanalan. -Kage
 - "Bringing out the Dead" no longer goes back inside the Vesper Bay gate when you start it again outside. -Kage
 - "Harder than Rock" no longer stands still after the first stone, and skips stones you've already done. -Kage
+- Quests that start in the back room of the Waking Sands (such as "The Gifted" and "Moving On") no longer get stuck walking into the closed door. -Kage
+- "The Things We Do for Cheese" takes the ferry up to Wineport again instead of getting stuck on the Costa del Sol side. -Kage

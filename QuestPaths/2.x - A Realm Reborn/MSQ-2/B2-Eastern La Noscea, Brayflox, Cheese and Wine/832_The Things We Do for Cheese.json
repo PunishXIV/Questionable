@@ -23,6 +23,23 @@
       "TerritoryId": 137,
       "Steps": [
         {
+          "DataId": 1003588,
+          "Position": [344.6859, 31.889465, 89.37195],
+          "InteractionType": "Interact",
+          "TargetTerritoryId": 137,
+          "Comment": "Ferry to Raincatcher Gully; MappingTheRealm finds no route to Wineport from this side",
+          "SkipConditions": {
+            "StepIf": {
+              "NotInTerritory": [137],
+              "NearPosition": {
+                "Position": [-150, 60, 130],
+                "TerritoryId": 137,
+                "MaximumDistance": 300
+              }
+            }
+          }
+        },
+        {
           "InteractionType": "AttuneAetheryte",
           "Aetheryte": "Eastern La Noscea - Wineport"
         },

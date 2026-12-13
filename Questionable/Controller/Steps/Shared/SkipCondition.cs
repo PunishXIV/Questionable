@@ -38,7 +38,8 @@ internal static class SkipCondition
                 step.NextQuestId == null &&
                 step.RequiredCurrentJob.Count == 0 &&
                 step.RequiredQuestAcceptedJob.Count == 0 &&
-                step.InteractionType != EInteractionType.AttuneAetherCurrent &&
+                step.InteractionType is not (EInteractionType.AttuneAetherCurrent or EInteractionType.AttuneAetheryte
+                    or EInteractionType.AttuneAethernetShard) &&
                 !(step.InteractionType == EInteractionType.Interact && aetheryteFunctions.IsCosmicAethernet(step.DataId)) &&
                 fishAhead.Count == 0)
             {
@@ -380,7 +381,7 @@ internal static class SkipCondition
                 return true;
             }
 
-            if (step is { Aetheryte: { } aethernetShard, InteractionType: EInteractionType.AttuneAethernetShard } &&
+            if (step is { AethernetShard: { } aethernetShard, InteractionType: EInteractionType.AttuneAethernetShard } &&
                 aetheryteFunctions.IsAetheryteUnlocked(aethernetShard))
             {
                 logger.LogInformation("Skipping step, as aethernet shard is unlocked");
