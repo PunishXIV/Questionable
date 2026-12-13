@@ -9,3 +9,4 @@
 - When Gather & Chill stops because your inventory is nearly full, Questionable now tells you to make room instead of saying there's nothing left to gather. -Kage
 - Some quests want you to weaken an enemy and then use an item on it (such as "Shocking Discoveries"). If your attacks keep killing it first, Questionable now stops after three tries and asks you to do that part yourself. -Kage
 - Bug fix: "Like Sire Like Fledgling" showed as locked even though you could take it, until you had opened the Gold Saucer window or after you had retired your race chocobo. -Kage
+- Questionable no longer travels to an aetheryte or aethernet shard you already have before carrying on with the quest. -Kage

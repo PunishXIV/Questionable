@@ -1,8 +1,5 @@
-- "Drowning Out the Voices" no longer jumps over the ledge at Camp Revenant's Toll and gets stuck below it. -Kage
 - "A Labyrinthine Descent" now waits for Alisaie at the last spot instead of walking back to her. -Kage
 - "Mogmug's Trial" no longer gets stuck right after you accept it. -Kage
-- "Poisoned Hearts" no longer stops before the third fight in Southern Thanalan. -Kage
 - "Bringing out the Dead" no longer goes back inside the Vesper Bay gate when you start it again outside. -Kage
 - "Harder than Rock" no longer stands still after the first stone, and skips stones you've already done. -Kage
-- Quests that start in the back room of the Waking Sands (such as "The Gifted" and "Moving On") no longer get stuck walking into the closed door. -Kage
-- "The Things We Do for Cheese" takes the ferry up to Wineport again instead of getting stuck on the Costa del Sol side. -Kage
+- Questionable no longer walks in a straight line to places MappingTheRealm can't route to yet, or opens the door of the back room in the Waking Sands itself. MappingTheRealm now handles the whole way, so some quests may stop at such a spot until it supports them. Jumps still work as before. -Kage

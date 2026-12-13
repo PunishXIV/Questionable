@@ -29,6 +29,16 @@ public sealed class SkipConditionTests
     public void IxalCraft_NoOwnedSkip() =>
         Assert.Null(Create(EInteractionType.Craft, EAlliedSociety.Ixal));
 
+    [Theory]
+    [InlineData(EInteractionType.AttuneAetheryte)]
+    [InlineData(EInteractionType.AttuneAethernetShard)]
+    public void PlainAttune_ChecksUnlock(EInteractionType type)
+    {
+        var (quest, sequence, step) = QuestTestData.FactoryContext(new QuestId(832), 2, new QuestStep { InteractionType = type });
+
+        Assert.NotNull(new SkipCondition.Factory(null!).CreateTask(quest, sequence, step));
+    }
+
     [Fact]
     public void Gather_NoOwnedSkip() =>
         Assert.Null(Create(EInteractionType.Gather));

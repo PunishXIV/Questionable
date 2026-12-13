@@ -199,14 +199,6 @@
           }
         },
         {
-          "Position": [-227.34424, -149.06543, -320.75995],
-          "InteractionType": "Jump",
-          "JumpDestination": {
-            "Position": [-229.96237, -168.28922, -329.79776]
-          },
-          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
-        },
-        {
           "Position": [-237.64621, -168.16484, -336.7267],
           "InteractionType": "WalkTo",
           "DelaySecondsAtStart": 2
@@ -237,19 +229,6 @@
           "DataId": 2011115,
           "Position": [-386.25165, -241.32147, -314.99207],
           "InteractionType": "Interact",
-          "SkipConditions": {
-            "StepIf": {
-              "NotTargetable": true
-            }
-          }
-        },
-        {
-          "Position": [-367.89325, -241.31789, -313.52274],
-          "InteractionType": "Jump",
-          "JumpDestination": {
-            "Position": [-374.37668, -244.75201, -313.43954]
-          },
-          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
           "SkipConditions": {
             "StepIf": {
               "NotTargetable": true
