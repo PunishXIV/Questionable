@@ -2,6 +2,8 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Plugin.Services;
+using ECommons.ExcelServices;
+using FFXIVClientStructs.FFXIV.Client.Game;
 using Microsoft.Extensions.Logging.Abstractions;
 using NSubstitute;
 using Questionable.Controller;
@@ -225,6 +227,20 @@ public sealed class ActionStepTests
     public void RefusedHorn_BeastOut(EAction action, byte activeHorn, bool expected) =>
         Assert.Equal(expected, ActionStep.UseOnObjectExecutor.BeastOut(action, () => activeHorn));
 
+    [Theory]
+    [InlineData(0, true)]
+    [InlineData(20, false)]
+    public void OutOfMana_WaitsBriefly(int waited, bool expected) =>
+        Assert.Equal(expected, ActionStep.UseOnObjectExecutor.WaitsForMana(TimeSpan.FromSeconds(waited)));
+
+    [Theory]
+    [InlineData(Job.BLM, 3, 149u)]
+    [InlineData(Job.BLM, -1, 16506u)]
+    [InlineData(Job.BLM, 0, null)]
+    [InlineData(Job.WHM, 3, null)]
+    public void ManaSkill_FollowsElement(Job job, int elementStance, uint? expected) =>
+        Assert.Equal(expected, ActionStep.UseOnObjectExecutor.ManaSkill(job, elementStance));
+
     [Fact]
     public void OtherAction_NeverReadsGauge() =>
         Assert.False(ActionStep.UseOnObjectExecutor.BeastOut(EAction.Esuna, () => throw new InvalidOperationException()));
@@ -255,6 +271,12 @@ public sealed class ActionStepTests
     [InlineData(3617u, 3617u, true, 3617u)]
     public void SwappedSkill_TriesOwnFirst(uint own, uint adjusted, bool ownUsable, uint expected) =>
         Assert.Equal(expected, Questionable.Functions.GameFunctions.PickActionId(own, adjusted, id => id == own && ownUsable));
+
+    [Theory]
+    [InlineData(53u, 54u, ActionManager.UseActionMode.Queue)]
+    [InlineData(53u, 53u, ActionManager.UseActionMode.None)]
+    public void SwappedSkill_SkipsTheSwap(uint actionId, uint adjusted, ActionManager.UseActionMode expected) =>
+        Assert.Equal(expected, Questionable.Functions.GameFunctions.PickMode(actionId, adjusted));
 
     [Theory]
     [InlineData(EAction.HeavyShot, 3)]

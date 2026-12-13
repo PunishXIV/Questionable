@@ -24,7 +24,8 @@ internal sealed class QuestProgressTracker(
         {
             if (SimulatedQuest != null)
                 return (SimulatedQuest, QuestController.ECurrentQuestType.Simulated);
-            if (NextQuest != null && questFunctions.IsReadyToAcceptQuest(NextQuest.Quest.Id))
+            if (NextQuest != null && (questFunctions.IsReadyToAcceptQuest(NextQuest.Quest.Id) ||
+                                      (NextQuest.Redo && questFunctions.CanRedoQuest(NextQuest.Quest.Id))))
                 return (NextQuest, QuestController.ECurrentQuestType.Next);
             if (StartedQuest != null)
                 return (StartedQuest, QuestController.ECurrentQuestType.Normal);
@@ -67,12 +68,12 @@ internal sealed class QuestProgressTracker(
         SimulatedQuest = null;
     }
 
-    public void SetNextQuest(Quest? quest)
+    public void SetNextQuest(Quest? quest, bool redo = false)
     {
         highlightObject.SetHighlight([]);
         logger.LogInformation("NextQuest: {QuestId}", quest?.Id);
         if (quest != null)
-            NextQuest = new(quest);
+            NextQuest = new(quest) { Redo = redo };
         else
             NextQuest = null;
     }

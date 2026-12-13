@@ -173,8 +173,9 @@ internal static class Purchase
 
             // shortcut: an unanswered search isn't cancelled, upgrade if Knightshopper stays busy after the wait.
             uint? vendor = Task.Vendor ?? (_vendor is { IsCompletedSuccessfully: true } ? _vendor.Result : null);
+            uint total = (uint)Task.ItemCount + _knightshopperIpc.CountedElsewhere(Task.ItemId, Inventory.Count(Task.ItemId, equipped: true));
             KnightshopperIpc.EStartResult result =
-                _knightshopperIpc.Buy(Task.Currency, Task.ItemId, (uint)Task.ItemCount, vendor, out _, out string message);
+                _knightshopperIpc.Buy(Task.Currency, Task.ItemId, total, vendor, out _, out string message);
             if (result is KnightshopperIpc.EStartResult.Started or KnightshopperIpc.EStartResult.Uncertain)
                 _operationId = _state.Id;
             if (result == KnightshopperIpc.EStartResult.NotReady)

@@ -1,3 +1,7 @@
-- Sniping in quests now works without CBT: Questionable skips it by itself while it's running, so you no longer need to install CBT and turn on "Sniper no sniping" for it. Society dailies with sniping are included too. To do it yourself, turn off "Skip sniping" in the settings. Thanks to croizat for the idea and the original. -Kage
-- Active time maneuvers (the button prompts in quest battles, trials and other duties) are now done by Questionable itself while it's running, so you no longer need Pandora's Box for them. To press the buttons yourself, turn off "Do active time maneuvers" in the settings. -Kage
-- Bug fix: Allied societies: after picking up something you have to carry, Questionable now delivers it first instead of switching to another daily whose item you can't use while carrying (such as "A Dangerous Delivery" and "Ambushing the Assessors"). -Kage
+- Other plugins such as Reliquary can now have Questionable run a repeatable quest again after you've done it once, for the relic upgrades that repeat per job. -Kage
+- Bug fix: If Knightshopper is set to count your MogVault storage, quest items sitting on a retainer no longer make it buy too few or nothing at all. -Kage
+- When the game briefly refuses to let you talk to or use something ("Cannot execute at this time."), Questionable now keeps trying for about 15 seconds instead of 5 before it stops. -Kage
+- Bug fix: Black Mages who run out of MP before a quest step that needs a spell (such as the golems in "Golems Gone Wild") now get their MP back first instead of stopping with "Unable to use action". -Kage
+- Bug fix: some quest items were used a second time after they had already worked, which stopped Questionable (such as the syrup in "Gift for a Fan"). -Kage
+- Bug fix: quest steps that need one exact skill (such as Bootshine on a training stone) now also work when Wrath Combo would turn that skill into the next one of your combo. -Kage
+- When a craft needs a piece of gear that's in your Armoury Chest, Questionable now tells you to move it to your inventory instead of stopping with an unclear Artisan error. -Kage

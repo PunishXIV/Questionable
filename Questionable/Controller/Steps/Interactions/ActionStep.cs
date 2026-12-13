@@ -64,6 +64,9 @@ internal static class ActionStep
     {
         private const int MaxAttempts = 10;
         private const int BlueMageSlots = 24;
+        private const uint NotEnoughMana = 568;
+        private const uint Transpose = 149;
+        private const uint UmbralSoul = 16506;
 
         private static readonly TimeSpan AcceptedRetryDelay = TimeSpan.FromSeconds(3);
 
@@ -73,6 +76,7 @@ internal static class ActionStep
         private int _attempts;
         private int _landings;
         private bool _accepted;
+        private DateTime? _outOfManaSince;
         private readonly List<(InterruptHandler.ActionRequest Request, long AfterVersion)> _requests = [];
         private bool _confirmed;
 
@@ -83,6 +87,7 @@ internal static class ActionStep
             _attempts = 0;
             _landings = 0;
             _accepted = false;
+            _outOfManaSince = null;
             _continueAt = DateTime.MinValue;
             _retryAt = DateTime.MinValue;
             if (SetBlueMageSpell())
@@ -245,6 +250,25 @@ internal static class ActionStep
         internal static bool BeastOut(EAction action, Func<byte> activeHorn) =>
             action is EAction.FirstBattlehorn or EAction.SecondBattlehorn or EAction.ThirdBattlehorn && activeHorn() != 0;
 
+        // Longer than this and the stuck check restarts the step.
+        internal static bool WaitsForMana(TimeSpan waited) => waited < TimeSpan.FromSeconds(20);
+
+        // A Black Mage gets no MP back in Astral Fire (2589).
+        internal static uint? ManaSkill(Job job, int elementStance) => (job, elementStance) switch
+        {
+            (Job.BLM, > 0) => Transpose,
+            (Job.BLM, < 0) => UmbralSoul,
+            _ => null,
+        };
+
+        private static unsafe void RestoreMana()
+        {
+            ActionManager* actionManager = ActionManager.Instance();
+            if (ManaSkill((Job)PlayerState.Instance()->CurrentClassJobId, JobGaugeManager.Instance()->BlackMage.ElementStance) is { } skill &&
+                actionManager->GetActionStatus(ActionType.Action, skill) == 0)
+                actionManager->UseAction(ActionType.Action, skill);
+        }
+
         internal static bool LandsFirst(bool accepted, bool flying, int landings) => !accepted && flying && landings < 5;
 
         internal static bool LostMount(EAction action, bool mounted, bool accepted) =>
@@ -263,6 +287,17 @@ internal static class ActionStep
             bool accepted = gameObject != null
                 ? gameFunctions.UseAction(gameObject, Task.Action, out request)
                 : gameFunctions.UseAction(Task.Action, out request);
+
+            if (gameObject != null && gameFunctions.RefusalStatus == NotEnoughMana)
+            {
+                _outOfManaSince ??= DateTime.Now;
+                if (WaitsForMana(DateTime.Now - _outOfManaSince.Value))
+                {
+                    RestoreMana();
+                    _retryAt = DateTime.Now.AddSeconds(1);
+                    return;
+                }
+            }
 
             RecordAttempt(accepted, request, afterVersion);
         }

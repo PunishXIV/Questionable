@@ -155,7 +155,7 @@ internal sealed unsafe partial class GameFunctions
         long result = AgentInventoryContext.Instance()->UseItem(itemId);
         logger.LogInformation("UseItem result: {Result}", result);
 
-        return result == 0;
+        return result is 0 or 1;
     }
 
     public bool UseItem(uint dataId, uint itemId)
@@ -193,20 +193,28 @@ internal sealed unsafe partial class GameFunctions
     internal static uint PickActionId(uint own, uint adjusted, Func<uint, bool> usable) =>
         adjusted != own && usable(own) ? own : adjusted;
 
+    // Wrath Combo swaps the skill again inside UseAction, except for queued presses (554).
+    internal static ActionManager.UseActionMode PickMode(uint actionId, uint adjusted) =>
+        actionId != adjusted ? ActionManager.UseActionMode.Queue : ActionManager.UseActionMode.None;
+
     public bool UseAction(EAction action, out InterruptHandler.ActionRequest? request)
     {
         request = null;
         uint actionId = (uint)action & 0xFFFF;
         ActionType actionType = ((uint)action & 0x10000) == 0x10000 ? ActionType.GeneralAction : ActionType.Action;
+        uint adjustedId = actionId;
         if (actionType == ActionType.Action)
-            actionId = PickActionId(actionId, ActionManager.Instance()->GetAdjustedActionId(actionId),
+        {
+            adjustedId = ActionManager.Instance()->GetAdjustedActionId(actionId);
+            actionId = PickActionId(actionId, adjustedId,
                 id => ActionManager.Instance()->GetActionStatus(ActionType.Action, id) == 0);
+        }
 
         if (ActionManager.Instance()->GetActionStatus(actionType, actionId) == 0)
         {
             ushort previousSequence = ActionManager.Instance()->LastUsedActionSequence;
             request = CreateActionRequest(actionType, actionId, null);
-            bool result = ActionManager.Instance()->UseAction(actionType, actionId);
+            bool result = ActionManager.Instance()->UseAction(actionType, actionId, mode: PickMode(actionId, adjustedId));
             if (result && ActionManager.Instance()->LastUsedActionSequence != previousSequence)
                 request = request with { SourceSequence = ActionManager.Instance()->LastUsedActionSequence };
             logger.LogInformation("UseAction {Action} (adjusted: {AdjustedActionId}) result: {Result}", action,
@@ -223,6 +231,7 @@ internal sealed unsafe partial class GameFunctions
     public bool UseAction(IGameObject gameObject, EAction action, out InterruptHandler.ActionRequest? request, bool checkCanUse = true)
     {
         request = null;
+        RefusalStatus = 0;
         uint actionId = (uint)action & 0xFFFF;
         ActionType actionType = ((uint)action & 0x10000) == 0x10000 ? ActionType.GeneralAction : ActionType.Action;
         if (actionType == ActionType.GeneralAction)
@@ -231,7 +240,8 @@ internal sealed unsafe partial class GameFunctions
             return false;
         }
 
-        actionId = PickActionId(actionId, ActionManager.Instance()->GetAdjustedActionId(actionId),
+        uint adjustedId = ActionManager.Instance()->GetAdjustedActionId(actionId);
+        actionId = PickActionId(actionId, adjustedId,
             id => ActionManager.CanUseActionOnTarget(id, (GameObject*)gameObject.Address));
         if (checkCanUse && !ActionManager.CanUseActionOnTarget(actionId, (GameObject*)gameObject.Address))
         {
@@ -259,7 +269,8 @@ internal sealed unsafe partial class GameFunctions
             }
             else
             {
-                result = ActionManager.Instance()->UseAction(actionType, actionId, gameObject.GameObjectId);
+                result = ActionManager.Instance()->UseAction(actionType, actionId, gameObject.GameObjectId,
+                    mode: PickMode(actionId, adjustedId));
                 logger.LogInformation(
                     "UseAction {Action} (adjusted: {AdjustedActionId}) on target {Target} result: {Result}", action,
                     actionId, gameObject, result);
@@ -276,10 +287,13 @@ internal sealed unsafe partial class GameFunctions
         if ((actionId, gameObject.GameObjectId, status) != _lastRefusal)
             logger.LogDebug("The game refused action {Action} on {Target} (log message {Status})", actionId, gameObject, status);
         _lastRefusal = (actionId, gameObject.GameObjectId, status);
+        RefusalStatus = status;
         return false;
     }
 
     private (uint, ulong, uint) _lastRefusal;
+
+    internal uint RefusalStatus { get; private set; }
 
     private static InterruptHandler.ActionRequest CreateActionRequest(ActionType type, uint actionId, uint? targetId)
     {

@@ -52,7 +52,6 @@
           "NpcWaitDistance": 1
         },
         {
-          "DataId": 1038753,
           "Position": [-77.90129, 41.37599, -209.40958],
           "InteractionType": "WaitForManualProgress",
           "Comment": "Should auto-trigger the next step once Alisaie is here"

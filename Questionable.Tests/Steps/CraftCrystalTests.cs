@@ -22,4 +22,11 @@ public sealed class CraftCrystalTests
     [Fact]
     public void Materials_AreNotCrystals() =>
         Assert.Empty(Craft.Executor.MissingCrystals([(27714, 3)], 6, _ => 0));
+
+    [Theory]
+    [InlineData(0, 1, true)]
+    [InlineData(1, 2, false)]
+    [InlineData(0, 0, false)]
+    public void GearInArmoury_IsListed(int carried, int owned, bool listed) =>
+        Assert.Equal(listed ? [(2349u, 1)] : [], Craft.Executor.OnlyInArmoury([(2349, 1), (2, 4)], 1, _ => carried, _ => owned));
 }

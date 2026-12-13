@@ -13103,6 +13103,11 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/Craft.cs -->
+    <Key>Crafting {0} uses {1}, but the game only takes it from your inventory. Move it out of your Armoury Chest, then restart Questionable.</Key>
+    <Value lang="en">Crafting {0} uses {1}, but the game only takes it from your inventory. Move it out of your Armoury Chest, then restart Questionable.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Shared/Craft.cs -->
     <Key>The quest's craft materials are gone; check your inventory before restarting</Key>
     <Value lang="en">The quest's craft materials are gone; check your inventory before restarting</Value>
     <Value lang="ja-jp">クエストの製作素材がなくなりました。再開する前に所持品を確認してください</Value>

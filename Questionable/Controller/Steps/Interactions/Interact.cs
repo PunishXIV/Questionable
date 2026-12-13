@@ -192,7 +192,7 @@ internal static class Interact
     {
         private static readonly TimeSpan RefusalWindow = TimeSpan.FromSeconds(2);
         private const float CloseRange = 2f;
-        private const int MaxBusyTries = 5;
+        private const int MaxBusyTries = 15;
 
         private DateTime _continueAt = DateTime.MinValue;
         private DateTime? _triggeredAt;

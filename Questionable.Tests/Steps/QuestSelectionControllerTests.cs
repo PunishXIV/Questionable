@@ -63,6 +63,18 @@ public sealed class QuestSelectionControllerTests
         Assert.False(QuestSelectionController.IsPastPriorityList(choice, [NewQuest(4)], id => id == new QuestId(4)));
     }
 
+    [Theory]
+    [InlineData(true, (int)EQuestSource.Next)]
+    [InlineData(false, (int)EQuestSource.Journal)]
+    public void FinishedRepeatable_RunsOnlyWhenAskedFor(bool redo, int source)
+    {
+        _state.Redo.Add(new QuestId(2));
+
+        QuestChoice choice = Choose(Slots(next: new QuestProgress(NewQuest(2)) { Redo = redo }), EAutomationType.SingleQuestA);
+
+        Assert.Equal((EQuestSource)source, choice.Source);
+    }
+
     [Fact]
     public void Simulated_BeatsEveryOtherSource()
     {
@@ -571,6 +583,7 @@ public sealed class QuestSelectionControllerTests
         public HashSet<ElementId> Complete { get; } = [];
         public HashSet<ElementId> Ready { get; } = [];
         public HashSet<ElementId> ReadyIgnoringLevel { get; } = [];
+        public HashSet<ElementId> Redo { get; } = [];
         public HashSet<ElementId> ClassJob { get; } = [];
         public Dictionary<ElementId, byte> Sequences { get; } = [];
         public QuestReference Current { get; set; } = QuestReference.NoQuest(MainScenarioQuestState.Available);
@@ -585,6 +598,7 @@ public sealed class QuestSelectionControllerTests
         public bool IsReadyToAccept(ElementId questId, bool ignoreLevel = false) =>
             Ready.Contains(questId) || (ignoreLevel && ReadyIgnoringLevel.Contains(questId));
 
+        public bool CanRedo(ElementId questId) => Redo.Contains(questId);
         public bool HasClassJobAtQuestLevel(ElementId questId) => ClassJob.Contains(questId);
         public byte GetSequence(ElementId questId) => Sequences.GetValueOrDefault(questId);
 

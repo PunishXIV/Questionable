@@ -370,6 +370,7 @@ internal static class Craft
 
             int remainingItemCount = target.ItemCount - startingItemCount;
             CheckCrystals(recipe, crafts);
+            CheckArmoury(recipe, crafts, Task.ItemId!.Value);
             logger.LogInformation(
                 "Starting craft for item {ItemId} with recipe {RecipeId} for {RemainingItemCount} items (quality: {Quality}, in inventory: {InventoryCount})",
                 Task.ItemId, recipeId, remainingItemCount, target.Quality, startingItemCount);
@@ -576,6 +577,7 @@ internal static class Craft
             Recipe recipe = dataManager.GetExcelSheet<Recipe>().GetRowOrDefault(Task.PartRecipe) ??
                             throw new TaskException(_LE("Recipe {0} does not exist", Task.PartRecipe));
             int crafts = GetCraftCount(part.ItemCount - _previousCounts[0], recipe.AmountResult);
+            CheckArmoury(recipe, crafts, part.ItemId);
             logger.LogInformation("Crafting {Crafts}x recipe {RecipeId} for item {ItemId}", crafts, Task.PartRecipe, part.ItemId);
             ArtisanStartResult result = artisanIpc.CraftItem(checked((ushort)Task.PartRecipe), crafts);
             if (result == ArtisanStartResult.Unavailable)
@@ -671,6 +673,29 @@ internal static class Craft
             string names = Names(missing.Select(x => (x.ItemId, x.Missing)));
             string target = ItemName();
             throw new NeedsPlayerException(_LE("Crafting {0} needs {1} more. Bring them, for example from your retainers, then restart Questionable.", target, names));
+        }
+
+        // The game doesn't craft with gear from the Armoury Chest (300).
+        internal static List<(uint ItemId, int Missing)> OnlyInArmoury(IEnumerable<(uint ItemId, int Amount)> ingredients,
+            int crafts, Func<uint, int> carried, Func<uint, int> owned) =>
+        [
+            .. ingredients
+                .Where(x => x.ItemId > 19 && x.Amount > 0 && owned(x.ItemId) > carried(x.ItemId))
+                .Select(x => (x.ItemId, x.Amount * crafts - carried(x.ItemId)))
+                .Where(x => x.Item2 > 0)
+        ];
+
+        private void CheckArmoury(Recipe recipe, int crafts, uint itemId)
+        {
+            var stuck = OnlyInArmoury(
+                Enumerable.Range(0, recipe.Ingredient.Count).Select(i => (recipe.Ingredient[i].RowId, (int)recipe.AmountIngredient[i])),
+                crafts, id => Inventory.Count(id, armoury: false), Owned);
+            if (stuck.Count == 0)
+                return;
+
+            string names = Names(stuck.Select(x => (x.ItemId, x.Missing)));
+            string target = dataManager.ItemName(itemId);
+            throw new NeedsPlayerException(_LE("Crafting {0} uses {1}, but the game only takes it from your inventory. Move it out of your Armoury Chest, then restart Questionable.", target, names));
         }
 
         private static int MaterialCrafts(Recipe recipe) =>

@@ -32,6 +32,13 @@ public sealed class PurchaseTests
     public void ShortGil_CountsEveryItem() =>
         Assert.NotNull(Purchase.GilShortage(100, 3, 299, "item"));
 
+    [Theory]
+    [InlineData("{\"UseMogVaultForTotalAmounts\":true}", true)]
+    [InlineData("{\"UseMogVaultForTotalAmounts\":false}", false)]
+    [InlineData("{\"Version\":1}", false)]
+    public void KnightshoppersStorageSetting_IsRead(string settings, bool counts) =>
+        Assert.Equal(counts, KnightshopperIpc.CountsStorage(settings));
+
     [Fact]
     public void HugeCount_DoesNotOverflow() =>
         Assert.NotNull(Purchase.GilShortage(uint.MaxValue, 2, uint.MaxValue, "item"));

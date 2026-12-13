@@ -81,7 +81,12 @@
           "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Vesper Bay Gate",
           "SkipConditions": {
             "StepIf": {
-              "CompletionQuestVariablesFlags": [null,null,null,null,64,null]
+              "CompletionQuestVariablesFlags": [null,null,null,null,64,null],
+              "NotNearPosition": {
+                "Position": [-395.8954, 23, -353.6584],
+                "TerritoryId": 140,
+                "MaximumDistance": 6
+              }
             }
           }
         },

@@ -62,62 +62,46 @@
         {
           "DataId": 2001541,
           "Position": [224.7196, 52.048462, 79.45361],
-          "InteractionType": "Action",
-          "Action": "Bootshine"
-        },
-        {
-          "Position": [224.7196, 52.048462, 79.45361],
           "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
+          "EnemySpawnType": "AfterAction",
+          "Action": "Bootshine",
           "KillEnemyDataIds": [
             131
           ],
-          "CombatDelaySecondsAtStart": 1
+          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },
         {
           "DataId": 2001542,
           "Position": [245.71594, 52.475708, 58.091064],
-          "InteractionType": "Action",
-          "Action": "Bootshine"
-        },
-        {
-          "Position": [245.71594, 52.475708, 58.091064],
           "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
+          "EnemySpawnType": "AfterAction",
+          "Action": "Bootshine",
           "KillEnemyDataIds": [
             131
           ],
-          "CombatDelaySecondsAtStart": 1
+          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         },
         {
           "DataId": 2001543,
           "Position": [224.01758, 52.231567, 41.367188],
-          "InteractionType": "Action",
-          "Action": "Bootshine"
-        },
-        {
-          "Position": [224.01758, 52.231567, 41.367188],
           "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
+          "EnemySpawnType": "AfterAction",
+          "Action": "Bootshine",
           "KillEnemyDataIds": [
             131
           ],
-          "CombatDelaySecondsAtStart": 1
+          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         },
         {
           "DataId": 2001544,
           "Position": [259.05237, 53.421753, 25.40625],
-          "InteractionType": "Action",
-          "Action": "Bootshine"
-        },
-        {
-          "Position": [258.4417, 52.01455, 23.240385],
           "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
+          "EnemySpawnType": "AfterAction",
+          "Action": "Bootshine",
           "KillEnemyDataIds": [
             131
           ],
-          "CombatDelaySecondsAtStart": 1
+          "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
         }
       ]
     },

@@ -1394,15 +1394,15 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         return true;
     }
 
-    public void SetNextQuest(Quest? quest)
+    public void SetNextQuest(Quest? quest, bool redo = false)
     {
         if (CanStartNextTask())
-            SelectNextQuest(quest, quest != null && _questFunctions.IsQuestAccepted(quest.Id));
+            SelectNextQuest(quest, quest != null && _questFunctions.IsQuestAccepted(quest.Id), redo);
     }
 
-    internal void SelectNextQuest(Quest? quest, bool isAccepted)
+    internal void SelectNextQuest(Quest? quest, bool isAccepted, bool redo = false)
     {
-        _tracker.SetNextQuest(quest);
+        _tracker.SetNextQuest(quest, redo);
         _acceptance.Select(NextQuest, isAccepted);
     }
 
@@ -1898,6 +1898,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         }
         public override string ToString() => $"{Quest.Id}_{Quest.Info.SimplifiedName} / {Sequence} / {Step}";
         public Quest Quest { get; }
+        public bool Redo { get; init; }
         public byte Sequence { get; private set; }
         public int Step { get; private set; }
         public StepProgress StepProgress { get; private set; } = new(DateTime.Now);

@@ -15,6 +15,7 @@ internal sealed class QuestionableIpc : IDisposable
     private const string IpcIsQuestLockedReason = "Questionable.IsQuestLockedReason";
     private const string IpcIsQuestComplete = "Questionable.IsQuestComplete";
     private const string IpcIsReadyToAcceptQuest = "Questionable.IsReadyToAcceptQuest";
+    private const string IpcCanRedoQuest = "Questionable.CanRedoQuest";
     private const string IpcIsQuestAccepted = "Questionable.IsQuestAccepted";
     private const string IpcIsQuestUnobtainable = "Questionable.IsQuestUnobtainable";
     private const string IpcImportQuestPriority = "Questionable.ImportQuestPriority";
@@ -91,6 +92,7 @@ internal sealed class QuestionableIpc : IDisposable
     private readonly ICallGateProvider<string, (bool, string)> _isQuestLockedReason;
     private readonly ICallGateProvider<string, bool> _isQuestUnobtainable;
     private readonly ICallGateProvider<string, bool> _isReadyToAcceptQuest;
+    private readonly ICallGateProvider<string, bool> _canRedoQuest;
 
     private readonly ICallGateProvider<bool> _isRunning;
     private readonly ILogger<QuestionableIpc> _logger;
@@ -163,6 +165,8 @@ internal sealed class QuestionableIpc : IDisposable
 
         _isReadyToAcceptQuest = pluginInterface.GetIpcProvider<string, bool>(IpcIsReadyToAcceptQuest);
         _isReadyToAcceptQuest.RegisterFunc(IsReadyToAcceptQuest);
+        _canRedoQuest = pluginInterface.GetIpcProvider<string, bool>(IpcCanRedoQuest);
+        _canRedoQuest.RegisterFunc(CanRedoQuest);
 
         _isQuestAccepted = pluginInterface.GetIpcProvider<string, bool>(IpcIsQuestAccepted);
         _isQuestAccepted.RegisterFunc(IsQuestAccepted);
@@ -362,6 +366,7 @@ internal sealed class QuestionableIpc : IDisposable
         _isQuestLockedReason.UnregisterFunc();
         _isQuestComplete.UnregisterFunc();
         _isReadyToAcceptQuest.UnregisterFunc();
+        _canRedoQuest.UnregisterFunc();
         _isQuestAccepted.UnregisterFunc();
         _isQuestUnobtainable.UnregisterFunc();
         _importQuestPriority.UnregisterFunc();
@@ -423,7 +428,7 @@ internal sealed class QuestionableIpc : IDisposable
             _questRegistry.TryGetQuest(elementId, out Quest? quest))
         {
             if (single && !_questFunctions.IsQuestAccepted(elementId) &&
-                !_questFunctions.IsReadyToAcceptQuest(elementId))
+                !_questFunctions.IsReadyToAcceptQuest(elementId) && !_questFunctions.CanRedoQuest(elementId))
             {
                 _logger.LogWarning("Cannot start single quest {QuestId}: it is neither accepted nor ready to accept", questId);
                 return false;
@@ -433,7 +438,7 @@ internal sealed class QuestionableIpc : IDisposable
                 return false;
 
             MarkPassRun();
-            _questController.SetNextQuest(quest);
+            _questController.SetNextQuest(quest, redo: single);
             if (single)
                 _questStarter.StartSingleQuest("IPCQuestSelection");
             else
@@ -520,6 +525,9 @@ internal sealed class QuestionableIpc : IDisposable
             return _questFunctions.IsReadyToAcceptQuest(elementId);
         return false;
     }
+
+    private bool CanRedoQuest(string questId) =>
+        ElementId.TryFromString(questId, out ElementId? elementId) && elementId != null && _questFunctions.CanRedoQuest(elementId);
 
     private bool IsQuestAccepted(string questId)
     {

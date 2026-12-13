@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Questionable.Controller.Steps.Shared;
 
 namespace Questionable.External;
@@ -32,6 +33,7 @@ internal sealed class KnightshopperIpc : Ipc, IDisposable
     [EzIPC("Vendor.FindClosestVendor")] private readonly Func<int, uint, int, CancellationToken, Task<(uint VendorId, uint ShopId, uint ActorId, uint TerritoryId, Vector3 Position, int SubCurrency)?>> _findClosestVendor = null!;
     [EzIPC("Purchase.GetStatus")] private readonly Func<Guid, (int, int, int, uint, string)> _getStatus = null!;
     [EzIPC("Purchase.Cancel")] private readonly Func<Guid, bool> _cancel = null!;
+    [EzIPC("MogVault.GetItemCount", applyPrefix: false)] private readonly Func<uint, bool, long> _storedCount = null!;
 
     public KnightshopperIpc(ILogger<KnightshopperIpc> logger, PurchaseState operation)
     {
@@ -54,6 +56,29 @@ internal sealed class KnightshopperIpc : Ipc, IDisposable
             _logger.LogDebug(e, "Knightshopper named no closest vendor for {ItemId}", itemId);
             return null;
         }
+    }
+
+    // With this Knightshopper setting on, items on retainers and in other storage count toward the total it buys up to.
+    public uint CountedElsewhere(uint itemId, int carried)
+    {
+        try
+        {
+            string settings = Path.Combine(Svc.PluginInterface.ConfigFile.DirectoryName ?? "", $"{InternalName}.json");
+            return File.Exists(settings) && CountsStorage(File.ReadAllText(settings))
+                ? (uint)Math.Max(0, _storedCount(itemId, true) - carried)
+                : 0;
+        }
+        catch (Exception e)
+        {
+            _logger.LogDebug(e, "Unable to tell what Knightshopper counts for {ItemId}", itemId);
+            return 0;
+        }
+    }
+
+    internal static bool CountsStorage(string settings)
+    {
+        using JsonDocument json = JsonDocument.Parse(settings);
+        return json.RootElement.TryGetProperty("UseMogVaultForTotalAmounts", out JsonElement value) && value.ValueKind == JsonValueKind.True;
     }
 
     // quantity is the total to own afterwards, not the amount to buy.

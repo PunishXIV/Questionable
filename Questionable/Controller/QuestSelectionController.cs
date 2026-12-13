@@ -161,7 +161,8 @@ internal sealed class QuestSelectionController(Configuration configuration)
     private sealed class NextRule : IQuestRule
     {
         public QuestChoice? Offer(QuestSelectionContext context) =>
-            context.Slots.Next is { } quest && context.State.IsReadyToAccept(quest.Quest.Id) &&
+            context.Slots.Next is { } quest &&
+            (context.State.IsReadyToAccept(quest.Quest.Id) || (quest.Redo && context.State.CanRedo(quest.Quest.Id))) &&
             !SetAsideQuests.Contains(quest.Quest.Id, quest.Sequence)
                 ? QuestChoice.ForSlot(EQuestSource.Next, quest)
                 : null;

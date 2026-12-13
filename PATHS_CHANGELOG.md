@@ -1,1 +1,6 @@
-- "Sylphish Concerns" no longer tries to climb back onto a ledge it's already done with when you start it again halfway. -Kage
+- "Drowning Out the Voices" no longer jumps over the ledge at Camp Revenant's Toll and gets stuck below it. -Kage
+- "A Labyrinthine Descent" now waits for Alisaie at the last spot instead of walking back to her. -Kage
+- "Mogmug's Trial" no longer gets stuck right after you accept it. -Kage
+- "Poisoned Hearts" no longer stops before the third fight in Southern Thanalan. -Kage
+- "Bringing out the Dead" no longer goes back inside the Vesper Bay gate when you start it again outside. -Kage
+- "Harder than Rock" no longer stands still after the first stone, and skips stones you've already done. -Kage
