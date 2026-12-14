@@ -35,6 +35,20 @@ public sealed class CraftTests
     public void ShortCraft_RetriesSocietyRecipes(EAlliedSociety society, bool fromRecipe, bool expected) =>
         Assert.Equal(expected, Craft.RetriesCraft(society, fromRecipe));
 
+    [Theory]
+    [InlineData(5, 2, 3, "high quality")]
+    [InlineData(0, 2, 3, "inventory is full")]
+    [InlineData(5, 2, 2, null)]
+    public void ShortCraft_NamesReason(int freeSlots, int high, int total, string? expected)
+    {
+        string? reason = Craft.ShortReason("Birch Lumber", freeSlots, [new(12583, 3, EItemQuality.HQ)],
+            x => x.Quality == EItemQuality.HQ ? high : total)?.Shown;
+        if (expected == null)
+            Assert.Null(reason);
+        else
+            Assert.Contains(expected, reason, StringComparison.Ordinal);
+    }
+
     [Fact]
     public void NothingCrafted_NeedsAll()
     {

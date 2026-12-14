@@ -280,7 +280,7 @@ internal sealed class GatheringController(
         if (status == ExternalOperationStatus.Cancelled)
             throw new NeedsPlayerException(_LE("Gather & Chill was stopped before it gathered {0} {1}. Restart Questionable to carry on.", request.Quantity, ItemName(request.ItemId)));
 
-        if (NeedsBagSpace(status, FreeBagSlots()))
+        if (NeedsBagSpace(status, Inventory.FreeSlots()))
             throw new NeedsPlayerException(_LE("Gather & Chill stops gathering when your inventory has only one free slot. Make room, then restart Questionable."));
 
         throw new TaskException(_LE("Gather & Chill ended ({0}) without completing {1}x {2} at collectability {3}: {4}", status, request.Quantity, request.ItemId, request.Collectability, message));
@@ -311,12 +311,6 @@ internal sealed class GatheringController(
     // Gather & Chill reports a full bag as having nothing left to gather (2009).
     internal static bool NeedsBagSpace(ExternalOperationStatus status, int freeSlots) =>
         status == ExternalOperationStatus.Failed && freeSlots <= 1;
-
-    private static unsafe int FreeBagSlots()
-    {
-        InventoryManager* inventory = InventoryManager.Instance();
-        return inventory != null ? (int)inventory->GetEmptySlotsInBag() : int.MaxValue;
-    }
 
     private string ItemName(uint itemId)
     {

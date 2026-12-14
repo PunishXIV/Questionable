@@ -18,8 +18,6 @@ internal sealed class ArtisanIpc : Ipc, IDisposable
     [EzIPC("IsListRunning")] private readonly Func<bool> _isListRunning = null!;
     [EzIPC("GetEnduranceStatus")] private readonly Func<bool> _getEnduranceStatus = null!;
     [EzIPC("IsBusy")] private readonly Func<bool> _isBusy = null!;
-    [EzIPC("GetRetainerItemCount")] private readonly Func<uint, int> _getRetainerItemCount = null!;
-    [EzIPC("RestockFromRetainers")] private readonly Action<(uint ItemId, int Amount)[]> _restockFromRetainers = null!;
 
     public ArtisanIpc(ILogger<ArtisanIpc> logger, CraftingState operation, ICondition condition)
     {
@@ -87,39 +85,6 @@ internal sealed class ArtisanIpc : Ipc, IDisposable
                 _operation.MarkUncertain(operationId.Value);
             _logger.LogError(e, "Artisan recipe submission failed; it may have queued work, do not retry automatically");
             return ArtisanStartResult.Failed;
-        }
-    }
-
-    private bool _stockFailureLogged;
-
-    public int RetainerItemCount(uint itemId)
-    {
-        try
-        {
-            return _getRetainerItemCount(itemId);
-        }
-        catch (Exception e)
-        {
-            if (!_stockFailureLogged)
-                _logger.LogDebug(e, "Unable to read Artisan's retainer stock");
-            _stockFailureLogged = true;
-            return 0;
-        }
-    }
-
-    public bool Restock((uint ItemId, int Amount)[] items)
-    {
-        try
-        {
-            _logger.LogInformation("Asking Artisan to take {Items} from the retainers",
-                string.Join(", ", items.Select(x => string.Create(CultureInfo.InvariantCulture, $"{x.Amount}x {x.ItemId}"))));
-            _restockFromRetainers(items);
-            return true;
-        }
-        catch (Exception e)
-        {
-            _logger.LogError(e, "Unable to ask Artisan to restock from the retainers");
-            return false;
         }
     }
 

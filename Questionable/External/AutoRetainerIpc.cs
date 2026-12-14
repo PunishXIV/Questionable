@@ -16,6 +16,7 @@ internal sealed class AutoRetainerIpc : Ipc, IDisposable
     [EzIPC("SetMultiModeEnabled")] private readonly Action<bool> _setMultiMode = null!;
     [EzIPC("PluginState.GetClosestRetainerVentureSecondsRemaining")] private readonly Func<ulong, long?> _ventureSeconds = null!;
     [EzIPC("PluginState.AreAnyEnabledVesselsReady")] private readonly Func<ulong, bool?> _vesselsReady = null!;
+    [EzIPC("PluginState.WithdrawItems")] private readonly Func<(uint ItemId, int Amount)[], EWithdrawMode, bool> _withdrawItems = null!;
 
     // AutoRetainer's MultiModeType, only for the call's signature.
     internal enum EPassType
@@ -23,6 +24,14 @@ internal sealed class AutoRetainerIpc : Ipc, IDisposable
         Retainers,
         Submersibles,
         Everything,
+    }
+
+    // AutoRetainer's EntrustMode, only for the call's signature.
+    private enum EWithdrawMode
+    {
+        Normal,
+        Absolute,
+        Until,
     }
 
     // Index of Questionable in AutoRetainer's ActivePlugin.
@@ -72,6 +81,18 @@ internal sealed class AutoRetainerIpc : Ipc, IDisposable
             return true;
         }, false, _logger, "Unable to stop AutoRetainer's multi-mode");
     }
+
+    // An empty request takes nothing, but throws when AutoRetainer has no withdraw call.
+    public bool CanWithdraw => IpcInvoke.SafeFunc(() =>
+    {
+        _withdrawItems([], EWithdrawMode.Absolute);
+        return true;
+    }, fallback: false);
+
+    public bool Withdraw((uint ItemId, int Amount)[] items) => IpcInvoke.SafeFunc(
+        () => _withdrawItems(items, EWithdrawMode.Absolute), false, _logger, "Unable to take items from the retainers");
+
+    public void StopTasks() => IpcInvoke.SafeAction(() => _abort(), _logger, "Unable to stop AutoRetainer");
 
     public bool RetainersReady(ulong contentId) =>
         IpcInvoke.SafeFunc(() => _ventureSeconds(contentId) is <= 0, fallback: false);

@@ -1,6 +1,7 @@
 using System.Numerics;
 using NSubstitute;
 using Questionable.Controller.Steps;
+using Questionable.Controller;
 using Questionable.Controller.Steps.Movement;
 using Questionable.Domain;
 using Questionable.Model.Common;
@@ -235,4 +236,13 @@ public sealed class TravelTests
     [InlineData(true, false, false)]
     public void Carrying_WalksInStepZone(bool inStepZone, bool mountBlocked, bool expected) =>
         Assert.Equal(expected, Travel.Executor.WalksCarrying(inStepZone, mountBlocked));
+
+    [Theory]
+    [InlineData(true, true, 14f, true)]
+    [InlineData(true, true, 300f, false)]
+    [InlineData(true, true, null, false)]
+    [InlineData(true, false, 14f, false)]
+    [InlineData(false, true, 14f, false)]
+    public void NoRouteNearby_IsVnavmesh(bool noRoute, bool inTargetZone, float? left, bool vnavmesh) =>
+        Assert.Equal(vnavmesh ? EErrorKind.Vnavmesh : null, Travel.Executor.NoRouteKind(noRoute, inTargetZone, left));
 }

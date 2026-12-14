@@ -28,8 +28,7 @@ internal static class QuestCleanUp
             if (OnMount(quest, sequence, step) is { } task)
                 return [task];
 
-            bool mounted = GameFunctions.GetMountId() is { } mountId && alliedSocietyData.Mounts.ContainsKey(mountId);
-            if (mounted || step.Action is not { } action || !action.RequiresMount() ||
+            if (OnSocietyMount(alliedSocietyData) || step.Action is not { } action || !action.RequiresMount() ||
                 Issuer(quest, sequence, alliedSocietyData.Mounts.Values.SelectMany(x => x.IssuerDataIds)) is not { DataId: { } issuer } issuerStep)
                 return [];
 
@@ -38,6 +37,7 @@ internal static class QuestCleanUp
             [
                 new Travel.Task(issuerStep.TerritoryId, issuerStep.Position, issuer),
                 new Interact.Task(issuer, quest, EInteractionType.None, SkipMarkerCheck: true),
+                new WaitForMount(),
             ];
         }
 
@@ -80,6 +80,38 @@ internal static class QuestCleanUp
 
             return null;
         }
+    }
+
+    private static bool OnSocietyMount(AlliedSocietyData alliedSocietyData) =>
+        GameFunctions.GetMountId() is { } mountId && alliedSocietyData.Mounts.ContainsKey(mountId);
+
+    // Travelling before you're on the mount lets MappingTheRealm teleport, which loses it (2200).
+    internal sealed record WaitForMount : ITask
+    {
+        public override string ToString() => "WaitForMount";
+    }
+
+    internal sealed class WaitForMountExecutor(AlliedSocietyData alliedSocietyData) : TaskExecutor<WaitForMount>
+    {
+        private static readonly TimeSpan GiveUpAfter = TimeSpan.FromSeconds(10);
+        private DateTime _giveUpAt;
+
+        protected override bool Start()
+        {
+            _giveUpAt = DateTime.Now + GiveUpAfter;
+            return !OnSocietyMount(alliedSocietyData);
+        }
+
+        public override ETaskResult Update()
+        {
+            if (OnSocietyMount(alliedSocietyData))
+                return ETaskResult.TaskComplete;
+            if (DateTime.Now > _giveUpAt)
+                throw new TaskException(_LE("Talking to the quest NPC again didn't put you back on the mount this quest needs"));
+            return ETaskResult.StillRunning;
+        }
+
+        public override bool ShouldInterruptOnDamage() => false;
     }
 
     internal sealed class CloseAddonFactory(GameGuiAdapter gameGui) : ITaskFactory

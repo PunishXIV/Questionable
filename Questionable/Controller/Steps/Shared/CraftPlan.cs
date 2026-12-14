@@ -35,6 +35,7 @@ internal static class CraftPlan
     internal static Result Make(IEnumerable<(uint ItemId, int Missing)> targets, Job preferredJob, Sources sources)
     {
         Dictionary<uint, int> used = [];
+        Dictionary<uint, int> stored = [];
         Dictionary<uint, int> raw = [];
         List<Step> crafts = [];
         foreach ((uint itemId, int missing) in targets.Where(x => x.Missing > 0))
@@ -43,30 +44,38 @@ internal static class CraftPlan
         List<Material> plan = [];
         foreach ((uint itemId, int amount) in raw)
         {
-            int total = sources.Owned(itemId) + amount;
-            int fromRetainers = Math.Min(amount, Math.Max(0, sources.InRetainers(itemId)));
-            if (fromRetainers > 0)
-                plan.Add(new(itemId, fromRetainers, total - amount + fromRetainers, ESource.Retainers));
-
-            int rest = amount - fromRetainers;
+            int rest = amount - FromRetainers(itemId, amount);
             if (rest <= 0)
                 continue;
 
             ESource source = sources.SoldForGil(itemId) ? ESource.Vendor
                 : sources.Gatherable(itemId) ? ESource.Gathering
                 : ESource.Missing;
-            plan.Add(new(itemId, rest, total, source));
+            plan.Add(new(itemId, rest, sources.Owned(itemId) + stored.GetValueOrDefault(itemId) + rest, source));
         }
 
-        return new(plan, crafts);
+        return new([.. stored.Select(x => new Material(x.Key, x.Value, sources.Owned(x.Key) + x.Value, ESource.Retainers)), .. plan], crafts);
+
+        int FromRetainers(uint itemId, int amount)
+        {
+            int take = Math.Min(amount, sources.InRetainers(itemId) - stored.GetValueOrDefault(itemId));
+            if (take <= 0)
+                return 0;
+
+            stored[itemId] = stored.GetValueOrDefault(itemId) + take;
+            return take;
+        }
 
         void Need(uint itemId, int amount, int depth)
         {
             int free = Math.Max(0, sources.Owned(itemId) - used.GetValueOrDefault(itemId));
             int take = Math.Min(free, amount);
             used[itemId] = used.GetValueOrDefault(itemId) + take;
-            if (amount - take > 0)
-                Craft(itemId, amount - take, depth);
+            int missing = amount - take;
+            if (missing > 0)
+                missing -= FromRetainers(itemId, missing);
+            if (missing > 0)
+                Craft(itemId, missing, depth);
         }
 
         void Craft(uint itemId, int amount, int depth)

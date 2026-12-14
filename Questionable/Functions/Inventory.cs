@@ -19,6 +19,12 @@ internal static class Inventory
                 : 0);
     }
 
+    internal static unsafe int FreeSlots()
+    {
+        InventoryManager* inventory = InventoryManager.Instance();
+        return inventory != null ? (int)inventory->GetEmptySlotsInBag() : int.MaxValue;
+    }
+
     internal static int Matching(EItemQuality quality, int normal, int high, int collectable) => quality switch
     {
         EItemQuality.NQ => normal,

@@ -7159,6 +7159,11 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
+    <Key>Knowing which craft materials your retainers hold (with AutoRetainer)</Key>
+    <Value lang="en">Knowing which craft materials your retainers hold (with AutoRetainer)</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
     <Key>Questionable is built and tested with Boss Mod. Wrath Combo and Rotation Solver Reborn are there for compatibility and testing.</Key>
     <Value lang="en">Questionable is built and tested with Boss Mod. Wrath Combo and Rotation Solver Reborn are there for compatibility and testing.</Value>
     <Value lang="ja-jp">QuestionableはBoss Modで開発・テストしています。Wrath ComboとRotation Solver Rebornは互換性とテスト用です。</Value>
@@ -12290,12 +12295,18 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Common/SummoningBell.cs -->
-    <Key>Artisan didn't finish taking items from your retainers within {0} minutes</Key>
-    <Value lang="en">Artisan didn't finish taking items from your retainers within {0} minutes</Value>
-    <Value lang="ja-jp">Artisanが{0}分以内にリテイナーからアイテムを受け取り終えませんでした</Value>
-    <Value lang="zh-cn">Artisan 未在 {0} 分钟内从雇员处取完物品</Value>
-    <Value lang="zh-tw">Artisan 未在 {0} 分鐘內從僱員處取完物品</Value>
-    <Value lang="ko">Artisan이 {0}분 안에 리테이너에게서 아이템을 다 꺼내지 못했습니다</Value>
+    <Key>AutoRetainer didn't start at the summoning bell</Key>
+    <Value lang="en">AutoRetainer didn't start at the summoning bell</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Common/SummoningBell.cs -->
+    <Key>they didn't have everything, or your inventory is full</Key>
+    <Value lang="en">they didn't have everything, or your inventory is full</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Common/SummoningBell.cs -->
+    <Key>Couldn't get all materials from your retainers: {0}. Carrying on without them.</Key>
+    <Value lang="en">Couldn't get all materials from your retainers: {0}. Carrying on without them.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Interactions/ActionStep.cs -->
@@ -12925,6 +12936,21 @@
     <Value lang="zh-cn">Artisan 的工作排队 15 秒仍未开始；请手动取消排队的工作后再重新启动</Value>
     <Value lang="zh-tw">Artisan 的工作排隊 15 秒仍未開始；請手動取消排隊的工作後再重新啟動</Value>
     <Value lang="ko">Artisan 작업이 15초 동안 대기한 채 시작되지 않았습니다. 대기 중인 작업을 직접 취소한 뒤 다시 시작하세요</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Shared/Craft.cs -->
+    <Key>Your inventory is full, so Artisan can't craft {0}. Make room, then restart Questionable.</Key>
+    <Value lang="en">Your inventory is full, so Artisan can't craft {0}. Make room, then restart Questionable.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Shared/Craft.cs -->
+    <Key>{0} didn't come out high quality, and this quest needs that. Better gear, food or Artisan's solver settings help, or craft it by hand.</Key>
+    <Value lang="en">{0} didn't come out high quality, and this quest needs that. Better gear, food or Artisan's solver settings help, or craft it by hand.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/QuestCleanUp.cs -->
+    <Key>Talking to the quest NPC again didn't put you back on the mount this quest needs</Key>
+    <Value lang="en">Talking to the quest NPC again didn't put you back on the mount this quest needs</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/Craft.cs -->

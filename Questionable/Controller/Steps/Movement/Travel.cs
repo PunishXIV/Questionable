@@ -556,12 +556,16 @@ internal static class Travel
             return ETaskResult.TaskComplete;
         }
 
-        // No full route to the step's position mostly meant a missing jump or step in the path, not a MappingTheRealm bug.
+        // A walk that ends close to the target is a gap in vnavmesh's mesh; anything further is MappingTheRealm's to plan.
+        internal static EErrorKind? NoRouteKind(bool noRoute, bool inTargetZone, float? left) =>
+            noRoute && inTargetZone && left <= 80 ? EErrorKind.Vnavmesh : null;
+
         private TaskException Unreachable(LocalText reason) => new(_noRoute == null
             ? _LE("MappingTheRealm couldn't reach {0} ({1}): {2}", TerritoryData.GetNameAndId(Task.TerritoryId), Call, reason)
             : _LE("MappingTheRealm couldn't reach {0} ({1}): {2} Full route: {3}", TerritoryData.GetNameAndId(Task.TerritoryId), Call, reason, _noRoute))
         {
-            Kind = _noRoute == null ? null : EErrorKind.Path,
+            Kind = NoRouteKind(_noRoute != null, clientState.TerritoryType == Task.TerritoryId,
+                Goal is { } goal && objectTable[0] is { } player ? Vector3.Distance(player.Position, goal) : null),
         };
 
         internal static bool GetsOff(bool onFoot, bool mounted, bool inStepZone, bool questMount) =>

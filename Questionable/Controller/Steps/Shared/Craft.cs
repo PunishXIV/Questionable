@@ -42,6 +42,15 @@ internal static class Craft
             .SelectMany(x => x.Steps)
             .LastOrDefault(x => x is { InteractionType: EInteractionType.Interact, DataId: not null });
 
+    internal static LocalText? ShortReason(string item, int freeSlots, IReadOnlyList<CraftingItem> targets,
+        Func<CraftingItem, int> countItems) =>
+        freeSlots == 0
+            ? _LE("Your inventory is full, so Artisan can't craft {0}. Make room, then restart Questionable.", item)
+            : targets.Any(x => x.Quality == EItemQuality.HQ && countItems(x) < x.ItemCount) &&
+              AreItemsSatisfied([.. targets.Select(x => x with { Quality = EItemQuality.Any })], countItems)
+                ? _LE("{0} didn't come out high quality, and this quest needs that. Better gear, food or Artisan's solver settings help, or craft it by hand.", item)
+                : null;
+
     internal static bool RetriesCraft(EAlliedSociety society, bool fromRecipe) =>
         society != EAlliedSociety.None && fromRecipe;
 
@@ -176,7 +185,8 @@ internal static class Craft
         CraftingItem? Part = null,
         uint PartRecipe = 0,
         bool Crafted = false,
-        bool Readied = false) : ITask
+        bool Readied = false,
+        bool Restocked = false) : ITask
     {
         public uint? ItemId => Step.ItemId;
         public int? ItemCount => Step.ItemCount;
@@ -273,6 +283,8 @@ internal static class Craft
         ShopData shopData,
         GatheringData gatheringData,
         GatherChillIpc gatherChill,
+        MogVaultIpc mogVault,
+        AutoRetainerIpc autoRetainer,
         Configuration configuration,
         ClassJobUtils classJobUtils,
         GameFunctions gameFunctions) : TaskExecutor<Task>, ITaskExecutor.IStoppable, ITaskExecutor.IExtraTaskCreator
@@ -426,9 +438,19 @@ internal static class Craft
             {
                 finished = _progress.Update(status, IsObjectiveMet(), _elapsed.Elapsed);
             }
-            catch (TaskException) when (_progress.StoppedShort && RetriesCraft(Task.Quest.Info.AlliedSociety, _recipe != null))
+            catch (TaskException) when (_progress.StoppedShort)
             {
-                return RetryCraft();
+                bool retries = RetriesCraft(Task.Quest.Info.AlliedSociety, _recipe != null);
+                int freeSlots = Inventory.FreeSlots();
+                if (retries && freeSlots > 0)
+                    return RetryCraft();
+
+                string item = dataManager.ItemName(_itemTargets.Count > 0 ? _itemTargets[0].ItemId : Task.ItemId!.Value);
+                if (ShortReason(item, freeSlots, _itemTargets, CountInInventory) is not { } reason)
+                    throw;
+
+                state.TryComplete(_operationId);
+                throw new NeedsPlayerException(reason);
             }
 
             if (finished)
@@ -501,9 +523,11 @@ internal static class Craft
             Dictionary<Job, short> levels = classJobUtils.GetJobGearSets(combatOnly: false)
                 .GroupBy(x => x.ClassJob).ToDictionary(x => x.Key, x => x.First().Level);
             Func<Job, int> level = x => levels.GetValueOrDefault(x);
+            // AutoRetainer only opens the bell on the home world.
+            bool useRetainers = !Task.Restocked && SummoningBell.CanRestock && ECommons.GameHelpers.Player.IsInHomeWorld && autoRetainer.CanWithdraw;
             CraftPlan.Result result = CraftPlan.Make(
                 targets.Select(x => (x.ItemId, x.ItemCount - CountInInventory(x))), job, new(
-                    Owned, itemId => Recipes(dataManager, itemId), level, artisanIpc.RetainerItemCount,
+                    Owned, itemId => Recipes(dataManager, itemId), level, itemId => useRetainers ? mogVault.InRetainers(itemId) : 0,
                     itemId => shopData.IsSoldForGil(itemId, x => questFunctions.IsQuestComplete(QuestId.FromRowId(x))),
                     itemId => gatherChill.CanGather(itemId) && gatheringData.CanReach(itemId, level)));
             List<CraftPlan.Material> plan = result.Materials;
@@ -521,15 +545,20 @@ internal static class Craft
                 string.Join(", ", plan.Select(x => string.Create(CultureInfo.InvariantCulture, $"{x.Amount}x {x.ItemId} ({x.Source})"))));
             chatGui.Print(_LF("Getting materials for {0} first.", goal), CommandHandler.MessageTag, CommandHandler.TagColor);
 
-            List<ITask> tasks = [];
             (uint ItemId, int Amount)[] fromRetainers =
                 [.. plan.Where(x => x.Source == CraftPlan.ESource.Retainers).Select(x => (x.ItemId, x.Amount))];
             if (fromRetainers.Length > 0)
             {
-                tasks.Add(SummoningBell.GoTo(configuration.General.RetainerBell, out uint[] bellIds));
-                tasks.Add(new SummoningBell.Restock(bellIds, fromRetainers));
+                _next = Task with { Restocked = true };
+                return
+                [
+                    SummoningBell.GoTo(configuration.General.RetainerBell, out uint[] bellIds),
+                    new SummoningBell.Restock(bellIds, fromRetainers),
+                    new SummoningBell.RestockDone(),
+                ];
             }
 
+            List<ITask> tasks = [];
             foreach (CraftPlan.Material material in plan.Where(x => x.Source == CraftPlan.ESource.Vendor))
                 tasks.Add(new Purchase.BuyTask(material.ItemId, material.Total));
             foreach (CraftPlan.Material material in plan.Where(x => x.Source == CraftPlan.ESource.Gathering))

@@ -242,14 +242,21 @@ internal static class SummoningBell
             CloseBell();
         }
 
-        private static unsafe void CloseBell()
-        {
-            if (GenericHelpers.TryGetAddonByName<AtkUnitBase>("RetainerList", out var list) && list->IsVisible)
-                list->FireCallbackInt(-1);
-        }
-
         public override bool ShouldInterruptOnDamage() => false;
     }
+
+    private static unsafe void CloseBell()
+    {
+        if (GenericHelpers.TryGetAddonByName<AtkUnitBase>("RetainerList", out var list) && list->IsVisible)
+            list->FireCallbackInt(-1);
+    }
+
+    private static readonly BetweenQuests.Backoff RestockRetry = new();
+
+    internal static bool CanRestock => !RestockRetry.Waiting;
+
+    internal static bool GotAll((uint ItemId, int Amount)[] items, IReadOnlyList<int> before, Func<uint, int> count) =>
+        items.Select((x, i) => count(x.ItemId) - before[i] >= x.Amount).All(x => x);
 
     internal sealed record Restock(uint[] DataIds, (uint ItemId, int Amount)[] Items) : ITask
     {
@@ -257,53 +264,105 @@ internal static class SummoningBell
     }
 
     internal sealed class RestockExecutor(
-        ArtisanIpc artisan,
+        AutoRetainerIpc autoRetainer,
         MovementController movementController,
         IObjectTable objectTable,
         GameFunctions gameFunctions,
-        ICondition condition) : TaskExecutor<Restock>
+        ICondition condition,
+        ILogger<RestockExecutor> logger) : TaskExecutor<Restock>, IStoppable
     {
+        private static readonly TimeSpan StartTime = TimeSpan.FromMinutes(1);
         private static readonly TimeSpan GiveUpAfter = TimeSpan.FromMinutes(5);
-        private static readonly TimeSpan StartTime = TimeSpan.FromSeconds(10);
 
         private DateTime _giveUpAt;
-        private DateTime? _sentAt;
-        private bool _seenBusy;
+        private DateTime _nextTry;
+        private bool _asked;
+        private int[] _before = [];
 
         protected override bool Start()
         {
-            _giveUpAt = DateTime.Now + GiveUpAfter;
+            Active = true;
+            _giveUpAt = DateTime.Now + StartTime;
+            _before = [.. Task.Items.Select(x => Inventory.Count(x.ItemId))];
             return true;
         }
 
         public override ETaskResult Update()
         {
             if (DateTime.Now > _giveUpAt)
-                throw new TaskException(_LE("Artisan didn't finish taking items from your retainers within {0} minutes", GiveUpAfter.TotalMinutes));
-
-            if (_sentAt != null)
             {
-                ArtisanStatus status = artisan.GetStatus();
-                if (status == ArtisanStatus.Unavailable)
-                    throw Craft.ArtisanMissing();
-                if (status != ArtisanStatus.Idle || condition[ConditionFlag.OccupiedSummoningBell])
-                {
-                    _seenBusy = true;
-                    return ETaskResult.StillRunning;
-                }
-
-                return _seenBusy || DateTime.Now - _sentAt >= StartTime ? ETaskResult.TaskComplete : ETaskResult.StillRunning;
+                bool asked = _asked;
+                StopNow();
+                throw new TaskException(asked
+                    ? _LE("AutoRetainer didn't finish within {0} minutes", GiveUpAfter.TotalMinutes)
+                    : _LE("AutoRetainer didn't start at the summoning bell"));
             }
 
-            if (!Approach(Task.DataIds, gameFunctions, movementController, objectTable, condition, out _))
+            if (DateTime.Now < _nextTry)
+                return ETaskResult.StillRunning;
+            _nextTry = DateTime.Now.AddSeconds(1);
+
+            if (!_asked)
+            {
+                if (!Approach(Task.DataIds, gameFunctions, movementController, objectTable, condition, out _) ||
+                    !autoRetainer.Withdraw(Task.Items))
+                    return ETaskResult.StillRunning;
+
+                logger.LogInformation("AutoRetainer is taking {Items} from the retainers",
+                    string.Join(", ", Task.Items.Select(x => string.Create(CultureInfo.InvariantCulture, $"{x.Amount}x {x.ItemId}"))));
+                _asked = true;
+                _giveUpAt = DateTime.Now + GiveUpAfter;
+                return ETaskResult.StillRunning;
+            }
+
+            if (autoRetainer.IsBusy)
                 return ETaskResult.StillRunning;
 
-            if (!artisan.Restock(Task.Items))
-                throw Craft.ArtisanMissing();
-            _sentAt = DateTime.Now;
-            return ETaskResult.StillRunning;
+            if (condition[ConditionFlag.OccupiedSummoningBell])
+            {
+                CloseBell();
+                return ETaskResult.StillRunning;
+            }
+
+            Active = false;
+            return GotAll(Task.Items, _before, x => Inventory.Count(x))
+                ? ETaskResult.TaskComplete
+                : throw new TaskException(_LE("they didn't have everything, or your inventory is full"));
         }
 
+        public void StopNow()
+        {
+            Active = false;
+            if (!_asked)
+                return;
+
+            _asked = false;
+            autoRetainer.StopTasks();
+            CloseBell();
+        }
+
+        public override bool ShouldInterruptOnDamage() => false;
+    }
+
+    internal sealed record RestockDone : IOptionalGroupEnd
+    {
+        public bool RetryStep => true;
+
+        public void OnFailed(Exception exception)
+        {
+            Active = false;
+            RestockRetry.Failed();
+            Svc.Chat.Print(_LF("Couldn't get all materials from your retainers: {0}. Carrying on without them.",
+                TaskException.ShownText(exception).TrimEnd('.', '。')), CommandHandler.MessageTag, CommandHandler.TagColor);
+        }
+
+        public override string ToString() => "RestockDone";
+    }
+
+    internal sealed class RestockDoneExecutor : TaskExecutor<RestockDone>
+    {
+        protected override bool Start() => true;
+        public override ETaskResult Update() => ETaskResult.TaskComplete;
         public override bool ShouldInterruptOnDamage() => false;
     }
 

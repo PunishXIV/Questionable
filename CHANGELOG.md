@@ -1,12 +1,4 @@
-- Other plugins such as Reliquary can now have Questionable run a repeatable quest again after you've done it once, for the relic upgrades that repeat per job. -Kage
-- Bug fix: If Knightshopper is set to count your MogVault storage, quest items sitting on a retainer no longer make it buy too few or nothing at all. -Kage
-- When the game briefly refuses to let you talk to or use something ("Cannot execute at this time."), Questionable now keeps trying for about 15 seconds instead of 5 before it stops. -Kage
-- Bug fix: Black Mages who run out of MP before a quest step that needs a spell (such as the golems in "Golems Gone Wild") now get their MP back first instead of stopping with "Unable to use action". -Kage
-- Bug fix: some quest items were used a second time after they had already worked, which stopped Questionable (such as the syrup in "Gift for a Fan"). -Kage
-- Bug fix: quest steps that need one exact skill (such as Bootshine on a training stone) now also work when Wrath Combo would turn that skill into the next one of your combo. -Kage
-- When a craft needs a piece of gear that's in your Armoury Chest, Questionable now tells you to move it to your inventory instead of stopping with an unclear Artisan error. -Kage
-- Bug fix: some quest battles never ended after the last enemy died (such as "Shades of Shatotto"), because their opening scene was skipped too early. Questionable now lets the scene start first, so battle scenes are skipped about 3 seconds later. -Kage
-- When Gather & Chill stops because your inventory is nearly full, Questionable now tells you to make room instead of saying there's nothing left to gather. -Kage
-- Some quests want you to weaken an enemy and then use an item on it (such as "Shocking Discoveries"). If your attacks keep killing it first, Questionable now stops after three tries and asks you to do that part yourself. -Kage
-- Bug fix: "Like Sire Like Fledgling" showed as locked even though you could take it, until you had opened the Gold Saucer window or after you had retired your race chocobo. -Kage
-- Questionable no longer travels to an aetheryte or aethernet shard you already have before carrying on with the quest. -Kage
+- Feature: craft quests can now take their materials and finished parts (such as ingots) from your retainers first. This needs MogVault and the latest AutoRetainer (4.6.2.37 or newer, currently its testing version). Whatever your retainers don't have is still bought, gathered or crafted, and without those plugins nothing changes. -Kage
+- When a craft doesn't come out high quality and the quest needs it, Questionable now says so instead of showing an unclear Artisan error. -Kage
+- When your inventory is too full to craft, Questionable now tells you to make room. -Kage
+- Bug fix: if you lost the mount an allied society quest gives you (such as the Sanuwa in "Vanish, Vile Vundu"), Questionable could travel on before you were back on it, so the quest couldn't be finished. -Kage

@@ -46,6 +46,7 @@ internal static class ServiceCollectionExtensions
     public static void AddTaskRegistrations(IServiceCollection serviceCollection)
     {
         serviceCollection.AddTaskFactory<QuestCleanUp.CheckAlliedSocietyMount>();
+        serviceCollection.AddTaskExecutor<QuestCleanUp.WaitForMount, QuestCleanUp.WaitForMountExecutor>();
         serviceCollection.AddTaskFactoryAndExecutor<QuestCleanUp.CloseAddonTask, QuestCleanUp.CloseAddonFactory, QuestCleanUp.CloseAddonExecutor>();
         serviceCollection.AddTaskExecutor<AbandonQuest.Task, AbandonQuest.Executor>();
         serviceCollection.AddTaskFactory<CleanUpOtherQuests.Factory>();
@@ -67,6 +68,7 @@ internal static class ServiceCollectionExtensions
         serviceCollection.AddTaskExecutor<SummoningBell.Reach, SummoningBell.ReachExecutor>();
         serviceCollection.AddTaskExecutor<SummoningBell.Send, SummoningBell.SendExecutor>();
         serviceCollection.AddTaskExecutor<SummoningBell.Restock, SummoningBell.RestockExecutor>();
+        serviceCollection.AddTaskExecutor<SummoningBell.RestockDone, SummoningBell.RestockDoneExecutor>();
         serviceCollection.AddTaskExecutor<SummoningBell.Done, SummoningBell.DoneExecutor>();
         serviceCollection
             .AddTaskFactoryAndExecutor<RedeemRewardItems.Task, RedeemRewardItems.Factory, RedeemRewardItems.Executor>();

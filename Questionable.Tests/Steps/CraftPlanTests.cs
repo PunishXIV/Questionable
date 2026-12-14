@@ -76,6 +76,37 @@ public sealed class CraftPlanTests
         Assert.Equal((3, 6), (bought.Amount, bought.Total));
     }
 
+    [Fact]
+    public void RetainerParts_SkipTheirMaterials()
+    {
+        var plan = Make([(1, 1)], Job.CRP, With(retainers: new() { [2] = 5, [3] = 1 }, vendor: [4]));
+        Assert.Equal((2, ESource.Retainers), (Only(plan, 2).Amount, Only(plan, 2).Source));
+        Assert.Equal((1, ESource.Retainers), (Only(plan, 3).Amount, Only(plan, 3).Source));
+        Assert.DoesNotContain(plan.Materials, x => x.ItemId is 5 or 6);
+        Assert.Equal([1u], plan.Crafts.Select(x => x.ItemId));
+    }
+
+    [Fact]
+    public void TooFewRetainerParts_CraftsTheRest()
+    {
+        var plan = Make([(1, 1)], Job.CRP, With(retainers: new() { [2] = 1 }, vendor: [4, 5, 6]));
+        Assert.Equal(1, Only(plan, 2).Amount);
+        Assert.Equal(3, Only(plan, 5).Amount);
+        Assert.Equal(1, Assert.Single(plan.Crafts, x => x.ItemId == 2).Runs);
+    }
+
+    [Fact]
+    public void SharedRetainerPart_CountsOnce()
+    {
+        var plan = Make([(1, 1), (1, 1)], Job.CRP, With(retainers: new() { [2] = 3 }, vendor: [4, 5, 6]));
+        Assert.Equal(3, Only(plan, 2).Amount);
+        Assert.Equal(1, Assert.Single(plan.Crafts, x => x.ItemId == 2).Runs);
+    }
+
+    [Fact]
+    public void QuestItem_IsNotTakenFromRetainers() =>
+        Assert.DoesNotContain(Make([(1, 1)], Job.CRP, With(retainers: new() { [1] = 1 })).Materials, x => x.ItemId == 1);
+
     [Theory]
     [InlineData(10, 6)]
     [InlineData(5, 1)]
