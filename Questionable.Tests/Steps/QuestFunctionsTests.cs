@@ -600,6 +600,47 @@ public sealed class QuestFunctionsTests
     }
 
     [Fact]
+    public void FinishedCraft_StaysReadyOnCombatJob()
+    {
+        _catalog.Add(Daily(1494, EAlliedSociety.Ixal), QuestTestData.Seq(2, new QuestStep(EInteractionType.Combat, null, new(1, 0, 0), 154)));
+        foreach (ushort craft in new ushort[] { 1495, 1496 })
+        {
+            _catalog.Add(Daily(craft, EAlliedSociety.Ixal), QuestTestData.Seq(255,
+                new QuestStep(EInteractionType.Craft, null, null, 154) { ItemId = 8092, ItemCount = 1 },
+                new QuestStep(EInteractionType.CompleteQuest, 2, new(2, 0, 0), 154)));
+            _state.Sequences[craft] = 255;
+        }
+
+        _state.Guide = new(EScenarioGuideState.Ready, 0);
+        _state.TrackedQuestIds = [1496, 1495, 1494];
+        _state.Sequences[1494] = 2;
+        _state.TerritoryType = 154;
+
+        uint known = 0;
+        // On a crafter, then on a combat job.
+        foreach (uint icon in new uint[] { 71025, 71031 })
+        {
+            known = GameQuestState.LastIcon(known, icon);
+            _state.ReadyToTurnIn.Clear();
+            if (known == 71025)
+                _state.ReadyToTurnIn.UnionWith([1495, 1496]);
+
+            Assert.Equal(new QuestId(1494), _functions.GetCurrentQuestInternal(allowNewMsq: true).CurrentQuest);
+        }
+    }
+
+    [Theory]
+    [InlineData(71025, 0, 71025)]
+    [InlineData(71025, 71031, 71025)]
+    [InlineData(71021, 71032, 71021)]
+    [InlineData(71025, 71035, 71025)]
+    [InlineData(71025, 71021, 71021)]
+    [InlineData(71021, 71025, 71025)]
+    [InlineData(0, 71031, 0)]
+    public void QuestIcon_IgnoresWrongJob(uint known, uint current, uint expected) =>
+        Assert.Equal(expected, GameQuestState.LastIcon(known, current));
+
+    [Fact]
     public void EmptyGuide_FallsBackToReadyQuest()
     {
         _catalog.Add(TestQuestInfo.Create(30, mainScenario: true));

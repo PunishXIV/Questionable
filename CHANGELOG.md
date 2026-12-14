@@ -4,3 +4,4 @@
 - "Lowest level that can take the quest" and the "Auto" job settings now skip jobs whose weapon isn't in your Armoury Chest (for example on a retainer) and pick the next one. -Kage
 - Bug fix: when the game won't switch jobs while picking up or handing in a quest (missing weapon, full Armoury Chest), Questionable now stops and tells you why instead of trying forever. -Kage
 - Bug fix: when a class quest needs you without a soul crystal (such as Gladiator), Questionable no longer takes off your current job's crystal if the job switch is slow or fails. -Kage
+- Bug fix: with several allied society dailies open (such as "Trust, but Verify" and "Misdirected Woo"), Questionable no longer keeps switching between your combat job and your crafter without finishing either. -Kage

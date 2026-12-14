@@ -108,12 +108,14 @@ internal sealed unsafe class GameQuestState(
         // The game rebuilds this list after every quest change; an icon is 0 until that's done.
         foreach (ref readonly QuestTodoList.TrackedQuest quest in UIState.Instance()->QuestTodoList.Todo.TrackedQuests.AsSpan())
         {
-            if (quest.IconId != 0)
-                _questIcons[quest.QuestId] = quest.IconId;
+            _questIcons[quest.QuestId] = LastIcon(_questIcons.GetValueOrDefault(quest.QuestId), quest.IconId);
         }
 
         return _questIcons.GetValueOrDefault(questId) == TurnInIcon;
     }
+
+    // On a job that can't do the quest the icon is 7103x, finished or not (1494, 1495).
+    internal static uint LastIcon(uint known, uint current) => current is 0 or >= 71030 and < 71040 ? known : current;
 
     public bool HasCraftMaterials(uint itemId)
     {
