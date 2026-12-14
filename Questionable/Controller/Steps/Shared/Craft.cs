@@ -42,6 +42,9 @@ internal static class Craft
             .SelectMany(x => x.Steps)
             .LastOrDefault(x => x is { InteractionType: EInteractionType.Interact, DataId: not null });
 
+    // Handing the quest in yourself takes the crafted items (580).
+    internal static bool MovedOn(byte? startSequence, byte? sequence) => startSequence != null && sequence != startSequence;
+
     internal static LocalText? ShortReason(string item, int freeSlots, IReadOnlyList<CraftingItem> targets,
         Func<CraftingItem, int> countItems) =>
         freeSlots == 0
@@ -299,6 +302,7 @@ internal static class Craft
         private Progress _progress = null!;
         private readonly Stopwatch _elapsed = new();
         private Guid? _operationId;
+        private byte? _startSequence;
 
         protected override unsafe bool Start()
         {
@@ -397,6 +401,7 @@ internal static class Craft
 
         private bool StartTracking()
         {
+            _startSequence = QuestSequence;
             // Artisan has no cancel for just our work.
             _elapsed.Restart();
             _operationId = state.Id ??
@@ -436,7 +441,7 @@ internal static class Craft
             bool finished;
             try
             {
-                finished = _progress.Update(status, IsObjectiveMet(), _elapsed.Elapsed);
+                finished = _progress.Update(status, MovedOn(_startSequence, QuestSequence) || IsObjectiveMet(), _elapsed.Elapsed);
             }
             catch (TaskException) when (_progress.StoppedShort)
             {
@@ -670,6 +675,8 @@ internal static class Craft
 
             return true;
         }
+
+        private byte? QuestSequence => questFunctions.GetQuestProgressInfo(Task.Quest.Id)?.Sequence;
 
         private bool IsObjectiveMet()
         {

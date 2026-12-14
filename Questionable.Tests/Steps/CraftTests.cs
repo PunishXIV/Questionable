@@ -49,6 +49,14 @@ public sealed class CraftTests
             Assert.Contains(expected, reason, StringComparison.Ordinal);
     }
 
+    [Theory]
+    [InlineData((byte)255, null, true)]
+    [InlineData((byte)3, (byte)4, true)]
+    [InlineData((byte)255, (byte)255, false)]
+    [InlineData(null, null, false)]
+    public void HandedInQuest_MovedOn(byte? start, byte? now, bool expected) =>
+        Assert.Equal(expected, Craft.MovedOn(start, now));
+
     [Fact]
     public void NothingCrafted_NeedsAll()
     {

@@ -1,4 +1,1 @@
-- Feature: craft quests can now take their materials and finished parts (such as ingots) from your retainers first. This needs MogVault and the latest AutoRetainer (4.6.2.37 or newer, currently its testing version). Whatever your retainers don't have is still bought, gathered or crafted, and without those plugins nothing changes. -Kage
-- When a craft doesn't come out high quality and the quest needs it, Questionable now says so instead of showing an unclear Artisan error. -Kage
-- When your inventory is too full to craft, Questionable now tells you to make room. -Kage
-- Bug fix: if you lost the mount an allied society quest gives you (such as the Sanuwa in "Vanish, Vile Vundu"), Questionable could travel on before you were back on it, so the quest couldn't be finished. -Kage
+- Bug fix: handing a crafting quest in yourself while Questionable was still finishing the craft no longer stops it with an Artisan error (such as "All of Your Beeswax"). -Kage
