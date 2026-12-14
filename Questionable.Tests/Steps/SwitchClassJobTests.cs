@@ -1,4 +1,5 @@
 using ECommons.ExcelServices;
+using Questionable.Controller.Steps;
 using Questionable.Controller.Steps.Shared;
 using Questionable.Model.Questing;
 using Questionable.Tests.TestData;
@@ -27,6 +28,15 @@ public sealed class SwitchClassJobTests
     [InlineData(Job.ADV, Job.BLU, false)]
     public void NeedsSwitch_JobQuest(Job accepted, Job current, bool expected) =>
         Assert.Equal(expected, SwitchClassJob.NeedsSwitch(accepted, current, [Job.DRK], 30, 30, 30));
+
+    [Theory]
+    [InlineData(false, false, false, false, null)]
+    [InlineData(false, false, true, true, typeof(TaskException))]
+    [InlineData(false, false, true, false, typeof(NeedsPlayerException))]
+    [InlineData(false, true, false, true, typeof(NeedsPlayerException))]
+    [InlineData(true, false, false, true, typeof(NeedsPlayerException))]
+    public void RefusedSwitch_Stops(bool armoryFull, bool itemsMissing, bool timedOut, bool canEquip, Type? expected) =>
+        Assert.Equal(expected, SwitchClassJob.Attempt.Refusal(Job.WAR, armoryFull, itemsMissing, timedOut, _ => canEquip)?.GetType());
 
     [Fact]
     public void NeedsSwitch_ClassQuestOnJob_Stays() =>

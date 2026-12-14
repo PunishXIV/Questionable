@@ -581,7 +581,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
             _acceptStalls = (CurrentQuest.Quest.Id, stalls);
             if (stalls > maxStalls)
             {
-                _acceptStalls = default;
                 _stopPolicy.ReportStuckLimit(CurrentQuest.Quest, maxStalls);
                 _reports.Problem(EProblemKind.Stuck);
                 Stop("Stuck after retries");
@@ -1240,6 +1239,9 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
             StopArmed($"Stop after accept [{questId}]");
     }
 
+    // Crystalline Mean quests open after several deliveries, each one a talk without a quest (3228).
+    internal void ClearAcceptStalls() => _acceptStalls = default;
+
     public override void Stop(string label) => Stop(label, clearQuest: true);
 
     public void StopFromUi(string label) => Stop(label, clearQuest: true, policyReason: QuestStopPolicy.UiStopReason);
@@ -1278,6 +1280,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
             StopAfterAttune = false;
         }
         AttuneStopDue = false;
+        ClearAcceptStalls();
         _recovery.Reset();
         _highlightObject.SetHighlight([]);
         using IDisposable? scope = _logger.BeginScope($"Stop/{label}");

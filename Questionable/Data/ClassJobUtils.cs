@@ -136,7 +136,8 @@ internal sealed class ClassJobUtils
         }
 
         return jobGearSets
-            .OrderByDescending(x => x.Level)
+            .OrderByDescending(x => CanEquip(x.ClassJob))
+            .ThenByDescending(x => x.Level)
             .ThenByDescending(x => x.ItemLevel)
             .ThenByDescending(x => x.ClassJob switch
             {
@@ -255,19 +256,64 @@ internal sealed class ClassJobUtils
         if (PlayerState.Instance()->CurrentClassJobId == (uint)classJob)
             return true;
 
+        RaptureGearsetModule.GearsetEntry* gearset = FindGearset(classJob);
+        if (gearset == null)
+            return false;
+
+        if (CanSwitchJob && EzThrottler.Throttle("EquipGearset", 2000))
+            RaptureGearsetModule.Instance()->EquipGearset(gearset->Id);
+        return true;
+    }
+
+    public static unsafe bool CanEquip(Job classJob)
+    {
+        if (PlayerState.Instance()->CurrentClassJobId == (uint)classJob)
+            return true;
+
+        RaptureGearsetModule.GearsetEntry* gearset = FindGearset(classJob);
+        return gearset != null && HasMainHand(gearset->Items[0].ItemId);
+    }
+
+    private static unsafe RaptureGearsetModule.GearsetEntry* FindGearset(Job classJob)
+    {
         RaptureGearsetModule* gearsetModule = RaptureGearsetModule.Instance();
-        if (gearsetModule != null)
+        if (gearsetModule == null)
+            return null;
+
+        RaptureGearsetModule.GearsetEntry* first = null;
+        for (int i = 0; i < 100; ++i)
         {
-            for (int i = 0; i < 100; ++i)
-            {
-                RaptureGearsetModule.GearsetEntry* gearset = gearsetModule->GetGearset(i);
-                if (gearset->Flags.HasFlag(RaptureGearsetModule.GearsetFlag.Exists) && gearset->ClassJob == (byte)classJob)
-                {
-                    if (CanSwitchJob && EzThrottler.Throttle("EquipGearset", 2000))
-                        gearsetModule->EquipGearset(gearset->Id);
-                    return true;
-                }
-            }
+            RaptureGearsetModule.GearsetEntry* gearset = gearsetModule->GetGearset(i);
+            if (!gearset->Flags.HasFlag(RaptureGearsetModule.GearsetFlag.Exists) || gearset->ClassJob != (byte)classJob)
+                continue;
+
+            if (HasMainHand(gearset->Items[0].ItemId))
+                return gearset;
+            if (first == null)
+                first = gearset;
+        }
+        return first;
+    }
+
+    // The game only equips a main hand from these two places, never from the bags.
+    private static unsafe bool HasMainHand(uint mainHand)
+    {
+        InventoryManager* inventory = InventoryManager.Instance();
+        InventoryContainer* equipped = inventory->GetInventoryContainer(InventoryType.EquippedItems);
+        InventoryContainer* armory = inventory->GetInventoryContainer(InventoryType.ArmoryMainHand);
+        return equipped != null && equipped->Items != null && ContainsItem(new(equipped->Items, 1), mainHand) ||
+               armory != null && armory->Items != null && ContainsItem(new(armory->Items, armory->Size), mainHand);
+    }
+
+    internal static bool ContainsItem(ReadOnlySpan<InventoryItem> items, uint gearsetItem)
+    {
+        foreach (ref readonly InventoryItem item in items)
+        {
+            uint itemId = item.ItemId;
+            if (itemId != 0 && (item.Flags & InventoryItem.ItemFlags.HighQuality) != 0)
+                itemId += 1_000_000;
+            if (itemId != 0 && itemId == gearsetItem)
+                return true;
         }
         return false;
     }

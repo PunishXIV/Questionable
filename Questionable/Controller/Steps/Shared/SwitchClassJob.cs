@@ -57,8 +57,7 @@ internal static class SwitchClassJob
         public override string ToString() => $"SwitchJob({ClassJob})";
     }
 
-    internal sealed class Executor(ClassJobUtils classJobUtils, IDataManager dataManager)
-        : DelayedTaskExecutor<Task>(TimeSpan.Zero), IToastAware
+    internal sealed class Attempt(Job job, IDataManager dataManager)
     {
         // "Insufficient Armoury Chest space."
         private static readonly uint[] ArmoryFullMessages = [722, 759];
@@ -66,43 +65,66 @@ internal static class SwitchClassJob
         private const uint ItemsMissingMessage = 760;
         private bool _armoryFull;
         private bool _itemsMissing;
+        private DateTime? _giveUpAt;
 
-        protected override unsafe bool StartInternal()
+        public Job Job => job;
+
+        public void ThrowIfRefused()
         {
+            if (!ClassJobUtils.CanSwitchJob)
+                _giveUpAt = null;
+            else
+                _giveUpAt ??= DateTime.Now.AddSeconds(15);
+
+            if (Refusal(job, _armoryFull, _itemsMissing, DateTime.Now > _giveUpAt, ClassJobUtils.CanEquip) is { } refusal)
+                throw refusal;
+        }
+
+        internal static Exception? Refusal(Job job, bool armoryFull, bool itemsMissing, bool timedOut, Func<Job, bool> canEquip)
+        {
+            if (armoryFull)
+                return new NeedsPlayerException(_LE("The Armoury Chest is full, so the game won't switch to {0}. Make room in it, then restart Questionable.", job));
+            if (itemsMissing || timedOut && !canEquip(job))
+                return new NeedsPlayerException(_LE("The {0} gearset is missing items, so the game won't switch to it. Update the gearset, then restart Questionable.", job));
+            return timedOut ? new TaskException(_LE("Could not switch to {0}", job)) : null;
+        }
+
+        public void OnErrorToast(string text)
+        {
+            _armoryFull |= ArmoryFullMessages.Any(id =>
+                GameFunctions.GameStringEquals(text, dataManager.GetString<LogMessage>(id, x => x.Text)));
+            _itemsMissing |= GameFunctions.GameStringEquals(text,
+                dataManager.GetString<LogMessage>(ItemsMissingMessage, x => x.Text));
+        }
+    }
+
+    internal sealed class Executor(ClassJobUtils classJobUtils, IDataManager dataManager)
+        : DelayedTaskExecutor<Task>(TimeSpan.Zero), IToastAware
+    {
+        private Attempt? _attempt;
+
+        protected override bool StartInternal()
+        {
+            _attempt ??= new(Task.ClassJob, dataManager);
             if (!classJobUtils.SwitchJob(Task.ClassJob))
                 throw new NeedsPlayerException(_LE("No gearset found for {0}", Task.ClassJob));
             return true;
         }
 
-        private DateTime? _giveUpAt;
-
-        protected unsafe override ETaskResult UpdateInternal()
+        protected override ETaskResult UpdateInternal()
         {
-            if (PlayerState.Instance()->CurrentClassJobId == (uint)Task.ClassJob)
+            if (IsCurrentJob(Task.ClassJob))
                 return ETaskResult.TaskComplete;
-            if (_armoryFull)
-                throw new NeedsPlayerException(_LE("The Armoury Chest is full, so the game won't switch to {0}. Make room in it, then restart Questionable.", Task.ClassJob));
-            if (_itemsMissing)
-                throw new NeedsPlayerException(_LE("The {0} gearset is missing items, so the game won't switch to it. Update the gearset, then restart Questionable.", Task.ClassJob));
-            if (!ClassJobUtils.CanSwitchJob)
-            {
-                _giveUpAt = null;
-                return ETaskResult.StillRunning;
-            }
-            _giveUpAt ??= DateTime.Now.AddSeconds(15);
-            if (DateTime.Now > _giveUpAt)
-                throw new TaskException(_LE("Could not switch to {0}", Task.ClassJob));
-            if (EzThrottler.Throttle("SwitchJob"))
+
+            _attempt?.ThrowIfRefused();
+            if (ClassJobUtils.CanSwitchJob && EzThrottler.Throttle("SwitchJob"))
                 StartInternal();
             return ETaskResult.StillRunning;
         }
 
         public bool OnErrorToast(SeString message)
         {
-            _armoryFull |= ArmoryFullMessages.Any(id =>
-                GameFunctions.GameStringEquals(message.TextValue, dataManager.GetString<LogMessage>(id, x => x.Text)));
-            _itemsMissing |= GameFunctions.GameStringEquals(message.TextValue,
-                dataManager.GetString<LogMessage>(ItemsMissingMessage, x => x.Text));
+            _attempt?.OnErrorToast(message.TextValue);
             return false;
         }
 

@@ -1,4 +1,5 @@
 using ECommons.ExcelServices;
+using FFXIVClientStructs.FFXIV.Client.Game;
 using Questionable.Data;
 using Xunit;
 
@@ -28,4 +29,20 @@ public sealed class ClassJobUtilsTests
     [InlineData(Job.WAR)]
     public void JobStoneFor_JobHasNone(Job job) =>
         Assert.Null(ClassJobUtils.JobStoneFor(job, Job.SCH));
+
+    [Theory]
+    [InlineData(123, false, 123, true)]
+    [InlineData(123, true, 1_000_123, true)]
+    [InlineData(123, false, 1_000_123, false)]
+    [InlineData(123, true, 123, false)]
+    [InlineData(0, false, 0, false)]
+    public void ContainsItem_ChecksQuality(uint itemId, bool highQuality, uint saved, bool expected)
+    {
+        var items = new InventoryItem[2];
+        items[1].ItemId = itemId;
+        if (highQuality)
+            items[1].Flags = InventoryItem.ItemFlags.HighQuality;
+
+        Assert.Equal(expected, ClassJobUtils.ContainsItem(items, saved));
+    }
 }

@@ -1,1 +1,6 @@
 - Bug fix: handing a crafting quest in yourself while Questionable was still finishing the craft no longer stops it with an Artisan error (such as "All of Your Beeswax"). -Kage
+- Bug fix: Crystalline Mean quests (such as "Fishing for Confidence") no longer stop with "still stuck after 3 retries" while your deliveries are going through. -Kage
+- When an NPC wants a delivery item you don't have, Questionable now stops and tells you which item instead of waiting. -Kage
+- "Lowest level that can take the quest" and the "Auto" job settings now skip jobs whose weapon isn't in your Armoury Chest (for example on a retainer) and pick the next one. -Kage
+- Bug fix: when the game won't switch jobs while picking up or handing in a quest (missing weapon, full Armoury Chest), Questionable now stops and tells you why instead of trying forever. -Kage
+- Bug fix: when a class quest needs you without a soul crystal (such as Gladiator), Questionable no longer takes off your current job's crystal if the job switch is slow or fails. -Kage

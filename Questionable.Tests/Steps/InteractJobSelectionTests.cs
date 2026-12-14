@@ -101,7 +101,18 @@ public sealed class InteractJobSelectionTests
     [Fact]
     public void LowestCombatJob_SkipsCrafters() =>
         Assert.Equal(Job.PLD, Interact.LowestCombatJob([Job.WAR, Job.CRP, Job.PLD, Job.DRG],
-            x => x switch { Job.WAR => 100, Job.CRP => 10, Job.PLD => 72, _ => 90 }));
+            x => x switch { Job.WAR => 100, Job.CRP => 10, Job.PLD => 72, _ => 90 }, _ => true));
+
+    [Theory]
+    [InlineData(Job.PLD, Job.DRG)]
+    [InlineData(Job.DRG, Job.PLD)]
+    public void LowestCombatJob_SkipsMissingWeapon(Job missing, Job expected) =>
+        Assert.Equal(expected, Interact.LowestCombatJob([Job.WAR, Job.PLD, Job.DRG],
+            x => x switch { Job.WAR => 100, Job.PLD => 72, _ => 90 }, x => x != missing));
+
+    [Fact]
+    public void LowestCombatJob_NoWeapons_IsNone() =>
+        Assert.Equal(Job.ADV, Interact.LowestCombatJob([Job.WAR, Job.PLD], _ => 50, _ => false));
 
     [Theory]
     [InlineData(false, Job.ADV, Job.MCH)]

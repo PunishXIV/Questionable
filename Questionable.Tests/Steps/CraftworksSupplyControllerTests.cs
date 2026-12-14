@@ -21,4 +21,13 @@ public sealed class CraftworksSupplyControllerTests
         Assert.Null(CraftworksSupplyController.Pick([low],
             new HashSet<(InventoryType, short)> { (InventoryType.Inventory1, 3) }));
     }
+
+    [Fact]
+    public void MissingItem_WaitsTwoSeconds()
+    {
+        DateTime now = new(2026, 12, 14, 12, 0, 0);
+        Assert.False(CraftworksSupplyController.IsMissing(null, now));
+        Assert.False(CraftworksSupplyController.IsMissing(now.AddSeconds(-1), now));
+        Assert.True(CraftworksSupplyController.IsMissing(now.AddSeconds(-2), now));
+    }
 }

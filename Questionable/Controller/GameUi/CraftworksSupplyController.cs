@@ -17,21 +17,27 @@ internal sealed class CraftworksSupplyController : IDisposable
 
     private static readonly string[] HelpAddons = ["HowTo", "HowToNotice"];
     private static readonly TimeSpan DeliverWait = TimeSpan.FromSeconds(5);
+    private static readonly TimeSpan MissingWait = TimeSpan.FromSeconds(2);
 
     private readonly QuestController _questController;
     private readonly GameGuiAdapter _gameGui;
     private readonly IFramework _framework;
+    private readonly IChatGui _chatGui;
+    private readonly IDataManager _dataManager;
     private readonly ILogger<CraftworksSupplyController> _logger;
     private readonly HashSet<(InventoryType, short)> _handed = [];
     private DateTime _deliveredAt;
+    private DateTime? _missingSince;
     private int _tries;
 
     public CraftworksSupplyController(QuestController questController, GameGuiAdapter gameGui, IFramework framework,
-        ILogger<CraftworksSupplyController> logger)
+        IChatGui chatGui, IDataManager dataManager, ILogger<CraftworksSupplyController> logger)
     {
         _questController = questController;
         _gameGui = gameGui;
         _framework = framework;
+        _chatGui = chatGui;
+        _dataManager = dataManager;
         _logger = logger;
         _framework.Update += Update;
     }
@@ -44,6 +50,8 @@ internal sealed class CraftworksSupplyController : IDisposable
             .ThenByDescending(x => x.Collectability)
             .Cast<Candidate?>()
             .FirstOrDefault();
+
+    internal static bool IsMissing(DateTime? since, DateTime now) => now - since >= MissingWait;
 
     private unsafe void Update(IFramework framework)
     {
@@ -72,8 +80,11 @@ internal sealed class CraftworksSupplyController : IDisposable
             }
         }
 
+        if (_deliveredAt != default)
+            _questController.ClearAcceptStalls();
         _handed.Clear();
         _deliveredAt = default;
+        _missingSince = null;
         _tries = 0;
     }
 
@@ -116,6 +127,7 @@ internal sealed class CraftworksSupplyController : IDisposable
 
         if (Pick(Candidates(itemId), _handed) is { } item)
         {
+            _missingSince = null;
             _handed.Add((item.Container, item.Slot));
             _logger.LogInformation("Handing over item {ItemId} from {Container}/{Slot} to {Addon}", itemId,
                 item.Container, item.Slot, name);
@@ -131,8 +143,15 @@ internal sealed class CraftworksSupplyController : IDisposable
 
         if (_handed.Count == 0)
         {
-            if (EzThrottler.Throttle("CraftworksSupplyEmpty", 10_000))
-                _logger.LogWarning("{Addon} wants item {ItemId}, but none is in the bags", name, itemId);
+            _missingSince ??= DateTime.Now;
+            if (!IsMissing(_missingSince, DateTime.Now))
+                return;
+
+            _missingSince = null;
+            _logger.LogWarning("{Addon} wants item {ItemId}, but none is in the bags", name, itemId);
+            _chatGui.PrintError(_LF("Stopped: this delivery needs {0}, and you have none in your inventory. Get one, then press Start.",
+                _dataManager.ItemName(itemId)), CommandHandler.MessageTag, CommandHandler.TagColor);
+            _questController.Stop("Delivery item missing");
             return;
         }
 

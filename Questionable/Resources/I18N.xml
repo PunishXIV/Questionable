@@ -5001,6 +5001,11 @@
     <Value lang="ko">에테라이트 이용권 대신 길을 냈습니다. 이용권을 쓰려면 게임 텔레포 설정의 '에테라이트 이용권 사용'을 바꾸세요.</Value>
   </Entry>
   <Entry>
+    <!-- Found in: ../Questionable/Controller/GameUi/CraftworksSupplyController.cs -->
+    <Key>Stopped: this delivery needs {0}, and you have none in your inventory. Get one, then press Start.</Key>
+    <Value lang="en">Stopped: this delivery needs {0}, and you have none in your inventory. Get one, then press Start.</Value>
+  </Entry>
+  <Entry>
     <!-- Found in: ../Questionable/Controller/GameUi/YesNoChoiceHandler.cs -->
     <Key>Stopped: this reward would go over a currency cap. Spend some first, or turn on 'Keep going when a reward goes over a currency cap' on the Questing settings page.</Key>
     <Value lang="en">Stopped: this reward would go over a currency cap. Spend some first, or turn on 'Keep going when a reward goes over a currency cap' on the Questing settings page.</Value>
