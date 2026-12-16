@@ -236,6 +236,15 @@
           }
         },
         {
+          "Position": [-425.56998, -159.05414, -408.56833],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-409.87262, -158.89125, -426.68805],
+            "StopDistance": 3
+          },
+          "Comment": "vnav workaround: straight walk; the route ends 21 y short of the NPC, past QST's own 20 y straight walk"
+        },
+        {
           "DataId": 1041791,
           "Position": [-409.87262, -158.89125, -426.68805],
           "InteractionType": "Say",

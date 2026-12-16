@@ -8,6 +8,19 @@
       "TerritoryId": 140,
       "Steps": [
         {
+          "Comment": "vnav workaround: door",
+          "DataId": 2001715,
+          "Position": [23.23944, 2.090454, -0.015319824],
+          "TerritoryId": 212,
+          "InteractionType": "Interact",
+          "TargetTerritoryId": 212,
+          "SkipConditions": {
+            "StepIf": {
+              "ExtraCondition": "WakingSandsSolar"
+            }
+          }
+        },
+        {
           "DataId": 1006690,
           "Position": [39.261353, 1.2148079, 0.8086548],
           "TerritoryId": 212,
@@ -20,6 +33,34 @@
       "Sequence": 1,
       "TerritoryId": 140,
       "Steps": [
+        {
+          "DataId": 2001715,
+          "Position": [23.23944, 2.090454, -0.015319824],
+          "TerritoryId": 212,
+          "InteractionType": "Interact",
+          "TargetTerritoryId": 212,
+          "Comment": "vnav workaround: door; Out of the Solar; MappingTheRealm walks into this door",
+          "SkipConditions": {
+            "StepIf": {
+              "ExtraCondition": "WakingSandsMainArea",
+              "NotInTerritory": [212]
+            }
+          }
+        },
+        {
+          "DataId": 2001717,
+          "Position": [25.497803, 2.090454, -0.015319824],
+          "TerritoryId": 212,
+          "InteractionType": "Interact",
+          "TargetTerritoryId": 212,
+          "Comment": "vnav workaround: door; Out of the Solar; MappingTheRealm walks into this door",
+          "SkipConditions": {
+            "StepIf": {
+              "ExtraCondition": "WakingSandsMainArea",
+              "NotInTerritory": [212]
+            }
+          }
+        },
         {
           "DataId": 1006578,
           "Position": [-467.27704, 22.996977, -475.21173],

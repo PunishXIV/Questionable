@@ -48,6 +48,20 @@
           "CompletionQuestVariablesFlags": [null, null, null, null, null, 32]
         },
         {
+          "Position": [-373.06784, 38.31673, 36.456448],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-367.3377, 27.109692, 40.748257]
+          },
+          "Mount": false,
+          "Comment": "vnav workaround: straight walk; From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
+            }
+          }
+        },
+        {
           "Position": [-367.3377, 27.109692, 40.748257],
           "Mount": false,
           "InteractionType": "WalkTo",
