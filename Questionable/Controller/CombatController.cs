@@ -23,6 +23,7 @@ internal sealed class CombatController : IDisposable
 
     private const float MaxTargetRange = 55f;
     private const float MaxNameplateRange = 50f;
+    private static readonly TimeSpan NoTargetGrace = TimeSpan.FromSeconds(10);
     private readonly ChatFunctions _chatFunctions;
     private readonly IClientState _clientState;
 
@@ -43,6 +44,8 @@ internal sealed class CombatController : IDisposable
     private ulong? _lastTargetId;
     private List<byte>? _previousQuestVariables;
     private bool _wasInCombat;
+    private DateTime? _noTargetSince;
+    private bool _noTargetLogged;
 
     public CombatController(
         IEnumerable<ICombatModule> combatModules,
@@ -148,6 +151,8 @@ internal sealed class CombatController : IDisposable
             };
             _wasInCombat =
                 combatData.SpawnType is EEnemySpawnType.QuestInterruption or EEnemySpawnType.FinishCombatIfAny;
+            _noTargetSince = null;
+            _noTargetLogged = false;
             ResetTracking();
             _pendingCleanup = null;
             return true;
@@ -254,7 +259,12 @@ internal sealed class CombatController : IDisposable
         {
             IGameObject? nextTarget = FindNextTarget();
             if (nextTarget is { IsDead: false })
+            {
                 SetTarget(nextTarget);
+                _noTargetSince = null;
+            }
+            else if (_condition[ConditionFlag.InCombat])
+                LogNoTarget();
         }
 
         if (_condition[ConditionFlag.InCombat])
@@ -267,6 +277,32 @@ internal sealed class CombatController : IDisposable
             return EStatus.Complete;
 
         return EStatus.InCombat;
+    }
+
+    // A fight that never picks a target leaves no trace otherwise (5220).
+    private void LogNoTarget()
+    {
+        _noTargetSince ??= DateTime.Now;
+        if (_noTargetLogged || DateTime.Now - _noTargetSince < NoTargetGrace || _currentFight == null)
+            return;
+
+        _noTargetLogged = true;
+        Vector3 own = _objectTable[0]?.Position ?? Vector3.Zero;
+        List<string> nearby = [.. _objectTable.OfType<IBattleNpc>()
+            .Where(x => Vector3.Distance(x.Position, own) < MaxTargetRange)
+            .Select(x => Describe(x, own))];
+        IEnumerable<uint> wanted = _currentFight.Data.KillEnemyDataIds
+            .Concat(_currentFight.Data.ComplexCombatDatas.Select(x => x.DataId));
+        _logger.LogWarning("In combat for {Seconds} s with nothing to target; wanted {Wanted}; nearby: {Nearby}",
+            (int)NoTargetGrace.TotalSeconds, string.Join(",", wanted), nearby.Count > 0 ? string.Join("; ", nearby) : "none");
+    }
+
+    private unsafe string Describe(IBattleNpc npc, Vector3 own)
+    {
+        GameObject* gameObject = (GameObject*)npc.Address;
+        (int priority, string reason) = GetKillPriority(npc);
+        return string.Create(CultureInfo.InvariantCulture,
+            $"{npc.Name} base {GameFunctions.GetBaseId(npc)} kind {npc.BattleNpcKind} marker {gameObject->NamePlateIconId} fate {gameObject->FateId} targetable {npc.IsTargetable} on me {npc.TargetObjectId == _objectTable[0]?.GameObjectId} {Vector3.Distance(npc.Position, own):0} y: {priority} {reason}");
     }
 
     private IGameObject? FindNextTarget()

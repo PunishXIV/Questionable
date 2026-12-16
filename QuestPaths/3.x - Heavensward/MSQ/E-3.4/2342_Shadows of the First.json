@@ -51,6 +51,17 @@
       ]
     },
     {
+      "Sequence": 4,
+      "TerritoryId": 155,
+      "Steps": [
+        {
+          "Position": [598.785, 326.03, -306.678],
+          "InteractionType": "WalkTo",
+          "Comment": "Entering Coerthas Central Highlands after the dungeon moves the quest on"
+        }
+      ]
+    },
+    {
       "Sequence": 255,
       "TerritoryId": 155,
       "Steps": [

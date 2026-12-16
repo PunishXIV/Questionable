@@ -15,7 +15,14 @@
         {
           "InteractionType": "Craft",
           "ItemId": 3203,
-          "ItemCount": 1
+          "ItemCount": 1,
+          "ItemQuality": "HQ"
+        },
+        {
+          "Position": [-202.68567, 16, 56.99243],
+          "TerritoryId": 129,
+          "InteractionType": "WaitForManualProgress",
+          "Comment": "Meld Heavens' Eye Materia III on a high-quality Cobalt Haubergeon, then hand it in."
         },
         {
           "DataId": 1001540,

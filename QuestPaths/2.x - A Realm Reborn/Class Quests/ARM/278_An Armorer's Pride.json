@@ -18,6 +18,11 @@
           "ItemCount": 1
         },
         {
+          "Position": [-56.443176, 39.974316, 178.72888],
+          "InteractionType": "WaitForManualProgress",
+          "Comment": "Meld any materia on the Iron Hoplon, then hand it in."
+        },
+        {
           "DataId": 1001001,
           "Position": [-56.443176, 39.974316, 178.72888],
           "InteractionType": "CompleteQuest",

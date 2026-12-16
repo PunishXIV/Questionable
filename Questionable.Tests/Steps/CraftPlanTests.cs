@@ -127,6 +127,31 @@ public sealed class CraftPlanTests
         Assert.Equal(2, Assert.Single(plan.Crafts).Runs);
     }
 
+    // Tart (10) = 1 Dough (12); Fish (11) = 1 Dough + 1 Salt (13); Dough = 1 Salt; Salt = 1 Rock (14).
+    private static Sources Bakery(int doughYield) => With(owned: new() { [13] = 1 }, vendor: [14]) with
+    {
+        Recipes = id => id switch
+        {
+            10 => [new(110, Job.CUL, 1, 1, [(12, 1)])],
+            11 => [new(111, Job.CUL, 1, 1, [(12, 1), (13, 1)])],
+            12 => [new(112, Job.CUL, 1, doughYield, [(13, 1)])],
+            13 => [new(113, Job.CUL, 1, 6, [(14, 1)])],
+            _ => [],
+        },
+    };
+
+    [Fact]
+    public void SharedPart_UsesLeftovers()
+    {
+        var plan = Make([(10, 1), (11, 1)], Job.CUL, Bakery(doughYield: 6));
+        Assert.Equal(1, Assert.Single(plan.Crafts, x => x.ItemId == 12).Runs);
+        Assert.Equal([12u, 10u, 13u, 11u], plan.Crafts.Select(x => x.ItemId));
+    }
+
+    [Fact]
+    public void ExtraRuns_ComeAfterTheirParts() =>
+        Assert.Equal([12u, 10u, 13u, 12u, 11u], Make([(10, 1), (11, 1)], Job.CUL, Bakery(doughYield: 1)).Crafts.Select(x => x.ItemId));
+
     [Fact]
     public void Yield_RoundsRunsUp()
     {

@@ -484,6 +484,42 @@ public sealed class QuestFunctionsTests
     }
 
     [Theory]
+    [InlineData(3, false)]
+    [InlineData(15, true)]
+    public void CollectQuest_WaitsForItems(int held, bool current)
+    {
+        _catalog.Add(TestQuestInfo.Create(4040), QuestTestData.Seq(255, new QuestStep(EInteractionType.CompleteQuest, 1035616, null, 915)));
+        TrackCollectQuest(held);
+
+        QuestId? picked = _functions.GetCurrentQuestInternal(allowNewMsq: true).CurrentQuest as QuestId;
+        if (current)
+            Assert.Equal(new QuestId(4040), picked);
+        else
+            Assert.NotEqual(new QuestId(4040), picked);
+    }
+
+    [Fact]
+    public void CollectQuest_OwnStepsStayCurrent()
+    {
+        _catalog.Add(TestQuestInfo.Create(4040), QuestTestData.Seq(255,
+            new QuestStep(EInteractionType.Interact, 1035616, null, 915),
+            new QuestStep(EInteractionType.CompleteQuest, 1035616, null, 915)));
+        TrackCollectQuest(held: 0);
+
+        Assert.Equal(new QuestId(4040), _functions.GetCurrentQuestInternal(allowNewMsq: true).CurrentQuest);
+    }
+
+    private void TrackCollectQuest(int held)
+    {
+        _state.Guide = new(EScenarioGuideState.Ready, 0);
+        _state.TrackedQuestIds = [4040];
+        _state.Accepted.Add(4040);
+        _state.Sequences[4040] = 255;
+        _state.Collects[4040] = [(32959, 15)];
+        _state.Items[32959] = held;
+    }
+
+    [Theory]
     [InlineData(147u, 1223)]
     [InlineData(999u, 1222)]
     public void SocietyDailies_ThisZoneFirst(uint territory, ushort expected)

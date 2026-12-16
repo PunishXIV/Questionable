@@ -26,7 +26,8 @@
         {
           "InteractionType": "Craft",
           "ItemId": 5376,
-          "ItemCount": 1
+          "ItemCount": 1,
+          "ItemQuality": "HQ"
         },
         {
           "DataId": 1000153,
@@ -42,7 +43,14 @@
         {
           "InteractionType": "Craft",
           "ItemId": 1942,
-          "ItemCount": 1
+          "ItemCount": 1,
+          "ItemQuality": "HQ"
+        },
+        {
+          "Position": [162.005, -27.841274, 309.95642],
+          "TerritoryId": 154,
+          "InteractionType": "WaitForManualProgress",
+          "Comment": "Meld Savage Aim Materia III on a high-quality Crab Bow, then hand it in."
         },
         {
           "DataId": 1003072,

@@ -48,12 +48,22 @@ public sealed class ActionStepTests
     [InlineData(true)]
     public void UnrelatedConfirmation_StillFailsAtLimit(bool withFlags)
     {
-        var executor = CreateExecutor(withFlags);
+        var executor = CreateExecutor(withFlags, movedCloser: true);
         for (int i = 0; i < 10; ++i)
             executor.RecordAttempt(false, null, _confirmations.Version);
         _confirmations.Observe(42);
 
         Assert.Throws<TaskException>(() => executor.Update(() => ETaskResult.StillRunning));
+    }
+
+    [Fact]
+    public void RefusedOnObject_FirstLimitMovesCloser()
+    {
+        var executor = CreateExecutor();
+        for (int i = 0; i < 10; ++i)
+            executor.RecordAttempt(false, null, _confirmations.Version);
+
+        Assert.Equal(ETaskResult.CreateNewTasks, executor.Update(() => ETaskResult.StillRunning));
     }
 
     [Fact]
@@ -179,7 +189,7 @@ public sealed class ActionStepTests
     private static InterruptHandler.ActionRequest Request(ushort? sequence = null) =>
         new(SpellActionType, 120, 123, sequence);
 
-    private ActionStep.UseOnObjectExecutor CreateExecutor(bool withFlags = false)
+    private ActionStep.UseOnObjectExecutor CreateExecutor(bool withFlags = false, bool movedCloser = false)
     {
         var interrupt = (InterruptHandler)RuntimeHelpers.GetUninitializedObject(typeof(InterruptHandler));
         typeof(InterruptHandler).GetField("<Confirmations>k__BackingField", BindingFlags.Instance | BindingFlags.NonPublic)!
@@ -189,7 +199,7 @@ public sealed class ActionStepTests
         var executor = new ActionStep.UseOnObjectExecutor(null!, interrupt, condition,
             NullLogger<ActionStep.UseOnObjectExecutor>.Instance, new FakeQuestGameState(), null!, null!);
         var task = new ActionStep.UseOnObject(123, QuestTestData.CreateQuest(new QuestId(92)), EAction.Cure,
-            withFlags ? [new QuestWorkValue(16), null, null, null, null, null] : []);
+            withFlags ? [new QuestWorkValue(16), null, null, null, null, null] : [], MovedCloser: movedCloser);
         typeof(TaskExecutor<ActionStep.UseOnObject>).GetProperty("Task", BindingFlags.Instance | BindingFlags.NonPublic)!
             .SetValue(executor, task);
         return executor;
@@ -240,6 +250,13 @@ public sealed class ActionStepTests
     [InlineData(Job.WHM, 3, null)]
     public void ManaSkill_FollowsElement(Job job, int elementStance, uint? expected) =>
         Assert.Equal(expected, ActionStep.UseOnObjectExecutor.ManaSkill(job, elementStance));
+
+    [Theory]
+    [InlineData(2008661u, false, true)]
+    [InlineData(2008661u, true, false)]
+    [InlineData(null, false, false)]
+    public void RefusedOnObject_MovesCloserOnce(uint? dataId, bool movedCloser, bool expected) =>
+        Assert.Equal(expected, ActionStep.UseOnObjectExecutor.RetriesCloser(dataId, movedCloser));
 
     [Fact]
     public void OtherAction_NeverReadsGauge() =>

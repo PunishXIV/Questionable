@@ -37,7 +37,13 @@
         {
           "InteractionType": "Craft",
           "ItemId": 3206,
-          "ItemCount": 1
+          "ItemCount": 1,
+          "ItemQuality": "HQ"
+        },
+        {
+          "Position": [-53.574463, 7.2025366, -118.36426],
+          "InteractionType": "WaitForManualProgress",
+          "Comment": "Meld Gatherer's Grasp Materia III on a high-quality Raptorskin Jerkin, then hand it in."
         },
         {
           "DataId": 1000286,

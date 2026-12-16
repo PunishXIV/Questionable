@@ -66,11 +66,6 @@
       "TerritoryId": 961,
       "Steps": [
         {
-          "Position": [347.78192, -9.68798, -40.082848],
-          "Mount": false,
-          "InteractionType": "None"
-        },
-        {
           "DataId": 1041521,
           "Position": [345.11328, -9.357962, -41.21466],
           "DelaySecondsAtStart": 1,

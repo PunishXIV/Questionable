@@ -15,7 +15,13 @@
         {
           "InteractionType": "Craft",
           "ItemId": 4514,
-          "ItemCount": 1
+          "ItemCount": 1,
+          "ItemQuality": "HQ"
+        },
+        {
+          "Position": [-25.162231, 12.199998, 110.795654],
+          "InteractionType": "WaitForManualProgress",
+          "Comment": "Meld Piety Materia III on a high-quality Black Pearl Ring, then hand it in."
         },
         {
           "DataId": 1004093,

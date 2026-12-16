@@ -78,7 +78,14 @@
         {
           "InteractionType": "Craft",
           "ItemId": 1987,
-          "ItemCount": 1
+          "ItemCount": 1,
+          "ItemQuality": "HQ"
+        },
+        {
+          "Position": [-103.62651, 41.50014, 120.44341],
+          "TerritoryId": 131,
+          "InteractionType": "WaitForManualProgress",
+          "Comment": "Meld Quicktongue Materia III on a high-quality Budding Rosewood Wand, then hand it in."
         },
         {
           "DataId": 1002299,

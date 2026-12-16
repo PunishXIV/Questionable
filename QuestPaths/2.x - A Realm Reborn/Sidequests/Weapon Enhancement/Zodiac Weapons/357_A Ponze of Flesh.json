@@ -85,7 +85,19 @@
     },
     {
       "Sequence": 255,
-      "Steps": []
+      "TerritoryId": 156,
+      "Steps": [
+        {
+          "Position": [73.10596, 33.06655, -704.4022],
+          "InteractionType": "WaitForManualProgress",
+          "Comment": "Bring a high-quality furnace ring and a high-quality bundle of perfect firewood, then hand them in."
+        },
+        {
+          "DataId": 1010809,
+          "Position": [73.10596, 33.06655, -704.4022],
+          "InteractionType": "CompleteQuest"
+        }
+      ]
     }
   ]
 }

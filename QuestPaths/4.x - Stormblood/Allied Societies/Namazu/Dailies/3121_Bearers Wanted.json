@@ -57,9 +57,6 @@
       "TerritoryId": 622,
       "Steps": [
         {
-          "InteractionType": "None"
-        },
-        {
           "DataId": 1025602,
           "Position": [-778.2559, 127.80886, 98.54055],
           "InteractionType": "CompleteQuest"

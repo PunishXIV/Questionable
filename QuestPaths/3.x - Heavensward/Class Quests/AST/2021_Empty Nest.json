@@ -94,9 +94,6 @@
           "InteractionType": "WalkTo"
         },
         {
-          "InteractionType": "None"
-        },
-        {
           "DataId": 1015149,
           "Position": [533.59265, 228.33778, 720.2715],
           "InteractionType": "Interact"

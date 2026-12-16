@@ -69,6 +69,7 @@ internal static class ActionStep
         private const uint UmbralSoul = 16506;
 
         private static readonly TimeSpan AcceptedRetryDelay = TimeSpan.FromSeconds(3);
+        private const float RetryDistance = 1f;
 
         private static DateTime _mountRetry = DateTime.MinValue;
         private DateTime _continueAt = DateTime.MinValue;
@@ -79,11 +80,13 @@ internal static class ActionStep
         private DateTime? _outOfManaSince;
         private readonly List<(InterruptHandler.ActionRequest Request, long AfterVersion)> _requests = [];
         private bool _confirmed;
+        private float _stopDistance = QuestStep.DefaultStopDistance;
 
         protected override bool Start()
         {
             _requests.Clear();
             _confirmed = false;
+            _stopDistance = QuestStep.DefaultStopDistance;
             _attempts = 0;
             _landings = 0;
             _accepted = false;
@@ -163,6 +166,14 @@ internal static class ActionStep
                         return checkCompletionFlags();
                     }
 
+                    // Right after a sequence change the quest can still refuse its object's action; a second round later works (2915).
+                    if (RetriesCloser(Task.DataId, Task.MovedCloser))
+                    {
+                        logger.LogInformation("{Action} was refused on {DataId}, moving closer and trying again", Task.Action, Task.DataId);
+                        _stopDistance = RetryDistance;
+                        return ETaskResult.CreateNewTasks;
+                    }
+
                     throw new TaskException(_LE("Unable to use action {0}", Task.Action));
                 }
 
@@ -216,8 +227,10 @@ internal static class ActionStep
 
         public IEnumerable<ITask> CreateExtraTasks() => MoveCloser(
             new Travel.Task(clientState.TerritoryType, gameFunctions.FindObjectByDataId(Task.DataId!.Value)?.Position,
-                Task.DataId, QuestStep.DefaultStopDistance),
+                Task.DataId, _stopDistance),
             Task with { MovedCloser = true });
+
+        internal static bool RetriesCloser(uint? dataId, bool movedCloser) => dataId != null && !movedCloser;
 
         // The route there can mount and fly, and a grounded skill is then refused in the air (68).
         internal static List<ITask> MoveCloser(Travel.Task travel, UseOnObject retry) =>

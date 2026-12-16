@@ -40,7 +40,17 @@
         }
       ]
     },
-    { "Sequence": 4 },
+    {
+      "Sequence": 4,
+      "TerritoryId": 613,
+      "Steps": [
+        {
+          "Position": [-672.778, -45.6851, 263.218],
+          "InteractionType": "WalkTo",
+          "Comment": "Being back in the Ruby Sea after the quest battle moves the quest on"
+        }
+      ]
+    },
     {
       "Sequence": 255,
       "TerritoryId": 613,

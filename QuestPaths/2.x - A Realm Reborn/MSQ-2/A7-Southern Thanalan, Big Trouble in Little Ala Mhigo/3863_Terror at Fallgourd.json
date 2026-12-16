@@ -31,17 +31,6 @@
       "TerritoryId": 154,
       "Steps": [
         {
-          "TerritoryId": 132,
-          "TargetTerritoryId": 154,
-          "InteractionType": "None",
-          "SkipConditions": {
-            "StepIf": {
-              "AetheryteUnlocked": "North Shroud - Fallgourd Float",
-              "InTerritory": [154]
-            }
-          }
-        },
-        {
           "DataId": 1002985,
           "Position": [320.57666, -6.266033, -72.80078],
           "InteractionType": "UnlockTaxiStand",

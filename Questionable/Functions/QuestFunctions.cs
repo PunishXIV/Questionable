@@ -165,7 +165,8 @@ internal sealed class QuestFunctions
         {
             ElementId currentQuest = new QuestId(trackedQuestId);
             byte sequence = state.GetQuestSequence(trackedQuestId);
-            if (catalog.IsKnownQuest(currentQuest) && !SetAsideQuests.Contains(currentQuest, sequence) && !IsQuestHidden(currentQuest))
+            if (catalog.IsKnownQuest(currentQuest) && !SetAsideQuests.Contains(currentQuest, sequence) && !IsQuestHidden(currentQuest) &&
+                !StillCollecting(trackedQuestId, sequence))
                 trackedQuests.Add((currentQuest, sequence));
         }
 
@@ -453,6 +454,13 @@ internal sealed class QuestFunctions
     }
 
     private bool IsReadyToCompleteQuest(Quest quest) => state.IsReadyToTurnIn(quest.Id.Value);
+
+    // Only the hand-in is left, and the player gathers its items by hand (4040: 15 timeworn artifacts).
+    internal bool StillCollecting(ushort questId, byte sequence) =>
+        sequence == 255 && catalog.TryGetQuest(new QuestId(questId), out Quest? quest) &&
+        quest.FindSequence(255)?.Steps is { Count: > 0 } steps &&
+        steps.All(x => x.InteractionType == EInteractionType.CompleteQuest) &&
+        state.CollectGoals(questId).Any(x => x.Count >= 2 && state.ItemCount(x.ItemId) < x.Count);
 
     public bool OnlyTurnInLeft(Quest quest, byte sequence) =>
         quest.Root.Disabled && sequence == 255 && IsQuestAccepted(quest.Id) && IsReadyToCompleteQuest(quest);

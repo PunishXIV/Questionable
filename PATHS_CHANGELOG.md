@@ -1,5 +1,13 @@
-- "A Labyrinthine Descent" now waits for Alisaie at the last spot instead of walking back to her. -Kage
-- "Mogmug's Trial" no longer gets stuck right after you accept it. -Kage
-- "Bringing out the Dead" no longer goes back inside the Vesper Bay gate when you start it again outside. -Kage
-- "Harder than Rock" no longer stands still after the first stone, and skips stones you've already done. -Kage
-- Questionable no longer walks in a straight line to places MappingTheRealm can't route to yet, or opens the door of the back room in the Waking Sands itself. MappingTheRealm now handles the whole way, so some quests may stop at such a spot until it supports them. Jumps still work as before. -Kage
+- "My First Skillet" no longer stops with "Could not equip item" when you no longer have the starter skillet. -Kage
+- Crafting class quests that need materia melded onto the item (such as "By the Sweat of Your Brow" and "Materia Concerns") now stop and tell you which materia to meld, instead of getting stuck at the hand-in. Those that need a high-quality item now craft it in high quality. -Kage
+- "Fish Time Forgot", "Catching Breath" and "An Odd Fish Odyssey" no longer stop and ask you to buy the bait first; Feesh gets it. -Kage
+- "Hot Cross Buns", "A Soldier's Breakfast" and "The Path Infernal" now go to where the person or object really is. -Kage
+- "Left Alive" now hands in to the right person. -Kage
+- "Shadows of the First" and "A Test of Courage" no longer stop after their duty when you come out somewhere else; Questionable now heads back to the zone that moves the quest on. -Kage
+- Nine older quests (such as "Highway Robbery" and "School of Hard Nocks") no longer walk to an extra spot first. -Kage
+- The four Zodiac weapon quests ("A Ponze of Flesh", "Labor of Love", "Method in His Malice", "A Treasured Mother") now stop and tell you which high-quality items to bring before the hand-in, instead of getting stuck there. -Kage
+- The Manderville weapon quests now buy their Manderium Meteorite, Complementary Chondrite, Amplifying Achondrite or Cosmic Crystallite with Allagan Tomestones of Poetics through Knightshopper, instead of skipping the purchase. -Kage
+- "Primal Focus" is no longer disabled: Questionable runs the three Extreme trials with AutoDuty when it can, or opens the Duty Finder for you. -Kage
+- "Unidentified Flying Object" is no longer disabled: Questionable opens the Duty Finder for Dun Scaith. -Kage
+- "The Archer's Anthem" now also picks up "Plucking the Heartstrings" on the way. -Kage
+- "All Fun and Games" is no longer disabled; its shooting scene uses the snipe step (please report if it gets stuck there). -Kage

@@ -107,6 +107,11 @@
       "TerritoryId": 141,
       "Steps": [
         {
+          "Position": [109.4834, 31, -388.8457],
+          "InteractionType": "WaitForManualProgress",
+          "Comment": "Bring a high-quality page of perfect vellum and a high-quality pinch of perfect pounce, then hand them in."
+        },
+        {
           "DataId": 1010810,
           "Position": [109.4834, 31, -388.8457],
           "InteractionType": "Interact"

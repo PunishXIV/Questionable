@@ -8,17 +8,6 @@
       "TerritoryId": 129,
       "Steps": [
         {
-          "TargetTerritoryId": 128,
-          "InteractionType": "None",
-          "SkipConditions": {
-            "StepIf": {
-              "InTerritory": [
-                128
-              ]
-            }
-          }
-        },
-        {
           "DataId": 1003281,
           "Position": [97.520386, 40.248554, 81.1322],
           "TerritoryId": 128,

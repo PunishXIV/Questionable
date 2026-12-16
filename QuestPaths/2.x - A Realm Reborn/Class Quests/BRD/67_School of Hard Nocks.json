@@ -132,18 +132,6 @@
       "TerritoryId": 152,
       "Steps": [
         {
-          "InteractionType": "None",
-          "TerritoryId": 132,
-          "TargetTerritoryId": 133,
-          "SkipConditions": {
-            "StepIf": {
-              "NotInTerritory": [
-                132
-              ]
-            }
-          }
-        },
-        {
           "InteractionType": "AttuneAetheryte",
           "Aetheryte": "East Shroud - Hawthorne Hut"
         },

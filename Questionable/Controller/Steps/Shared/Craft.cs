@@ -594,7 +594,7 @@ internal static class Craft
                 // Artisan reports Busy for a moment after the previous part (1998).
                 tasks.Add(new WaitTask());
                 tasks.Add(new Task(Task.Quest, Task.Sequence, Task.Step,
-                    Part: part with { ItemCount = CountInInventory(part) + step.Runs * step.Yield }, PartRecipe: step.RecipeId));
+                    Part: part with { ItemCount = step.Runs * step.Yield }, PartRecipe: step.RecipeId));
             }
 
             return tasks;
@@ -602,11 +602,12 @@ internal static class Craft
 
         private bool StartPart(CraftingItem part)
         {
+            // Counted at start: earlier parts may have used some of this item since the plan was made (295).
+            int owned = CountInInventory(part);
+            part = part with { ItemCount = owned + part.ItemCount };
             _itemTargets = [part];
             _requireObjective = true;
-            _previousCounts = [CountInInventory(part)];
-            if (_previousCounts[0] >= part.ItemCount)
-                return false;
+            _previousCounts = [owned];
 
             Recipe recipe = dataManager.GetExcelSheet<Recipe>().GetRowOrDefault(Task.PartRecipe) ??
                             throw new TaskException(_LE("Recipe {0} does not exist", Task.PartRecipe));

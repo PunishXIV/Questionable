@@ -19,6 +19,8 @@ internal interface IQuestGameState : IPrerequisiteState
     IReadOnlyList<(ushort QuestId, byte Sequence, bool IsHidden)> NormalQuests { get; }
     bool IsReadyToTurnIn(ushort questId);
     bool HasCraftMaterials(uint itemId);
+    IReadOnlyList<(uint ItemId, uint Count)> CollectGoals(ushort questId);
+    int ItemCount(uint itemId);
 
     short CurrentLevel { get; }
     short MaxLevel { get; }

@@ -95,7 +95,19 @@
     },
     {
       "Sequence": 255,
-      "Steps": []
+      "TerritoryId": 156,
+      "Steps": [
+        {
+          "Position": [25.711426, 28.999966, -738.21625],
+          "InteractionType": "WaitForManualProgress",
+          "Comment": "Bring a high-quality tailor-made eel pie and a high-quality piece of perfect cloth, then hand them in."
+        },
+        {
+          "DataId": 1006981,
+          "Position": [25.711426, 28.999966, -738.21625],
+          "InteractionType": "CompleteQuest"
+        }
+      ]
     }
   ]
 }

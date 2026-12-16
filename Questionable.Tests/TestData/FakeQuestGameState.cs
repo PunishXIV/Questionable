@@ -47,6 +47,10 @@ internal sealed class FakeQuestGameState : IQuestGameState
     public bool IsReadyToTurnIn(ushort questId) => ReadyToTurnIn.Contains(questId);
     public HashSet<uint> CraftMaterials { get; } = [];
     public bool HasCraftMaterials(uint itemId) => CraftMaterials.Contains(itemId);
+    public Dictionary<ushort, IReadOnlyList<(uint ItemId, uint Count)>> Collects { get; } = [];
+    public Dictionary<uint, int> Items { get; } = [];
+    public IReadOnlyList<(uint ItemId, uint Count)> CollectGoals(ushort questId) => Collects.GetValueOrDefault(questId, []);
+    public int ItemCount(uint itemId) => Items.GetValueOrDefault(itemId);
 
     public short CurrentLevel { get; set; } = 100;
     public short MaxLevel { get; set; } = 100;

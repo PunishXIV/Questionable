@@ -18,6 +18,11 @@
           "ItemCount": 1
         },
         {
+          "Position": [71.97681, 8, -166.52173],
+          "InteractionType": "WaitForManualProgress",
+          "Comment": "Meld any materia on the Goatskin Leggings, then hand it in."
+        },
+        {
           "DataId": 1000691,
           "Position": [71.97681, 8, -166.52173],
           "InteractionType": "CompleteQuest",

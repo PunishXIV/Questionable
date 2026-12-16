@@ -37,6 +37,7 @@ internal static class CraftPlan
         Dictionary<uint, int> used = [];
         Dictionary<uint, int> stored = [];
         Dictionary<uint, int> raw = [];
+        Dictionary<uint, int> spare = [];
         List<Step> crafts = [];
         foreach ((uint itemId, int missing) in targets.Where(x => x.Missing > 0))
             Craft(itemId, missing, 0);
@@ -72,6 +73,9 @@ internal static class CraftPlan
             int take = Math.Min(free, amount);
             used[itemId] = used.GetValueOrDefault(itemId) + take;
             int missing = amount - take;
+            int leftover = Math.Min(missing, spare.GetValueOrDefault(itemId));
+            spare[itemId] = spare.GetValueOrDefault(itemId) - leftover;
+            missing -= leftover;
             if (missing > 0)
                 missing -= FromRetainers(itemId, missing);
             if (missing > 0)
@@ -92,11 +96,12 @@ internal static class CraftPlan
             foreach ((uint ingredient, int perRun) in recipe.Ingredients.Where(x => x.ItemId != 0 && x.Amount > 0))
                 Need(ingredient, runs * perRun, depth + 1);
 
-            int index = crafts.FindIndex(x => x.ItemId == itemId);
-            if (index < 0)
-                crafts.Add(new(itemId, recipe.RecipeId, runs, yield));
+            spare[itemId] = spare.GetValueOrDefault(itemId) + runs * yield - amount;
+            // Extra runs go last: parts they need may only just have been added (268).
+            if (crafts.Count > 0 && crafts[^1].ItemId == itemId)
+                crafts[^1] = crafts[^1] with { Runs = crafts[^1].Runs + runs };
             else
-                crafts[index] = crafts[index] with { Runs = crafts[index].Runs + runs };
+                crafts.Add(new(itemId, recipe.RecipeId, runs, yield));
         }
 
         Recipe? Pick(IReadOnlyList<Recipe> recipes)

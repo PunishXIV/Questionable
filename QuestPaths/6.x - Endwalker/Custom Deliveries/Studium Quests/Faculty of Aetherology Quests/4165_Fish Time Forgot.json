@@ -21,20 +21,6 @@
       "TerritoryId": 962,
       "Steps": [
         {
-          "Comment": "Purchase 3x Sky Spoon Lure from Scrip Exchange with 90x Purple Gatherer Scrip\nGatherers' Scrip (Regional Folklore/Materials/...)\n  Lv. 80 Materials/Bait/...",
-          "DataId": 1037262,
-          "Position": [-314.4427, 20.1375, -93.003784],
-          "InteractionType": "Instruction",
-          "ItemId": 36590,
-          "ItemCount": 3,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": { "NotInInventory": false },
-              "ExtraCondition": "NewGamePlus"
-            }
-          }
-        },
-        {
           "Position": [445.06152, 138.58499, -144.78017],
           "TerritoryId": 961,
           "InteractionType": "Fish",

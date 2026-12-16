@@ -18,6 +18,11 @@
           "ItemCount": 1
         },
         {
+          "Position": [-25.162231, 12.199998, 110.795654],
+          "InteractionType": "WaitForManualProgress",
+          "Comment": "Meld any materia on the Staghorn Staff, then hand it in."
+        },
+        {
           "DataId": 1004093,
           "Position": [-25.162231, 12.199998, 110.795654],
           "InteractionType": "CompleteQuest",
