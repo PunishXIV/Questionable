@@ -134,9 +134,9 @@ jobs:
           fi
 
           if [ -n "$BEFORE" ]; then
-            NUMSTAT=$(git diff --numstat "$BEFORE" HEAD -- 'QuestPaths/**')
+            NUMSTAT=$(git diff --numstat "$BEFORE" HEAD -- 'QuestPaths/**' ':!QuestPaths/game-facts*.json')
           else
-            NUMSTAT=$(git diff-tree --no-commit-id --numstat -r HEAD -- 'QuestPaths/**')
+            NUMSTAT=$(git diff-tree --no-commit-id --numstat -r HEAD -- 'QuestPaths/**' ':!QuestPaths/game-facts*.json')
           fi
 
           # Drop files whose diff is exactly one line added and one line removed — these are

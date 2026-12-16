@@ -34,6 +34,11 @@
               "Type": "YesNo",
               "Prompt": "TEXT_AKTKMB119_04398_Q2_000_010",
               "Yes": true
+            },
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_AKTKMB119_04398_Q3_000_020",
+              "Yes": true
             }
           ]
         }

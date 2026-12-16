@@ -36,7 +36,14 @@
           "DataId": 2013592,
           "Position": [-0.045776367, -0.015319824, -8.98761],
           "TerritoryId": 987,
-          "InteractionType": "Interact"
+          "InteractionType": "Interact",
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_KINGMA101_04860_Q2_000_000",
+              "Yes": true
+            }
+          ]
         }
       ]
     },

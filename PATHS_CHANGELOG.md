@@ -1,2 +1,4 @@
-- Quests that go in or out of the Waking Sands and a few other buildings use the door again, and 19 spots where movement got stuck get their old walk back. Both are temporary until the next navigation (vnavmesh) update. -Kage
-- Waiting for the Wind to Change, Shadowbringers, Souls under Siege and Carrots: It's What's for Dinner walk the last stretch to the NPC where movement stopped short. Also temporary until the next vnavmesh update. -Kage
+- 46 extra steps that talked to guards, gatekeepers, ferry skippers and guild doormen are gone, and 28 more now just travel into the area; travel handles those itself. -Kage
+- The Syrcus Trench now answers "Continue with the main scenario quest?" and "Touch the beacon and travel to the First?" itself, so it no longer waits there without YesAlready. -Kage
+- 58 more quests answer their own Yes/No questions (such as "Travel to Terncliff?" or "Proceed to Weaver's Warding?") instead of waiting there without YesAlready. -Kage
+- 11 quests (such as "Where We Belong") now pick an answer when asked "What will you say?" instead of waiting there. -Kage

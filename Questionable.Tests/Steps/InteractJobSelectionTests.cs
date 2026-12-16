@@ -94,6 +94,19 @@ public sealed class InteractJobSelectionTests
     public void StoryQuest_OnGatherer_NeedsCombat(Job current, EAlliedSociety society, bool expected) =>
         Assert.Equal(expected, Interact.NeedsCombatJob(current, [Job.WAR, Job.CRP, Job.FSH], society));
 
+    [Theory]
+    [InlineData(Job.MIN, true, EAlliedSociety.Namazu, true)]
+    [InlineData(Job.CRP, false, EAlliedSociety.Namazu, true)]
+    [InlineData(Job.CRP, true, EAlliedSociety.Namazu, false)]
+    [InlineData(Job.MIN, false, EAlliedSociety.Namazu, false)]
+    [InlineData(Job.MIN, true, EAlliedSociety.Qitari, false)]
+    public void Namazu_SwitchesToPreferredKind(Job current, bool preferCraft, EAlliedSociety society, bool expected) =>
+        Assert.Equal(expected, Interact.WrongNamazuKind(current, [Job.CRP, Job.BSM, Job.MIN, Job.BTN], society, preferCraft));
+
+    [Fact]
+    public void Namazu_NoCrafterLevelled_KeepsGatherer() =>
+        Assert.False(Interact.WrongNamazuKind(Job.MIN, [Job.MIN, Job.BTN], EAlliedSociety.Namazu, true));
+
     [Fact]
     public void GathererOnlyQuest_KeepsGatherer() =>
         Assert.False(Interact.NeedsCombatJob(Job.FSH, [Job.MIN, Job.BTN, Job.FSH], EAlliedSociety.None));

@@ -21,6 +21,11 @@
               "Type": "List",
               "Prompt": "TEXT_AKTKMG114_04463_Q1_000_031",
               "Answer": "TEXT_AKTKMG114_04463_A1_000_033"
+            },
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_AKTKMG114_04463_Q3_000_080",
+              "Yes": true
             }
           ],
           "$.0": "[1]",

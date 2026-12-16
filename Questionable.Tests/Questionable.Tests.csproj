@@ -92,6 +92,7 @@
         <EmbeddedResource Include="..\QuestPaths\7.x - Dawntrail\**\*.json">
             <LogicalName>$([System.String]::new('%(RelativeDir)').Substring(3).Replace('\','/'))%(FileName)%(Extension)</LogicalName>
         </EmbeddedResource>
+        <EmbeddedResource Include="..\QuestPaths\game-facts.json" LogicalName="game-facts.json" />
     </ItemGroup>
 
     <PropertyGroup>

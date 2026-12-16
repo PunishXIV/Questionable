@@ -14,7 +14,14 @@
         {
           "DataId": 1021086,
           "Position": [326.10046, 11.181234, -8.743469],
-          "InteractionType": "Interact"
+          "InteractionType": "Interact",
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_JOBBLM680_02591_Q1_000_000",
+              "Yes": true
+            }
+          ]
         }
       ]
     },

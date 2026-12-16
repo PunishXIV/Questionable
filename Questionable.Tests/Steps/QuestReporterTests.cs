@@ -53,7 +53,7 @@ public sealed class QuestReporterTests
         foreach (string file in Directory.EnumerateFiles(Path.Combine(directory.FullName, "QuestPaths"), "*.json",
                      SearchOption.AllDirectories))
         {
-            if (Path.GetFileName(file).StartsWith("quest-v2", StringComparison.Ordinal) ||
+            if (!Path.GetFileName(file).Contains('_', StringComparison.Ordinal) ||
                 file.Contains($"{Path.DirectorySeparatorChar}schema", StringComparison.OrdinalIgnoreCase))
                 continue;
 

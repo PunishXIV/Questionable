@@ -20,6 +20,16 @@
               "Type": "List",
               "Prompt": "TEXT_LUCKMG104_03676_Q2_000_100",
               "Answer": "TEXT_LUCKMG104_03676_A1_000_100"
+            },
+            {
+              "Type": "List",
+              "Prompt": "TEXT_LUCKMG104_03676_Q1_000_000",
+              "Answer": "TEXT_LUCKMG104_03676_A1_000_000"
+            },
+            {
+              "Type": "List",
+              "Prompt": "TEXT_LUCKMG104_03676_Q4_000_300",
+              "Answer": "TEXT_LUCKMG104_03676_A1_000_300"
             }
           ]
         }

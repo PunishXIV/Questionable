@@ -13,7 +13,24 @@
         {
           "DataId": 1051273,
           "Position": [565.54517, 115.5, 193.22498],
-          "InteractionType": "Interact"
+          "InteractionType": "Interact",
+          "DialogueChoices": [
+            {
+              "Type": "List",
+              "Prompt": "TEXT_KINGZC401_05089_Q2_000_200",
+              "Answer": "TEXT_KINGZC401_05089_A1_000_201"
+            },
+            {
+              "Type": "List",
+              "Prompt": "TEXT_KINGZC401_05089_Q3_000_300",
+              "Answer": "TEXT_KINGZC401_05089_A1_000_301"
+            },
+            {
+              "Type": "List",
+              "Prompt": "TEXT_KINGZC401_05089_Q4_000_400",
+              "Answer": "TEXT_KINGZC401_05089_A1_000_401"
+            }
+          ]
         }
       ]
     },

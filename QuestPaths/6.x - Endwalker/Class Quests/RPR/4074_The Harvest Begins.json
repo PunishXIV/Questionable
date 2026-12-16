@@ -8,20 +8,6 @@
       "TerritoryId": 971,
       "Steps": [
         {
-          "DataId": 1036632,
-          "Position": [115.098755, 8, 15.396301],
-          "TerritoryId": 131,
-          "InteractionType": "Interact",
-          "TargetTerritoryId": 971,
-          "SkipConditions": {
-            "StepIf": {
-              "InTerritory": [
-                971
-              ]
-            }
-          }
-        },
-        {
           "InteractionType": "EquipItem",
           "ItemId": 35760,
           "SkipConditions": {

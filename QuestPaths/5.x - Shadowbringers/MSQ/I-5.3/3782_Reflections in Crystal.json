@@ -20,6 +20,11 @@
               "Type": "YesNo",
               "Prompt": "TEXT_LUCKMI112_03782_Q1_000_007",
               "Yes": true
+            },
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_LUCKMI112_03782_Q3_000_050",
+              "Yes": true
             }
           ]
         },

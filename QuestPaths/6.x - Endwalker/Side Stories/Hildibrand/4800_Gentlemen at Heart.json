@@ -14,7 +14,14 @@
         {
           "DataId": 1044751,
           "Position": [-16.617126, 56.856533, 74.052],
-          "InteractionType": "Interact"
+          "InteractionType": "Interact",
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_CHRHDB852_04800_Q2_000_000",
+              "Yes": true
+            }
+          ]
         }
       ]
     },

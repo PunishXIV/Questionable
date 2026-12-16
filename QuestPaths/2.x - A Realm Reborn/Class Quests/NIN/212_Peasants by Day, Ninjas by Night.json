@@ -9,17 +9,6 @@
       "TerritoryId": 129,
       "Steps": [
         {
-          "DataId": 1009944,
-          "Position": [-152.66656, 2.8562405, 243.18298],
-          "InteractionType": "Interact",
-          "TargetTerritoryId": 129,
-          "SkipConditions": {
-            "StepIf": {
-              "ExtraCondition": "RoguesGuild"
-            }
-          }
-        },
-        {
             "InteractionType": "SwitchClass",
             "TargetClass": "Rogue"
         },

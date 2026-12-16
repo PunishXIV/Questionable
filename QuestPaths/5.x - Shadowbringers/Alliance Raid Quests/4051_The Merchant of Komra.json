@@ -134,13 +134,6 @@
           "RequiredQuestVariables": [null,null,null,[2,19],null,null]
         },
         {
-          "DataId": 2011269,
-          "Position": [-366.50647, -248.43219, -285.6947],
-          "InteractionType": "Interact",
-          "TargetTerritoryId": 928,
-          "RequiredQuestVariables": [null,null,null,[2,19],null,null]
-        },
-        {
           "DataId": 2011459,
           "Position": [205.8899, -500.0229, -167.86456],
           "InteractionType": "Interact",

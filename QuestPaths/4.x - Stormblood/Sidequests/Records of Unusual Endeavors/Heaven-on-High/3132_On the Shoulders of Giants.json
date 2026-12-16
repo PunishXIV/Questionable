@@ -22,7 +22,14 @@
           "DataId": 2009515,
           "Position": [123.561, 4.5389, -738.615],
           "InteractionType": "Interact",
-          "$": "auto: todo location -> 2009515 (destination)"
+          "$": "auto: todo location -> 2009515 (destination)",
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_STMBDY702_03132_Q1_000_000",
+              "Yes": true
+            }
+          ]
         }
       ]
     },

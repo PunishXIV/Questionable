@@ -15,7 +15,14 @@
           "DataId": 2013741,
           "Position": [107.28613, 11.9782715, -76.676636],
           "InteractionType": "UseItem",
-          "ItemId": 2003500
+          "ItemId": 2003500,
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_KINGBB221_04857_Q4_000_000",
+              "Yes": true
+            }
+          ]
         }
       ]
     },

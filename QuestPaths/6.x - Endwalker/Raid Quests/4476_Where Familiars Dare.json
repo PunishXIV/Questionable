@@ -13,7 +13,19 @@
         {
           "DataId": 1041272,
           "Position": [228.19861, 7.3858566, 239.94812],
-          "InteractionType": "Interact"
+          "InteractionType": "Interact",
+          "DialogueChoices": [
+            {
+              "Type": "List",
+              "Prompt": "TEXT_AKTKRA102_04476_Q1_000_100",
+              "Answer": "TEXT_AKTKRA102_04476_A1_000_100"
+            },
+            {
+              "Type": "List",
+              "Prompt": "TEXT_AKTKRA102_04476_Q3_000_200",
+              "Answer": "TEXT_AKTKRA102_04476_A1_000_200"
+            }
+          ]
         }
       ]
     },

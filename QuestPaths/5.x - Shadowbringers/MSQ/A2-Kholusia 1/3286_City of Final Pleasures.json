@@ -15,7 +15,14 @@
           "DataId": 1027452,
           "Position": [-310.62793, 19.405178, 405.2948],
           "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 3360
+          "PickUpQuestId": 3360,
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_LUCKMA205_03286_Q0_000_048",
+              "Yes": true
+            }
+          ]
         },
         {
           "DataId": 1030763,

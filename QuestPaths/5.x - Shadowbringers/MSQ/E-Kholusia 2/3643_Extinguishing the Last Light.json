@@ -20,6 +20,11 @@
               "Type": "List",
               "Prompt": "TEXT_LUCKME114_03643_Q1_000_000",
               "Answer": "TEXT_LUCKME114_03643_A1_000_001"
+            },
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_LUCKME114_03643_Q4_000_000",
+              "Yes": true
             }
           ]
         }

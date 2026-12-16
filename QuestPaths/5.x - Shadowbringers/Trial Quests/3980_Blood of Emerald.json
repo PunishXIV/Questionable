@@ -19,6 +19,16 @@
               "Type": "YesNo",
               "Prompt": "TEXT_LUCKYW301_03980_Q2_000_000",
               "Yes": true
+            },
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_LUCKYW301_03980_Q2_000_096",
+              "Yes": true
+            },
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_LUCKYW301_03980_Q3_000_000",
+              "Yes": true
             }
           ]
         }

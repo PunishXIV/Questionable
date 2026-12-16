@@ -14,7 +14,14 @@
         {
           "DataId": 1046372,
           "Position": [-90.04352, -46.544575, 212.02405],
-          "InteractionType": "Interact"
+          "InteractionType": "Interact",
+          "DialogueChoices": [
+            {
+              "Type": "List",
+              "Prompt": "TEXT_KINGBB121_04851_Q3_000_300",
+              "Answer": "TEXT_KINGBB121_04851_A1_000_300"
+            }
+          ]
         }
       ]
     },

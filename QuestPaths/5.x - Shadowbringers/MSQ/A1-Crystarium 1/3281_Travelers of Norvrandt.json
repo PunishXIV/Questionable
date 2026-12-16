@@ -34,6 +34,11 @@
               "Type": "YesNo",
               "Prompt": "TEXT_LUCKMA103_03281_Q2_000_011",
               "Yes": true
+            },
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_LUCKMA103_03281_Q0_100_000",
+              "Yes": true
             }
           ]
         }

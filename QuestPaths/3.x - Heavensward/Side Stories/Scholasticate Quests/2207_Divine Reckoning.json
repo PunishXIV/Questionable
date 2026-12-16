@@ -14,7 +14,14 @@
         {
           "DataId": 1018161,
           "Position": [-8.590881, 0.024999563, 3.9520264],
-          "InteractionType": "Interact"
+          "InteractionType": "Interact",
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_CHREND201_02207_Q1_000_010",
+              "Yes": true
+            }
+          ]
         },
         {
           "DataId": 1017877,

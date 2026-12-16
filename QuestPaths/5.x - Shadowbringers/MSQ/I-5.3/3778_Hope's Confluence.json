@@ -33,7 +33,14 @@
           "DutyOptions": {
             "ContentFinderConditionId": 738,
             "Enabled": false
-          }
+          },
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_LUCKMI108_03778_Q2_000_0011",
+              "Yes": true
+            }
+          ]
         }
       ]
     },

@@ -14,7 +14,24 @@
         {
           "DataId": 1007690,
           "Position": [-84.58081, -0.6225241, -35.568848],
-          "InteractionType": "Interact"
+          "InteractionType": "Interact",
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_MANFST404_00519_Q2_000_031",
+              "Yes": true
+            },
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_MANFST404_00519_Q3_000_032",
+              "Yes": true
+            },
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_MANFST404_00519_Q4_000_033",
+              "Yes": true
+            }
+          ]
         }
       ]
     },

@@ -14,7 +14,19 @@
         {
           "DataId": 2009398,
           "Position": [279.4994, 16.55597, 844.541],
-          "InteractionType": "Interact"
+          "InteractionType": "Interact",
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_STMBDY301_03015_Q5_000_000",
+              "Yes": true
+            },
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_STMBDY301_03015_Q6_000_000",
+              "Yes": true
+            }
+          ]
         }
       ]
     },

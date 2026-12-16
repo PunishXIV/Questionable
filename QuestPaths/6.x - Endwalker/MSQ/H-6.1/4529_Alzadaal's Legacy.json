@@ -16,7 +16,14 @@
           "DutyOptions": {
             "ContentFinderConditionId": 844,
             "Enabled": true
-          }
+          },
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_AKTKMH104_04529_Q2_000_101",
+              "Yes": true
+            }
+          ]
         }
       ]
     },

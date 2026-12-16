@@ -1,4 +1,3 @@
-- Bug fix: crafting quests that need intermediate items crafted first (such as Blacksmith and Culinarian class quests) no longer stop halfway with an Artisan error because the materials for the last crafts ran out. -Kage
-- Crafting quests now use leftover ingredients from an earlier craft (such as the extra Pie Dough) instead of crafting or buying them again. -Kage
-- Bug fix: when the game refuses a quest action on an object (such as Souleater in "In Memories We Walked"), Questionable now walks closer and tries again before stopping. -Kage
-- Questionable no longer heads to hand in a tracked quest like "A New Path of Resistance" after every other quest while you still have items to collect for it; it waits until you have them all. -Kage
+- Bug fix: Questionable now switches to a crafter for the Namazu dailies when "Namazu: do them as a crafter" is on, even if you arrive on a gatherer from another tribe's dailies (and to a gatherer when it's off). -Kage
+- Bug fix: Questionable now gets off the mount before a jump step, so jumps such as onto the boat in "A Plankless Task" no longer get stuck. -Kage
+- Bug fix: Questionable now answers a quest's own Yes/No questions (such as "Continue with the main scenario quest?") and "What will you say?" choices even when they come up in a different step than the path expects. -Kage

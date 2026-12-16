@@ -28,6 +28,11 @@
               "Type": "YesNo",
               "Prompt": "TEXT_AKTKMB117_04396_Q1_000_060",
               "Yes": true
+            },
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_AKTKMB117_04396_Q2_000_070",
+              "Yes": true
             }
           ]
         }

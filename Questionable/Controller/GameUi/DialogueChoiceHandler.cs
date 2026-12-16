@@ -268,9 +268,10 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
         if (checkAllSteps)
         {
             QuestSequence? sequence = currentQuest.FindSequence();
-            IEnumerable<DialogueChoice>? choices = sequence?.Steps.SelectMany(x => x.DialogueChoices);
-            if (choices != null)
-                dialogueChoices.AddRange(choices.Select(x => new DialogueChoiceInfo(quest, x)));
+            IEnumerable<DialogueChoice> choices = (sequence?.Steps.SelectMany(x => x.DialogueChoices) ?? [])
+                .Concat(YesNoChoiceHandler.OtherSequenceChoices(sequence, quest.Root.QuestSequence)
+                    .Where(x => x.Type == EDialogChoiceType.List));
+            dialogueChoices.AddRange(choices.Select(x => new DialogueChoiceInfo(quest, x)));
 
             isTaxiStandUnlock = sequence?.Steps.Any(x => x.InteractionType == EInteractionType.UnlockTaxiStand) ??
                                 false;

@@ -18,7 +18,14 @@
             "StepIf": {
               "Never": true
             }
-          }
+          },
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_LUCKMA102_03280_Q0_100_000",
+              "Yes": true
+            }
+          ]
         }
       ]
     },

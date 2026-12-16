@@ -21,7 +21,14 @@
       "Steps": [
         {
           "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Crystarium] Temenos Rookery"
+          "AethernetShard": "[Crystarium] Temenos Rookery",
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_LUCKMA201_03282_Q3_000_050",
+              "Yes": true
+            }
+          ]
         },
         {
           "DataId": 1027246,

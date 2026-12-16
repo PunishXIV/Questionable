@@ -35,6 +35,10 @@ internal static class Travel
         or EInteractionType.AttuneAethernetShard or EInteractionType.AttuneAetheryte
         or EInteractionType.RegisterFreeOrFavoredAetheryte;
 
+    // A mounted jump misses the landing and never ends (3360).
+    internal static bool OnFoot(QuestStep step) =>
+        step.Mount == false || step is { InteractionType: EInteractionType.Jump, Mount: null };
+
     // Walking onto the NPC's waypoint gets the player seen (4886).
     internal static float HoldBack(QuestStep step) =>
         step is { InteractionType: EInteractionType.WalkTo or EInteractionType.WaitForNpcAtPosition, StopDistance: { } distance }

@@ -14,7 +14,19 @@
         {
           "DataId": 1036487,
           "Position": [-93.15637, 0, -129.56439],
-          "InteractionType": "Interact"
+          "InteractionType": "Interact",
+          "DialogueChoices": [
+            {
+              "Type": "List",
+              "Prompt": "TEXT_SUBCTS660_04079_Q1_000_000",
+              "Answer": "TEXT_SUBCTS660_04079_A1_000_001"
+            },
+            {
+              "Type": "List",
+              "Prompt": "TEXT_SUBCTS660_04079_Q2_000_000",
+              "Answer": "TEXT_SUBCTS660_04079_Q2_000_001"
+            }
+          ]
         }
       ]
     },

@@ -8,17 +8,6 @@
       "TerritoryId": 137,
       "Steps": [
         {
-          "DataId": 1010601,
-          "Position": [-14.755493, 41.39178, 258.13684],
-          "InteractionType": "Interact",
-          "SkipConditions": {
-            "StepIf": {
-              "ExtraCondition": "DockStorehouse"
-            }
-          },
-          "TargetTerritoryId": 137
-        },
-        {
           "DataId": 1010778,
           "Position": [-28.854858, -24.773243, 265.3086],
           "InteractionType": "AcceptQuest"

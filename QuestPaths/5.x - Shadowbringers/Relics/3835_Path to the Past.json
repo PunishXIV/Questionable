@@ -20,6 +20,21 @@
               "Type": "YesNo",
               "Prompt": "TEXT_LUCKSA002_03835_Q1_000_031",
               "Yes": true
+            },
+            {
+              "Type": "List",
+              "Prompt": "TEXT_LUCKSA002_03835_Q2_000_100",
+              "Answer": "TEXT_LUCKSA002_03835_A1_000_100"
+            },
+            {
+              "Type": "List",
+              "Prompt": "TEXT_LUCKSA002_03835_Q3_000_200",
+              "Answer": "TEXT_LUCKSA002_03835_A1_000_200"
+            },
+            {
+              "Type": "List",
+              "Prompt": "TEXT_LUCKSA002_03835_Q4_000_300",
+              "Answer": "TEXT_LUCKSA002_03835_A1_000_300"
             }
           ]
         }

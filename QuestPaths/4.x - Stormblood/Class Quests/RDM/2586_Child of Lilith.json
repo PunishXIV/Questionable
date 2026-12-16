@@ -14,7 +14,14 @@
         {
           "DataId": 1021785,
           "Position": [115.19031, 14.631312, -165.11792],
-          "InteractionType": "Interact"
+          "InteractionType": "Interact",
+          "DialogueChoices": [
+            {
+              "Type": "List",
+              "Prompt": "TEXT_JOBRDM680_02586_Q1_000_155",
+              "Answer": "TEXT_JOBRDM680_02586_A2_000_156"
+            }
+          ]
         }
       ]
     },

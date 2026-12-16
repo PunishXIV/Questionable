@@ -15,7 +15,19 @@
           "DataId": 1030747,
           "Position": [-81.28485, -19.061882, 307.20984],
           "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 3656
+          "PickUpQuestId": 3656,
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_LUCKMC111_03332_Q4_000_084",
+              "Yes": true
+            },
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_LUCKMC111_03332_Q6_000_094",
+              "Yes": true
+            }
+          ]
         },
         {
           "DataId": 1029223,

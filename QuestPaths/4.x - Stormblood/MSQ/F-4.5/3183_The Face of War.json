@@ -27,7 +27,14 @@
           "DutyOptions": {
             "ContentFinderConditionId": 611,
             "Enabled": true
-          }
+          },
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_STMBDF105_03183_Q1_100_002",
+              "Yes": true
+            }
+          ]
         }
       ]
     },

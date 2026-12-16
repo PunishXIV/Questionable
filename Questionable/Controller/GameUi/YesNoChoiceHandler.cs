@@ -212,7 +212,7 @@ internal sealed class YesNoChoiceHandler : IDisposable
         if (progress.FindSequence() is not { } sequence)
             return false;
 
-        foreach (DialogueChoice choice in ExplicitYesNoChoices(sequence))
+        foreach (DialogueChoice choice in ExplicitYesNoChoices(sequence, progress.Quest.Root.QuestSequence))
         {
             StringOrRegex? expected = _dialogueReferenceResolver.Resolve(progress.Quest, choice.ExcelSheet,
                 choice.Prompt, choice.PromptIsRegularExpression);
@@ -223,9 +223,19 @@ internal sealed class YesNoChoiceHandler : IDisposable
         return false;
     }
 
-    internal static IEnumerable<DialogueChoice> ExplicitYesNoChoices(QuestSequence sequence) =>
-        sequence.Steps.SelectMany(step => step.DialogueChoices)
-            .Where(choice => choice.Type == EDialogChoiceType.YesNo && choice.Prompt != null);
+    internal static IEnumerable<DialogueChoice> ExplicitYesNoChoices(QuestSequence sequence,
+        IEnumerable<QuestSequence> quest) =>
+        sequence.Steps.SelectMany(step => step.DialogueChoices).Concat(OtherSequenceChoices(sequence, quest))
+            .Where(IsExplicitYesNo);
+
+    // A quest's own text key can be asked in another sequence than the path expects (3279, 3234).
+    internal static IEnumerable<DialogueChoice> OtherSequenceChoices(QuestSequence? sequence,
+        IEnumerable<QuestSequence> quest) =>
+        quest.Where(x => x != sequence).SelectMany(x => x.Steps).SelectMany(step => step.DialogueChoices)
+            .Where(choice => choice is { ExcelSheet: null, Prompt.Type: ExcelRef.EType.Key });
+
+    private static bool IsExplicitYesNo(DialogueChoice choice) =>
+        choice.Type == EDialogChoiceType.YesNo && choice.Prompt != null;
 
     private unsafe bool HandleDefaultYesNo(AddonSelectYesno* addonSelectYesno, Quest quest,
         QuestStep? step, List<DialogueChoice> dialogueChoices, string actualPrompt)

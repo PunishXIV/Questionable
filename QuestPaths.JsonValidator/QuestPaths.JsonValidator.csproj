@@ -8,7 +8,7 @@
 
         <IsPackable>false</IsPackable>
         <IsTestProject>true</IsTestProject>
-        <NoWarn>NU1510</NoWarn>
+        <NoWarn>NU1510;CA1707</NoWarn>
     </PropertyGroup>
 
     <ItemGroup>
@@ -45,6 +45,8 @@
         <EmbeddedResource Include="..\QuestPaths\7.x - Dawntrail\**\*.json">
             <LogicalName>$([System.String]::new('%(RelativeDir)').Substring(3).Replace('\','/'))%(FileName)%(Extension)</LogicalName>
         </EmbeddedResource>
+        <EmbeddedResource Include="..\QuestPaths\game-facts.json" LogicalName="game-facts.json" />
+        <EmbeddedResource Include="..\QuestPaths\game-facts-allow.json" LogicalName="game-facts-allow.json" />
     </ItemGroup>
 
 </Project>

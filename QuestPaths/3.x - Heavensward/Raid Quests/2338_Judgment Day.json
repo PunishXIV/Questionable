@@ -19,7 +19,19 @@
           "DutyOptions": {
             "ContentFinderConditionId": 189,
             "Enabled": true
-          }
+          },
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_HEAVNR304_02338_Q1_000_940",
+              "Yes": true
+            },
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_HEAVNR304_02338_Q1_000_950",
+              "Yes": true
+            }
+          ]
         }
       ]
     },

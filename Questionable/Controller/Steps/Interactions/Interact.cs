@@ -61,6 +61,14 @@ internal static class Interact
         society == EAlliedSociety.None && current is >= Job.CRP and <= Job.FSH &&
         questJobs.Any(x => x is not (>= Job.CRP and <= Job.FSH or Job.ADV));
 
+    // Namazu takes crafters and gatherers alike, so the job left from the last society would stay.
+    internal static bool WrongNamazuKind(Job current, IReadOnlyList<Job> questJobs, EAlliedSociety society,
+        bool preferCraft) =>
+        society == EAlliedSociety.Namazu && !IsKind(current, preferCraft) && questJobs.Any(x => IsKind(x, preferCraft));
+
+    internal static bool IsKind(Job job, bool crafter) =>
+        crafter ? job is >= Job.CRP and <= Job.CUL : job is Job.MIN or Job.BTN or Job.FSH;
+
     internal static Job LowestCombatJob(IEnumerable<Job> acceptableJobs, Func<Job, short> level, Func<Job, bool> canEquip) =>
         acceptableJobs.Where(x => x is not (>= Job.CRP and <= Job.FSH) && canEquip(x)).OrderBy(level).FirstOrDefault();
 
@@ -440,10 +448,14 @@ internal static class Interact
                     lowest, combatJob);
                 bool needsCombat = jobGearSets.Count > 0 &&
                     NeedsCombatJob(playerJob, acceptableJobs, Task.Quest.Info.AlliedSociety);
-                if (!acceptableJobs.Contains(playerJob) || societySwitch != null || needsCombat)
+                bool preferCraft = configuration.Advanced.NamazuPreferCraft;
+                bool namazuSwitch = WrongNamazuKind(playerJob, acceptableJobs, Task.Quest.Info.AlliedSociety, preferCraft);
+                if (!acceptableJobs.Contains(playerJob) || societySwitch != null || needsCombat || namazuSwitch)
                 {
                     if (needsCombat)
                         acceptableJobs = [.. acceptableJobs.Where(x => x is not (>= Job.CRP and <= Job.FSH))];
+                    if (namazuSwitch)
+                        acceptableJobs = [.. acceptableJobs.Where(x => IsKind(x, preferCraft))];
                     Job firstJob = acceptableJobs[0];
                     Job candidate = societySwitch ?? SelectQuestJob(acceptableJobs, configuration,
                         Task.Quest.Info.AlliedSociety, firstJob.IsCrafter(), firstJob.IsGatherer());

@@ -14,7 +14,14 @@
         {
           "DataId": 1028303,
           "Position": [872.7396, 42.18195, -281.26953],
-          "InteractionType": "Interact"
+          "InteractionType": "Interact",
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_LUCKMC103_03324_Q1_000_051",
+              "Yes": true
+            }
+          ]
         }
       ]
     },

@@ -22,7 +22,14 @@
         {
           "DataId": 1058924,
           "Position": [469.65735, -150.94077, 473.1975],
-          "InteractionType": "Interact"
+          "InteractionType": "Interact",
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_KINGEA302_05480_Q5_000_000",
+              "Yes": true
+            }
+          ]
         }
       ]
     },

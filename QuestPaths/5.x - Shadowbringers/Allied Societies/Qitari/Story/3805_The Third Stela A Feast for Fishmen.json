@@ -4,7 +4,21 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "Steps": []
+      "TerritoryId": 817,
+      "Steps": [
+        {
+          "DataId": 1032659,
+          "Position": [802.793, -45.9175, -218.565],
+          "InteractionType": "AcceptQuest",
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_BANQIQ042_03805_Q1_000_000",
+              "Yes": true
+            }
+          ]
+        }
+      ]
     },
     {
       "Sequence": 255,

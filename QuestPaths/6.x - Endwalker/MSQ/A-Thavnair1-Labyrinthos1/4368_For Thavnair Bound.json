@@ -23,7 +23,14 @@
           "DataId": 1038592,
           "Position": [-83.05487, 6.6169996, -39.383606],
           "TerritoryId": 962,
-          "InteractionType": "Interact"
+          "InteractionType": "Interact",
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_AKTKMA112_04368_Q1_000_081",
+              "Yes": true
+            }
+          ]
         }
       ]
     },

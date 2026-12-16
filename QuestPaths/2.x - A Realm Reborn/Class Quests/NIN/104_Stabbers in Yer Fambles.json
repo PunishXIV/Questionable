@@ -32,17 +32,6 @@
           "SkipConditions": {"StepIf": {"ExtraCondition": "NewGamePlus"}}
         },
         {
-          "DataId": 1009944,
-          "Position": [-152.66656, 2.8562405, 243.18298],
-          "InteractionType": "Interact",
-          "TargetTerritoryId": 129,
-          "SkipConditions": {
-            "StepIf": {
-              "ExtraCondition": "RoguesGuild"
-            }
-          }
-        },
-        {
           "DataId": 1009943,
           "Position": [-153.36847, -129.4397, 265.88843],
           "InteractionType": "AcceptQuest"
@@ -53,21 +42,6 @@
       "Sequence": 1,
       "TerritoryId": 134,
       "Steps": [
-        {
-          "DataId": 2004936,
-          "Position": [-151.90363, -128.16058, 256.8551],
-          "TerritoryId": 129,
-          "InteractionType": "Interact",
-          "TargetTerritoryId": 129,
-          "SkipConditions": {
-            "StepIf": {
-              "InTerritory": [
-                134
-              ],
-              "ExtraCondition": "NotRoguesGuild"
-            }
-          }
-        },
         {
           "Position": [31.662792, 44.020653, 146.94322],
           "InteractionType": "Combat",

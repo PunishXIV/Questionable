@@ -21,7 +21,14 @@
         {
           "DataId": 1036412,
           "Position": [53.391357, 34.999996, 80.094604],
-          "InteractionType": "Interact"
+          "InteractionType": "Interact",
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_LUCKYW402_04032_Q10_000_000",
+              "Yes": true
+            }
+          ]
         }
       ]
     },

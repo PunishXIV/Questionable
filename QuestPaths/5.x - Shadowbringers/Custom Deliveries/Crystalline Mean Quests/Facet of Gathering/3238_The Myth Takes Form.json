@@ -14,7 +14,14 @@
         {
           "DataId": 1028504,
           "Position": [119.035645, 361.51562, -463.88953],
-          "InteractionType": "Interact"
+          "InteractionType": "Interact",
+          "DialogueChoices": [
+            {
+              "Type": "List",
+              "Prompt": "TEXT_LUCKLA403_03238_Q1_000_000",
+              "Answer": "TEXT_LUCKLA403_03238_Q1_000_001"
+            }
+          ]
         }
       ]
     },

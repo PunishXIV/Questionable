@@ -63,6 +63,29 @@ public sealed class StartupDialogueRecoveryTests
             ]
         };
 
-        Assert.Same(supper, Assert.Single(YesNoChoiceHandler.ExplicitYesNoChoices(sequence)));
+        Assert.Same(supper, Assert.Single(YesNoChoiceHandler.ExplicitYesNoChoices(sequence, [sequence])));
+    }
+
+    [Fact]
+    public void OtherSequence_OnlyQuestKeysMatch()
+    {
+        var here = new DialogueChoice { Type = EDialogChoiceType.YesNo, Prompt = ExcelRef.FromKey("HERE") };
+        var key = new DialogueChoice { Type = EDialogChoiceType.YesNo, Prompt = ExcelRef.FromKey("BEACON") };
+        var addon = new DialogueChoice { Type = EDialogChoiceType.YesNo, ExcelSheet = "Addon", Prompt = ExcelRef.FromRowId(6347) };
+        var current = new QuestSequence { Sequence = 3, Steps = [new QuestStep { DialogueChoices = [here] }] };
+        var other = new QuestSequence { Sequence = 2, Steps = [new QuestStep { DialogueChoices = [key, addon] }] };
+
+        Assert.Equal([here, key], YesNoChoiceHandler.ExplicitYesNoChoices(current, [other, current]));
+    }
+
+    [Fact]
+    public void OtherSequence_ListKeysMatch()
+    {
+        var menu = new DialogueChoice { Type = EDialogChoiceType.List, Prompt = ExcelRef.FromKey("MENU"), Answer = ExcelRef.FromKey("FIRST") };
+        var addon = new DialogueChoice { Type = EDialogChoiceType.List, ExcelSheet = "Addon", Prompt = ExcelRef.FromRowId(6347) };
+        var current = new QuestSequence { Sequence = 0, Steps = [new QuestStep()] };
+        var other = new QuestSequence { Sequence = 1, Steps = [new QuestStep { DialogueChoices = [menu, addon] }] };
+
+        Assert.Equal([menu], YesNoChoiceHandler.OtherSequenceChoices(current, [current, other]));
     }
 }

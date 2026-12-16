@@ -20,6 +20,11 @@
               "Type": "YesNo",
               "Prompt": "TEXT_AKTKME120_04438_Q1_000_008",
               "Yes": true
+            },
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_AKTKME120_04438_Q1_000_010",
+              "Yes": true
             }
           ]
         }

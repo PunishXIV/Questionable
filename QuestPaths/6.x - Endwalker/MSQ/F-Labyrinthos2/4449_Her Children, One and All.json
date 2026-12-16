@@ -14,7 +14,14 @@
         {
           "DataId": 1040487,
           "Position": [-234.6991, -224.38274, 349.01953],
-          "InteractionType": "Interact"
+          "InteractionType": "Interact",
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_AKTKMF111_04449_Q2_000_190",
+              "Yes": true
+            }
+          ]
         }
       ]
     },

@@ -14,7 +14,19 @@
         {
           "DataId": 2013610,
           "Position": [454.7036, 112.077515, 163.25623],
-          "InteractionType": "Interact"
+          "InteractionType": "Interact",
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_KINGMB107_04886_Q1_000_000",
+              "Yes": true
+            },
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_KINGMB107_04886_Q2_000_000",
+              "Yes": true
+            }
+          ]
         }
       ]
     },

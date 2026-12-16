@@ -8,17 +8,6 @@
       "TerritoryId": 137,
       "Steps": [
         {
-          "DataId": 1010601,
-          "Position": [-14.755493, 41.39178, 258.13684],
-          "InteractionType": "Interact",
-          "SkipConditions": {
-            "StepIf": {
-              "ExtraCondition": "DockStorehouse"
-            }
-          },
-          "TargetTerritoryId": 137
-        },
-        {
           "DataId": 1010139,
           "Position": [-33.218933, -24.674446, 257.98413],
           "InteractionType": "AcceptQuest"
@@ -40,20 +29,6 @@
       "Sequence": 2,
       "TerritoryId": 129,
       "Steps": [
-        {
-          "DataId": 2004936,
-          "Position": [-151.90363, -128.16058, 256.8551],
-          "InteractionType": "Interact",
-          "TargetTerritoryId": 129,
-          "SkipConditions": {
-            "StepIf": {
-              "InTerritory": [
-                134
-              ],
-              "ExtraCondition": "NotRoguesGuild"
-            }
-          }
-        },
         {
           "DataId": 1005411,
           "Position": [13.412659, 40.2, -13.260071],
@@ -120,17 +95,6 @@
       "Sequence": 255,
       "TerritoryId": 137,
       "Steps": [
-        {
-          "DataId": 1010601,
-          "Position": [-14.755493, 41.39178, 258.13684],
-          "InteractionType": "Interact",
-          "SkipConditions": {
-            "StepIf": {
-              "ExtraCondition": "DockStorehouse"
-            }
-          },
-          "TargetTerritoryId": 137
-        },
         {
           "DataId": 1010139,
           "Position": [-33.218933, -24.674446, 257.98413],

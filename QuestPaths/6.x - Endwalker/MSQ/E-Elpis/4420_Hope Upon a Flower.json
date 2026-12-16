@@ -15,7 +15,19 @@
           "DataId": 1030533,
           "Position": [117.997925, 14.649025, 7.156433],
           "InteractionType": "Interact",
-          "TargetTerritoryId": 844
+          "TargetTerritoryId": 844,
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_AKTKME102_04420_Q2_000_035",
+              "Yes": true
+            },
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_AKTKME102_04420_Q3_000_095",
+              "Yes": true
+            }
+          ]
         }
       ]
     },

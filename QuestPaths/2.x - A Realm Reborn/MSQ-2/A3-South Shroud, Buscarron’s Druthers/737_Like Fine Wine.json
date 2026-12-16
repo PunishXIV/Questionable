@@ -34,19 +34,6 @@
           "TaxiStandId": 1179673
         },
         {
-          "DataId": 1003589,
-          "Position": [20.462341, 34.07887, 222.156],
-          "TerritoryId": 137,
-          "InteractionType": "Interact",
-          "TargetTerritoryId": 137,
-          "SkipConditions": {
-            "StepIf": {
-              "AetheryteUnlocked": "Eastern La Noscea - Costa Del Sol",
-              "ExtraCondition": "CostaDelSol"
-            }
-          }
-        },
-        {
           "TerritoryId": 137,
           "InteractionType": "AttuneAetheryte",
           "Aetheryte": "Eastern La Noscea - Costa Del Sol"

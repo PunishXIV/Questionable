@@ -190,6 +190,14 @@ public sealed class TravelTests
         Assert.Equal(expected, Travel.HoldBack(new QuestStep { InteractionType = type, StopDistance = 60 }));
 
     [Theory]
+    [InlineData(EInteractionType.Jump, null, true)]
+    [InlineData(EInteractionType.Jump, true, false)]
+    [InlineData(EInteractionType.Interact, null, false)]
+    [InlineData(EInteractionType.Interact, false, true)]
+    public void JumpStep_ArrivesOnFoot(EInteractionType type, bool? mount, bool expected) =>
+        Assert.Equal(expected, Travel.OnFoot(new QuestStep { InteractionType = type, Mount = mount }));
+
+    [Theory]
     [InlineData(false, true, true, true)]
     [InlineData(true, false, true, true)]
     [InlineData(false, true, false, false)]
