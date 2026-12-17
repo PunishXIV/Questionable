@@ -1,4 +1,4 @@
-﻿using System.Text.Json.Serialization;
+using System.Text.Json.Serialization;
 using Questionable.Model.Questing.Converter;
 namespace Questionable.Model.Questing;
 
@@ -95,6 +95,7 @@ public enum EAction
     AvalancheAxe = 44884,
     MistralAxe = 44887,
     GaleAxe = 44889,
+    StarlightBell = 48515
 }
 
 public static class EActionExtensions
@@ -123,5 +124,6 @@ public static class EActionExtensions
         or EAction.TrickstersTreat
         or EAction.TreatersTrick
         or EAction.MagitekPulse
-        or EAction.MagitekThunder;
+        or EAction.MagitekThunder
+        or EAction.StarlightBell;
 }
