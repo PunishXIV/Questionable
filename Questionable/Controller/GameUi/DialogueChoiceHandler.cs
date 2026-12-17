@@ -540,6 +540,8 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
         {
             if (PromptRegex.IsMatch(key))
                 prompt = (key, text);
+            else if (SystemRegex.IsMatch(key) && text.TrimEnd() is [.., '?' or '？'])
+                options.Add(new(key, text, null, "Yes", true));
             else if (AnswerRegex.IsMatch(key) && prompt is { } asked)
             {
                 bool yesNo = YesNoAnswers.Any(x => x.EqualsIgnoreCase(text));
@@ -569,6 +571,9 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
 
     [GeneratedRegex(@"^TEXT_.*?_\d{5}_A\d")]
     private static partial Regex AnswerRegex { get; }
+
+    [GeneratedRegex(@"^TEXT_.*?_\d{5}_SYSTEM_")]
+    private static partial Regex SystemRegex { get; }
 
     internal static readonly string[] YesNoAnswers = new string[] { "yes", "no" };
 

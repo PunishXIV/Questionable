@@ -1,3 +1,3 @@
-- Bug fix: Questionable now switches to a crafter for the Namazu dailies when "Namazu: do them as a crafter" is on, even if you arrive on a gatherer from another tribe's dailies (and to a gatherer when it's off). -Kage
-- Bug fix: Questionable now gets off the mount before a jump step, so jumps such as onto the boat in "A Plankless Task" no longer get stuck. -Kage
-- Bug fix: Questionable now answers a quest's own Yes/No questions (such as "Continue with the main scenario quest?") and "What will you say?" choices even when they come up in a different step than the path expects. -Kage
+- Bug fix: Questionable no longer stops at a hand-in when you already carry the items it asks for, so the Zodiac weapon quests (such as "A Ponze of Flesh") keep going once you hold the high-quality items. -Kage
+- Bug fix: The path editor's "Add from this quest's dialogue" list now also offers Yes/No questions the game asks as system text, such as "Head to the Starlight Stalls?". -Kage
+- Questionable can now ring the bell for the Starlight Celebration quest "Sleigh Bells Ring". -Censored

@@ -28,7 +28,8 @@ internal static class SkipCondition
             IReadOnlyList<GatheredItem> fishAhead = Fish.FishAhead(sequence, step);
             // Items left from an earlier attempt must not skip Ixal crafts.
             bool skipWhenOwned = step is { InteractionType: EInteractionType.Craft or EInteractionType.PurchaseItem, ItemId: not null } &&
-                                 quest.Info.AlliedSociety != EAlliedSociety.Ixal;
+                                 quest.Info.AlliedSociety != EAlliedSociety.Ixal ||
+                                 step is { InteractionType: EInteractionType.WaitForManualProgress, ItemId: not null, ItemCount: not null };
 
             if ((skipConditions == null || !skipConditions.HasSkipConditions()) && !skipWhenOwned &&
                 !QuestWorkUtils.HasCompletionFlags(step.CompletionQuestVariablesFlags) &&

@@ -157,6 +157,23 @@ public sealed class DialogueChoiceHandlerTests
         Assert.Equal("Which way?", options[2].PromptText);
     }
 
+    [Fact]
+    public void Options_OfferSystemQuestions()
+    {
+        (string, string)[] rows =
+        [
+            ("TEXT_FESXMX201_05464_SYSTEM_000_230", "Speak to the Starlight celebrant."),
+            ("TEXT_FESXMX201_05464_SYSTEM_100_240", "Head to the Starlight Stalls?"),
+            ("TEXT_FESXMX201_05464_SYSTEM_100_250", "スターライトの屋台へ移動しますか？"),
+        ];
+
+        List<DialogueChoiceHandler.DialogueOption> options = DialogueChoiceHandler.Options(rows);
+
+        Assert.Equal(["TEXT_FESXMX201_05464_SYSTEM_100_240", "TEXT_FESXMX201_05464_SYSTEM_100_250"],
+            options.Select(x => x.Prompt));
+        Assert.All(options, x => Assert.True(x is { Answer: null, Yes: true }));
+    }
+
     private static void Set(object target, string field, object value) =>
         target.GetType().GetField(field, BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(target, value);
 }

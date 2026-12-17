@@ -1,2 +1,1 @@
-- "Generational Bonding" no longer stops after the quest battle with "no path for sequence 6". -Kage
-- "The Resistance Remembers" now stops and tells you to bring 18 of each memory of the dying, instead of talking to the hand-in NPC over and over. -Kage
+- New paths for the Starlight Celebration quests "Dashing through the Starlight" and "Sleigh Bells Ring" ("Sleigh Bells Ring" needs the next Questionable update). -Censored

@@ -26,6 +26,19 @@ public sealed class SkipConditionTests
         Assert.True(Create(EInteractionType.PurchaseItem)?.SkipWhenOwned);
 
     [Fact]
+    public void HandInStop_SkipsWhenOwned() =>
+        Assert.True(Create(EInteractionType.WaitForManualProgress)?.SkipWhenOwned);
+
+    [Fact]
+    public void PlainStop_NoOwnedSkip()
+    {
+        var (quest, sequence, step) = QuestTestData.FactoryContext(new QuestId(168), 255,
+            new QuestStep { InteractionType = EInteractionType.WaitForManualProgress });
+
+        Assert.Null(new SkipCondition.Factory(null!).CreateTask(quest, sequence, step));
+    }
+
+    [Fact]
     public void IxalCraft_NoOwnedSkip() =>
         Assert.Null(Create(EInteractionType.Craft, EAlliedSociety.Ixal));
 

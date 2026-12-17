@@ -77,6 +77,7 @@ public sealed class ActionConverter() : EnumConverter<EAction>(Values)
         { EAction.Trick, "Trick" },
         { EAction.AvalancheAxe, "Avalanche Axe" },
         { EAction.MistralAxe, "Mistral Axe" },
-        { EAction.GaleAxe, "Gale Axe" }
+        { EAction.GaleAxe, "Gale Axe" },
+        { EAction.StarlightBell, "Starlight Bell" }
     };
 }
