@@ -1,0 +1,69 @@
+{
+  "$schema": "https://qstxiv.github.io/schema/quest-v2.json",
+  "Author": "Censored",
+  "QuestSequence": [
+    {
+      "Sequence": 0,
+      "TerritoryId": 133,
+      "Steps": [
+        {
+          "DataId": 1058430,
+          "Position": [-50.06488, 6.4999995, -89.58569],
+          "InteractionType": "AcceptQuest",
+          "Mount": false
+        }
+      ]
+    },
+    {
+      "Sequence": 1,
+      "TerritoryId": 133,
+      "Steps": [
+        {
+          "DataId": 1000691,
+          "Position": [71.97681, 8, -166.52173],
+          "InteractionType": "Interact",
+          "Mount": false
+        },
+        {
+          "DataId": 1000153,
+          "Position": [-44.87683, -1.2500024, 56.839844],
+          "TerritoryId": 132,
+          "InteractionType": "Interact",
+          "Mount": false
+        }
+      ]
+    },
+    {
+      "Sequence": 2,
+      "TerritoryId": 133,
+      "Steps": [
+        {
+          "DataId": 1058431,
+          "Position": [-53.97119, 5.798081, -100.93848],
+          "InteractionType": "Interact",
+          "Mount": false,
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_FESXMX201_05464_SYSTEM_100_240",
+              "Yes": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Sequence": 255,
+      "TerritoryId": 1384,
+      "Steps": [
+        {
+          "DataId": 1058433,
+          "Position": [20.492798, 0.002740698, 15.0911255],
+          "InteractionType": "CompleteQuest",
+          "Mount": false,
+          "NextQuestId": 5465
+        }
+      ]
+    }
+  ]
+}
