@@ -14,18 +14,6 @@ using Xunit.Abstractions;
 
 namespace Questionable.Tests.AutoGen;
 
-public sealed class PathReportFactAttribute : FactAttribute
-{
-    public PathReportFactAttribute()
-    {
-        if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable(QuestPathCheckTests.ReportEnvVar)))
-            Skip = $"Set {QuestPathCheckTests.ReportEnvVar} to a file path to write the path check report.";
-        else if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar)) &&
-                 GameDataFixture.FindInstalledSqPackDirectory() == null)
-            Skip = $"No FFXIV installation found; set {GameDataFixture.GamePathEnvVar} to run this test.";
-    }
-}
-
 public sealed class QuestPathCheckTests(GameDataFixture fixture, ITestOutputHelper output)
     : IClassFixture<GameDataFixture>
 {
@@ -71,8 +59,7 @@ public sealed class QuestPathCheckTests(GameDataFixture fixture, ITestOutputHelp
             Check(questId, QuestGameData.QuestName(quest), Read(embedded), script, symbols,
                 [quest.IssuerStart.RowId, quest.TargetEnd.RowId],
                 (dataId, territoryId) => [.. Placements(dataId, territoryId), .. questLevels
-                    .Where(x => x.Object.RowId is 0 || x.Object.RowId == dataId)
-                    .Where(x => x.Territory.RowId == territoryId)
+                    .Where(x => (x.Object.RowId is 0 || x.Object.RowId == dataId) && x.Territory.RowId == territoryId)
                     .Select(x => new Vector3(x.X, x.Y, x.Z))],
                 findings);
         }
@@ -80,7 +67,7 @@ public sealed class QuestPathCheckTests(GameDataFixture fixture, ITestOutputHelp
         Assert.True(checkedQuests > 0, "No quests were checked; the embedded QuestPaths resources are missing.");
 
         findings = [.. findings.Distinct()];
-        List<string> lines = [$"# Path check: {checkedQuests} quests, {findings.Count} findings"];
+        List<string> lines = [string.Create(CultureInfo.InvariantCulture, $"# Path check: {checkedQuests} quests, {findings.Count} findings")];
         foreach (var group in findings.GroupBy(x => x.Category).OrderBy(x => x.Key, StringComparer.Ordinal))
         {
             lines.Add("");
@@ -92,7 +79,7 @@ public sealed class QuestPathCheckTests(GameDataFixture fixture, ITestOutputHelp
         }
 
         File.WriteAllLines(reportPath, lines);
-        output.WriteLine($"{checkedQuests} quests checked, report: {reportPath}");
+        output.WriteLine(string.Create(CultureInfo.InvariantCulture, $"{checkedQuests} quests checked, report: {reportPath}"));
     }
 
     private IReadOnlyList<Vector3> Placements(uint dataId, uint territoryId) =>
