@@ -100,7 +100,18 @@
         {
           "Position": [25.711426, 28.999966, -738.21625],
           "InteractionType": "WaitForManualProgress",
-          "Comment": "Bring a high-quality tailor-made eel pie and a high-quality piece of perfect cloth, then hand them in."
+          "ItemId": 9516,
+          "ItemCount": 1,
+          "ItemQuality": "HQ",
+          "Comment": "Bring a high-quality tailor-made eel pie, then hand it in."
+        },
+        {
+          "Position": [25.711426, 28.999966, -738.21625],
+          "InteractionType": "WaitForManualProgress",
+          "ItemId": 9517,
+          "ItemCount": 1,
+          "ItemQuality": "HQ",
+          "Comment": "Bring a high-quality piece of perfect cloth, then hand it in."
         },
         {
           "DataId": 1006981,

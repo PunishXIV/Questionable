@@ -11,6 +11,20 @@
       "TerritoryId": 915,
       "Steps": [
         {
+          "Position": [-8.81342, 3.64937, -65.7971],
+          "InteractionType": "WaitForManualProgress",
+          "ItemId": 32957,
+          "ItemCount": 18,
+          "Comment": "Bring 18 haunting memories of the dying from the Bozjan Southern Front, then hand them in."
+        },
+        {
+          "Position": [-8.81342, 3.64937, -65.7971],
+          "InteractionType": "WaitForManualProgress",
+          "ItemId": 32958,
+          "ItemCount": 18,
+          "Comment": "Bring 18 vexatious memories of the dying from the Bozjan Southern Front, then hand them in."
+        },
+        {
           "DataId": 1035623,
           "Position": [-8.81342, 3.64937, -65.7971],
           "InteractionType": "CompleteQuest"

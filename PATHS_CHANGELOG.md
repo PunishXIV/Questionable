@@ -1,4 +1,2 @@
-- 46 extra steps that talked to guards, gatekeepers, ferry skippers and guild doormen are gone, and 28 more now just travel into the area; travel handles those itself. -Kage
-- The Syrcus Trench now answers "Continue with the main scenario quest?" and "Touch the beacon and travel to the First?" itself, so it no longer waits there without YesAlready. -Kage
-- 58 more quests answer their own Yes/No questions (such as "Travel to Terncliff?" or "Proceed to Weaver's Warding?") instead of waiting there without YesAlready. -Kage
-- 11 quests (such as "Where We Belong") now pick an answer when asked "What will you say?" instead of waiting there. -Kage
+- "Generational Bonding" no longer stops after the quest battle with "no path for sequence 6". -Kage
+- "The Resistance Remembers" now stops and tells you to bring 18 of each memory of the dying, instead of talking to the hand-in NPC over and over. -Kage

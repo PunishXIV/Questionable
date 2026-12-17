@@ -109,7 +109,18 @@
         {
           "Position": [109.4834, 31, -388.8457],
           "InteractionType": "WaitForManualProgress",
-          "Comment": "Bring a high-quality page of perfect vellum and a high-quality pinch of perfect pounce, then hand them in."
+          "ItemId": 9514,
+          "ItemCount": 1,
+          "ItemQuality": "HQ",
+          "Comment": "Bring a high-quality page of perfect vellum, then hand it in."
+        },
+        {
+          "Position": [109.4834, 31, -388.8457],
+          "InteractionType": "WaitForManualProgress",
+          "ItemId": 9515,
+          "ItemCount": 1,
+          "ItemQuality": "HQ",
+          "Comment": "Bring a high-quality pinch of perfect pounce, then hand it in."
         },
         {
           "DataId": 1010810,
