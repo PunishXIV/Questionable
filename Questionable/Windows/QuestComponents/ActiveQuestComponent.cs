@@ -816,13 +816,13 @@ internal sealed partial class ActiveQuestComponent
         string label = active ? _L("Stop") : _L("Start");
         float spacing = ImGui.GetStyle().ItemSpacing.X;
         float icon = ImGui.GetFrameHeight() + spacing;
+        float width = Math.Max(110f * ImGuiHelpers.GlobalScale, ImGuiComponents.GetIconButtonWithTextWidth(FontAwesomeIcon.Play, label));
 
-        float room = Genesis.Widgets.Available - (active ? 0f : icon) - (debug ? icon : 0f) - (isMinimized ? 0f : ReportWidth() + spacing);
-        float labelled = room - ImGuiComponents.GetIconButtonWithTextWidth(FontAwesomeIcon.LifeRing, _L("Stuck?")) - spacing;
+        float labelled = width + icon + (debug ? icon : 0f)
+                         + ImGuiComponents.GetIconButtonWithTextWidth(FontAwesomeIcon.LifeRing, _L("Stuck?")) + spacing;
         if (canSkip)
-            labelled -= ImGuiComponents.GetIconButtonWithTextWidth(FontAwesomeIcon.ArrowCircleRight, _L("Skip")) + spacing;
-        bool showLabels = labelled >= Math.Max(100f * ImGuiHelpers.GlobalScale, ImGuiComponents.GetIconButtonWithTextWidth(FontAwesomeIcon.Play, label));
-        float width = showLabels ? labelled : room - (canSkip ? icon * 2f : icon);
+            labelled += ImGuiComponents.GetIconButtonWithTextWidth(FontAwesomeIcon.ArrowCircleRight, _L("Skip")) + spacing;
+        bool showLabels = labelled <= Genesis.Widgets.Available;
 
         if (active)
         {
@@ -868,14 +868,6 @@ internal sealed partial class ActiveQuestComponent
 
         ImGui.SameLine();
         quickAccessComponent.DrawTroubleshootingButton(showLabels);
-        if (!isMinimized)
-            DrawReportButton(currentQuest);
-    }
-
-    private static float ReportWidth()
-    {
-        using (ImRaii.PushFont(UiBuilder.IconFont))
-            return ImGui.CalcTextSize(FontAwesomeIcon.CommentDots.ToIconString()).X + ImGui.GetStyle().FramePadding.X * 2f;
     }
 
     private void StartRun(QuestController.QuestProgress currentQuest, QuestProgressInfo? questProgressInfo)
@@ -905,23 +897,11 @@ internal sealed partial class ActiveQuestComponent
 
     private void DrawStopRow(QuestController.QuestProgress currentQuest, bool isMinimized)
     {
-        if (isMinimized)
-        {
-            DrawStopToggles();
-            DrawDebugButtons(currentQuest);
-            DrawReportButton(currentQuest);
-            return;
-        }
-
-        float width = QstWidgets.SegmentWidth(5);
-        float left = ImGui.GetCursorPosX() + Genesis.Widgets.Available - width;
-        ImGui.AlignTextToFramePadding();
-        ImGui.TextColored(QstTheme.TextMuted, _L("Stop early"));
-        DrawQuestMapButton(currentQuest);
-        DrawDebugButtons(currentQuest);
-        QstWidgets.SameLineIfFits(width);
-        ImGui.SetCursorPosX(left);
         DrawStopToggles();
+        if (!isMinimized)
+            DrawQuestMapButton(currentQuest);
+        DrawDebugButtons(currentQuest);
+        DrawReportButton(currentQuest);
     }
 
     private void DrawQuestMapButton(QuestController.QuestProgress currentQuest)

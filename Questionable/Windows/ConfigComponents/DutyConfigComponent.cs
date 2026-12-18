@@ -94,7 +94,7 @@ internal sealed class DutyConfigComponent : ConfigComponent
                 () => Configuration.Duties.RunUnsynced,
                 value => Configuration.Duties.RunUnsynced = value,
                 _LF("Experimental. If your current job is at least {0} levels above a duty's sync level, or your average item level is at least 200 above " +
-                    "its required item level, Questionable asks AutoDuty to run it solo as an Unrestricted Party. This includes trials.", levelGap));
+                    "its required item level, Questionable asks AutoDuty to run it solo as an Unrestricted Party. This includes trials below level 90.", levelGap));
 
             using (ImRaii.Disabled(!runUnsynced))
             using (ImRaii.PushIndent())

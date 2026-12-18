@@ -1,4 +1,5 @@
 using Questionable.Controller.Steps.Interactions;
+using Questionable.Model.Common;
 using Xunit;
 
 namespace Questionable.Tests.Steps;
@@ -45,4 +46,19 @@ public sealed class DutyModeTests
     [InlineData(79, 99, false)]
     public void SavedGap_IsClamped(int level, int gap, bool expected) =>
         Assert.Equal(expected, Duty.MeetsLevelGap(level, syncLevel: 50, gap));
+
+    [Theory]
+    [InlineData(790, 0, false)]
+    [InlineData(790, 591, false)]
+    [InlineData(790, 590, true)]
+    public void MeetsItemLevelGap_NeedsARequirement(int itemLevel, int required, bool expected) =>
+        Assert.Equal(expected, Duty.MeetsItemLevelGap(itemLevel, required));
+
+    [Theory]
+    [InlineData(EContentType.Trials, 84, true)]
+    [InlineData(EContentType.Trials, 90, false)]
+    [InlineData(EContentType.Trials, 100, false)]
+    [InlineData(EContentType.Dungeons, 90, true)]
+    public void CanSoloUnsynced_NotNewerTrials(EContentType type, int syncLevel, bool expected) =>
+        Assert.Equal(expected, Duty.CanSoloUnsynced(type, syncLevel));
 }

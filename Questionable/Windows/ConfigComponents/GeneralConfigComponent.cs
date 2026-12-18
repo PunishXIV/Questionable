@@ -286,6 +286,11 @@ internal sealed class GeneralConfigComponent : ConfigComponent
     private void DrawUi()
     {
         using Widgets.CardScope card = QstWidgets.TitledCard(_L("UI"));
+        DrawSwitch(_L("Use Dalamud theme"),
+            () => Configuration.General.UseDalamudTheme,
+            value => Theme.UseDalamudTheme = Configuration.General.UseDalamudTheme = value,
+            _L("Shows Questionable in the colors of your own Dalamud theme instead of its grey and coral."));
+
         bool showEvents = DrawSwitch(_L("Show seasonal events"),
             () => Configuration.General.ShowIncompleteSeasonalEvents,
             value => Configuration.General.ShowIncompleteSeasonalEvents = value);

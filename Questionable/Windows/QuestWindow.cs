@@ -5,7 +5,7 @@ namespace Questionable.Windows;
 [RegisterSingleton]
 internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
 {
-    private const float ContentWidth = 380f;
+    private const float ContentWidth = 350f;
     private const float MinimizedWidth = 300f;
 
     private static readonly Version PluginVersion = typeof(QuestionablePlugin).Assembly.GetName().Version!;
@@ -221,17 +221,18 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
         _quickAccessComponent.Draw();
         ImGui.Spacing();
 
+        using Genesis.Widgets.CardScope card = QstWidgets.Card();
         if (_aRealmRebornComponent.ShouldDraw)
-            QstWidgets.FoldCard(_L("A Realm Reborn"), "ARealmReborn", _aRealmRebornComponent.Draw);
+            QstWidgets.FoldSection(_L("A Realm Reborn"), "ARealmReborn", _aRealmRebornComponent.Draw);
 
         if (_eventInfoComponent.ShouldDraw)
-            QstWidgets.FoldCard(_L("Events"), "Events", _eventInfoComponent.Draw);
+            QstWidgets.FoldSection(_L("Events"), "Events", _eventInfoComponent.Draw);
 
-        if (_configuration.Advanced.Debug || _configuration.General.ShowRemainingTasks)
-            QstWidgets.FoldCard(_L("Remaining tasks"), "RemainingTasks", _remainingTasksComponent.Draw,
-                _remainingTasksComponent.Tasks.Count);
+        int tasks = _remainingTasksComponent.Tasks.Count;
+        if ((_configuration.Advanced.Debug || _configuration.General.ShowRemainingTasks) && (tasks > 0 || _questController.IsRunning))
+            QstWidgets.FoldSection(_L("Remaining tasks"), "RemainingTasks", _remainingTasksComponent.Draw, tasks);
 
-        QstWidgets.FoldCard(_L("Target tools"), "PathTools", _creationUtilsComponent.Draw, defaultOpen: false);
+        QstWidgets.FoldSection(_L("Target tools"), "PathTools", _creationUtilsComponent.Draw, defaultOpen: false);
     }
 
     private void OnQueueRequested(object? sender, EventArgs e)

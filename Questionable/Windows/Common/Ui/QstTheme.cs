@@ -4,10 +4,10 @@ namespace Questionable.Windows.Common.Ui;
 
 internal static class QstTheme
 {
-    public static readonly Vector4 Accent = Puni.Accent.Main;
-    public static readonly Vector4 AccentSoft = Puni.AccentSoft;
-    public static readonly Vector4 AccentFrom = Puni.AccentFrom;
-    public static readonly Vector4 AccentTo = Puni.AccentTo;
+    public static Vector4 Accent => Theme.Colors.Accent.Main;
+    public static Vector4 AccentSoft => WithAlpha(Accent, Puni.AccentSoft.W);
+    public static Vector4 AccentFrom => Theme.UseDalamudTheme ? Accent : Puni.AccentFrom;
+    public static Vector4 AccentTo => Theme.UseDalamudTheme ? Accent : Puni.AccentTo;
     public static readonly Vector4 Danger = Rgb(229, 72, 77);
     public static readonly Vector4 Amber = Rgb(245, 197, 66);
     public static readonly Vector4 Success = Rgb(61, 214, 140);
@@ -16,16 +16,16 @@ internal static class QstTheme
     public static readonly Vector4 SpecialButton = Rgb(112, 72, 180);
     public static readonly Vector4 SuccessButton = Rgb(44, 122, 70);
 
-    public static readonly Vector4 Text = Puni.Text;
-    public static readonly Vector4 TextMuted = Puni.Muted;
-    public static readonly Vector4 InputBg = Puni.Dark;
-    public static readonly Vector4 Edge = Puni.Edge;
-    public static readonly Vector4 CardBg = Puni.Panel;
-    public static readonly Vector4 CardHovered = Puni.PanelHover;
+    public static Vector4 Text => Theme.Colors.Text;
+    public static Vector4 TextMuted => Theme.Colors.Muted;
+    public static Vector4 InputBg => Theme.Colors.Track;
+    public static Vector4 Edge => Theme.Colors.PanelBorder;
+    public static Vector4 CardBg => Theme.Colors.Panel;
+    public static Vector4 CardHovered => Theme.UseDalamudTheme ? WithAlpha(Text, 0.1f) : Puni.PanelHover;
 
-    public static readonly Vector4 TextFaint = Puni.Faint;
+    public static Vector4 TextFaint => Theme.UseDalamudTheme ? TextMuted : Puni.Faint;
 
-    public static readonly Vector4 PanelDark = Puni.Dark;
+    public static Vector4 PanelDark => Theme.Colors.Track;
 
     public static Vector4 WithAlpha(Vector4 color, float alpha) => color with { W = alpha };
 
@@ -40,9 +40,10 @@ internal static class QstTheme
         internal WindowStyleScope()
         {
             Theme.Push();
-            _styles = ImRaii.PushStyle(ImGuiStyleVar.ChildRounding, 8f)
-                .Push(ImGuiStyleVar.ScrollbarSize, 10f)
-                .Push(ImGuiStyleVar.WindowBorderSize, 1f)
+            bool ownTheme = !Theme.UseDalamudTheme;
+            _styles = ImRaii.PushStyle(ImGuiStyleVar.ChildRounding, 8f, ownTheme)
+                .Push(ImGuiStyleVar.ScrollbarSize, 10f, ownTheme)
+                .Push(ImGuiStyleVar.WindowBorderSize, 1f, ownTheme)
                 .Push(ImGuiStyleVar.WindowPadding, new Vector2(10, 9))
                 .Push(ImGuiStyleVar.ItemInnerSpacing, new Vector2(6, 4))
                 .Push(ImGuiStyleVar.CellPadding, new Vector2(4, 4));

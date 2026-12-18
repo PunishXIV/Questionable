@@ -295,7 +295,7 @@ internal sealed class AlliedSocietyComponent
         using (ImRaii.Disabled(quests.Count == 0))
         {
             (isOpen, hovered) = DrawSocietyRow(alliedSociety, color ?? QstTheme.Text, rank, currentRep, neededRep,
-                Widgets.Available - (limitWidth > 0f ? limitWidth + spacing : 0f));
+                Widgets.Available, limitWidth > 0f ? limitWidth + spacing : 0f);
         }
 
         if (limitWidth > 0f)
@@ -342,14 +342,14 @@ internal sealed class AlliedSocietyComponent
     }
 
     private (bool Open, bool Hovered) DrawSocietyRow(EAlliedSociety society, Vector4 color, EAlliedSocietyRank rank, ushort currentRep,
-        ushort neededRep, float width)
+        ushort neededRep, float width, float reserved)
     {
         float scale = ImGuiHelpers.GlobalScale;
         ImGuiStoragePtr storage = ImGui.GetStateStorage();
-        string id = $"##AlliedSociety{(int)society}";
+        string id = string.Create(CultureInfo.InvariantCulture, $"##AlliedSociety{(int)society}");
         uint key = ImGui.GetID(id);
         bool open = storage.GetBool(key, false);
-        Vector2 size = new(width, ImGui.GetFrameHeight());
+        Vector2 size = new(width - reserved, ImGui.GetFrameHeight());
         Vector2 pos = ImGui.GetCursorScreenPos();
         if (ImGui.InvisibleButton(id, size))
         {
@@ -377,7 +377,7 @@ internal sealed class AlliedSocietyComponent
         }
 
         float left = pos.X + width * 0.58f;
-        float right = pos.X + width - 8f * scale;
+        float right = pos.X + size.X - 8f * scale;
         bool unlocked = rank != EAlliedSocietyRank.None;
         drawList.AddText(new Vector2(left, pos.Y), muted, unlocked ? UiUtils.RankName(rank) : _L("Not unlocked yet"));
         if (neededRep != 0)

@@ -47,13 +47,13 @@ internal sealed class JournalTable(
 
         float scale = ImGui.GetIO().FontGlobalScale;
         ImGui.TableSetupColumn(_L("Name"), ImGuiTableColumnFlags.NoHide);
-        ImGui.TableSetupColumn(_L("Level"), ImGuiTableColumnFlags.WidthFixed, 45 * scale);
-        ImGui.TableSetupColumn(_L("EXP"), ImGuiTableColumnFlags.WidthFixed, 90 * scale);
-        ImGui.TableSetupColumn(_L("Gil"), ImGuiTableColumnFlags.WidthFixed, 75 * scale);
+        ImGui.TableSetupColumn(_L("Level"), ImGuiTableColumnFlags.WidthFixed, (repColumn ? 38 : 45) * scale);
+        ImGui.TableSetupColumn(_L("EXP"), ImGuiTableColumnFlags.WidthFixed, (repColumn ? 66 : 90) * scale);
+        ImGui.TableSetupColumn(_L("Gil"), ImGuiTableColumnFlags.WidthFixed, (repColumn ? 48 : 75) * scale);
         if (repColumn)
             ImGui.TableSetupColumn(_L("Reputation"), ImGuiTableColumnFlags.WidthFixed, 70 * scale);
-        ImGui.TableSetupColumn(_L("Supported"), ImGuiTableColumnFlags.WidthFixed, 100 * scale);
-        ImGui.TableSetupColumn(owned ? _L("Owned") : _L("Completed"), ImGuiTableColumnFlags.WidthFixed, 125 * scale);
+        ImGui.TableSetupColumn(_L("Supported"), ImGuiTableColumnFlags.WidthFixed, (repColumn ? 70 : 100) * scale);
+        ImGui.TableSetupColumn(owned ? _L("Owned") : _L("Completed"), ImGuiTableColumnFlags.WidthFixed, (repColumn ? 115 : 125) * scale);
         ImGui.TableHeadersRow();
         return table;
     }

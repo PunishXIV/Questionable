@@ -31,6 +31,13 @@ internal static class Duty
     internal static bool MeetsLevelGap(int playerLevel, int syncLevel, int gap) =>
         playerLevel - Math.Clamp(gap, MinLevelGap, MaxLevelGap) >= syncLevel;
 
+    // Many trials list no required item level (995).
+    internal static bool MeetsItemLevelGap(int itemLevel, int requiredItemLevel) =>
+        requiredItemLevel > 0 && itemLevel - 200 >= requiredItemLevel;
+
+    // Too hard to solo at level 100.
+    internal static bool CanSoloUnsynced(EContentType? type, int syncLevel) => type != EContentType.Trials || syncLevel < 90;
+
     internal sealed class Factory(AutoDutyProvider autoDuty, TerritoryData territoryData, Configuration configuration,
         StoryCatchUp storyCatchUp, QuestStopPolicy stopPolicy) : ITaskFactory
     {
@@ -192,11 +199,11 @@ internal static class Duty
             if (cfcData.RequiredItemLevel > currentItemLevel)
                 throw new NeedsPlayerException(
                     _LE("Could not use AutoDuty to queue for {0}, required item level: {1}, current item level: {2}.", cfcData.Name, cfcData.RequiredItemLevel, currentItemLevel));
-            if (dutyMode == Mode.Regular &&
-                (!Task.AllowUnsync || !configuration.Duties.RunUnsynced))
+            bool allowUnsync = Task.AllowUnsync && configuration.Duties.RunUnsynced &&
+                               CanSoloUnsynced(cfcData.ContentType, cfcData.ClassJobLevelSync);
+            if (dutyMode == Mode.Regular && !allowUnsync)
                 dutyMode = Mode.Support;
-            if (Task.AllowUnsync && configuration.Duties.RunUnsynced &&
-                dutyMode == Mode.Support && currentItemLevel - 200 >= cfcData.RequiredItemLevel)
+            if (allowUnsync && dutyMode == Mode.Support && MeetsItemLevelGap(currentItemLevel, cfcData.RequiredItemLevel))
                 dutyMode = Mode.Regular;
 
             if (NeedsDutyFinder(dutyMode, territoryData.HasDutySupport(Task.CfcId)))

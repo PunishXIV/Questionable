@@ -182,9 +182,8 @@ internal static class QstWidgets
 
     public static Genesis.Widgets.CardScope Card(bool highlighted = false) => Genesis.Widgets.Card(null, highlighted);
 
-    public static void FoldCard(string title, string id, Action draw, int? count = null, bool defaultOpen = true)
+    public static void FoldSection(string title, string id, Action draw, int? count = null, bool defaultOpen = true)
     {
-        using Genesis.Widgets.CardScope card = Card();
         ImGuiStoragePtr storage = ImGui.GetStateStorage();
         uint key = ImGui.GetID(id);
         bool open = storage.GetBool(key, defaultOpen);
@@ -395,7 +394,7 @@ internal static class QstWidgets
         float rounding = 8f * scale;
         if (hoverT * (1f - activeT) > 0.01f)
             drawList.AddRectFilled(pos, pos + size,
-                QstTheme.ToU32(QstTheme.WithAlpha(QstTheme.CardHovered, hoverT * (1f - activeT))), rounding);
+                QstTheme.ToU32(QstTheme.WithAlpha(QstTheme.CardHovered, QstTheme.CardHovered.W * hoverT * (1f - activeT))), rounding);
         if (activeT > 0.01f)
             drawList.AddRectFilled(pos, pos + size,
                 QstTheme.ToU32(QstTheme.WithAlpha(QstTheme.AccentSoft, QstTheme.AccentSoft.W * activeT)), rounding);

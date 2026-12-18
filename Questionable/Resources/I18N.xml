@@ -1279,6 +1279,22 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
+    <Key>Use Dalamud theme</Key>
+    <Value lang="en">Use Dalamud theme</Value>
+    <Value lang="ja-jp">Dalamudのテーマを使う</Value>
+    <Value lang="zh-cn">使用 Dalamud 主题</Value>
+    <Value lang="zh-tw">使用 Dalamud 主題</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
+    <Key>Shows Questionable in the colors of your own Dalamud theme instead of its grey and coral.</Key>
+    <Value lang="en">Shows Questionable in the colors of your own Dalamud theme instead of its grey and coral.</Value>
+    <Value lang="ja-jp">Questionableをグレーとコーラルではなく、お使いのDalamudテーマの色で表示します。</Value>
+    <Value lang="zh-cn">用你自己的 Dalamud 主题颜色显示 Questionable，而不是灰色配珊瑚色。</Value>
+    <Value lang="zh-tw">用你自己的 Dalamud 主題顏色顯示 Questionable，而不是灰色配珊瑚色。</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Show window on start</Key>
     <Value lang="en">Show window on start</Value>
     <Value lang="ja-jp">起動時にウィンドウを表示</Value>
@@ -2521,14 +2537,6 @@
     <Value lang="zh-cn">接受下一个任务后停止。</Value>
     <Value lang="zh-tw">接受下一個任務後停止。</Value>
     <Value lang="ko">다음 퀘스트 수락 후 중지합니다.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
-    <Key>Stop early</Key>
-    <Value lang="en">Stop early</Value>
-    <Value lang="ja-jp">途中で停止</Value>
-    <Value lang="zh-cn">提前停止</Value>
-    <Value lang="zh-tw">提前停止</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
@@ -14170,12 +14178,12 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/DutyConfigComponent.cs -->
-    <Key>Experimental. If your current job is at least {0} levels above a duty's sync level, or your average item level is at least 200 above its required item level, Questionable asks AutoDuty to run it solo as an Unrestricted Party. This includes trials.</Key>
-    <Value lang="en">Experimental. If your current job is at least {0} levels above a duty's sync level, or your average item level is at least 200 above its required item level, Questionable asks AutoDuty to run it solo as an Unrestricted Party. This includes trials.</Value>
-    <Value lang="ja-jp">実験的。現在のジョブがコンテンツのシンクレベルより{0}以上高いか、平均アイテムレベルが必要アイテムレベルより200以上高い場合、QuestionableはAutoDutyに制限解除でソロ攻略させます。討滅戦も含みます。</Value>
-    <Value lang="zh-cn">实验性。如果你当前职业比副本的同步等级高至少 {0} 级，或平均装备品级比所需装备品级高至少 200，Questionable 会让 AutoDuty 以解除限制的方式单人运行。包括讨伐战。</Value>
-    <Value lang="zh-tw">實驗性。如果你目前職業比副本的同步等級高至少 {0} 級，或平均裝備品級比所需裝備品級高至少 200，Questionable 會讓 AutoDuty 以解除限制的方式單人執行。包括討伐戰。</Value>
-    <Value lang="ko">실험적. 현재 직업이 임무의 동기화 레벨보다 {0} 이상 높거나 평균 아이템 레벨이 필요 아이템 레벨보다 200 이상 높으면, Questionable이 AutoDuty에 제한 해제로 혼자 진행하게 합니다. 토벌전도 포함됩니다.</Value>
+    <Key>Experimental. If your current job is at least {0} levels above a duty's sync level, or your average item level is at least 200 above its required item level, Questionable asks AutoDuty to run it solo as an Unrestricted Party. This includes trials below level 90.</Key>
+    <Value lang="en">Experimental. If your current job is at least {0} levels above a duty's sync level, or your average item level is at least 200 above its required item level, Questionable asks AutoDuty to run it solo as an Unrestricted Party. This includes trials below level 90.</Value>
+    <Value lang="ja-jp">実験的。現在のジョブがコンテンツのシンクレベルより{0}以上高いか、平均アイテムレベルが必要アイテムレベルより200以上高い場合、QuestionableはAutoDutyに制限解除でソロ攻略させます。レベル90未満の討滅戦も含みます。</Value>
+    <Value lang="zh-cn">实验性。如果你当前职业比副本的同步等级高至少 {0} 级，或平均装备品级比所需装备品级高至少 200，Questionable 会让 AutoDuty 以解除限制的方式单人运行。包括 90 级以下的讨伐战。</Value>
+    <Value lang="zh-tw">實驗性。如果你目前職業比副本的同步等級高至少 {0} 級，或平均裝備品級比所需裝備品級高至少 200，Questionable 會讓 AutoDuty 以解除限制的方式單人執行。包括 90 級以下的討伐戰。</Value>
+    <Value lang="ko">실험적. 현재 직업이 임무의 동기화 레벨보다 {0} 이상 높거나 평균 아이템 레벨이 필요 아이템 레벨보다 200 이상 높으면, Questionable이 AutoDuty에 제한 해제로 혼자 진행하게 합니다. 레벨 90 미만의 토벌전도 포함됩니다.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/QuestBattleConfigComponent.cs -->

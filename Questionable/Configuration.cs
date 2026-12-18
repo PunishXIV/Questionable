@@ -323,6 +323,7 @@ internal sealed class Configuration : IPluginConfiguration
     internal sealed class GeneralConfiguration
     {
         public string Language { get; set; } = "en";
+        public bool UseDalamudTheme { get; set; }
         public ECombatModule CombatModule { get; set; } = ECombatModule.BossMod;
         public uint TravelMount { get; set; }
         public GrandCompany GrandCompany { get; set; } = GrandCompany.None;
