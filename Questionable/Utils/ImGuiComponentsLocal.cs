@@ -80,7 +80,7 @@ internal static class ImGuiComponentsLocal
 
     internal static bool DrawSearchableCombo<T>(
         string label, T[] values, string[] labels, T active, ref string searchString, ref T selected,
-        bool labelAsPreview = false, int limit = 0,
+        bool labelAsPreview = false, int limit = 0, float? width = null,
                            [CallerFilePath] string file = "",
                          [CallerLineNumber] int line = 0)
     {
@@ -100,7 +100,7 @@ internal static class ImGuiComponentsLocal
         else
         {
             var size = ImGui.GetWindowContentRegionMax();
-            ImGui.SetNextItemWidth(size.X / 2);
+            ImGui.SetNextItemWidth(width ?? size.X / 2);
         }
         using var combo = ImRaii.Combo($"{(!labelAsPreview ? label : "")}##SearchableCombo:{Path.GetFileName(file)}:{line}", preview, ImGuiComboFlags.HeightLarge);
         if (!combo)

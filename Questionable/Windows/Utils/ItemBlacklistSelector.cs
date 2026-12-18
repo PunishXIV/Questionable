@@ -38,7 +38,7 @@ internal sealed class ItemBlacklistSelector(IDataManager dataManager)
         if (OnSelect == null)
             throw new InvalidOperationException("OnSelect must be set before drawing the item selector.");
 
-        ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
+        ImGui.SetNextItemWidth(Genesis.Widgets.Available);
         if (!ImGui.BeginCombo("##ItemBlacklistSelection", _L("Add item..."), ImGuiComboFlags.HeightLarge))
             return;
 

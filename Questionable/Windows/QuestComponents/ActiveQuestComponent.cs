@@ -869,6 +869,7 @@ internal sealed partial class ActiveQuestComponent
             quickAccessComponent.DrawDailiesButton();
             ImGui.SameLine();
             quickAccessComponent.DrawReloadDataButton();
+            rowEmpty = true;
         }
         else
         {

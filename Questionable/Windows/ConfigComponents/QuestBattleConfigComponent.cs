@@ -18,7 +18,6 @@ internal sealed class QuestBattleConfigComponent : ConfigComponent, IDisposable
         (Job.BRD, _L("Physical Ranged Role Quests")),
         (Job.BLM, _L("Magical Ranged Role Quests"))
     ];
-    private Vector2 _contentSize;
 
     private readonly TerritoryData _territoryData;
     private readonly QuestRegistry _questRegistry;
@@ -227,57 +226,25 @@ internal sealed class QuestBattleConfigComponent : ConfigComponent, IDisposable
 
     public void DrawSection()
     {
-        _contentSize = ImGui.GetWindowContentRegionMax();
-        using var wrap = ImRaii.TextWrapPos(_contentSize.X + 10);
+        bool useBossMod;
+        using (QstWidgets.TitledCard("Boss Mod"))
+            useBossMod = DrawBossMod();
 
-        bool useBossMod = Configuration.SinglePlayerDuties.RunSoloInstancesWithBossMod;
-        if (ImGui.Checkbox(_L("Run quest battles with Boss Mod"), ref useBossMod))
-        {
-            Configuration.SinglePlayerDuties.RunSoloInstancesWithBossMod = useBossMod;
-            Save();
-        }
-
-        ImGuiComponents.HelpMarker(
-            _L("Boss Mod fights every quest battle, whichever combat plugin you picked on the Basics page. Boss Mod forks (such as Reborn) don't work with Questionable."));
-
-        using (ImRaii.Disabled(!useBossMod))
-        {
-            bool retryOnFailure = Configuration.SinglePlayerDuties.RetryOnFailure;
-            if (ImGui.Checkbox(_L("Retry a failed quest battle"), ref retryOnFailure))
-            {
-                Configuration.SinglePlayerDuties.RetryOnFailure = retryOnFailure;
-                Save();
-            }
-
-            ImGuiComponents.HelpMarker(_L("Retries use the game's 'Very Easy' difficulty."));
-
-            using (ImRaii.Disabled(!retryOnFailure))
-            using (ImRaii.PushIndent())
-            {
-                int maxAttempts = Math.Clamp(Configuration.SinglePlayerDuties.MaxAttempts, 2, 10);
-                ImGui.SetNextItemWidth(150f);
-                if (ImGui.SliderInt(_L("Attempts before stopping"), ref maxAttempts, 2, 10))
-                {
-                    Configuration.SinglePlayerDuties.MaxAttempts = maxAttempts;
-                    Save();
-                }
-            }
-        }
-
-        ImGui.Separator();
-
+        using (QstWidgets.TitledCard(_L("Quest battles")))
         using (ImRaii.Disabled(!useBossMod))
         {
             ImGui.TextUnformatted(
                 _L("Questionable comes with a list of quest battles that work with Boss Mod, and updates can change it. Set a quest battle to Enabled or Disabled to override the list."));
 
-            using ImRaii.TabBarDisposable tabBar = ImRaii.TabBar("QuestionableConfigTabs");
-            if (tabBar)
+            using (ImRaii.TabBarDisposable tabBar = ImRaii.TabBar("QuestionableConfigTabs"))
             {
-                DrawMainScenarioTab();
-                DrawJobQuestTab();
-                DrawRoleQuestTab();
-                DrawOtherQuestTab();
+                if (tabBar)
+                {
+                    DrawMainScenarioTab();
+                    DrawJobQuestTab();
+                    DrawRoleQuestTab();
+                    DrawOtherQuestTab();
+                }
             }
 
             if (Configuration.Advanced.Debug)
@@ -291,6 +258,32 @@ internal sealed class QuestBattleConfigComponent : ConfigComponent, IDisposable
         }
     }
 
+    private bool DrawBossMod()
+    {
+        bool useBossMod = DrawSwitch(_L("Run quest battles with Boss Mod"),
+            () => Configuration.SinglePlayerDuties.RunSoloInstancesWithBossMod,
+            value => Configuration.SinglePlayerDuties.RunSoloInstancesWithBossMod = value,
+            _L("Boss Mod fights every quest battle, whichever combat plugin you picked on the Basics page. Boss Mod forks (such as Reborn) don't work with Questionable."));
+
+        using (ImRaii.Disabled(!useBossMod))
+        {
+            bool retryOnFailure = DrawSwitch(_L("Retry a failed quest battle"),
+                () => Configuration.SinglePlayerDuties.RetryOnFailure,
+                value => Configuration.SinglePlayerDuties.RetryOnFailure = value,
+                _L("Retries use the game's 'Very Easy' difficulty."));
+
+            using (ImRaii.Disabled(!retryOnFailure))
+            using (ImRaii.PushIndent())
+            {
+                DrawNumber(_L("Attempts before stopping"),
+                    () => Configuration.SinglePlayerDuties.MaxAttempts,
+                    value => Configuration.SinglePlayerDuties.MaxAttempts = value, 2, 10);
+            }
+        }
+
+        return useBossMod;
+    }
+
     private void DrawMainScenarioTab()
     {
         (int totalEnabled, int totalCount) = GetMainScenarioCounts();
@@ -298,7 +291,7 @@ internal sealed class QuestBattleConfigComponent : ConfigComponent, IDisposable
         if (!tab)
             return;
 
-        using ImRaii.ChildDisposable child = BeginChildArea(_contentSize.X);
+        using ImRaii.ChildDisposable child = BeginChildArea();
         if (!child)
             return;
 
@@ -412,7 +405,7 @@ internal sealed class QuestBattleConfigComponent : ConfigComponent, IDisposable
         if (!tab)
             return;
 
-        using ImRaii.ChildDisposable child = BeginChildArea(_contentSize.X);
+        using ImRaii.ChildDisposable child = BeginChildArea();
         if (!child)
             return;
 
@@ -470,7 +463,7 @@ internal sealed class QuestBattleConfigComponent : ConfigComponent, IDisposable
         if (!tab)
             return;
 
-        using ImRaii.ChildDisposable child = BeginChildArea(_contentSize.X);
+        using ImRaii.ChildDisposable child = BeginChildArea();
         if (!child)
             return;
 
@@ -536,7 +529,7 @@ internal sealed class QuestBattleConfigComponent : ConfigComponent, IDisposable
         if (!tab)
             return;
 
-        using ImRaii.ChildDisposable child = BeginChildArea(_contentSize.X);
+        using ImRaii.ChildDisposable child = BeginChildArea();
         if (!child)
             return;
 
@@ -636,7 +629,7 @@ internal sealed class QuestBattleConfigComponent : ConfigComponent, IDisposable
         }
     }
 
-    private static ImRaii.ChildDisposable BeginChildArea(float width) => ImRaii.Child("DutyConfiguration", new(width - 5, 300), border: true);
+    private static ImRaii.ChildDisposable BeginChildArea() => ImRaii.Child("DutyConfiguration", new(Genesis.Widgets.Available, 300), border: true);
 
     private void DrawEnableAllButton()
     {

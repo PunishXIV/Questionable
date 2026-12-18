@@ -1,3 +1,5 @@
+- Feature: The settings have a new look, with switches, number fields you can step, drag or type in, and every control lined up on the right. -Kage
+- Change: The minimized quest window is narrower, with its buttons on three lines instead of two. -Kage
 - Bug fix: Calling your chocobo no longer takes you off a mount the quest gave you, and Questionable fetches the Starlight sleigh again if you lose it, so "Sleigh Bells Ring" can ring its bells. -Kage
 - Bug fix: Questionable no longer hops off a ledge it has just walked onto, and when it misses a jump it climbs up and tries again instead of stopping (such as in "A Taste of Honey" and "The Lawless Ones"). -Kage
 - Bug fix: Questionable no longer teleports away while you wear an outfit a quest lent you, which took the outfit off and left quests such as "Styled a Hero" stuck. -Kage

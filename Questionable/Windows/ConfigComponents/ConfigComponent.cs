@@ -1,3 +1,5 @@
+using Dalamud.Interface.Utility;
+using Genesis;
 namespace Questionable.Windows.ConfigComponents;
 
 internal abstract class ConfigComponent(IDalamudPluginInterface pluginInterface, Configuration configuration)
@@ -22,7 +24,32 @@ internal abstract class ConfigComponent(IDalamudPluginInterface pluginInterface,
 
     protected void Save() => _pluginInterface.SavePluginConfig(Configuration);
 
-    protected void DrawComboOption<T>(string label, T[] values, string[] labels, Func<T> get, Action<T> set)
+    protected static Vector2 ControlSize =>
+        new(Math.Min(280f * ImGuiHelpers.GlobalScale, Widgets.Available * 0.5f), ImGui.GetFrameHeight());
+
+    protected bool DrawSwitch(string label, Func<bool> get, Action<bool> set, string? help = null)
+    {
+        bool value = get();
+        if (Widgets.SwitchRow(label, ref value, help))
+        {
+            set(value);
+            Save();
+        }
+
+        return value;
+    }
+
+    protected void DrawNumber(string label, Func<int> get, Action<int> set, int min, int max, int step = 1, string? help = null)
+    {
+        int value = Math.Clamp(get(), min, max);
+        if (Widgets.NumberRow(label, ref value, min, max, step, help: help))
+        {
+            set(value);
+            Save();
+        }
+    }
+
+    protected void DrawComboOption<T>(string label, T[] values, string[] labels, Func<T> get, Action<T> set, string? help = null)
     {
         if (values.Length == 0)
             return;
@@ -35,11 +62,21 @@ internal abstract class ConfigComponent(IDalamudPluginInterface pluginInterface,
             Save();
         }
 
-        if (ImGui.Combo(label, ref index, labels, labels.Length))
+        Widgets.ComboRow(label, labels[index], () =>
         {
-            set(values[index]);
-            Save();
-        }
+            for (int i = 0; i < labels.Length; i++)
+            {
+                using ImRaii.IdDisposable id = ImRaii.PushId(i);
+                if (ImGui.Selectable(labels[i], i == index))
+                {
+                    set(values[i]);
+                    Save();
+                }
+
+                if (i == index)
+                    ImGui.SetItemDefaultFocus();
+            }
+        }, help);
     }
 
     protected bool DrawCheckbox(string label, Func<bool> get, Action<bool> set, string? help = null)

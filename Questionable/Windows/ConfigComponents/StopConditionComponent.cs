@@ -1,4 +1,5 @@
 using Dalamud.Interface.Utility;
+using Genesis;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 namespace Questionable.Windows.ConfigComponents;
 
@@ -18,7 +19,6 @@ internal sealed class StopConditionComponent : ConfigComponent
         Configuration.EDestination.None, Configuration.EDestination.HomeWorld,
         Configuration.EDestination.Auto, Configuration.EDestination.GrandCompany,
     ];
-    private Vector2 _contentSize;
 
     public StopConditionComponent(
         IDalamudPluginInterface pluginInterface,
@@ -65,130 +65,103 @@ internal sealed class StopConditionComponent : ConfigComponent
 
     public void Draw()
     {
-        _contentSize = ImGui.GetWindowContentRegionMax();
-        using var wrap = ImRaii.TextWrapPos(_contentSize.X + 10);
-
         DrawConditions();
+        using (ImRaii.Disabled(!Configuration.Stop.Enabled))
+            DrawQuestStops();
         DrawAfterStop();
     }
 
     private void DrawConditions()
     {
-        using QstWidgets.CardScope card = QstWidgets.TitledCard(_L("Stop the run when"));
+        using Widgets.CardScope card = QstWidgets.TitledCard(_L("Stop the run when"));
 
-        bool enabled = Configuration.Stop.Enabled;
-        if (ImGui.Checkbox(_L("Use stop conditions"), ref enabled))
-        {
-            Configuration.Stop.Enabled = enabled;
-            Save();
-        }
+        bool enabled = DrawSwitch(_L("Use stop conditions"),
+            () => Configuration.Stop.Enabled,
+            value => Configuration.Stop.Enabled = value);
 
         using var disabled = ImRaii.Disabled(!enabled);
         using var indent = ImRaii.PushIndent();
 
-        bool levelToStopAfter = Configuration.Stop.LevelToStopAfter;
-        if (ImGui.Checkbox(_L("Stop at level"), ref levelToStopAfter))
-        {
-            Configuration.Stop.LevelToStopAfter = levelToStopAfter;
-            Save();
-        }
+        DrawSwitch(_L("Stop at level"),
+            () => Configuration.Stop.LevelToStopAfter,
+            value => Configuration.Stop.LevelToStopAfter = value);
 
-        ImGui.SameLine();
-        int targetLevel = Configuration.Stop.TargetLevel;
-        ImGui.SetNextItemWidth(100 * ImGuiHelpers.GlobalScale);
-        if (ImGui.InputInt("##TargetLevel", ref targetLevel, 1, 5))
+        using (ImRaii.PushIndent())
         {
-            Configuration.Stop.TargetLevel = Math.Max(1, Math.Min(100, targetLevel));
-            Save();
-        }
-
-        unsafe
-        {
-            PlayerState* playerState = PlayerState.Instance();
-            short currentLevel = playerState->CurrentLevel;
-            if (currentLevel > 0)
+            string levelLabel = _L("Level");
+            unsafe
             {
-                ImGui.SameLine();
-                ImGui.TextDisabled(_LF("(Current: {0})", currentLevel));
+                short currentLevel = PlayerState.Instance()->CurrentLevel;
+                if (currentLevel > 0)
+                    levelLabel += " " + _LF("(Current: {0})", currentLevel);
             }
+
+            DrawNumber(levelLabel,
+                () => Configuration.Stop.TargetLevel,
+                value => Configuration.Stop.TargetLevel = value, 1, 100);
         }
 
-        bool priorityListEmpty = Configuration.Stop.PriorityListEmpty;
-        if (ImGui.Checkbox(_L("Stop when the Priority Quests list is empty"), ref priorityListEmpty))
+        DrawSwitch(_L("Stop when the Priority Quests list is empty"),
+            () => Configuration.Stop.PriorityListEmpty,
+            value => Configuration.Stop.PriorityListEmpty = value,
+            _L("Questionable only does your Priority Quests, then stops instead of going on with the story or other quests."));
+
+        DrawSwitch(_L("Stop Do dailies before unlock and rank-up quests"),
+            () => Configuration.Stop.BeforeRankUpQuests,
+            value => Configuration.Stop.BeforeRankUpQuests = value,
+            _L("Do dailies stops when a society's unlock or rank-up quest is next, so you can play it yourself. Start dailies again afterwards and it carries on."));
+    }
+
+    private void DrawQuestStops()
+    {
+        using (QstWidgets.TitledCard(_L("Stop after completing any of these quests:")))
         {
-            Configuration.Stop.PriorityListEmpty = priorityListEmpty;
-            Save();
+            DrawQuestStopSection(
+                "Complete",
+                _completeQuestSelector,
+                Configuration.Stop.QuestsToStopAfter,
+                () =>
+                {
+                    Configuration.Stop.QuestsToStopAfter.Clear();
+                    Configuration.Stop.PresetsAfterQuest.Clear();
+                },
+                withPreset: true);
+
+            DrawSwitch(_L("Remove from the list once completed"),
+                () => Configuration.Stop.RemoveWhenCompleteConditionMet,
+                value => Configuration.Stop.RemoveWhenCompleteConditionMet = value);
         }
 
-        ImGuiComponents.HelpMarker(_L("Questionable only does your Priority Quests, then stops instead of going on with the story or other quests."));
-
-        bool beforeRankUpQuests = Configuration.Stop.BeforeRankUpQuests;
-        if (ImGui.Checkbox(_L("Stop Do dailies before unlock and rank-up quests"), ref beforeRankUpQuests))
+        using (QstWidgets.TitledCard(_L("Stop after accepting any of these quests:")))
         {
-            Configuration.Stop.BeforeRankUpQuests = beforeRankUpQuests;
-            Save();
+            DrawQuestStopSection(
+                "Accept",
+                _acceptQuestSelector,
+                Configuration.Stop.QuestsToStopWhenAccepted,
+                () => Configuration.Stop.QuestsToStopWhenAccepted.Clear());
         }
-
-        ImGuiComponents.HelpMarker(_L("Do dailies stops when a society's unlock or rank-up quest is next, so you can play it yourself. Start dailies again afterwards and it carries on."));
-
-        ImGui.Spacing();
-
-        DrawQuestStopSection(
-            _L("Stop when completing any of the quests selected below:"),
-            "Complete",
-            _completeQuestSelector,
-            Configuration.Stop.QuestsToStopAfter,
-            () =>
-            {
-                Configuration.Stop.QuestsToStopAfter.Clear();
-                Configuration.Stop.PresetsAfterQuest.Clear();
-            },
-            withPreset: true);
-
-        bool removeOnComplete = Configuration.Stop.RemoveWhenCompleteConditionMet;
-        if (ImGui.Checkbox(_L("Remove from the list once completed"), ref removeOnComplete))
-        {
-            Configuration.Stop.RemoveWhenCompleteConditionMet = removeOnComplete;
-            Save();
-        }
-
-        ImGui.Spacing();
-
-        DrawQuestStopSection(
-            _L("Stop when accepting any of the quests selected below:"),
-            "Accept",
-            _acceptQuestSelector,
-            Configuration.Stop.QuestsToStopWhenAccepted,
-            () => Configuration.Stop.QuestsToStopWhenAccepted.Clear());
     }
 
     private void DrawAfterStop()
     {
-        using QstWidgets.CardScope card = QstWidgets.TitledCard(_L("After the run stops"));
+        using Widgets.CardScope card = QstWidgets.TitledCard(_L("After the run stops"));
 
-        ImGui.AlignTextToFramePadding();
-        ImGui.TextUnformatted(_L("Go to"));
-        ImGui.SameLine();
-        ImGui.SetNextItemWidth(200 * ImGuiHelpers.GlobalScale);
         // A saved pick that is no longer offered must not be reset.
         Configuration.EDestination[] destinations = Destinations.Contains(Configuration.Stop.Destination)
             ? Destinations
             : [.. Destinations, Configuration.Stop.Destination];
-        DrawComboOption("##Destination", destinations, destinations.Select(QuestStopPolicy.GetName).ToArray(),
-            () => Configuration.Stop.Destination, x => Configuration.Stop.Destination = x);
-        ImGuiComponents.HelpMarker(_L("Travels there with Lifestream first. The commands below wait until you have arrived."));
+        DrawComboOption(_L("Go to"), destinations, destinations.Select(QuestStopPolicy.GetName).ToArray(),
+            () => Configuration.Stop.Destination, x => Configuration.Stop.Destination = x,
+            _L("Travels there with Lifestream first. The commands below wait until you have arrived."));
 
-        bool runCommand = Configuration.Stop.RunCommandAfterStop;
-        if (ImGui.Checkbox(_L("Run commands"), ref runCommand))
-        {
-            Configuration.Stop.RunCommandAfterStop = runCommand;
-            Save();
-        }
+        bool runCommand = DrawSwitch(_L("Run commands"),
+            () => Configuration.Stop.RunCommandAfterStop,
+            value => Configuration.Stop.RunCommandAfterStop = value);
 
         using (ImRaii.PushIndent())
         {
             string command = Configuration.Stop.CommandAfterStop;
-            Vector2 commandSize = new(ImGui.CalcItemWidth(),
+            Vector2 commandSize = new(Widgets.Available - ImGui.GetFontSize() - ImGui.GetStyle().ItemSpacing.X,
                 ImGui.GetTextLineHeight() * (command.Count(c => c == '\n') + 1) + ImGui.GetStyle().FramePadding.Y * 2);
             using (ImRaii.Disabled(!runCommand))
             {
@@ -205,39 +178,25 @@ internal sealed class StopConditionComponent : ConfigComponent
                 QuestStopPolicy.ExcludedStopReasons.ToArray());
         }
 
-        ImGui.AlignTextToFramePadding();
-        ImGui.TextUnformatted(_L("Wait"));
-        ImGui.SameLine();
-        int wait = Configuration.Stop.WaitSeconds;
-        ImGui.SetNextItemWidth(100 * ImGuiHelpers.GlobalScale);
-        if (ImGui.InputInt("##WaitSeconds", ref wait, 5, 30))
-        {
-            Configuration.Stop.WaitSeconds = Math.Clamp(wait, 0, QuestStopPolicy.MaxWaitSeconds);
-            Save();
-        }
-        ImGui.SameLine();
-        ImGui.TextUnformatted(_L("seconds before the next step"));
-        ImGuiComponents.HelpMarker(_L("For SND scripts or other long commands: wait this long before logging out, closing the game or switching characters. Lifestream travel is waited for anyway."));
+        DrawNumber(_L("Wait before the next step (seconds)"),
+            () => Configuration.Stop.WaitSeconds,
+            value => Configuration.Stop.WaitSeconds = value, 0, QuestStopPolicy.MaxWaitSeconds, 5,
+            _L("For SND scripts or other long commands: wait this long before logging out, closing the game or switching characters. Lifestream travel is waited for anyway."));
 
-        ImGui.AlignTextToFramePadding();
-        ImGui.TextUnformatted(_L("After that"));
-        ImGui.SameLine();
-        ImGui.SetNextItemWidth(200 * ImGuiHelpers.GlobalScale);
-        DrawComboOption("##EndAction", _endActions, _endActions.Select(QuestStopPolicy.GetName).ToArray(),
-            () => Configuration.Stop.EndAction, x => Configuration.Stop.EndAction = x);
-        ImGuiComponents.HelpMarker(_L("What Questionable does once the commands have run. The game shows its own countdown, which you can cancel. With a character list, this waits for the last character."));
+        DrawComboOption(_L("After that"), _endActions, _endActions.Select(QuestStopPolicy.GetName).ToArray(),
+            () => Configuration.Stop.EndAction, x => Configuration.Stop.EndAction = x,
+            _L("What Questionable does once the commands have run. The game shows its own countdown, which you can cancel. With a character list, this waits for the last character."));
 
-        DrawCheckbox(_L("Do this after a problem stop too (stuck, too many deaths, missing path)"),
+        DrawSwitch(_L("Do this after a problem stop too (stuck, too many deaths, missing path)"),
             () => Configuration.Stop.RunAfterProblemStop, x => Configuration.Stop.RunAfterProblemStop = x,
             _L("Off: travel, commands and the action above only run after a normal finish (nothing left, a stop condition, or a stop button in the quest window). A character list also stops at a character that hit a problem."));
     }
 
-    private void DrawQuestStopSection(string label, string sectionId, QuestSelector selector, List<ElementId> quests,
+    private void DrawQuestStopSection(string sectionId, QuestSelector selector, List<ElementId> quests,
         Action clearAll, bool withPreset = false)
     {
         using (ImRaii.PushId(sectionId))
         {
-            ImGui.Text(label);
             selector.DrawSelection();
 
             if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Paste, _L("Paste")))
@@ -278,6 +237,7 @@ internal sealed class StopConditionComponent : ConfigComponent
 
                 using (ImRaii.PushId($"Quest{questId}"))
                 {
+                    float right = ImGui.GetCursorPosX() + Widgets.Available;
                     if (withPreset)
                     {
                         DrawPresetCombo(questId);
@@ -289,10 +249,9 @@ internal sealed class StopConditionComponent : ConfigComponent
 
                     using (ImRaii.PushFont(UiBuilder.IconFont))
                     {
-                        ImGui.SameLine(ImGui.GetContentRegionAvail().X +
-                                       ImGui.GetStyle().WindowPadding.X -
-                                       ImGui.CalcTextSize(FontAwesomeIcon.Times.ToIconString()).X -
-                                       ImGui.GetStyle().FramePadding.X * 2);
+                        ImGui.SameLine();
+                        ImGui.SetCursorPosX(right - ImGui.CalcTextSize(FontAwesomeIcon.Times.ToIconString()).X -
+                                            ImGui.GetStyle().FramePadding.X * 2);
                     }
 
                     if (ImGuiComponentsLocal.IconButton(string.Create(CultureInfo.InvariantCulture, $"##Remove{i}"), FontAwesomeIcon.Times))

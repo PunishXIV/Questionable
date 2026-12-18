@@ -15,7 +15,7 @@ internal sealed class QuestSelector(QuestRegistry questRegistry)
         if (OnSelect == null)
             throw new InvalidOperationException("OnSelect must be set before drawing the quest selector.");
 
-        ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
+        ImGui.SetNextItemWidth(Genesis.Widgets.Available);
         if (ImGui.BeginCombo("##QuestSelection", Opens ? _L("Open quest...") : _L("Add quest..."), ImGuiComboFlags.HeightLarge))
         {
             ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);

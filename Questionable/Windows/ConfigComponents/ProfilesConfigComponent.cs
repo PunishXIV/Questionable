@@ -1,4 +1,5 @@
 using Dalamud.Interface.Utility;
+using Genesis;
 using Character = Questionable.External.AutoRetainerIpc.Character;
 namespace Questionable.Windows.ConfigComponents;
 
@@ -38,22 +39,20 @@ internal sealed class ProfilesConfigComponent
         Configuration.CharacterConfiguration settings = Configuration.Characters;
         ImGui.TextColored(QstTheme.TextMuted, _L("Copies settings from a Config Share code onto your characters: make the code with the game's Config Share on the character to copy from. This overwrites the ticked parts on each character and can't be undone."));
 
-        bool apply = settings.ApplyShare;
-        if (ImGui.Checkbox(_L("Apply to each character in the list"), ref apply))
-        {
-            settings.ApplyShare = apply;
-            Save();
-        }
+        DrawSwitch(_L("Apply to each character in the list"), () => settings.ApplyShare, value => settings.ApplyShare = value,
+            _L("Before questing on a character, Questionable downloads the code's settings once. A new code is applied again."));
 
-        ImGuiComponents.HelpMarker(_L("Before questing on a character, Questionable downloads the code's settings once. A new code is applied again."));
-
-        string code = settings.ShareCode;
-        ImGui.SetNextItemWidth(200 * ImGuiHelpers.GlobalScale);
-        if (ImGui.InputText(_L("Share code"), ref code, 16))
+        Vector2 size = ControlSize;
+        Widgets.SettingRow(_L("Share code"), size, () =>
         {
-            settings.ShareCode = code.Trim();
-            Save();
-        }
+            string code = settings.ShareCode;
+            ImGui.SetNextItemWidth(size.X);
+            if (ImGui.InputText("##ShareCode", ref code, 16))
+            {
+                settings.ShareCode = code.Trim();
+                Save();
+            }
+        });
 
         string[] labels = ConfigShare.CategoryLabels;
         for (int i = 0; i < labels.Length; i++)
@@ -84,32 +83,28 @@ internal sealed class ProfilesConfigComponent
     private void DrawEditedProfile()
     {
         string[] names = ProfileNames();
-        int index = Math.Max(0, Array.IndexOf(names, Configuration.ActiveProfileName ?? DefaultLabel));
-        if (ImGui.Combo(_L("Editing") + "###EditedProfile", ref index, names, names.Length))
-        {
-            if (index == 0)
-                Configuration.ClearActiveProfile();
-            else
-                Configuration.ActivateProfile(names[index]);
-            Save();
-        }
-
-        ImGuiComponents.HelpMarker(_L("The other pages change the profile picked here, which is also in use while this window is open. Closing the window switches back to your character's profile."));
+        DrawComboOption(_L("Editing"), names, names,
+            () => Configuration.ActiveProfileName ?? DefaultLabel,
+            name =>
+            {
+                if (name == DefaultLabel)
+                    Configuration.ClearActiveProfile();
+                else
+                    Configuration.ActivateProfile(name);
+            },
+            _L("The other pages change the profile picked here, which is also in use while this window is open. Closing the window switches back to your character's profile."));
 
         if (Configuration.ActiveProfileName is not { } activeProfile)
             return;
 
-        ImGui.InputText(_L("New name") + "###RenameProfile", ref _renameTo, 64);
-        ImGui.SameLine();
-        using (ImRaii.Disabled(!IsAvailableName(_renameTo)))
+        DrawNameRow(_L("New name"), () => _renameTo, value => _renameTo = value, FontAwesomeIcon.Pen, _L("Rename"), () =>
         {
-            if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Pen, _L("Rename")) &&
-                Configuration.RenameProfile(activeProfile, _renameTo.Trim()))
-            {
-                _renameTo = string.Empty;
-                Save();
-            }
-        }
+            if (!Configuration.RenameProfile(activeProfile, _renameTo.Trim()))
+                return;
+
+            _renameTo = string.Empty;
+            Save();
+        });
 
         if (ImGuiComponentsLocal.CtrlIconButtonWithText(FontAwesomeIcon.Trash, _LF("Delete '{0}'", activeProfile),
                 _L("Hold CTRL to delete. Characters using this profile go back to the default settings.")))
@@ -119,21 +114,34 @@ internal sealed class ProfilesConfigComponent
         }
     }
 
-    private void DrawCreateProfile()
-    {
-        ImGui.InputText(_L("Profile name") + "###NewProfile", ref _newProfileName, 64);
-        ImGui.SameLine();
-        using (ImRaii.Disabled(!IsAvailableName(_newProfileName)))
+    private void DrawCreateProfile() =>
+        DrawNameRow(_L("Profile name"), () => _newProfileName, value => _newProfileName = value, FontAwesomeIcon.Plus, _L("Create"), () =>
         {
-            if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Plus, _L("Create")))
+            string name = _newProfileName.Trim();
+            Configuration.CreateProfile(name);
+            Configuration.ActivateProfile(name);
+            _newProfileName = string.Empty;
+            Save();
+        });
+
+    private void DrawNameRow(string label, Func<string> get, Action<string> set, FontAwesomeIcon icon, string buttonLabel, Action apply)
+    {
+        float button = ImGuiComponents.GetIconButtonWithTextWidth(icon, buttonLabel) + ImGui.GetStyle().ItemSpacing.X;
+        float room = Widgets.Available - button - ImGui.CalcTextSize(label).X - 13f * ImGuiHelpers.GlobalScale;
+        Vector2 input = ControlSize with { X = Math.Max(60f * ImGuiHelpers.GlobalScale, Math.Min(room, ControlSize.X)) };
+        Widgets.SettingRow(label, input with { X = input.X + button }, () =>
+        {
+            string name = get();
+            ImGui.SetNextItemWidth(input.X);
+            if (ImGui.InputText("##Name", ref name, 64))
+                set(name);
+            ImGui.SameLine();
+            using (ImRaii.Disabled(!IsAvailableName(name)))
             {
-                string name = _newProfileName.Trim();
-                Configuration.CreateProfile(name);
-                Configuration.ActivateProfile(name);
-                _newProfileName = string.Empty;
-                Save();
+                if (ImGuiComponentsLocal.IconButtonWithText(icon, buttonLabel))
+                    apply();
             }
-        }
+        });
     }
 
     private void DrawCharacters()
@@ -160,25 +168,17 @@ internal sealed class ProfilesConfigComponent
         }
 
         // Wrapping at the full width pushes the help marker past the card edge.
-        using (ImRaii.TextWrapPos(ImGui.GetCursorPosX() + ImGui.GetContentRegionAvail().X - ImGui.GetFrameHeight() - ImGui.GetStyle().ItemSpacing.X))
+        using (ImRaii.TextWrapPos(ImGui.GetCursorPosX() + Widgets.Available - ImGui.GetFrameHeight() - ImGui.GetStyle().ItemSpacing.X))
             ImGui.TextUnformatted(_L("Tick characters to quest on them in a row. Start on a ticked one; when its run ends, Questionable moves to the next. Each uses its own profile and stop conditions."));
         ImGuiComponents.HelpMarker(_L("The run-end commands on the Stopping page run for every character; logging out or closing the game only happens after the last one."));
-        bool groupDuties = Configuration.Characters.StopAtGroupDuties;
-        if (ImGui.Checkbox(_L("Stop at duties without Duty Support"), ref groupDuties))
-        {
-            Configuration.Characters.StopAtGroupDuties = groupDuties;
-            Save();
-        }
-
-        ImGuiComponents.HelpMarker(_L("Only while questing through the character list. For duties such as Thornmarch: each character stops there and the list moves on to the next, so you can run them together later. Applies even if the duty could be run unsynced."));
-        bool stopButtonsEndList = Configuration.Characters.StopButtonsEndList;
-        if (ImGui.Checkbox(_L("Quest window stop buttons end the whole list"), ref stopButtonsEndList))
-        {
-            Configuration.Characters.StopButtonsEndList = stopButtonsEndList;
-            Save();
-        }
-
-        ImGuiComponents.HelpMarker(_L("Only while questing through the character list. A stop you arm in the quest window (after this quest, after the next accept, before the next zone trip, after attuning) normally ends just this character and the list moves on. With this on, the list ends there."));
+        DrawSwitch(_L("Stop at duties without Duty Support"),
+            () => Configuration.Characters.StopAtGroupDuties,
+            value => Configuration.Characters.StopAtGroupDuties = value,
+            _L("Only while questing through the character list. For duties such as Thornmarch: each character stops there and the list moves on to the next, so you can run them together later. Applies even if the duty could be run unsynced."));
+        DrawSwitch(_L("Quest window stop buttons end the whole list"),
+            () => Configuration.Characters.StopButtonsEndList,
+            value => Configuration.Characters.StopButtonsEndList = value,
+            _L("Only while questing through the character list. A stop you arm in the quest window (after this quest, after the next accept, before the next zone trip, after attuning) normally ends just this character and the list moves on. With this on, the list ends there."));
         DrawRun();
         DrawTable([.. _characters.Select(x => (x.ContentId.ToString(CultureInfo.InvariantCulture), $"{x.Name}@{x.World}"))],
             canTick: true);
@@ -199,7 +199,8 @@ internal sealed class ProfilesConfigComponent
     private void DrawTable(List<(string ContentId, string Name)> characters, bool canTick)
     {
         using var table = ImRaii.Table("Characters", canTick ? 3 : 2,
-            ImGuiTableFlags.RowBg | ImGuiTableFlags.BordersInnerH | ImGuiTableFlags.SizingStretchProp);
+            ImGuiTableFlags.RowBg | ImGuiTableFlags.BordersInnerH | ImGuiTableFlags.SizingStretchProp,
+            new Vector2(Widgets.Available, 0));
         if (!table)
             return;
 

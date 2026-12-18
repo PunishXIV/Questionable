@@ -19,7 +19,7 @@ internal sealed class DebugConfigComponent
 
     private void DrawGameplay()
     {
-        using QstWidgets.CardScope card = QstWidgets.TitledCard(_L("Gameplay"));
+        using Genesis.Widgets.CardScope card = QstWidgets.TitledCard(_L("Gameplay"));
         DrawCheckbox(_L("Never fly: MappingTheRealm stays on the ground and flying steps are skipped as locked"),
             () => Configuration.Advanced.NeverFly,
             value => Configuration.Advanced.NeverFly = value);
@@ -32,7 +32,6 @@ internal sealed class DebugConfigComponent
         {
             using (ImRaii.PushIndent())
             {
-                ImGui.SetNextItemWidth(150f);
                 DrawComboOption(_L("Highlight color"),
                     Enum.GetValues<ObjectHighlightColor>(),
                     Enum.GetNames<ObjectHighlightColor>(),
@@ -44,9 +43,9 @@ internal sealed class DebugConfigComponent
 
     private void DrawPathWriting()
     {
-        using QstWidgets.CardScope card = QstWidgets.TitledCard(_L("Path writing"));
+        using Genesis.Widgets.CardScope card = QstWidgets.TitledCard(_L("Path writing"));
         string displayName = Configuration.General.DisplayName;
-        ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X / 2);
+        ImGui.SetNextItemWidth(Genesis.Widgets.Available / 2);
         if (ImGui.InputText(_L("Author name for quest paths") + "###Display name", ref displayName, 20))
             Configuration.General.DisplayName = displayName;
 
@@ -97,7 +96,7 @@ internal sealed class DebugConfigComponent
 
         ImGui.Separator();
         string adminToken = Configuration.Reports.AdminToken;
-        ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X / 2);
+        ImGui.SetNextItemWidth(Genesis.Widgets.Available / 2);
         if (ImGui.InputText(_L("Report admin token"), ref adminToken, 128, ImGuiInputTextFlags.Password))
         {
             Configuration.Reports.AdminToken = adminToken.Trim();
@@ -113,7 +112,7 @@ internal sealed class DebugConfigComponent
 
     private void DrawTesting()
     {
-        using QstWidgets.CardScope card = QstWidgets.TitledCard(_L("Testing"));
+        using Genesis.Widgets.CardScope card = QstWidgets.TitledCard(_L("Testing"));
         using (ImRaii.PushColor(ImGuiCol.Text, QstTheme.Danger))
             ImGui.TextWrapped(_L("Enabling any option here may cause unexpected behavior. Use at your own risk."));
 
@@ -159,7 +158,7 @@ internal sealed class DebugConfigComponent
 
     private void DrawReadouts()
     {
-        using QstWidgets.CardScope card = QstWidgets.TitledCard(_L("Debug readouts"));
+        using Genesis.Widgets.CardScope card = QstWidgets.TitledCard(_L("Debug readouts"));
         bool debugOverlay = DrawCheckbox(_L("Enable debug overlay"),
             () => Configuration.Advanced.DebugOverlay,
             value => Configuration.Advanced.DebugOverlay = value);

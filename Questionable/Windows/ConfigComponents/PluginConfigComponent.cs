@@ -181,6 +181,7 @@ internal sealed class PluginConfigComponent
 
     public void DrawPage()
     {
+        using Genesis.Widgets.CardScope card = QstWidgets.TitledCard(_L("Plugins"));
         Draw(out bool allRequiredInstalled);
 
         ImGui.Spacing();
@@ -195,13 +196,12 @@ internal sealed class PluginConfigComponent
         allRequiredInstalled = !HasMissingRequiredPlugins() && IsCombatPluginReady();
         if (combatPicker)
         {
-            ImGui.SetNextItemWidth(250 * ImGuiHelpers.GlobalScale);
             DrawCombatPicker();
             ImGui.Separator();
         }
 
         DrawTable(CombatPlugins.GetValueOrDefault(_configuration.General.CombatModule),
-            combatPicker ? 620 * ImGuiHelpers.GlobalScale : 0);
+            Genesis.Widgets.Available);
     }
 
     internal void DrawCombatPicker()
@@ -213,14 +213,18 @@ internal sealed class PluginConfigComponent
         using (ImRaii.Disabled(_combatController.IsRunning))
         {
             int index = Math.Max(0, Array.IndexOf(modules, _configuration.General.CombatModule));
-            if (ImGui.Combo(_L("Combat plugin") + "###CombatPlugin", ref index, labels, labels.Length))
+            Genesis.Widgets.ComboRow(_L("Combat plugin"), labels[index], () =>
             {
-                _configuration.General.CombatModule = modules[index];
-                _pluginInterface.SavePluginConfig(_configuration);
-            }
-        }
+                for (int i = 0; i < modules.Length; i++)
+                {
+                    if (!ImGui.Selectable(labels[i], i == index))
+                        continue;
 
-        ImGuiComponents.HelpMarker(_L("Questionable is built and tested with Boss Mod. Wrath Combo and Rotation Solver Reborn are there for compatibility and testing."));
+                    _configuration.General.CombatModule = modules[i];
+                    _pluginInterface.SavePluginConfig(_configuration);
+                }
+            }, _L("Questionable is built and tested with Boss Mod. Wrath Combo and Rotation Solver Reborn are there for compatibility and testing."));
+        }
 
         if (!IsCombatPluginReady())
             ImGui.TextColored(QstTheme.Danger, _LF("{0} isn't installed or loaded; install it on the Plugins page.",
@@ -309,8 +313,9 @@ internal sealed class PluginConfigComponent
         if (string.IsNullOrEmpty(text))
             return;
 
-        using (ImRaii.PushColor(ImGuiCol.Text, QstTheme.TextMuted))
-            ImGui.TextWrapped(text);
+        // The card's own wrap position lies behind the buttons column.
+        using (ImRaii.TextWrapPos(0))
+            ImGui.TextColored(QstTheme.TextMuted, text);
     }
 
     private void DrawStatus(bool ok)

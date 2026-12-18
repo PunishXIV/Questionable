@@ -156,19 +156,17 @@ internal static class QstWidgets
     internal static IReadOnlySet<string>? MarkedCards;
     internal static bool ScrollToMark;
 
-    public static CardScope TitledCard(string title)
+    public static Genesis.Widgets.CardScope TitledCard(string title)
     {
         CardStarted?.Invoke(title);
         bool marked = MarkedCards?.Contains(title) == true;
-        ImGui.Spacing();
         if (marked && ScrollToMark)
         {
             ImGui.SetScrollHereY(0f);
             ScrollToMark = false;
         }
 
-        ImGui.TextColored(marked ? QstTheme.Accent : QstTheme.TextMuted, title.ToUpper(CultureInfo.CurrentUICulture));
-        return new(marked ? QstTheme.Accent : null);
+        return Genesis.Widgets.Card(title, marked);
     }
 
     internal sealed record MenuPage(string Group, string Id, string Label, FontAwesomeIcon Icon);
@@ -529,10 +527,11 @@ internal static class QstWidgets
             ImGui.BeginGroup();
             float top = ImGui.GetCursorPosY();
             float barHeight = 52f * ImGuiHelpers.GlobalScale;
-            ImGui.SetCursorPosY(top + (barHeight - ImGui.GetTextLineHeight()) / 2f);
+            float textTop = top + (barHeight - ImGui.GetTextLineHeight()) / 2f;
+            ImGui.SetCursorPosY(textTop);
             ImGui.TextUnformatted(title);
             ImGui.SameLine();
-            ImGui.SetCursorPosX(ImGui.GetContentRegionMax().X - ImGui.CalcTextSize(Version).X);
+            ImGui.SetCursorPos(new Vector2(ImGui.GetContentRegionMax().X - ImGui.CalcTextSize(Version).X, textTop));
             ImGui.TextColored(QstTheme.TextFaint, Version);
             ImGui.SetCursorPosY(top + barHeight);
             GradientDivider();

@@ -1,3 +1,4 @@
+using Genesis;
 using Lumina.Excel.Sheets;
 using Questionable.Controller.Steps.Interactions;
 namespace Questionable.Windows.ConfigComponents;
@@ -11,7 +12,6 @@ internal sealed class DutyConfigComponent : ConfigComponent
 
     private readonly QuestRegistry _questRegistry;
     private readonly QuestBattleConfigComponent _questBattles;
-    private Vector2 _contentSize;
 
     public DutyConfigComponent(
         IDalamudPluginInterface pluginInterface,
@@ -54,78 +54,10 @@ internal sealed class DutyConfigComponent : ConfigComponent
 
     public void DrawDuties()
     {
-        _contentSize = ImGui.GetWindowContentRegionMax();
-        using var wrap = ImRaii.TextWrapPos(_contentSize.X + 10);
+        using (QstWidgets.TitledCard("AutoDuty"))
+            DrawAutoDuty();
 
-        _useAutoDuty = Configuration.Duties.RunInstancedContentWithAutoDuty;
-        // The old label stays as the ImGui ID.
-        if (ImGui.Checkbox(_L("Run duties with AutoDuty") + "###Run instanced content with AutoDuty and BossMod", ref _useAutoDuty))
-        {
-            Configuration.Duties.RunInstancedContentWithAutoDuty = _useAutoDuty;
-            Save();
-        }
-
-        ImGuiComponents.HelpMarker(
-            _L("AutoDuty runs the duty with its own settings, including which rotation plugin to use. The combat plugin picked on the Basics page isn't used."));
-
-        using (ImRaii.Disabled(!_useAutoDuty))
-        using (ImRaii.PushIndent())
-        {
-            bool catchUp = Configuration.Duties.CatchUpForStory;
-            if (ImGui.Checkbox(_L("Level up in dungeons when the story needs a higher level"), ref catchUp))
-            {
-                Configuration.Duties.CatchUpForStory = catchUp;
-                Save();
-            }
-
-            ImGuiComponents.HelpMarker(
-                _L("When the next story quest needs a higher level, AutoDuty runs your best Duty Support dungeon until you get there. If your item level is short, Questionable buys tomestone accessories (Knightshopper), also with tomestones earned in those runs. Only gives up after 5 runs in a row that neither raise your item level nor earn tomestones toward an accessory."));
-
-            bool loot = Configuration.Duties.LootOutsideMainScenario;
-            if (ImGui.Checkbox(_L("Open treasure coffers outside the main story"), ref loot))
-            {
-                Configuration.Duties.LootOutsideMainScenario = loot;
-                Save();
-            }
-
-            ImGuiComponents.HelpMarker(
-                _L("When off, AutoDuty skips treasure coffers in duties for side quests, job quests and relic steps. Main story duties always open them."));
-
-            bool runUnsynced = Configuration.Duties.RunUnsynced;
-            if (ImGui.Checkbox(_L("Run content unsynced where safe"), ref runUnsynced))
-            {
-                Configuration.Duties.RunUnsynced = runUnsynced;
-                Save();
-            }
-            int levelGap = Math.Clamp(Configuration.Duties.UnsyncLevelGap, Duty.MinLevelGap, Duty.MaxLevelGap);
-            ImGuiComponents.HelpMarker(
-                _LF("Experimental. If your current job is at least {0} levels above a duty's sync level, or your average item level is at least 200 above " +
-                    "its required item level, Questionable asks AutoDuty to run it solo as an Unrestricted Party. This includes trials.", levelGap));
-
-            using (ImRaii.Disabled(!runUnsynced))
-            using (ImRaii.PushIndent())
-            {
-                ImGui.SetNextItemWidth(150f);
-                if (ImGui.SliderInt(_L("Levels above a duty before it runs unsynced"), ref levelGap, Duty.MinLevelGap, Duty.MaxLevelGap))
-                {
-                    Configuration.Duties.UnsyncLevelGap = levelGap;
-                    Save();
-                }
-            }
-        }
-
-        bool setAside = Configuration.Duties.SetAsideManualDuties;
-        if (ImGui.Checkbox(_L("Set aside quests that wait on a duty AutoDuty won't run"), ref setAside))
-        {
-            Configuration.Duties.SetAsideManualDuties = setAside;
-            Save();
-        }
-
-        ImGuiComponents.HelpMarker(
-            _L("Applies to dungeons, trials and raids AutoDuty won't run: ones set to Disabled in the list below, ones AutoDuty has no path for, and every duty while 'Run duties with AutoDuty' is off. Questionable opens the Duty Finder, puts the quest aside and carries on with other quests. Once you've run the duty, the quest comes back on its own. Quest battles aren't affected."));
-
-        ImGui.Separator();
-
+        using (QstWidgets.TitledCard(_L("Dungeons & trials")))
         using (ImRaii.Disabled(!_useAutoDuty))
         {
             ImGui.TextUnformatted(
@@ -137,9 +69,51 @@ internal sealed class DutyConfigComponent : ConfigComponent
         }
     }
 
+    private void DrawAutoDuty()
+    {
+        _useAutoDuty = DrawSwitch(_L("Run duties with AutoDuty"),
+            () => Configuration.Duties.RunInstancedContentWithAutoDuty,
+            value => Configuration.Duties.RunInstancedContentWithAutoDuty = value,
+            _L("AutoDuty runs the duty with its own settings, including which rotation plugin to use. The combat plugin picked on the Basics page isn't used."));
+
+        using (ImRaii.Disabled(!_useAutoDuty))
+        using (ImRaii.PushIndent())
+        {
+            DrawSwitch(_L("Level up in dungeons when the story needs a higher level"),
+                () => Configuration.Duties.CatchUpForStory,
+                value => Configuration.Duties.CatchUpForStory = value,
+                _L("When the next story quest needs a higher level, AutoDuty runs your best Duty Support dungeon until you get there. If your item level is short, Questionable buys tomestone accessories (Knightshopper), also with tomestones earned in those runs. Only gives up after 5 runs in a row that neither raise your item level nor earn tomestones toward an accessory."));
+
+            DrawSwitch(_L("Open treasure coffers outside the main story"),
+                () => Configuration.Duties.LootOutsideMainScenario,
+                value => Configuration.Duties.LootOutsideMainScenario = value,
+                _L("When off, AutoDuty skips treasure coffers in duties for side quests, job quests and relic steps. Main story duties always open them."));
+
+            int levelGap = Math.Clamp(Configuration.Duties.UnsyncLevelGap, Duty.MinLevelGap, Duty.MaxLevelGap);
+            bool runUnsynced = DrawSwitch(_L("Run content unsynced where safe"),
+                () => Configuration.Duties.RunUnsynced,
+                value => Configuration.Duties.RunUnsynced = value,
+                _LF("Experimental. If your current job is at least {0} levels above a duty's sync level, or your average item level is at least 200 above " +
+                    "its required item level, Questionable asks AutoDuty to run it solo as an Unrestricted Party. This includes trials.", levelGap));
+
+            using (ImRaii.Disabled(!runUnsynced))
+            using (ImRaii.PushIndent())
+            {
+                DrawNumber(_L("Levels above a duty before it runs unsynced"),
+                    () => Configuration.Duties.UnsyncLevelGap,
+                    value => Configuration.Duties.UnsyncLevelGap = value, Duty.MinLevelGap, Duty.MaxLevelGap);
+            }
+        }
+
+        DrawSwitch(_L("Set aside quests that wait on a duty AutoDuty won't run"),
+            () => Configuration.Duties.SetAsideManualDuties,
+            value => Configuration.Duties.SetAsideManualDuties = value,
+            _L("Applies to dungeons, trials and raids AutoDuty won't run: ones set to Disabled in the list below, ones AutoDuty has no path for, and every duty while 'Run duties with AutoDuty' is off. Questionable opens the Duty Finder, puts the quest aside and carries on with other quests. Once you've run the duty, the quest comes back on its own. Quest battles aren't affected."));
+    }
+
     private void DrawConfigTable()
     {
-        using ImRaii.ChildDisposable child = ImRaii.Child("DutyConfiguration", new(ImGui.GetWindowContentRegionMax().X - 5, 300), border: true);
+        using ImRaii.ChildDisposable child = ImRaii.Child("DutyConfiguration", new(Widgets.Available, 300), border: true);
         if (!child)
             return;
 

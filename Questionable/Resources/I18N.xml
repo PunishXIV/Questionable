@@ -1989,24 +1989,6 @@
     <Value lang="ko">(현재: {0})</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/StopConditionComponent.cs -->
-    <Key>Stop when completing any of the quests selected below:</Key>
-    <Value lang="en">Stop when completing any of the quests selected below:</Value>
-    <Value lang="ja-jp">以下で選択したクエストのいずれかを完了したら停止：</Value>
-    <Value lang="zh-cn">完成以下任一任务时停止：</Value>
-    <Value lang="zh-tw">完成以下任一任務時停止：</Value>
-    <Value lang="ko">아래에서 선택한 퀘스트 중 하나라도 완료하면 중단:</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/StopConditionComponent.cs -->
-    <Key>Stop when accepting any of the quests selected below:</Key>
-    <Value lang="en">Stop when accepting any of the quests selected below:</Value>
-    <Value lang="ja-jp">以下で選択したクエストのいずれかを受注したら停止：</Value>
-    <Value lang="zh-cn">接受以下任一任务时停止：</Value>
-    <Value lang="zh-tw">接受以下任一任務時停止：</Value>
-    <Value lang="ko">아래에서 선택한 퀘스트 중 하나라도 수락하면 중단:</Value>
-  </Entry>
-  <Entry>
     <!-- Found in: ../Questionable/Windows/JournalProgressWindow.cs -->
     <Key>Allied Societies</Key>
     <Value lang="en">Allied Societies</Value>
@@ -4344,11 +4326,11 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
-    <Key>'My Feisty Little Chocobo' lets your chocobo companion fight with you in the field. When ticked, it is done automatically after 'My Little Chocobo'.</Key>
-    <Value lang="en">'My Feisty Little Chocobo' lets your chocobo companion fight with you in the field. When ticked, it is done automatically after 'My Little Chocobo'.</Value>
-    <Value lang="ja-jp">「頼れる相棒」でバディのチョコボがフィールドで一緒に戦えるようになります。チェックすると「念願のマイチョコボ」の後に自動で進めます。</Value>
-    <Value lang="zh-cn">「可靠的搭档」任务可让搭档陆行鸟在野外与你一起战斗。勾选后，会在完成「我的专属陆行鸟」后自动完成该任务。</Value>
-    <Value lang="zh-tw">「可靠的搭檔」任務可讓搭檔陸行鳥在野外與你一起戰鬥。勾選後，會在完成「我的專屬陸行鳥」後自動完成該任務。</Value>
+    <Key>'My Feisty Little Chocobo' lets your chocobo companion fight with you in the field. When on, it is done automatically after 'My Little Chocobo'.</Key>
+    <Value lang="en">'My Feisty Little Chocobo' lets your chocobo companion fight with you in the field. When on, it is done automatically after 'My Little Chocobo'.</Value>
+    <Value lang="ja-jp">「頼れる相棒」でバディのチョコボがフィールドで一緒に戦えるようになります。オンにすると「念願のマイチョコボ」の後に自動で進めます。</Value>
+    <Value lang="zh-cn">「可靠的搭档」任务可让搭档陆行鸟在野外与你一起战斗。开启后，会在完成「我的专属陆行鸟」后自动完成该任务。</Value>
+    <Value lang="zh-tw">「可靠的搭檔」任務可讓搭檔陸行鳥在野外與你一起戰鬥。開啟後，會在完成「我的專屬陸行鳥」後自動完成該任務。</Value>
     <Value lang="ko">'믿을 수 있는 단짝'으로 초코보 동반자가 필드에서 함께 싸울 수 있게 됩니다. 체크하면 '드디어 내 초코보를!' 다음에 자동으로 진행합니다.</Value>
   </Entry>
   <Entry>
@@ -6866,11 +6848,11 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
-    <Key>Some optional quests (aether currents, ARR alliance raids) end in a duty. When ticked, Questionable moves on to other quests instead of waiting for you to run it.</Key>
-    <Value lang="en">Some optional quests (aether currents, ARR alliance raids) end in a duty. When ticked, Questionable moves on to other quests instead of waiting for you to run it.</Value>
+    <Key>Some optional quests (aether currents, ARR alliance raids) end in a duty. When on, Questionable moves on to other quests instead of waiting for you to run it.</Key>
+    <Value lang="en">Some optional quests (aether currents, ARR alliance raids) end in a duty. When on, Questionable moves on to other quests instead of waiting for you to run it.</Value>
     <Value lang="ja-jp">一部の任意クエスト（風脈、新生アライアンスレイド）はコンテンツ攻略が必要です。有効にすると攻略を待たず他のクエストへ進みます。</Value>
-    <Value lang="zh-cn">部分可选任务（风脉、新生团队任务）需要完成副本。勾选后，Questionable 会继续其他任务，不等待您完成副本。</Value>
-    <Value lang="zh-tw">部分選擇性任務（風脈、新生團隊任務）需要完成副本。勾選後，Questionable 會繼續其他任務，不等待您完成副本。</Value>
+    <Value lang="zh-cn">部分可选任务（风脉、新生团队任务）需要完成副本。开启后，Questionable 会继续其他任务，不等待您完成副本。</Value>
+    <Value lang="zh-tw">部分選擇性任務（風脈、新生團隊任務）需要完成副本。開啟後，Questionable 會繼續其他任務，不等待您完成副本。</Value>
     <Value lang="ko">일부 선택 퀘스트(바람길, 신생 연합 레이드)는 임무로 끝납니다. 체크하면 직접 진행하기를 기다리지 않고 Questionable이 다른 퀘스트로 넘어갑니다.</Value>
   </Entry>
   <Entry>
@@ -7622,15 +7604,6 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/StopConditionComponent.cs -->
-    <Key>Wait</Key>
-    <Value lang="en">Wait</Value>
-    <Value lang="ja-jp">待機</Value>
-    <Value lang="zh-cn">等待</Value>
-    <Value lang="zh-tw">等待</Value>
-    <Value lang="ko">대기</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/StopConditionComponent.cs -->
     <Key>What Questionable does once the commands have run. The game shows its own countdown, which you can cancel. With a character list, this waits for the last character.</Key>
     <Value lang="en">What Questionable does once the commands have run. The game shows its own countdown, which you can cancel. With a character list, this waits for the last character.</Value>
     <Value lang="ja-jp">コマンド実行後のQuestionableの動作です。ゲーム側のカウントダウンはキャンセル可能です。キャラクターリスト使用時は最後のキャラクターまで待ちます。</Value>
@@ -7649,12 +7622,11 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/StopConditionComponent.cs -->
-    <Key>seconds before the next step</Key>
-    <Value lang="en">seconds before the next step</Value>
-    <Value lang="ja-jp">秒後に次のステップへ</Value>
-    <Value lang="zh-cn">秒后执行下一步</Value>
-    <Value lang="zh-tw">秒後執行下一步</Value>
-    <Value lang="ko">초 후 다음 단계</Value>
+    <Key>Wait before the next step (seconds)</Key>
+    <Value lang="en">Wait before the next step (seconds)</Value>
+    <Value lang="ja-jp">次のステップまでの待機時間（秒）</Value>
+    <Value lang="zh-cn">执行下一步前等待（秒）</Value>
+    <Value lang="zh-tw">執行下一步前等待（秒）</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigWindow.cs -->

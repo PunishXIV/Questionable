@@ -35,6 +35,7 @@ internal sealed class WhatsNewWindow : LWindow
         float width = TextWidth * ImGuiHelpers.GlobalScale;
         Wrapped(_L("Settings that changed in recent updates. Keep them or switch them back here; you can change them later in the settings too."),
             width, QstTheme.TextMuted);
+        ImGui.Dummy(new Vector2(width + Genesis.Widgets.CardPadding * 2, 0));
 
         foreach (IGrouping<Version, WhatsNew.Entry> version in _entries.GroupBy(x => x.Version).OrderByDescending(x => x.Key))
         {
@@ -66,7 +67,7 @@ internal sealed class WhatsNewWindow : LWindow
             return;
 
         bool value = toggle.Get(_configuration);
-        if (ImGui.Checkbox(toggle.Label(), ref value))
+        if (Genesis.Widgets.SwitchRow(toggle.Label(), ref value))
         {
             toggle.Set(_configuration, value);
             _pluginInterface.SavePluginConfig(_configuration);
