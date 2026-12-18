@@ -25,9 +25,9 @@
       },
       "ECommons": {
         "type": "Direct",
-        "requested": "[3.2.1.28, )",
-        "resolved": "3.2.1.28",
-        "contentHash": "BV1+/KxqomEGtqiG7HK8u7S5YTalsYtrGn5eA34tW3Eo8yf7TQUPLqr0tKO9UVracfASDHNT5RU6hEa0QF5v2Q=="
+        "requested": "[3.2.1.30, )",
+        "resolved": "3.2.1.30",
+        "contentHash": "ZtTw5M0iZafys+bHMT2x1MVOCPZNt5Q3xN9cD2SaLVagaEUge4HEvpA/fK9m4ByJoLg402U7fOEPlfIkb9cZ8Q=="
       },
       "I18N.DotNet": {
         "type": "Direct",
@@ -151,7 +151,7 @@
       "questpaths": {
         "type": "Project",
         "dependencies": {
-          "Questionable.Model": "[16.0.0.31, )"
+          "Questionable.Model": "[16.0.0.40, )"
         }
       }
     }
