@@ -30,7 +30,6 @@ internal sealed class QueueComponent
     private string? _selectedPresetName;
     private bool? _jobQuestsReplace;
     private List<ElementId> _jobQuestsLoaded = [];
-    private float _listWidth;
 
     public QueueComponent(QuestController questController, QuestFunctions questFunctions, QuestSelector questSelector,
         QuestTooltipComponent questTooltipComponent, UiUtils uiUtils, IChatGui chatGui, PriorityPresets presets,
@@ -75,28 +74,35 @@ internal sealed class QueueComponent
         }
         _lastKnownJob = currentJob;
 
-        ImGui.Text(_L("Quests to do first:"));
-        ImGuiComponents.HelpMarker(_L("Order: this list, then class, primal and raid quests, then quests you track in the Duty List, then the story."));
-        bool canInterrupt = _questController.PriorityManager.CanInterrupt;
-        if (ImGui.Checkbox(_L("Interrupt the current quest"), ref canInterrupt))
-            _questController.PriorityManager.CanInterrupt = canInterrupt;
-        if (ImGui.IsItemHovered())
-            QstWidgets.Tooltip(_L("When on, quests added here take over once the current quest heads to another zone. Class quests and a few story quests always finish first.\nWhen off, they wait until the current quest is done.\nTurns back on when the plugin restarts."));
-        _questSelector.DrawSelection();
-        DrawSavedLists();
-        DrawStartButton();
-        if (!_questController.PriorityManager.IsEmpty)
-            ImGui.TextDisabled(_LF("Current list ({0}):", _questController.PriorityManager.Quests.Count));
-        DrawQuestList();
-        DrawRewardTotal();
-        if (_questController.PriorityManager.IsEmpty)
-            ImGui.TextDisabled(_L("No quests yet. Add one above or pick a saved list."));
+        bool empty = _questController.PriorityManager.IsEmpty;
+        using (QstWidgets.Card())
+        {
+            ImGui.TextColored(QstTheme.TextMuted, _L("Quests to do first:"));
+            Genesis.Widgets.HelpMarker(_L("Order: this list, then class, primal and raid quests, then quests you track in the Duty List, then the story."));
+            ImGui.Spacing();
 
+            bool canInterrupt = _questController.PriorityManager.CanInterrupt;
+            if (Genesis.Widgets.SwitchRow(_L("Interrupt the current quest"), ref canInterrupt,
+                    _L("When on, quests added here take over once the current quest heads to another zone. Class quests and a few story quests always finish first.\nWhen off, they wait until the current quest is done.\nTurns back on when the plugin restarts.")))
+                _questController.PriorityManager.CanInterrupt = canInterrupt;
+            _questSelector.DrawSelection();
+            DrawSavedLists();
+        }
+
+        using (Genesis.Widgets.Card(empty ? null : _LF("Current list ({0}):", _questController.PriorityManager.Quests.Count)))
+        {
+            if (empty)
+                ImGui.TextColored(QstTheme.TextMuted, _L("No quests yet. Add one above or pick a saved list."));
+            DrawQuestList();
+            DrawRewardTotal();
+        }
+
+        DrawStartButton();
         _openQuestCleanUp.DrawButton();
         using (ImRaii.Disabled(_questController.PriorityManager.IsEmpty))
         {
             string removeLabel = _L("Remove finished quests");
-            SameLineIfFits(FontAwesomeIcon.Eraser, removeLabel);
+            QstWidgets.SameLineIfFits(ImGuiComponents.GetIconButtonWithTextWidth(FontAwesomeIcon.Eraser, removeLabel));
             if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Eraser, removeLabel))
                 _questController.PriorityManager.RemoveCompleted(
                     x => _questFunctions.IsPriorityQuestDone(x) ||
@@ -104,7 +110,7 @@ internal sealed class QueueComponent
                     _questFunctions.IsQuestAccepted);
 
             string clearLabel = _L("Clear all");
-            SameLineIfFits(FontAwesomeIcon.Trash, clearLabel);
+            QstWidgets.SameLineIfFits(ImGuiComponents.GetIconButtonWithTextWidth(FontAwesomeIcon.Trash, clearLabel));
             if (ImGuiComponentsLocal.CtrlIconButtonWithText(FontAwesomeIcon.Trash, clearLabel, _L("Hold CTRL to enable this button.")))
                 _questController.PriorityManager.Clear();
         }
@@ -112,14 +118,6 @@ internal sealed class QueueComponent
         if (_questController.PriorityManager.HasPendingAcceptOnly &&
             ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Inbox, _L("Change all to normal priority")))
             _questController.PriorityManager.ClearAllAcceptOnly();
-    }
-
-    private static void SameLineIfFits(FontAwesomeIcon icon, string label)
-    {
-        float right = ImGui.GetCursorScreenPos().X + ImGui.GetContentRegionAvail().X;
-        float width = ImGuiComponents.GetIconButtonWithTextWidth(icon, label);
-        if (ImGui.GetItemRectMax().X + ImGui.GetStyle().ItemSpacing.X + width <= right)
-            ImGui.SameLine();
     }
 
     private void DrawRewardTotal()
@@ -140,14 +138,20 @@ internal sealed class QueueComponent
         if (priorityQuests.Count == 0)
             return;
 
-        int rows = Math.Min(priorityQuests.Count, MaxVisibleRows);
-        using ImRaii.ChildDisposable child = ImRaii.Child("##PriorityList",
-            new Vector2(_listWidth > ImGui.GetContentRegionAvail().X ? _listWidth : 0, rows * ImGui.GetFrameHeightWithSpacing()),
-            border: priorityQuests.Count > MaxVisibleRows);
-        if (!child)
+        if (priorityQuests.Count <= MaxVisibleRows)
+        {
+            DrawQuestRows(priorityQuests, Genesis.Widgets.Available);
             return;
+        }
 
-        bool canMove = priorityQuests.Count > 1;
+        using ImRaii.ChildDisposable child = ImRaii.Child("##PriorityList",
+            new Vector2(Genesis.Widgets.Available, MaxVisibleRows * ImGui.GetFrameHeightWithSpacing()), border: true);
+        if (child)
+            DrawQuestRows(priorityQuests, ImGui.GetContentRegionAvail().X);
+    }
+
+    private void DrawQuestRows(List<Quest> priorityQuests, float width)
+    {
         ImGuiStylePtr style = ImGui.GetStyle();
         float buttons;
         using (ImRaii.PushFont(UiBuilder.IconFont))
@@ -155,25 +159,32 @@ internal sealed class QueueComponent
             buttons = ImGui.CalcTextSize(FontAwesomeIcon.Edit.ToIconString()).X +
                       ImGui.CalcTextSize(FontAwesomeIcon.Times.ToIconString()).X +
                       style.FramePadding.X * 4 + style.ItemSpacing.X;
-            if (canMove)
-                buttons += ImGui.CalcTextSize(FontAwesomeIcon.ArrowsUpDown.ToIconString()).X +
-                           style.FramePadding.X * 2 + style.ItemSpacing.X;
         }
 
-        float right = ImGui.GetWindowContentRegionMax().X;
-        float widest = 0;
+        float right = ImGui.GetCursorPosX() + width;
         Quest? itemToRemove = null;
         for (int i = 0; i < priorityQuests.Count; ++i)
         {
             Quest quest = priorityQuests[i];
             using (ImRaii.PushId($"Quest{quest.Id}"))
             {
-                if (_uiUtils.DrawQuestRow(quest.Id, quest.Info.Name))
+                bool acceptOnly = _questController.PriorityManager.IsAcceptOnly(quest.Id);
+                bool repeats = quest.Info is QuestInfo { RepeatsAnytime: true };
+                float nameEnd = right - buttons - style.ItemSpacing.X
+                                - (acceptOnly ? ImGui.GetFrameHeight() + style.ItemSpacing.X : 0f)
+                                - (repeats ? 80 * ImGuiHelpers.GlobalScale + style.ItemSpacing.X : 0f);
+
+                _drag.Handle(quest.Id, enabled: priorityQuests.Count > 1);
+                ImGui.SameLine();
+                bool hovered;
+                using (ImRaii.TextWrapPos(nameEnd))
+                    hovered = _uiUtils.DrawQuestRow(quest.Id, quest.Info.Name);
+                if (hovered)
                     _questTooltipComponent.Draw(quest.Info);
 
                 _questJournalUtils.ShowContextMenu(quest.Info, quest, Source);
 
-                if (_questController.PriorityManager.IsAcceptOnly(quest.Id))
+                if (acceptOnly)
                 {
                     bool accepted = _questFunctions.IsQuestAccepted(quest.Id);
                     ImGui.SameLine();
@@ -187,7 +198,7 @@ internal sealed class QueueComponent
                             : _L("Accept only: Questionable picks this quest up but doesn't do it. It's accepted before any other quest here is completed."));
                 }
 
-                if (quest.Info is QuestInfo { RepeatsAnytime: true })
+                if (repeats)
                 {
                     int times = _questController.PriorityManager.TimesLeft(quest.Id);
                     ImGui.SameLine();
@@ -199,14 +210,7 @@ internal sealed class QueueComponent
                 }
 
                 ImGui.SameLine();
-                widest = Math.Max(widest, ImGui.GetCursorPosX());
-                ImGui.SameLine(right - buttons);
-                if (canMove)
-                {
-                    _drag.Handle(quest.Id);
-                    ImGui.SameLine();
-                }
-
+                ImGui.SetCursorPosX(right - buttons);
                 if (ImGuiComponentsLocal.IconButton(FontAwesomeIcon.Edit))
                     (bool success, string filename) = QuestRegistry.OpenEditor(quest.Info);
                 if (ImGui.IsItemHovered())
@@ -219,8 +223,6 @@ internal sealed class QueueComponent
                     QstWidgets.Tooltip(_L("Remove from Priority Quests"));
             }
         }
-
-        _listWidth = widest + buttons + ImGui.GetWindowWidth() - right;
 
         bool move = _drag.End(out int from, out int to);
         if (itemToRemove != null)
@@ -241,7 +243,6 @@ internal sealed class QueueComponent
     {
         Dictionary<string, List<string>> userLists = _configuration.Priority.Presets;
 
-        // Wider buttons make the auto-resizing window grow every frame.
         bool empty = _questController.PriorityManager.IsEmpty;
         string replaceLabel = _L("Replace");
         string addLabel = _L("Add");
@@ -250,7 +251,7 @@ internal sealed class QueueComponent
             : ImGuiComponents.GetIconButtonWithTextWidth(FontAwesomeIcon.ExchangeAlt, replaceLabel) +
               ImGuiComponents.GetIconButtonWithTextWidth(FontAwesomeIcon.Plus, addLabel) +
               2 * ImGui.GetStyle().ItemSpacing.X;
-        ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X - buttons);
+        ImGui.SetNextItemWidth(Genesis.Widgets.Available - buttons);
         if (ImGui.BeginCombo("##PresetSelection", _selectedPresetName ?? _L("Saved lists..."), ImGuiComboFlags.HeightLarge))
         {
             if (userLists.Count > 0)
@@ -392,7 +393,7 @@ internal sealed class QueueComponent
         using (ImRaii.Disabled(_questController.PriorityManager.IsEmpty || _questController.IsRunning ||
                                _questController.HasExternalOperation))
         {
-            if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Play, _L("Start"), QstTheme.Accent))
+            if (QstWidgets.BigButton(FontAwesomeIcon.Play, _L("Start"), Genesis.Widgets.Available))
             {
                 if (_characterRun.StartsList)
                     _characterRun.Start();

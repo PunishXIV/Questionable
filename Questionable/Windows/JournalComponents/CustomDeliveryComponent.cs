@@ -24,22 +24,6 @@ internal sealed class CustomDeliveryComponent(
         }
 
         List<uint> order = configuration.General.DeliveryNpcs;
-        using (ImRaii.Disabled(order.Count == 0 || questController.IsRunning || !satisfy.IsInstalled))
-        {
-            if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Play, _L("Do deliveries")))
-                questStarter.RunCustomDeliveries();
-        }
-
-        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-            QstWidgets.Tooltip(!satisfy.IsInstalled
-                ? _L("Needs the Satisfy plugin (vsatisfy).")
-                : order.Count == 0
-                    ? _L("Tick the NPCs to include with the box in front of their name.")
-                    : _L("Satisfy does this week's deliveries for the ticked NPCs, top to bottom. Same as /qst deliveries."));
-
-        ImGui.SameLine();
-        ImGui.TextUnformatted(_LF("Deliveries left this week: {0}/12", CustomDeliveries.WeeklyLeft));
-
         if (Environment.TickCount64 - _rowsAt >= (deliveries.Loading ? 100 : 1000))
         {
             _rows = deliveries.GetNpcs();
@@ -47,14 +31,8 @@ internal sealed class CustomDeliveryComponent(
         }
         List<DeliveryNpc> rows = _rows;
 
-        foreach (ScripGain scrip in deliveries.ScripGains(rows, configuration.General))
-        {
-            string text = _LF("Up to +{0} {1} (you have {2} of {3})", scrip.Gain, scrip.Name, scrip.Have, scrip.Cap);
-            if (scrip.Lost > 0)
-                ImGui.TextColored(QstTheme.Amber, text + " " + _LF("- {0} would be lost to the cap", scrip.Lost));
-            else
-                ImGui.TextUnformatted(text);
-        }
+        using (QstWidgets.TitledCard(_L("This week")))
+            DrawWeek(order, rows);
 
         ImGui.TextDisabled(_L("Deliver: what Satisfy does for that NPC (craft, gather or fish). Amber items are this week's bonus."));
 
@@ -123,6 +101,36 @@ internal sealed class CustomDeliveryComponent(
             }
         }
 
+    }
+
+    private void DrawWeek(List<uint> order, List<DeliveryNpc> rows)
+    {
+        int left = CustomDeliveries.WeeklyLeft;
+        ImGui.TextUnformatted(_LF("Deliveries left this week: {0}/12", left));
+        QstWidgets.ThinProgressBar(left / 12f, QstTheme.Accent);
+
+        foreach (ScripGain scrip in deliveries.ScripGains(rows, configuration.General))
+        {
+            string text = _LF("Up to +{0} {1} (you have {2} of {3})", scrip.Gain, scrip.Name, scrip.Have, scrip.Cap);
+            if (scrip.Lost > 0)
+                ImGui.TextColored(QstTheme.Amber, text + " " + _LF("- {0} would be lost to the cap", scrip.Lost));
+            else
+                ImGui.TextUnformatted(text);
+        }
+
+        ImGui.Spacing();
+        using (ImRaii.Disabled(order.Count == 0 || questController.IsRunning || !satisfy.IsInstalled))
+        {
+            if (QstWidgets.BigButton(FontAwesomeIcon.Play, _L("Do deliveries"), Genesis.Widgets.Available))
+                questStarter.RunCustomDeliveries();
+        }
+
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+            QstWidgets.Tooltip(!satisfy.IsInstalled
+                ? _L("Needs the Satisfy plugin (vsatisfy).")
+                : order.Count == 0
+                    ? _L("Tick the NPCs to include with the box in front of their name.")
+                    : _L("Satisfy does this week's deliveries for the ticked NPCs, top to bottom. Same as /qst deliveries."));
     }
 
     private void DrawTick(List<uint> ticked, uint id)

@@ -15,7 +15,6 @@ internal sealed class ReportWarningComponent(Configuration configuration, IDalam
         ImGui.SameLine();
         if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Times, _L("No thanks")))
             Answer(false);
-        ImGui.SameLine();
         ImGui.TextColored(QstTheme.TextMuted, _L("You can change this in Settings > Questing."));
     }
 

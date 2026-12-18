@@ -23,7 +23,6 @@ internal sealed class RemainingTasksComponent(
             for (int i = 0; i < Tasks.Count; i++)
             {
                 string task = isGathering ? $"G: {Tasks[i]}" : Tasks[i];
-                using var wrap = ImRaii.TextWrapPos(0);
                 if (i == 0 && questController.IsRunning)
                     ImGui.TextColored(QstTheme.Accent, Truncate(task));
                 else

@@ -15,7 +15,7 @@ internal sealed class StepCaptureComponent(
         IGameObject? target = targetManager.Target;
         if (target != null)
         {
-            using (QstWidgets.Card(QstTheme.WithAlpha(QstTheme.Accent, 0.45f)))
+            using (QstWidgets.Card(highlighted: true))
             {
                 EInteractionType guessedType = QuestStepCapture.GuessInteractionType(target);
                 ImGui.TextUnformatted(target.Name.ToString());

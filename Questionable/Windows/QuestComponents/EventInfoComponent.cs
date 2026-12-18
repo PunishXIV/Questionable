@@ -90,8 +90,9 @@ internal sealed class EventInfoComponent
 
                 if (questInfo is QuestInfo { IsSeasonalEvent: false })
                 {
-                    ImGui.SameLine();
-                    ImGui.TextDisabled(_L("(Prerequisite)"));
+                    string prerequisite = _L("(Prerequisite)");
+                    QstWidgets.SameLineIfFits(ImGui.CalcTextSize(prerequisite).X);
+                    ImGui.TextDisabled(prerequisite);
                 }
             }
         }

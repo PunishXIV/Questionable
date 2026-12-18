@@ -38,7 +38,7 @@ internal sealed class JournalTable(
         ImGuiTableFlags flags = ImGuiTableFlags.NoSavedSettings;
         if (pinHeader)
             flags |= ImGuiTableFlags.ScrollY;
-        ImRaii.TableDisposable table = ImRaii.Table(id, repColumn ? 7 : 6, flags);
+        ImRaii.TableDisposable table = ImRaii.Table(id, repColumn ? 7 : 6, flags, new Vector2(Genesis.Widgets.Available, 0));
         if (!table)
             return table;
 

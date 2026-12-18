@@ -1,4 +1,6 @@
 - Feature: The settings have a new look, with switches, number fields you can step, drag or type in, and every control lined up on the right. -Kage
+- Feature: The quest window has a new look too: one big Start or Stop button, cards you can fold, and a width that no longer jumps around with the quest name. -Kage
+- Feature: The Allied Societies page shows each society as a row with its rank and reputation bar, and both that page and Custom Deliveries have a card on top with what you have left. -Kage
 - Change: The minimized quest window is narrower, with its buttons on three lines instead of two. -Kage
 - Bug fix: Calling your chocobo no longer takes you off a mount the quest gave you, and Questionable fetches the Starlight sleigh again if you lose it, so "Sleigh Bells Ring" can ring its bells. -Kage
 - Bug fix: Questionable no longer hops off a ledge it has just walked onto, and when it misses a jump it climbs up and tries again instead of stopping (such as in "A Taste of Honey" and "The Lawless Ones"). -Kage

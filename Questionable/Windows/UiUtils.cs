@@ -9,7 +9,10 @@ internal sealed class UiUtils(
     GameIcons gameIcons)
 {
     internal static string SocietyName(EAlliedSociety society) =>
-        society == EAlliedSociety.None ? "" : _T<Lumina.Excel.Sheets.BeastTribe>((uint)society);
+        society == EAlliedSociety.None ? "" : Capitalized(_T<Lumina.Excel.Sheets.BeastTribe>((uint)society));
+
+    internal static string Capitalized(string name) =>
+        name.Length == 0 ? name : char.ToUpper(name[0], CultureInfo.InvariantCulture) + name[1..];
 
     internal static string RankName(EAlliedSocietyRank rank) => rank switch
     {

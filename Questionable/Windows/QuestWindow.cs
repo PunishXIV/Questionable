@@ -1,8 +1,13 @@
+using Dalamud.Interface.Utility;
+
 namespace Questionable.Windows;
 
 [RegisterSingleton]
 internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
 {
+    private const float ContentWidth = 380f;
+    private const float MinimizedWidth = 300f;
+
     private static readonly Version PluginVersion = typeof(QuestionablePlugin).Assembly.GetName().Version!;
     private readonly ActiveQuestComponent _activeQuestComponent;
     private readonly ARealmRebornComponent _aRealmRebornComponent;
@@ -122,6 +127,12 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
 
     public void SaveWindowConfig() => _pluginInterface.SavePluginConfig(_configuration);
 
+    public override void PreDraw()
+    {
+        base.PreDraw();
+        ImGui.SetNextWindowContentSize(new Vector2((IsMinimized ? MinimizedWidth : ContentWidth) * ImGuiHelpers.GlobalScale, 0f));
+    }
+
     public override void PreOpenCheck()
     {
         bool isRunning = _questController.IsRunning;
@@ -151,8 +162,8 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
         {
             if (_configuration.Reports.Share == null)
             {
-                _reportWarningComponent.Draw();
-                ImGui.Separator();
+                using (QstWidgets.Card(highlighted: true))
+                    _reportWarningComponent.Draw();
             }
 
             List<string> notices = [];
@@ -163,10 +174,10 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
                 notices.Add(_L("Boss Mod Reborn does not have every solo duty supported, do not report anything not working."));
             if (notices.Count != 0)
             {
+                using Genesis.Widgets.CardScope card = QstWidgets.Card();
                 ImGui.TextColored(QstTheme.Danger, _L("Notice"));
                 foreach (string notice in notices)
                     ImGui.TextWrapped(notice);
-                ImGui.Separator();
             }
 
             _activeQuestComponent.DrawTitleBarPill(WindowName);
@@ -183,14 +194,20 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
             using (ImRaii.TabItemDisposable now = ImRaii.TabItem(_L("Now") + "###Now"))
             {
                 if (now)
+                {
+                    Genesis.Widgets.TabUnderline();
                     DrawNow();
+                }
             }
 
             using ImRaii.TabItemDisposable upNext = ImRaii.TabItem(_L("Priority Quests") + "###UpNext",
                 _selectQueue ? ImGuiTabItemFlags.SetSelected : ImGuiTabItemFlags.None);
             _selectQueue = false;
             if (upNext)
+            {
+                Genesis.Widgets.TabUnderline();
                 _queueComponent.Draw();
+            }
         }
         catch (Exception e)
         {
@@ -202,21 +219,19 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
     {
         _activeQuestComponent.Draw(false);
         _quickAccessComponent.Draw();
+        ImGui.Spacing();
 
-        if (_aRealmRebornComponent.ShouldDraw
-            && QstWidgets.SectionHeader(_L("A Realm Reborn"), "ARealmReborn"))
-            _aRealmRebornComponent.Draw();
+        if (_aRealmRebornComponent.ShouldDraw)
+            QstWidgets.FoldCard(_L("A Realm Reborn"), "ARealmReborn", _aRealmRebornComponent.Draw);
 
-        if (_eventInfoComponent.ShouldDraw
-            && QstWidgets.SectionHeader(_L("Events"), "Events"))
-            _eventInfoComponent.Draw();
+        if (_eventInfoComponent.ShouldDraw)
+            QstWidgets.FoldCard(_L("Events"), "Events", _eventInfoComponent.Draw);
 
-        if ((_configuration.Advanced.Debug || _configuration.General.ShowRemainingTasks) &&
-            QstWidgets.SectionHeader(_L("Remaining tasks"), "RemainingTasks", count: _remainingTasksComponent.Tasks.Count))
-            _remainingTasksComponent.Draw();
+        if (_configuration.Advanced.Debug || _configuration.General.ShowRemainingTasks)
+            QstWidgets.FoldCard(_L("Remaining tasks"), "RemainingTasks", _remainingTasksComponent.Draw,
+                _remainingTasksComponent.Tasks.Count);
 
-        if (QstWidgets.SectionHeader(_L("Target tools"), "PathTools", defaultOpen: false))
-            _creationUtilsComponent.Draw();
+        QstWidgets.FoldCard(_L("Target tools"), "PathTools", _creationUtilsComponent.Draw, defaultOpen: false);
     }
 
     private void OnQueueRequested(object? sender, EventArgs e)

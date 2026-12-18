@@ -222,36 +222,33 @@ internal sealed class CreationUtilsComponent
             nameId = $"; n={character.NameId}";
 
         ImGui.Spacing();
-        using (QstWidgets.Card())
+        ImGui.Text(_LF("Target: {0}", target.Name));
+        ImGui.SameLine();
+        if (QstWidgets.Chip(QuestStepCapture.GuessInteractionType(target).ToString(), QstTheme.Info))
+            QstWidgets.Tooltip(_L("Interaction type detected from the target's nameplate icon."));
+
+        ImGui.Text(_LF("  ({0}; {1}{2})",
+                            target.ObjectKind, GameFunctions.GetBaseId(target), nameId));
+
+        if (objectTable[0] != null)
         {
-            ImGui.Text(_LF("Target: {0}", target.Name));
+            ImGui.Text(_LF("Distance: {0:F2} ({1}y)",
+                (target.Position - objectTable[0]!.Position).Length(),
+                Math.Floor(target.Position.DistanceToXZ(objectTable[0]!.Position)) - 1));
             ImGui.SameLine();
-            if (QstWidgets.Chip(QuestStepCapture.GuessInteractionType(target).ToString(), QstTheme.Info))
-                QstWidgets.Tooltip(_L("Interaction type detected from the target's nameplate icon."));
 
-            ImGui.Text(_LF("  ({0}; {1}{2})",
-                                target.ObjectKind, GameFunctions.GetBaseId(target), nameId));
+            float verticalDistance = target.Position.Y - objectTable[0]!.Position.Y;
+            string verticalDistanceText = _LF("Y: {0:F2}", verticalDistance);
+            if (Math.Abs(verticalDistance) >= MovementController.DefaultVerticalDistance)
+                ImGui.TextColored(QstTheme.Accent, verticalDistanceText);
+            else
+                ImGui.Text(verticalDistanceText);
 
-            if (objectTable[0] != null)
-            {
-                ImGui.Text(_LF("Distance: {0:F2} ({1}y)",
-                    (target.Position - objectTable[0]!.Position).Length(),
-                    Math.Floor(target.Position.DistanceToXZ(objectTable[0]!.Position)) - 1));
-                ImGui.SameLine();
-
-                float verticalDistance = target.Position.Y - objectTable[0]!.Position.Y;
-                string verticalDistanceText = _LF("Y: {0:F2}", verticalDistance);
-                if (Math.Abs(verticalDistance) >= MovementController.DefaultVerticalDistance)
-                    ImGui.TextColored(QstTheme.Accent, verticalDistanceText);
-                else
-                    ImGui.Text(verticalDistanceText);
-
-                ImGui.SameLine();
-            }
-
-            GameObject* gameObject = (GameObject*)target.Address;
-            ImGui.Text($"QM: {gameObject->NamePlateIconId}");
+            ImGui.SameLine();
         }
+
+        GameObject* gameObject = (GameObject*)target.Address;
+        ImGui.Text($"QM: {gameObject->NamePlateIconId}");
     }
 
     private unsafe void DrawSavedDetails()
@@ -259,23 +256,20 @@ internal sealed class CreationUtilsComponent
         if (debugOverlay.SavedPos == null || objectTable[0] == null)
             return;
         ImGui.Spacing();
-        using (QstWidgets.Card())
-        {
-            var pos = objectTable[0]!.Position;
-            ImGui.Text($"<{pos.X:F3},{pos.Y:F3},{pos.Z:F3}>");
-            ImGui.Text($"<{debugOverlay.SavedPos.Value.X:F3},{debugOverlay.SavedPos.Value.Y:F3},{debugOverlay.SavedPos.Value.Z:F3}>");
-            ImGui.Text(_LF("Distance: {0:F2} ({1}y)",
-                (debugOverlay.SavedPos.Value - pos).Length(),
-                Math.Floor(debugOverlay.SavedPos.Value.DistanceToXZ(pos)) - 1));
-            ImGui.SameLine();
+        var pos = objectTable[0]!.Position;
+        ImGui.Text($"<{pos.X:F3},{pos.Y:F3},{pos.Z:F3}>");
+        ImGui.Text($"<{debugOverlay.SavedPos.Value.X:F3},{debugOverlay.SavedPos.Value.Y:F3},{debugOverlay.SavedPos.Value.Z:F3}>");
+        ImGui.Text(_LF("Distance: {0:F2} ({1}y)",
+            (debugOverlay.SavedPos.Value - pos).Length(),
+            Math.Floor(debugOverlay.SavedPos.Value.DistanceToXZ(pos)) - 1));
+        ImGui.SameLine();
 
-            float verticalDistance = debugOverlay.SavedPos.Value.Y - pos.Y;
-            string verticalDistanceText = _LF("Y: {0:F2}", verticalDistance);
-            if (Math.Abs(verticalDistance) >= MovementController.DefaultVerticalDistance)
-                ImGui.TextColored(QstTheme.Accent, verticalDistanceText);
-            else
-                ImGui.Text(verticalDistanceText);
-        }
+        float verticalDistance = debugOverlay.SavedPos.Value.Y - pos.Y;
+        string verticalDistanceText = _LF("Y: {0:F2}", verticalDistance);
+        if (Math.Abs(verticalDistance) >= MovementController.DefaultVerticalDistance)
+            ImGui.TextColored(QstTheme.Accent, verticalDistanceText);
+        else
+            ImGui.Text(verticalDistanceText);
     }
 
     private unsafe void DrawInteractionButtons(IGameObject? target)
