@@ -566,6 +566,7 @@ insert_final_newline = true
 trim_trailing_whitespace = true
 charset = utf-8
 
-# The PunishLib submodule is not our code: formatting and analyzers leave it alone.
-[PunishLib/**]
+# The submodules have their own repos: formatting and analyzers leave them alone.
+[{PunishLib,Genesis}/**]
 generated_code = true
+dotnet_diagnostic.CS8669.severity = none

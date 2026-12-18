@@ -38,6 +38,10 @@
     </ItemGroup>
 
     <ItemGroup>
+        <Compile Include="..\Genesis\*.cs" LinkBase="Genesis" />
+    </ItemGroup>
+
+    <ItemGroup>
         <None Remove="Controller\CombatModules\BossModPreset_Overworld.json" />
         <None Remove="Controller\CombatModules\BossModPreset_QuestBattle.json" />
         <None Remove="Controller\CombatModules\BossModPreset_Passive.json" />
