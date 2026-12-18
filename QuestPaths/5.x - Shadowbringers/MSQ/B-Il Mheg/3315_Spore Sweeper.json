@@ -18,10 +18,56 @@
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },
         {
+          "Position": [-48.83761, 104.5973, -856.61725],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-53.266403, 110.45701, -847.4861]
+          },
+          "Comment": "vnav workaround: straight walk; from the 1.x path",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null, null, null, null, null, 64]
+            }
+          }
+        },
+        {
+          "Position": [-53.266403, 110.45701, -847.4861],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-39.84137, 116.227905, -839.292],
+            "StopDistance": 2.5,
+            "DelaySeconds": 3
+          },
+          "Comment": "vnav workaround: straight walk; MappingTheRealm teleports away from this ledge",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null, null, null, null, null, 64]
+            }
+          }
+        },
+        {
           "DataId": 2009831,
           "Position": [-39.84137, 116.227905, -839.292],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
+        },
+        {
+          "Position": [-39.84137, 116.227905, -839.292],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-35.223904, 107.18862, -860.6854]
+          },
+          "Comment": "vnav workaround: straight walk; from the 1.x path",
+          "SkipConditions": {
+            "StepIf": {
+              "CompletionQuestVariablesFlags": [null, null, null, null, null, 32],
+              "NotNearPosition": {
+                "Position": [-39.84137, 116.227905, -839.292],
+                "TerritoryId": 816,
+                "MaximumDistance": 4
+              }
+            }
+          }
         },
         {
           "DataId": 2009832,

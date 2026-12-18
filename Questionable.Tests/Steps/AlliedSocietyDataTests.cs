@@ -23,6 +23,10 @@ public sealed class AlliedSocietyDataTests
             .With(nameof(QuestInfo.IsRepeatable), repeatable)));
 
     [Fact]
+    public void StarlightSleigh_HasGiver() =>
+        Assert.Equal(1058442u, Assert.Single(new AlliedSocietyData().Mounts[447].IssuerDataIds));
+
+    [Fact]
     public void MountActions_HaveListedGiver()
     {
         HashSet<uint> givers = [.. new AlliedSocietyData().Mounts.Values.SelectMany(x => x.IssuerDataIds)];

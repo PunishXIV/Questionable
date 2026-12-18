@@ -93,7 +93,8 @@
           "Position": [60.480736, 82.909546, -37.52441],
           "InteractionType": "Jump",
           "JumpDestination": {
-            "Position": [63.647987, 84.80449, -36.65881]
+            "Position": [63.647987, 84.80449, -36.65881],
+            "DelaySeconds": 1.5
           },
           "Comment": "vnav workaround: straight walk; From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
         },
@@ -101,7 +102,8 @@
           "Position": [63.647987, 84.80449, -36.65881],
           "InteractionType": "Jump",
           "JumpDestination": {
-            "Position": [65.76068, 86.70241, -39.688606]
+            "Position": [65.76068, 86.70241, -39.688606],
+            "DelaySeconds": 1.5
           },
           "Comment": "vnav workaround: straight walk; From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
         },
@@ -109,7 +111,8 @@
           "Position": [65.76068, 86.70241, -39.688606],
           "InteractionType": "Jump",
           "JumpDestination": {
-            "Position": [64.27692, 86.7024, -40.825073]
+            "Position": [64.27692, 86.7024, -40.825073],
+            "DelaySeconds": 1.5
           },
           "Comment": "vnav workaround: straight walk; From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
         },
@@ -118,7 +121,8 @@
           "InteractionType": "Jump",
           "JumpDestination": {
             "Position": [61.212788, 86.7, -40.65704],
-            "StopDistance": 0.5
+            "StopDistance": 0.5,
+            "DelaySeconds": 1.5
           },
           "Comment": "vnav workaround: straight walk; From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
         },

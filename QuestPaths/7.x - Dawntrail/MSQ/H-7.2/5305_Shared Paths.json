@@ -66,6 +66,24 @@
       "TerritoryId": 1207,
       "Steps": [
         {
+          "Position": [-359, 14, 208.5],
+          "TerritoryId": 1186,
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-361.1, 14, 213.7]
+          },
+          "Comment": "vnav workaround: straight walk; the navmesh has a 2 y gap here",
+          "SkipConditions": {
+            "StepIf": {
+              "NearPosition": {
+                "Position": [-401.3925, 13.999998, 273.74304],
+                "TerritoryId": 1186,
+                "MaximumDistance": 74
+              }
+            }
+          }
+        },
+        {
           "Position": [-404.58365, 14.029998, 272.07394],
           "TerritoryId": 1186,
           "InteractionType": "Jump",

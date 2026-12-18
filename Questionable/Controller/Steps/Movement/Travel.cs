@@ -74,6 +74,11 @@ internal static class Travel
             UseMount = false, UseSprint = false, UseAetherytes = false, UseAethernet = false, UseWarps = false,
             UseChocoboPorter = false,
         };
+        // A teleport leaves the area where a quest's borrowed outfit lasts (4403).
+        internal static readonly MappingTheRealmIpc.MovementOptions GuiseOptions = new()
+        {
+            UseAetherytes = false, UseAethernet = false, UseWarps = false, UseChocoboPorter = false,
+        };
         private const uint VesperBayTicket = 30362;
         internal static readonly Vector3 VesperBay = new(-408.92343f, 23.167036f, -351.16223f);
 
@@ -255,6 +260,8 @@ internal static class Travel
                 options = MappingTheRealmIpc.WithoutFlight(QuestMountOptions, !gameFunctions.CanFly(GameFunctions.GetMountId()));
             else if (WalksCarrying(here, gameFunctions.IsMountOrSprintBlocked()))
                 options = CarryOptions;
+            else if (KeepsGuise(here, gameFunctions.HasStatus(EStatus.Guise), Task.Walk, _noRoute != null))
+                options = Task.OnFoot ? GuiseOptions with { MinMountDistance = OnFootOptions.MinMountDistance } : GuiseOptions;
             // Follow steps fail when you outrun the NPC.
             else if (WalksHere(Task.Walk, Task.OnFoot, here))
                 options = Task.Walk ? WalkOptions : OnFootOptions;
@@ -329,6 +336,9 @@ internal static class Travel
         private static unsafe bool HasTicket() =>
             InventoryManager.Instance()->GetInventoryItemCount(VesperBayTicket) > 0;
 
+        internal static bool KeepsGuise(bool inStepZone, bool guised, bool walk, bool noRoute) =>
+            inStepZone && guised && !walk && !noRoute;
+
         internal static bool WalksCarrying(bool inStepZone, bool mountBlocked) => inStepZone && mountBlocked;
 
         internal static bool KeepsRoute(bool routeOpen, bool pathing) => routeOpen && pathing;
@@ -344,9 +354,12 @@ internal static class Travel
 
         internal static bool IsUnindexed(string message) => message.Contains("no indexed location", StringComparison.Ordinal);
 
-        private Vector3? Goal => Task.DataId is { } id && gameFunctions.FindObjectByDataId(id) is { } found
-            ? found.Position
-            : Task.Position;
+        private Vector3? Goal => GoalOf(_escort,
+            Task.DataId is { } id ? gameFunctions.FindObjectByDataId(id)?.Position : null, Task.Position);
+
+        // A follower is always beside the player, so reaching them says nothing about the step's spot (4934).
+        internal static Vector3? GoalOf(bool escort, Vector3? target, Vector3? spot) =>
+            escort ? spot ?? target : target ?? spot;
 
         private float Reach => Math.Max(Task.Range, NearTarget);
 

@@ -1,3 +1,4 @@
-- Bug fix: Questionable no longer stops at a hand-in when you already carry the items it asks for, so the Zodiac weapon quests (such as "A Ponze of Flesh") keep going once you hold the high-quality items. -Kage
-- Bug fix: The path editor's "Add from this quest's dialogue" list now also offers Yes/No questions the game asks as system text, such as "Head to the Starlight Stalls?". -Kage
-- Questionable can now ring the bell for the Starlight Celebration quest "Sleigh Bells Ring". -Censored
+- Bug fix: Calling your chocobo no longer takes you off a mount the quest gave you, and Questionable fetches the Starlight sleigh again if you lose it, so "Sleigh Bells Ring" can ring its bells. -Kage
+- Bug fix: Questionable no longer hops off a ledge it has just walked onto, and when it misses a jump it climbs up and tries again instead of stopping (such as in "A Taste of Honey" and "The Lawless Ones"). -Kage
+- Bug fix: Questionable no longer teleports away while you wear an outfit a quest lent you, which took the outfit off and left quests such as "Styled a Hero" stuck. -Kage
+- Bug fix: While a quest companion follows you, Questionable goes to the spot the quest wants instead of stopping wherever the companion stands (such as in "The Queen's Tour"). -Kage

@@ -1,4 +1,5 @@
 using Questionable.Controller.Steps.Shared;
+using Questionable.Model.Questing;
 using Xunit;
 
 namespace Questionable.Tests.Steps;
@@ -26,6 +27,14 @@ public sealed class SummonChocoboTests
 
     [Fact]
     public void TownOrDuty_NeverCalls() => Assert.False(ShouldSummon(openWorld: false));
+
+    [Theory]
+    [InlineData(null, false, false)]
+    [InlineData(null, true, true)]
+    [InlineData(EAction.Esuna, false, false)]
+    [InlineData(EAction.StarlightBell, false, true)]
+    public void QuestMount_IsKept(EAction? action, bool onQuestMount, bool expected) =>
+        Assert.Equal(expected, SummonChocobo.NeedsQuestMount(action, onQuestMount));
 
     [Fact]
     public void NoGreens_NeverCalls() => Assert.False(ShouldSummon(greens: 0));

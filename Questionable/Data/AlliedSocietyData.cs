@@ -26,6 +26,7 @@ internal sealed class AlliedSocietyData
             { 309, new([1044408, 1044403], EAetheryteLocation.MareLamentorumBestwaysBurrow) }, // Loporrits
             { 369, new([1051798], EAetheryteLocation.KozamaukaDockPoga) }, // Pelupelu
             { 391, new([1052562], EAetheryteLocation.YakTelMamook) }, // Mamool Ja
+            { 447, new([1058442], EAetheryteLocation.CentralShroudBentbranchMeadows) }, // Starlight sleigh (5465)
         }.AsReadOnly();
     // Sylph 1257 has always been left out; Ixal 1569 Deliverance isn't a normal daily.
     private static readonly ushort[] NotBatched = [1257, 1569];

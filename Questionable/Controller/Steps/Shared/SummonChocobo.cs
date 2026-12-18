@@ -27,6 +27,10 @@ internal static class SummonChocobo
     internal static bool ShouldRestock(bool enabled, bool unlocked, bool townOrOpenWorld, int greens, bool canBuy) =>
         enabled && unlocked && townOrOpenWorld && greens == 0 && canBuy;
 
+    // Getting off loses the quest's own mount (5465).
+    internal static bool NeedsQuestMount(EAction? action, bool onQuestMount) =>
+        onQuestMount || action is { } needed && needed.RequiresMount();
+
     internal sealed class Factory(
         Configuration configuration,
         QuestFunctions questFunctions,
@@ -40,7 +44,8 @@ internal static class SummonChocobo
     {
         public unsafe IEnumerable<ITask> CreateAllTasks(Quest quest, QuestSequence sequence, QuestStep step)
         {
-            if (!configuration.General.SummonChocobo)
+            if (!configuration.General.SummonChocobo ||
+                NeedsQuestMount(step.Action, gameFunctions.IsQuestMount(GameFunctions.GetMountId())))
                 return [];
 
             InventoryManager* inventoryManager = InventoryManager.Instance();

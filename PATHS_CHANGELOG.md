@@ -1,1 +1,5 @@
-- New paths for the Starlight Celebration quests "Dashing through the Starlight" and "Sleigh Bells Ring" ("Sleigh Bells Ring" needs the next Questionable update). -Censored
+- Bug fix: "The Lawless Ones" comes down from the mushroom before going to Wolekdorf, and skips the climb when you already have the aether current. -Kage
+- Bug fix: "Spore Sweeper", "Into the Dark" and "The Merchant of Komra" climb or drop down to spots Questionable got stuck below or above. -Kage
+- Bug fix: "A Taste of Honey" walks up to the dance spot instead of jumping past it. -Kage
+- Bug fix: "Styled a Hero" steps down from the raised platforms with your outfit on, and fetches the outfit again when it's gone (needs the next Questionable update). -Kage
+- Bug fix: "The Queen's Tour" waits for Sphene to catch up at each stop, and it and "Shared Paths" no longer get stuck on the way to the far side of Solution Nine. -Kage

@@ -18,4 +18,6 @@ public enum EExtraSkipCondition
     CostaDelSol,
     NewGamePlus,
     NotNewGamePlus,
+
+    Guise,
 }

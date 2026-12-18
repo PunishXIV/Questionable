@@ -64,6 +64,11 @@
           "AethernetShard": "[Solution Nine] Nexus Arcade"
         },
         {
+          "Position": [-320.34818, 9.519508, -6.9244547],
+          "InteractionType": "WalkTo",
+          "Comment": "Sphene only talks at this spot, once she has caught up"
+        },
+        {
           "DataId": 1048065,
           "Position": [-320.34818, 9.519508, -6.9244547],
           "InteractionType": "Interact",
@@ -76,9 +81,15 @@
       "TerritoryId": 1186,
       "Steps": [
         {
+          "Position": [-369.83575, 14.000001, 133.25919],
+          "InteractionType": "WalkTo",
+          "Comment": "Sphene only talks at this spot, once she has caught up"
+        },
+        {
           "DataId": 1048065,
           "Position": [-369.83575, 14.000001, 133.25919],
-          "InteractionType": "Interact"
+          "InteractionType": "Interact",
+          "DelaySecondsAtStart": 3
         }
       ]
     },
@@ -91,9 +102,32 @@
           "AethernetShard": "[Solution Nine] Residential Sector"
         },
         {
+          "Position": [-359, 14, 208.5],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-361.1, 14, 213.7]
+          },
+          "Comment": "vnav workaround: straight walk; the navmesh has a 2 y gap here",
+          "SkipConditions": {
+            "StepIf": {
+              "NearPosition": {
+                "Position": [-401.3925, 13.999998, 273.74304],
+                "TerritoryId": 1186,
+                "MaximumDistance": 74
+              }
+            }
+          }
+        },
+        {
+          "Position": [-401.3925, 13.999998, 273.74304],
+          "InteractionType": "WalkTo",
+          "Comment": "Sphene only talks at this spot, once she has caught up"
+        },
+        {
           "DataId": 1048065,
           "Position": [-401.3925, 13.999998, 273.74304],
-          "InteractionType": "Interact"
+          "InteractionType": "Interact",
+          "DelaySecondsAtStart": 3
         }
       ]
     },
@@ -101,6 +135,23 @@
       "Sequence": 255,
       "TerritoryId": 1186,
       "Steps": [
+        {
+          "Position": [-359, 14, 208.5],
+          "InteractionType": "Jump",
+          "JumpDestination": {
+            "Position": [-361.1, 14, 213.7]
+          },
+          "Comment": "vnav workaround: straight walk; the navmesh has a 2 y gap here",
+          "SkipConditions": {
+            "StepIf": {
+              "NearPosition": {
+                "Position": [-401.3925, 13.999998, 273.74304],
+                "TerritoryId": 1186,
+                "MaximumDistance": 74
+              }
+            }
+          }
+        },
         {
           "DataId": 1048067,
           "Position": [-403.9826, 13.999998, 275.8678],

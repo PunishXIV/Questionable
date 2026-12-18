@@ -226,7 +226,8 @@ public sealed class TravelTests
     [Fact]
     public void QuestMountAndCarry_NeverTeleport()
     {
-        foreach (var options in new[] { Travel.Executor.QuestMountOptions, Travel.Executor.CarryOptions })
+        foreach (var options in new[]
+                 { Travel.Executor.QuestMountOptions, Travel.Executor.CarryOptions, Travel.Executor.GuiseOptions })
         {
             Assert.False(options.UseAetherytes);
             Assert.False(options.UseAethernet);
@@ -237,6 +238,26 @@ public sealed class TravelTests
         Assert.True(Travel.Executor.QuestMountOptions.UseMount);
         Assert.False(Travel.Executor.CarryOptions.UseMount);
     }
+
+    [Fact]
+    public void Escort_GoalIsTheSpot()
+    {
+        Vector3 follower = new(-369, 14, 133), spot = new(-401, 14, 273);
+
+        Assert.Equal(spot, Travel.Executor.GoalOf(true, follower, spot));
+        Assert.Equal(follower, Travel.Executor.GoalOf(false, follower, spot));
+        Assert.Equal(spot, Travel.Executor.GoalOf(false, null, spot));
+        Assert.Equal(follower, Travel.Executor.GoalOf(true, follower, null));
+    }
+
+    [Theory]
+    [InlineData(true, true, false, false, true)]
+    [InlineData(false, true, false, false, false)]
+    [InlineData(true, false, false, false, false)]
+    [InlineData(true, true, true, false, false)]
+    [InlineData(true, true, false, true, false)]
+    public void Guise_KeptUntilNoRoute(bool inStepZone, bool guised, bool walk, bool noRoute, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.KeepsGuise(inStepZone, guised, walk, noRoute));
 
     [Theory]
     [InlineData(true, true, true)]

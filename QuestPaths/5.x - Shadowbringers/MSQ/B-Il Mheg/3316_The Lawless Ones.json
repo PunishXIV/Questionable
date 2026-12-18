@@ -19,7 +19,12 @@
             "DelaySeconds": 0.25
           },
           "Mount": false,
-          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump"
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump",
+          "SkipConditions": {
+            "StepIf": {
+              "AetherCurrentUnlocked": 2818273
+            }
+          }
         },
         {
           "Position": [27.701914, 108.983986, -844.172],
@@ -28,7 +33,12 @@
             "Position": [25.056326, 110.28013, -846.34796],
             "DelaySeconds": 0.1
           },
-          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump"
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump",
+          "SkipConditions": {
+            "StepIf": {
+              "AetherCurrentUnlocked": 2818273
+            }
+          }
         },
         {
           "Position": [25.056326, 110.28013, -846.34796],
@@ -37,7 +47,12 @@
             "Position": [21.853422, 111.3742, -847.6101],
             "DelaySeconds": 0.1
           },
-          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump"
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump",
+          "SkipConditions": {
+            "StepIf": {
+              "AetherCurrentUnlocked": 2818273
+            }
+          }
         },
         {
           "Position": [21.853422, 111.3742, -847.6101],
@@ -46,16 +61,27 @@
             "Position": [18.00289, 111.8963, -847.90894],
             "DelaySeconds": 0.1
           },
-          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump"
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump",
+          "SkipConditions": {
+            "StepIf": {
+              "AetherCurrentUnlocked": 2818273
+            }
+          }
         },
         {
           "Position": [18.00289, 111.8963, -847.90894],
           "InteractionType": "Jump",
           "JumpDestination": {
             "Position": [12.832764, 110.73462, -851.25507],
-            "StopDistance": 2.5
+            "StopDistance": 2.5,
+            "DelaySeconds": 1.5
           },
-          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
+          "SkipConditions": {
+            "StepIf": {
+              "AetherCurrentUnlocked": 2818273
+            }
+          }
         },
         {
           "DataId": 2010059,
@@ -64,16 +90,25 @@
           "AetherCurrentId": 2818273
         },
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Il Mheg - Wolekdorf"
-        },
-        {
           "Position": [12.832764, 110.73462, -851.25507],
           "InteractionType": "Jump",
           "JumpDestination": {
             "Position": [17.588793, 102.26027, -859.4154]
           },
-          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
+          "SkipConditions": {
+            "StepIf": {
+              "NotNearPosition": {
+                "Position": [12.832764, 110.73462, -851.25507],
+                "TerritoryId": 816,
+                "MaximumDistance": 4
+              }
+            }
+          }
+        },
+        {
+          "InteractionType": "AttuneAetheryte",
+          "Aetheryte": "Il Mheg - Wolekdorf"
         },
         {
           "DataId": 2010638,

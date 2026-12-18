@@ -1568,6 +1568,10 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
             return;
         }
 
+        if (CurrentQuest.FindSequence() is { } sequence &&
+            Jump.ChainStart(sequence, CurrentQuest.Step) is var start && start != CurrentQuest.Step)
+            CurrentQuest.SetStep(start);
+
         _logger.LogInformation("Retrying current step [{QuestId}, {Sequence}, {Step}]",
                     CurrentQuest.Quest.Id, CurrentQuest.Sequence, CurrentQuest.Step);
         CheckNextTasks("RetryStep");

@@ -1,7 +1,8 @@
 namespace Questionable.Controller.Steps.Shared;
 
 [RegisterSingleton]
-internal sealed class ExtraConditionUtils(IClientState clientState, IObjectTable objectTable, RedoUtil redoUtil)
+internal sealed class ExtraConditionUtils(IClientState clientState, IObjectTable objectTable, RedoUtil redoUtil,
+    GameFunctions gameFunctions)
 {
     private readonly IClientState _clientState = clientState;
     private readonly IObjectTable _objectTable = objectTable;
@@ -27,6 +28,7 @@ internal sealed class ExtraConditionUtils(IClientState clientState, IObjectTable
             EExtraSkipCondition.CostaDelSol => territoryType == 137 && position.Z > 55 && position.X > 165,
             EExtraSkipCondition.NewGamePlus => redoUtil.IsActive(),
             EExtraSkipCondition.NotNewGamePlus => !redoUtil.IsActive(),
+            EExtraSkipCondition.Guise => gameFunctions.HasStatus(EStatus.Guise),
             var _ => throw new ArgumentOutOfRangeException(nameof(skipCondition), skipCondition, message: null)
         };
     }
