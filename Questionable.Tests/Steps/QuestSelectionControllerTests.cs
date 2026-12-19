@@ -282,18 +282,15 @@ public sealed class QuestSelectionControllerTests
     }
 
     [Fact]
-    public void AcceptOnly_SkipsDisabledSociety()
+    public void AcceptOnly_TakesDisabledSociety()
     {
         Quest disabled = NewQuest(1336);
         disabled.Info.AlliedSociety.Returns(EAlliedSociety.Kobolds);
         disabled.Root.Disabled = true;
-        Quest supported = NewQuest(1325);
-        supported.Info.AlliedSociety.Returns(EAlliedSociety.Kobolds);
-        _state.ReadyIgnoringLevel.UnionWith([disabled.Id, supported.Id]);
-        _state.ClassJob.UnionWith([disabled.Id, supported.Id]);
+        _state.ReadyIgnoringLevel.Add(disabled.Id);
+        _state.ClassJob.Add(disabled.Id);
 
-        Assert.Same(supported, QuestSelectionController.PickAcceptOnly([disabled, supported], _state));
-        Assert.Null(QuestSelectionController.PickAcceptOnly([disabled], _state));
+        Assert.Same(disabled, QuestSelectionController.PickAcceptOnly([disabled], _state));
     }
 
     [Fact]

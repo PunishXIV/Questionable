@@ -18,7 +18,7 @@ internal sealed class QuestSelectionController(Configuration configuration)
 
     public static Quest? PickAcceptOnly(IEnumerable<Quest> acceptOnlyQuests, IQuestSelectionState state, uint? territory = null) =>
         acceptOnlyQuests
-            .Where(x => QuestFunctions.CanQueueSociety(x) && state.IsReadyToAccept(x.Id, ignoreLevel: true) && state.HasClassJobAtQuestLevel(x.Id))
+            .Where(x => state.IsReadyToAccept(x.Id, ignoreLevel: true) && state.HasClassJobAtQuestLevel(x.Id))
             .OrderByDescending(x => x.Info is QuestInfo info ? info.AlliedSocietyRank : EAlliedSocietyRank.None)
             .ThenBy(x => x.FindSequence(0)?.FindStep(0)?.TerritoryId == territory ? 0 : 1)
             .FirstOrDefault();

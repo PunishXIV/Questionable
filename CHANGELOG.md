@@ -1,6 +1,1 @@
-- Feature: The settings have a new look, with switches, number fields you can step, drag or type in, and every control lined up on the right. -Kage
-- Feature: The quest window has a new look too: one button for Start and Stop, sections you can fold, and a width that no longer jumps around with the quest name. -Kage
-- Feature: The Allied Societies page shows each society as a row with its rank and reputation bar, and both that page and Custom Deliveries have a card on top with what you have left. -Kage
-- Feature: New setting "Use Dalamud theme" under General, off by default: all of Questionable's windows use the colors of your own Dalamud theme. -Kage
-- Change: The minimized quest window is narrower, with its buttons on three lines instead of two. -Kage
-- Bug fix: "Run content unsynced where safe" no longer tries level 90 and higher trials, such as Everkeep. You can't solo those, and it got you stuck there. -Kage
+- Bug fix: Allied society dailies Questionable can't do on its own, such as the FATE ones, are now accepted when you add them to Priority Quests as accept only. "Accept all quests" still skips them. -Kage

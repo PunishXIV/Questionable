@@ -1,8 +1,12 @@
 using System.Numerics;
+using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Text.Json;
 using Dalamud.Plugin.Services;
+using Microsoft.Extensions.Logging.Abstractions;
 using NSubstitute;
 using Questionable.Controller;
+using Questionable.Controller.Steps.Shared;
 using Questionable.Data;
 using Questionable.Domain;
 using Questionable.Functions;
@@ -154,6 +158,25 @@ public sealed class DailiesSafetyTests
         Assert.False(_functions.CanQueueSociety(quest.Id));
         Assert.Contains("disabled", DailiesController.GetBlockReason(quest, (QuestInfo)quest.Info, false, true)!, System.StringComparison.Ordinal);
         Assert.NotNull(quest.FindSequence(0));
+    }
+
+    [Fact]
+    public void DisabledFate_AcceptOnlySkipsNotice()
+    {
+        Quest quest = Load(1336, EAlliedSociety.Kobolds, repeatable: true);
+        var registry = (QuestRegistry)RuntimeHelpers.GetUninitializedObject(typeof(QuestRegistry));
+        typeof(QuestRegistry).GetField("_quests", BindingFlags.Instance | BindingFlags.NonPublic)!
+            .SetValue(registry, new Dictionary<ElementId, Quest> { [quest.Id] = quest });
+        var priority = new QuestPriorityManager(registry, NullLogger<QuestPriorityManager>.Instance, Substitute.For<IChatGui>());
+        var factory = new StepDisabled.Factory(_functions, priority);
+        QuestSequence start = quest.FindSequence(0)!;
+
+        priority.Add(quest.Id);
+        Assert.Empty(factory.CreateAllTasks(quest, start, start.Steps[0]));
+        priority.MarkAcceptOnly(quest.Id);
+        Assert.IsType<WaitAtEnd.NextStep>(Assert.Single(factory.CreateAllTasks(quest, start, start.Steps[0])));
+        Assert.Equal(EInteractionType.AcceptQuest, start.Steps[1].InteractionType);
+        Assert.Empty(factory.CreateAllTasks(quest, start, start.Steps[1]));
     }
 
     [Fact]
