@@ -157,6 +157,7 @@ public abstract class LWindow(string windowName, ImGuiWindowFlags flags = ImGuiW
     public sealed override void Draw()
     {
         _wasCollapsedLastFrame = false;
+        using ImRaii.ColorDisposable text = ImRaii.PushColor(ImGuiCol.Text, QstTheme.Text);
 
         DrawContent();
         DrawCredits();
