@@ -58,7 +58,12 @@
             "Position": [783.8015, 21.431774, 6.478429],
             "StopDistance": 0.25
           },
-          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump"
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "DataId": 1028280,

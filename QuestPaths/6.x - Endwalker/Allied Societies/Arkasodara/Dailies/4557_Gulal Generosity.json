@@ -26,7 +26,7 @@
           "DataId": 1042372,
           "Position": [439.6162, 3, -239.91368],
           "InteractionType": "WalkTo",
-          "SkipConditions": {"StepIf": {"CompletionQuestVariablesFlags": [null, null, null, null, null, 32]}}
+          "SkipConditions": {"StepIf": {"NewMappingTheRealm": true, "CompletionQuestVariablesFlags": [null, null, null, null, null, 32]}}
         },
         {
           "DataId": 1042372,
@@ -40,7 +40,7 @@
           "DataId": 1042371,
           "Position": [376.98718, 3, -226.0746],
           "InteractionType": "WalkTo",
-          "SkipConditions": {"StepIf": {"CompletionQuestVariablesFlags": [null, null, null, null, null, 64]}}
+          "SkipConditions": {"StepIf": {"NewMappingTheRealm": true, "CompletionQuestVariablesFlags": [null, null, null, null, null, 64]}}
         },
         {
           "DataId": 1042371,
@@ -54,7 +54,7 @@
           "DataId": 1042373,
           "Position": [405.96445, 13, -308.502],
           "InteractionType": "WalkTo",
-          "SkipConditions": {"StepIf": {"CompletionQuestVariablesFlags": [null, null, null, null, null, 128]}}
+          "SkipConditions": {"StepIf": {"NewMappingTheRealm": true, "CompletionQuestVariablesFlags": [null, null, null, null, null, 128]}}
         },
         {
           "DataId": 1042373,

@@ -32,6 +32,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
             }
           }

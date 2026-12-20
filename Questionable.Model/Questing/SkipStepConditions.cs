@@ -13,6 +13,7 @@ public sealed class SkipStepConditions
     public ELockedSkipCondition? Chocobo { get; set; }
     public bool? Diving { get; set; }
     public bool NotTargetable { get; set; }
+    public bool NewMappingTheRealm { get; set; }
     public List<uint> InTerritory { get; set; } = [];
     public List<uint> NotInTerritory { get; set; } = [];
     public SkipItemConditions? Item { get; set; }
@@ -44,6 +45,7 @@ public sealed class SkipStepConditions
                Chocobo != null ||
                Diving != null ||
                NotTargetable ||
+               NewMappingTheRealm ||
                InTerritory.Count > 0 ||
                NotInTerritory.Count > 0 ||
                Item != null ||
@@ -70,6 +72,7 @@ public sealed class SkipStepConditions
             Chocobo != null ? $"{nameof(Chocobo)}: {Chocobo}" : null,
             Diving != null ? $"{nameof(Diving)}: {Diving}" : null,
             NotTargetable ? $"{nameof(NotTargetable)}: {NotTargetable}" : null,
+            NewMappingTheRealm ? $"{nameof(NewMappingTheRealm)}: {NewMappingTheRealm}" : null,
             InTerritory.Count > 0 ? $"{nameof(InTerritory)}: {string.Join(" ", InTerritory)}" : null,
             NotInTerritory.Count > 0 ? $"{nameof(NotInTerritory)}: {string.Join(" ", NotInTerritory)}" : null,
             Item != null ? $"{nameof(Item)}: {Item}" : null,

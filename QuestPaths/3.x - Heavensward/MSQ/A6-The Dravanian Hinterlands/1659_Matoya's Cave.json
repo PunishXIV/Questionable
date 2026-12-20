@@ -23,6 +23,7 @@
           "TargetTerritoryId": 399,
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "InTerritory": [
                 399
               ]

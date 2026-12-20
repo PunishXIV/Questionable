@@ -47,7 +47,12 @@
             "Position": [-2.9769177, -1.3092512, -36.29651],
             "DelaySeconds": 0.1
           },
-          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump"
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "Position": [-2.9769177, -1.3092512, -36.29651],
@@ -56,7 +61,12 @@
             "Position": [-2.8188858, 0.16235979, -38.626305],
             "DelaySeconds": 0.1
           },
-          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump"
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "DataId": 2009058,
@@ -71,7 +81,12 @@
           "JumpDestination": {
             "Position": [-0.01923807, -2.0000002, -35.31207]
           },
-          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "DataId": 1024118,

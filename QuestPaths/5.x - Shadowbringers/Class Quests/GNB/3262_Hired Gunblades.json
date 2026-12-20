@@ -9,7 +9,12 @@
       "Steps": [
         {
           "Position": [-214.67926, 11.971041, 25.192627],
-          "InteractionType": "WalkTo"
+          "InteractionType": "WalkTo",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "InteractionType": "EquipItem",

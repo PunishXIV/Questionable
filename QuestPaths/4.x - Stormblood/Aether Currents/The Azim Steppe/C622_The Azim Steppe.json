@@ -28,6 +28,7 @@
           "Comment": "The current's ledge is a separate navmesh piece; drop onto it",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "AetherCurrentUnlocked": 2818210
             }
           }
@@ -47,6 +48,7 @@
           "Comment": "Drop off the current's ledge",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "AetherCurrentUnlocked": 2818215,
               "NotNearPosition": {
                 "Position": [231.98291, 93.36987, -515.8008],

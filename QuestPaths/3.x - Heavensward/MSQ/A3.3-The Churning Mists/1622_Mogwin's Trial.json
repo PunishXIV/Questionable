@@ -71,7 +71,12 @@
           "JumpDestination": {
             "Position": [367.56647, -73.91838, 661.2286]
           },
-          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump"
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "Position": [367.56647, -73.91838, 661.2286],
@@ -80,7 +85,12 @@
             "Position": [355.8556, -74.53787, 639.6123],
             "StopDistance": 2.5
           },
-          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "DataId": 1012083,

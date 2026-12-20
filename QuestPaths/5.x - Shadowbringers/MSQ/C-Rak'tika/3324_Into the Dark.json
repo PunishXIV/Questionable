@@ -75,6 +75,7 @@
           "Comment": "vnav workaround: straight walk; from the 1.x path",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "AetherCurrentUnlocked": 2818283
             }
           }
@@ -90,6 +91,7 @@
           "Comment": "vnav workaround: straight walk; from the 1.x path",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "AetherCurrentUnlocked": 2818283
             }
           }
@@ -109,6 +111,7 @@
           "Comment": "vnav workaround: straight walk; from the 1.x path",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "NotNearPosition": {
                 "Position": [-405.9548, 7.1691, 506.5442],
                 "TerritoryId": 817,

@@ -25,7 +25,12 @@
           "JumpDestination": {
             "Position": [265.9542, -22.750002, 221.74113]
           },
-          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump"
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "DataId": 341,

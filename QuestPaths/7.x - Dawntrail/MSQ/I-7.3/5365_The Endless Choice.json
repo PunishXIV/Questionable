@@ -17,7 +17,12 @@
           "JumpDestination": {
             "Position": [-403.7604, 14.029999, 272.61798]
           },
-          "Comment": "vnav workaround: straight walk; From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+          "Comment": "vnav workaround: straight walk; From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "DataId": 1054518,

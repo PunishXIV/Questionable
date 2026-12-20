@@ -24,6 +24,7 @@
           "InteractionType": "WalkTo",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "AetherCurrentUnlocked": 2818317
             }
           }

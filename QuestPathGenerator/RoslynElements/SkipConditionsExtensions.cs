@@ -51,6 +51,9 @@ internal static class SkipConditionsExtensions
                             Assignment(nameof(SkipStepConditions.NotTargetable),
                                     skipStepConditions.NotTargetable, emptyStep.NotTargetable)
                                 .AsSyntaxNodeOrToken(),
+                            Assignment(nameof(SkipStepConditions.NewMappingTheRealm),
+                                    skipStepConditions.NewMappingTheRealm, emptyStep.NewMappingTheRealm)
+                                .AsSyntaxNodeOrToken(),
                             AssignmentList(nameof(SkipStepConditions.InTerritory),
                                 skipStepConditions.InTerritory).AsSyntaxNodeOrToken(),
                             AssignmentList(nameof(SkipStepConditions.NotInTerritory),

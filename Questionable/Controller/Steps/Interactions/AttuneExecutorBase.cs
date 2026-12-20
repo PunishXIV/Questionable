@@ -44,7 +44,7 @@ internal abstract class AttuneExecutorBase<T>(GameFunctions gameFunctions, Movem
     // The game's range check ignores height; a route can end below the target (2473).
     public bool OnErrorToast(SeString message)
     {
-        if (_movedCloser || !Steps.Interactions.Interact.Executor.IsRefusal(true, _interactedAt, DateTime.Now) ||
+        if (_movedCloser || MappingTheRealmIpc.ReplacesVnavmesh || !Steps.Interactions.Interact.Executor.IsRefusal(true, _interactedAt, DateTime.Now) ||
             !toastClassifier.IsTooFarAway(message.TextValue) || Svc.Targets.Target is not { } target)
             return false;
 

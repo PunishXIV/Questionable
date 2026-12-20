@@ -20,6 +20,7 @@
           "Comment": "The way in, reverse of the walk out below; MappingTheRealm can't leave the navmesh",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "AetherCurrentUnlocked": 2818170,
               "NearPosition": {
                 "Position": [109.60547, 41.97754, 788.63196],
@@ -41,7 +42,12 @@
           "JumpDestination": {
             "Position": [75.00177, 45.410225, 755.10895]
           },
-          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "DataId": 1021712,

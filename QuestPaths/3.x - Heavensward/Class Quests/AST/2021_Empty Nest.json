@@ -91,7 +91,12 @@
       "Steps": [
         {
           "Position": [529.5874, 227.05162, 717.32074],
-          "InteractionType": "WalkTo"
+          "InteractionType": "WalkTo",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "DataId": 1015149,

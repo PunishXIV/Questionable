@@ -23,7 +23,12 @@
           "JumpDestination": {
             "Position": [-175.4516, -136.78821, -511.22217]
           },
-          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump"
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "DataId": 1038908,
@@ -43,7 +48,12 @@
             "Position": [-448.59048, -166.16438, -628.15826]
           },
           "Mount": false,
-          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 1"
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 1",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "Position": [-448.59048, -166.16438, -628.15826],
@@ -51,7 +61,12 @@
           "JumpDestination": {
             "Position": [-446.64853, -164.36438, -633.6268]
           },
-          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 2"
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 2",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "Position": [-446.64853, -164.36438, -633.6268],
@@ -59,7 +74,12 @@
           "JumpDestination": {
             "Position": [-445.29623, -162.56439, -639.4988]
           },
-          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 3"
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 3",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "Position": [-445.29623, -162.56439, -639.4988],
@@ -68,7 +88,12 @@
             "Position": [-444.56757, -160.76439, -644.749],
             "DelaySeconds": 0.7
           },
-          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 4"
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 4",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "Position": [-444.56757, -160.76439, -644.749],
@@ -76,7 +101,12 @@
           "JumpDestination": {
             "Position": [-445.23477, -158.96439, -651.54956]
           },
-          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 5"
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 5",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "Position": [-445.23477, -158.96439, -651.54956],
@@ -85,7 +115,12 @@
             "Position": [-446.45673, -157.16441, -658.25415],
             "DelaySeconds": 1
           },
-          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 6"
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 6",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "Position": [-446.45673, -157.16441, -658.25415],
@@ -93,7 +128,12 @@
           "JumpDestination": {
             "Position": [-449.8167, -155.36438, -663.3387]
           },
-          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 7"
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 7",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "Position": [-449.8167, -155.36438, -663.3387],
@@ -101,7 +141,12 @@
           "JumpDestination": {
             "Position": [-458.69357, -155.56349, -661.287]
           },
-          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Jump onto the big thing"
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Jump onto the big thing",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "DataId": 2012178,
@@ -139,7 +184,12 @@
             "Position": [-453.99258, -168, -618.5703],
             "StopDistance": 8
           },
-          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump"
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "DataId": 1038912,

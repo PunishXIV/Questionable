@@ -17,6 +17,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "Flying": "Unlocked",
               "NearPosition": {
                 "Position": [-139.45221, 8.712891, 281.69678],

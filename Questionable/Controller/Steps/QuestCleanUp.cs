@@ -56,13 +56,15 @@ internal static class QuestCleanUp
                 }
 
                 EAetheryteLocation targetAetheryte = mountConfiguration.ClosestAetheryte;
-                AetheryteShortcut.Task teleportTask = new(quest.Id, targetAetheryte, aetheryteData.TerritoryIds[targetAetheryte]);
+                ITask leaveMount = MappingTheRealmIpc.ReplacesVnavmesh
+                    ? new MountStep.UnmountTask()
+                    : new AetheryteShortcut.Task(quest.Id, targetAetheryte, aetheryteData.TerritoryIds[targetAetheryte]);
 
                 // The turn-in can't be done on a society mount.
                 if (sequence.Sequence == 255)
                 {
-                    logger.LogInformation("Mount can't be used to finish quest, teleporting to {Aetheryte}", mountConfiguration.ClosestAetheryte);
-                    return teleportTask;
+                    logger.LogInformation("Mount can't be used to finish quest; {Task}", leaveMount);
+                    return leaveMount;
                 }
 
                 if (!UsesSocietyMount(quest))
@@ -73,8 +75,8 @@ internal static class QuestCleanUp
 
                 if (MissedIssuer(quest, sequence, mountConfiguration.IssuerDataIds))
                 {
-                    logger.LogInformation("Haven't talked to mount NPC for this allied society quest; {Aetheryte}", mountConfiguration.ClosestAetheryte);
-                    return teleportTask;
+                    logger.LogInformation("Haven't talked to mount NPC for this allied society quest; {Task}", leaveMount);
+                    return leaveMount;
                 }
             }
 

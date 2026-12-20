@@ -58,7 +58,12 @@
       "Steps": [
         {
           "Position": [68.00253, 44.49965, 135.21147],
-          "InteractionType": "WalkTo"
+          "InteractionType": "WalkTo",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "InteractionType": "Craft",

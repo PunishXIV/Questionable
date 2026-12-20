@@ -12748,6 +12748,33 @@
     <Value lang="ko">지역 간 이동</Value>
   </Entry>
   <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Interactions/Interact.cs -->
+    <Key>Too far away to interact with {0}</Key>
+    <Value lang="en">Too far away to interact with {0}</Value>
+    <Value lang="ja-jp">{0}に話しかけるには遠すぎます</Value>
+    <Value lang="zh-cn">距离过远，无法与 {0} 交互</Value>
+    <Value lang="zh-tw">距離過遠，無法與 {0} 互動</Value>
+    <Value lang="ko">{0}와(과) 상호작용하기에는 너무 멉니다</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Interactions/Interact.cs -->
+    <Key>Couldn't land next to {0}</Key>
+    <Value lang="en">Couldn't land next to {0}</Value>
+    <Value lang="ja-jp">{0}のそばに着地できませんでした</Value>
+    <Value lang="zh-cn">无法在 {0} 旁边降落</Value>
+    <Value lang="zh-tw">無法在 {0} 旁邊降落</Value>
+    <Value lang="ko">{0} 옆에 착지하지 못했습니다</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Movement/Travel.cs -->
+    <Key>MappingTheRealm couldn't walk behind the NPC: {0}</Key>
+    <Value lang="en">MappingTheRealm couldn't walk behind the NPC: {0}</Value>
+    <Value lang="ja-jp">MappingTheRealmがNPCの後ろを歩けませんでした: {0}</Value>
+    <Value lang="zh-cn">MappingTheRealm 无法跟在 NPC 身后行走：{0}</Value>
+    <Value lang="zh-tw">MappingTheRealm 無法跟在 NPC 身後行走：{0}</Value>
+    <Value lang="ko">MappingTheRealm이 NPC를 뒤따라 걷지 못했습니다: {0}</Value>
+  </Entry>
+  <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Movement/Travel.cs -->
     <Key>vnavmesh couldn't find a path on foot</Key>
     <Value lang="en">vnavmesh couldn't find a path on foot</Value>

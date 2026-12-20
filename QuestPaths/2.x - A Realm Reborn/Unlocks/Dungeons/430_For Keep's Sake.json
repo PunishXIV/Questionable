@@ -36,6 +36,7 @@
           "InteractionType": "WalkTo",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "NotInTerritory": [
                 153
               ],

@@ -49,6 +49,7 @@
           ],
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "InTerritory": [
                 439
               ]

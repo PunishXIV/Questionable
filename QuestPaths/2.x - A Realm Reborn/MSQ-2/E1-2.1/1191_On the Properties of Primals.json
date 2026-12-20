@@ -32,6 +32,7 @@
           "TargetTerritoryId": 212,
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "ExtraCondition": "WakingSandsSolar"
             }
           }

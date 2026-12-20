@@ -11,7 +11,12 @@
         {
           "Position": [215.65454, 222.1, 345.1806],
           "InteractionType": "WalkTo",
-          "$": "Alberic"
+          "$": "Alberic",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "InteractionType": "EquipItem",
@@ -40,6 +45,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "Flying": "Unlocked"
             }
           }
@@ -53,6 +59,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "Flying": "Unlocked"
             }
           }
@@ -78,7 +85,12 @@
           "JumpDestination": {
             "Position": [264.47205, 237.91518, -336.72607]
           },
-          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump"
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "Position": [266.22034, 237.89253, -341.475],
@@ -86,7 +98,12 @@
           "JumpDestination": {
             "Position": [263.72516, 239.88335, -346.17166]
           },
-          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump"
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "DataId": 1007856,

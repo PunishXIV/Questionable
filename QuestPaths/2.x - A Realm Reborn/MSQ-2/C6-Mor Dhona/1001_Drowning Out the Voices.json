@@ -60,7 +60,12 @@
           "JumpDestination": {
             "Position": [-169.94295, 13.794385, -610.4647]
           },
-          "Comment": "vnav workaround: straight walk; From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Camp Revenant's Toll (top)"
+          "Comment": "vnav workaround: straight walk; From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Camp Revenant's Toll (top)",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "Position": [-169.94295, 13.794385, -610.4647],
@@ -70,13 +75,23 @@
             "DelaySeconds": 1.5
           },
           "Mount": false,
-          "Comment": "vnav workaround: straight walk; From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Camp Revenant's Toll (after jump)"
+          "Comment": "vnav workaround: straight walk; From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Camp Revenant's Toll (after jump)",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "Position": [-175.24794, 10.096513, -605.4419],
           "Mount": false,
           "InteractionType": "WalkTo",
-          "$": "Camp Revenant's Toll (after jump)"
+          "$": "Camp Revenant's Toll (after jump)",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "DataId": 2002231,

@@ -13,6 +13,7 @@
           "InteractionType": "WalkTo",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "NearPosition": {
                 "Position": [-233.90558, 148.49608, -7.8584595],
                 "MaximumDistance": 20,

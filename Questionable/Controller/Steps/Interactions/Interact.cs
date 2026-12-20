@@ -229,6 +229,9 @@ internal static class Interact
             if (_bagsFull)
                 throw new NeedsPlayerException(_LE("Your inventory is full, so the game cancelled the quest event. Make room, then start Questionable again."));
 
+            if (_tooFar && MappingTheRealmIpc.ReplacesVnavmesh)
+                throw new TaskException(_LE("Too far away to interact with {0}", Task.DataId));
+
             // MappingTheRealm can stop at the edge of the game's range.
             if (_tooFar)
                 return Task.MovedCloser
@@ -272,6 +275,9 @@ internal static class Interact
             {
                 if (_landingTries++ >= 20)
                 {
+                    if (MappingTheRealmIpc.ReplacesVnavmesh)
+                        throw new TaskException(_LE("Couldn't land next to {0}", Task.DataId));
+
                     logger.LogWarning("Still flying near {DataId} after trying to land, travelling to it again", Task.DataId);
                     return ETaskResult.RetryStep;
                 }
@@ -542,7 +548,7 @@ internal static class Interact
 
             if (toastClassifier.IsTooFarAway(message.TextValue))
             {
-                logger.LogInformation("Too far away to interact with {DataId}, travelling to it again", Task.DataId);
+                logger.LogInformation("Too far away to interact with {DataId}", Task.DataId);
                 _tooFar = true;
             }
             // A refused interaction still reports success, so it passed for done (2902).

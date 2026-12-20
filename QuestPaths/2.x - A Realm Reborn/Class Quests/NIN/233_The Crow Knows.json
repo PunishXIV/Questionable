@@ -52,6 +52,7 @@
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "ExtraCondition": "DockStorehouse"
             }
           },

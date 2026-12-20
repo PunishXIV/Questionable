@@ -32,7 +32,12 @@
               "Prompt": "TEXT_JOBBRD501_01713_Q1_000_000",
               "Yes": true
             }
-          ]
+          ],
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "DataId": 1014203,

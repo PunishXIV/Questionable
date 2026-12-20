@@ -31,7 +31,12 @@
             "DelaySeconds": 0.25
           },
           "Mount": false,
-          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 1"
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 1",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "Position": [-357.36722, -160.81464, -258.94827],
@@ -41,7 +46,12 @@
             "StopDistance": 0.5,
             "DelaySeconds": 0.25
           },
-          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 2"
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 2",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "Position": [-357.09705, -159.31464, -262.08554],
@@ -51,7 +61,12 @@
             "StopDistance": 0.5,
             "DelaySeconds": 0.25
           },
-          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 3"
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 3",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "Position": [-357.5647, -157.81464, -265.16046],
@@ -61,7 +76,12 @@
             "StopDistance": 0.5,
             "DelaySeconds": 0.25
           },
-          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 4"
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 4",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "Position": [-358.55756, -156.31464, -268.07187],
@@ -71,7 +91,12 @@
             "StopDistance": 0.5,
             "DelaySeconds": 0.25
           },
-          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 5"
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 5",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "Position": [-360.63412, -154.81462, -270.27368],
@@ -81,7 +106,12 @@
             "StopDistance": 0.5,
             "DelaySeconds": 0.25
           },
-          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 6"
+          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 6",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "DataId": 1038923,
@@ -113,6 +143,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 1",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "ExtraCondition": "Guise",
               "NearPosition": {
                 "Position": [-376.27222, -151.67168, -267.90265],
@@ -133,6 +164,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 2",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "ExtraCondition": "Guise",
               "NearPosition": {
                 "Position": [-376.27222, -151.67168, -267.90265],
@@ -153,6 +185,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 3",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "ExtraCondition": "Guise",
               "NearPosition": {
                 "Position": [-376.27222, -151.67168, -267.90265],
@@ -173,6 +206,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 4",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "ExtraCondition": "Guise",
               "NearPosition": {
                 "Position": [-376.27222, -151.67168, -267.90265],
@@ -193,6 +227,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 5",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "ExtraCondition": "Guise",
               "NearPosition": {
                 "Position": [-376.27222, -151.67168, -267.90265],
@@ -213,6 +248,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 6",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "ExtraCondition": "Guise",
               "NearPosition": {
                 "Position": [-376.27222, -151.67168, -267.90265],
@@ -243,6 +279,7 @@
           "Comment": "Off the platform; no route leads down from it and a teleport takes the outfit away",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "NotNearPosition": {
                 "Position": [-369.98, -153.15, -270.01],
                 "TerritoryId": 959,
@@ -261,6 +298,7 @@
           "Comment": "Off the platform; no route leads down from it and a teleport takes the outfit away",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "NotNearPosition": {
                 "Position": [-363.1165, -153.31464, -272.78378],
                 "TerritoryId": 959,
@@ -281,6 +319,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 1",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "NearPosition": {
                 "Position": [-329.97632, -151.67169, -333.76062],
                 "TerritoryId": 959,
@@ -300,6 +339,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 2",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "NearPosition": {
                 "Position": [-329.97632, -151.67169, -333.76062],
                 "TerritoryId": 959,
@@ -319,6 +359,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 3",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "NearPosition": {
                 "Position": [-329.97632, -151.67169, -333.76062],
                 "TerritoryId": 959,
@@ -338,6 +379,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 4",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "NearPosition": {
                 "Position": [-329.97632, -151.67169, -333.76062],
                 "TerritoryId": 959,
@@ -357,6 +399,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 5",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "NearPosition": {
                 "Position": [-329.97632, -151.67169, -333.76062],
                 "TerritoryId": 959,
@@ -376,6 +419,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 6",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "NearPosition": {
                 "Position": [-329.97632, -151.67169, -333.76062],
                 "TerritoryId": 959,
@@ -393,6 +437,7 @@
           "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "NearPosition": {
                 "Position": [-329.97632, -151.67169, -333.76062],
                 "TerritoryId": 959,
@@ -431,6 +476,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 1",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "ExtraCondition": "Guise",
               "NearPosition": {
                 "Position": [-329.97632, -151.67169, -333.76062],
@@ -451,6 +497,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 2",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "ExtraCondition": "Guise",
               "NearPosition": {
                 "Position": [-329.97632, -151.67169, -333.76062],
@@ -471,6 +518,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 3",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "ExtraCondition": "Guise",
               "NearPosition": {
                 "Position": [-329.97632, -151.67169, -333.76062],
@@ -491,6 +539,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 4",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "ExtraCondition": "Guise",
               "NearPosition": {
                 "Position": [-329.97632, -151.67169, -333.76062],
@@ -511,6 +560,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 5",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "ExtraCondition": "Guise",
               "NearPosition": {
                 "Position": [-329.97632, -151.67169, -333.76062],
@@ -531,6 +581,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 6",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "ExtraCondition": "Guise",
               "NearPosition": {
                 "Position": [-329.97632, -151.67169, -333.76062],
@@ -549,6 +600,7 @@
           "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "ExtraCondition": "Guise",
               "NearPosition": {
                 "Position": [-329.97632, -151.67169, -333.76062],
@@ -579,6 +631,7 @@
           "Comment": "Off the platform; no route leads down from it and a teleport takes the outfit away",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "NotNearPosition": {
                 "Position": [-330.78, -151.67, -335.12],
                 "TerritoryId": 959,
@@ -597,6 +650,7 @@
           "Comment": "Off the platform; no route leads down from it and a teleport takes the outfit away",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "NotNearPosition": {
                 "Position": [-341.89566, -153.31464, -347.0478],
                 "TerritoryId": 959,

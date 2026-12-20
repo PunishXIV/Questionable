@@ -39,6 +39,7 @@
           "Comment": "The current's plateau isn't connected to the navmesh; run straight up onto it",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "AetherCurrentUnlocked": 2818457
             }
           }
@@ -58,6 +59,7 @@
           "Comment": "Back down off the plateau",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "NotNearPosition": {
                 "Position": [183.88635, 11.917236, -59.342346],
                 "TerritoryId": 1190,

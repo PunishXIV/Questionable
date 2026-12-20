@@ -40,7 +40,12 @@
             "Position": [-231.61676, 2.1997917, 302.60156],
             "StopDistance": 3
           },
-          "Comment": "vnav workaround: straight walk; the route ends 33 y short of the NPC"
+          "Comment": "vnav workaround: straight walk; the route ends 33 y short of the NPC",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "DataId": 1053743,

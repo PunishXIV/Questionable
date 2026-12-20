@@ -32,7 +32,12 @@
         {
           "DataId": 2013257,
           "Position": [-703.4422, -140.39087, -430.8928],
-          "InteractionType": "WalkTo"
+          "InteractionType": "WalkTo",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "DataId": 2013257,
@@ -45,7 +50,12 @@
           "DataId": 2013256,
           "Position": [-741.02594, -139.70995, -535.57477],
           "InteractionType": "WalkTo",
-          "Action": "Hop-step"
+          "Action": "Hop-step",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "DataId": 2013256,

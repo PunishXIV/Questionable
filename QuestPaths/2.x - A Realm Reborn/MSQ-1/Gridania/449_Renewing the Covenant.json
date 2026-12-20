@@ -41,7 +41,12 @@
               "Prompt": "TEXT_MANFST009_00449_Q2_000_1",
               "Yes": true
             }
-          ]
+          ],
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "DataId": 1003027,

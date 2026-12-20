@@ -82,7 +82,10 @@ internal static class Travel
         private const uint VesperBayTicket = 30362;
         internal static readonly Vector3 VesperBay = new(-408.92343f, 23.167036f, -351.16223f);
 
+        private bool _oldMtr;
         private Route? _route;
+        private Route? _walk;
+        private int _walkFails;
         private bool _started;
         private uint _zone;
         private bool _byPosition;
@@ -110,7 +113,10 @@ internal static class Travel
 
         protected override bool Start()
         {
+            _oldMtr = !MappingTheRealmIpc.ReplacesVnavmesh;
             _route = null;
+            _walk = null;
+            _walkFails = 0;
             _started = false;
             _retries = 0;
             _resumed = false;
@@ -194,10 +200,10 @@ internal static class Travel
             _readyAfter = DateTime.Now + settle;
         }
 
-        // A route started while vnavmesh loads its mesh fails.
+        // A route started while the mesh is loading fails.
         private void TryGo()
         {
-            if (DateTime.Now < _readyAfter || !navmesh.IsReady() ||
+            if (DateTime.Now < _readyAfter || (_oldMtr ? !navmesh.IsReady() : mappingTheRealm.IsMeshBuilding()) ||
                 WaitsForOldRoute(mappingTheRealm.GetPathing() == true, DateTime.Now - _readyAfter))
                 return;
             // There is no route out of a duty (261, 1640).
@@ -283,7 +289,10 @@ internal static class Travel
         {
             if (Vector3.Distance(npc, goal) <= 8)
             {
-                navmesh.Stop();
+                if (_oldMtr)
+                    navmesh.Stop();
+                else
+                    mappingTheRealm.Stop();
                 return ETaskResult.TaskComplete;
             }
 
@@ -295,7 +304,9 @@ internal static class Travel
 
             bool resting = DateTime.Now - _leaderMoved > TimeSpan.FromSeconds(2);
             _paused = !KeepWalking(!_paused, Vector3.Distance(player, npc), resting);
-            if (!_paused)
+            if (!_oldMtr)
+                WalkBehind(npc);
+            else if (!_paused)
             {
                 // vnavmesh rejects a new route while it is still pathfinding.
                 if (navmesh.GetSimpleMoveInProgress() == true)
@@ -316,6 +327,43 @@ internal static class Travel
             }
 
             return ETaskResult.StillRunning;
+        }
+
+        private void WalkBehind(Vector3 npc)
+        {
+            if (_paused)
+            {
+                _heading = null;
+                if (_walk is { IsCompleted: false })
+                    mappingTheRealm.Stop();
+                return;
+            }
+
+            // MappingTheRealm refuses a new walk until the last one has ended.
+            if (_walk is { IsCompleted: false })
+                return;
+
+            if (_walk is { IsFaulted: true } failed)
+            {
+                if (!EzThrottler.Throttle("Travel.WalkBehind", 1000))
+                    return;
+
+                string reason = failed.Exception!.GetBaseException().Message;
+                if (++_walkFails >= 3)
+                    throw new TaskException(_LE("MappingTheRealm couldn't walk behind the NPC: {0}", reason));
+                logger.LogWarning("MappingTheRealm couldn't walk behind {Leader}, trying again: {Reason}", Task.Leader, reason);
+                _walk = null;
+                // A resting leader waits for the player, so the same spot must be tried again.
+                _heading = null;
+            }
+            else if (_walk != null)
+                _walkFails = 0;
+
+            if (_heading is not { } heading || Vector3.Distance(heading, npc) > 2)
+            {
+                _walk = mappingTheRealm.WalkTo(npc);
+                _heading = npc;
+            }
         }
 
         private ETaskResult FollowLeader() =>
@@ -427,9 +475,12 @@ internal static class Travel
                 if (_zone == Task.TerritoryId && Task.Position == null && Task.DataId == null)
                     return ETaskResult.TaskComplete;
 
-                // vnavmesh briefly reports the old zone's mesh as ready.
-                Restart(TimeSpan.FromSeconds(1));
-                return ETaskResult.StillRunning;
+                if (_oldMtr || _route is not { IsFaulted: true })
+                {
+                    // The old zone's mesh can still count as ready for a moment.
+                    Restart(TimeSpan.FromSeconds(1));
+                    return ETaskResult.StillRunning;
+                }
             }
 
             if (HeldBack())
@@ -457,6 +508,9 @@ internal static class Travel
                 return ETaskResult.StillRunning;
             }
 
+            if (!_oldMtr && _route is not { IsCompleted: true })
+                return ETaskResult.StillRunning;
+
             // IsPathing drops before a failed route's task faults.
             if (_started && _route is { IsCompleted: false })
             {
@@ -466,7 +520,7 @@ internal static class Travel
             }
 
             // The quest can be handed in on the way, or the NPC turns untargetable (2490, 4252).
-            if (_route is { IsFaulted: true } beside && AtTarget())
+            if (_oldMtr && _route is { IsFaulted: true } beside && AtTarget())
             {
                 logger.LogInformation("MappingTheRealm's route failed next to the target, carrying on ({Reason})",
                     beside.Exception!.GetBaseException().Message);
@@ -475,7 +529,7 @@ internal static class Travel
 
             // Some targets have no known location; only the step's position works for them (1516).
             if (_route is { IsFaulted: true } byId && UseId && Task.Position != null &&
-                (!_started || IsUnindexed(byId.Exception!.GetBaseException().Message)) && _retries++ < 1)
+                ((_oldMtr && !_started) || IsUnindexed(byId.Exception!.GetBaseException().Message)) && _retries++ < 1)
             {
                 logger.LogInformation("MappingTheRealm couldn't route to {DataId} ({Reason}), trying the step's position",
                     Task.DataId, byId.Exception!.GetBaseException().Message);
@@ -484,7 +538,7 @@ internal static class Travel
                 return ETaskResult.StillRunning;
             }
 
-            if (_route is { IsFaulted: true } failed && !_started && _retries++ < 1)
+            if (_oldMtr && _route is { IsFaulted: true } failed && !_started && _retries++ < 1)
             {
                 logger.LogWarning("MappingTheRealm route failed ({Reason}), waiting for the navmesh and trying again",
                     failed.Exception!.GetBaseException().Message);
@@ -492,7 +546,7 @@ internal static class Travel
                 return ETaskResult.StillRunning;
             }
 
-            if (_route is { IsFaulted: true } noRoute && _noRoute == null && Task.Position != null &&
+            if (_oldMtr && _route is { IsFaulted: true } noRoute && _noRoute == null && Task.Position != null &&
                 (!Task.Walk || clientState.TerritoryType == Task.TerritoryId) &&
                 IsNoRoute(noRoute.Exception!.GetBaseException().Message))
             {
@@ -502,7 +556,7 @@ internal static class Travel
                 return ETaskResult.StillRunning;
             }
 
-            if (_route is { IsFaulted: true } broken && _started && !_resumed &&
+            if (_oldMtr && _route is { IsFaulted: true } broken && _started && !_resumed &&
                 !IsNoRoute(broken.Exception!.GetBaseException().Message))
             {
                 _resumed = true;
@@ -532,7 +586,7 @@ internal static class Travel
             }
 
             // A route can end below an aethernet shard (2473); in the air the player lands first.
-            if (_noRoute == null && !_closedIn && InInteractRange == false &&
+            if (_oldMtr && _noRoute == null && !_closedIn && InInteractRange == false &&
                 !condition[ConditionFlag.InFlight] && !condition[ConditionFlag.Diving])
             {
                 _closedIn = true;
@@ -601,7 +655,7 @@ internal static class Travel
 
         public void StopNow()
         {
-            if (_route != null)
+            if (_route != null || _walk != null)
                 mappingTheRealm.Stop();
             if (_vnav || _straightSince != null)
                 navmesh.Stop();

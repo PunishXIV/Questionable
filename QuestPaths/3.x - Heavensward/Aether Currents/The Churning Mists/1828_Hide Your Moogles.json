@@ -20,6 +20,7 @@
           "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
             }
           }
@@ -47,6 +48,7 @@
           "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
             }
           }
@@ -61,6 +63,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
             }
           }
@@ -74,6 +77,7 @@
           "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
             }
           }
@@ -88,6 +92,7 @@
           "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
             }
           }

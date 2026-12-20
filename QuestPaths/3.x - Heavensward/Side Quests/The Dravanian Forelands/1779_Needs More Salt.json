@@ -27,6 +27,7 @@
           "InteractionType": "WalkTo",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "NotNearPosition": {
                 "Position": [470.02356, -49.89133, 20.370789],
                 "TerritoryId": 398,

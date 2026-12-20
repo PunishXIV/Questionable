@@ -30,7 +30,12 @@
             "Position": [-258.5031, 30.373112, 562.27966],
             "StopDistance": 3
           },
-          "Comment": "vnav workaround: straight walk; the route ends 55 y short of the NPC near Moghome"
+          "Comment": "vnav workaround: straight walk; the route ends 55 y short of the NPC near Moghome",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "DataId": 1012759,
@@ -74,7 +79,12 @@
             "Position": [-261.82965, 30.373112, 557.94604],
             "StopDistance": 3
           },
-          "Comment": "vnav workaround: straight walk; the route ends 50 y short of the NPC near Moghome"
+          "Comment": "vnav workaround: straight walk; the route ends 50 y short of the NPC near Moghome",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "DataId": 1012757,

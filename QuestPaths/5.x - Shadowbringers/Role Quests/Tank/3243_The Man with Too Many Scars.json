@@ -31,6 +31,7 @@
           "Comment": "The fight's spot isn't connected to the navmesh; hop across",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "Flying": "Unlocked"
             }
           }

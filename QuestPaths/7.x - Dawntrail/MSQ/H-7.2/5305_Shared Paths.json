@@ -75,6 +75,7 @@
           "Comment": "vnav workaround: straight walk; the navmesh has a 2 y gap here",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "NearPosition": {
                 "Position": [-401.3925, 13.999998, 273.74304],
                 "TerritoryId": 1186,
@@ -90,7 +91,12 @@
           "JumpDestination": {
             "Position": [-409.75183, 13.499982, 269.15036]
           },
-          "Comment": "vnav workaround: straight walk; From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+          "Comment": "vnav workaround: straight walk; From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "DataId": 1053874,

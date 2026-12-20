@@ -17,6 +17,7 @@
           "InteractionType": "WalkTo",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
             }
           }
@@ -31,6 +32,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 1",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
             }
           }
@@ -45,6 +47,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 2",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
             }
           }
@@ -59,6 +62,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 3",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
             }
           }
@@ -73,6 +77,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 4",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
             }
           }
@@ -87,6 +92,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 5",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
             }
           }
@@ -101,6 +107,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 6",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
             }
           }
@@ -114,6 +121,7 @@
           "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
             }
           }
@@ -128,6 +136,7 @@
           "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
             }
           }
@@ -161,6 +170,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 1",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
             }
           }
@@ -175,6 +185,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 2",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
             }
           }
@@ -189,6 +200,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 3",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
             }
           }
@@ -203,6 +215,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 4",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
             }
           }
@@ -217,6 +230,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 5",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
             }
           }
@@ -231,6 +245,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Platform 6",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
             }
           }
@@ -242,7 +257,12 @@
             "Position": [-409.87262, -158.89125, -426.68805],
             "StopDistance": 3
           },
-          "Comment": "vnav workaround: straight walk; the route ends 21 y short of the NPC, past QST's own 20 y straight walk"
+          "Comment": "vnav workaround: straight walk; the route ends 21 y short of the NPC, past QST's own 20 y straight walk",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "DataId": 1041791,

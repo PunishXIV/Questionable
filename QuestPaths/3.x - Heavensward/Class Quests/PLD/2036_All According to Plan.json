@@ -53,6 +53,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "NotNearPosition": {
                 "Position": [-693.8125, -109.83532, 490.95898],
                 "TerritoryId": 401,

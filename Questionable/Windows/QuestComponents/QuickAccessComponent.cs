@@ -106,14 +106,15 @@ internal sealed class QuickAccessComponent
 
     internal void DrawRebuildNavmeshButton(bool showLabel = false)
     {
-        bool isNavmeshAvailable = commandManager.Commands.ContainsKey("/vnav");
+        string command = MappingTheRealmIpc.ReplacesVnavmesh ? "/mtr" : "/vnav";
+        bool isNavmeshAvailable = commandManager.Commands.ContainsKey(command);
         string tooltip = isNavmeshAvailable
             ? _L("Hold CTRL to enable this button. Rebuilding the navmesh will take some time.")
             : _L("vnavmesh is not available. Please install it first.");
         if (QstWidgets.RailButton(FontAwesomeIcon.Route, _L("Rebuild navmesh"), tooltip,
                 enabled: isNavmeshAvailable && ImGui.IsKeyDown(ImGuiKey.ModCtrl),
                 showLabel: showLabel))
-            commandManager.ProcessCommand("/vnav rebuild");
+            commandManager.ProcessCommand($"{command} rebuild");
     }
 
     internal void DrawClearObstaclesButton(bool showLabel = false)

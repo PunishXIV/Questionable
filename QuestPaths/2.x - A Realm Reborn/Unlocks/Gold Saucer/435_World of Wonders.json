@@ -104,7 +104,12 @@
         {
           "Position": [122.973015, -0.5100681, -50.024624],
           "InteractionType": "WalkTo",
-          "DelaySecondsAtStart": 3
+          "DelaySecondsAtStart": 3,
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "InteractionType": "AttuneAethernetShard",

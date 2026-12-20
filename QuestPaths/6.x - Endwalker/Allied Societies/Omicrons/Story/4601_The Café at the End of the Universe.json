@@ -114,7 +114,12 @@
               "Prompt": "TEXT_BANOMI001_04601_Q5_000_000",
               "Yes": true
             }
-          ]
+          ],
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "DataId": 1043865,

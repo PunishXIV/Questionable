@@ -15,6 +15,7 @@
           "Comment": "vnav workaround: door; Into the Solar; MappingTheRealm walks into this door",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "ExtraCondition": "WakingSandsSolar"
             }
           }

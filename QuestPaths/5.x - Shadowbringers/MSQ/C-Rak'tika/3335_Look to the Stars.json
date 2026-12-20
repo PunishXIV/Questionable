@@ -49,6 +49,7 @@
           "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "NotNearPosition": {
                 "Position": [218.46338, 10.574402, -425.25372],
                 "TerritoryId": 817,
@@ -63,6 +64,7 @@
           "InteractionType": "WalkTo",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
             }
           }
@@ -80,6 +82,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Southeast",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
             }
           }
@@ -97,6 +100,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Southeast",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
             }
           }
@@ -117,6 +121,7 @@
           "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "NotNearPosition": {
                 "Position": [124.37622, 10.879639, -429.43463],
                 "TerritoryId": 817,
@@ -131,6 +136,7 @@
           "InteractionType": "WalkTo",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
             }
           }
@@ -148,6 +154,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Southwest",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
             }
           }
@@ -165,6 +172,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Southwest",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
             }
           }
@@ -185,6 +193,7 @@
           "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "NotNearPosition": {
                 "Position": [119.920654, 10.696533, -510.52112],
                 "TerritoryId": 817,
@@ -199,6 +208,7 @@
           "InteractionType": "WalkTo",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
             }
           }
@@ -216,6 +226,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Northwest",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
             }
           }
@@ -233,6 +244,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Northwest",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
             }
           }
@@ -250,6 +262,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Northwest",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
             }
           }
@@ -267,6 +280,7 @@
           "InteractionType": "WalkTo",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
             }
           }
@@ -284,6 +298,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Northwest",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
             }
           }
@@ -301,6 +316,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Northwest",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
             }
           }
@@ -318,6 +334,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Northwest",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
             }
           }

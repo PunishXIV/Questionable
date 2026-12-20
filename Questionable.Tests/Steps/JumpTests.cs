@@ -1,5 +1,6 @@
 using System.Numerics;
 using Questionable.Controller.Steps.Interactions;
+using Questionable.Controller.Steps.Movement;
 using Questionable.Model.Questing;
 using Questionable.Tests.TestData;
 using Xunit;
@@ -22,6 +23,14 @@ public sealed class JumpTests
         new QuestStep(EInteractionType.Emote, null, Top, 820),
         JumpStep(Top, Ground),
         new QuestStep(EInteractionType.Interact, 2, new Vector3(200, 82, 0), 820));
+
+    [Fact]
+    public void NewMappingTheRealm_TravelsToTheLanding()
+    {
+        Assert.Equal(Ledge, MoveTo.Goal(JumpStep(Ground, Ledge), Ground, replacesVnavmesh: true));
+        Assert.Equal(Ground, MoveTo.Goal(JumpStep(Ground, Ledge), Ground, replacesVnavmesh: false));
+        Assert.Equal(Ground, MoveTo.Goal(new QuestStep(EInteractionType.WalkTo, null, Ground, 820), Ground, replacesVnavmesh: true));
+    }
 
     [Theory]
     [InlineData(0, 0)]

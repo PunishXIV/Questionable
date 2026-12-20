@@ -46,6 +46,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
     private readonly Configuration _configuration;
     private readonly GameFunctions _gameFunctions;
     private readonly NavmeshIpc _navmesh;
+    private readonly MappingTheRealmIpc _mappingTheRealm;
     private DateTime _meshCheckedAt;
     private DateTime? _meshSince;
     private bool _meshBuilding;
@@ -249,6 +250,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         IObjectTable objectTable,
         GameFunctions gameFunctions,
         NavmeshIpc navmesh,
+        MappingTheRealmIpc mappingTheRealm,
         QuestFunctions questFunctions,
         MovementController movementController,
         CombatController combatController,
@@ -288,6 +290,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         _objectTable = objectTable;
         _gameFunctions = gameFunctions;
         _navmesh = navmesh;
+        _mappingTheRealm = mappingTheRealm;
         _gameGui = gameGui;
         _questFunctions = questFunctions;
         _classJobUtils = classJobUtils;
@@ -683,7 +686,9 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         if (now - _meshCheckedAt >= TimeSpan.FromSeconds(1))
         {
             _meshCheckedAt = now;
-            bool building = _navmesh.IsLoaded() && !_navmesh.IsReady();
+            bool building = MappingTheRealmIpc.ReplacesVnavmesh
+                ? _mappingTheRealm.IsMeshBuilding()
+                : _navmesh.IsLoaded() && !_navmesh.IsReady();
             _meshSince = building ? _meshSince ?? now : null;
             _meshBuilding = MeshWaitAllowed(_meshSince, now);
         }

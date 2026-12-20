@@ -31,6 +31,7 @@
           "InteractionType": "WalkTo",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "NearPosition": {
                 "Position": [16.983276, 0.4, 145.09802],
                 "TerritoryId": 1297,
@@ -69,6 +70,7 @@
           "InteractionType": "WalkTo",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "NearPosition": {
                 "Position": [403.79956, 122.535, 590.0206],
                 "TerritoryId": 1187,

@@ -49,6 +49,7 @@
           "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
             }
           }
@@ -63,6 +64,7 @@
           "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
             }
           }
@@ -80,7 +82,12 @@
           "JumpDestination": {
             "Position": [-246.3392, 2.727209, 47.629112]
           },
-          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "Position": [-246.3392, 2.727209, 47.629112],
@@ -88,7 +95,12 @@
           "JumpDestination": {
             "Position": [-233.77907, -3.860001, 31.767477]
           },
-          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh"
+          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "Position": [-229.71193, -115.06235, -115.379684],
@@ -104,7 +116,12 @@
           "JumpDestination": {
             "Position": [-229.96237, -168.28922, -329.79776]
           },
-          "Comment": "vnav workaround: straight walk; from the 1.x path"
+          "Comment": "vnav workaround: straight walk; from the 1.x path",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "Position": [-237.64621, -168.16484, -336.7267],
@@ -139,7 +156,12 @@
             "Position": [-366.558, -249.74661, -301.74612]
           },
           "DelaySecondsAtStart": 2,
-          "RequiredQuestVariables": [null,null,null,[2,19],null,null]
+          "RequiredQuestVariables": [null,null,null,[2,19],null,null],
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "DataId": 2011459,

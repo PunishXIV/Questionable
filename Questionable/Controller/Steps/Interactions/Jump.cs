@@ -7,7 +7,7 @@ internal static class Jump
     {
         public override ITask? CreateTask(Quest quest, QuestSequence sequence, QuestStep step)
         {
-            if (step.InteractionType != EInteractionType.Jump)
+            if (step.InteractionType != EInteractionType.Jump || MappingTheRealmIpc.ReplacesVnavmesh)
                 return null;
 
             if (step.JumpDestination == null)

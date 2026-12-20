@@ -62,6 +62,7 @@
           "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Non-flying route 2",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "Flying": "Unlocked"
             }
           }
@@ -75,6 +76,7 @@
           "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Non-flying route 4",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "Flying": "Unlocked"
             }
           }
@@ -88,6 +90,7 @@
           "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Non-flying route 5",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "Flying": "Unlocked"
             }
           }
@@ -101,6 +104,7 @@
           "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Non-flying route 6",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "Flying": "Unlocked"
             }
           }
@@ -114,6 +118,7 @@
           "Comment": "From the 1.x path (jump); MappingTheRealm can't jump. Non-flying route 7",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "Flying": "Unlocked"
             }
           }

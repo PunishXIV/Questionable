@@ -364,6 +364,10 @@ internal abstract class MiniTaskController<T> : IDisposable
             or Duty.StartAutoDutyExecutor)
             return;
 
+        // A redo would cancel the route while MappingTheRealm 1.2.3.4 retries the teleport itself.
+        if (_taskQueue.CurrentTaskExecutor is Steps.Movement.Travel.Executor && MappingTheRealmIpc.ReplacesVnavmesh)
+            return;
+
         if (!CanStartNextTask())
         {
             Stop("Interruption blocked");

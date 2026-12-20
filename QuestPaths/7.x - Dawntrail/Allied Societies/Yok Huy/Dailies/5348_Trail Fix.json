@@ -16,6 +16,7 @@
           "InteractionType": "WalkTo",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "NearPosition": {
                 "Position": [493.2173, 142.24991, 783.0471],
                 "TerritoryId": 1187,
@@ -41,6 +42,7 @@
           "InteractionType": "WalkTo",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "NearPosition": {
                 "Position": [500.93835, 142.24991, 782.22314],
                 "TerritoryId": 1187,
@@ -71,6 +73,7 @@
           "InteractionType": "WalkTo",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "NearPosition": {
                 "Position": [493.2173, 142.24991, 783.0471],
                 "TerritoryId": 1187,

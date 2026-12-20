@@ -1,6 +1,7 @@
 ﻿using Dalamud.Game.ClientState.Objects.Enums;
 using Dalamud.Game.ClientState.Objects.SubKinds;
 using FFXIVClientStructs.FFXIV.Client.Game.Control;
+using Questionable.Controller.Steps.Movement;
 using Questionable.Model.Common.Converter;
 namespace Questionable.Controller;
 
@@ -19,9 +20,10 @@ internal sealed class MovementController
     public const float DefaultVerticalDistance = 1.95f;
 
     private Task? _route;
+    private Func<Task>? _waitingRoute;
 
     // True until Update has seen how the route ended, so a failed route can't pass as arrival.
-    public bool IsPathRunning => _route != null;
+    public bool IsPathRunning => _route != null || _waitingRoute != null;
     public DestinationData? Destination { get; private set; }
     public NavigationFailureSnapshot? LastFailure { get; private set; }
     public DateTime StartedAt { get; private set; } = DateTime.Now;
@@ -30,12 +32,18 @@ internal sealed class MovementController
 
     public void Update()
     {
-        if (Destination == null || _route == null)
+        if (Destination == null)
             return;
 
         if (externalOperations.Value.HasMovingOperation)
         {
             ClearLocalState();
+            return;
+        }
+
+        if (_route == null)
+        {
+            TryStartRoute();
             return;
         }
 
@@ -104,12 +112,26 @@ internal sealed class MovementController
         float range = Destination.StopDistance;
         // MappingTheRealm only changes zones for position and id routes.
         bool elsewhere = territory != clientState.TerritoryType;
-        _route = dataId is { } id && (elsewhere || ById(gameFunctions.FindObjectByDataId(id)?.ObjectKind))
-            ? mappingTheRealm.Travel(territory, to, id, range)
+        bool withHeight = Destination.VerticalStopDistance < float.MaxValue;
+        _route = null;
+        _waitingRoute = dataId is { } id && (elsewhere || ById(gameFunctions.FindObjectByDataId(id)?.ObjectKind))
+            ? () => mappingTheRealm.Travel(territory, to, id, range)
             : elsewhere
-                ? mappingTheRealm.Travel(territory, to, null)
-                : mappingTheRealm.TravelNear(territory, to, range, Destination.VerticalStopDistance < float.MaxValue);
+                ? () => mappingTheRealm.Travel(territory, to, null)
+                : () => mappingTheRealm.TravelNear(territory, to, range, withHeight);
         StartedAt = DateTime.Now;
+        TryStartRoute();
+    }
+
+    // MappingTheRealm 1.2.3.4 refuses a new route until the stopped one has ended.
+    private void TryStartRoute()
+    {
+        if (_waitingRoute == null || (MappingTheRealmIpc.ReplacesVnavmesh &&
+                Travel.Executor.WaitsForOldRoute(mappingTheRealm.GetPathing() == true, DateTime.Now - StartedAt)))
+            return;
+
+        _route = _waitingRoute();
+        _waitingRoute = null;
     }
 
     internal static bool ById(ObjectKind? kind) => kind is ObjectKind.EventNpc or ObjectKind.EventObj or ObjectKind.Aetheryte;
@@ -195,6 +217,7 @@ internal sealed class MovementController
     {
         Destination = null;
         _route = null;
+        _waitingRoute = null;
     }
 
     public sealed record DestinationData(

@@ -27,6 +27,7 @@
           "Comment": "vnav workaround: door; Out of the Solar; MappingTheRealm walks into this door",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "ExtraCondition": "WakingSandsMainArea",
               "NotInTerritory": [212]
             }
@@ -52,6 +53,7 @@
           "Comment": "vnav workaround: door; Out of the Solar; MappingTheRealm walks into this door",
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "ExtraCondition": "WakingSandsMainArea",
               "NotInTerritory": [212]
             }
@@ -135,6 +137,7 @@
           "TargetTerritoryId": 212,
           "SkipConditions": {
             "StepIf": {
+              "NewMappingTheRealm": true,
               "ExtraCondition": "WakingSandsSolar"
             }
           }

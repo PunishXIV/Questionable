@@ -44,7 +44,12 @@
         {
           "DataId": 2010158,
           "Position": [-347.43274, 0, -120.3479],
-          "InteractionType": "WalkTo"
+          "InteractionType": "WalkTo",
+          "SkipConditions": {
+            "StepIf": {
+              "NewMappingTheRealm": true
+            }
+          }
         },
         {
           "DataId": 1030618,
