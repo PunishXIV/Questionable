@@ -1,1 +1,1 @@
-- Fix seasonal ipc trying to do completed seasonal quests - Kage
+- Add the Starlight Celebration 2026 quests - Censored

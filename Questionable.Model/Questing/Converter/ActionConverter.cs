@@ -60,6 +60,7 @@ public sealed class ActionConverter() : EnumConverter<EAction>(Values)
         { EAction.PruningPirouette, "Pruning Pirouette" },
         { EAction.RoaringEggscapade, "Roaring Eggscapade" },
         { EAction.TheSpriganator, "The Spriganator" },
+        { EAction.StarlightBell, "Starlight Bell" },
         { EAction.FSHCast, "FSHCast" },
         { EAction.FSHQuit, "FSHQuit" },
         { EAction.Triangulate, "Triangulate" },
