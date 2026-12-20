@@ -11,12 +11,26 @@ using Questionable.Controller.Steps.Common;
 using Questionable.Controller.Steps.Interactions;
 using Questionable.Controller.Steps.Shared;
 using Questionable.Model.Questing;
+using Questionable.Tests.TestData;
 using Xunit;
 
 namespace Questionable.Tests.Steps;
 
 public sealed class WaitAtEndTests
 {
+    [Theory]
+    [InlineData(EInteractionType.WaitForManualProgress)]
+    [InlineData(EInteractionType.Instruction)]
+    [InlineData(EInteractionType.Snipe)]
+    public void SkippedPlayerStep_MovesOn(EInteractionType type)
+    {
+        var (quest, sequence, step) = QuestTestData.FactoryContext(new QuestId(357), 255, new QuestStep { InteractionType = type });
+        ITask[] tasks = [.. new WaitAtEnd.Factory(null!, null!, null!, null!, null!, null!, null!).CreateAllTasks(quest, sequence, step)];
+
+        Assert.IsType<WaitAtEnd.StepOrSequence>(tasks[0]);
+        Assert.IsAssignableFrom<ILastTask>(tasks[^1]);
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]

@@ -10,7 +10,7 @@ namespace Questionable.Controller;
 internal sealed class QuestSelectionController(Configuration configuration)
 {
     private static readonly IQuestRule[] Rules =
-        [new SimulatedRule(), new NextRule(), new PriorityRule(), new JournalRule()];
+        [new SimulatedRule(), new NextRule(), new SingleQuestRule(), new PriorityRule(), new JournalRule()];
 
     public static bool ShouldQueueAcceptOnly(QuestSlots slots, EAutomationType automation) =>
         slots.Simulated == null && slots.Next == null &&
@@ -152,6 +152,10 @@ internal sealed class QuestSelectionController(Configuration configuration)
         choice is { Source: EQuestSource.Journal or EQuestSource.Next, QuestId: { } questId } &&
         priorityQuests.All(x => x.Id != questId && !waitingToAccept(x.Id));
 
+    internal static bool CanContinue(IQuestSelectionState state, ElementId questId) =>
+        state.IsAccepted(questId) && !state.IsHidden(questId) && !state.StillCollecting(questId) &&
+        !SetAsideQuests.Contains(questId, state.GetSequence(questId));
+
     private sealed class SimulatedRule : IQuestRule
     {
         public QuestChoice? Offer(QuestSelectionContext context) =>
@@ -165,6 +169,16 @@ internal sealed class QuestSelectionController(Configuration configuration)
             (context.State.IsReadyToAccept(quest.Quest.Id) || (quest.Redo && context.State.CanRedo(quest.Quest.Id))) &&
             !SetAsideQuests.Contains(quest.Quest.Id, quest.Sequence)
                 ? QuestChoice.ForSlot(EQuestSource.Next, quest)
+                : null;
+    }
+
+    // The game can list another accepted quest first, which would end the run at once (357).
+    private sealed class SingleQuestRule : IQuestRule
+    {
+        public QuestChoice? Offer(QuestSelectionContext context) =>
+            context.Automation == EAutomationType.SingleQuestB && context.Slots.Started?.Quest.Id is { } id &&
+            CanContinue(context.State, id)
+                ? new(EQuestSource.Journal, null, id, context.State.GetSequence(id), context.Current.State)
                 : null;
     }
 
@@ -206,6 +220,7 @@ internal interface IQuestSelectionState
     bool BetweenAreas { get; }
     bool IsAccepted(ElementId questId);
     bool IsHidden(ElementId questId) => false;
+    bool StillCollecting(ElementId questId) => false;
     bool IsComplete(ElementId questId);
     bool IsReadyToAccept(ElementId questId, bool ignoreLevel = false);
     bool CanRedo(ElementId questId) => false;
@@ -227,6 +242,7 @@ internal sealed class QuestSelectionContext(
     private QuestReference? _current;
 
     public QuestSlots Slots => slots;
+    public EAutomationType Automation => automation;
     public IReadOnlyList<Quest> PriorityQuests => priorityQuests;
     public Func<ElementId, bool> IsAcceptOnly => isAcceptOnly;
     public IQuestSelectionState State => state;

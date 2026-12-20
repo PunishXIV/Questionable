@@ -107,10 +107,11 @@ internal sealed class QuestStarter(
         using IDisposable? scope = logger.BeginScope($"SQ/{label}");
         RedeemRewardItems.ResetAttemptedItems();
         stopPolicy.CancelEnding();
+        bool accepted = questController.ContinueAcceptedNext();
         questController.RedoFinishedSequence();
         _single = (questController.NextQuest ?? questController.CurrentQuest)?.Quest.Id;
         questController.NextInChain = null;
-        questController.AutomationType = EAutomationType.SingleQuestA;
+        questController.AutomationType = accepted ? EAutomationType.SingleQuestB : EAutomationType.SingleQuestA;
         questController.ExecuteNextStep();
         return true;
     }

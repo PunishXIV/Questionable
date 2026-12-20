@@ -1,1 +1,3 @@
 - Bug fix: Allied society dailies Questionable can't do on its own, such as the FATE ones, are now accepted when you add them to Priority Quests as accept only. "Accept all quests" still skips them. -Kage
+- Bug fix: Starting one specific quest that you had already accepted, no longer stops right away when another quest is first in your quest list. -Kage
+- Bug fix: Questionable no longer stands still on a quest step you'd do yourself when the game has already moved past it. It now carries on with the quest. -Kage

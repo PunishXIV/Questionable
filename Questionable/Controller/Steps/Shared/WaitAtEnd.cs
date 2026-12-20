@@ -42,7 +42,7 @@ internal static class WaitAtEnd
                 case EInteractionType.WaitForManualProgress:
                 case EInteractionType.Instruction:
                 case EInteractionType.Snipe:
-                    return [new StepOrSequence()];
+                    return [new StepOrSequence(), Next(quest, sequence)];
 
                 case EInteractionType.Duty when !autoDuty.CanRunDuty(step.DutyOptions):
                 case EInteractionType.SinglePlayerDuty when !bossModIpc.CanRunQuestBattle(quest.Id, step.SinglePlayerDutyOptions):

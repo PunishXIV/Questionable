@@ -1010,7 +1010,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
                 {
                     _logger.LogInformation("Event quest finished, continuing with {QuestId}", next.Id);
                     SetNextQuest(next);
-                    AutomationType = EAutomationType.SingleQuestA;
+                    AutomationType = ContinueAcceptedNext() ? EAutomationType.SingleQuestB : EAutomationType.SingleQuestA;
                 }
                 else
                 {
@@ -1414,6 +1414,16 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         _acceptance.Select(NextQuest, isAccepted);
     }
 
+    internal bool ContinueAcceptedNext()
+    {
+        if (NextQuest?.Quest is not { } quest || !QuestSelectionController.CanContinue(SelectionState, quest.Id))
+            return false;
+
+        SelectStartedQuest(quest, SelectionState.GetSequence(quest.Id));
+        NextQuest = null;
+        return true;
+    }
+
     internal bool ResolveNextQuest(bool isAccepted, bool isComplete, Action<ElementId> onAccepted)
     {
         if (NextQuest is not { } next || !_acceptance.TryResolve(next, isAccepted, isComplete, out bool newlyAccepted))
@@ -1774,6 +1784,8 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         public bool BetweenAreas => controller._condition[ConditionFlag.BetweenAreas] || controller._condition[ConditionFlag.BetweenAreas51];
         public bool IsAccepted(ElementId questId) => controller._questFunctions.IsQuestAccepted(questId);
         public bool IsHidden(ElementId questId) => controller._questFunctions.IsQuestHidden(questId);
+        public bool StillCollecting(ElementId questId) =>
+            questId is QuestId id && controller._questFunctions.StillCollecting(id.Value, GetSequence(questId));
         // The permanent bit stays set from earlier days.
         public bool IsComplete(ElementId questId) => controller._questFunctions.IsPriorityQuestDone(questId);
         public bool IsReadyToAccept(ElementId questId, bool ignoreLevel = false) =>
