@@ -1,0 +1,120 @@
+{
+  "$schema": "https://qstxiv.github.io/schema/quest-v1.json",
+  "Author": "Censored",
+  "QuestSequence": [
+    {
+      "Sequence": 0,
+      "Steps": [
+        {
+          "DataId": 1058430,
+          "Position": {
+            "X": -50.06488,
+            "Y": 6.4999995,
+            "Z": -89.58569
+          },
+          "TerritoryId": 133,
+          "InteractionType": "AcceptQuest",
+          "AethernetShortcut": [
+            "[Gridania] Aetheryte Plaza",
+            "[Gridania] Mih Khetto's Amphitheatre"
+          ]
+        }
+      ]
+    },
+    {
+      "Sequence": 1,
+      "Steps": [
+        {
+          "DataId": 1000691,
+          "Position": {
+            "X": 71.97681,
+            "Y": 8,
+            "Z": -166.52173
+          },
+          "TerritoryId": 133,
+          "InteractionType": "Interact",
+          "AethernetShortcut": [
+            "[Gridania] Aetheryte Plaza",
+            "[Gridania] Leatherworkers' Guild & Shaded Bower"
+          ]
+        },
+        {
+          "DataId": 1000153,
+          "Position": {
+            "X": -44.87683,
+            "Y": -1.2500024,
+            "Z": 56.839844
+          },
+          "TerritoryId": 132,
+          "InteractionType": "Interact",
+          "AetheryteShortcut": "Gridania"
+        }
+      ]
+    },
+    {
+      "Sequence": 2,
+      "Steps": [
+        {
+          "DataId": 1058431,
+          "Position": {
+            "X": -53.97119,
+            "Y": 5.798081,
+            "Z": -100.93848
+          },
+          "TerritoryId": 133,
+          "InteractionType": "Interact",
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_FESXMX201_05464_SYSTEM_100_240",
+              "Yes": true
+            }
+          ],
+          "TargetTerritoryId": 1384,
+          "AethernetShortcut": [
+            "[Gridania] Aetheryte Plaza",
+            "[Gridania] Mih Khetto's Amphitheatre"
+          ]
+        }
+      ]
+    },
+    {
+      "Sequence": 255,
+      "Steps": [
+        {
+          "DataId": 1058468,
+          "Position": {
+            "X": -53.97119,
+            "Y": 5.798081,
+            "Z": -100.93848
+          },
+          "TerritoryId": 133,
+          "TargetTerritoryId": 1384,
+          "InteractionType": "Interact",
+          "AethernetShortcut": [
+            "[Gridania] Aetheryte Plaza",
+            "[Gridania] Mih Khetto's Amphitheatre"
+          ],
+          "SkipConditions": {
+            "StepIf": {
+              "InTerritory": [
+                1384
+              ]
+            }
+          }
+        },
+        {
+          "DataId": 1058433,
+          "Position": {
+            "X": 20.492798,
+            "Y": 0.002740698,
+            "Z": 15.0911255
+          },
+          "TerritoryId": 1384,
+          "InteractionType": "CompleteQuest",
+          "NextQuestId": 5465
+        }
+      ]
+    }
+  ]
+}
