@@ -62,6 +62,12 @@ internal sealed class EventInfoComponent
             [new QuestId(4796), new QuestId(4797), new QuestId(4798)],
             AtDailyReset(2026, 12, 9)
         ),
+        // Starlight 2026
+        new(
+            $"{_T<Lumina.Excel.Sheets.FittingShopCategory>(110)} {DateTime.UtcNow.Year}",
+            [new QuestId(5464), new QuestId(5465)],
+            AtDailyReset(2026, 12, 31)
+        ),
     ];
 
     public bool ShouldDraw => configuration.General.ShowIncompleteSeasonalEvents && EventQuests.Any(IsIncomplete);

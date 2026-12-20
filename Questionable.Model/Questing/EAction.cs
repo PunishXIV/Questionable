@@ -76,6 +76,7 @@ public enum EAction
     PruningPirouette = 45127,
     RoaringEggscapade = 42039,
     TheSpriganator = 42038,
+    StarlightBell = 48515,
 
     Prospect = 227,
     CollectMiner = 240,
@@ -132,5 +133,6 @@ public static class EActionExtensions
         or EAction.ShroudedLuminescence
         or EAction.BigSneeze
         or EAction.TrickstersTreat
-        or EAction.TreatersTrick;
+        or EAction.TreatersTrick
+        or EAction.StarlightBell;
 }
