@@ -45,7 +45,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
     private readonly ICondition _condition;
     private readonly Configuration _configuration;
     private readonly GameFunctions _gameFunctions;
-    private readonly NavmeshIpc _navmesh;
     private readonly MappingTheRealmIpc _mappingTheRealm;
     private DateTime _meshCheckedAt;
     private DateTime? _meshSince;
@@ -249,7 +248,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         IClientState clientState,
         IObjectTable objectTable,
         GameFunctions gameFunctions,
-        NavmeshIpc navmesh,
         MappingTheRealmIpc mappingTheRealm,
         QuestFunctions questFunctions,
         MovementController movementController,
@@ -289,7 +287,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         _clientState = clientState;
         _objectTable = objectTable;
         _gameFunctions = gameFunctions;
-        _navmesh = navmesh;
         _mappingTheRealm = mappingTheRealm;
         _gameGui = gameGui;
         _questFunctions = questFunctions;
@@ -388,6 +385,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
             }
             _automationType = value;
             _priorityManager.IsManualRun = value == EAutomationType.Manual;
+            _priorityManager.IsSingleRun = value is EAutomationType.SingleQuestA or EAutomationType.SingleQuestB;
             AutomationTypeChanged?.Invoke(this, new AutomationEventArgs(value));
         }
     }
@@ -686,10 +684,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         if (now - _meshCheckedAt >= TimeSpan.FromSeconds(1))
         {
             _meshCheckedAt = now;
-            bool building = MappingTheRealmIpc.ReplacesVnavmesh
-                ? _mappingTheRealm.IsMeshBuilding()
-                : _navmesh.IsLoaded() && !_navmesh.IsReady();
-            _meshSince = building ? _meshSince ?? now : null;
+            _meshSince = _mappingTheRealm.IsMeshBuilding() ? _meshSince ?? now : null;
             _meshBuilding = MeshWaitAllowed(_meshSince, now);
         }
 
@@ -1059,10 +1054,17 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
             {
                 if (IsRunning)
                     return;
+                if (_classJobUtils.StoryJobToSwitchTo() is { } combatJob)
+                {
+                    // LevelRun picks by worn gear, which can still be the old job's right after the switch.
+                    _taskQueue.EnqueueAll([new SwitchClassJob.Task(combatJob), new WaitAtEnd.WaitDelay()]);
+                    return;
+                }
+
                 if (_storyCatchUp.LevelRun(_LF("'{0}' needs level {1} (you're level {2})", lockedMsq.Name, lockedMsq.Level, playerLevel),
                         playerLevel) is { } run)
                 {
-                    _taskQueue.Enqueue(run);
+                    _taskQueue.EnqueueAll(run);
                     return;
                 }
             }
@@ -1495,6 +1497,12 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
             _taskQueue.CurrentTaskExecutor is not Repair.TakeExecutor)
             return;
 
+        if (_condition[ConditionFlag.BoundByDuty] && _taskCreator.EnteredEarly(_taskQueue.RemainingTasks))
+        {
+            CheckNextTasks("Already in the quest battle");
+            return;
+        }
+
         if (AttuneStopDue)
         {
             _movementController.Stop();
@@ -1545,6 +1553,34 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         exception is not NeedsPlayerException &&
         exception is TaskException or MovementController.PathfindingException;
 
+    internal bool SurvivesFailedWalk(MovementController.PathfindingFailureReason reason)
+    {
+        if (reason != MovementController.PathfindingFailureReason.ProviderFault ||
+            _taskQueue.CurrentTaskExecutor is not { } executor)
+            return false;
+
+        if (_condition[ConditionFlag.InCombat] && AutomationType != EAutomationType.Manual)
+        {
+            // Queueing another fight for each failed walk inside a fight would never end.
+            if (executor is Combat.Executor)
+                return true;
+
+            // A fight would kill a Capture target, and getting off loses a quest mount (3061).
+            if (executor is Steps.Movement.MoveTo.Executor or IWalkFailureAware &&
+                !(_condition[ConditionFlag.Mounted] && _gameFunctions.IsQuestMount(GameFunctions.GetMountId())))
+            {
+                InterruptQueueWithCombat();
+                return true;
+            }
+        }
+
+        if (executor is not IWalkFailureAware aware)
+            return false;
+
+        aware.OnWalkFailed();
+        return true;
+    }
+
     internal void RecordNavigationFailure(MovementController.PathfindingException failure, string? task = null) =>
         _movementController.RecordFailure(failure, CurrentQuest?.ToString(),
             task ?? _taskQueue.CurrentTaskExecutor?.CurrentTask.ToString());
@@ -1582,10 +1618,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
             _logger.LogWarning("OnRetryStep: no current quest, cannot retry");
             return;
         }
-
-        if (CurrentQuest.FindSequence() is { } sequence &&
-            Jump.ChainStart(sequence, CurrentQuest.Step) is var start && start != CurrentQuest.Step)
-            CurrentQuest.SetStep(start);
 
         _logger.LogInformation("Retrying current step [{QuestId}, {Sequence}, {Step}]",
                     CurrentQuest.Quest.Id, CurrentQuest.Sequence, CurrentQuest.Step);
@@ -1705,17 +1737,12 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
                 return;
             }
 
-            if (_taskQueue.CurrentTaskExecutor?.CurrentTask is ISkippableTask)
-                CancelCurrentTask();
-            else if (_taskQueue.CurrentTaskExecutor != null)
+            if (_taskQueue.CurrentTaskExecutor != null)
             {
                 if (!CancelCurrentTask())
                     return;
-                while (_taskQueue.TryPeek(out ITask? task))
+                while (_taskQueue.TryDequeue(out ITask? _))
                 {
-                    _taskQueue.TryDequeue(out ITask? _);
-                    if (task is ISkippableTask)
-                        return;
                 }
 
                 if (_taskQueue.AllTasksComplete)

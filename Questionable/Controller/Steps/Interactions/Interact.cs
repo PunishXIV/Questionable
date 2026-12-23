@@ -169,8 +169,7 @@ internal static class Interact
         uint? PickUpItemId = null,
         uint? TaxiStandId = null,
         SkipStepConditions? SkipConditions = null,
-        List<QuestWorkValue?>? CompletionFlags = null,
-        bool MovedCloser = false) : ITask
+        List<QuestWorkValue?>? CompletionFlags = null) : ITask
     {
         public List<QuestWorkValue?> CompletionFlags { get; } = CompletionFlags ?? [];
 
@@ -195,12 +194,10 @@ internal static class Interact
         ILogger<Executor> logger,
         IQuestGameState gameState,
         TaskToastClassifier toastClassifier,
-        IClientState clientState,
         IDataManager dataManager)
-        : TaskExecutor<Task>, IConditionChangeAware, IToastAware, IExtraTaskCreator
+        : TaskExecutor<Task>, IConditionChangeAware, IToastAware
     {
         private static readonly TimeSpan RefusalWindow = TimeSpan.FromSeconds(2);
-        private const float CloseRange = 2f;
         private const int MaxBusyTries = 15;
 
         private DateTime _continueAt = DateTime.MinValue;
@@ -229,14 +226,8 @@ internal static class Interact
             if (_bagsFull)
                 throw new NeedsPlayerException(_LE("Your inventory is full, so the game cancelled the quest event. Make room, then start Questionable again."));
 
-            if (_tooFar && MappingTheRealmIpc.ReplacesVnavmesh)
-                throw new TaskException(_LE("Too far away to interact with {0}", Task.DataId));
-
-            // MappingTheRealm can stop at the edge of the game's range.
             if (_tooFar)
-                return Task.MovedCloser
-                    ? throw new TaskException(_LE("Still too far away to interact with {0}, even after moving within {1} yalms", Task.DataId, CloseRange))
-                    : ETaskResult.CreateNewTasks;
+                throw new TaskException(_LE("Too far away to interact with {0}", Task.DataId));
 
             if (_refused != null)
                 throw new TaskException(_LE("The game kept refusing to interact with {0}: {1}", Task.DataId, _refused));
@@ -274,13 +265,7 @@ internal static class Interact
             if (mounted && !isGatheringPoint && condition[ConditionFlag.InFlight])
             {
                 if (_landingTries++ >= 20)
-                {
-                    if (MappingTheRealmIpc.ReplacesVnavmesh)
-                        throw new TaskException(_LE("Couldn't land next to {0}", Task.DataId));
-
-                    logger.LogWarning("Still flying near {DataId} after trying to land, travelling to it again", Task.DataId);
-                    return ETaskResult.RetryStep;
-                }
+                    throw new TaskException(_LE("Couldn't land next to {0}", Task.DataId));
 
                 gameFunctions.Unmount();
                 _continueAt = DateTime.Now.AddSeconds(0.5);
@@ -569,13 +554,6 @@ internal static class Interact
             _delayedFinalCheck = false;
             return false;
         }
-
-        public IEnumerable<ITask> CreateExtraTasks() =>
-        [
-            new Travel.Task(clientState.TerritoryType, gameFunctions.FindObjectByDataId(Task.DataId)?.Position, Task.DataId,
-                CloseRange),
-            Task with { MovedCloser = true },
-        ];
 
         internal static bool IsRefusal(bool triggered, DateTime? triggeredAt, DateTime now) =>
             triggered && triggeredAt is { } at && now - at <= RefusalWindow;

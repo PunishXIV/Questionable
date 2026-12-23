@@ -15,12 +15,6 @@
       "TerritoryId": 959,
       "Steps": [
         {
-          "Position": [225.946, 96.971, -59.4212],
-          "Mount": false,
-          "InteractionType": "WalkTo",
-          "DelaySecondsAtStart": 2
-        },
-        {
           "DataId": 1041821,
           "Position": [225.946, 96.971, -59.4212],
           "InteractionType": "Interact",

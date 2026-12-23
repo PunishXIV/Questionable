@@ -7,11 +7,12 @@ namespace Questionable.Tests.Steps;
 public sealed class MappingTheRealmIpcTests
 {
     [Theory]
-    [InlineData(7, true)]
-    [InlineData(8, false)]
-    [InlineData(null, false)]
-    public void OldApi_IsTooOld(int? apiVersion, bool expected) =>
-        Assert.Equal(expected, MappingTheRealmIpc.IsTooOld(apiVersion));
+    [InlineData(10, null, true)]
+    [InlineData(1, true, false)]
+    [InlineData(1, false, false)]
+    [InlineData(null, null, false)]
+    public void VnavmeshBuild_IsTooOld(int? apiVersion, bool? ready, bool expected) =>
+        Assert.Equal(expected, MappingTheRealmIpc.IsTooOld(apiVersion, ready));
 
     [Fact]
     public void OwnMount_LeavesOptionsAlone() =>

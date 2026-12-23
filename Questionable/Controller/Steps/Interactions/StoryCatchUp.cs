@@ -10,6 +10,7 @@ namespace Questionable.Controller.Steps.Interactions;
 internal sealed class StoryCatchUp(
     AutoDutyProvider autoDuty,
     TerritoryData territoryData,
+    GameFunctions gameFunctions,
     TomestoneShopData tomestoneShopData,
     GearStatsCalculator gearStats,
     Configuration configuration,
@@ -45,9 +46,10 @@ internal sealed class StoryCatchUp(
     internal static bool Gained(int itemLevel, int lastItemLevel, bool upgradesLeft, int tomestones, int lastTomestones) =>
         itemLevel > lastItemLevel || upgradesLeft && tomestones > lastTomestones;
 
-    public ITask? LevelRun(string reason, int playerLevel)
+    public List<ITask>? LevelRun(string reason, int playerLevel)
     {
-        if (PickDungeon(territoryData.AllCfcs, playerLevel, territoryData.HasDutySupport, autoDuty.HasPath, ItemLevel()) is not { } dungeon)
+        if (PickDungeon(territoryData.AllCfcs, playerLevel,
+                x => territoryData.HasDutySupport(x) && IsUnlocked(x), autoDuty.HasPath, ItemLevel()) is not { } dungeon)
         {
             logger.LogInformation("No dungeon to level in at level {Level}", playerLevel);
             return null;
@@ -55,8 +57,12 @@ internal sealed class StoryCatchUp(
 
         chatGui.Print(_LF("{0}: running '{1}' with AutoDuty to catch up.", reason, dungeon.Name),
             CommandHandler.MessageTag, CommandHandler.TagColor);
-        return new Duty.StartAutoDutyTask(dungeon.Id, Duty.Mode.Support);
+        return [new Duty.StartAutoDutyTask(dungeon.Id, Duty.Mode.Support), new EquipRecommended.EquipTask()];
     }
+
+    // AutoDuty keeps clicking forever on a duty that Duty Support doesn't list yet.
+    private bool IsUnlocked(uint cfcId) =>
+        gameFunctions.CfcToContentId.TryGetValue(cfcId, out uint contentId) && UIState.IsInstanceContentUnlocked(contentId);
 
     public List<ITask>? GearUp(TerritoryData.CfcData duty, int playerLevel, short itemLevel)
     {
@@ -81,7 +87,7 @@ internal sealed class StoryCatchUp(
             return null;
 
         _gearRuns[duty.Id] = (runs + 1, itemLevel, tomestones);
-        return [run, new EquipRecommended.EquipTask(), new Replan()];
+        return [.. run, new Replan()];
     }
 
     public short? ItemLevel() => Duty.StartAutoDutyExecutor.GetItemLevel(gearStats);

@@ -57,15 +57,6 @@
       "TerritoryId": 128,
       "Steps": [
         {
-          "Position": [68.00253, 44.49965, 135.21147],
-          "InteractionType": "WalkTo",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true
-            }
-          }
-        },
-        {
           "InteractionType": "Craft",
           "ItemId": 12849,
           "ItemCount": 1,

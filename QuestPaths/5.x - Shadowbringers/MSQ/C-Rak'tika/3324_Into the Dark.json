@@ -66,59 +66,10 @@
       "TerritoryId": 817,
       "Steps": [
         {
-          "Position": [-391.96292, 6.3778677, 509.45285],
-          "InteractionType": "Jump",
-          "JumpDestination": {
-            "Position": [-398.71173, 6.5935116, 505.39233],
-            "DelaySeconds": 1.5
-          },
-          "Comment": "vnav workaround: straight walk; from the 1.x path",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true,
-              "AetherCurrentUnlocked": 2818283
-            }
-          }
-        },
-        {
-          "Position": [-398.71173, 6.5935116, 505.39233],
-          "InteractionType": "Jump",
-          "JumpDestination": {
-            "Position": [-405.9548, 7.1691, 506.5442],
-            "StopDistance": 2.5,
-            "DelaySeconds": 1.5
-          },
-          "Comment": "vnav workaround: straight walk; from the 1.x path",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true,
-              "AetherCurrentUnlocked": 2818283
-            }
-          }
-        },
-        {
           "DataId": 2010064,
           "Position": [-405.9548, 7.1691, 506.5442],
           "InteractionType": "AttuneAetherCurrent",
           "AetherCurrentId": 2818283
-        },
-        {
-          "Position": [-405.9548, 7.1691, 506.5442],
-          "InteractionType": "Jump",
-          "JumpDestination": {
-            "Position": [-405.7318, 1.622011, 512.249]
-          },
-          "Comment": "vnav workaround: straight walk; from the 1.x path",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true,
-              "NotNearPosition": {
-                "Position": [-405.9548, 7.1691, 506.5442],
-                "TerritoryId": 817,
-                "MaximumDistance": 4
-              }
-            }
-          }
         },
         {
           "DataId": 1029189,

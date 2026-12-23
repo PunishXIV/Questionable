@@ -194,7 +194,7 @@ public sealed class TroubleshootingReportTests
     [Fact]
     public void DalamudLog_KeepsOnlyListedPlugins()
     {
-        const string log = "2026-11-25 22:00:00.000 +01:00 [INF] [vnavmesh] path a\n" +
+        const string log = "2026-11-25 22:00:00.000 +01:00 [INF] [Stylist] glamour\n" +
                            "2026-11-25 22:00:01.000 +01:00 [INF] [Wrath] other\n" +
                            "2026-11-25 22:00:02.000 +01:00 [ERR] [MappingTheRealm] failed\n" +
                            "   at Stack.Line()\n" +
@@ -208,14 +208,12 @@ public sealed class TroubleshootingReportTests
     [Fact]
     public void DalamudLog_DropsNoise()
     {
-        const string log = "2026-11-26 22:49:19.993 +01:00 [INF] [vnavmesh] Legacy mode is now enabled\n" +
-                           "2026-11-27 00:40:12.324 +01:00 [DBG] [vnavmesh] BGPart:\n" +
-                           "   part data\n" +
-                           "2026-11-27 00:40:13.000 +01:00 [DBG] [Questionable] [EzIPC Subscriber] Attempting to assign IPC method to X\n" +
-                           "2026-11-27 00:40:14.000 +01:00 [ERR] [vnavmesh] path failed\n";
+        const string log = "2026-11-27 00:40:13.000 +01:00 [DBG] [Questionable] [EzIPC Subscriber] Attempting to assign IPC method to X\n" +
+                           "   more\n" +
+                           "2026-11-27 00:40:14.000 +01:00 [ERR] [Questionable] path failed\n";
 
-        Assert.Equal(["2026-11-27 00:40:14.000 +01:00 [ERR] [vnavmesh] path failed"],
-            DalamudLog.Filter(log.Split('\n'), ["vnavmesh", "Questionable"]));
+        Assert.Equal(["2026-11-27 00:40:14.000 +01:00 [ERR] [Questionable] path failed"],
+            DalamudLog.Filter(log.Split('\n'), ["Questionable"]));
     }
 
     [Fact]

@@ -52,25 +52,13 @@ public sealed class AetherCurrentZoneFileTests
     }
 
     [Fact]
-    public void ZoneWaypoints_SkipOnTheirOwnCurrent()
+    public void ZoneFiles_OnlyAttune()
     {
-        int waypoints = 0;
         foreach (EmbeddedQuest embedded in Resources().Where(x => x.ShortName.StartsWith('C')))
         {
             ushort zone = ushort.Parse(embedded.ShortName[1..embedded.ShortName.IndexOf('_', StringComparison.Ordinal)], CultureInfo.InvariantCulture);
-            List<QuestStep> steps = QuestTestData.LoadQuest(new AetherCurrentId(zone), embedded).Root.QuestSequence.Single().Steps;
-            for (int i = 0; i < steps.Count; i++)
-            {
-                if (steps[i].InteractionType == EInteractionType.AttuneAetherCurrent)
-                    continue;
-
-                uint? current = steps[i].SkipConditions?.StepIf?.AetherCurrentUnlocked;
-                QuestStep next = steps.Skip(i + 1).First(x => x.InteractionType == EInteractionType.AttuneAetherCurrent);
-                Assert.Equal(next.AetherCurrentId, current);
-                ++waypoints;
-            }
+            Assert.All(QuestTestData.LoadQuest(new AetherCurrentId(zone), embedded).Root.QuestSequence.Single().Steps,
+                x => Assert.Equal(EInteractionType.AttuneAetherCurrent, x.InteractionType));
         }
-
-        Assert.True(waypoints > 0);
     }
 }

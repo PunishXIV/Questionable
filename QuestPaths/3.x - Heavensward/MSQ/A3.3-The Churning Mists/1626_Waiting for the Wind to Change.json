@@ -24,20 +24,6 @@
           "AetherCurrentId": 2818100
         },
         {
-          "Position": [-246.28467, 26.309221, 509.10767],
-          "InteractionType": "Jump",
-          "JumpDestination": {
-            "Position": [-258.5031, 30.373112, 562.27966],
-            "StopDistance": 3
-          },
-          "Comment": "vnav workaround: straight walk; the route ends 55 y short of the NPC near Moghome",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true
-            }
-          }
-        },
-        {
           "DataId": 1012759,
           "Position": [-258.5031, 30.373112, 562.27966],
           "InteractionType": "Interact"
@@ -72,20 +58,6 @@
       "Sequence": 255,
       "TerritoryId": 400,
       "Steps": [
-        {
-          "Position": [-246.28467, 26.309221, 509.10767],
-          "InteractionType": "Jump",
-          "JumpDestination": {
-            "Position": [-261.82965, 30.373112, 557.94604],
-            "StopDistance": 3
-          },
-          "Comment": "vnav workaround: straight walk; the route ends 50 y short of the NPC near Moghome",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true
-            }
-          }
-        },
         {
           "DataId": 1012757,
           "Position": [-261.82965, 30.373112, 557.94604],

@@ -58,13 +58,13 @@ internal sealed class AutoDutyProvider : PluginOperationProvider, IDisposable
     private readonly IClientState _clientState;
     private readonly ICondition _condition;
     private readonly IDutyState _dutyState;
-    private readonly NavmeshIpc _navmesh;
+    private readonly MappingTheRealmIpc _mappingTheRealm;
     private readonly IDutyState.DutyCompletedDelegate _dutyCompleted;
     private bool _loggedSwitchBackFailure;
 
     public AutoDutyProvider(AutoDutyIpc ipc, Configuration configuration, TerritoryData territoryData,
         ILogger<AutoDutyProvider> logger, AutoDutyState operation, IClientState clientState,
-        ICondition condition, IDutyState dutyState, NavmeshIpc navmesh) : base(operation)
+        ICondition condition, IDutyState dutyState, MappingTheRealmIpc mappingTheRealm) : base(operation)
     {
         _ipc = ipc;
         _configuration = configuration;
@@ -74,7 +74,7 @@ internal sealed class AutoDutyProvider : PluginOperationProvider, IDisposable
         _clientState = clientState;
         _condition = condition;
         _dutyState = dutyState;
-        _navmesh = navmesh;
+        _mappingTheRealm = mappingTheRealm;
         _dutyCompleted = _ =>
         {
             if (_clientState.IsLoggedIn)
@@ -236,11 +236,9 @@ internal sealed class AutoDutyProvider : PluginOperationProvider, IDisposable
         try
         {
             var state = GameState();
-            if (_navmesh.GetPathRunning() is not { } running ||
-                _navmesh.GetPathfindInProgress() is not { } pathfinding ||
-                _navmesh.GetSimpleMoveInProgress() is not { } simpleMove)
-                return default;
-            return state with { Idle = state.Idle && !running && !pathfinding && !simpleMove };
+            return _mappingTheRealm.GetPathing() is { } pathing && _mappingTheRealm.GetMoving() is { } moving && _mappingTheRealm.GetPathfinding() is { } planning
+                ? state with { Idle = state.Idle && !pathing && !moving && !planning }
+                : default;
         }
         catch (Exception)
         {

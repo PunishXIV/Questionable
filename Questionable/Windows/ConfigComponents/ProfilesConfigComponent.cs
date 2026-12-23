@@ -146,12 +146,6 @@ internal sealed class ProfilesConfigComponent
 
     private void DrawCharacters()
     {
-        if (ProfileController.CurrentContentId is not { } currentId)
-        {
-            ImGui.TextDisabled(_L("Log in to pick a profile for your character."));
-            return;
-        }
-
         if (autoRetainer.IsReady() && DateTime.Now - _loadedAt > TimeSpan.FromSeconds(2))
         {
             _characters = autoRetainer.GetCharacters();
@@ -160,6 +154,12 @@ internal sealed class ProfilesConfigComponent
 
         if (!autoRetainer.IsReady() || _characters.Count == 0)
         {
+            if (ProfileController.CurrentContentId is not { } currentId)
+            {
+                ImGui.TextDisabled(_L("Log in to pick a profile for your character."));
+                return;
+            }
+
             ImGui.TextWrapped(!autoRetainer.IsReady()
                 ? _L("Install and enable AutoRetainer to see all your characters and quest on several in a row.")
                 : _L("AutoRetainer has no characters yet. Log in to each character once while AutoRetainer is enabled."));
@@ -198,18 +198,23 @@ internal sealed class ProfilesConfigComponent
 
     private void DrawTable(List<(string ContentId, string Name)> characters, bool canTick)
     {
-        using var table = ImRaii.Table("Characters", canTick ? 3 : 2,
+        using var table = ImRaii.Table("Characters", canTick ? 4 : 2,
             ImGuiTableFlags.RowBg | ImGuiTableFlags.BordersInnerH | ImGuiTableFlags.SizingStretchProp,
             new Vector2(Widgets.Available, 0));
         if (!table)
             return;
 
         if (canTick)
+        {
             ImGui.TableSetupColumn("##Ticked", ImGuiTableColumnFlags.WidthFixed, ImGui.GetFrameHeight());
+            ImGui.TableSetupColumn("##LogIn", ImGuiTableColumnFlags.WidthFixed, ImGui.GetFrameHeight());
+        }
+
         ImGui.TableSetupColumn(_L("Character"));
         ImGui.TableSetupColumn(_L("Profile"), ImGuiTableColumnFlags.WidthFixed, 170 * ImGuiHelpers.GlobalScale);
         ImGui.TableHeadersRow();
 
+        bool canLogIn = canTick && characterRun.CanLogIn;
         string[] profiles = ProfileNames();
         if (canTick && characters.Count > 1)
             DrawAllRow(characters, profiles);
@@ -232,6 +237,10 @@ internal sealed class ProfilesConfigComponent
                         Configuration.Characters.EnabledIds.Remove(numericId);
                     Save();
                 }
+
+                ImGui.TableNextColumn();
+                if (contentId != ProfileController.CurrentContentId)
+                    DrawLogIn(numericId, canLogIn);
             }
 
             ImGui.TableNextColumn();
@@ -254,6 +263,20 @@ internal sealed class ProfilesConfigComponent
                 Save();
             }
         }
+    }
+
+    private void DrawLogIn(ulong contentId, bool canLogIn)
+    {
+        using (ImRaii.Disabled(!canLogIn))
+        {
+            if (ImGuiComponentsLocal.IconButton(FontAwesomeIcon.SignInAlt, new Vector2(ImGui.GetFrameHeight())))
+                characterRun.LogIn(_characters.First(x => x.ContentId == contentId));
+        }
+
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+            QstWidgets.Tooltip(canLogIn ? _L("Log in to this character.")
+                : !characterRun.HasLifestream ? _L("Lifestream is needed to switch characters.")
+                : _L("Only works at the title screen, or in game while you're not questing, fighting or in a duty."));
     }
 
     private void DrawResult(ulong contentId)
@@ -292,6 +315,7 @@ internal sealed class ProfilesConfigComponent
             Save();
         }
 
+        ImGui.TableNextColumn();
         ImGui.TableNextColumn();
         ImGui.AlignTextToFramePadding();
         ImGui.TextColored(QstTheme.TextMuted, _L("All characters"));

@@ -283,6 +283,13 @@ public sealed class ActionStepTests
     }
 
     [Theory]
+    [InlineData(1, false, true)]
+    [InlineData(1, true, false)]
+    [InlineData(5, false, false)]
+    public void FailedWalk_NoSecondApproach(int approaches, bool walkFailed, bool expected) =>
+        Assert.Equal(expected, UseItem.UseOnObjectExecutor.CanApproach(approaches, walkFailed));
+
+    [Theory]
     [InlineData(3632u, 3617u, true, 3632u)]
     [InlineData(3632u, 3617u, false, 3617u)]
     [InlineData(3617u, 3617u, true, 3617u)]

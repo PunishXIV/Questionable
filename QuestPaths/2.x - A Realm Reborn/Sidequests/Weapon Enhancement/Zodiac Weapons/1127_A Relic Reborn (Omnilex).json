@@ -36,7 +36,16 @@
           "DataId": 1003075,
           "Position": [440.60822, -0.9374456, -63.35452],
           "InteractionType": "Instruction",
-          "Comment": "Craft/purchase off marketboard an Erudite's Picatrix of Healing and meld 2 Quicktongue Materia III to it."
+          "Comment": "Get an Erudite's Picatrix of Healing melded with two Grade III Quicktongue Materia, then start Questionable again",
+          "ItemId": 2201,
+          "ItemCount": 1,
+          "SkipConditions": {
+            "StepIf": {
+              "Item": {
+                "NotInInventory": false
+              }
+            }
+          }
         },
         {
           "DataId": 1003075,
@@ -47,9 +56,16 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 154,
+      "TerritoryId": 155,
       "Steps": [
         {
+          "DataId": 2003993,
+          "Position": [532.5856, 350.60657, -710.99414],
+          "InteractionType": "Interact",
+          "SkipConditions": { "StepIf": { "DutiesUnlocked": [74] } }
+        },
+        {
+          "TerritoryId": 154,
           "InteractionType": "Duty",
           "DutyOptions": {
             "ContentFinderConditionId": 74,
@@ -83,9 +99,35 @@
     },
     {
       "Sequence": 7,
-      "TerritoryId": 154,
+      "TerritoryId": 140,
+      "Comment": "Amdapor Keep requires completing The Aurum Vale",
       "Steps": [
         {
+          "DataId": 1005021,
+          "Position": [-472.49567, 23.008797, -355.00116],
+          "InteractionType": "AcceptQuest",
+          "PickUpQuestId": 1014,
+          "SkipConditions": { "StepIf": { "QuestsCompleted": [1014], "DutiesUnlocked": [5] } }
+        },
+        {
+          "TerritoryId": 1,
+          "InteractionType": "Duty",
+          "Comment": "Amdapor Keep requires completing The Aurum Vale, skip if it has been completed before",
+          "DutyOptions": {
+            "ContentFinderConditionId": 5,
+            "Enabled": true
+          },
+          "SkipConditions": { "StepIf": { "QuestsCompleted": [1135], "DutiesCompleted": [5] } }
+        },
+        {
+          "DataId": 1005021,
+          "Position": [-472.49567, 23.008797, -355.00116],
+          "InteractionType": "AcceptQuest",
+          "PickUpQuestId": 1135,
+          "SkipConditions": { "StepIf": { "QuestsCompleted": [1135], "DutiesUnlocked": [14] } }
+        },
+        {
+          "TerritoryId": 154,
           "InteractionType": "Duty",
           "DutyOptions": {
             "ContentFinderConditionId": 14,
@@ -126,22 +168,49 @@
           "ItemId": 2192
         },
         {
-          "DataId": 768,
           "Position": [-317.9305, -39.35494, -298.3956],
           "InteractionType": "Combat",
           "EnemySpawnType": "OverworldEnemies",
-          "KillEnemyDataIds": [
-            766,
-            767,
-            768
-          ],
-          "CompletionQuestVariablesFlags": [
-            {"Low": 8},
+          "ComplexCombatData": [
             {
-              "High": 8,
-              "Low": 8
+              "DataId": 767,
+              "NameId": 1829,
+              "MinimumKillCount": 8,
+              "CompletionQuestVariablesFlags": [
+                { "Low": 8 },
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
             },
-          null,null,null,null
+            {
+              "DataId": 766,
+              "NameId": 1828,
+              "MinimumKillCount": 8,
+              "CompletionQuestVariablesFlags": [
+                null,
+                { "High": 8 },
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "DataId": 768,
+              "NameId": 1830,
+              "MinimumKillCount": 8,
+              "CompletionQuestVariablesFlags": [
+                null,
+                { "Low": 8 },
+                null,
+                null,
+                null,
+                null
+              ]
+            }
           ]
         }
       ]
@@ -159,9 +228,21 @@
     },
     {
       "Sequence": 12,
-      "TerritoryId": 154,
+      "TerritoryId": 1,
       "Steps": [
         {
+          "InteractionType": "EquipItem",
+          "ItemId": 2192
+        },
+        {
+          "DataId": 2003994,
+          "Position": [-336.8429, -22.38501, 435.59924],
+          "TerritoryId": 145,
+          "InteractionType": "Interact",
+          "SkipConditions": { "StepIf": { "DutiesUnlocked": [75] } }
+        },
+        {
+          "TerritoryId": 154,
           "InteractionType": "Duty",
           "DutyOptions": {
             "ContentFinderConditionId": 75,
@@ -254,6 +335,10 @@
           "DataId": 1008119,
           "Position": [62.333008, 31.28805, -739.98627],
           "InteractionType": "PurchaseItem",
+          "PurchaseMenu": {
+            "ExcelSheet": "SpecialShop",
+            "Key": 1769781
+          },
           "ItemId": 6267,
           "ItemCount": 1
         },

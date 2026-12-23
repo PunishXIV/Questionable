@@ -9,17 +9,11 @@ namespace Questionable.Functions;
 internal sealed unsafe class AetheryteFunctions
 (
     IServiceProvider serviceProvider,
-    ILogger<AetheryteFunctions> logger,
     IDataManager dataManager)
 {
-    private const uint TeleportAction = 5;
-    private const uint ReturnAction = 6;
     private readonly IDataManager _dataManager = dataManager;
-    private readonly ILogger<AetheryteFunctions> _logger = logger;
 
     private readonly IServiceProvider _serviceProvider = serviceProvider;
-
-    public DateTime ReturnRequestedAt { get; set; } = DateTime.MinValue;
 
     private Dictionary<uint, uint>? _cosmicAethernets;
 
@@ -61,17 +55,6 @@ internal sealed unsafe class AetheryteFunctions
         return IsAetheryteUnlocked((uint)aetheryteLocation, out byte _);
     }
 
-    public bool CanTeleport(EAetheryteLocation aetheryteLocation)
-    {
-        if ((ushort)aetheryteLocation == PlayerState.Instance()->HomeAetheryteId &&
-            ActionManager.Instance()->GetActionStatus(ActionType.Action, ReturnAction) == 0)
-        {
-            return true;
-        }
-
-        return ActionManager.Instance()->GetActionStatus(ActionType.Action, TeleportAction) == 0;
-    }
-
     public bool IsTeleportUnlocked()
     {
         uint unlockLink = _dataManager.GetExcelSheet<Action>()
@@ -80,34 +63,6 @@ internal sealed unsafe class AetheryteFunctions
             .RowId;
         return UIState.Instance()->IsUnlockLinkUnlocked(unlockLink);
     }
-
-    public bool TeleportAetheryte(uint aetheryteId)
-    {
-        if (IsAetheryteUnlocked(aetheryteId, out byte subIndex))
-        {
-            if (aetheryteId == PlayerState.Instance()->HomeAetheryteId &&
-                ActionManager.Instance()->GetActionStatus(ActionType.Action, ReturnAction) == 0)
-            {
-                ReturnRequestedAt = DateTime.Now;
-                if (ActionManager.Instance()->UseAction(ActionType.Action, ReturnAction))
-                {
-                    _logger.LogInformation("Using 'return' for home aetheryte");
-                    return true;
-                }
-            }
-
-            if (ActionManager.Instance()->GetActionStatus(ActionType.Action, TeleportAction) == 0)
-            {
-                // Return isn't available or goes to another aetheryte.
-                _logger.LogInformation("Teleporting to aetheryte {AetheryteId}", aetheryteId);
-                return Telepo.Instance()->Teleport(aetheryteId, subIndex);
-            }
-        }
-
-        return false;
-    }
-
-    public bool TeleportAetheryte(EAetheryteLocation aetheryteLocation) => TeleportAetheryte((uint)aetheryteLocation);
 
     public bool IsFreeAetheryte(EAetheryteLocation aetheryteLocation)
     {

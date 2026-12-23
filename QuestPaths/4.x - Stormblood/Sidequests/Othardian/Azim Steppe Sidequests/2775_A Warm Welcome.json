@@ -18,10 +18,10 @@
             6693
           ],
           "CompletionQuestVariablesFlags": [
-            {
-              "High": 1
-            },
             null,
+            {
+              "Low": 3
+            },
             null,
             null,
             null,

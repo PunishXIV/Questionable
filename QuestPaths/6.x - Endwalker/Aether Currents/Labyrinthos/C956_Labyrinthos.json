@@ -20,16 +20,6 @@
           "AetherCurrentId": 2818315
         },
         {
-          "Position": [-102.94707, -29.933468, 674.6727],
-          "InteractionType": "WalkTo",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true,
-              "AetherCurrentUnlocked": 2818317
-            }
-          }
-        },
-        {
           "DataId": 2011986,
           "Position": [-128.06903, -20.523438, 676.7223],
           "InteractionType": "AttuneAetherCurrent",

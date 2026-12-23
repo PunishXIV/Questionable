@@ -1,4 +1,6 @@
 using System.Globalization;
+using System.Numerics;
+using Questionable.AutoGen;
 using Dalamud.Plugin.Services;
 using NSubstitute;
 using Questionable.Controller.Steps.Shared;
@@ -7,6 +9,7 @@ using Questionable.Domain;
 using Questionable.Functions;
 using Questionable.Model;
 using Questionable.Model.Questing;
+using Questionable.Tests.AutoGen;
 using Questionable.Tests.TestData;
 using Xunit;
 
@@ -92,5 +95,18 @@ public sealed class AetherCurrentZoneTests
         Assert.Equal(found.Keys.Order(), QuestData.AetherCurrentZoneQuests.Keys.Order());
         foreach ((ushort zone, SortedSet<ushort> quests) in found)
             Assert.Equal(quests, QuestData.AetherCurrentZoneQuests[zone].Order());
+    }
+
+    [GameDataFact]
+    public void Zones_KnowEverySpot()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+        AetherCurrentData currents = new(gameData);
+
+        Assert.All(QuestData.AetherCurrentZoneQuests.Keys, x => Assert.Equal(x >= 1187 ? 10 : 4, currents.Spots(x).Count));
+        AetherCurrentData.Spot spot = currents.Spots(397).Single(x => x.Id == 2818057);
+        Assert.Equal(2006189u, spot.DataId);
+        Assert.True(Vector3.Distance(new(-332.9f, 126.8f, -30f), spot.Position) < 1);
     }
 }

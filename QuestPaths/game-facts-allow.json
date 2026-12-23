@@ -25,7 +25,6 @@
   {"Quest": 4359, "Check": "sequence", "Seq": 6, "Reason": "Leftover sequence the game's script doesn't have; never reached"},
   {"Quest": 4390, "Check": "sequence", "Seq": 5, "Reason": "Leftover sequence the game's script doesn't have; never reached"},
   {"Quest": 4455, "Check": "marker", "Seq": 255, "Reason": "The wind confluence sits on the unnamed marker object; interacting with it is intended"},
-  {"Quest": 4601, "Check": "marker", "Seq": 4, "Reason": "Two portals to A-4 Research share the spot; this one shows the quest's own prompt"},
   {"Quest": 4670, "Check": "sequence", "Seq": 2, "Reason": "Leftover sequence the game's script doesn't have; never reached"},
   {"Quest": 5320, "Check": "sequence", "Seq": 1, "Reason": "Leftover sequence the game's script doesn't have; never reached"},
   {"Quest": 5425, "Check": "marker", "Seq": 7, "Reason": "The event's egg usher stands next to Nonotta and takes the player in"},

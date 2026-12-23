@@ -366,6 +366,31 @@ public sealed class QuestFunctionsTests
         Assert.Equal(lockedLevel, _functions.LevelLockedMainScenario()?.Quest.Level);
     }
 
+    [Theory]
+    [InlineData(20, 50, true)]
+    [InlineData(20, 46, false)]
+    [InlineData(60, 46, false)]
+    public void StoryOnGatherer_UsesCombatLevel(int gathererLevel, int combatLevel, bool available)
+    {
+        GuideShows(4521, level: 49);
+        _state.CurrentLevel = (short)gathererLevel;
+        _state.CombatJobLevel = (short)combatLevel;
+
+        Assert.Equal(available ? new QuestId(4521) : null, _functions.GetMainScenarioQuest().Item1.CurrentQuest);
+        Assert.Equal(available, _functions.IsReadyToAcceptQuest(new QuestId(4521)));
+        Assert.Equal(available ? null : (short)combatLevel, _functions.LevelLockedMainScenario()?.PlayerLevel);
+    }
+
+    [Fact]
+    public void SideQuestOnGatherer_UsesOwnLevel()
+    {
+        _catalog.Add(TestQuestInfo.Create(1113, level: 25));
+        _state.CurrentLevel = 20;
+        _state.CombatJobLevel = 50;
+
+        Assert.False(_functions.IsReadyToAcceptQuest(new QuestId(1113)));
+    }
+
     [Fact]
     public void AcceptedClassQuest_BeforeNewMsq()
     {
@@ -507,6 +532,23 @@ public sealed class QuestFunctionsTests
         TrackCollectQuest(held: 0);
 
         Assert.Equal(new QuestId(4040), _functions.GetCurrentQuestInternal(allowNewMsq: true).CurrentQuest);
+    }
+
+    [Fact]
+    public void ClassQuest_CurrentAfterHandingOver()
+    {
+        QuestStep fish = new(EInteractionType.Fish, null, null, 137) { ItemsToGather = [new() { ItemId = 4898, ItemCount = 10 }] };
+        _catalog.Add(TestQuestInfo.Create(1114), QuestTestData.Seq(3, fish),
+            QuestTestData.Seq(255, new QuestStep(EInteractionType.CompleteQuest, 1000857, null, 129)));
+        GuideShows(4521, level: 49);
+        _state.CurrentLevel = 75;
+        _state.CombatJobLevel = 46;
+        _state.TrackedQuestIds = [1114];
+        _state.Accepted.Add(1114);
+        _state.Sequences[1114] = 255;
+        _state.Collects[1114] = [(4898, 10)];
+
+        Assert.Equal(new QuestId(1114), _functions.GetCurrentQuestInternal(allowNewMsq: true).CurrentQuest);
     }
 
     private void TrackCollectQuest(int held)

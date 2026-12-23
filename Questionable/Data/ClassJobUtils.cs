@@ -154,6 +154,16 @@ internal sealed class ClassJobUtils
             .FirstOrDefault();
     }
 
+    internal unsafe Job? StoryJobToSwitchTo()
+    {
+        Job current = (Job)PlayerState.Instance()->CurrentClassJobId;
+        if (!current.IsCrafter() && !current.IsGatherer())
+            return null;
+
+        Job combatJob = LookupConfiguredJob(EExtendedClassJob.ConfiguredCombatJob);
+        return combatJob == Job.ADV ? null : combatJob;
+    }
+
     internal unsafe ReadOnlyCollection<(Job ClassJob, short Level, short ItemLevel)> GetJobGearSets(bool combatOnly = true)
     {
         List<(Job, short, short)> jobs = [];

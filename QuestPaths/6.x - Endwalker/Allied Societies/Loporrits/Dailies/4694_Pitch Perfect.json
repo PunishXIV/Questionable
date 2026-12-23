@@ -31,31 +31,10 @@
       "Steps": [
         {
           "DataId": 2013257,
-          "Position": [-703.4422, -140.39087, -430.8928],
-          "InteractionType": "WalkTo",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true
-            }
-          }
-        },
-        {
-          "DataId": 2013257,
           "Position": [-705.8821, -141.39085, -432.8861],
           "InteractionType": "Action",
           "Action": "Hop-step",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 4}]
-        },
-        {
-          "DataId": 2013256,
-          "Position": [-741.02594, -139.70995, -535.57477],
-          "InteractionType": "WalkTo",
-          "Action": "Hop-step",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true
-            }
-          }
         },
         {
           "DataId": 2013256,

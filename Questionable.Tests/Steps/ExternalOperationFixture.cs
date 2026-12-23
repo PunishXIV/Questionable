@@ -22,7 +22,6 @@ internal sealed class ExternalOperationFixture : IDisposable
     public FeeshIpc Feesh { get; }
     public AutoDutyIpc AutoDuty { get; }
     public BossModIpc BossMod { get; }
-    public NavmeshIpc Navmesh { get; }
     public MappingTheRealmIpc MappingTheRealm { get; }
     public CraftingState Crafting { get; }
     public PurchaseState Purchase { get; }
@@ -49,16 +48,15 @@ internal sealed class ExternalOperationFixture : IDisposable
         Feesh = new(NullLogger<FeeshIpc>.Instance, Fishing, Framework);
         AutoDuty = new();
         BossMod = new(new Configuration(), null!, Substitute.For<ICommandManager>(), NullLogger<BossModIpc>.Instance, Substitute.For<IChatGui>());
-        Navmesh = new();
         MappingTheRealm = new(NullLogger<MappingTheRealmIpc>.Instance, new Configuration());
         Movement = new(MappingTheRealm, Client, null!, null!, Objects,
             Framework, new Lazy<OperationCoordinator>(() => Coordinator!), NullLogger<MovementController>.Instance);
         Combat = new(combatModules ?? [], Movement, Substitute.For<ITargetManager>(), Objects,
-            Condition, Client, null!, null!, Framework, new Configuration(), Substitute.For<Dalamud.Plugin.IDalamudPluginInterface>(),
+            Condition, Client, null!, null!, null!, Framework, new Configuration(), Substitute.For<Dalamud.Plugin.IDalamudPluginInterface>(),
             NullLogger<CombatController>.Instance);
         GatheringController = new(Gather, Gathering, Movement, Condition, Substitute.For<IDataManager>());
         _dutyProvider = new(AutoDuty, new Configuration(), null!, NullLogger<AutoDutyProvider>.Instance,
-            new(), Client, Condition, Substitute.For<IDutyState>(), Navmesh);
+            new(), Client, Condition, Substitute.For<IDutyState>(), MappingTheRealm);
         // Out of order on purpose: the coordinator sorts them.
         Providers =
         [

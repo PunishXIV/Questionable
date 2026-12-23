@@ -69,19 +69,6 @@
       "TerritoryId": 156,
       "Steps": [
         {
-          "Position": [-159.67096, 2.7818115, -634.4776],
-          "InteractionType": "Jump",
-          "JumpDestination": {
-            "Position": [-169.94295, 13.794385, -610.4647]
-          },
-          "Comment": "vnav workaround: straight walk; From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh. Camp Revenant's Toll (top)",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true
-            }
-          }
-        },
-        {
           "Position": [-169.3748, 13.709051, -610.729],
           "InteractionType": "WalkTo"
         }
@@ -91,19 +78,6 @@
       "Sequence": 6,
       "TerritoryId": 156,
       "Steps": [
-        {
-          "Position": [-169.3748, 13.709051, -610.729],
-          "InteractionType": "Jump",
-          "JumpDestination": {
-            "Position": [-183.43071, -2.638534, -595.8602]
-          },
-          "Comment": "vnav workaround: straight walk; From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true
-            }
-          }
-        },
         {
           "Position": [-227.08566, 13.4605465, -670.02313],
           "InteractionType": "WalkTo"

@@ -286,7 +286,7 @@ internal sealed class QuestFunctions
             !catalog.TryGetQuest(questId, out Quest? quest) || IsQuestAcceptedOrComplete(questId))
             return null;
 
-        short playerLevel = state.CurrentLevel;
+        short playerLevel = state.StoryLevel;
         if (playerLevel == 0 || quest.Info.Level <= playerLevel || !IsReadyToAcceptQuest(questId, ignoreLevel: true))
             return null;
 
@@ -350,7 +350,7 @@ internal sealed class QuestFunctions
         if (!IsReadyToAcceptQuest(currentQuest, ignoreLevel: true))
             return (QuestReference.NoQuest(MainScenarioQuestState.Unavailable), _LF("Not ready to accept quest {0}", currentQuest.Value));
 
-        short currentLevel = state.CurrentLevel;
+        short currentLevel = state.StoryLevel;
         if (currentLevel != 0 && catalog.TryGetQuest(currentQuest, out Quest? levelQuest) &&
             levelQuest.Info.Level > currentLevel)
             return (QuestReference.NoQuest(MainScenarioQuestState.Unavailable), _L("Low level"));
@@ -460,7 +460,9 @@ internal sealed class QuestFunctions
         sequence == 255 && catalog.TryGetQuest(new QuestId(questId), out Quest? quest) &&
         quest.FindSequence(255)?.Steps is { Count: > 0 } steps &&
         steps.All(x => x.InteractionType == EInteractionType.CompleteQuest) &&
-        state.CollectGoals(questId).Any(x => x.Count >= 2 && state.ItemCount(x.ItemId) < x.Count);
+        state.CollectGoals(questId).Any(x => x.Count >= 2 && state.ItemCount(x.ItemId) < x.Count &&
+            // Items the path gets itself can be handed in before the last stage (1114).
+            !quest.AllSteps().Any(y => y.Step.ItemId == x.ItemId || y.Step.ItemsToGather.Any(z => z.ItemId == x.ItemId)));
 
     public bool OnlyTurnInLeft(Quest quest, byte sequence) =>
         quest.Root.Disabled && sequence == 255 && IsQuestAccepted(quest.Id) && IsReadyToCompleteQuest(quest);
@@ -744,7 +746,7 @@ internal sealed class QuestFunctions
 
         if (!ignoreLevel)
         {
-            short currentLevel = state.CurrentLevel;
+            short currentLevel = info is { IsMainScenarioQuest: true } ? state.StoryLevel : state.CurrentLevel;
             if (currentLevel != 0 && quest != null && quest.Info.Level > currentLevel)
                 return false;
         }

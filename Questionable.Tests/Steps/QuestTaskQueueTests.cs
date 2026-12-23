@@ -1,8 +1,13 @@
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Plugin.Services;
 using Microsoft.Extensions.Logging.Abstractions;
 using NSubstitute;
 using Questionable.Controller;
 using Questionable.Controller.Steps;
+using Questionable.Controller.Steps.Interactions;
+using Questionable.Controller.Steps.Movement;
 using Questionable.Controller.Steps.Shared;
 using Questionable.Controller.Utils;
 using Questionable.Model.Questing;
@@ -103,6 +108,34 @@ public sealed class QuestTaskQueueTests
         Assert.Null(context.Controller.EndActionOnce);
     }
 
+    [Theory]
+    [InlineData(typeof(UseItem.UseOnObjectExecutor), true, true, true)]
+    [InlineData(typeof(UseItem.UseOnObjectExecutor), false, true, false)]
+    [InlineData(typeof(MoveTo.Executor), true, true, true)]
+    [InlineData(typeof(MoveTo.Executor), false, false, false)]
+    [InlineData(typeof(Capture.Executor), true, false, false)]
+    [InlineData(typeof(Combat.Executor), true, true, false)]
+    [InlineData(typeof(Combat.Executor), false, false, false)]
+    public void FailedWalk_FightsOrRetriesItem(Type executor, bool inCombat, bool survives, bool startsFight)
+    {
+        using var context = new SkipTestContext(automatic: true, stepCount: 1);
+        context.RunExecutor(executor, inCombat);
+
+        Assert.Equal(survives, context.Controller.SurvivesFailedWalk(MovementController.PathfindingFailureReason.ProviderFault));
+
+        Assert.Equal(startsFight, context.Queue.RemainingTasks.OfType<Combat.Task>().Any());
+        Assert.Equal(startsFight, context.Queue.CurrentTaskExecutor == null);
+    }
+
+    [Fact]
+    public void CancelledWalk_StillStops()
+    {
+        using var context = new SkipTestContext(automatic: true, stepCount: 1);
+        context.RunExecutor(typeof(UseItem.UseOnObjectExecutor), inCombat: true);
+
+        Assert.False(context.Controller.SurvivesFailedWalk(MovementController.PathfindingFailureReason.Cancelled));
+    }
+
     private sealed class SkipTestContext : IDisposable
     {
         private readonly ExternalOperationFixture _operations = new();
@@ -112,6 +145,18 @@ public sealed class QuestTaskQueueTests
         public QuestController.QuestProgress Progress { get; }
         public TaskQueue Queue { get; } = new(NullLogger.Instance);
         public List<string> StopEffects { get; } = [];
+
+        public void RunExecutor(Type type, bool inCombat)
+        {
+            _operations.Condition[ConditionFlag.InCombat].Returns(inCombat);
+            TestQuestController.Set(Controller, "_condition", _operations.Condition);
+            Type parent = typeof(MiniTaskController<QuestController>);
+            parent.GetField("_condition", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(Controller, _operations.Condition);
+            parent.GetField("_logger", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(Controller, NullLogger<QuestController>.Instance);
+            Queue.CurrentTaskExecutor = type == typeof(MoveTo.Executor)
+                ? new MoveTo.Executor(_operations.Movement, _operations.Objects)
+                : (ITaskExecutor)RuntimeHelpers.GetUninitializedObject(type);
+        }
 
         public SkipTestContext(bool automatic, int stepCount, bool problemStops = true)
         {

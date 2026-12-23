@@ -1,4 +1,5 @@
-﻿using FFXIVClientStructs.FFXIV.Client.Game;
+﻿using Dalamud.Game.Text.SeStringHandling;
+using FFXIVClientStructs.FFXIV.Client.Game;
 using Lumina.Excel.Sheets;
 using Quest = Questionable.Domain.Quest;
 namespace Questionable.Controller.Steps.Shared;
@@ -115,10 +116,10 @@ internal static class RedeemRewardItems
     (
         GameFunctions gameFunctions,
         ICondition condition,
-        DalamudInitializer dalamudInitializer,
+        TaskToastClassifier toastClassifier,
         QuestData questData,
         IDataManager dataManager,
-        ILogger<RedeemRewardItems.Executor> logger) : TaskExecutor<Task>, ITaskExecutor.IExtraTaskCreator
+        ILogger<RedeemRewardItems.Executor> logger) : TaskExecutor<Task>, ITaskExecutor.IExtraTaskCreator, IToastAware
     {
         private static readonly TimeSpan MinimumCastTime = TimeSpan.FromSeconds(4);
 
@@ -126,8 +127,8 @@ internal static class RedeemRewardItems
 
         private DateTime _giveUpAt;
         private DateTime _continueAt;
-        private DateTime? _settledAt;
         private bool _usedItem;
+        private bool _refused;
         private int _itemCountBeforeUse;
 
         protected override bool Start()
@@ -142,6 +143,12 @@ internal static class RedeemRewardItems
             return true;
         }
 
+        public bool OnErrorToast(SeString message)
+        {
+            _refused |= _usedItem && toastClassifier.IsItemRefused(message.TextValue);
+            return false;
+        }
+
         public override unsafe ETaskResult Update()
         {
             InventoryManager* inventoryManager = InventoryManager.Instance();
@@ -152,22 +159,16 @@ internal static class RedeemRewardItems
 
             bool timedOut = DateTime.Now > _giveUpAt;
 
+            if (_refused || (!_usedItem && timedOut))
+            {
+                // Don't queue a refused item again until the stack changes.
+                AttemptedItems[Task.ItemReward.ItemId] = inventoryManager->GetInventoryItemCount(Task.ItemReward.ItemId);
+                logger.LogInformation("Couldn't use {Item}, skipping it", Task.ItemReward.Name);
+                return ETaskResult.TaskComplete;
+            }
+
             if (!_usedItem)
             {
-                if (timedOut)
-                {
-                    // Don't queue a refused item again until the stack changes.
-                    AttemptedItems[Task.ItemReward.ItemId] = inventoryManager->GetInventoryItemCount(Task.ItemReward.ItemId);
-                    logger.LogInformation("Couldn't use {Item}, skipping it", Task.ItemReward.Name);
-                    return ETaskResult.TaskComplete;
-                }
-
-                if (dalamudInitializer.FlagGearUnequippable)
-                {
-                    dalamudInitializer.FlagGearUnequippable = false;
-                    return ETaskResult.TaskComplete;
-                }
-
                 if (!IsReadyToUseItem())
                     return ETaskResult.StillRunning;
 
@@ -216,10 +217,6 @@ internal static class RedeemRewardItems
                 return ETaskResult.StillRunning;
             }
 
-            // A teleport asked for during the animation lock never starts.
-            if (used && !timedOut && !SettledAfterUse())
-                return ETaskResult.StillRunning;
-
             // A stop mid-cast must not hide the rest of the stack.
             if (!used)
                 AttemptedItems[Task.ItemReward.ItemId] = _itemCountBeforeUse;
@@ -236,18 +233,6 @@ internal static class RedeemRewardItems
             inventoryManager->GetInventoryItemCount(Task.ItemReward.ItemId) > 0 &&
             !Task.ItemReward.IsUnlocked() &&
             (Task.ItemReward.Type is not EItemRewardType.Coffer || GameFunctions.GetFreeInventorySlots() > 0);
-
-        private bool SettledAfterUse()
-        {
-            if (IsAnimationLocked() || condition[ConditionFlag.Casting] || gameFunctions.IsOccupied())
-            {
-                _settledAt = null;
-                return false;
-            }
-
-            _settledAt ??= DateTime.Now.AddSeconds(1);
-            return DateTime.Now >= _settledAt;
-        }
 
         private static unsafe bool IsAnimationLocked() =>
             ActionManager.Instance() is var actionManager && actionManager != null && actionManager->AnimationLock > 0;

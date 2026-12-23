@@ -6,6 +6,7 @@ using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Event;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
+using Questionable.Controller.Steps.Interactions;
 using Questionable.Controller.Steps.Shared;
 namespace Questionable.Windows.QuestComponents;
 
@@ -17,6 +18,7 @@ internal sealed partial class ActiveQuestComponent
     CharacterRun characterRun,
     RetainerPass retainerPass,
     QuestStopPolicy stopPolicy,
+    StoryCatchUp storyCatchUp,
     OperationCoordinator operations,
     MovementController movementController,
     CombatController combatController,
@@ -322,6 +324,21 @@ internal sealed partial class ActiveQuestComponent
             }
             else
                 DrawTrackedQuests(trackedQuests);
+        }
+
+        if (IsActive)
+            _lastActive = Environment.TickCount64;
+        else if (storyCatchUp.Enabled && questFunctions.LevelLockedMainScenario() != null)
+        {
+            string label = _L("Start");
+            float width = Math.Max(110f * ImGuiHelpers.GlobalScale, ImGuiComponents.GetIconButtonWithTextWidth(FontAwesomeIcon.Play, label));
+            using (ImRaii.Disabled(Environment.TickCount64 - _lastActive < 500))
+            {
+                if (QstWidgets.BigButton(FontAwesomeIcon.Play, label, width))
+                    StartRun();
+            }
+
+            ImGui.SameLine();
         }
 
         if (QstWidgets.RailButton(FontAwesomeIcon.Stop, _L("Stop"), _L("Stop all actions now.")))
@@ -875,6 +892,11 @@ internal sealed partial class ActiveQuestComponent
         if (questProgressInfo == null)
             questController.SetNextQuest(currentQuest.Quest);
 
+        StartRun();
+    }
+
+    private void StartRun()
+    {
         if (questStarter.TryResume("UI start"))
             return;
 

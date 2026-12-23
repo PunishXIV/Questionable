@@ -58,9 +58,9 @@ internal sealed class JournalTable(
         return table;
     }
 
-    public static void BeginRow()
+    public static void BeginRow(float height = 0)
     {
-        ImGui.TableNextRow();
+        ImGui.TableNextRow(ImGuiTableRowFlags.None, height);
         ImGui.TableNextColumn();
     }
 
@@ -96,10 +96,14 @@ internal sealed class JournalTable(
 
     public void QuestRow(IQuestInfo questInfo, string source, string? label = null, bool? unlocked = null)
     {
-        questRegistry.TryGetQuest(questInfo.QuestId, out Quest? quest);
+        // Every row needs the same height, or the list jumps while scrolling past skipped rows.
+        float height = MathF.Ceiling(ImGui.GetTextLineHeightWithSpacing()) + 1 + ImGui.GetStyle().CellPadding.Y * 2;
+        BeginRow(height);
+        if (!ImGui.IsRectVisible(new Vector2(1, height)))
+            return;
 
+        questRegistry.TryGetQuest(questInfo.QuestId, out Quest? quest);
         EReportState state = quest != null ? questReporter.StatusFor(quest).State : EReportState.Unknown;
-        BeginRow();
         using (ImRaii.PushColor(ImGuiCol.Text, ReportUi.Color(state), state != EReportState.Unknown))
             ImGui.TreeNodeEx(label ?? GetName(questInfo, quest),
                 ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.NoTreePushOnOpen | ImGuiTreeNodeFlags.SpanFullWidth);

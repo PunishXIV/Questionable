@@ -14,21 +14,6 @@
         {
           "DataId": 1054635,
           "Position": [493.2173, 142.24991, 783.0471],
-          "InteractionType": "WalkTo",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true,
-              "NearPosition": {
-                "Position": [493.2173, 142.24991, 783.0471],
-                "TerritoryId": 1187,
-                "MaximumDistance": 20
-              }
-            }
-          }
-        },
-        {
-          "DataId": 1054635,
-          "Position": [493.2173, 142.24991, 783.0471],
           "InteractionType": "AcceptQuest"
         }
       ]
@@ -37,21 +22,6 @@
       "Sequence": 1,
       "TerritoryId": 1187,
       "Steps": [
-        {
-          "DataId": 1055810,
-          "Position": [530.44934, 107.13501, 539.0554],
-          "InteractionType": "WalkTo",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true,
-              "NearPosition": {
-                "Position": [530.44934, 107.13501, 539.0554],
-                "TerritoryId": 1187,
-                "MaximumDistance": 20
-              }
-            }
-          }
-        },
         {
           "DataId": 1055810,
           "Position": [530.44934, 107.13501, 539.0554],
@@ -104,21 +74,6 @@
       "Sequence": 255,
       "TerritoryId": 1187,
       "Steps": [
-        {
-          "DataId": 1054635,
-          "Position": [493.2173, 142.24991, 783.0471],
-          "InteractionType": "WalkTo",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true,
-              "NearPosition": {
-                "Position": [493.2173, 142.24991, 783.0471],
-                "TerritoryId": 1187,
-                "MaximumDistance": 20
-              }
-            }
-          }
-        },
         {
           "DataId": 1054635,
           "Position": [493.2173, 142.24991, 783.0471],

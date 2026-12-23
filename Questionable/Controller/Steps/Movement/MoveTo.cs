@@ -6,9 +6,9 @@ internal static class MoveTo
     // Steps without a position in these zones still have to be there.
     private static readonly HashSet<uint> PlaceBoundTerritories = [212, 351, 128, 131, 133, 419];
 
-    // MappingTheRealm 1.2.3.4 plans the jump itself.
-    internal static Vector3 Goal(QuestStep step, Vector3 position, bool replacesVnavmesh) =>
-        replacesVnavmesh && step is { InteractionType: EInteractionType.Jump, JumpDestination: { } landing }
+    // MappingTheRealm plans the jump itself.
+    internal static Vector3 Goal(QuestStep step, Vector3 position) =>
+        step is { InteractionType: EInteractionType.Jump, JumpDestination: { } landing }
             ? landing.Position
             : position;
 
@@ -31,7 +31,8 @@ internal static class MoveTo
                 return [new Travel.Task(nextZone, null, null)];
 
             if (step.Position != null)
-                return CreateMoveTasks(step, step.Position.Value, Travel.Escorts(sequence));
+                return CreateMoveTasks(sequence, step, step.Position.Value, Travel.Escorts(sequence),
+                    Travel.StaysWithNpc(sequence, step));
             if (step is
                 {
                     InteractionType: EInteractionType.AttuneAetheryte
@@ -39,11 +40,11 @@ internal static class MoveTo
                     Aetheryte: { } aetheryteLocation
                 })
             {
-                return CreateMoveTasks(step, aetheryteData.Locations[aetheryteLocation]);
+                return CreateMoveTasks(sequence, step, aetheryteData.Locations[aetheryteLocation]);
             }
 
             if (step is { InteractionType: EInteractionType.AttuneAethernetShard, AethernetShard: { } aethernetShard })
-                return CreateMoveTasks(step, aetheryteData.Locations[aethernetShard]);
+                return CreateMoveTasks(sequence, step, aetheryteData.Locations[aethernetShard]);
 
             List<ITask> tasks = [];
             if (clientState.TerritoryType != step.TerritoryId &&
@@ -55,7 +56,7 @@ internal static class MoveTo
             return tasks;
         }
 
-        private IEnumerable<ITask> CreateMoveTasks(QuestStep step, Vector3 destination, bool escort = false)
+        private IEnumerable<ITask> CreateMoveTasks(QuestSequence sequence, QuestStep step, Vector3 destination, bool escort = false, bool stay = false)
         {
             if (step.InteractionType == EInteractionType.Jump && step.JumpDestination != null &&
                 (objectTable[0]!.Position - step.JumpDestination.Position).Length() <=
@@ -65,12 +66,13 @@ internal static class MoveTo
                 yield break;
             }
 
-            destination = Goal(step, destination, MappingTheRealmIpc.ReplacesVnavmesh);
+            destination = Goal(step, destination);
             yield return Travel.CanTravel(step)
-                ? new Travel.Task(step.TerritoryId, destination, Travel.InteractTarget(step), Travel.StopRange(step),
+                ? new Travel.Task(step.TerritoryId, destination, Travel.InteractTarget(step), Travel.StopRange(sequence, step),
                     Travel.Follows(step) || escort && step.Mount == false,
                     step is { InteractionType: EInteractionType.WalkTo, Mount: false } ? step.DataId : null, OnFoot: Travel.OnFoot(step),
-                    StopWithin: Travel.HoldBack(step), Redo: Travel.RedoAfterFight(step))
+                    StopWithin: Travel.HoldBack(step), Redo: Travel.RedoAfterFight(step),
+                    StayInZone: stay)
                 : new Task(step, destination);
         }
     }

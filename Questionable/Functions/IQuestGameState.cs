@@ -23,6 +23,7 @@ internal interface IQuestGameState : IPrerequisiteState
     int ItemCount(uint itemId);
 
     short CurrentLevel { get; }
+    short StoryLevel { get; }
     short MaxLevel { get; }
     byte CurrentClassJobId { get; }
     IReadOnlyList<short> ClassJobLevels { get; }

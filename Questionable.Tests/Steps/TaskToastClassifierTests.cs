@@ -96,4 +96,15 @@ public sealed class TaskToastClassifierTests
 
         Assert.Equal(expected, classifier.IsBusy(text));
     }
+
+    [Theory]
+    [InlineData("Unable to use the set of gladiator's plundered arms (Lv. 15). You cannot carry more than one plundered falchion.", true)]
+    [InlineData("Unable to use at this time.", false)]
+    public void ItemRefusal_OnlyItsOwnTexts(string text, bool expected)
+    {
+        var classifier = new TaskToastClassifier(null, new Regex("^Action canceled\\.$"), null,
+            itemRefusedRegexes: [null, new Regex(@"Unable to use (.*)\. You cannot carry more than one (.*)\.")]);
+
+        Assert.Equal(expected, classifier.IsItemRefused(text));
+    }
 }

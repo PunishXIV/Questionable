@@ -248,16 +248,19 @@ internal static class UseItem
         IQuestGameState gameState,
         IDataManager dataManager,
         TaskToastClassifier toastClassifier)
-        : ExecutorBase<UseOnObject>(condition, logger, gameState, dataManager, toastClassifier)
+        : ExecutorBase<UseOnObject>(condition, logger, gameState, dataManager, toastClassifier), IWalkFailureAware
     {
         private const int MaxApproaches = 5;
         private int _approaches;
+        private bool _walkFailed;
+
+        public void OnWalkFailed() => _walkFailed = true;
 
         protected override bool Use() => gameFunctions.UseItem(Task.DataId, ItemId);
 
         protected override bool Approach()
         {
-            if (_approaches >= MaxApproaches || gameFunctions.FindObjectByDataId(Task.DataId) is not { } target)
+            if (!CanApproach(_approaches, _walkFailed) || gameFunctions.FindObjectByDataId(Task.DataId) is not { } target)
                 return false;
 
             _approaches++;
@@ -266,6 +269,8 @@ internal static class UseItem
             movementController.NavigateTo(EMovementType.Quest, target.BaseId, target.Position, new() { StopDistance = 2f });
             return true;
         }
+
+        internal static bool CanApproach(int approaches, bool walkFailed) => !walkFailed && approaches < MaxApproaches;
 
         // The game refuses items while mounted.
         internal static bool WaitsForApproach(int approaches, bool walking, bool mounted) =>

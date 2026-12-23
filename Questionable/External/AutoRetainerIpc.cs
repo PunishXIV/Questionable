@@ -53,6 +53,7 @@ internal sealed class AutoRetainerIpc : Ipc, IDisposable
             .Select(id => _getCharacter(id))
             .Where(x => x is { ContentId: not 0, Name.Length: > 0 })
             .Select(x => x!)
+            .OrderBy(x => x.World, StringComparer.Ordinal)
             .ToList(),
         [], _logger, "Unable to read AutoRetainer's character list");
 

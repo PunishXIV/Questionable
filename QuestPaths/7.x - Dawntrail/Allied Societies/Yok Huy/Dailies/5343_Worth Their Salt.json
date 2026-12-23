@@ -12,24 +12,6 @@
       "TerritoryId": 1187,
       "Steps": [
         {
-          "DataId": 1054635,
-          "Position": [493.2173, 142.24991, 783.0471],
-          "InteractionType": "WalkTo",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true,
-              "InTerritory": [
-                1297
-              ],
-              "NearPosition": {
-                "Position": [493.2173, 142.24991, 783.0471],
-                "TerritoryId": 1187,
-                "MaximumDistance": 20
-              }
-            }
-          }
-        },
-        {
           "DataId": 1055786,
           "Position": [97.24573, 4.942853, 198.19934],
           "TerritoryId": 1297,

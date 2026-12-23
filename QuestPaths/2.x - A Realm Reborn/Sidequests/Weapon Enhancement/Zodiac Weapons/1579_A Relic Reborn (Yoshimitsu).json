@@ -177,8 +177,8 @@
               "NameId": 1829,
               "MinimumKillCount": 8,
               "CompletionQuestVariablesFlags": [
-                { "Low": 8 },
                 null,
+                { "Low": 8 },
                 null,
                 null,
                 null,
@@ -190,8 +190,8 @@
               "NameId": 1828,
               "MinimumKillCount": 8,
               "CompletionQuestVariablesFlags": [
+                { "Low": 8 },
                 null,
-                { "High": 8 },
                 null,
                 null,
                 null,
@@ -204,7 +204,7 @@
               "MinimumKillCount": 8,
               "CompletionQuestVariablesFlags": [
                 null,
-                { "Low": 8 },
+                { "High": 8 },
                 null,
                 null,
                 null,
@@ -332,19 +332,16 @@
       "TerritoryId": 154,
       "Steps": [
         {
-          "DataId": 1003075,
-          "Position": [440.60822, -0.9374456, -63.35452],
-          "InteractionType": "Instruction",
-          "Comment": "Get a Radz-at-Han Quenching Oil, then start Questionable again",
+          "TerritoryId": 156,
+          "DataId": 1008119,
+          "Position": [63.164406, 31.28805, -737.32965],
+          "InteractionType": "PurchaseItem",
+          "PurchaseMenu": {
+            "ExcelSheet": "SpecialShop",
+            "Key": 1769781
+          },
           "ItemId": 6267,
-          "ItemCount": 1,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 1
         },
         {
           "DataId": 1003075,

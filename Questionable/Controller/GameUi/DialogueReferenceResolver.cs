@@ -21,6 +21,9 @@ internal sealed class DialogueReferenceResolver(ExcelFunctions excelFunctions)
         return null;
     }
 
+    public bool IsOwnQuestion(Quest quest, string prompt) =>
+        excelFunctions.GetQuestTexts(quest).Any(x => x.Length > 0 && IsMatch(prompt, new(x)));
+
     // FFXIV dialogue answers can contain embedded newlines.
     public static bool IsMatch(string? actualAnswer, StringOrRegex? expectedAnswer)
     {

@@ -1,4 +1,8 @@
+using System.Reflection;
+using Questionable.Controller;
 using Questionable.Controller.Steps.Shared;
+using Questionable.Model.Questing;
+using Questionable.Tests.TestData;
 using Xunit;
 
 namespace Questionable.Tests.Steps;
@@ -10,6 +14,21 @@ public sealed class JobGearTests
 
     private static int? Choose(int playerLevel, int equipped, params JobGear.Option[] options) =>
         JobGear.Choose(options, playerLevel, equipped)?.Level;
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void SingleQuest_NoGearTrip(bool accepted)
+    {
+        QuestController controller = TestQuestController.Create();
+        controller.AutomationType = accepted ? QuestController.EAutomationType.SingleQuestB : QuestController.EAutomationType.SingleQuestA;
+        var priority = (QuestPriorityManager)typeof(QuestController)
+            .GetField("_priorityManager", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(controller)!;
+        var (quest, sequence, step) = QuestTestData.FactoryContext(new QuestId(2213), 0, new QuestStep { InteractionType = EInteractionType.AcceptQuest });
+
+        Assert.Empty(new JobGear.Factory(new Configuration(), null!, null!, null!, null!, null!, null!, null!, priority, null!)
+            .CreateAllTasks(quest, sequence, step));
+    }
 
     [Fact]
     public void Choose_HighestWearableSet() =>

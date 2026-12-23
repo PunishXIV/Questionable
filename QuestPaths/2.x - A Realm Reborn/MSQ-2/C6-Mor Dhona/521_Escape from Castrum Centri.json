@@ -46,6 +46,39 @@
       "TerritoryId": 335,
       "Steps": [
         {
+          "InteractionType": "PurchaseItem",
+          "ItemId": 6223,
+          "ItemCount": 1
+        },
+        {
+          "InteractionType": "EquipItem",
+          "ItemId": 6223
+        },
+        {
+          "InteractionType": "PurchaseItem",
+          "ItemId": 6224,
+          "ItemCount": 1
+        },
+        {
+          "InteractionType": "EquipItem",
+          "ItemId": 6224
+        },
+        {
+          "DataId": 1007537,
+          "Position": [-358.23608, -16.248493, -481.13226],
+          "TerritoryId": 156,
+          "InteractionType": "Interact",
+          "TargetTerritoryId": 335,
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_MANFST407_00521_Q1_000_051",
+              "Yes": true
+            }
+          ],
+          "Comment": "Way back in after leaving the castrum"
+        },
+        {
           "DataId": 1006568,
           "Position": [-559.3805, -1.9197596, -318.349],
           "InteractionType": "Emote",
@@ -70,6 +103,39 @@
       "TerritoryId": 335,
       "Steps": [
         {
+          "InteractionType": "PurchaseItem",
+          "ItemId": 6223,
+          "ItemCount": 1
+        },
+        {
+          "InteractionType": "EquipItem",
+          "ItemId": 6223
+        },
+        {
+          "InteractionType": "PurchaseItem",
+          "ItemId": 6224,
+          "ItemCount": 1
+        },
+        {
+          "InteractionType": "EquipItem",
+          "ItemId": 6224
+        },
+        {
+          "DataId": 1007537,
+          "Position": [-358.23608, -16.248493, -481.13226],
+          "TerritoryId": 156,
+          "InteractionType": "Interact",
+          "TargetTerritoryId": 335,
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_MANFST407_00521_Q1_000_051",
+              "Yes": true
+            }
+          ],
+          "Comment": "Way back in after leaving the castrum"
+        },
+        {
           "DataId": 1007611,
           "Position": [-536.4004, -1.9197441, -308.00336],
           "InteractionType": "Emote",
@@ -82,6 +148,39 @@
       "TerritoryId": 335,
       "Steps": [
         {
+          "InteractionType": "PurchaseItem",
+          "ItemId": 6223,
+          "ItemCount": 1
+        },
+        {
+          "InteractionType": "EquipItem",
+          "ItemId": 6223
+        },
+        {
+          "InteractionType": "PurchaseItem",
+          "ItemId": 6224,
+          "ItemCount": 1
+        },
+        {
+          "InteractionType": "EquipItem",
+          "ItemId": 6224
+        },
+        {
+          "DataId": 1007537,
+          "Position": [-358.23608, -16.248493, -481.13226],
+          "TerritoryId": 156,
+          "InteractionType": "Interact",
+          "TargetTerritoryId": 335,
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_MANFST407_00521_Q1_000_051",
+              "Yes": true
+            }
+          ],
+          "Comment": "Way back in after leaving the castrum"
+        },
+        {
           "DataId": 1006562,
           "Position": [-495.964, -3.7679372, -288.1667],
           "InteractionType": "Interact"
@@ -92,6 +191,59 @@
       "Sequence": 5,
       "TerritoryId": 335,
       "Steps": [
+        {
+          "InteractionType": "PurchaseItem",
+          "ItemId": 6223,
+          "ItemCount": 1,
+          "SkipConditions": {
+            "StepIf": {
+              "InTerritory": [335]
+            }
+          }
+        },
+        {
+          "InteractionType": "EquipItem",
+          "ItemId": 6223,
+          "SkipConditions": {
+            "StepIf": {
+              "InTerritory": [335]
+            }
+          }
+        },
+        {
+          "InteractionType": "PurchaseItem",
+          "ItemId": 6224,
+          "ItemCount": 1,
+          "SkipConditions": {
+            "StepIf": {
+              "InTerritory": [335]
+            }
+          }
+        },
+        {
+          "InteractionType": "EquipItem",
+          "ItemId": 6224,
+          "SkipConditions": {
+            "StepIf": {
+              "InTerritory": [335]
+            }
+          }
+        },
+        {
+          "DataId": 1007537,
+          "Position": [-358.23608, -16.248493, -481.13226],
+          "TerritoryId": 156,
+          "InteractionType": "Interact",
+          "TargetTerritoryId": 335,
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_MANFST407_00521_Q1_000_051",
+              "Yes": true
+            }
+          ],
+          "Comment": "Way back in after leaving the castrum"
+        },
         {
           "Position": [-427.75616, -0.77819824, -273.82324],
           "InteractionType": "EquipRecommended"

@@ -57,7 +57,7 @@ internal static class JobGear
     {
         public IEnumerable<ITask> CreateAllTasks(Quest quest, QuestSequence sequence, QuestStep step)
         {
-            if (!configuration.General.CollectJobGear ||
+            if (!configuration.General.CollectJobGear || priorityManager.IsSingleRun ||
                 !BetweenQuests.CanDetour(quest, step, questFunctions, condition, gameFunctions, priorityManager) ||
                 ProfileController.CurrentContentId is not { } contentId)
                 return [];

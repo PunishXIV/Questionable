@@ -23,23 +23,6 @@
       "TerritoryId": 132,
       "Steps": [
         {
-          "DataId": 1000423,
-          "Position": [232.04382, 1.999974, 45.578613],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_JOBBRD501_01713_Q1_000_000",
-              "Yes": true
-            }
-          ],
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true
-            }
-          }
-        },
-        {
           "DataId": 1014203,
           "Position": [1.2359009, 0.5000253, -1.083435],
           "TerritoryId": 204,

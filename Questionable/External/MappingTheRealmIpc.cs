@@ -7,22 +7,24 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     private readonly EzIPCDisposalToken[] _disposalTokens;
 
     [EzIPC("ApiVersion")] private readonly Func<int> _apiVersion = null!;
+    [EzIPC("IsReady")] private readonly Func<bool> _isReady = null!;
     [EzIPC("GetMeshStatus")] private readonly Func<(uint TerritoryId, bool GroundReady, bool FlightReady, bool JumpsReady, bool IsBuilding, float Progress)> _getMeshStatus = null!;
+    [EzIPC("IsMoving")] private readonly Func<bool> _isMoving = null!;
+    [EzIPC("IsPathfinding")] private readonly Func<bool> _isPathfinding = null!;
     [EzIPC("MoveTo")] private readonly Func<Vector3, bool, Task> _moveTo = null!;
     [EzIPC("IsPathing")] private readonly Func<bool> _isPathing = null!;
     [EzIPC("PathToTerritory")] private readonly Func<uint, MovementOptions?, Task> _pathToTerritory = null!;
     [EzIPC("PathTo")] private readonly Func<uint, Vector3, MovementOptions?, Task> _pathTo = null!;
-    [EzIPC("PathToAllowPartial")] private readonly Func<uint, Vector3, MovementOptions?, Task<(bool ReachedDestination, uint TerritoryId, Vector3 Position)>> _pathToAllowPartial = null!;
     [EzIPC("PathToArea")] private readonly Func<uint, Vector3, float, bool, MovementOptions?, Task> _pathToArea = null!;
     [EzIPC("PathToInteractable")] private readonly Func<uint, Vector3, uint, float, MovementOptions?, Task> _pathToInteractable = null!;
     [EzIPC("PathToInteractableById")] private readonly Func<uint, uint, float, MovementOptions?, Task> _pathToInteractableById = null!;
     [EzIPC("PathToNearestEobj")] private readonly Func<uint[], MovementOptions?, Task> _pathToNearestEobj = null!;
     [EzIPC("CanReach")] private readonly Func<uint, Vector3, CancellationToken, MovementOptions?, Task<bool>> _canReach = null!;
     [EzIPC("Stop")] private readonly Action _stop = null!;
+    [EzIPC("GetUnlocks")] private readonly Func<uint, (byte Kind, uint DataId, uint UnlockId, Vector3 Position, bool Unlocked, bool Available)[]> _getUnlocks = null!;
 
     internal const uint OwnMount = 0;
     internal const uint RouletteMount = uint.MaxValue;
-    private const int MinApiVersion = 8;
 
     private readonly Configuration _configuration;
 
@@ -34,20 +36,20 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     }
 
     public override string InternalName => "MappingTheRealm";
-    public override bool IsReady() => ReplacesVnavmesh || GetApiVersion() >= MinApiVersion;
-    public bool IsOutdated() => !ReplacesVnavmesh && IsTooOld(GetApiVersion());
+    // MappingTheRealm's own answer is false in loading screens; only builds that replace vnavmesh answer at all.
+    public override bool IsReady() => GetReady() != null;
+    public bool IsOutdated() => IsTooOld(GetApiVersion(), GetReady());
 
-    // ApiVersion went from 10 back to 1 with MappingTheRealm 1.2.3.4, so only the new endpoint tells them apart.
-    internal static bool ReplacesVnavmesh =>
-        Svc.PluginInterface.GetIpcSubscriber<object>("MappingTheRealm.GetMeshStatus").HasFunction;
-
-    internal static bool IsTooOld(int? apiVersion) => apiVersion < MinApiVersion;
+    internal static bool IsTooOld(int? apiVersion, bool? ready) => apiVersion != null && ready == null;
 
     private int? GetApiVersion() => IpcInvoke.SafeFunc<int?>(() => _apiVersion(), null);
+    private bool? GetReady() => IpcInvoke.SafeFunc<bool?>(() => _isReady(), null);
 
     public string LastCall { get; private set; } = "";
 
     public bool? GetPathing() => IpcInvoke.SafeFunc<bool?>(() => _isPathing(), null);
+    public bool? GetMoving() => IpcInvoke.SafeFunc<bool?>(() => _isMoving(), null);
+    public bool? GetPathfinding() => IpcInvoke.SafeFunc<bool?>(() => _isPathfinding(), null);
 
     public bool IsMeshBuilding() => IpcInvoke.SafeFunc(() => _getMeshStatus() is { IsBuilding: true, GroundReady: false }, false);
 
@@ -56,13 +58,12 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     // Above 0 is yalms to the loaded object; 0 is the game's interaction range.
     // A society's quest mount must not be swapped for the travel mount.
     public Task Travel(uint territoryId, Vector3? position, uint? dataId, float range = 0, MovementOptions? options = null,
-        bool keepMount = false, bool allowPartial = false)
+        bool keepMount = false)
     {
         options = keepMount ? WithoutFlight(options, _configuration.Advanced.NeverFly) : Options(options);
         (LastCall, Func<Task> start) = ((string, Func<Task>))((position, dataId) switch
         {
             ({ } at, { } id) => ("PathToInteractable", () => _pathToInteractable(territoryId, at, id, range, options)),
-            ({ } at, _) when allowPartial => ("PathToAllowPartial", () => _pathToAllowPartial(territoryId, at, options)),
             ({ } at, _) => ("PathTo", () => _pathTo(territoryId, at, options)),
             (_, { } id) => ("PathToInteractableById", () => _pathToInteractableById(territoryId, id, range, options)),
             _ => ("PathToTerritory", () => _pathToTerritory(territoryId, options)),
@@ -73,11 +74,12 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
         return Track(start);
     }
 
-    public Task TravelNear(uint territoryId, Vector3 center, float radius, bool withHeight)
+    public Task TravelNear(uint territoryId, Vector3 center, float radius, bool withHeight, MovementOptions? options = null,
+        bool keepMount = false)
     {
         _logger.LogDebug("Asking MappingTheRealm for ground within {Radius} of {Center} in T{TerritoryId}", radius,
             center.ToString("G5", CultureInfo.InvariantCulture), territoryId);
-        MovementOptions? options = Options(null);
+        options = keepMount ? WithoutFlight(options, _configuration.Advanced.NeverFly) : Options(options);
         LastCall = "PathToArea";
         return Track(() => _pathToArea(territoryId, center, radius, withHeight, options));
     }
@@ -125,11 +127,13 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     public Task<bool> CanReach(uint territoryId, Vector3 position, CancellationToken token) =>
         _canReach(territoryId, position, token, null);
 
+    public (byte Kind, uint DataId, uint UnlockId, Vector3 Position, bool Unlocked, bool Available)[] GetUnlocks(uint territoryId) =>
+        IpcInvoke.SafeFunc(() => _getUnlocks(territoryId), []);
+
     public void Stop() => IpcInvoke.SafeAction(() => _stop(), _logger, "Could not stop MappingTheRealm");
 
     public void Dispose() => DisposeAll(_disposalTokens);
 
-    // From MappingTheRealm's docs/MovementOptions.cs; null leaves MappingTheRealm's own settings.
     internal sealed record MovementOptions
     {
         public bool? UseMount { get; init; }

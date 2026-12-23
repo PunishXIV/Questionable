@@ -39,6 +39,7 @@
           "DataId": 1040635,
           "Position": [148.87286, 10.5, -674.6158],
           "StopDistance": 50,
+          "Mount": false,
           "InteractionType": "WaitForNpcAtPosition",
           "NpcWaitDistance": 3
         },
@@ -46,6 +47,7 @@
           "DataId": 1040635,
           "Position": [100.27427, 10.5, -668.4484],
           "StopDistance": 50,
+          "Mount": false,
           "InteractionType": "WaitForNpcAtPosition",
           "NpcWaitDistance": 3
         },

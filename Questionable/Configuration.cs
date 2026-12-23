@@ -44,8 +44,6 @@ internal sealed class Configuration : IPluginConfiguration
     public DailiesConfiguration Dailies { get; } = new();
     public int Version { get; set; } = PluginConfigVersion;
     public int WigglyQuestOffIn { get; set; }
-    public int BossModRebornOffIn { get; set; }
-    public int BossModOffIn { get; set; }
 
     public bool AutoRedeemOffResetApplied { get; set; }
     public bool StepRefreshResetApplied { get; set; }
@@ -324,7 +322,20 @@ internal sealed class Configuration : IPluginConfiguration
     {
         public string Language { get; set; } = "en";
         public bool UseDalamudTheme { get; set; }
-        public ECombatModule CombatModule { get; set; } = ECombatModule.BossMod;
+        // Stays above CombatModule: loading a removed plugin below turns it on.
+        public bool CombatPluginRemoved { get; set; }
+
+        public ECombatModule CombatModule
+        {
+            get;
+            set
+            {
+                bool known = Enum.IsDefined(value);
+                field = known ? value : ECombatModule.BossMod;
+                CombatPluginRemoved |= !known;
+            }
+        } = ECombatModule.BossMod;
+
         public uint TravelMount { get; set; }
         public GrandCompany GrandCompany { get; set; } = GrandCompany.None;
         public Job CombatJob { get; set; } = Job.ADV;

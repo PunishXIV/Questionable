@@ -65,31 +65,6 @@
           ]
         },
         {
-          "Position": [-502.02115, 71.42156, -162.12122],
-          "InteractionType": "WalkTo",
-          "RequiredQuestVariables": [
-            null,
-            null,
-            [{ "Low": 1 }, { "Low": 3 }],
-            null,
-            null,
-            null
-          ],
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true,
-              "CompletionQuestVariablesFlags": [
-                null,
-                null,
-                null,
-                null,
-                null,
-                { "High": 2 }
-              ]
-            }
-          }
-        },
-        {
           "DataId": 2009329,
           "Position": [-500.05344, 72.129395, -162.43237],
           "InteractionType": "Combat",

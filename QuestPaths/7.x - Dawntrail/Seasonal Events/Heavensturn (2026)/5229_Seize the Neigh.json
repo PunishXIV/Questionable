@@ -50,11 +50,8 @@
           "InteractionType": "Interact"
         },
         {
-          "Position": [-88.35509, 40.999992, -152.64796],
-          "InteractionType": "WalkTo"
-        },
-        {
           "DataId": 1052297,
+          "Position": [-94.389, 41, -152.778],
           "InteractionType": "Interact"
         }
       ]

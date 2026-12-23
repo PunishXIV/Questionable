@@ -53,18 +53,6 @@ public sealed class SkipConditionTests
     }
 
     [Fact]
-    public void OldNavigationStep_ChecksSkip()
-    {
-        var (quest, sequence, step) = QuestTestData.FactoryContext(new QuestId(303), 1, new QuestStep
-        {
-            InteractionType = EInteractionType.Jump,
-            SkipConditions = new() { StepIf = new() { NewMappingTheRealm = true } },
-        });
-
-        Assert.NotNull(new SkipCondition.Factory(null!).CreateTask(quest, sequence, step));
-    }
-
-    [Fact]
     public void Gather_NoOwnedSkip() =>
         Assert.Null(Create(EInteractionType.Gather));
 }

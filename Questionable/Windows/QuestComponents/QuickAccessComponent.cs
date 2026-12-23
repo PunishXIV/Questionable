@@ -32,7 +32,7 @@ internal sealed class QuickAccessComponent
     private static readonly HashSet<string> ReportedPlugins = new(StringComparer.Ordinal)
     {
         "Artisan", "AutoDuty", "AutoRetainer", "Automaton", "BossMod", "BossModReborn", "GatherChill", "Knightshopper", "Lifestream",
-        "MappingTheRealm", "Mogmail", "MogVault", "PandorasBox", "RotationSolver", "SelectString", "Stylist", "TextAdvance", "vnavmesh", "vsatisfy", "WahTools",
+        "MappingTheRealm", "Mogmail", "MogVault", "PandorasBox", "SelectString", "Stylist", "TextAdvance", "vnavmesh", "vsatisfy", "WahTools",
         "WigglyQuest", "WrathCombo", "YesAlready",
     };
 
@@ -106,15 +106,14 @@ internal sealed class QuickAccessComponent
 
     internal void DrawRebuildNavmeshButton(bool showLabel = false)
     {
-        string command = MappingTheRealmIpc.ReplacesVnavmesh ? "/mtr" : "/vnav";
-        bool isNavmeshAvailable = commandManager.Commands.ContainsKey(command);
+        bool isNavmeshAvailable = commandManager.Commands.ContainsKey("/mtr");
         string tooltip = isNavmeshAvailable
             ? _L("Hold CTRL to enable this button. Rebuilding the navmesh will take some time.")
-            : _L("vnavmesh is not available. Please install it first.");
+            : _L("MappingTheRealm is not available. Please install it first.");
         if (QstWidgets.RailButton(FontAwesomeIcon.Route, _L("Rebuild navmesh"), tooltip,
                 enabled: isNavmeshAvailable && ImGui.IsKeyDown(ImGuiKey.ModCtrl),
                 showLabel: showLabel))
-            commandManager.ProcessCommand($"{command} rebuild");
+            commandManager.ProcessCommand("/mtr rebuild");
     }
 
     internal void DrawClearObstaclesButton(bool showLabel = false)
@@ -188,7 +187,6 @@ internal sealed class QuickAccessComponent
         EErrorKind.Feesh => "feesh",
         EErrorKind.GatherChill => "gatherchill",
         EErrorKind.Knightshopper => "knightshopper",
-        EErrorKind.Vnavmesh => "vnavmesh",
         _ => "other",
     };
 
@@ -201,7 +199,7 @@ internal sealed class QuickAccessComponent
     private static readonly string[] LoggedPlugins = ["Questionable", "MappingTheRealm"];
 
     private static readonly string[] HelperPlugins =
-        ["Artisan", "AutoDuty", "GatherChill", "Mogmail", "RotationSolver", "vnavmesh", "WahTools", "WrathCombo"];
+        ["Artisan", "AutoDuty", "GatherChill", "Mogmail", "WahTools", "WrathCombo"];
 
     private static readonly string[] ProblemPlugins = ["BossMod", "BossModReborn"];
 

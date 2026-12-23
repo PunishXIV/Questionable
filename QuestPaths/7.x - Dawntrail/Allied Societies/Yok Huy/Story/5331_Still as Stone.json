@@ -24,23 +24,6 @@
       "TerritoryId": 1187,
       "Steps": [
         {
-          "$": "Recovery",
-          "DataId": 1054650,
-          "Position": [16.983276, 0.4, 145.09802],
-          "TerritoryId": 1297,
-          "InteractionType": "WalkTo",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true,
-              "NearPosition": {
-                "Position": [16.983276, 0.4, 145.09802],
-                "TerritoryId": 1297,
-                "MaximumDistance": 20
-              }
-            }
-          }
-        },
-        {
           "DataId": 1054651,
           "Position": [22.537537, 0.4, 146.68494],
           "TerritoryId": 1297,
@@ -64,21 +47,6 @@
       "Sequence": 4,
       "TerritoryId": 1187,
       "Steps": [
-        {
-          "$": "Recovery",
-          "Position": [403.79956, 122.535, 590.0206],
-          "InteractionType": "WalkTo",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true,
-              "NearPosition": {
-                "Position": [403.79956, 122.535, 590.0206],
-                "TerritoryId": 1187,
-                "MaximumDistance": 200
-              }
-            }
-          }
-        },
         {
           "InteractionType": "Craft",
           "ItemId": 46200,

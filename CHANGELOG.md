@@ -1,3 +1,31 @@
+- Feature: The Profiles page now lists your AutoRetainer characters at the title screen too, each with a button to log in to it. The button also switches characters in game. Needs Lifestream. -Kage
+- Change: Questionable now needs MappingTheRealm 1.2.3.4 or newer for all movement. vnavmesh is no longer needed. -Kage
+- Change: Questionable now attunes aetherytes, aethernet shards and chocobo porters you don't have yet when you pass them, plus the aetheryte and porter nearest to the quest when you arrive in a new zone. With "Pick up aether currents" on, it also picks up currents when a quest brings you close, and fetches the last ones once the quests that open up the zone are done. -Kage
+- Change: When a quest asks you something Questionable has no set answer for, it now picks the first answer, or Yes, instead of waiting for you. -Kage
+- Change: Between enemies and on the way to quest targets, your MappingTheRealm settings now decide when to mount and sprint. Questionable only turns mounting off where a quest needs it, such as in combat or while following someone. -Kage
+- Change: When Questionable runs dungeons to level you up, it now puts on better gear after each run. -Kage
+- Change: Your characters on the Profiles page are now sorted by world, and questing on several in a row follows that order. -Kage
+- Change: The Plugins page now lists Wrath Combo as optional. It only shows as required if you pick it as your combat plugin on the Basics page. -Kage
+- Removed: Rotation Solver Reborn. If you used it, your combat plugin is now Boss Mod; you can also pick Wrath Combo on the Basics page. -Kage
+- Removed: Boss Mod Reborn. Questionable no longer starts while it's loaded: turn it off and use Boss Mod. -Kage
 - Bug fix: Allied society dailies Questionable can't do on its own, such as the FATE ones, are now accepted when you add them to Priority Quests as accept only. "Accept all quests" still skips them. -Kage
 - Bug fix: Starting one specific quest that you had already accepted, no longer stops right away when another quest is first in your quest list. -Kage
 - Bug fix: Questionable no longer stands still on a quest step you'd do yourself when the game has already moved past it. It now carries on with the quest. -Kage
+- Bug fix: When a single quest is started on its own (for example by Reliquary) and its duty can't run with AutoDuty, Questionable now stops on that quest and says why, instead of wandering into other quests and calling it finished. -Kage
+- Bug fix: Questionable now goes to NPCs and enemies where they are during a quest. Before, it sometimes went to an NPC's usual spot, in some quests hundreds of yalms away, or to the quest NPC instead of the enemies. -Kage
+- Bug fix: Fights on the way no longer trip Questionable up: it doesn't keep bumping into an object when a fight starts right at it, doesn't wait at a quest spot for an ambush you already won, and walks back after a fight that ended further away instead of stopping with "Too far away". -Kage
+- Bug fix: Questionable no longer stands still in a fight when the enemies are far away and Boss Mod or Wrath Combo is your combat plugin. It now moves closer until your combat plugin can take over, and gets off its mount before the fight. -Kage
+- Bug fix: Questionable no longer stops in the middle of a fight when it can't reach a quest object. It fights back first and then carries on, and it tries a quest item from where it stands before giving up. -Kage
+- Bug fix: Questionable no longer stands still in a quest battle when you press Start while the game is already asking you to enter it. -Kage
+- Bug fix: With Stylist managing your gear, Questionable no longer saves a quest's own gear (such as an unfinished relic weapon) into your gear set, and it puts your own gear back on before the hand-in. If your own weapon won't go back on, it tells you instead of getting stuck. -Kage
+- Bug fix: Questionable no longer gets stuck when you repeat an anima or Resistance weapon quest. It now picks the relic option Ardashir or Zlatan asks about first, and then the quest. -Kage
+- Bug fix: In the anima weapon quests, Questionable now keeps the relic weapon equipped where the quest needs it, such as in the dungeons of "Toughening Up", and puts your own weapon back on for the hand-in. -Kage
+- Bug fix: Questionable no longer goes off to collect free job gear when it was asked to do just one quest, for example by another plugin. -Kage
+- Bug fix: Questionable no longer stands still when someone asks for your items in the middle of a cutscene. It now presses Hand Over there too. -Kage
+- Bug fix: When you follow or escort an NPC on foot, Questionable no longer teleports partway, which left the NPC behind. -Kage
+- Bug fix: Leveling up in dungeons for the next story quest works better: the window now has a Start button for it, Questionable only picks dungeons you've unlocked (AutoDuty no longer gets stuck in the Duty Support window), and on a crafter or gatherer it goes by your combat job's level and switches to that job first. -Kage
+- Bug fix: Questionable no longer keeps trying to open a coffer or gear set the game won't let you open, for example because you already have the weapon inside. It now skips it after the first try. -Kage
+- Bug fix: Questionable no longer stands still when an NPC first offers to complete another quest you finished. It now hands that quest in and carries on. -Kage
+- Bug fix: Questionable no longer skips a crafter or gatherer quest after you hand over the items it asked for, when only reporting back is left. -Kage
+- Bug fix: The journal no longer drops your fps when many quests are open, and clearing a search closes only the groups the search opened. -Kage
+- Bug fix: Questionable no longer gets held up at the chocobo porter in Gridania, Limsa Lominsa or Ul'dah when it also offers you a quest. -Kage

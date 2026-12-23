@@ -42,16 +42,6 @@
       "TerritoryId": 816,
       "Steps": [
         {
-          "DataId": 2010158,
-          "Position": [-347.43274, 0, -120.3479],
-          "InteractionType": "WalkTo",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true
-            }
-          }
-        },
-        {
           "DataId": 1030618,
           "Position": [-613.39746, 36.54754, -215.41168],
           "InteractionType": "Interact"

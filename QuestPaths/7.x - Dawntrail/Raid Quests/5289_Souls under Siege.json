@@ -34,20 +34,6 @@
       "TerritoryId": 1186,
       "Steps": [
         {
-          "Position": [-240.29924, 2.2196126, 270.8493],
-          "InteractionType": "Jump",
-          "JumpDestination": {
-            "Position": [-231.61676, 2.1997917, 302.60156],
-            "StopDistance": 3
-          },
-          "Comment": "vnav workaround: straight walk; the route ends 33 y short of the NPC",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true
-            }
-          }
-        },
-        {
           "DataId": 1053743,
           "Position": [-231.61676, 2.1997917, 302.60156],
           "InteractionType": "Interact"

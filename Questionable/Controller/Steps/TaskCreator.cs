@@ -18,6 +18,13 @@ internal sealed class TaskCreator
     private readonly IServiceProvider _serviceProvider = serviceProvider;
     private readonly TerritoryData _territoryData = territoryData;
 
+    // Answering an entry question that is already open enters before the queue gets to its own entry task (1060).
+    internal bool EnteredEarly(IEnumerable<ITask> remaining) => EnteredEarly(remaining,
+        cfcId => _territoryData.TryGetCfc(cfcId, out TerritoryData.CfcData? cfc) && _clientState.TerritoryType == cfc.TerritoryId);
+
+    internal static bool EnteredEarly(IEnumerable<ITask> remaining, Func<uint, bool> isInside) =>
+        remaining.OfType<QuestBattle.Start>().FirstOrDefault() is { } start && isInside(start.CfcId);
+
     public IReadOnlyList<ITask> CreateTasks(Quest quest, byte sequenceNumber, QuestSequence? sequence, QuestStep? step)
     {
         List<ITask> newTasks;

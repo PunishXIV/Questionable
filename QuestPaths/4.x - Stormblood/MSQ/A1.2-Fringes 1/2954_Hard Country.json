@@ -24,8 +24,8 @@
             }
           ],
           "CompletionQuestVariablesFlags": [
-            { "High": 1 },
             null,
+            { "Low": 1 },
             null,
             null,
             null,

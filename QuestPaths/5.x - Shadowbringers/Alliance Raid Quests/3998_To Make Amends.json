@@ -256,19 +256,6 @@
           }
         },
         {
-          "Position": [-358.27484, -244.75198, -312.8948],
-          "InteractionType": "Jump",
-          "JumpDestination": {
-            "Position": [-364.58334, -241.318, -313.35168]
-          },
-          "Comment": "From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true
-            }
-          }
-        },
-        {
           "DataId": 2011275,
           "Position": [-366.50647, -241.32147, -311.57397],
           "InteractionType": "Interact"
@@ -279,20 +266,6 @@
       "Sequence": 14,
       "TerritoryId": 928,
       "Steps": [
-        {
-          "Position": [-366.50647, -241.32147, -311.57397],
-          "InteractionType": "Jump",
-          "JumpDestination": {
-            "Position": [-366.558, -249.74661, -301.74612]
-          },
-          "Comment": "From the 1.x path (jump); MappingTheRealm can't jump",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true,
-              "NotTargetable": true
-            }
-          }
-        },
         {
           "DataId": 2011112,
           "Position": [-366.47595, -249.80548, -318.89832],

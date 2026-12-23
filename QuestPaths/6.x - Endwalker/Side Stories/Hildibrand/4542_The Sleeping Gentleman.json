@@ -72,17 +72,6 @@
         },
         {
           "DataId": 1042492,
-          "Position": [-219.96817, 1.8110301, 756.0097],
-          "InteractionType": "WalkTo",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true,
-              "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-            }
-          }
-        },
-        {
-          "DataId": 1042492,
           "Position": [-218.76862, 1.9084097, 756.16077],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]

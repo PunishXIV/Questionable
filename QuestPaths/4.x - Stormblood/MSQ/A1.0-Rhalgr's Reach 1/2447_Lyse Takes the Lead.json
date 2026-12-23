@@ -59,8 +59,7 @@
         {
           "Position": [484.6969, 61.72069, -558.6724],
           "InteractionType": "WalkTo",
-          "TargetTerritoryId": 635,
-          "$": "Navmesh rebuilds here because the wall disappears, this skips waiting for that rebuild until later"
+          "TargetTerritoryId": 635
         }
       ]
     },

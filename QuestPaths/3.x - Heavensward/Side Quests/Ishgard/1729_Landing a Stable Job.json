@@ -35,28 +35,6 @@
       "TerritoryId": 418,
       "Steps": [
         {
-          "$": "Enter Proving Grounds",
-          "DataId": 1011214,
-          "Position": [94.590576, 24.06099, -32.303406],
-          "InteractionType": "Interact",
-          "TargetTerritoryId": 439,
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_HEAVNZ004_01729_Q1_000_000",
-              "Yes": true
-            }
-          ],
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true,
-              "InTerritory": [
-                439
-              ]
-            }
-          }
-        },
-        {
           "DataId": 1014710,
           "Position": [19.790894, 4.1140323, -8.529846],
           "TerritoryId": 439,

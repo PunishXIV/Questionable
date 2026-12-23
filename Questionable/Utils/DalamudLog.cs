@@ -10,8 +10,6 @@ internal static class DalamudLog
 
     private static readonly string[] Noise =
     [
-        "[vnavmesh] Legacy mode is now",
-        "[vnavmesh] BGPart:",
         "[EzIPC Subscriber] Attempting to assign IPC method",
     ];
 

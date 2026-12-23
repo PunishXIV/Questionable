@@ -20,7 +20,7 @@ internal sealed class QuestReporter
     private static readonly TimeSpan FreshWindow = TimeSpan.FromMinutes(15);
 
     internal static readonly string[] TrackedPlugins =
-        ["BossMod", "vnavmesh", "TextAdvance", "Lifestream", "AutoDuty", "WrathCombo", "RotationSolver", "GatherChill",
+        ["BossMod", "TextAdvance", "Lifestream", "AutoDuty", "WrathCombo", "GatherChill",
             "Knightshopper", "WahTools", "MappingTheRealm"];
 
     private readonly Configuration _configuration;

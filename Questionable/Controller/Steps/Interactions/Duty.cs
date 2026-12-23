@@ -108,7 +108,7 @@ internal static class Duty
             if (duty.RequiredLevel > level)
                 return storyCatchUp.LevelRun(_LF("'{0}' needs level {1} (you're level {2})", duty.Name, duty.RequiredLevel, level),
                     level) is { } run
-                    ? [run, new StoryCatchUp.Replan()]
+                    ? [.. run, new StoryCatchUp.Replan()]
                     : null;
 
             return storyCatchUp.ItemLevel() is { } itemLevel && duty.RequiredItemLevel > itemLevel
@@ -320,11 +320,15 @@ internal static class Duty
         public override string ToString() => $"SetAside({QuestId}, {CfcId})";
     }
 
-    internal sealed class SetAsideExecutor(TerritoryData territoryData, IChatGui chatGui, ILogger<SetAsideExecutor> logger)
-        : TaskExecutor<SetAsideTask>
+    internal sealed class SetAsideExecutor(TerritoryData territoryData, QuestController questController, IChatGui chatGui,
+        ILogger<SetAsideExecutor> logger) : TaskExecutor<SetAsideTask>
     {
         protected override bool Start()
         {
+            // A single-quest run would move on to another journal quest and stop as "Finished", hiding why.
+            if (questController.AutomationType is QuestController.EAutomationType.SingleQuestA or QuestController.EAutomationType.SingleQuestB)
+                throw new NeedsPlayerException(_LE("AutoDuty is disabled or this duty is excluded or unsupported."));
+
             SetAsideQuests.Add(Task.QuestId, Task.Sequence);
             string duty = territoryData.GetCfc(Task.CfcId)?.Name ?? Task.CfcId.ToString(CultureInfo.InvariantCulture);
             logger.LogInformation("Setting {QuestId} aside, it waits on {Duty}", Task.QuestId, duty);

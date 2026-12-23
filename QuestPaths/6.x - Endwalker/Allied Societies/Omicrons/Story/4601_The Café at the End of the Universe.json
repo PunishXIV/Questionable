@@ -105,23 +105,6 @@
           ]
         },
         {
-          "DataId": 2013072,
-          "Position": [456.65674, 438.04077, 310.2312],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_BANOMI001_04601_Q5_000_000",
-              "Yes": true
-            }
-          ],
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true
-            }
-          }
-        },
-        {
           "DataId": 1043865,
           "Position": [301.8081, 482.13644, 165.02625],
           "InteractionType": "Interact",

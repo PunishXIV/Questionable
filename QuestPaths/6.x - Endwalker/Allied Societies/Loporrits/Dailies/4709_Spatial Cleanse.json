@@ -20,24 +20,6 @@
       "Steps": [
         {
           "DataId": 2013264,
-          "Position": [47.89893, -132.9464, -501.3742],
-          "InteractionType": "WalkTo",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true,
-              "CompletionQuestVariablesFlags": [
-                null,
-                null,
-                null,
-                null,
-                null,
-                128
-              ]
-            }
-          }
-        },
-        {
-          "DataId": 2013264,
           "Position": [47.01306, -132.86035, -504.08182],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [

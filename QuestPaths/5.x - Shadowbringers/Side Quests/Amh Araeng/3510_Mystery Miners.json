@@ -7,11 +7,8 @@
       "TerritoryId": 815,
       "Steps": [
         {
-          "Position": [-481.02628, 45.55725, -226.64441],
-          "InteractionType": "WalkTo"
-        },
-        {
           "DataId": 1027925,
+          "Position": [-479.218, 45.554, -228.667],
           "InteractionType": "AcceptQuest"
         }
       ]
@@ -32,11 +29,8 @@
       "TerritoryId": 815,
       "Steps": [
         {
-          "Position": [-481.02628, 45.55725, -226.64441],
-          "InteractionType": "WalkTo"
-        },
-        {
           "DataId": 1027925,
+          "Position": [-479.218, 45.554, -228.667],
           "InteractionType": "CompleteQuest"
         }
       ]

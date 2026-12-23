@@ -28,9 +28,7 @@ internal static class Aetheryte
     (
         AetheryteFunctions aetheryteFunctions,
         GameFunctions gameFunctions,
-        MovementController movementController,
-        TaskToastClassifier toastClassifier,
-        ILogger<AttuneExecutor> logger) : AttuneExecutorBase<Attune>(gameFunctions, movementController, toastClassifier)
+        ILogger<AttuneExecutor> logger) : AttuneExecutorBase<Attune>(gameFunctions)
     {
         protected override bool Start()
         {

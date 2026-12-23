@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using Dalamud.Plugin.Services;
@@ -135,6 +136,83 @@ public sealed class DialogueChoiceHandlerTests
 
         Assert.True(ExcelFunctions.HasGameMacros(rows["TEXT_LUCKSA051_03845_A2_800_000"]));
         Assert.False(ExcelFunctions.HasGameMacros(rows["TEXT_LUCKSA051_03845_A1_800_000"]));
+    }
+
+    [GameDataFact]
+    public void OwnQuestion_FirstUnlessPathSays()
+    {
+        AssertOwnQuestion(261, 255, "TEXT_CLSGLA100_00261_", "Q1_000_160", "A1_000_161", ["A1_000_161", "A2_000_162"], pathAnswers: false);
+        AssertOwnQuestion(465, 1, "TEXT_SUBSEA053_00465_", "Q4_000_1", "A4_000_2", ["A4_000_1", "A4_000_2"], pathAnswers: true);
+    }
+
+    private static void AssertOwnQuestion(ushort id, byte stage, string prefix, string prompt, string expected, string[] shown,
+        bool pathAnswers)
+    {
+        NoPluginsInstalled.Ensure();
+        string? directory = GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory);
+        using var data = new Lumina.GameData(directory!, new Lumina.LuminaOptions { PanicOnSheetChecksumMismatch = false });
+        var quests = data.GetExcelSheet<Lumina.Excel.Sheets.Quest>()!;
+        string sheet = string.Create(CultureInfo.InvariantCulture, $"quest/{id / 100:000}/{quests.GetRow(65536u + id).Id.ExtractText()}");
+        var rows = data.Excel.GetSheet<QuestDialogueText>(name: sheet);
+        var manager = Substitute.For<IDataManager>();
+        manager.GetExcelSheet<Lumina.Excel.Sheets.Quest>().ReturnsForAnyArgs(quests);
+        manager.GetExcelSheet<QuestDialogueText>().ReturnsForAnyArgs(rows);
+        string Text(string key) => rows.First(x => string.Equals(x.Key.ExtractText(), prefix + key, StringComparison.Ordinal)).Value.ExtractText();
+
+        var state = new FakeQuestGameState();
+        var catalog = new FakeQuestCatalog();
+        string path = typeof(EmbeddedQuest).Assembly.GetManifestResourceNames().Single(x => x.Contains($"/{id}_", StringComparison.Ordinal));
+        var quest = catalog.Add(TestQuestInfo.Create(id), [.. QuestTestData.LoadQuest(new QuestId(id), new EmbeddedQuest(path)).Root.QuestSequence]);
+        if (!pathAnswers)
+        {
+            foreach (QuestStep step in quest.AllSteps().Select(x => x.Step))
+                step.DialogueChoices.Clear();
+        }
+
+        var functions = new QuestFunctions(catalog, state, new AlliedSocietyData(), new Configuration(), Substitute.For<IChatGui>());
+        var tracker = new QuestProgressTracker(functions, null!, null!, NullLogger<QuestProgressTracker>.Instance)
+        {
+            StartedQuest = new(quest, stage),
+        };
+        var resolver = new DialogueReferenceResolver(new ExcelFunctions(manager, Substitute.For<ISeStringEvaluator>(), NullLogger<ExcelFunctions>.Instance));
+        List<string?> answers = [.. shown.Select(Text)];
+        QuestController controller = TestQuestController.Create(tracker: tracker);
+
+        Assert.Equal(answers.IndexOf(Text(expected)), Choose(controller, resolver, manager, Text(prompt), answers, false));
+    }
+
+    private static object? Choose(QuestController controller, DialogueReferenceResolver resolver, IDataManager? manager, string? prompt,
+        List<string?> answers, bool checkAllSteps)
+    {
+        var handler = (DialogueChoiceHandler)RuntimeHelpers.GetUninitializedObject(typeof(DialogueChoiceHandler));
+        Set(handler, "_questController", controller);
+        var targets = Substitute.For<ITargetManager>();
+        targets.Target.Returns((Dalamud.Game.ClientState.Objects.Types.IGameObject?)null);
+        Set(handler, "_targetManager", targets);
+        Set(handler, "_clientState", Substitute.For<IClientState>());
+        var territory = (TerritoryData)RuntimeHelpers.GetUninitializedObject(typeof(TerritoryData));
+        Set(territory, "_dutyTerritories", System.Collections.Immutable.ImmutableDictionary<uint, uint>.Empty);
+        Set(handler, "_territoryData", territory);
+        Set(handler, "_travelDestinationResolver", new TravelDestinationResolver(manager!, NullLogger<TravelDestinationResolver>.Instance));
+        Set(handler, "_dialogueReferenceResolver", resolver);
+        Set(handler, "_configuration", new Configuration());
+        Set(handler, "_logger", NullLogger<DialogueChoiceHandler>.Instance);
+        return typeof(DialogueChoiceHandler).GetMethod("HandleListChoice", BindingFlags.Instance | BindingFlags.NonPublic)!
+            .Invoke(handler, [prompt, answers, checkAllSteps]);
+    }
+
+    [GameDataFact]
+    public void QuestMenu_FoundByQuest()
+    {
+        string? directory = GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory);
+        using var data = new Lumina.GameData(directory!, new Lumina.LuminaOptions { PanicOnSheetChecksumMismatch = false });
+        var talks = data.GetExcelSheet<Lumina.Excel.Sheets.CustomTalk>()!;
+
+        Assert.Equal("Anima Weapon Recreation", DialogueChoiceHandler.QuestMenuOption(talks, new QuestId(2213)));
+        Assert.Equal("Resistance Weapon Forging", DialogueChoiceHandler.QuestMenuOption(talks, new QuestId(3970)));
+        Assert.Null(DialogueChoiceHandler.QuestMenuOption(talks, new QuestId(1127)));
     }
 
     [Fact]

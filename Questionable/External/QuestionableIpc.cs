@@ -438,6 +438,7 @@ internal sealed class QuestionableIpc : IDisposable
                 return false;
 
             MarkPassRun();
+            SetAsideQuests.Remove(elementId);
             _questController.SetNextQuest(quest, redo: single);
             if (single)
                 _questStarter.StartSingleQuest("IPCQuestSelection");

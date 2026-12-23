@@ -30,7 +30,6 @@
         {
           "DataId": 1040894,
           "Position": [461.9364, -10.488545, 206.16455],
-          "$": "vnavmesh gets stuck trying to land on tree. Increasing StopDistance a bit.",
           "InteractionType": "UseItem",
           "ItemId": 2003265
         },

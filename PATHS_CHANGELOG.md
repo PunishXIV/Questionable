@@ -1,5 +1,10 @@
-- Bug fix: "The Lawless Ones" comes down from the mushroom before going to Wolekdorf, and skips the climb when you already have the aether current. -Kage
-- Bug fix: "Spore Sweeper", "Into the Dark" and "The Merchant of Komra" climb or drop down to spots Questionable got stuck below or above. -Kage
-- Bug fix: "A Taste of Honey" walks up to the dance spot instead of jumping past it. -Kage
-- Bug fix: "Styled a Hero" steps down from the raised platforms with your outfit on, and fetches the outfit again when it's gone (needs the next Questionable update). -Kage
-- Bug fix: "The Queen's Tour" waits for Sphene to catch up at each stop, and it and "Shared Paths" no longer get stuck on the way to the far side of Solution Nine. -Kage
+- Bug fix: "A Relic Reborn (Omnilex)" keeps the unfinished Omnilex equipped for the Hydra fight. -Kage
+- Bug fix: "A Relic Reborn (Omnilex)" and "A Relic Reborn (Bravura)" now go on by themselves when you already have the weapon Gerolt asks for. -Kage
+- Bug fix: "A Relic Reborn (Omnilex)" now unlocks the Chimera, Amdapor Keep and the Hydra when you don't have them yet, and counts each kind of Sapsa on its own. -Kage
+- Bug fix: "The Great Work" now talks to the lantern at the end of each walk, so it no longer waits there forever. -Kage
+- Bug fix: "Children Are Our Future" stays on foot from the start while following the boy. -Kage
+- Bug fix: If you leave Castrum Centri during "Escape from Castrum Centri", Questionable now puts the imperial outfit back on and has Cid let you in again. -Kage
+- Bug fix: "A Relic Reborn (Yoshimitsu)" now goes after the right Sapsa when only one kind is left to kill. -Kage
+- Bug fix: "Pearls of the Deep" no longer waits forever after the first enemy. -Kage
+- Change: "A Warm Welcome", "Hard Country", "Forest Friend" and "Sympathy for the Sentinel" now count your kills the same way the game does. -Kage
+- Change: The "A Relic Reborn" quests now buy the Radz-at-Han Quenching Oil by themselves. You need 15 Allagan Tomestones of Poetics and Knightshopper. -Kage

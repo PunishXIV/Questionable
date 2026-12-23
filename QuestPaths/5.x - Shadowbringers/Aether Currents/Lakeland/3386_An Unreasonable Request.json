@@ -36,20 +36,6 @@
       "TerritoryId": 813,
       "Steps": [
         {
-          "Position": [-159.60991, 28.47209, -130.60031],
-          "InteractionType": "Jump",
-          "JumpDestination": {
-            "Position": [-159.76884, 32.30582, -122.91172]
-          },
-          "Comment": "vnav workaround: straight walk; From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true,
-              "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-            }
-          }
-        },
-        {
           "DataId": 1028317,
           "Position": [-157.64093, 49.13476, -137.3465],
           "InteractionType": "Interact",

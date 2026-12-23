@@ -79,9 +79,6 @@ internal sealed class MovementController
         return true;
     }
 
-    public void NavigateTo(EMovementType type, uint? dataId, List<Vector3> to, NavigationOptions options) =>
-        NavigateTo(type, dataId, to[^1], options);
-
     public void NavigateTo(EMovementType type, uint? dataId, Vector3 to, NavigationOptions options, uint? territoryId = null)
     {
         if (!CanNavigate())
@@ -113,26 +110,31 @@ internal sealed class MovementController
         // MappingTheRealm only changes zones for position and id routes.
         bool elsewhere = territory != clientState.TerritoryType;
         bool withHeight = Destination.VerticalStopDistance < float.MaxValue;
+        MappingTheRealmIpc.MovementOptions? travel = OptionsFor(type, options.MayRide);
         _route = null;
         _waitingRoute = dataId is { } id && (elsewhere || ById(gameFunctions.FindObjectByDataId(id)?.ObjectKind))
-            ? () => mappingTheRealm.Travel(territory, to, id, range)
+            ? () => mappingTheRealm.Travel(territory, to, id, range, travel)
             : elsewhere
-                ? () => mappingTheRealm.Travel(territory, to, null)
-                : () => mappingTheRealm.TravelNear(territory, to, range, withHeight);
+                ? () => mappingTheRealm.Travel(territory, to, null, options: travel)
+                : () => mappingTheRealm.TravelNear(territory, to, range, withHeight, travel);
         StartedAt = DateTime.Now;
         TryStartRoute();
     }
 
-    // MappingTheRealm 1.2.3.4 refuses a new route until the stopped one has ended.
+    // MappingTheRealm refuses a new route until the stopped one has ended.
     private void TryStartRoute()
     {
-        if (_waitingRoute == null || (MappingTheRealmIpc.ReplacesVnavmesh &&
-                Travel.Executor.WaitsForOldRoute(mappingTheRealm.GetPathing() == true, DateTime.Now - StartedAt)))
+        if (_waitingRoute == null ||
+            Travel.Executor.WaitsForOldRoute(mappingTheRealm.GetPathing() == true, DateTime.Now - StartedAt))
             return;
 
         _route = _waitingRoute();
         _waitingRoute = null;
     }
+
+    // Combat plugins never attack from a mount (1121), and a flight to an enemy would stop in the air.
+    internal static MappingTheRealmIpc.MovementOptions? OptionsFor(EMovementType type, bool mayRide = false) =>
+        type != EMovementType.Combat ? null : mayRide ? new() { UseFlight = false } : new() { UseMount = false };
 
     internal static bool ById(ObjectKind? kind) => kind is ObjectKind.EventNpc or ObjectKind.EventObj or ObjectKind.Aetheryte;
 
@@ -232,6 +234,7 @@ internal sealed class MovementController
     {
         public float? StopDistance { get; init; }
         public float? VerticalStopDistance { get; init; }
+        public bool MayRide { get; init; }
     }
 
     public enum PathfindingFailureReason

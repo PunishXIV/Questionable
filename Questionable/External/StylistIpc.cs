@@ -28,11 +28,12 @@ internal sealed class StylistIpc : Ipc, IDisposable
 
     public bool? IsBusy => IsInstalled ? IpcInvoke.SafeFunc<bool?>(() => _isBusy(), fallback: null) : null;
 
-    public bool UpdateGearset()
+    // Without equip, Stylist leaves a quest item on when the saved set needs no update (1122).
+    public bool UpdateGearset(bool equip)
     {
         try
         {
-            _updateGearset(true, null);
+            _updateGearset(true, equip ? true : null);
             return true;
         }
         catch (Exception e) when (IpcInvoke.IsSafeFailure(e))

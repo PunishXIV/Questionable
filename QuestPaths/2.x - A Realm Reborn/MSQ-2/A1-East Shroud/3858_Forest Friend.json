@@ -29,7 +29,7 @@
           "ComplexCombatData": [
             {
               "DataId": 179,
-              "CompletionQuestVariablesFlags": [16,1,null,null,null,null],
+              "CompletionQuestVariablesFlags": [null,1,null,null,null,null],
               "MinimumKillCount": 1
             }
           ],

@@ -63,6 +63,12 @@
           "Position": [-425.414, 38.415024, 160.1206],
           "InteractionType": "WalkTo",
           "DelaySecondsAtStart": 2
+        },
+        {
+          "DataId": 1041219,
+          "Position": [-425.414, 38.415024, 160.1206],
+          "InteractionType": "Interact",
+          "DelaySecondsAtStart": 2
         }
       ]
     },
@@ -84,6 +90,12 @@
           "DataId": 1041220,
           "Position": [-419.60785, 43.9499, 87.296875],
           "InteractionType": "WalkTo",
+          "DelaySecondsAtStart": 2
+        },
+        {
+          "DataId": 1041220,
+          "Position": [-419.60785, 43.9499, 87.296875],
+          "InteractionType": "Interact",
           "DelaySecondsAtStart": 2
         }
       ]
@@ -107,6 +119,12 @@
           "Position": [-444.72424, 49.55681, 97.18469],
           "InteractionType": "WalkTo",
           "DelaySecondsAtStart": 2
+        },
+        {
+          "DataId": 1041221,
+          "Position": [-444.72424, 49.55681, 97.18469],
+          "InteractionType": "Interact",
+          "DelaySecondsAtStart": 2
         }
       ]
     },
@@ -128,6 +146,12 @@
           "DataId": 1038637,
           "Position": [-484.61133, 54.187614, 128.34363],
           "InteractionType": "WalkTo",
+          "DelaySecondsAtStart": 2
+        },
+        {
+          "DataId": 1038637,
+          "Position": [-484.61133, 54.187614, 128.34363],
+          "InteractionType": "Interact",
           "DelaySecondsAtStart": 2
         }
       ]

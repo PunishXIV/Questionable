@@ -18,20 +18,6 @@
           "PickUpQuestId": 1963
         },
         {
-          "Position": [71.86769, 204.99998, 145.98666],
-          "InteractionType": "WalkTo",
-          "TargetTerritoryId": 399,
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true,
-              "InTerritory": [
-                399
-              ]
-            }
-          },
-          "$": "Skipped if already in the Hinterlands, since 'Taking Stock' already leaves you closer to the entrance to Matoya's cave"
-        },
-        {
           "DataId": 2006214,
           "Position": [-452.38422, 138.10938, 678.18713],
           "TerritoryId": 399,

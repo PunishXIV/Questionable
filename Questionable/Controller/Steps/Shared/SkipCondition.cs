@@ -88,12 +88,6 @@ internal static class SkipCondition
 
             logger.LogDebug("Checking skip conditions; {ConfiguredConditions}", string.Join(",", skipConditions));
 
-            if (skipConditions.NewMappingTheRealm && MappingTheRealmIpc.ReplacesVnavmesh)
-            {
-                logger.LogInformation("Skipping step, MappingTheRealm does this part of the trip itself");
-                return true;
-            }
-
             if (CheckFishInBags(step))
                 return true;
 

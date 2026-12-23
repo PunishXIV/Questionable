@@ -92,6 +92,13 @@ internal sealed class CharacterRun : IDisposable
     public bool CanStart => !IsActive && !_questController.IsRunning &&
                             _questController.AutomationType == EAutomationType.Manual;
 
+    public bool HasLifestream => _lifestream.IsLoaded();
+
+    public bool CanLogIn => CanStart && _lifestream.IsReady() && !_autoRetainer.IsMultiModeOn &&
+                            (_clientState.IsLoggedIn
+                                ? IsPlayerReady() && !_condition[ConditionFlag.InCombat] && !_condition[ConditionFlag.BoundByDuty]
+                                : _lifestream.IsAtTitleScreen);
+
     public string? Status
     {
         get
@@ -182,6 +189,12 @@ internal sealed class CharacterRun : IDisposable
         }
         else
             Leave();
+    }
+
+    public void LogIn(Character character)
+    {
+        if (CanLogIn)
+            _lifestream.ChangeCharacter(character.Name, character.World);
     }
 
     public void Cancel()

@@ -1,6 +1,7 @@
 // Authored with LLM assistance, changes must be reviewed and owned by a human.
 // Initial version reviewed and owned by @Deckerz
 
+using System.Collections.Concurrent;
 using Lumina;
 using Lumina.Data;
 using Lumina.Data.Files;
@@ -23,9 +24,9 @@ internal sealed class QuestGameData : IDisposable
     private readonly Lazy<ILookup<uint, Level>> _levelsByObject;
     private readonly Lazy<Dictionary<string, EEmote>> _emotesByCommand;
 
-    private readonly Dictionary<uint, Dictionary<uint, List<Vector3>>> _layerPlacements = [];
+    private readonly ConcurrentDictionary<uint, Dictionary<uint, List<Vector3>>> _layerPlacements = [];
 
-    private static readonly string[] LayerFiles = ["planevent", "planmap", "planlive"];
+    private static readonly string[] LayerFiles = ["planevent", "planmap", "planlive", "planner"];
 
     internal QuestGameData(string sqPackDirectory)
         : this(new GameData(sqPackDirectory, new LuminaOptions
@@ -41,6 +42,8 @@ internal sealed class QuestGameData : IDisposable
         : this(gameData, disposeGameData: false)
     {
     }
+
+    internal GameData GameData => _gameData;
 
     private QuestGameData(GameData gameData, bool disposeGameData)
     {
@@ -101,13 +104,15 @@ internal sealed class QuestGameData : IDisposable
     internal IReadOnlyList<Vector3> LayerPositions(uint dataId, uint territoryId) =>
         LayerPlacements(territoryId).TryGetValue(dataId, out List<Vector3>? positions) ? positions : [];
 
-    private Dictionary<uint, List<Vector3>> LayerPlacements(uint territoryId)
-    {
-        if (_layerPlacements.TryGetValue(territoryId, out Dictionary<uint, List<Vector3>>? cached))
-            return cached;
+    // By id MappingTheRealm fails for what isn't in the zone's layout (236), and goes to the usual spot when a quest moves the NPC (4358).
+    internal bool IsOnlySpot(uint dataId, uint territoryId, Vector3 position) =>
+        LayerPositions(dataId, territoryId) is [var spot] && Vector3.Distance(spot, position) <= 1;
 
+    private Dictionary<uint, List<Vector3>> LayerPlacements(uint territoryId) => _layerPlacements.GetOrAdd(territoryId, ReadLayers);
+
+    private Dictionary<uint, List<Vector3>> ReadLayers(uint territoryId)
+    {
         Dictionary<uint, List<Vector3>> placements = [];
-        _layerPlacements[territoryId] = placements;
 
         TerritoryType? territory = _gameData.GetExcelSheet<TerritoryType>()?.GetRowOrDefault(territoryId);
         string bg = territory?.Bg.ExtractText() ?? string.Empty;

@@ -10,21 +10,6 @@
         {
           "DataId": 1046835,
           "Position": [-101.76245, 4.357494, 0.7476196],
-          "InteractionType": "WalkTo",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true,
-              "NearPosition": {
-                "Position": [-101.76245, 4.357494, 0.7476196],
-                "TerritoryId": 962,
-                "MaximumDistance": 20
-              }
-            }
-          }
-        },
-        {
-          "DataId": 1046835,
-          "Position": [-101.76245, 4.357494, 0.7476196],
           "InteractionType": "AcceptQuest"
         }
       ]

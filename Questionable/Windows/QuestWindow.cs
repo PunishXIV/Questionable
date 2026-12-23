@@ -27,7 +27,6 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
     private readonly RemainingTasksComponent _remainingTasksComponent;
     private readonly ReportWarningComponent _reportWarningComponent;
     private readonly TerritoryData _territoryData;
-    private readonly BossModIpc _bossModIpc;
     private readonly PluginConfigComponent _pluginConfigComponent;
 
     private readonly QueueComponent _queueComponent;
@@ -50,7 +49,6 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
         IFramework framework,
         InteractionUiController interactionUiController,
         ConfigWindow configWindow,
-        BossModIpc bossModIpc,
         QueueComponent queueComponent,
         PluginConfigComponent pluginConfigComponent)
         : base((configuration.Advanced.Debug ? "(!) " : "") + $"QST v{PluginVersion.ToString(4)}###Questionable",
@@ -71,7 +69,6 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
         _reportWarningComponent = reportWarningComponent;
         _framework = framework;
         _interactionUiController = interactionUiController;
-        _bossModIpc = bossModIpc;
         _pluginConfigComponent = pluginConfigComponent;
 
         SizeConstraints = new WindowSizeConstraints
@@ -170,8 +167,6 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
             string missing = _pluginConfigComponent.MissingRequiredPlugins();
             if (missing.Length != 0)
                 notices.Add(_LF("Required plugins are missing: {0}. Install them on the Plugins page in settings.", missing));
-            if (_bossModIpc.RebornOnSoloDuty(_questController.CurrentQuest))
-                notices.Add(_L("Boss Mod Reborn does not have every solo duty supported, do not report anything not working."));
             if (notices.Count != 0)
             {
                 using Genesis.Widgets.CardScope card = QstWidgets.Card();

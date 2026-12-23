@@ -53,6 +53,8 @@ internal sealed class FakeQuestGameState : IQuestGameState
     public int ItemCount(uint itemId) => Items.GetValueOrDefault(itemId);
 
     public short CurrentLevel { get; set; } = 100;
+    public short? CombatJobLevel { get; set; }
+    public short StoryLevel => CombatJobLevel ?? CurrentLevel;
     public short MaxLevel { get; set; } = 100;
     public byte CurrentClassJobId { get; set; }
     public IReadOnlyList<short> ClassJobLevels { get; set; } = [];

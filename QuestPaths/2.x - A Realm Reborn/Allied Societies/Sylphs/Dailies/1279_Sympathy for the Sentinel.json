@@ -19,9 +19,9 @@
             {
               "DataId": 24,
               "NameId": 163,
-              "CompletionQuestVariablesFlags": [null,null,
+              "CompletionQuestVariablesFlags": [null,{"High": 3},
                 null,
-            {"Low": 3},
+            null,
           null,null
               ],
               "MinimumKillCount": 2

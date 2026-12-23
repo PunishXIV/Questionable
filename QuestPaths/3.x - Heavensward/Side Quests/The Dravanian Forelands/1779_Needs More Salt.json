@@ -21,22 +21,6 @@
       "TerritoryId": 398,
       "Steps": [
         {
-          "$": "Path out of building",
-          "Position": [471.40442, -51.141407, 36.84344],
-          "Mount": false,
-          "InteractionType": "WalkTo",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true,
-              "NotNearPosition": {
-                "Position": [470.02356, -49.89133, 20.370789],
-                "TerritoryId": 398,
-                "MaximumDistance": 5
-              }
-            }
-          }
-        },
-        {
           "$": "West",
           "DataId": 2005603,
           "Position": [641.90125, -34.13446, 332.0515],

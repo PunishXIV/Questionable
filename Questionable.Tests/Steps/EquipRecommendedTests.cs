@@ -1,11 +1,14 @@
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.UI.Misc;
+using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Plugin.Services;
 using Microsoft.Extensions.Logging.Abstractions;
 using NSubstitute;
 using Questionable.Controller.Steps;
 using Questionable.Controller.Steps.Interactions;
 using Questionable.Model.Common;
+using Questionable.Model.Questing;
+using Questionable.Tests.TestData;
 using Xunit;
 
 namespace Questionable.Tests.Steps;
@@ -23,6 +26,8 @@ public sealed class EquipRecommendedTests
         _configuration.General.GearsetUpdateSource = EGearsetUpdateSource.Stylist;
         _executor = new(Substitute.For<IChatGui>(), _condition, _configuration, null!,
             NullLogger<EquipRecommended.EquipExecutor>.Instance, _clock);
+        _condition[ConditionFlag.InCombat].Returns(true);
+        Assert.False(_executor.Start(new EquipRecommended.EquipTask()));
     }
 
     [Theory]
@@ -41,6 +46,62 @@ public sealed class EquipRecommendedTests
 
         Assert.Equal(submitted ? 1 : 0, _requests);
         Assert.Equal(EGearsetUpdateSource.Stylist, _configuration.General.GearsetUpdateSource);
+    }
+
+    [Theory]
+    [InlineData(1735u, true)]
+    [InlineData(2000u, false)]
+    public void QuestWeapon_NotSaved(uint questItem, bool wears)
+    {
+        var equipped = new InventoryItem[14];
+        equipped[0].ItemId = 1735;
+        equipped[1].ItemId = 3000;
+
+        Assert.Equal(wears, EquipRecommended.WearsAny(equipped, [questItem]));
+    }
+
+    [Theory]
+    [InlineData(true, 22u, 22u, true)]
+    [InlineData(true, 24u, 6u, false)]
+    [InlineData(false, 22u, 22u, false)]
+    public void PutsSetOn_OnlyForCurrentJob(bool wanted, uint setJob, uint currentJob, bool putsOn) =>
+        Assert.Equal(putsOn, EquipRecommended.PutsSetOn(wanted, setJob, currentJob));
+
+    [Theory]
+    [InlineData(47009u, 47009u, 0, nameof(EquipRecommended.WeaponAction.Done))]
+    [InlineData(47009u, 47009u, 3, nameof(EquipRecommended.WeaponAction.Done))]
+    [InlineData(1874u, 0u, 0, nameof(EquipRecommended.WeaponAction.Wait))]
+    [InlineData(1874u, 47009u, 1, nameof(EquipRecommended.WeaponAction.Swap))]
+    [InlineData(1874u, 47009u, 2, nameof(EquipRecommended.WeaponAction.Swap))]
+    [InlineData(1874u, 47009u, 3, nameof(EquipRecommended.WeaponAction.GiveUp))]
+    [InlineData(1874u, 1874u, 1, nameof(EquipRecommended.WeaponAction.Done))]
+    [InlineData(1874u, 0u, 1, nameof(EquipRecommended.WeaponAction.Done))]
+    public void HeldQuestWeapon_NextAction(uint held, uint recommended, int checks, string expected) =>
+        Assert.Equal(expected, EquipRecommended.NextWeaponAction(held, [1874], recommended, checks).ToString());
+
+    [Fact]
+    public void TakeOff_OnlyEarlierStages()
+    {
+        var quest = QuestTestData.CreateQuest(new QuestId(1122),
+            new QuestSequence { Sequence = 10, Steps = [new QuestStep { InteractionType = EInteractionType.EquipItem, ItemId = 1874 }] },
+            new QuestSequence { Sequence = 14, Steps = [new QuestStep { InteractionType = EInteractionType.EquipItem, ItemId = 2314 }] });
+
+        Assert.Equal([1874u], EquipRecommended.QuestItems(quest, 14));
+        Assert.Equal([1874u, 2314u], EquipRecommended.QuestItems(quest));
+    }
+
+    [Fact]
+    public void QuestWeapon_StaysOnBeforeDuty()
+    {
+        var (quest, sequence, step) = QuestTestData.FactoryContext(new QuestId(1127), 14, new QuestStep { InteractionType = EInteractionType.EquipRecommended });
+        var task = Assert.IsType<EquipRecommended.EquipTask>(new EquipRecommended.Factory().CreateTask(quest, sequence, step));
+        Assert.True(task.PutSetOn);
+
+        (quest, sequence, step) = QuestTestData.FactoryContext(new QuestId(1127), 12, new QuestStep { InteractionType = EInteractionType.Duty });
+        var beforeDuty = Assert.IsType<EquipRecommended.EquipTask>(
+            Assert.Single(new EquipRecommended.BeforeDutyOrInstance(Substitute.For<IObjectTable>(), Substitute.For<IDataManager>()).CreateAllTasks(quest, sequence, step)));
+        Assert.False(beforeDuty.PutSetOn);
+        Assert.Null(beforeDuty.TakeOff);
     }
 
     [Fact]

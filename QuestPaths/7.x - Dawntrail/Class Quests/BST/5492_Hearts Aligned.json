@@ -87,22 +87,6 @@
         {
           "DataId": 1059325,
           "Position": [72.2791, -6.47596, -117.274],
-          "InteractionType": "WalkTo",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true,
-              "NearPosition": {
-                "Position": [72.2791, -6.47596, -117.274],
-                "TerritoryId": 148,
-                "MaximumDistance": 10
-              }
-            }
-          },
-          "$": "auto: todo location -> 1059325 (J'yhuh Tia)"
-        },
-        {
-          "DataId": 1059325,
-          "Position": [72.2791, -6.47596, -117.274],
           "InteractionType": "Interact",
           "$": "auto: todo location -> 1059325 (J'yhuh Tia)"
         }

@@ -36,19 +36,27 @@ internal sealed class ExcelFunctions(IDataManager dataManager, ISeStringEvaluato
         text.Any(x => x.Type == ReadOnlySePayloadType.Macro &&
                       x.MacroCode is not (MacroCode.NewLine or MacroCode.NonBreakingSpace or MacroCode.Hyphen or MacroCode.SoftHyphen));
 
+    private string? QuestSheetName(Quest quest) =>
+        _dataManager.GetExcelSheet<Lumina.Excel.Sheets.Quest>().GetRowOrDefault((uint)quest.Id.Value + 0x10000) is { } row
+            ? string.Create(CultureInfo.InvariantCulture, $"quest/{(quest.Id.Value / 100):000}/{row.Id}")
+            : null;
+
+    public IEnumerable<string> GetQuestTexts(Quest quest) =>
+        quest.Id is QuestId && QuestSheetName(quest) is { } name
+            ? _dataManager.GetExcelSheet<QuestDialogueText>(name: name).Select(x => x.Value).OrderBy(HasGameMacros)
+                .Select(x => Render(x, y => seStringEvaluator.Evaluate(y).ExtractText()))
+            : [];
+
     public ReadOnlySeString? GetRawDialogueText(Quest? currentQuest, string? excelSheetName, string key)
     {
         if (currentQuest != null && excelSheetName == null)
         {
-            Lumina.Excel.Sheets.Quest? questRow =
-                _dataManager.GetExcelSheet<Lumina.Excel.Sheets.Quest>().GetRowOrDefault((uint)currentQuest.Id.Value + 0x10000);
-            if (questRow == null)
+            excelSheetName = QuestSheetName(currentQuest);
+            if (excelSheetName == null)
             {
                 _logger.LogError("Could not find quest row for {QuestId}", currentQuest.Id);
                 return null;
             }
-
-            excelSheetName = string.Create(CultureInfo.InvariantCulture, $"quest/{(currentQuest.Id.Value / 100):000}/{questRow.Value.Id}");
         }
 
         ArgumentNullException.ThrowIfNull(excelSheetName);

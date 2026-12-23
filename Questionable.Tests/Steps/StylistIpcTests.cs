@@ -7,8 +7,10 @@ namespace Questionable.Tests.Steps;
 
 public sealed class StylistIpcTests
 {
-    [Fact]
-    public void Updates_RequestConditionalEquip()
+    [Theory]
+    [InlineData(false, null)]
+    [InlineData(true, true)]
+    public void QuestItemWorn_ForcesEquip(bool equip, bool? sent)
     {
         NoPluginsInstalled.Ensure();
         using var ipc = new StylistIpc(NullLogger<StylistIpc>.Instance);
@@ -16,14 +18,10 @@ public sealed class StylistIpcTests
         typeof(StylistIpc).GetField("_updateGearset", BindingFlags.NonPublic | BindingFlags.Instance)!
             .SetValue(ipc, new Action<bool?, bool?>((move, equip) => requests.Add((move, equip))));
 
-        Assert.True(ipc.UpdateGearset());
-        Assert.True(ipc.UpdateGearset());
+        Assert.True(ipc.UpdateGearset(equip));
+        Assert.True(ipc.UpdateGearset(equip));
 
         Assert.Equal(2, requests.Count);
-        Assert.All(requests, request =>
-        {
-            Assert.True(request.MoveItems);
-            Assert.Null(request.Equip);
-        });
+        Assert.All(requests, request => Assert.Equal((true, sent), request));
     }
 }

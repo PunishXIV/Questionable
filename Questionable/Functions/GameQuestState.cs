@@ -23,7 +23,8 @@ internal sealed unsafe class GameQuestState(
     IDataManager dataManager,
     GameGuiAdapter gameGui,
     GameFunctions gameFunctions,
-    QuestGameData questGameData) : IQuestGameState
+    QuestGameData questGameData,
+    ClassJobUtils classJobUtils) : IQuestGameState
 {
     private const int TurnInIcon = 71025;
 
@@ -165,6 +166,7 @@ internal sealed unsafe class GameQuestState(
     }
 
     public short CurrentLevel => PlayerState.Instance()->CurrentLevel;
+    public short StoryLevel => classJobUtils.StoryJobToSwitchTo()?.Level() ?? CurrentLevel;
     public short MaxLevel => PlayerState.Instance()->MaxLevel;
     public byte CurrentClassJobId => PlayerState.Instance()->CurrentClassJobId;
     public IReadOnlyList<short> ClassJobLevels =>

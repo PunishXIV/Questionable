@@ -23,11 +23,8 @@
       "TerritoryId": 419,
       "Steps": [
         {
-          "Position": [150.12646, -12.623478, -11.738641],
-          "InteractionType": "WalkTo"
-        },
-        {
           "DataId": 1012353,
+          "Position": [149.737, -12.283, -7.859],
           "InteractionType": "Interact",
           "DialogueChoices": [
             {

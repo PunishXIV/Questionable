@@ -63,17 +63,6 @@
       "TerritoryId": 960,
       "Steps": [
         {
-          "DataId": 1043865,
-          "Position": [301.8081, 482.13644, 165.02625],
-          "InteractionType": "Interact",
-          "TargetTerritoryId": 960,
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true
-            }
-          }
-        },
-        {
           "DataId": 1043586,
           "Position": [205.3711, 567.4998, 246.72314],
           "InteractionType": "Interact"
@@ -133,17 +122,6 @@
               "ItemCount": 1
             }
           ]
-        },
-        {
-          "DataId": 1043865,
-          "Position": [301.8081, 482.13644, 165.02625],
-          "InteractionType": "Interact",
-          "TargetTerritoryId": 960,
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true
-            }
-          }
         },
         {
           "DataId": 1043586,

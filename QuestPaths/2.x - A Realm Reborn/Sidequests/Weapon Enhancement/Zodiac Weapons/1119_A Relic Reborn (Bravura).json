@@ -37,7 +37,16 @@
           "DataId": 1003075,
           "Position": [440.60822, -0.9374456, -63.35452],
           "InteractionType": "Instruction",
-          "Comment": "Craft/purchase off marketboard a Barbarian's Bardiche and meld 2 Battledance Materia III to it."
+          "Comment": "Get a Barbarian's Bardiche melded with two Grade III Battledance Materia, then start Questionable again",
+          "ItemId": 1810,
+          "ItemCount": 1,
+          "SkipConditions": {
+            "StepIf": {
+              "Item": {
+                "NotInInventory": false
+              }
+            }
+          }
         },
         {
           "DataId": 1003075,

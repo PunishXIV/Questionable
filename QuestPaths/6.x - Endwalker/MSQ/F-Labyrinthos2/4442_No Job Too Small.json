@@ -27,7 +27,6 @@
           "Position": [84.64172, -31.530367, 31.021484],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64],
-          "$.0": "[1] Navmesh navigates here first, even if you feed it [2]",
           "$.1": "QuestVariables if done first: 1 0 0 0 0 64"
         },
         {

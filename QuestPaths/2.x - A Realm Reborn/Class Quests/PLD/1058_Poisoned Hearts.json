@@ -67,43 +67,10 @@
           }
         },
         {
-          "Position": [137.78966, 10.371678, -427.8172],
-          "InteractionType": "Jump",
-          "JumpDestination": {
-            "Position": [137.74304, 10.60498, -420.5539],
-            "StopDistance": 2.5
-          },
-          "Comment": "vnav workaround: straight walk; From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true,
-              "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
-            }
-          }
-        },
-        {
           "DataId": 2002351,
           "Position": [137.74304, 10.60498, -420.5539],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
-        },
-        {
-          "Position": [137.74304, 10.60498, -420.5539],
-          "InteractionType": "Jump",
-          "JumpDestination": {
-            "Position": [137.70113, 10.371678, -427.45047]
-          },
-          "Comment": "vnav workaround: straight walk; From the 1.x path (straight walk); MappingTheRealm can't leave the navmesh",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true,
-              "NotNearPosition": {
-                "Position": [137.74304, 10.60498, -420.5539],
-                "TerritoryId": 146,
-                "MaximumDistance": 4
-              }
-            }
-          }
         },
         {
           "Position": [116.208305, 11.091853, -475.35126],

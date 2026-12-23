@@ -51,16 +51,6 @@
           "ItemCount": 1
         },
         {
-          "DataId": 2014671,
-          "Position": [206.31714, -17.990417, 63.309692],
-          "InteractionType": "Interact",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true
-            }
-          }
-        },
-        {
           "InteractionType": "SwitchClass",
           "TargetClass": "ConfiguredCombatJob"
         },

@@ -2964,12 +2964,12 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
-    <Key>vnavmesh is not available. Please install it first.</Key>
-    <Value lang="en">vnavmesh is not available. Please install it first.</Value>
-    <Value lang="ja-jp">vnavmeshが利用できません。先にインストールしてください。</Value>
-    <Value lang="zh-cn">vnavmesh 不可用。请先安装它。</Value>
-    <Value lang="zh-tw">vnavmesh 不可用。請先安裝它。</Value>
-    <Value lang="ko">vnavmesh를 사용할 수 없습니다. 먼저 설치하십시오.</Value>
+    <Key>MappingTheRealm is not available. Please install it first.</Key>
+    <Value lang="en">MappingTheRealm is not available. Please install it first.</Value>
+    <Value lang="ja-jp">MappingTheRealmが利用できません。先にインストールしてください。</Value>
+    <Value lang="zh-cn">MappingTheRealm 不可用。请先安装它。</Value>
+    <Value lang="zh-tw">MappingTheRealm 不可用。請先安裝它。</Value>
+    <Value lang="ko">MappingTheRealm를 사용할 수 없습니다. 먼저 설치하십시오.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
@@ -7060,12 +7060,12 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
-    <Key>Combat rotations (compatibility)</Key>
-    <Value lang="en">Combat rotations (compatibility)</Value>
-    <Value lang="ja-jp">スキル回し（互換性）</Value>
-    <Value lang="zh-cn">战斗循环（兼容性）</Value>
-    <Value lang="zh-tw">戰鬥循環（相容性）</Value>
-    <Value lang="ko">전투 로테이션 (호환)</Value>
+    <Key>Combat rotations, instead of Boss Mod's</Key>
+    <Value lang="en">Combat rotations, instead of Boss Mod's</Value>
+    <Value lang="ja-jp">スキル回し（Boss Modの代わり）</Value>
+    <Value lang="zh-cn">战斗循环（代替 Boss Mod）</Value>
+    <Value lang="zh-tw">戰鬥循環（代替 Boss Mod）</Value>
+    <Value lang="ko">전투 로테이션 (Boss Mod 대신)</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
@@ -7141,15 +7141,6 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
-    <Key>Navigation mesh MappingTheRealm walks on</Key>
-    <Value lang="en">Navigation mesh MappingTheRealm walks on</Value>
-    <Value lang="ja-jp">MappingTheRealmの移動用ナビメッシュ</Value>
-    <Value lang="zh-cn">MappingTheRealm 行走使用的导航网格</Value>
-    <Value lang="zh-tw">MappingTheRealm 行走使用的導航網格</Value>
-    <Value lang="ko">MappingTheRealm이 걷는 내비게이션 메시</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
     <Key>None (fight yourself)</Key>
     <Value lang="en">None (fight yourself)</Value>
     <Value lang="ja-jp">なし（自分で戦う）</Value>
@@ -7191,12 +7182,12 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
-    <Key>Questionable is built and tested with Boss Mod. Wrath Combo and Rotation Solver Reborn are there for compatibility and testing.</Key>
-    <Value lang="en">Questionable is built and tested with Boss Mod. Wrath Combo and Rotation Solver Reborn are there for compatibility and testing.</Value>
-    <Value lang="ja-jp">QuestionableはBoss Modで開発・テストしています。Wrath ComboとRotation Solver Rebornは互換性とテスト用です。</Value>
-    <Value lang="zh-cn">Questionable 使用 Boss Mod 开发和测试。Wrath Combo 和 Rotation Solver Reborn 用于兼容和测试。</Value>
-    <Value lang="zh-tw">Questionable 使用 Boss Mod 開發和測試。Wrath Combo 和 Rotation Solver Reborn 用於相容和測試。</Value>
-    <Value lang="ko">Questionable은 Boss Mod로 만들고 테스트합니다. Wrath Combo와 Rotation Solver Reborn은 호환과 테스트를 위해 있습니다.</Value>
+    <Key>Questionable is built and tested with Boss Mod. Wrath Combo is there for compatibility and testing.</Key>
+    <Value lang="en">Questionable is built and tested with Boss Mod. Wrath Combo is there for compatibility and testing.</Value>
+    <Value lang="ja-jp">QuestionableはBoss Modで開発・テストしています。Wrath Comboは互換性とテスト用です。</Value>
+    <Value lang="zh-cn">Questionable 使用 Boss Mod 开发和测试。Wrath Combo 用于兼容和测试。</Value>
+    <Value lang="zh-tw">Questionable 使用 Boss Mod 開發和測試。Wrath Combo 用於相容和測試。</Value>
+    <Value lang="ko">Questionable은 Boss Mod로 만들고 테스트합니다. Wrath Combo는 호환과 테스트를 위해 있습니다.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
@@ -7333,6 +7324,22 @@
     <Value lang="zh-cn">安装并启用 AutoRetainer 以查看所有角色并依次执行任务。</Value>
     <Value lang="zh-tw">安裝並啟用 AutoRetainer 以檢視所有角色並依序執行任務。</Value>
     <Value lang="ko">AutoRetainer를 설치하고 켜면 모든 캐릭터를 보고 여러 캐릭터로 차례로 퀘스트를 진행할 수 있습니다.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
+    <Key>Log in to this character.</Key>
+    <Value lang="en">Log in to this character.</Value>
+    <Value lang="ja-jp">このキャラクターでログインします。</Value>
+    <Value lang="zh-cn">登录此角色。</Value>
+    <Value lang="zh-tw">登入此角色。</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
+    <Key>Only works at the title screen, or in game while you're not questing, fighting or in a duty.</Key>
+    <Value lang="en">Only works at the title screen, or in game while you're not questing, fighting or in a duty.</Value>
+    <Value lang="ja-jp">タイトル画面、またはゲーム内でクエスト進行中・戦闘中・コンテンツ中でないときだけ使えます。</Value>
+    <Value lang="zh-cn">仅可在标题画面使用，或在游戏中未进行任务、战斗或副本时使用。</Value>
+    <Value lang="zh-tw">僅可在標題畫面使用，或在遊戲中未進行任務、戰鬥或副本時使用。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
@@ -10339,15 +10346,6 @@
     <Value lang="ko">이 캐릭터는 이미 중지 퀘스트 '{0}'에 도달했으므로 넘어갑니다.</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
-    <Key>In use</Key>
-    <Value lang="en">In use</Value>
-    <Value lang="ja-jp">使用中</Value>
-    <Value lang="zh-cn">使用中</Value>
-    <Value lang="zh-tw">使用中</Value>
-    <Value lang="ko">사용 중</Value>
-  </Entry>
-  <Entry>
     <!-- Found in: ../Questionable/Controller/ConfigShare.cs -->
     <Key>HUD layout</Key>
     <Value lang="en">HUD layout</Value>
@@ -10661,15 +10659,6 @@
     <Value lang="zh-cn">从这里开始模拟。在 Questionable 窗口中点击播放来运行。</Value>
     <Value lang="zh-tw">從這裡開始模擬。在 Questionable 視窗中點擊播放來執行。</Value>
     <Value lang="ko">여기서 시뮬레이션을 시작합니다. 실행하려면 Questionable 창에서 재생을 누르세요.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/PluginSwitch.cs -->
-    <Key>Boss Mod Reborn is switched off while Questionable runs; it comes back on when Questionable stops.</Key>
-    <Value lang="en">Boss Mod Reborn is switched off while Questionable runs; it comes back on when Questionable stops.</Value>
-    <Value lang="ja-jp">Questionableの実行中はBoss Mod Rebornをオフにします。Questionableが停止すると元に戻ります。</Value>
-    <Value lang="zh-cn">Questionable 运行时会关闭 Boss Mod Reborn，停止后会重新开启。</Value>
-    <Value lang="zh-tw">Questionable 執行時會關閉 Boss Mod Reborn，停止後會重新開啟。</Value>
-    <Value lang="ko">Questionable이 실행되는 동안 Boss Mod Reborn을 끄고, 멈추면 다시 켭니다.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
@@ -11938,12 +11927,20 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/QuestStarter.cs -->
-    <Key>Your MappingTheRealm is too old. Update it to 1.0.0.20 or newer in the plugin installer, then start Questionable again.</Key>
-    <Value lang="en">Your MappingTheRealm is too old. Update it to 1.0.0.20 or newer in the plugin installer, then start Questionable again.</Value>
-    <Value lang="ja-jp">MappingTheRealmが古すぎます。プラグインインストーラーで1.0.0.20以降に更新してから、Questionableを再開してください。</Value>
-    <Value lang="zh-cn">你的 MappingTheRealm 版本过旧。请在插件安装器中更新到 1.0.0.20 或更高版本，然后重新启动 Questionable。</Value>
-    <Value lang="zh-tw">你的 MappingTheRealm 版本過舊。請在外掛安裝器中更新到 1.0.0.20 或更新版本，然後重新啟動 Questionable。</Value>
-    <Value lang="ko">MappingTheRealm 버전이 너무 오래되었습니다. 플러그인 설치 관리자에서 1.0.0.20 이상으로 업데이트한 뒤 Questionable을 다시 시작하세요.</Value>
+    <Key>Your MappingTheRealm is too old. Update it to 1.2.3.4 or newer in the plugin installer, then start Questionable again.</Key>
+    <Value lang="en">Your MappingTheRealm is too old. Update it to 1.2.3.4 or newer in the plugin installer, then start Questionable again.</Value>
+    <Value lang="ja-jp">MappingTheRealmが古すぎます。プラグインインストーラーで1.2.3.4以降に更新してから、Questionableを再開してください。</Value>
+    <Value lang="zh-cn">你的 MappingTheRealm 版本过旧。请在插件安装器中更新到 1.2.3.4 或更高版本，然后重新启动 Questionable。</Value>
+    <Value lang="zh-tw">你的 MappingTheRealm 版本過舊。請在外掛安裝器中更新到 1.2.3.4 或更新版本，然後重新啟動 Questionable。</Value>
+    <Value lang="ko">MappingTheRealm 버전이 너무 오래되었습니다. 플러그인 설치 관리자에서 1.2.3.4 이상으로 업데이트한 뒤 Questionable을 다시 시작하세요.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/QuestStarter.cs -->
+    <Key>Rotation Solver Reborn no longer works with Questionable, so your combat plugin is now Boss Mod. You can pick another one on the Basics page.</Key>
+    <Value lang="en">Rotation Solver Reborn no longer works with Questionable, so your combat plugin is now Boss Mod. You can pick another one on the Basics page.</Value>
+    <Value lang="ja-jp">Rotation Solver RebornはQuestionableで使えなくなったため、戦闘プラグインをBoss Modに変更しました。基本ページで別のものを選べます。</Value>
+    <Value lang="zh-cn">Rotation Solver Reborn 已无法与 Questionable 一起使用，因此你的战斗插件已改为 Boss Mod。你可以在基础页面选择其他插件。</Value>
+    <Value lang="zh-tw">Rotation Solver Reborn 已無法與 Questionable 一起使用，因此你的戰鬥外掛已改為 Boss Mod。你可以在基本頁面選擇其他外掛。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/CombatController.cs -->
@@ -12506,6 +12503,14 @@
     <Value lang="ko">Stylist가 30초 동안 바빠서 이번에는 장비 갱신을 건너뛰었습니다.</Value>
   </Entry>
   <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Interactions/EquipRecommended.cs -->
+    <Key>The quest's weapon is still equipped, so it can't be handed in. Equip another weapon, then restart Questionable.</Key>
+    <Value lang="en">The quest's weapon is still equipped, so it can't be handed in. Equip another weapon, then restart Questionable.</Value>
+    <Value lang="ja-jp">クエスト用の武器を装備したままのため、納品できません。別の武器を装備してから、Questionableを再開してください。</Value>
+    <Value lang="zh-cn">任务武器仍处于装备状态，无法上交。请装备其他武器，然后重新启动 Questionable。</Value>
+    <Value lang="zh-tw">任務武器仍處於裝備狀態，無法上交。請裝備其他武器，然後重新啟動 Questionable。</Value>
+  </Entry>
+  <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Interactions/EquipmentSlots.cs -->
     <Key>The Armoury Chest is full, so the game won't change your gear. Make room in it, then restart Questionable.</Key>
     <Value lang="en">The Armoury Chest is full, so the game won't change your gear. Make room in it, then restart Questionable.</Value>
@@ -12513,11 +12518,6 @@
     <Value lang="zh-cn">兵装库已满，游戏无法更换装备。请腾出空间后重新启动 Questionable。</Value>
     <Value lang="zh-tw">兵裝庫已滿，遊戲無法更換裝備。請騰出空間後重新啟動 Questionable。</Value>
     <Value lang="ko">병기고가 가득 차서 게임이 장비를 바꾸지 못합니다. 공간을 비운 뒤 Questionable을 다시 시작하세요.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestWindow.cs -->
-    <Key>Boss Mod Reborn does not have every solo duty supported, do not report anything not working.</Key>
-    <Value lang="en">Boss Mod Reborn does not have every solo duty supported, do not report anything not working.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/Purchase.cs -->
@@ -12596,15 +12596,6 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Interactions/Interact.cs -->
-    <Key>Still too far away to interact with {0}, even after moving within {1} yalms</Key>
-    <Value lang="en">Still too far away to interact with {0}, even after moving within {1} yalms</Value>
-    <Value lang="ja-jp">{1}ヤルム以内に近づいても、まだ{0}と対話するには遠すぎます</Value>
-    <Value lang="zh-cn">即使移动到 {1} 米以内，仍然离 {0} 太远而无法交互</Value>
-    <Value lang="zh-tw">即使移動到 {1} 米以內，仍然離 {0} 太遠而無法互動</Value>
-    <Value lang="ko">{1}일름 이내로 이동했는데도 {0}과(와) 상호작용하기에는 너무 멉니다</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/Steps/Interactions/Interact.cs -->
     <Key>{1} needs a job like {0}, and this character has no gear set for one. Unlock that job and save a gear set for it in the Character window (or equip a missing soul crystal), then restart Questionable.</Key>
     <Value lang="en">{1} needs a job like {0}, and this character has no gear set for one. Unlock that job and save a gear set for it in the Character window (or equip a missing soul crystal), then restart Questionable.</Value>
     <Value lang="ja-jp">{1}には{0}などのジョブが必要ですが、このキャラクターにはそのギアセットがありません。そのジョブを解放し、キャラクターウィンドウでギアセットを保存してから（または足りないソウルクリスタルを装備してから）Questionableを再開してください。</Value>
@@ -12620,24 +12611,6 @@
     <Value lang="zh-cn">尝试多次后交互仍未成功</Value>
     <Value lang="zh-tw">嘗試多次後互動仍未成功</Value>
     <Value lang="ko">여러 번 시도했지만 상호작용이 되지 않았습니다</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/Steps/Interactions/Jump.cs -->
-    <Key>vnavmesh couldn't start the run-up for the jump</Key>
-    <Value lang="en">vnavmesh couldn't start the run-up for the jump</Value>
-    <Value lang="ja-jp">vnavmeshがジャンプの助走を開始できませんでした</Value>
-    <Value lang="zh-cn">vnavmesh 无法开始跳跃前的助跑</Value>
-    <Value lang="zh-tw">vnavmesh 無法開始跳躍前的助跑</Value>
-    <Value lang="ko">vnavmesh가 점프 도움닫기를 시작하지 못했습니다</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/Steps/Interactions/Jump.cs -->
-    <Key>Tried to jump too many times, didn't reach the target</Key>
-    <Value lang="en">Tried to jump too many times, didn't reach the target</Value>
-    <Value lang="ja-jp">ジャンプを何度も試しましたが、目的地に届きませんでした</Value>
-    <Value lang="zh-cn">跳跃次数过多，仍未到达目标</Value>
-    <Value lang="zh-tw">跳躍次數過多，仍未到達目標</Value>
-    <Value lang="ko">점프를 너무 많이 시도했지만 목표에 닿지 못했습니다</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Interactions/QuestBattle.cs -->
@@ -12776,24 +12749,6 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Movement/Travel.cs -->
-    <Key>vnavmesh couldn't find a path on foot</Key>
-    <Value lang="en">vnavmesh couldn't find a path on foot</Value>
-    <Value lang="ja-jp">vnavmeshが徒歩の経路を見つけられませんでした</Value>
-    <Value lang="zh-cn">vnavmesh 找不到步行路线</Value>
-    <Value lang="zh-tw">vnavmesh 找不到步行路線</Value>
-    <Value lang="ko">vnavmesh가 걸어서 갈 경로를 찾지 못했습니다</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/Steps/Movement/Travel.cs -->
-    <Key>walking straight to the target didn't get there.</Key>
-    <Value lang="en">walking straight to the target didn't get there.</Value>
-    <Value lang="ja-jp">目標までまっすぐ歩いても到達できませんでした。</Value>
-    <Value lang="zh-cn">直接走向目标也没能到达。</Value>
-    <Value lang="zh-tw">直接走向目標也沒能到達。</Value>
-    <Value lang="ko">목표로 곧장 걸어가도 도착하지 못했습니다.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/Steps/Movement/Travel.cs -->
     <Key>The route was cancelled in MappingTheRealm. Press Start to carry on.</Key>
     <Value lang="en">The route was cancelled in MappingTheRealm. Press Start to carry on.</Value>
     <Value lang="ja-jp">MappingTheRealmでルートがキャンセルされました。続けるには「開始」を押してください。</Value>
@@ -12803,30 +12758,12 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Movement/Travel.cs -->
-    <Key>the route stopped short of the target.</Key>
-    <Value lang="en">the route stopped short of the target.</Value>
-    <Value lang="ja-jp">ルートが目標の手前で止まりました。</Value>
-    <Value lang="zh-cn">路线在目标前停止了。</Value>
-    <Value lang="zh-tw">路線在目標前停止了。</Value>
-    <Value lang="ko">경로가 목표에 못 미쳐 멈췄습니다.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/Steps/Movement/Travel.cs -->
     <Key>MappingTheRealm couldn't reach {0} ({1}): {2}</Key>
     <Value lang="en">MappingTheRealm couldn't reach {0} ({1}): {2}</Value>
     <Value lang="ja-jp">MappingTheRealmが{0}（{1}）に到達できませんでした：{2}</Value>
     <Value lang="zh-cn">MappingTheRealm 无法到达 {0}（{1}）：{2}</Value>
     <Value lang="zh-tw">MappingTheRealm 無法到達 {0}（{1}）：{2}</Value>
     <Value lang="ko">MappingTheRealm이 {0}({1})에 도달하지 못했습니다: {2}</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/Steps/Movement/Travel.cs -->
-    <Key>MappingTheRealm couldn't reach {0} ({1}): {2} Full route: {3}</Key>
-    <Value lang="en">MappingTheRealm couldn't reach {0} ({1}): {2} Full route: {3}</Value>
-    <Value lang="ja-jp">MappingTheRealmが{0}（{1}）に到達できませんでした：{2} 全ルート：{3}</Value>
-    <Value lang="zh-cn">MappingTheRealm 无法到达 {0}（{1}）：{2} 完整路线：{3}</Value>
-    <Value lang="zh-tw">MappingTheRealm 無法到達 {0}（{1}）：{2} 完整路線：{3}</Value>
-    <Value lang="ko">MappingTheRealm이 {0}({1})에 도달하지 못했습니다: {2} 전체 경로: {3}</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/NeedsPlayerException.cs -->
@@ -12890,33 +12827,6 @@
     <Value lang="zh-cn">放弃任务失败，将关闭该设置并停止自动任务。</Value>
     <Value lang="zh-tw">放棄任務失敗，將關閉該設定並停止自動任務。</Value>
     <Value lang="ko">퀘스트 포기에 실패하여 해당 설정을 끄고 자동 퀘스트 진행을 멈춥니다.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/Steps/Shared/AetheryteShortcut.cs -->
-    <Key>Teleport is not unlocked, attune to any aetheryte first.</Key>
-    <Value lang="en">Teleport is not unlocked, attune to any aetheryte first.</Value>
-    <Value lang="ja-jp">テレポが解放されていません。先にいずれかのエーテライトと交感してください。</Value>
-    <Value lang="zh-cn">尚未解锁传送，请先与任意以太之光交感。</Value>
-    <Value lang="zh-tw">尚未解鎖傳送，請先與任意以太之光交感。</Value>
-    <Value lang="ko">텔레포가 해금되지 않았습니다. 먼저 아무 에테라이트와 교감하세요.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/Steps/Shared/AetheryteShortcut.cs -->
-    <Key>Aetheryte is not unlocked</Key>
-    <Value lang="en">Aetheryte is not unlocked</Value>
-    <Value lang="ja-jp">エーテライトが解放されていません</Value>
-    <Value lang="zh-cn">以太之光尚未解锁</Value>
-    <Value lang="zh-tw">以太之光尚未解鎖</Value>
-    <Value lang="ko">에테라이트가 해금되지 않았습니다</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/Steps/Shared/AetheryteShortcut.cs -->
-    <Key>Unable to teleport to aetheryte</Key>
-    <Value lang="en">Unable to teleport to aetheryte</Value>
-    <Value lang="ja-jp">エーテライトにテレポできません</Value>
-    <Value lang="zh-cn">无法传送到以太之光</Value>
-    <Value lang="zh-tw">無法傳送到以太之光</Value>
-    <Value lang="ko">에테라이트로 텔레포할 수 없습니다</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/Craft.cs -->
@@ -13876,12 +13786,11 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/External/BossModIpc.cs -->
-    <Key>Boss Mod Reborn is loaded and answers Boss Mod's calls. Disable Boss Mod Reborn and use Boss Mod.</Key>
-    <Value lang="en">Boss Mod Reborn is loaded and answers Boss Mod's calls. Disable Boss Mod Reborn and use Boss Mod.</Value>
-    <Value lang="ja-jp">Boss Mod Rebornが読み込まれていて、Boss Mod宛ての呼び出しに応答しています。Boss Mod Rebornを無効にしてBoss Modを使ってください。</Value>
-    <Value lang="zh-cn">已加载 Boss Mod Reborn，并且它在响应 Boss Mod 的调用。请禁用 Boss Mod Reborn 并使用 Boss Mod。</Value>
-    <Value lang="zh-tw">已載入 Boss Mod Reborn，並且它在回應 Boss Mod 的呼叫。請停用 Boss Mod Reborn 並使用 Boss Mod。</Value>
-    <Value lang="ko">Boss Mod Reborn이 로드되어 Boss Mod 호출에 응답하고 있습니다. Boss Mod Reborn을 끄고 Boss Mod를 사용하세요.</Value>
+    <Key>Boss Mod Reborn doesn't work with Questionable. Turn off Boss Mod Reborn and use Boss Mod, then start Questionable again.</Key>
+    <Value lang="en">Boss Mod Reborn doesn't work with Questionable. Turn off Boss Mod Reborn and use Boss Mod, then start Questionable again.</Value>
+    <Value lang="ja-jp">Boss Mod RebornはQuestionableに対応していません。Boss Mod Rebornをオフにし、Boss Modを使ってから、Questionableを再開してください。</Value>
+    <Value lang="zh-cn">Boss Mod Reborn 不兼容 Questionable。请关闭 Boss Mod Reborn 并使用 Boss Mod，然后重新启动 Questionable。</Value>
+    <Value lang="zh-tw">Boss Mod Reborn 不相容 Questionable。請關閉 Boss Mod Reborn 並使用 Boss Mod，然後重新啟動 Questionable。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/External/BossModIpc.cs -->
@@ -14096,7 +14005,7 @@
     <Value lang="ko">소지품을 확인할 수 없어 채집을 확인할 수 없습니다</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/External/RotationSolverRebornIpc.cs -->
+    <!-- Found in: ../Questionable/External/WrathComboModule.cs -->
     <Key>combat</Key>
     <Value lang="en">combat</Value>
     <Value lang="ja-jp">戦闘</Value>

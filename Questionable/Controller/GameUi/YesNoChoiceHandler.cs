@@ -31,7 +31,6 @@ internal sealed class YesNoChoiceHandler : IDisposable
     private readonly ICondition _condition;
     private readonly ILogger<YesNoChoiceHandler> _logger;
 
-    private readonly Regex _returnRegex;
     private readonly Regex _ticketRegex;
     private bool _ticketHintShown;
     private readonly Regex _hqTradeRegex;
@@ -78,7 +77,6 @@ internal sealed class YesNoChoiceHandler : IDisposable
         _condition = condition;
         _logger = logger;
 
-        _returnRegex = dataManager.GetRegex<Addon>(196, addon => addon.Text, pluginLog)!;
         _ticketRegex = dataManager.GetRegex<Addon>(102686, addon => addon.Text, pluginLog)!;
         _hqTradeRegex = dataManager.GetRegex<Addon>(102434, addon => addon.Text, pluginLog)!;
         _fcInviteRegex = dataManager.GetRegex<Addon>(2873, addon => addon.Text, pluginLog)!;
@@ -180,6 +178,9 @@ internal sealed class YesNoChoiceHandler : IDisposable
         if (step != null && HandleDefaultYesNo(addonSelectYesno, quest, step, step.DialogueChoices, actualPrompt))
             return true;
 
+        if (HandleOwnQuestion(addonSelectYesno, currentQuest, actualPrompt))
+            return true;
+
         if (HandleTravelYesNo(addonSelectYesno, currentQuest, actualPrompt))
             return true;
 
@@ -204,8 +205,16 @@ internal sealed class YesNoChoiceHandler : IDisposable
             return false;
 
         string? prompt = AtkValueAdapter.ReadString(addon->AtkUnitBase.AtkValues[0]);
-        return prompt != null && HandleExplicitQuestYesNo(addon, quest, prompt);
+        return prompt != null && (HandleExplicitQuestYesNo(addon, quest, prompt) || HandleOwnQuestion(addon, quest, prompt));
     }
+
+    // A quest battle step takes its own prompts.
+    private unsafe bool HandleOwnQuestion(AddonSelectYesno* addon, QuestController.QuestProgress progress, string prompt) =>
+        progress.FindStep() is not { InteractionType: EInteractionType.SinglePlayerDuty } &&
+        _dialogueReferenceResolver.IsOwnQuestion(progress.Quest, prompt) &&
+        (HandleExplicitQuestYesNo(addon, progress, prompt) ||
+         HandleDefaultYesNo(addon, progress.Quest, null,
+             [new DialogueChoice { Type = EDialogChoiceType.YesNo, Prompt = ExcelRef.FromSheetValue(prompt), Yes = true }], prompt));
 
     private unsafe bool HandleExplicitQuestYesNo(AddonSelectYesno* addon, QuestController.QuestProgress progress, string prompt)
     {
@@ -446,13 +455,6 @@ internal sealed class YesNoChoiceHandler : IDisposable
     private unsafe bool HandleTravelYesNo(AddonSelectYesno* addonSelectYesno,
         QuestController.QuestProgress currentQuest, string actualPrompt)
     {
-        if (_aetheryteFunctions.ReturnRequestedAt >= DateTime.Now.AddSeconds(-2) && _returnRegex.IsMatch(actualPrompt))
-        {
-            _logger.LogInformation("Automatically confirming return...");
-            addonSelectYesno->AtkUnitBase.FireCallbackInt(0);
-            return true;
-        }
-
         if (_ticketRegex.IsMatch(actualPrompt))
         {
             _logger.LogInformation("Paying gil instead of using an aetheryte ticket");

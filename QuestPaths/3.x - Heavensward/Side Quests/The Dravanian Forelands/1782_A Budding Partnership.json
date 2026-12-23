@@ -41,18 +41,6 @@
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         },
         {
-          "$": "Path to building/Marchechamp",
-          "Position": [471.40442, -51.141407, 36.84344],
-          "Mount": false,
-          "InteractionType": "WalkTo",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true,
-              "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-            }
-          }
-        },
-        {
           "$": "Marcechamp",
           "DataId": 1011916,
           "Position": [470.02356, -49.89133, 20.370789],
@@ -73,22 +61,6 @@
       "Sequence": 4,
       "TerritoryId": 398,
       "Steps": [
-        {
-          "$": "Path out of building (if Marchechamp was the last one you did)",
-          "Position": [471.40442, -51.141407, 36.84344],
-          "Mount": false,
-          "InteractionType": "WalkTo",
-          "SkipConditions": {
-            "StepIf": {
-              "NewMappingTheRealm": true,
-              "NotNearPosition": {
-                "Position": [470.02356, -49.89133, 20.370789],
-                "TerritoryId": 398,
-                "MaximumDistance": 5
-              }
-            }
-          }
-        },
         {
           "DataId": 1014494,
           "Position": [479.7893, -50.83053, -5.722229],

@@ -1,3 +1,5 @@
+using ECommons.UIHelpers.AddonMasterImplementations;
+using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using Questionable.Controller.GameUi;
 
@@ -26,11 +28,14 @@ internal sealed class TextAdvanceIpc : Ipc, IDisposable
     private readonly ICondition _condition;
     private readonly GameGuiAdapter _gameGui;
     private DateTime? _sceneSince;
+    private DateTime? _handOverSince;
     private bool _warnedPaused;
     private DateTime? _pausedSince;
     private readonly EzIPCDisposalToken[] _disposalTokens;
     private readonly string _pluginName;
     private readonly QuestController _questController;
+    private readonly IQuestGameState _gameState;
+    private readonly QuestData _questData;
     private readonly ILogger<TextAdvanceIpc> _logger;
     private bool _hasControl;
     private bool _sentDontSkipCutscenes;
@@ -39,8 +44,11 @@ internal sealed class TextAdvanceIpc : Ipc, IDisposable
 
     public TextAdvanceIpc(IDalamudPluginInterface pluginInterface, IFramework framework,
         QuestController questController, Configuration configuration, IChatGui chatGui,
-        MappingTheRealmIpc mappingTheRealm, ICondition condition, GameGuiAdapter gameGui, ILogger<TextAdvanceIpc> logger)
+        MappingTheRealmIpc mappingTheRealm, ICondition condition, GameGuiAdapter gameGui, IQuestGameState gameState,
+        QuestData questData, ILogger<TextAdvanceIpc> logger)
     {
+        _gameState = gameState;
+        _questData = questData;
         _logger = logger;
         _chatGui = chatGui;
         _mappingTheRealm = mappingTheRealm;
@@ -72,7 +80,8 @@ internal sealed class TextAdvanceIpc : Ipc, IDisposable
         bool dontSkipCutscenes = _configuration.General.DontSkipCutscenes;
         QuestController.QuestProgress? progress = _questController.CurrentQuest;
         bool completeQuests = CompletesQuestHere(progress?.FindStep(),
-            progress?.Quest.Info is QuestInfo { CompletesInstantly: true });
+            progress?.Quest.Info is QuestInfo { CompletesInstantly: true }) ||
+            (hasActiveQuest && !_configuration.Advanced.PreventQuestCompletion && OffersOtherTurnIn(progress!));
         bool holdSkip = progress?.FindStep()?.InteractionType == EInteractionType.SinglePlayerDuty && SceneJustStarted();
         // A missing TextAdvance must not throw from every framework update.
         if (_configuration.General.ConfigureTextAdvance && hasActiveQuest)
@@ -102,9 +111,11 @@ internal sealed class TextAdvanceIpc : Ipc, IDisposable
             }
 
             WarnIfPaused();
+            HandOverInCutscene();
         }
         else
         {
+            _handOverSince = null;
             _warnedPaused = false;
             _pausedSince = null;
             if (_hasControl)
@@ -131,6 +142,30 @@ internal sealed class TextAdvanceIpc : Ipc, IDisposable
 
     internal static bool HoldsSkip(TimeSpan? playing, bool fading) =>
         fading || playing is not { } time || time < TimeSpan.FromSeconds(3);
+
+    // TextAdvance never presses Hand Over while Dalamud hides plugin windows in a cutscene (2213).
+    private unsafe void HandOverInCutscene()
+    {
+        if (!_hasControl || _stopRequests.Count > 0 || !_pluginInterface.UiBuilder.CutsceneActive ||
+            !_gameGui.TryGetAddonByName("Request", out AddonRequest* request) ||
+            !AddonUtils.IsAddonReady(&request->AtkUnitBase) ||
+            request->HandOverButton == null || !request->HandOverButton->IsEnabled)
+        {
+            _handOverSince = null;
+            return;
+        }
+
+        _handOverSince ??= DateTime.Now;
+        if (!PressesHandOver(DateTime.Now - _handOverSince.Value))
+            return;
+
+        _handOverSince = null;
+        _logger.LogInformation("Pressing Hand Over in a cutscene");
+        new AddonMaster.Request((nint)request).HandOver();
+    }
+
+    // TextAdvance goes first: with windows shown in cutscenes it does press.
+    internal static bool PressesHandOver(TimeSpan enabled) => enabled >= TimeSpan.FromSeconds(1);
 
     // Another plugin can pause TextAdvance even while Questionable controls it.
     private void WarnIfPaused()
@@ -170,6 +205,16 @@ internal sealed class TextAdvanceIpc : Ipc, IDisposable
     internal static bool CompletesQuestHere(QuestStep? step, bool completesInstantly) =>
         step == null || step.InteractionType == EInteractionType.CompleteQuest || step.TurnInQuestId != null ||
         (step.InteractionType == EInteractionType.AcceptQuest && completesInstantly);
+
+    // The NPC offers a finished quest first, so without this the talk waits forever (256 with 320).
+    private bool OffersOtherTurnIn(QuestController.QuestProgress progress) =>
+        progress.FindStep()?.DataId is { } npc &&
+        OffersOtherTurnIn(npc, _gameState.NormalQuests.Where(x => x.Sequence == 255 && !progress.Quest.Id.Equals(new QuestId(x.QuestId)))
+            .Select(x => _questData.TryGetQuestInfo(new QuestId(x.QuestId), out IQuestInfo? info) ? info : null).OfType<QuestInfo>());
+
+    // A society daily stays with the dailies run, which hands it in itself.
+    internal static bool OffersOtherTurnIn(uint npc, IEnumerable<QuestInfo> finished) =>
+        finished.Any(x => x.TargetEnd == npc && x.AlliedSociety == EAlliedSociety.None);
 
     private static ExternalTerritoryConfig CreateConfig(bool dontSkipCutscenes, bool completeQuests, bool holdSkip) => new()
     {
