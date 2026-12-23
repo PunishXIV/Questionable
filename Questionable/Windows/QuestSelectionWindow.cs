@@ -235,6 +235,7 @@ internal sealed class QuestSelectionWindow : LWindow
                         QstWidgets.Tooltip(_L("Add to Priority Quests"));
                     if (priority)
                         _questController.PriorityManager.Add(quest.QuestId);
+                    ImGui.SameLine();
                 }
                 else if (_draftQuestPathService.CanGenerateDrafts)
                 {
@@ -242,8 +243,8 @@ internal sealed class QuestSelectionWindow : LWindow
                         _draftQuestPathService.GenerateDraft(quest);
                     if (ImGui.IsItemHovered())
                         QstWidgets.Tooltip(_L("Generate draft path"));
+                    ImGui.SameLine();
                 }
-                ImGui.SameLine();
 
                 bool copy = ImGuiComponentsLocal.IconButton(FontAwesomeIcon.Copy);
                 if (ImGui.IsItemHovered())
