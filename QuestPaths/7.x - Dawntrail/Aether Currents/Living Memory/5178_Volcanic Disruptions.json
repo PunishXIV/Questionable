@@ -48,12 +48,6 @@
       "TerritoryId": 1192,
       "Steps": [
         {
-          "DataId": 2013981,
-          "Position": [315.20557, 43.71704, -539.3302],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818486
-        },
-        {
           "DataId": 1050631,
           "Position": [354.4823, 48.940357, -726.1311],
           "InteractionType": "CompleteQuest"

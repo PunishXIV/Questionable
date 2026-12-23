@@ -34,10 +34,6 @@
       "TerritoryId": 614,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Yanxia - Namai"
-        },
-        {
           "DataId": 1019252,
           "Position": [468.55872, 68.228966, -76.64612],
           "InteractionType": "UnlockTaxiStand",

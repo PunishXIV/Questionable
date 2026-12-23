@@ -12,16 +12,6 @@
       "TerritoryId": 153,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "South Shroud - Camp Tranquil"
-        },
-        {
-          "DataId": 1002983,
-          "Position": [-207.50745, 20.799791, 346.91382],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179654
-        },
-        {
           "DataId": 1002754,
           "Position": [-219.22644, 20.923328, 338.4298],
           "InteractionType": "AcceptQuest",

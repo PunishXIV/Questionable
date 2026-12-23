@@ -94,10 +94,6 @@
           "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 1}]
         },
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Thavnair - Palaka's Stand"
-        },
-        {
           "DataId": 1039016,
           "Position": [438.22375, 3.1179183, -224.10931],
           "InteractionType": "Interact",

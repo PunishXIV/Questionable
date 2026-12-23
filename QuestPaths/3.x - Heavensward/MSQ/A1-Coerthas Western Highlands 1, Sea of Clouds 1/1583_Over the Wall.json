@@ -53,16 +53,6 @@
       "TerritoryId": 397,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Coerthas Western Highlands - Falcon's Nest"
-        },
-        {
-          "DataId": 1011226,
-          "Position": [483.11572, 217.95139, 751.0642],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179685
-        },
-        {
           "DataId": 1011231,
           "Position": [503.1051, 217.95148, 790.2189],
           "InteractionType": "CompleteQuest"

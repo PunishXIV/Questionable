@@ -34,12 +34,6 @@
       "TerritoryId": 960,
       "Steps": [
         {
-          "DataId": 2012030,
-          "Position": [-333.547, 270.83228, -361.50153],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818389
-        },
-        {
           "DataId": 1040317,
           "Position": [-200.57983, 268.01642, -312.58112],
           "InteractionType": "Interact"
@@ -76,10 +70,6 @@
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64],
           "$.0": "[2]",
           "$.1": "QuestVariables if done after [1]: 2 0 0 0 0 192"
-        },
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Ultima Thule - Abode of the Ea"
         },
         {
           "DataId": 2012356,

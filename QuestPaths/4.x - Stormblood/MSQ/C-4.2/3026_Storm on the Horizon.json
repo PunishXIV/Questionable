@@ -53,10 +53,6 @@
           "AethernetShard": "[Doman Enclave] The Southern Enclave"
         },
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Doman Enclave"
-        },
-        {
           "InteractionType": "AttuneAethernetShard",
           "AethernetShard": "[Doman Enclave] The Northern Enclave"
         },

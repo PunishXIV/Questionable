@@ -12,13 +12,6 @@
       "TerritoryId": 1191,
       "Steps": [
         {
-          "DataId": 2013973,
-          "Position": [-457.66388, -13.412781, 693.1105],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818473,
-          "Comment": "While counterintuitive, this is the closest aether current/msq quest"
-        },
-        {
           "DataId": 1050668,
           "Position": [195.08655, 88.5662, 669.36743],
           "InteractionType": "Interact",

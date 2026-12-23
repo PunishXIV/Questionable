@@ -12,12 +12,6 @@
       "TerritoryId": 134,
       "Steps": [
         {
-          "DataId": 1002721,
-          "Position": [187.9148, 98.5214, -193.19452],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179670
-        },
-        {
           "DataId": 1003239,
           "Position": [-283.68048, 10.593393, -249.34778],
           "InteractionType": "CompleteQuest"

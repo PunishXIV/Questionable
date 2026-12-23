@@ -12,22 +12,6 @@
       "TerritoryId": 815,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Amh Araeng - Inn at Journey's Head"
-        },
-        {
-          "DataId": 1027868,
-          "Position": [386.19055, -26.84075, 275.5016],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179724
-        },
-        {
-          "DataId": 2010047,
-          "Position": [344.6554, -66.54462, 538.9332],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818256
-        },
-        {
           "DataId": 2009849,
           "Position": [362.50854, -63.95056, 503.65454],
           "InteractionType": "Interact"

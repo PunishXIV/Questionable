@@ -12,16 +12,6 @@
       "TerritoryId": 814,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Kholusia - Wright"
-        },
-        {
-          "DataId": 1027431,
-          "Position": [-236.95734, 21.472721, 346.79175],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179711
-        },
-        {
           "DataId": 1027516,
           "Position": [-266.0716, 21.746891, 376.7909],
           "InteractionType": "Interact"
@@ -77,12 +67,6 @@
       "Sequence": 255,
       "TerritoryId": 814,
       "Steps": [
-        {
-          "DataId": 2010038,
-          "Position": [-651.1788, -0.015319824, 588.4031],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818242
-        },
         {
           "DataId": 1029823,
           "Position": [-330.40363, 19.081778, 389.27283],

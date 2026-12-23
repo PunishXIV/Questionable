@@ -12,16 +12,6 @@
       "TerritoryId": 147,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Northern Thanalan - Ceruleum Processing Plant"
-        },
-        {
-          "DataId": 1004241,
-          "Position": [-41.306213, 48, -52.933594],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179668
-        },
-        {
           "DataId": 1006647,
           "Position": [-28.244446, 46.96473, -17.654724],
           "InteractionType": "Interact"

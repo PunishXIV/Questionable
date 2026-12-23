@@ -12,12 +12,6 @@
       "TerritoryId": 1190,
       "Steps": [
         {
-          "DataId": 2013956,
-          "Position": [-602.92975, 37.735474, -352.3766],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818453
-        },
-        {
           "DataId": 1046967,
           "Position": [-585.47345, 27.234344, -59.18976],
           "InteractionType": "Interact"
@@ -33,12 +27,6 @@
           "Position": [-636.5912, 28.366455, -34.62274],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 2013955,
-          "Position": [-709.43774, 33.401978, -80.36932],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818450
         },
         {
           "DataId": 2013799,

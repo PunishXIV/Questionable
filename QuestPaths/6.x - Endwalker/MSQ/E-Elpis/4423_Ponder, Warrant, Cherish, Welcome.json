@@ -23,10 +23,6 @@
       "TerritoryId": 961,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Elpis - Anagnorisis"
-        },
-        {
           "DataId": 1040018,
           "Position": [156.45068, 17.339952, 53.665894],
           "InteractionType": "Interact"

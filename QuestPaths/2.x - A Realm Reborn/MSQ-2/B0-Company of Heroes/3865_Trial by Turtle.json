@@ -47,10 +47,6 @@
       "TerritoryId": 146,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Southern Thanalan - Forgotten Springs"
-        },
-        {
           "DataId": 1004917,
           "Position": [-358.6328, 8.469424, 422.4154],
           "InteractionType": "CompleteQuest"

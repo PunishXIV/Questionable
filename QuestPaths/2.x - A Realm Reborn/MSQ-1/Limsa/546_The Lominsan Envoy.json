@@ -123,10 +123,6 @@
           "AethernetShard": "[Gridania] Botanists' Guild"
         },
         {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Gridania] Conjurers' Guild"
-        },
-        {
           "DataId": 1000460,
           "Position": [-159.41101, 4.054107, -4.1047363],
           "InteractionType": "Interact"

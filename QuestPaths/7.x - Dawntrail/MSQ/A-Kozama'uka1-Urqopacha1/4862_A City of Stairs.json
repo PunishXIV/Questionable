@@ -45,10 +45,6 @@
       "TerritoryId": 1185,
       "Steps": [
         {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Tuliyollal] The Resplendent Quarter"
-        },
-        {
           "DataId": 1046509,
           "Position": [-317.23196, 2.9999998, -13.00843],
           "InteractionType": "Interact"

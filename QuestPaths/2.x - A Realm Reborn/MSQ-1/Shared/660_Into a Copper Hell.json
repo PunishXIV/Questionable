@@ -23,16 +23,6 @@
       "TerritoryId": 140,
       "Steps": [
         {
-          "DataId": 1003732,
-          "Position": [63.645386, 45.14341, -193.59125],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179659
-        },
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Western Thanalan - Horizon"
-        },
-        {
           "DataId": 1002285,
           "Position": [326.46667, 63, -231.64728],
           "InteractionType": "Interact"

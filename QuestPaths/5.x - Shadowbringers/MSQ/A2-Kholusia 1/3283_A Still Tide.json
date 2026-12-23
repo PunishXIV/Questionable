@@ -12,12 +12,6 @@
       "TerritoryId": 814,
       "Steps": [
         {
-          "DataId": 2010034,
-          "Position": [650.5377, 0.3508911, 556.38965],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818238
-        },
-        {
           "DataId": 1027286,
           "Position": [626.1234, 3.237296, 471.97668],
           "InteractionType": "Interact"
@@ -28,16 +22,6 @@
       "Sequence": 2,
       "TerritoryId": 814,
       "Steps": [
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Kholusia - Stilltide"
-        },
-        {
-          "DataId": 1027959,
-          "Position": [692.37805, 28.117111, 298.02393],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179712
-        },
         {
           "DataId": 2009956,
           "Position": [687.9225, 30.07544, 279.40784],

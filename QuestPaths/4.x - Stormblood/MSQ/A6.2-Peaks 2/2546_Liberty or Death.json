@@ -45,12 +45,6 @@
       "TerritoryId": 620,
       "Steps": [
         {
-          "DataId": 2007984,
-          "Position": [146.6239, 303.7307, 460.80713],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818157
-        },
-        {
           "DataId": 1020657,
           "Position": [143.6637, 298.43732, 399.95422],
           "InteractionType": "Combat",

@@ -28,10 +28,6 @@
           "InteractionType": "Interact"
         },
         {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Radz-at-Han] Kama"
-        },
-        {
           "DataId": 1039540,
           "Position": [149.79773, 27.049997, 39.627686],
           "InteractionType": "Interact"

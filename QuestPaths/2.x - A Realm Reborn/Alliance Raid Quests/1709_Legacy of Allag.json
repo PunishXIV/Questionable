@@ -12,12 +12,6 @@
       "TerritoryId": 156,
       "Steps": [
         {
-          "DataId": 1006900,
-          "Position": [427.57288, -5.2769094, -462.48572],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179683
-        },
-        {
           "DataId": 1006725,
           "Position": [446.82983, -5.306207, -465.72064],
           "InteractionType": "Interact"
@@ -39,15 +33,6 @@
       "Sequence": 3,
       "TerritoryId": 180,
       "Steps": [
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Outer La Noscea - Camp Overlook",
-          "SkipConditions": {
-            "StepIf": {
-              "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-            }
-          }
-        },
         {
           "DataId": 2000075,
           "Position": [102.15906, 21.560913, -632.8679],

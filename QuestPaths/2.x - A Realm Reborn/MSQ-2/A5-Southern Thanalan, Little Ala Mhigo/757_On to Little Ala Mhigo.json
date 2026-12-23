@@ -12,10 +12,6 @@
       "TerritoryId": 146,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Southern Thanalan - Little Ala Mhigo"
-        },
-        {
           "DataId": 1006211,
           "Position": [-217.48688, 26.258211, -361.2574],
           "InteractionType": "Interact"

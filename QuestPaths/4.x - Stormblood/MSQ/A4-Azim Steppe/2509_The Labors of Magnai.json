@@ -12,16 +12,6 @@
       "TerritoryId": 622,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Azim Steppe - Dawn Throne"
-        },
-        {
-          "DataId": 1019418,
-          "Position": [86.32019, 116.043, -37.43042],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179709
-        },
-        {
           "DataId": 1020687,
           "Position": [102.92212, 114.904976, 70.66455],
           "InteractionType": "Interact"
@@ -32,12 +22,6 @@
       "Sequence": 2,
       "TerritoryId": 622,
       "Steps": [
-        {
-          "DataId": 2008019,
-          "Position": [105.607666, 116.01428, -49.69867],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818212
-        },
         {
           "DataId": 1023089,
           "Position": [66.178345, 114.904976, -8.0720825],

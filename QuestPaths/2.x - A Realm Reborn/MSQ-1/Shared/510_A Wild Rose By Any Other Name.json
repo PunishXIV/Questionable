@@ -64,18 +64,6 @@
           "Aetheryte": "Northern Thanalan - Camp Bluefog"
         },
         {
-          "DataId": 1003935,
-          "Position": [-423.2395, -39.060455, 112.2301],
-          "TerritoryId": 145,
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179663
-        },
-        {
-          "TerritoryId": 145,
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Eastern Thanalan - Camp Drybone"
-        },
-        {
           "DataId": 1003929,
           "Position": [-378.65265, -55.75492, 106.79785],
           "TerritoryId": 145,

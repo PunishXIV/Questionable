@@ -37,16 +37,6 @@
       "TerritoryId": 817,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Rak'tika - Slitherbough"
-        },
-        {
-          "DataId": 1027740,
-          "Position": [-105.9129, -18.247393, 271.10706],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179718
-        },
-        {
           "DataId": 1029198,
           "Position": [-118.18121, -19.713022, 385.51917],
           "InteractionType": "Interact"

@@ -34,16 +34,6 @@
       "TerritoryId": 613,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Ruby Sea - Tamamizu"
-        },
-        {
-          "DataId": 1019174,
-          "Position": [318.44043, -119.15506, -207.90424],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179704
-        },
-        {
           "Position": [664.2144, 1.8086157, -5.028036],
           "InteractionType": "Combat",
           "EnemySpawnType": "OverworldEnemies",

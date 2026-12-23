@@ -34,10 +34,6 @@
       "TerritoryId": 1191,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Heritage Found - Yyasulani Station"
-        },
-        {
           "DataId": 2013817,
           "Position": [482.62744, 147.1427, 224.23132],
           "InteractionType": "Interact",
@@ -48,12 +44,6 @@
           "Position": [465.72058, 147.08167, 202.68555],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 2013964,
-          "Position": [397.8789, 145.34216, 224.2008],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818464
         },
         {
           "DataId": 2013819,

@@ -37,16 +37,6 @@
       "TerritoryId": 152,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "East Shroud - Hawthorne Hut"
-        },
-        {
-          "DataId": 1002981,
-          "Position": [-194.32367, 1.001574, 278.0652],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179651
-        },
-        {
           "DataId": 1006188,
           "Position": [-236.92688, 3.5435789, 283.4973],
           "InteractionType": "CompleteQuest"

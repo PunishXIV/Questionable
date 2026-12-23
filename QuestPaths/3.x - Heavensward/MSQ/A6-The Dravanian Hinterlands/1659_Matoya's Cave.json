@@ -18,13 +18,6 @@
           "PickUpQuestId": 1963
         },
         {
-          "DataId": 2006214,
-          "Position": [-452.38422, 138.10938, 678.18713],
-          "TerritoryId": 399,
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818092
-        },
-        {
           "DataId": 1012423,
           "Position": [-476.58502, 137.42972, 702.6931],
           "TerritoryId": 399,

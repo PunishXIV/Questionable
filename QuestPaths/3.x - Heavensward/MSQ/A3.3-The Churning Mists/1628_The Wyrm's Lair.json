@@ -41,12 +41,6 @@
       "TerritoryId": 400,
       "Steps": [
         {
-          "DataId": 2006224,
-          "Position": [340.01672, -25.375793, -130.54095],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818107
-        },
-        {
           "Position": [396.12845, -29.186422, -142.568],
           "InteractionType": "Combat",
           "EnemySpawnType": "AutoOnEnterArea",

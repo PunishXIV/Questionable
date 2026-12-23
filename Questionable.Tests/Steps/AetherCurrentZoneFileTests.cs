@@ -1,6 +1,8 @@
 using System.Globalization;
+using Questionable.AutoGen;
 using Questionable.Data;
 using Questionable.Model.Questing;
+using Questionable.Tests.AutoGen;
 using Questionable.Tests.TestData;
 using Xunit;
 
@@ -13,40 +15,23 @@ public sealed class AetherCurrentZoneFileTests
             .Where(x => x.StartsWith("QuestPaths/", StringComparison.Ordinal) && x.EndsWith(".json", StringComparison.Ordinal))
             .Select(x => new EmbeddedQuest(x));
 
-    [Fact]
-    public void ZoneFiles_CoverEveryAttuneStepInPaths()
+    [GameDataFact]
+    public void ZoneFiles_CoverEveryCurrent()
     {
-        Dictionary<uint, SortedSet<uint>> inQuests = [];
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+        AetherCurrentData currents = new(gameData);
         Dictionary<ushort, QuestStep[]> zones = [];
-        foreach (EmbeddedQuest embedded in Resources())
+        foreach (EmbeddedQuest embedded in Resources().Where(x => x.ShortName.StartsWith('C')))
         {
-            string prefix = embedded.ShortName.Split('_', 2)[0];
-            if (prefix.StartsWith('C'))
-            {
-                ushort zone = ushort.Parse(prefix[1..], CultureInfo.InvariantCulture);
-                zones[zone] = [.. QuestTestData.LoadQuest(new AetherCurrentId(zone), embedded).Root.QuestSequence
-                    .Single().Steps];
-                continue;
-            }
-
-            if (!ushort.TryParse(prefix, NumberStyles.None, CultureInfo.InvariantCulture, out ushort questId))
-                continue;
-
-            foreach (QuestStep step in QuestTestData.LoadQuest(new QuestId(questId), embedded).Root.QuestSequence
-                         .SelectMany(x => x.Steps)
-                         .Where(x => x is { InteractionType: EInteractionType.AttuneAetherCurrent, AetherCurrentId: not null }))
-            {
-                if (!inQuests.TryGetValue(step.TerritoryId, out SortedSet<uint>? currents))
-                    inQuests[step.TerritoryId] = currents = [];
-                currents.Add(step.AetherCurrentId!.Value);
-            }
+            ushort zone = ushort.Parse(embedded.ShortName[1..embedded.ShortName.IndexOf('_', StringComparison.Ordinal)], CultureInfo.InvariantCulture);
+            zones[zone] = [.. QuestTestData.LoadQuest(new AetherCurrentId(zone), embedded).Root.QuestSequence.Single().Steps];
         }
 
         Assert.Equal(QuestData.AetherCurrentZoneQuests.Keys.Order(), zones.Keys.Order());
         foreach ((ushort zone, QuestStep[] steps) in zones)
         {
-            QuestStep[] attunes = [.. steps.Where(x => x.InteractionType == EInteractionType.AttuneAetherCurrent)];
-            Assert.Equal(inQuests[zone], attunes.Select(x => x.AetherCurrentId!.Value).Order());
+            Assert.Equal(currents.Spots(zone).Select(x => x.Id).Order(), steps.Select(x => x.AetherCurrentId!.Value).Order());
             Assert.All(steps, x => Assert.Equal(zone, x.TerritoryId));
         }
     }

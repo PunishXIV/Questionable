@@ -50,10 +50,6 @@
       "TerritoryId": 956,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Labyrinthos - Sharlayan Hamlet"
-        },
-        {
           "DataId": 1039761,
           "Position": [-17.685242, -31.53043, -76.798706],
           "InteractionType": "CompleteQuest"

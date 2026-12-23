@@ -53,12 +53,6 @@
       "TerritoryId": 1188,
       "Steps": [
         {
-          "DataId": 2013938,
-          "Position": [516.80774, 17.959839, -348.0431],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818425
-        },
-        {
           "DataId": 2013632,
           "Position": [656.7025, 7.309021, -289.44843],
           "InteractionType": "Combat",
@@ -76,12 +70,6 @@
         {
           "InteractionType": "AttuneAetheryte",
           "Aetheryte": "Kozama'uka - Dock Poga"
-        },
-        {
-          "DataId": 2013937,
-          "Position": [918.15063, 10.116699, -404.10468],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818424
         },
         {
           "DataId": 2013633,

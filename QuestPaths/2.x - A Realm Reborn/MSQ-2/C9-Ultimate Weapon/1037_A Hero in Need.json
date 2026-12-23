@@ -12,10 +12,6 @@
       "TerritoryId": 147,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Northern Thanalan - Camp Bluefog"
-        },
-        {
           "DataId": 1006638,
           "Position": [37.979614, 4.051331, 420.27917],
           "InteractionType": "CompleteQuest"

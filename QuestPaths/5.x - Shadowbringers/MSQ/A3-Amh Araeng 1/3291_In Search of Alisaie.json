@@ -20,12 +20,6 @@
       "TerritoryId": 819,
       "Steps": [
         {
-          "DataId": 1027265,
-          "Position": [55.868057, 36.197685, -175.88983],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179721
-        },
-        {
           "DataId": 1027854,
           "Position": [40.57373, 36.197685, -160.23505],
           "InteractionType": "Interact"
@@ -61,12 +55,6 @@
       "Sequence": 5,
       "TerritoryId": 815,
       "Steps": [
-        {
-          "DataId": 2010044,
-          "Position": [446.0669, -60.56305, -523.7049],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818253
-        },
         {
           "DataId": 1028962,
           "Position": [477.71423, -50.54957, -509.88025],

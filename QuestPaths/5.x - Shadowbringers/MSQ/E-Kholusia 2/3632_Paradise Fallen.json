@@ -12,10 +12,6 @@
       "TerritoryId": 820,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Eulmore"
-        },
-        {
           "DataId": 1030190,
           "Position": [-71.39697, -0.8649193, 66.11731],
           "InteractionType": "Interact"

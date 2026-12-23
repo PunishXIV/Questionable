@@ -12,13 +12,6 @@
       "TerritoryId": 155,
       "Steps": [
         {
-          "$": "Unlock Whitebrim taxi",
-          "DataId": 1006803,
-          "Position": [-473.89948, 211, -221.78992],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179681
-        },
-        {
           "DataId": 1006441,
           "Position": [-414.45032, 211.45752, -294.48395],
           "InteractionType": "Interact"

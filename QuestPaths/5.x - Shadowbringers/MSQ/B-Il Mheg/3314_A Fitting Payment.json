@@ -12,16 +12,6 @@
       "TerritoryId": 816,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Il Mheg - Pla Enni"
-        },
-        {
-          "DataId": 2010637,
-          "Position": [50.30896, 101.73181, -850.6142],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179714
-        },
-        {
           "DataId": 1029572,
           "Position": [-44.022278, 104.915054, -856.53467],
           "InteractionType": "Interact"

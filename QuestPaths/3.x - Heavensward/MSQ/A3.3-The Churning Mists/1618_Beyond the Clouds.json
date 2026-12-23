@@ -12,16 +12,6 @@
       "TerritoryId": 400,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "The Churning Mists - Moghome"
-        },
-        {
-          "DataId": 2005698,
-          "Position": [265.156, -42.557434, 565.6061],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179690
-        },
-        {
           "DataId": 1013195,
           "Position": [287.55627, -46.700905, 663.87415],
           "InteractionType": "Interact"

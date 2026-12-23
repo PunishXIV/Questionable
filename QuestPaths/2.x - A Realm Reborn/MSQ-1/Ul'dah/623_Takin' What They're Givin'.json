@@ -12,10 +12,6 @@
       "TerritoryId": 140,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Western Thanalan - Horizon"
-        },
-        {
           "DataId": 1002065,
           "Position": [60.9292, 45.14234, -205.005],
           "InteractionType": "CompleteQuest"

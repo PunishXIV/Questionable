@@ -12,16 +12,6 @@
       "TerritoryId": 1188,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Kozama'uka - Many Fires"
-        },
-        {
-          "DataId": 2013943,
-          "Position": [485.89294, 121.3855, 831.29626],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818428
-        },
-        {
           "DataId": 1046603,
           "Position": [127.15344, 110.20095, 259.66272],
           "InteractionType": "Interact"
@@ -32,12 +22,6 @@
       "Sequence": 2,
       "TerritoryId": 1188,
       "Steps": [
-        {
-          "DataId": 2013940,
-          "Position": [48.966187, 111.31445, 287.15955],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818422
-        },
         {
           "DataId": 1046608,
           "Position": [-427.84772, 121.633446, 280.93384],

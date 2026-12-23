@@ -74,16 +74,6 @@
       "TerritoryId": 135,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Lower La Noscea - Moraby Drydocks"
-        },
-        {
-          "DataId": 1002720,
-          "Position": [49.271362, 29.315498, 605.27954],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179675
-        },
-        {
           "DataId": 1008693,
           "Position": [155.47412, 8.973654, 584.1306],
           "InteractionType": "CompleteQuest"

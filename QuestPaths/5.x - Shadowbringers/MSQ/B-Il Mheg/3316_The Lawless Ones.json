@@ -12,22 +12,6 @@
       "TerritoryId": 816,
       "Steps": [
         {
-          "DataId": 2010059,
-          "Position": [12.832764, 110.73462, -851.25507],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818273
-        },
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Il Mheg - Wolekdorf"
-        },
-        {
-          "DataId": 2010638,
-          "Position": [351.67468, 84.15344, -647.05884],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179715
-        },
-        {
           "DataId": 1029575,
           "Position": [477.46997, 90.93466, -328.5725],
           "InteractionType": "Interact"

@@ -12,22 +12,6 @@
       "TerritoryId": 400,
       "Steps": [
         {
-          "DataId": 2005700,
-          "Position": [-521.2329, 49.973267, 362.08118],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179692
-        },
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "The Churning Mists - Zenith"
-        },
-        {
-          "DataId": 2006218,
-          "Position": [-775.26514, 123.73535, 243.70178],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818101
-        },
-        {
           "DataId": 2005459,
           "Position": [-758.35815, 123.704834, 214.49597],
           "InteractionType": "Interact"

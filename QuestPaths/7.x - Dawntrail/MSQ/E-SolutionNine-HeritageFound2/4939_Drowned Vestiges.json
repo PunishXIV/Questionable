@@ -97,12 +97,6 @@
           "Aetheryte": "Heritage Found - Electrope Strike"
         },
         {
-          "DataId": 2013972,
-          "Position": [-29.007446, 71.42737, 335.37793],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818472
-        },
-        {
           "DataId": 2013842,
           "Position": [-234.18024, 11.520508, 512.50464],
           "InteractionType": "Combat",

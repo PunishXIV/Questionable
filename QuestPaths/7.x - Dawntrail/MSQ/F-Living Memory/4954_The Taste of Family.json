@@ -40,10 +40,6 @@
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         },
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Living Memory - Leynode Pyro"
-        },
-        {
           "DataId": 1047943,
           "Position": [653.7117, 24.999493, -303.18152],
           "InteractionType": "Interact",

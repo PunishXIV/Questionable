@@ -23,12 +23,6 @@
       "TerritoryId": 401,
       "Steps": [
         {
-          "DataId": 2006229,
-          "Position": [-759.4263, -9.201294, -110.85681],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818117
-        },
-        {
           "DataId": 1013090,
           "Position": [-650.93463, -58.6966, -337.2397],
           "InteractionType": "Interact"
@@ -42,12 +36,6 @@
         {
           "InteractionType": "AttuneAetheryte",
           "Aetheryte": "The Sea of Clouds - Ok' Zundu"
-        },
-        {
-          "DataId": 2005695,
-          "Position": [-621.51526, -58.51837, -319.4171],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179693
         },
         {
           "DataId": 1013095,

@@ -12,10 +12,6 @@
       "TerritoryId": 1187,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Urqopacha - Wachunpelo"
-        },
-        {
           "DataId": 1046557,
           "Position": [353.07837, -160.20226, -447.5014],
           "InteractionType": "Interact",

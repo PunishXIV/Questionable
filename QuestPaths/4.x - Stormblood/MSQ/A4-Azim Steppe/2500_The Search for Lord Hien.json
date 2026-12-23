@@ -38,16 +38,6 @@
       "TerritoryId": 622,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Azim Steppe - Reunion"
-        },
-        {
-          "DataId": 1019332,
-          "Position": [569.0242, -19.218569, 269.91675],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179707
-        },
-        {
           "DataId": 1020275,
           "Position": [540.917, -19.504309, 278.0652],
           "InteractionType": "Interact"

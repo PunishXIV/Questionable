@@ -18,17 +18,6 @@
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         },
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Upper La Noscea - Camp Bronze Lake"
-        },
-        {
-          "$": "Camp Bronze Lake Taxi",
-          "DataId": 1002716,
-          "Position": [413.35156, 4.109605, 88.7312],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179674
-        },
-        {
           "DataId": 2002084,
           "Position": [437.27783, 8.194031, 133.04333],
           "InteractionType": "Interact",

@@ -12,10 +12,6 @@
       "TerritoryId": 956,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Labyrinthos - Archeion"
-        },
-        {
           "DataId": 1037475,
           "Position": [379.14087, 170.1, -410.97125],
           "InteractionType": "Interact"

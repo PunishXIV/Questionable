@@ -36,10 +36,6 @@
           "CompletionQuestVariablesFlags": [null,null,null,null,null,8]
         },
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Living Memory - Leynode Aero"
-        },
-        {
           "DataId": 1047993,
           "Position": [-281.91046, 54.31037, -412.2835],
           "InteractionType": "Interact",
@@ -73,12 +69,6 @@
       "Sequence": 255,
       "TerritoryId": 1192,
       "Steps": [
-        {
-          "DataId": 2013983,
-          "Position": [-484.18402, 37.979614, -50.003845],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818488
-        },
         {
           "DataId": 1047999,
           "Position": [-521.0803, -10.000387, -445.76184],

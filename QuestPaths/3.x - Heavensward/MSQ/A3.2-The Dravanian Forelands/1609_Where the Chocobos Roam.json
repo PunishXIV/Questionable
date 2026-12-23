@@ -34,22 +34,6 @@
       "TerritoryId": 398,
       "Steps": [
         {
-          "DataId": 2006195,
-          "Position": [765.0111, -15.85179, 289.082],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818068
-        },
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "The Dravanian Forelands - Tailfeather"
-        },
-        {
-          "DataId": 1012304,
-          "Position": [549.82825, -51.27571, 68.955444],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179687
-        },
-        {
           "DataId": 1011916,
           "Position": [470.02356, -49.89133, 20.370789],
           "InteractionType": "CompleteQuest"

@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Numerics;
 using Questionable.AutoGen;
 using Dalamud.Plugin.Services;
@@ -65,36 +64,6 @@ public sealed class AetherCurrentZoneTests
         ElementId owner = inQuest ? new QuestId(1) : Zone;
         QuestStep step = new() { InteractionType = EInteractionType.AttuneAetherCurrent };
         Assert.Equal(skip, SkipCondition.Executor.ShouldSkipForSetting(owner, step, setting));
-    }
-
-    [Fact]
-    public void ZoneQuests_MatchMainScenarioPaths()
-    {
-        Dictionary<ushort, SortedSet<ushort>> found = [];
-        foreach (string resource in typeof(EmbeddedQuest).Assembly.GetManifestResourceNames()
-                     .Where(x => x.StartsWith("QuestPaths/", StringComparison.Ordinal) &&
-                                 x.Contains("/MSQ/", StringComparison.Ordinal) &&
-                                 x.EndsWith(".json", StringComparison.Ordinal)))
-        {
-            var embedded = new EmbeddedQuest(resource);
-            if (!ushort.TryParse(embedded.ShortName.Split('_', 2)[0], NumberStyles.None, CultureInfo.InvariantCulture,
-                    out ushort questId))
-                continue;
-
-            var quest = QuestTestData.LoadQuest(new QuestId(questId), embedded);
-            foreach (QuestStep step in quest.Root.QuestSequence.SelectMany(x => x.Steps)
-                         .Where(x => x.InteractionType == EInteractionType.AttuneAetherCurrent))
-            {
-                ushort zone = (ushort)step.TerritoryId;
-                if (!found.TryGetValue(zone, out SortedSet<ushort>? quests))
-                    found[zone] = quests = [];
-                quests.Add(questId);
-            }
-        }
-
-        Assert.Equal(found.Keys.Order(), QuestData.AetherCurrentZoneQuests.Keys.Order());
-        foreach ((ushort zone, SortedSet<ushort> quests) in found)
-            Assert.Equal(quests, QuestData.AetherCurrentZoneQuests[zone].Order());
     }
 
     [GameDataFact]

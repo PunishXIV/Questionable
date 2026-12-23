@@ -12,16 +12,6 @@
       "TerritoryId": 148,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Central Shroud - Bentbranch Meadows"
-        },
-        {
-          "DataId": 1002980,
-          "Position": [22.934265, -8, 84.97742],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179657
-        },
-        {
           "DataId": 1004612,
           "Position": [-114.94629, -39.702168, 335.46948],
           "InteractionType": "Interact"

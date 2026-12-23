@@ -23,16 +23,6 @@
       "TerritoryId": 816,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Il Mheg - Lydha Lran"
-        },
-        {
-          "DataId": 2010636,
-          "Position": [-432.08972, 64.1947, 549.8893],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179716
-        },
-        {
           "DataId": 2009816,
           "Position": [-382.8031, 60.746094, 530.5714],
           "InteractionType": "Interact",

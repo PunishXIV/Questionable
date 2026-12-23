@@ -48,10 +48,6 @@
           "AethernetShard": "[Crystarium] The Amaro Launch"
         },
         {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Crystarium] The Cabinet of Curiosity"
-        },
-        {
           "DataId": 1027226,
           "Position": [-61.84485, -17.72202, -266.2547],
           "InteractionType": "Interact"

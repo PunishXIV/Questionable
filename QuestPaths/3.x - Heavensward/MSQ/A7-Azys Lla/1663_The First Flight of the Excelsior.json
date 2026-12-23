@@ -48,10 +48,6 @@
       "TerritoryId": 402,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Azys Lla - Helix"
-        },
-        {
           "DataId": 1012792,
           "Position": [-650.1717, -176.45021, -565.14844],
           "InteractionType": "CompleteQuest"

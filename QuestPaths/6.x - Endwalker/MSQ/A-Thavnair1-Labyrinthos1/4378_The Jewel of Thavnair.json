@@ -34,10 +34,6 @@
       "TerritoryId": 963,
       "Steps": [
         {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Radz-at-Han] Alzadaal's Peace"
-        },
-        {
           "DataId": 1040256,
           "Position": [-4.135254, -1.9999973, 85.40466],
           "InteractionType": "Interact"
@@ -70,10 +66,6 @@
       "Sequence": 6,
       "TerritoryId": 963,
       "Steps": [
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Radz-at-Han] Airship Landing"
-        },
         {
           "InteractionType": "AttuneAethernetShard",
           "AethernetShard": "[Radz-at-Han] Meghaduta"

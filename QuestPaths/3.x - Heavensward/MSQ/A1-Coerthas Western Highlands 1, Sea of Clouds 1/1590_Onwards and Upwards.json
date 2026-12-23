@@ -55,16 +55,6 @@
       "TerritoryId": 401,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "The Sea of Clouds - Camp Cloudtop"
-        },
-        {
-          "DataId": 1012303,
-          "Position": [-630.5791, -119.631645, 484.33655],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179694
-        },
-        {
           "DataId": 1011952,
           "Position": [-277.63788, -184.59735, 741.60376],
           "InteractionType": "CompleteQuest"

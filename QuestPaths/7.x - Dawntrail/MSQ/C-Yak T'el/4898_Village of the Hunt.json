@@ -41,10 +41,6 @@
           "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
         },
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Yak T'el - Iq Br'aax"
-        },
-        {
           "DataId": 2013645,
           "Position": [-425.5589, 23.544617, -484.97754],
           "InteractionType": "Interact",

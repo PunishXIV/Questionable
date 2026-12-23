@@ -23,12 +23,6 @@
       "TerritoryId": 1189,
       "Steps": [
         {
-          "DataId": 2013949,
-          "Position": [-114.33588, -212.20728, 623.77356],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818436
-        },
-        {
           "DataId": 1047620,
           "Position": [-365.22473, -165.5307, 517.66235],
           "InteractionType": "Interact"
@@ -68,12 +62,6 @@
       "Sequence": 255,
       "TerritoryId": 1189,
       "Steps": [
-        {
-          "DataId": 2013951,
-          "Position": [-676.5698, -163.98877, 236.16382],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818441
-        },
         {
           "DataId": 1047632,
           "Position": [723.537, -133.17401, 543.1144],

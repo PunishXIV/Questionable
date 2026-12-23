@@ -44,16 +44,6 @@
       "TerritoryId": 621,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Lochs - Porta Praetoria"
-        },
-        {
-          "DataId": 1022982,
-          "Position": [-510.06332, 8.699991, 20.98108],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179700
-        },
-        {
           "DataId": 1021704,
           "Position": [-651.51447, 50.000015, -3.1281738],
           "InteractionType": "CompleteQuest"

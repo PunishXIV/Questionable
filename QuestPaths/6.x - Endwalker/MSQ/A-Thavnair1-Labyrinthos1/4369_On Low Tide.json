@@ -12,10 +12,6 @@
       "TerritoryId": 957,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Thavnair - Yedlihmad"
-        },
-        {
           "DataId": 2011948,
           "Position": [204.66919, 2.243042, 715.4192],
           "InteractionType": "Interact"

@@ -37,16 +37,6 @@
       "TerritoryId": 138,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Western La Noscea - Aleport"
-        },
-        {
-          "DataId": 1002723,
-          "Position": [298.63428, -25.004364, 233.14258],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179672
-        },
-        {
           "DataId": 1017075,
           "Position": [356.5575, -15.97664, 136.73608],
           "InteractionType": "Interact"

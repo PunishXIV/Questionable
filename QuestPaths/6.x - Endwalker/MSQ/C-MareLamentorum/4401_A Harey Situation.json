@@ -23,10 +23,6 @@
       "TerritoryId": 959,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Mare Lamentorum - Bestways Burrow"
-        },
-        {
           "DataId": 1038901,
           "Position": [120.531006, -132.86647, -555.0164],
           "InteractionType": "Interact"

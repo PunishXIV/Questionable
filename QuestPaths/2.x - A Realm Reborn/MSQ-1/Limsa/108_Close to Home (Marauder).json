@@ -56,11 +56,6 @@
           "AethernetShard": "[Limsa Lominsa] Culinarians' Guild"
         },
         {
-          "TerritoryId": 128,
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Limsa Lominsa] Marauders' Guild"
-        },
-        {
           "DataId": 1000926,
           "Position": [-10.055725, 44.999794, -245.80762],
           "TerritoryId": 128,

@@ -53,10 +53,6 @@
           "Aetheryte": "Northern Thanalan - Camp Bluefog"
         },
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Northern Thanalan - Ceruleum Processing Plant"
-        },
-        {
           "DataId": 2002529,
           "Position": [-324.7273, 87.96814, -133.50122],
           "InteractionType": "Interact",

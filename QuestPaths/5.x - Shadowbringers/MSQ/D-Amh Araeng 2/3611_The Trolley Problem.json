@@ -35,12 +35,6 @@
       "Comment": "We take a huge detour here to attune to Twine, because dying before that happens puts us at your home aetheryte and we don't have an easy way to recover and get back here",
       "Steps": [
         {
-          "DataId": 2010050,
-          "Position": [-343.80103, 46.98242, -235.43152],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818259
-        },
-        {
           "InteractionType": "AttuneAetheryte",
           "Aetheryte": "Amh Araeng - Twine"
         },

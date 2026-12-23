@@ -72,10 +72,6 @@
       "TerritoryId": 963,
       "Steps": [
         {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Radz-at-Han] Mehryde's Meyhane"
-        },
-        {
           "DataId": 1039001,
           "Position": [-20.096191, 3.0099998, -226.79486],
           "InteractionType": "Interact"

@@ -32,10 +32,6 @@
       "TerritoryId": 180,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Outer La Noscea - Camp Overlook"
-        },
-        {
           "DataId": 2002583,
           "Position": [144.39612, 29.037842, -622.4918],
           "InteractionType": "CompleteQuest"

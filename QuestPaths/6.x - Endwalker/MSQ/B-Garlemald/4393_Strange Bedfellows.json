@@ -40,10 +40,6 @@
       "TerritoryId": 958,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Garlemald - Tertium"
-        },
-        {
           "DataId": 1037716,
           "Position": [524.43726, -36.65, -186.69415],
           "InteractionType": "Interact"

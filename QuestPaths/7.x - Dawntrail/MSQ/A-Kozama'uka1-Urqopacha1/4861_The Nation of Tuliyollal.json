@@ -45,14 +45,6 @@
       "TerritoryId": 1185,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Tuliyollal"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Tuliyollal] Brightploom Post"
-        },
-        {
           "DataId": 1046504,
           "Position": [105.193634, 42, -341.83524],
           "InteractionType": "Interact"

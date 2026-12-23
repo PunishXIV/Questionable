@@ -18,13 +18,6 @@
           "TaxiStandId": 1179661
         },
         {
-          "$": "Unlock Vesper Bay taxi",
-          "DataId": 1004036,
-          "Position": [-415.7931, 23.11398, -335.71375],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179660
-        },
-        {
           "DataId": 1004603,
           "Position": [-489.8299, 21.48999, -381.97913],
           "InteractionType": "Interact"

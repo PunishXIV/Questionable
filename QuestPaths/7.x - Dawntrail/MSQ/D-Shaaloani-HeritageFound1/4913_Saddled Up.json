@@ -12,10 +12,6 @@
       "TerritoryId": 1190,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Shaaloani - Hhusatahwi"
-        },
-        {
           "DataId": 1046953,
           "Position": [263.7522, -5.018697, 496.14697],
           "InteractionType": "Interact"

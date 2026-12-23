@@ -71,10 +71,6 @@
       "TerritoryId": 819,
       "Steps": [
         {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Crystarium] The Pendants"
-        },
-        {
           "DataId": 1028927,
           "Position": [62.546753, 1.716012, 249.13391],
           "InteractionType": "Interact"

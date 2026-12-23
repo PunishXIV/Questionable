@@ -54,20 +54,8 @@
       "TerritoryId": 813,
       "Steps": [
         {
-          "DataId": 2010032,
-          "Position": [-619.6537, 51.499146, -199.11499],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818231
-        },
-        {
           "InteractionType": "AttuneAetheryte",
           "Aetheryte": "Lakeland - Ostall Imperative"
-        },
-        {
-          "DataId": 1028312,
-          "Position": [-589.01355, 67.179344, -173.84613],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179722
         },
         {
           "DataId": 1028947,

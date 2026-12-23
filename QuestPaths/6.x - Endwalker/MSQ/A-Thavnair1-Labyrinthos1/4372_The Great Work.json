@@ -23,10 +23,6 @@
       "TerritoryId": 957,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Thavnair - Great Work"
-        },
-        {
           "DataId": 1038631,
           "Position": [-510.7958, 11.975282, 117.69275],
           "InteractionType": "Interact"

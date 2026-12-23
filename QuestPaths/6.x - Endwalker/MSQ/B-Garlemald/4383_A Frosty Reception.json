@@ -42,10 +42,6 @@
       "TerritoryId": 958,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Garlemald - Camp Broken Glass"
-        },
-        {
           "DataId": 1038826,
           "Position": [-399.31335, 22.03761, 454.45935],
           "InteractionType": "Interact"

@@ -12,19 +12,6 @@
       "TerritoryId": 155,
       "Steps": [
         {
-          "TerritoryId": 156,
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Mor Dhona"
-        },
-        {
-          "$": "Unlock Mor Dhona taxi",
-          "DataId": 1006901,
-          "Position": [59.372803, 20.693598, -659.9985],
-          "TerritoryId": 156,
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179682
-        },
-        {
           "DataId": 1006530,
           "Position": [21.927185, 20.746975, -682.06305],
           "TerritoryId": 156,

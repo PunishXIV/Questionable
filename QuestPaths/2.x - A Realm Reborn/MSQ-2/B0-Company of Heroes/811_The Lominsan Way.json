@@ -26,17 +26,6 @@
       "TerritoryId": 137,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Eastern La Noscea - Costa Del Sol"
-        },
-        {
-          "$": "Costa del Sol Taxi",
-          "DataId": 1002718,
-          "Position": [423.72778, 18.523344, 448.56934],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179677
-        },
-        {
           "DataId": 1006266,
           "Position": [560.35706, 20.721315, 455.89368],
           "InteractionType": "CompleteQuest"

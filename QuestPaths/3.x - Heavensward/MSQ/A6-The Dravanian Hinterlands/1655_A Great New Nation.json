@@ -23,18 +23,6 @@
       "TerritoryId": 399,
       "Steps": [
         {
-          "DataId": 2006205,
-          "Position": [729.21326, 134.93542, 150.89636],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818083
-        },
-        {
-          "DataId": 2006208,
-          "Position": [98.89368, 73.07532, -174.36487],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818086
-        },
-        {
           "DataId": 2005697,
           "Position": [-50.21753, 100.694214, -203.02136],
           "InteractionType": "UnlockTaxiStand",
@@ -51,10 +39,6 @@
       "Sequence": 255,
       "TerritoryId": 478,
       "Steps": [
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Idyllshire"
-        },
         {
           "DataId": 1012097,
           "Position": [73.3501, 205.88956, 23.483582],

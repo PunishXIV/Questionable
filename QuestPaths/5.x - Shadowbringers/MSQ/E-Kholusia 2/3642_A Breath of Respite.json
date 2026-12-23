@@ -29,12 +29,6 @@
           "PickUpQuestId": 3537
         },
         {
-          "DataId": 2010042,
-          "Position": [-62.912964, 345.11328, -16.556091],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818246
-        },
-        {
           "DataId": 1030293,
           "Position": [-5.1728516, 324.3521, 190.50879],
           "InteractionType": "Interact"

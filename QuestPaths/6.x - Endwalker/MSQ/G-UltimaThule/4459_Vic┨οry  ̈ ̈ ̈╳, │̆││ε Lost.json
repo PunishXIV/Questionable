@@ -111,12 +111,6 @@
       "TerritoryId": 960,
       "Steps": [
         {
-          "DataId": 2012033,
-          "Position": [539.26904, 437.9796, 239.39868],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818392
-        },
-        {
           "DataId": 1039791,
           "Position": [502.98303, 436.99966, 308.97986],
           "InteractionType": "Interact"
@@ -151,10 +145,6 @@
       "Sequence": 255,
       "TerritoryId": 960,
       "Steps": [
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Ultima Thule - Base Omicron"
-        },
         {
           "DataId": 1039791,
           "Position": [502.98303, 436.99966, 308.97986],

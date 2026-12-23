@@ -12,16 +12,6 @@
       "TerritoryId": 815,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Amh Araeng - Mord Souq"
-        },
-        {
-          "DataId": 1027900,
-          "Position": [281.87976, 1.4685826, -265.3697],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179720
-        },
-        {
           "DataId": 1027872,
           "Position": [268.4519, 4.0296993, -144.1825],
           "InteractionType": "Interact"

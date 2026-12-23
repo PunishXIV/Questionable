@@ -25,10 +25,6 @@
       "TerritoryId": 138,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Western La Noscea - Aleport"
-        },
-        {
           "DataId": 2000288,
           "Position": [99.22937, -14.2977295, 141.86316],
           "InteractionType": "Combat",

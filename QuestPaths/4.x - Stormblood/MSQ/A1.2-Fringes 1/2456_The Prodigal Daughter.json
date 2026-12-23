@@ -12,22 +12,6 @@
       "TerritoryId": 620,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Peaks - Ala Gannha"
-        },
-        {
-          "DataId": 1020836,
-          "Position": [49.240845, 118.35526, -728.96924],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179698
-        },
-        {
-          "DataId": 2007976,
-          "Position": [202.86865, 133.89783, -753.1395],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818149
-        },
-        {
           "DataId": 1020841,
           "Position": [146.01355, 118.1921, -730.4951],
           "InteractionType": "Interact"

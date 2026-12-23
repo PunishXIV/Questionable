@@ -23,10 +23,6 @@
       "TerritoryId": 144,
       "Steps": [
         {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Gold Saucer] Entrance & Card Squares"
-        },
-        {
           "DataId": 1010448,
           "Position": [-54.00177, 1.6000003, 30.685791],
           "InteractionType": "Interact"
@@ -72,11 +68,6 @@
           "AethernetShard": "[Gold Saucer] Chocobo Square"
         },
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Gold Saucer",
-          "DelaySecondsAtStart": 3
-        },
-        {
           "DataId": 1011080,
           "Position": [21.530457, 3.9997296, 39.902344],
           "InteractionType": "Interact"
@@ -87,11 +78,6 @@
       "Sequence": 5,
       "TerritoryId": 144,
       "Steps": [
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Gold Saucer] Wonder Square West",
-          "DelaySecondsAtStart": 3
-        },
         {
           "InteractionType": "AttuneAethernetShard",
           "AethernetShard": "[Gold Saucer] Wonder Square East"

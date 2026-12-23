@@ -25,16 +25,6 @@
       "TerritoryId": 138,
       "Steps": [
         {
-          "DataId": 1002722,
-          "Position": [667.68884, 9.882242, 487.32727],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179671
-        },
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Western La Noscea - Swiftperch"
-        },
-        {
           "DataId": 1003244,
           "Position": [650.72095, 7.856781, 527.21436],
           "InteractionType": "CompleteQuest"

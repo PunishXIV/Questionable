@@ -12,16 +12,6 @@
       "TerritoryId": 620,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Peaks - Ala Ghiri"
-        },
-        {
-          "DataId": 1020865,
-          "Position": [-258.77777, 257.71973, 721.21765],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179699
-        },
-        {
           "DataId": 1020604,
           "Position": [-299.39728, 257.52652, 770.7484],
           "InteractionType": "Interact"

@@ -16,10 +16,6 @@
           "AethernetShard": "[Rhalgr's Reach] Western Rhalgr's Reach"
         },
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Rhalgr's Reach"
-        },
-        {
           "InteractionType": "AttuneAethernetShard",
           "AethernetShard": "[Rhalgr's Reach] Northeastern Rhalgr's Reach"
         },

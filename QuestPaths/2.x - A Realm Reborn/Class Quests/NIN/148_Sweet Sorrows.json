@@ -59,11 +59,6 @@
       "TerritoryId": 129,
       "Steps": [
         {
-          "TerritoryId": 137,
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Eastern La Noscea - Costa Del Sol"
-        },
-        {
           "DataId": 1010251,
           "Position": [450.82776, 16.18121, 406.69873],
           "TerritoryId": 137,

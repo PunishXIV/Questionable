@@ -29,10 +29,6 @@
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         },
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Outer La Noscea - Camp Overlook"
-        },
-        {
           "DataId": 2002436,
           "Position": [68.680786, 55.832764, -503.95975],
           "InteractionType": "UseItem",

@@ -12,10 +12,6 @@
       "TerritoryId": 1188,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Kozama'uka - Ok'hanu"
-        },
-        {
           "DataId": 1046699,
           "Position": [-218.555, 6.4016876, -477.77527],
           "InteractionType": "Interact",

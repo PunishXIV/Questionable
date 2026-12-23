@@ -12,10 +12,6 @@
       "TerritoryId": 961,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Elpis - Poieten Oikos"
-        },
-        {
           "DataId": 1040112,
           "Position": [-586.5721, 167.99568, -265.49176],
           "InteractionType": "Interact"

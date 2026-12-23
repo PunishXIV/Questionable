@@ -118,16 +118,6 @@
       "TerritoryId": 180,
       "Steps": [
         {
-          "$": "Attune to Camp Overlook if you haven't unlocked the aetheryte",
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Outer La Noscea - Camp Overlook",
-          "SkipConditions": {
-            "StepIf": {
-              "NotInTerritory": [180]
-            }
-          }
-        },
-        {
           "DataId": 1010574,
           "Position": [-76.98181, 64.50076, -241.56561],
           "InteractionType": "Combat",

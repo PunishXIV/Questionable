@@ -46,10 +46,6 @@
       "TerritoryId": 959,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Mare Lamentorum - Sinus Lacrimarum"
-        },
-        {
           "DataId": 1039977,
           "Position": [-627.49677, 128.67758, 632.41016],
           "InteractionType": "Combat",

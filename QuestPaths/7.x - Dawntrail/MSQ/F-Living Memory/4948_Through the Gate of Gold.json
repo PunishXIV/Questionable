@@ -62,10 +62,6 @@
       "TerritoryId": 1192,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Living Memory - Leynode Mnemo"
-        },
-        {
           "DataId": 1047837,
           "Position": [-0.045776367, 50.124947, 365.16357],
           "InteractionType": "Interact"

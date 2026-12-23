@@ -37,12 +37,6 @@
           "TaxiStandId": 1179655
         },
         {
-          "DataId": 1002984,
-          "Position": [1.2054443, -46.518444, 238.5747],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179656
-        },
-        {
           "DataId": 1006240,
           "Position": [14.389221, -44.86571, 262.65344],
           "InteractionType": "Interact"

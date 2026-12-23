@@ -35,10 +35,6 @@
       "TerritoryId": 1187,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Urqopacha - Worlar's Echo"
-        },
-        {
           "DataId": 1046819,
           "Position": [482.96326, 114.935, 622.76636],
           "InteractionType": "Interact"

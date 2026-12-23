@@ -12,16 +12,6 @@
       "TerritoryId": 1189,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Yak T'el - Mamook"
-        },
-        {
-          "DataId": 2013953,
-          "Position": [747.18835, -176.4096, 712.64197],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818443
-        },
-        {
           "DataId": 1047592,
           "Position": [561.4862, -142.49185, 502.46423],
           "InteractionType": "Interact",

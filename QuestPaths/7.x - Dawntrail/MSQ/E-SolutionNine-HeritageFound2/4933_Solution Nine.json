@@ -72,10 +72,6 @@
       "TerritoryId": 1186,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Solution Nine"
-        },
-        {
           "DataId": 1048061,
           "Position": [-97.94769, 0.00054359436, -0.10687256],
           "InteractionType": "CompleteQuest"

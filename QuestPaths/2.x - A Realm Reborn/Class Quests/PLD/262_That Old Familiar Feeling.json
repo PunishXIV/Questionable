@@ -30,25 +30,6 @@
           "Aetheryte": "Central Thanalan - Black Brush Station"
         },
         {
-          "$": "Unlock Camp Drybone Taxi",
-          "DataId": 1003935,
-          "Position": [-423.2395, -39.060455, 112.2301],
-          "TerritoryId": 145,
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179663,
-          "SkipConditions": {
-            "StepIf": {
-              "AetheryteUnlocked": "Eastern Thanalan - Camp Drybone"
-            }
-          }
-        },
-        {
-          "$": "Attune to Camp Drybone Aetheryte",
-          "TerritoryId": 145,
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Eastern Thanalan - Camp Drybone"
-        },
-        {
           "$": "All preceding steps should be skipped if you have Black Brush and Camp Drybone aetherytes unlocked",
           "DataId": 1004224,
           "Position": [-220.93542, -38.407475, 63.91992],

@@ -18,16 +18,6 @@
           "TaxiStandId": 1179676
         },
         {
-          "DataId": 1002720,
-          "Position": [49.271362, 29.315498, 605.27954],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179675
-        },
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Lower La Noscea - Moraby Drydocks"
-        },
-        {
           "DataId": 1002238,
           "Position": [247.36401, 14.02301, 611.9325],
           "InteractionType": "CompleteQuest"

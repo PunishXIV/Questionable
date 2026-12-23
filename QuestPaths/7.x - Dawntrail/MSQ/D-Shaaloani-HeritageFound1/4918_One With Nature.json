@@ -34,10 +34,6 @@
       "TerritoryId": 1190,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Shaaloani - Mehwahhetsoan"
-        },
-        {
           "DataId": 1046988,
           "Position": [302.96777, -15.629961, -514.6716],
           "InteractionType": "Interact"

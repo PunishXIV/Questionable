@@ -18,12 +18,6 @@
           "TaxiStandId": 1179691
         },
         {
-          "DataId": 2006217,
-          "Position": [-93.7973, -6.7597656, 223.83447],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818100
-        },
-        {
           "DataId": 1012759,
           "Position": [-258.5031, 30.373112, 562.27966],
           "InteractionType": "Interact"

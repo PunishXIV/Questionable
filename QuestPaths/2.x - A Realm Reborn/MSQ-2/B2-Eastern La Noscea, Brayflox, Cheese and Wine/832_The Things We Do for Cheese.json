@@ -23,17 +23,6 @@
       "TerritoryId": 137,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Eastern La Noscea - Wineport"
-        },
-        {
-          "$": "Wineport taxi",
-          "DataId": 1002717,
-          "Position": [12.924377, 69.64043, 21.316772],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179673
-        },
-        {
           "DataId": 1006268,
           "Position": [-334.6151, 69.69995, 153.79565],
           "InteractionType": "Interact"
