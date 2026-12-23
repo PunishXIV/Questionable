@@ -1,5 +1,4 @@
 using Questionable.Controller.Steps.Interactions;
-using Questionable.Controller.Steps.Movement;
 using Questionable.Controller.Steps.Shared;
 
 namespace Questionable.Controller;
@@ -8,6 +7,8 @@ namespace Questionable.Controller;
 internal sealed class StuckWatch(TimeProvider? timeProvider = null)
 {
     internal const float MoveThreshold = 0.5f;
+    internal const int MaxTries = 3;
+    internal const int DelaySeconds = 30;
     private readonly TimeProvider _clock = timeProvider ?? TimeProvider.System;
     private (ElementId QuestId, byte Sequence, int Step)? _step;
     private ITask? _task;
@@ -17,7 +18,7 @@ internal sealed class StuckWatch(TimeProvider? timeProvider = null)
     public int Tries { get; private set; }
 
     public EResult Update((ElementId QuestId, byte Sequence, int Step) step, ITask? task, Vector3 position,
-        bool paused, TimeSpan delay, int maxTries)
+        bool paused, int maxTries)
     {
         if (_step != step)
         {
@@ -33,7 +34,7 @@ internal sealed class StuckWatch(TimeProvider? timeProvider = null)
             return EResult.None;
         }
 
-        if (_clock.GetElapsedTime(_since) < delay)
+        if (_clock.GetElapsedTime(_since) < TimeSpan.FromSeconds(DelaySeconds))
             return EResult.None;
 
         Restart(task, position);
@@ -48,14 +49,11 @@ internal sealed class StuckWatch(TimeProvider? timeProvider = null)
     }
 
     internal static bool CanRetry(EInteractionType? stepType, ITask? task) =>
-        IsMovement(task) || (stepType is { } type && SafeSteps.Contains(type) && IsInteraction(task));
+        stepType is { } type && SafeSteps.Contains(type) && IsInteraction(task);
 
     // An interaction the game didn't count leaves no task to retry.
     internal static bool CanRedoSequence(QuestSequence? sequence) =>
         sequence is { Steps.Count: > 0 } && sequence.Steps.All(x => SafeSteps.Contains(x.InteractionType));
-
-    internal static bool Acts(bool stepRetry, bool redoSequence, bool canRetryStep) =>
-        redoSequence || (stepRetry && canRetryStep);
 
     private static readonly HashSet<EInteractionType> SafeSteps =
     [
@@ -64,9 +62,6 @@ internal sealed class StuckWatch(TimeProvider? timeProvider = null)
         EInteractionType.AttuneAethernetShard, EInteractionType.AttuneAetherCurrent,
         EInteractionType.RegisterFreeOrFavoredAetheryte, EInteractionType.Say, EInteractionType.Emote,
     ];
-
-    private static bool IsMovement(ITask? task) =>
-        task is MoveTo.Task or Travel.Task;
 
     private static bool IsInteraction(ITask? task) =>
         task is Interact.Task or Aetheryte.Attune or AethernetShard.Attune or AetherCurrent.Attune

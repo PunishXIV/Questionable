@@ -437,22 +437,6 @@ internal sealed class GeneralConfigComponent : ConfigComponent
     private void DrawRecovery()
     {
         using Widgets.CardScope card = QstWidgets.TitledCard(_L("Recovery and reports"));
-        bool retry = DrawSwitch(_L("Retry the current step when stuck"),
-            () => Configuration.General.AutoStepRefreshEnabled,
-            value => Configuration.General.AutoStepRefreshEnabled = value,
-            _L("Retries movement and simple interactions (talking, attuning, emotes) when nothing has changed for the set time. Combat, cutscenes, dialogue and duties pause the timer."));
-
-        using (ImRaii.Disabled(!retry))
-        using (ImRaii.PushIndent())
-        {
-            DrawNumber(_L("Retry after (seconds)"),
-                () => Configuration.General.AutoStepRefreshDelaySeconds,
-                value => Configuration.General.AutoStepRefreshDelaySeconds = value, 30, 180, 5);
-            DrawNumber(_L("Retries before stopping"),
-                () => Configuration.General.AutoStepRefreshMaxTries,
-                value => Configuration.General.AutoStepRefreshMaxTries = value, 1, 10);
-        }
-
         DrawNumber(_L("Deaths on one step before stopping"),
             () => Configuration.General.DeathLimit,
             value => Configuration.General.DeathLimit = value, 1, 10,

@@ -341,20 +341,19 @@ internal sealed class QuestStopPolicy
             string.Create(CultureInfo.InvariantCulture, $"{missing.Count} aether current(s) still not attuned"));
     }
 
-    public void ReportStuckRetry(QuestProgress current, int seconds, int attempt, int maxTries)
+    public void ReportStuckRetry(QuestProgress current, int attempt, int maxTries)
     {
         _logger.LogInformation("No progress for {Seconds} s, retrying step ({Attempt}/{Max}) [{QuestId}, {Sequence}, {Step}]",
-            seconds, attempt, maxTries, current.Quest.Id, current.Sequence, current.Step);
-        Print(_LF("No progress for {0} s, retrying the step ({1}/{2}).", seconds, attempt, maxTries));
+            StuckWatch.DelaySeconds, attempt, maxTries, current.Quest.Id, current.Sequence, current.Step);
+        Print(_LF("No progress for {0} s, retrying the step ({1}/{2}).", StuckWatch.DelaySeconds, attempt, maxTries));
     }
 
-    public void ReportStuckLimit(Quest quest, int retries, string? route = null)
+    public void ReportStuckLimit(Quest quest, int retries)
     {
         _logger.LogWarning("Still stuck after {Retries} retries (quest: {QuestId})", retries, quest.Id);
-        // No retry runs while MappingTheRealm routes, so being stuck mid-travel is Questionable's own walking.
         PrintError(_LF("Stopped: still stuck on '{0}' after {1} retries. Report it with Stuck? if it keeps happening.",
             quest.Info.Name, retries), EErrorKind.Step,
-            string.Create(CultureInfo.InvariantCulture, $"Still stuck after {retries} retries{(route != null ? $" while travelling ({route})" : "")}"));
+            string.Create(CultureInfo.InvariantCulture, $"Still stuck after {retries} retries"));
     }
 
     public void ReportTurnInBlocked(string message)

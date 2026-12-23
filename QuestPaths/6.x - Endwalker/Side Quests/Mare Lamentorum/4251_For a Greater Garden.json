@@ -17,6 +17,7 @@
         {
           "DataId": 1041821,
           "Position": [225.946, 96.971, -59.4212],
+          "Mount": false,
           "InteractionType": "Interact",
           "DelaySecondsAtStart": 2
         }

@@ -6789,42 +6789,6 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
-    <Key>Retries before stopping</Key>
-    <Value lang="en">Retries before stopping</Value>
-    <Value lang="ja-jp">停止までの再試行回数</Value>
-    <Value lang="zh-cn">停止前的重试次数</Value>
-    <Value lang="zh-tw">停止前的重試次數</Value>
-    <Value lang="ko">멈추기 전 재시도 횟수</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
-    <Key>Retries movement and simple interactions (talking, attuning, emotes) when nothing has changed for the set time. Combat, cutscenes, dialogue and duties pause the timer.</Key>
-    <Value lang="en">Retries movement and simple interactions (talking, attuning, emotes) when nothing has changed for the set time. Combat, cutscenes, dialogue and duties pause the timer.</Value>
-    <Value lang="ja-jp">指定時間変化がない場合、移動や簡単な操作（会話、交感、エモート）を再試行します。戦闘、カットシーン、会話、コンテンツ中はタイマーを停止します。</Value>
-    <Value lang="zh-cn">指定时间内无变化时，重试移动和简单交互（交谈、交感、情感动作）。战斗、过场动画、对话和副本期间暂停计时。</Value>
-    <Value lang="zh-tw">指定時間內無變化時，重試移動和簡單互動（交談、交感、情感動作）。戰鬥、過場動畫、對話和副本期間暫停計時。</Value>
-    <Value lang="ko">설정한 시간 동안 아무 변화가 없으면 이동과 간단한 상호작용(대화, 교감, 감정 표현)을 다시 시도합니다. 전투, 컷신, 대화, 임무 중에는 타이머가 멈춥니다.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
-    <Key>Retry after (seconds)</Key>
-    <Value lang="en">Retry after (seconds)</Value>
-    <Value lang="ja-jp">再試行まで（秒）</Value>
-    <Value lang="zh-cn">重试间隔（秒）</Value>
-    <Value lang="zh-tw">重試間隔（秒）</Value>
-    <Value lang="ko">다시 시도 간격 (초)</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
-    <Key>Retry the current step when stuck</Key>
-    <Value lang="en">Retry the current step when stuck</Value>
-    <Value lang="ja-jp">進行が止まったら現在のステップを再試行</Value>
-    <Value lang="zh-cn">卡住时重试当前步骤</Value>
-    <Value lang="zh-tw">卡住時重試目前步驟</Value>
-    <Value lang="ko">막혔을 때 현재 단계 다시 시도</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Run the Hall of the Novice for the Neophyte's Ring</Key>
     <Value lang="en">Run the Hall of the Novice for the Neophyte's Ring</Value>
     <Value lang="ja-jp">初心者の館でネオファイト・リングを入手</Value>
@@ -14282,24 +14246,6 @@
     <Value lang="zh-cn">除非你开启此项，否则宝箱、宠物、情感动作等可兑换物品现在会留在背包中。</Value>
     <Value lang="zh-tw">除非你開啟此項，否則寶箱、寵物、情感動作等可兌換物品現在會留在背包中。</Value>
     <Value lang="ko">보물상자, 미니언, 감정 표현 등 사용할 수 있는 아이템은 이걸 켜지 않으면 소지품에 남습니다.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/WhatsNew.cs -->
-    <Key>Step retry was turned off</Key>
-    <Value lang="en">Step retry was turned off</Value>
-    <Value lang="ja-jp">ステップのリトライをオフにしました</Value>
-    <Value lang="zh-cn">已关闭步骤重试</Value>
-    <Value lang="zh-tw">已關閉步驟重試</Value>
-    <Value lang="ko">단계 재시도를 껐습니다</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/WhatsNew.cs -->
-    <Key>Some saved settings still had the old step refresh on, so it was turned off. Turn it on to retry movement and simple interactions when nothing has changed for a while.</Key>
-    <Value lang="en">Some saved settings still had the old step refresh on, so it was turned off. Turn it on to retry movement and simple interactions when nothing has changed for a while.</Value>
-    <Value lang="ja-jp">一部の保存設定で古いステップ更新がオンのままだったため、オフにしました。しばらく何も変わらない時に移動や簡単な対話をリトライするにはオンにしてください。</Value>
-    <Value lang="zh-cn">部分已保存的设置仍开启了旧的步骤刷新，因此已将其关闭。若要在一段时间无变化时重试移动和简单交互，请开启它。</Value>
-    <Value lang="zh-tw">部分已儲存的設定仍開啟了舊的步驟重新整理，因此已將其關閉。若要在一段時間無變化時重試移動和簡單互動，請開啟它。</Value>
-    <Value lang="ko">일부 저장된 설정에 예전 단계 새로 고침이 켜져 있어서 껐습니다. 한동안 아무 변화가 없을 때 이동과 간단한 상호작용을 다시 시도하려면 켜세요.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/WhatsNew.cs -->

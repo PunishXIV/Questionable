@@ -15,6 +15,18 @@ namespace Questionable.Controller.Steps.Interactions;
 
 internal static class Interact
 {
+    // Quest pick-ups here wait forever on the marker check.
+    private static readonly HashSet<uint> NoOfferMarkerZones =
+    [
+        212, // The Waking Sands
+        351, // The Rising Stones
+    ];
+
+    internal static bool SkipsMarkerCheck(QuestStep step) =>
+        step.TargetTerritoryId != null ||
+        (step.InteractionType == EInteractionType.AcceptQuest && NoOfferMarkerZones.Contains(step.TerritoryId)) ||
+        step.SkipConditions is { StepIf.Never: true } || step.InteractionType == EInteractionType.PurchaseItem || step.DataId == 1052475;
+
     internal static Job SelectQuestJob(IReadOnlyList<Job> acceptableJobs, Configuration configuration,
         EAlliedSociety alliedSociety, bool isCrafter, bool isGatherer)
     {
@@ -151,8 +163,7 @@ internal static class Interact
                 step.DataId.Value,
                 quest,
                 step.InteractionType,
-                step.TargetTerritoryId != null ||
-                step.SkipConditions is { StepIf.Never: true } || step.InteractionType == EInteractionType.PurchaseItem || step.DataId == 1052475,
+                SkipsMarkerCheck(step),
                 step.PickUpItemId,
                 step.TaxiStandId,
                 step.SkipConditions?.StepIf,

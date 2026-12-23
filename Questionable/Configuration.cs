@@ -46,7 +46,6 @@ internal sealed class Configuration : IPluginConfiguration
     public int WigglyQuestOffIn { get; set; }
 
     public bool AutoRedeemOffResetApplied { get; set; }
-    public bool StepRefreshResetApplied { get; set; }
     public bool ProblemStopApplied { get; set; }
     public bool ClaimMailOnApplied { get; set; }
 
@@ -373,9 +372,6 @@ internal sealed class Configuration : IPluginConfiguration
         public bool SendVentures { get; set; } = true;
         public bool SendSubmersibles { get; set; } = true;
         public uint RetainerBell { get; set; }
-        public bool AutoStepRefreshEnabled { get; set; }
-        public int AutoStepRefreshDelaySeconds { get; set; } = 30;
-        public int AutoStepRefreshMaxTries { get; set; } = 3;
         public int DeathLimit { get; set; } = 5;
         public List<ERewardRule> RewardOrder { get; set; } = [];
         public HashSet<ERewardRule> RewardRulesOff { get; set; } = [];
@@ -578,22 +574,6 @@ internal sealed class Configuration : IPluginConfiguration
             advancedPatch.Remove(nameof(AdvancedConfiguration.AutoRedeemRewardItems));
             if (!advancedPatch.HasValues)
                 profile.Remove(nameof(Advanced));
-        }
-    }
-
-    // Some users still have the hidden old setting saved as on.
-    internal void ResetAutoStepRefresh()
-    {
-        _general.AutoStepRefreshEnabled = false;
-
-        foreach (Dictionary<string, JObject> profile in Profiles.Values)
-        {
-            if (!profile.TryGetValue(nameof(General), out JObject? generalPatch))
-                continue;
-
-            generalPatch.Remove(nameof(GeneralConfiguration.AutoStepRefreshEnabled));
-            if (!generalPatch.HasValues)
-                profile.Remove(nameof(General));
         }
     }
 

@@ -114,8 +114,6 @@ internal static class Travel
         private bool _ticketTried;
         private DateTime? _leftOpening;
 
-        internal bool RouteBusy => _route is { IsCompleted: false } && !_following;
-
         protected override bool Start()
         {
             _route = null;
@@ -161,7 +159,7 @@ internal static class Travel
             return true;
         }
 
-        internal string Call => mappingTheRealm.LastCall;
+        private string Call => mappingTheRealm.LastCall;
 
         // By id MappingTheRealm goes to the first spot it knows, not where the NPC or object stands during the quest (4358).
         private bool UseId => Task.DataId is { } id && !_byPosition &&

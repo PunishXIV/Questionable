@@ -1,10 +1,21 @@
-- Bug fix: "A Relic Reborn (Omnilex)" keeps the unfinished Omnilex equipped for the Hydra fight. -Kage
-- Bug fix: "A Relic Reborn (Omnilex)" and "A Relic Reborn (Bravura)" now go on by themselves when you already have the weapon Gerolt asks for. -Kage
-- Bug fix: "A Relic Reborn (Omnilex)" now unlocks the Chimera, Amdapor Keep and the Hydra when you don't have them yet, and counts each kind of Sapsa on its own. -Kage
-- Bug fix: "The Great Work" now talks to the lantern at the end of each walk, so it no longer waits there forever. -Kage
-- Bug fix: "Children Are Our Future" stays on foot from the start while following the boy. -Kage
-- Bug fix: If you leave Castrum Centri during "Escape from Castrum Centri", Questionable now puts the imperial outfit back on and has Cid let you in again. -Kage
-- Bug fix: "A Relic Reborn (Yoshimitsu)" now goes after the right Sapsa when only one kind is left to kill. -Kage
-- Bug fix: "Pearls of the Deep" no longer waits forever after the first enemy. -Kage
-- Change: "A Warm Welcome", "Hard Country", "Forest Friend" and "Sympathy for the Sentinel" now count your kills the same way the game does. -Kage
-- Change: The "A Relic Reborn" quests now buy the Radz-at-Han Quenching Oil by themselves. You need 15 Allagan Tomestones of Poetics and Knightshopper. -Kage
+- Feature: Relic weapons: the Zodiac quests from "Trials of the Braves" to "Rise and Shine", and "A Relic Reborn" for the eight jobs that were missing. -Kage
+- Feature: Relic weapons: the Anima, Resistance, Manderville and phantom weapon quests, with the Bozja story quests the Resistance weapons need. -Kage
+- Feature: Relic tools: the Splendorous tool quests and the last four Skysteel tool quests. -Kage
+- Feature: In relic quests, Questionable stops and tells you when you have to bring or do something yourself, such as going to Bozja or the Occult Crescent. -Kage
+- Feature: 100 Namazu, Qitari, Omicron and Mamool Ja dailies can now be done as a Fisher. -Kage
+- Feature: Nine more side quests in Amh Araeng. -Kage
+- Feature: Four more Heavensward side quests that give aether currents: "Natural Repellent", "Chocobo's Last Stand", "The Unceasing Gardener" and "Search and Rescue". -Kage
+- Feature: "Primal Focus", "Unidentified Flying Object" and "All Fun and Games" can now be done. -Kage
+- Change: Almost every quest now takes a more direct way: thousands of extra stops and jumps are gone, because MappingTheRealm finds the way. -Kage
+- Change: The "A Relic Reborn" quests buy the Radz-at-Han Quenching Oil themselves. You need 15 Allagan Tomestones of Poetics and Knightshopper. -Kage
+- Change: Crafting class quests that need melded materia, such as "Materia Concerns", now stop and tell you which materia to meld. -Kage
+- Bug fix: "A Relic Reborn (Omnilex)" unlocks the duties it needs, keeps the unfinished Omnilex equipped for the Hydra, and goes on by itself when you already have the weapon Gerolt asks for. So does "A Relic Reborn (Bravura)". -Kage
+- Bug fix: "Escape from Castrum Centri" gets the imperial outfit back if you lost it, and has Cid let you in again if you left. After a restart it doesn't salute the same soldier twice. -Kage
+- Bug fix: "The Great Work" talks to the lantern at the end of each walk, so it no longer waits there forever. -Kage
+- Bug fix: "Children Are Our Future" stays on foot while following the boy. -Kage
+- Bug fix: "My Feisty Little Chocobo" buys a new Gysahl Green when you no longer have one. -Kage
+- Bug fix: "Familiar Faces" attunes to Ok' Zundu before the hand-in, so you can't get stranded in the Sea of Clouds. -Kage
+- Bug fix: "In the Image of the Ancients" (Scholar) puts on the gear the hand-in asks for, and gets a missing piece back first. -Kage
+- Bug fix: "You Have Selected Regicide" starts the escort again if it was lost. -Kage
+- Bug fix: "Seeking Sanctuary" takes the boat back to the island if you left too early. -Kage
+- Bug fix: "Harder than Rock" skips the stones you've already done. -Kage

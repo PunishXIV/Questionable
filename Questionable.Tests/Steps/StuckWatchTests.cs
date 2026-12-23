@@ -11,15 +11,6 @@ namespace Questionable.Tests.Steps;
 
 public sealed class StuckWatchTests
 {
-    [Theory]
-    [InlineData(false, true, false, true)]
-    [InlineData(false, false, true, false)]
-    [InlineData(true, false, true, true)]
-    [InlineData(true, false, false, false)]
-    public void Redo_RunsWithoutStepRetry(bool stepRetry, bool redo, bool canRetry, bool expected) =>
-        Assert.Equal(expected, StuckWatch.Acts(stepRetry, redo, canRetry));
-
-    private static readonly TimeSpan Delay = TimeSpan.FromSeconds(30);
     private static readonly (ElementId, byte, int) StepA = (new QuestId(1), 1, 0);
     private static readonly (ElementId, byte, int) StepB = (new QuestId(1), 1, 1);
 
@@ -27,10 +18,10 @@ public sealed class StuckWatchTests
     private readonly ITask _task = new WaitAtEnd.StepOrSequence();
 
     private StuckWatch.EResult Tick(StuckWatch watch, (ElementId, byte, int) step, Vector3 position = default,
-        bool paused = false, ITask? task = null, int maxTries = 3)
+        bool paused = false, ITask? task = null, int maxTries = StuckWatch.MaxTries)
     {
         _clock.Advance(TimeSpan.FromSeconds(1));
-        return watch.Update(step, task ?? _task, position, paused, Delay, maxTries);
+        return watch.Update(step, task ?? _task, position, paused, maxTries);
     }
 
     private StuckWatch.EResult Wait(StuckWatch watch, (ElementId, byte, int) step, int seconds)
@@ -124,13 +115,13 @@ public sealed class StuckWatchTests
     }
 
     [Theory]
-    [InlineData(EInteractionType.UseItem)]
-    [InlineData(EInteractionType.Combat)]
+    [InlineData(EInteractionType.Interact)]
+    [InlineData(EInteractionType.WalkTo)]
     [InlineData(null)]
-    public void Movement_RetriesOnAnyStep(EInteractionType? stepType)
+    public void Movement_NeverRetries(EInteractionType? stepType)
     {
-        Assert.True(StuckWatch.CanRetry(stepType, new MoveTo.Task(1, System.Numerics.Vector3.Zero)));
-        Assert.True(StuckWatch.CanRetry(stepType, new Travel.Task(1, System.Numerics.Vector3.Zero, null)));
+        Assert.False(StuckWatch.CanRetry(stepType, new MoveTo.Task(1, System.Numerics.Vector3.Zero)));
+        Assert.False(StuckWatch.CanRetry(stepType, new Travel.Task(1, System.Numerics.Vector3.Zero, null)));
     }
 
     [Theory]
