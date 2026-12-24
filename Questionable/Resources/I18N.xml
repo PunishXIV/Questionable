@@ -1276,20 +1276,22 @@
     <Value lang="ko">나마즈오: 채집보다 제작 직업 우선</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
-    <Key>Use Dalamud theme</Key>
-    <Value lang="en">Use Dalamud theme</Value>
-    <Value lang="ja-jp">Dalamudのテーマを使う</Value>
-    <Value lang="zh-cn">使用 Dalamud 主题</Value>
-    <Value lang="zh-tw">使用 Dalamud 主題</Value>
+    <!-- Found in: ../Questionable/Windows/Common/Ui/QstWidgets.cs -->
+    <Key>{0} theme</Key>
+    <Value lang="en">{0} theme</Value>
+    <Value lang="ja-jp">{0}テーマ</Value>
+    <Value lang="zh-cn">{0} 主题</Value>
+    <Value lang="zh-tw">{0} 主題</Value>
+    <Value lang="ko">{0} 테마</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
-    <Key>Shows Questionable in the colors of your own Dalamud theme instead of its grey and coral.</Key>
-    <Value lang="en">Shows Questionable in the colors of your own Dalamud theme instead of its grey and coral.</Value>
-    <Value lang="ja-jp">Questionableをグレーとコーラルではなく、お使いのDalamudテーマの色で表示します。</Value>
-    <Value lang="zh-cn">用你自己的 Dalamud 主题颜色显示 Questionable，而不是灰色配珊瑚色。</Value>
-    <Value lang="zh-tw">用你自己的 Dalamud 主題顏色顯示 Questionable，而不是灰色配珊瑚色。</Value>
+    <!-- Found in: ../Questionable/Windows/Common/Ui/QstWidgets.cs -->
+    <Key>Dalamud theme: the colors you set in Dalamud</Key>
+    <Value lang="en">Dalamud theme: the colors you set in Dalamud</Value>
+    <Value lang="ja-jp">Dalamudテーマ：Dalamudで設定した色</Value>
+    <Value lang="zh-cn">Dalamud 主题：使用你在 Dalamud 中设置的颜色</Value>
+    <Value lang="zh-tw">Dalamud 主題：使用你在 Dalamud 中設定的顏色</Value>
+    <Value lang="ko">Dalamud 테마: Dalamud에서 설정한 색상</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
@@ -5233,6 +5235,14 @@
     <Value lang="zh-cn">[发送报告]</Value>
     <Value lang="zh-tw">[傳送報告]</Value>
     <Value lang="ko">[보고 보내기]</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/QuestStarter.cs -->
+    <Key>'Jumps and drops' is off in MappingTheRealm, so some quests can't reach their target. Turn it on in its settings, or type /mtr groundjumps on.</Key>
+    <Value lang="en">'Jumps and drops' is off in MappingTheRealm, so some quests can't reach their target. Turn it on in its settings, or type /mtr groundjumps on.</Value>
+    <Value lang="ja-jp">MappingTheRealmの「ジャンプと飛び降り」がオフのため、一部のクエストで目的地に到達できません。MappingTheRealmの設定でオンにするか、/mtr groundjumps on と入力してください。</Value>
+    <Value lang="zh-cn">MappingTheRealm 的“跳跃和下落”已关闭，因此部分任务无法到达目标。请在其设置中开启，或输入 /mtr groundjumps on。</Value>
+    <Value lang="zh-tw">MappingTheRealm 的「跳躍和下落」已關閉，因此部分任務無法到達目標。請在其設定中開啟，或輸入 /mtr groundjumps on。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/QuestStarter.cs -->
@@ -11970,12 +11980,12 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/QuestStarter.cs -->
-    <Key>Your MappingTheRealm is too old. Update it to 1.2.3.4 or newer in the plugin installer, then start Questionable again.</Key>
-    <Value lang="en">Your MappingTheRealm is too old. Update it to 1.2.3.4 or newer in the plugin installer, then start Questionable again.</Value>
-    <Value lang="ja-jp">MappingTheRealmが古すぎます。プラグインインストーラーで1.2.3.4以降に更新してから、Questionableを再開してください。</Value>
-    <Value lang="zh-cn">你的 MappingTheRealm 版本过旧。请在插件安装器中更新到 1.2.3.4 或更高版本，然后重新启动 Questionable。</Value>
-    <Value lang="zh-tw">你的 MappingTheRealm 版本過舊。請在外掛安裝器中更新到 1.2.3.4 或更新版本，然後重新啟動 Questionable。</Value>
-    <Value lang="ko">MappingTheRealm 버전이 너무 오래되었습니다. 플러그인 설치 관리자에서 1.2.3.4 이상으로 업데이트한 뒤 Questionable을 다시 시작하세요.</Value>
+    <Key>Your MappingTheRealm is too old. Update it to 2.0 or newer in the plugin installer, then start Questionable again.</Key>
+    <Value lang="en">Your MappingTheRealm is too old. Update it to 2.0 or newer in the plugin installer, then start Questionable again.</Value>
+    <Value lang="ja-jp">MappingTheRealmが古すぎます。プラグインインストーラーで2.0以降に更新してから、Questionableを再開してください。</Value>
+    <Value lang="zh-cn">你的 MappingTheRealm 版本过旧。请在插件安装器中更新到 2.0 或更高版本，然后重新启动 Questionable。</Value>
+    <Value lang="zh-tw">你的 MappingTheRealm 版本過舊。請在外掛安裝器中更新到 2.0 或更新版本，然後重新啟動 Questionable。</Value>
+    <Value lang="ko">MappingTheRealm 버전이 너무 오래되었습니다. 플러그인 설치 관리자에서 2.0 이상으로 업데이트한 뒤 Questionable을 다시 시작하세요.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/QuestStarter.cs -->

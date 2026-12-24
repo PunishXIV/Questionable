@@ -23,6 +23,7 @@ internal sealed class QuestStarter(
     ILogger<QuestStarter> logger)
 {
     private ElementId? _single;
+    private bool _warnedJumpsOff;
 
     public event EventHandler? Started;
 
@@ -31,7 +32,7 @@ internal sealed class QuestStarter(
         if (mappingTheRealm.IsOutdated())
         {
             logger.LogWarning("Quest start {Label} blocked: MappingTheRealm is too old", label);
-            chatGui.PrintError(_L("Your MappingTheRealm is too old. Update it to 1.2.3.4 or newer in the plugin installer, then start Questionable again."),
+            chatGui.PrintError(_L("Your MappingTheRealm is too old. Update it to 2.0 or newer in the plugin installer, then start Questionable again."),
                 CommandHandler.MessageTag, CommandHandler.TagColor);
             return false;
         }
@@ -53,6 +54,7 @@ internal sealed class QuestStarter(
 
         if (questController.CanPrepareQuestTasks())
         {
+            WarnJumpsOff();
             return true;
         }
 
@@ -61,6 +63,19 @@ internal sealed class QuestStarter(
         logger.LogWarning("Quest start {Label} blocked: {Reason}", label, reason);
         chatGui.Print(reason, CommandHandler.MessageTag, CommandHandler.TagColor);
         return false;
+    }
+
+    private void WarnJumpsOff()
+    {
+        bool off = mappingTheRealm.AreJumpsOff();
+        if (off && !_warnedJumpsOff)
+        {
+            logger.LogWarning("MappingTheRealm's jumps and drops are off");
+            chatGui.PrintError(_L("'Jumps and drops' is off in MappingTheRealm, so some quests can't reach their target. Turn it on in its settings, or type /mtr groundjumps on."),
+                CommandHandler.MessageTag, CommandHandler.TagColor);
+        }
+
+        _warnedJumpsOff = off;
     }
 
     public void Start(string label)

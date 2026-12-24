@@ -149,7 +149,6 @@ public sealed class QuestionablePlugin(
         {
             Developer = "alydev and Kagekazu",
         });
-        Genesis.Theme.SetLook(Genesis.Puni.Look);
         LoadStage("ECommons");
 
         HashSet<string> namespaces = typeof(QuestionablePlugin).Assembly.GetTypes()
@@ -220,7 +219,8 @@ public sealed class QuestionablePlugin(
         serviceCollection.AddSingleton(configuration);
         _runtimeConfiguration = configuration;
         Configuration.InitializeRuntime(configuration);
-        Genesis.Theme.UseDalamudTheme = configuration.General.UseDalamudTheme;
+        Genesis.Theme.Choice = configuration.General.SelectedTheme
+            ?? (configuration.General.UseDalamudTheme ? Genesis.ThemeChoice.Dalamud : Genesis.ThemeChoice.Punish);
         LocalizeShortcut.Initialize(configuration, dataManager, clientState);
 
         serviceCollection.AddQuestionable();

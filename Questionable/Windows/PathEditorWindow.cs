@@ -143,7 +143,7 @@ internal sealed class PathEditorWindow : LWindow
         {
             ImGui.SameLine();
             if (ImGuiComponentsLocal.CtrlIconButtonWithText(FontAwesomeIcon.Trash, _L("Remove my saved copy"),
-                    _L("Hold CTRL to delete your saved file. Questionable's own path is used again."), QstTheme.Danger))
+                    _L("Hold CTRL to delete your saved file. Questionable's own path is used again."), QstTheme.DangerButton))
                 RemoveSavedCopy(savedId);
         }
 
@@ -265,7 +265,7 @@ internal sealed class PathEditorWindow : LWindow
             if (sequence.Steps.Count == 0)
             {
                 ImGui.SameLine();
-                if (ImGuiComponentsLocal.IconButton(FontAwesomeIcon.Trash, QstTheme.Danger))
+                if (ImGuiComponentsLocal.IconButton(FontAwesomeIcon.Trash, QstTheme.DangerButton))
                 {
                     root.QuestSequence.RemoveAt(sequenceIndex);
                     _session.SelectedSequenceIndex = 0;

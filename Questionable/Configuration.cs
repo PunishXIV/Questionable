@@ -320,6 +320,7 @@ internal sealed class Configuration : IPluginConfiguration
     internal sealed class GeneralConfiguration
     {
         public string Language { get; set; } = "en";
+        public Genesis.ThemeChoice? SelectedTheme { get; set; }
         public bool UseDalamudTheme { get; set; }
         // Stays above CombatModule: loading a removed plugin below turns it on.
         public bool CombatPluginRemoved { get; set; }

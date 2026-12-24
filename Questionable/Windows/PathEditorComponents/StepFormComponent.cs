@@ -499,7 +499,7 @@ internal sealed class StepFormComponent(
             }
 
             ImGui.SameLine();
-            if (ImGuiComponentsLocal.IconButton(FontAwesomeIcon.Trash, QstTheme.Danger))
+            if (ImGuiComponentsLocal.IconButton(FontAwesomeIcon.Trash, QstTheme.DangerButton))
             {
                 step.DialogueChoices.RemoveAt(i);
                 session.Dirty = true;
@@ -668,7 +668,7 @@ internal sealed class StepFormComponent(
 
         ImGui.SameLine();
         if (ImGuiComponentsLocal.CtrlIconButtonWithText(FontAwesomeIcon.Trash, _L("Delete Step"), _L("Hold CTRL to delete this step."),
-                QstTheme.Danger))
+                QstTheme.DangerButton))
         {
             sequence.Steps.RemoveAt(session.SelectedStepIndex);
             session.SelectedStepIndex = Math.Max(0, session.SelectedStepIndex - 1);

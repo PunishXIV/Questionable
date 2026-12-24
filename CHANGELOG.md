@@ -14,7 +14,7 @@
 - Feature: Repeatable quests, such as relic weapon upgrades, can be done again from Priority Quests, as often as you set. -Kage
 - Feature: Pick your travel mount, keep your chocobo out, and choose Summoner or Scholar for Arcanist. -Kage
 - Feature: Japanese and Chinese translations are complete. -Kage
-- Change: All movement now goes through MappingTheRealm (1.2.3.4 or newer). You no longer need vnavmesh. -Kage
+- Change: All movement now goes through MappingTheRealm (2.0 or newer). Keep its "Jumps and drops" setting on; Questionable tells you when it is off. You no longer need vnavmesh. -Kage
 - Change: Gathering now uses Gather & Chill, fishing uses Feesh (WahTools) instead of AutoHook, and shopping uses Knightshopper. The Plugins page has install buttons. -Kage
 - Change: Aetherytes, aethernet shards, chocobo porters and aether currents you're missing are picked up along the way. -Kage
 - Change: When a quest asks something Questionable has no set answer for, it picks the first answer or Yes instead of waiting. -Kage

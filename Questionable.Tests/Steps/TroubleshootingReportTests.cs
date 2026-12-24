@@ -287,16 +287,32 @@ public sealed class TroubleshootingReportTests
     {
         const string json = """
             {"$type": "X", "Version": 1, "UseMount": true, "MountId": 1, "MinRunDistance": 30,
-             "CharacterSettings": {"$type": "Y", "111": {"UseMount": false, "MaxWalkDistance": 9999}, "222": {"UseMount": true}}}
+             "CharacterSettings": {"$type": "Y", "222": {"UseMount": true}}}
             """;
 
-        string text = TroubleshootingReport.TravelSettings(json, "111");
+        string text = TroubleshootingReport.TravelSettings(json, """{"UseMount": false, "MaxWalkDistance": 9999, "Other": 111}""");
 
         Assert.Contains("General:\n  UseMount: true\n  MountId: 1\n  MinRunDistance: 30\n", text, StringComparison.Ordinal);
         Assert.Contains("This character:\n  UseMount: false\n  MaxWalkDistance: 9999\n", text, StringComparison.Ordinal);
         Assert.DoesNotContain("222", text, StringComparison.Ordinal);
         Assert.DoesNotContain("111", text, StringComparison.Ordinal);
         Assert.DoesNotContain("Version", text, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void FailedRoutes_NewestOwnTen()
+    {
+        IEnumerable<string> reports = Enumerable.Range(1, 12)
+            .Select(x => $"route report\nCaller: Questionable\nFrom: Alt Name {x};")
+            .Prepend("route report\nCaller: AutoDuty\n");
+
+        string text = TroubleshootingReport.FailedRoutes(reports, ["Alt Name"])!;
+
+        Assert.DoesNotContain("AutoDuty", text, StringComparison.Ordinal);
+        Assert.DoesNotContain("Alt Name", text, StringComparison.Ordinal);
+        Assert.Contains("(hidden) 10;", text, StringComparison.Ordinal);
+        Assert.DoesNotContain("(hidden) 11;", text, StringComparison.Ordinal);
+        Assert.Null(TroubleshootingReport.FailedRoutes([], []));
     }
 
     [Fact]

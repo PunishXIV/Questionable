@@ -67,7 +67,7 @@ internal sealed class PluginConfigComponent
         new("MappingTheRealm",
             "MappingTheRealm",
             _L("Moving to quest objectives, in any zone"),
-            new("https://github.com/Knightmore/MappingTheRealm"),
+            new("https://github.com/PunishXIV/MappingTheRealm"),
             new(PunishRepositoryUrl),
             MirrorUrls: PunishMirrors),
         new("TextAdvance",

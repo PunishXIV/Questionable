@@ -149,7 +149,6 @@ internal sealed class QuickAccessComponent
         bool leftClicked = QstWidgets.RailButton(FontAwesomeIcon.LifeRing,
             _L("Stuck?"),
             _L("Saves a zip with troubleshooting information and the recent log, to attach to a report in #questionable-issues"),
-            tint: QstTheme.SpecialButton,
             enabled: objectTable[0] != null,
             showLabel: showLabel);
         if (leftClicked)
@@ -261,6 +260,8 @@ internal sealed class QuickAccessComponent
             AddText(zip, "questionable-recent.log", TroubleshootingReport.LogText(recentLog.GetLines(), privateTexts));
             if (TravelSettings(contentId) is { } travel)
                 AddText(zip, "mappingtherealm-settings.txt", travel);
+            if (FailedRoutes(privateTexts) is { } routes)
+                AddText(zip, "mappingtherealm-failed-routes.txt", routes);
         }
 
         return (folder, file);
@@ -275,15 +276,39 @@ internal sealed class QuickAccessComponent
             if (folder == null || !File.Exists(path))
                 return null;
 
-            using FileStream stream = new(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
-            using StreamReader reader = new(stream);
-            return TroubleshootingReport.TravelSettings(reader.ReadToEnd(), contentId);
+            string character = Path.Combine(folder, "MappingTheRealm", "Navigation",
+                string.Create(CultureInfo.InvariantCulture, $"world-travel-{(ulong.TryParse(contentId, CultureInfo.InvariantCulture, out ulong id) ? id : 0):X16}.json"));
+            return TroubleshootingReport.TravelSettings(ReadShared(path), File.Exists(character) ? ReadShared(character) : null);
         }
         catch (Exception e)
         {
             Svc.Log.Warning(e, "Couldn't read MappingTheRealm's settings for the troubleshooting zip");
             return null;
         }
+    }
+
+    private string? FailedRoutes(IReadOnlyList<string> privateTexts)
+    {
+        try
+        {
+            DirectoryInfo folder = new(Path.Combine(pluginInterface.ConfigDirectory.Parent?.FullName ?? "", "MappingTheRealm", "failures"));
+            return folder.Exists
+                ? TroubleshootingReport.FailedRoutes(folder.GetFiles("route-*.txt").OrderByDescending(x => x.Name, StringComparer.Ordinal)
+                    .Select(x => ReadShared(x.FullName)), privateTexts)
+                : null;
+        }
+        catch (Exception e)
+        {
+            Svc.Log.Warning(e, "Couldn't read MappingTheRealm's failed routes for the troubleshooting zip");
+            return null;
+        }
+    }
+
+    private static string ReadShared(string path)
+    {
+        using FileStream stream = new(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+        using StreamReader reader = new(stream);
+        return reader.ReadToEnd();
     }
 
     private static void AddText(ZipArchive zip, string name, string text)
@@ -409,7 +434,7 @@ internal sealed class QuickAccessComponent
         if (QstWidgets.RailButton(hasErrors ? FontAwesomeIcon.ExclamationTriangle : FontAwesomeIcon.InfoCircle,
                 _L("Quest Validation"),
                 (running ? "(!) " : "") + _LF("Quest validation: {0} errors, {1} notes", errorCount, infoCount),
-                tint: hasErrors ? QstTheme.Danger : (running || infoCount > 0 ? QstTheme.Info : null),
+                tint: hasErrors ? QstTheme.DangerButton : (running || infoCount > 0 ? QstTheme.Info : null),
                 showLabel: showLabel))
             questValidationWindow.ToggleOrUncollapse();
     }
