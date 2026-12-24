@@ -82,7 +82,7 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
 
         _minimizeButton = new()
         {
-            Icon = FontAwesomeIcon.Minus,
+            Icon = FontAwesomeIcon.CompressAlt,
             Priority = TitleBarButtonPriority,
             IconOffset = TitleBarIconOffset,
             Click = _ =>
@@ -116,7 +116,7 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
         set
         {
             _isMinimized = value;
-            _minimizeButton.Icon = value ? FontAwesomeIcon.WindowMaximize : FontAwesomeIcon.Minus;
+            _minimizeButton.Icon = value ? FontAwesomeIcon.ExpandAlt : FontAwesomeIcon.CompressAlt;
         }
     }
 
