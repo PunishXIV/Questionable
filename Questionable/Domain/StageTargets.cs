@@ -15,6 +15,9 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
     private const uint FirstLevel = 3_000_000;
     private const byte Bystander = 255;
     private const byte EnterArea = 10;
+    private const byte Kill = 5;
+    private const byte KillAny = 9;
+    private const float AmbushSize = 15;
     private const uint DutyCleared = 5_010_000;
     private const uint ZoneEntered = 5_020_000;
     private const uint JobItem = 100;
@@ -95,6 +98,10 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
             return [];
 
         IReadOnlyList<StageItem> items = ToGet(stage, HandInsOf(questId, quest), x => SourceOf(x) != null);
+        if (stage is not (0 or 255) && items.Count == 0 && RandomOf(questId, quest)?.Covers(stage) != true &&
+            Ambushes(stage, ListenersOf(quest), SpawnsOf(quest)) is [var first, ..] ambushes)
+            return [.. Setup(quest, stage, first.TerritoryId), .. ambushes];
+
         IReadOnlyList<StageTarget> found = Targets(questId, quest, stage, items);
         if (found.Count == 0)
             return found;
@@ -144,8 +151,7 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         if (quest.QuestListenerParams.Any(x => x.ActorSpawnSeq == stage && x.ActorDespawnSeq != Bystander && x.Listener == DutyCleared))
             return DutyOf(quest, markers) is { } duty ? [new(EInteractionType.Duty, 0, 0, default) { Duty = duty, Manual = !Automatic(duty) }] : [];
 
-        IReadOnlyList<Listener> listeners = Takers(stage, items,
-            [.. quest.QuestListenerParams.Select(x => new Listener(x.ActorSpawnSeq, x.ActorDespawnSeq, x.Listener, x.QuestUInt8A))]);
+        IReadOnlyList<Listener> listeners = Takers(stage, items, ListenersOf(quest));
         uint[] zones = [.. markers.Select(x => x.TerritoryId).Distinct()];
         Func<uint, IReadOnlyList<Marker>> placements = id =>
         {
@@ -167,6 +173,16 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
             ? Read(stage, quest.TargetEnd.RowId, ScriptListeners(stage, target, listeners, useOf(target)), markers, placements, useOf, _ => [])
             : found;
     }
+
+    private static Listener[] ListenersOf(ExcelQuest quest) =>
+        [.. quest.QuestListenerParams.Select(x => new Listener(x.ActorSpawnSeq, x.ActorDespawnSeq, x.Listener, x.QuestUInt8A))];
+
+    private Marker[] SpawnsOf(ExcelQuest quest) =>
+    [
+        .. QuestSymbols.From(quest).All.Where(x => QuestSymbols.IsEnemySymbol(x.Key))
+            .OrderBy(x => x.Key.Length).ThenBy(x => x.Key, StringComparer.Ordinal)
+            .Select(x => gameData.FindLevel(x.Value)).Where(x => x is { Type: 9 }).Select(x => ToMarker(0, x!.Value)),
+    ];
 
     private EInteractionType? SourceOf(StageItem item)
     {
@@ -495,6 +511,54 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         if (targets.Count > MaxFlags || (stage == 255 && targets.TrueForAll(x => x.Type != EInteractionType.CompleteQuest)))
             return [];
         return targets;
+    }
+
+    // Every trigger is followed by its own enemies, in the order of the quest's enemy symbols (1866).
+    internal static IReadOnlyList<StageTarget> Ambushes(byte stage, IReadOnlyList<Listener> listeners, IReadOnlyList<Marker> spawns)
+    {
+        List<(byte Todo, List<uint> Enemies)> groups = [];
+        bool open = false;
+        foreach (Listener listener in listeners.Where(x => x.Stage == stage && x.Id != 0))
+        {
+            bool enemy = IsEnemy(listener.Id);
+            if ((listener.Todo != Bystander && listener is not { Id: FirstTrigger, Use: EnterArea }) || (enemy && listener.Use is not (Kill or KillAny)))
+                return [];
+
+            if (listener.Todo != Bystander)
+                groups.Add((listener.Todo, []));
+            else if (enemy && open)
+                groups[^1].Enemies.Add(listener.Id);
+            open = listener.Todo != Bystander || (enemy && open);
+        }
+
+        // With spawns for another stage in between, it isn't clear which ones belong here.
+        if (groups.Count is < 2 or > MaxFlags || groups.Exists(x => x.Enemies.Count == 0) ||
+            groups.SelectMany(x => x.Enemies).GroupBy(x => x).Any(x => spawns.Count(y => y.Id == x.Key) != x.Count()))
+            return [];
+
+        List<Marker> left = [.. spawns];
+        List<StageTarget> found = [];
+        foreach ((byte todo, List<uint> enemies) in groups)
+        {
+            List<Marker> own = [];
+            foreach (uint enemy in enemies)
+            {
+                own.Add(left.Find(x => x.Id == enemy));
+                left.Remove(own[^1]);
+            }
+
+            if (own.Exists(x => x.TerritoryId != own[0].TerritoryId || Vector3.Distance(x.Position, own[0].Position) > AmbushSize))
+                return [];
+            found.Add(new(EInteractionType.Combat, 0, own[0].TerritoryId, own[0].Position)
+            {
+                Todo = todo,
+                Spawn = EEnemySpawnType.AutoOnEnterArea,
+                Enemies = [.. enemies.Distinct()],
+                Progress = new(5, (byte)(128 >> found.Count)),
+            });
+        }
+
+        return found;
     }
 
     // Enemies that jump out on the way to the stage's target aren't part of it; the interaction fights them off (939).

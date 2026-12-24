@@ -10,27 +10,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "DataId": 2009104,
-          "InteractionType": "UseItem",
-          "RequiredQuestVariables": [null, null, [16], null, null, null],
-          "ItemId": 2002405
-        },
-        {
-          "DataId": 2009103,
-          "InteractionType": "UseItem",
-          "RequiredQuestVariables": [null, null, [32], null, null, null],
-          "ItemId": 2002405
-        },
-        {
-          "DataId": 2009102,
-          "InteractionType": "UseItem",
-          "RequiredQuestVariables": [null, null, [48], null, null, null],
-          "ItemId": 2002405
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

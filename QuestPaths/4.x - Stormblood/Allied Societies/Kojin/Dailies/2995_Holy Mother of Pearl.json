@@ -14,39 +14,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "DataId": 2009124,
-          "InteractionType": "UseItem",
-          "ItemId": 2002414,
-          "RequiredQuestVariables": [null, null, null, [{"Low": 1}, {"Low": 2}, {"Low": 3}, {"Low": 4}], null, null]
-        },
-        {
-          "DataId": 2009126,
-          "InteractionType": "UseItem",
-          "ItemId": 2002414,
-          "RequiredQuestVariables": [null, null, null, [{"Low": 2}, {"Low": 3}], null, null]
-        },
-        {
-          "DataId": 2009127,
-          "InteractionType": "UseItem",
-          "ItemId": 2002414,
-          "RequiredQuestVariables": [null, null, null, [{"Low": 1}, {"Low": 4}], null, null]
-        },
-        {
-          "DataId": 2009128,
-          "InteractionType": "UseItem",
-          "ItemId": 2002414,
-          "RequiredQuestVariables": [null, null, null, [{"Low": 1}, {"Low": 3}], null, null]
-        },
-        {
-          "DataId": 2009227,
-          "InteractionType": "UseItem",
-          "ItemId": 2002414,
-          "RequiredQuestVariables": [null, null, null, [{"Low": 2}, {"Low": 4}], null, null]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,

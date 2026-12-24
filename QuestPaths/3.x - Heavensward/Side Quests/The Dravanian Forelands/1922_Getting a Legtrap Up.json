@@ -10,39 +10,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "$": "Southwest",
-          "Position": [847.1502, -4.925739, 275.1737],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            22
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        },
-        {
-          "$": "Northeast",
-          "Position": [868.00336, -3.5871706, 243.56834],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            22
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "$": "Northwest",
-          "Position": [838.4255, -6.478032, 237.16998],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            22
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

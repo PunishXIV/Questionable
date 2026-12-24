@@ -45,6 +45,8 @@ internal sealed partial class RandomTargets
         }
     }
 
+    internal bool Covers(byte stage) => _stages.ContainsKey(stage);
+
     // Empty for a target that always counts.
     internal IList<IList<QuestWorkValue>?> Of(byte stage, uint target)
     {

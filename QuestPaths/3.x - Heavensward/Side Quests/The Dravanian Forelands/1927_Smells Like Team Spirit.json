@@ -31,24 +31,7 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "$": "Sequence immediately starts with combat; resolve",
-          "Position": [496.42163, -48.96616, -56.595703],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "FinishCombatIfAny",
-          "KillEnemyDataIds": [
-            5051
-          ]
-        },
-        {
-          "$": "Interact (O'bhen)",
-          "DataId": 1014521,
-          "Position": [496.42163, -48.96616, -56.595703],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,

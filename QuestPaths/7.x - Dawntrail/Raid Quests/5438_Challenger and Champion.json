@@ -16,23 +16,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "DataId": 1056310,
-          "InteractionType": "Interact"
-        },
-        {
-          "DataId": 1056311,
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [ null, null, null, null, null, 64 ]
-        },
-        {
-          "DataId": 1056312,
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [ null, null, null, null, null, 16 ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

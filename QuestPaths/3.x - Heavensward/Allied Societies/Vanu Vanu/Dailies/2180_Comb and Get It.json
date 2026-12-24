@@ -9,23 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 401,
-      "Steps": [
-        {
-          "DataId": 2006667,
-          "InteractionType": "Interact",
-          "RequiredQuestVariables": [null,null,[
-              16
-            ],null,null,null]
-        },
-        {
-          "DataId": 2006761,
-          "InteractionType": "Interact",
-          "RequiredQuestVariables": [null,null,[
-              32
-            ],null,null,null]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

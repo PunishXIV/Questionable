@@ -10,65 +10,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "DataId": 2009094,
-          "InteractionType": "Interact",
-          "RequiredQuestVariables": [null,[
-            {"Low": 1}, {"Low": 3}, {"Low": 5}, {"Low": 6}, {"Low": 7}, {"Low": 8}, {"Low": 10}
-          ],null,null,null,null]
-        },
-        {
-          "DataId": 2009095,
-          "InteractionType": "Interact",
-          "RequiredQuestVariables": [null, [
-            {"Low": 2}, {"Low": 9}, {"Low": 5}
-          ], null, null, null, null]
-        },
-        {
-          "DataId": 2009096,
-          "InteractionType": "Interact",
-          "RequiredQuestVariables": [null, [
-            {"Low": 8}, {"Low": 5}
-          ], null, null, null, null]
-        },
-        {
-          "DataId": 2009080,
-          "InteractionType": "Interact",
-          "RequiredQuestVariables": [null, [
-            {"Low": 3}, {"Low": 4}, {"Low": 10}
-          ], null, null, null, null]
-        },
-        {
-          "DataId": 2009081,
-          "InteractionType": "Interact",
-          "RequiredQuestVariables": [null, [
-            {"Low": 6}, {"Low": 7}, {"Low": 8}, {"Low": 10}
-          ], null, null, null, null]
-        },
-        {
-          "DataId": 2009082,
-          "InteractionType": "Interact",
-          "RequiredQuestVariables": [null,[
-            {"Low": 2}, {"Low": 1}, {"Low": 4}, {"Low": 3}, {"Low": 6}
-          ],null,null,null,null]
-        },
-        {
-          "DataId": 2009083,
-          "InteractionType": "Interact",
-          "RequiredQuestVariables": [null,[
-            {"Low": 9}, {"Low": 1}, {"Low": 4}, {"Low": 7}
-          ],null,null,null,null]
-        },
-        {
-          "DataId": 2009084,
-          "InteractionType": "Interact",
-          "RequiredQuestVariables": [null, [
-            {"Low": 2}, {"Low": 9}
-          ], null, null, null, null]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

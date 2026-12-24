@@ -249,4 +249,32 @@ public sealed class StageTargetsTests
         Assert.Equal(all, StageTargets.Takers(1, [], all));
         Assert.Equal(all, StageTargets.Takers(1, [new(1, 999, 10, 1, false)], all));
     }
+
+    private static readonly Listener[] Spots =
+        [new(1, 0, FirstTrigger, 10), new(1, 255, 300, 5), new(1, 1, FirstTrigger, 10), new(1, 255, 301, 9), new(1, 255, 300, 5), new(1, 255, Npc, 1)];
+
+    private static readonly Marker[] Spawns = [new(0, 300, 132, Here), new(0, 301, 132, There), new(0, 300, 132, There + Vector3.One)];
+
+    [Fact]
+    public void Ambushes_FoughtAtTheirSpawns()
+    {
+        IReadOnlyList<StageTarget> found = Ambushes(1, Spots, Spawns);
+
+        Assert.Equal([(0, Here, 128), (1, There, 64)], found.Select(x => ((int)x.Todo, x.Position, (int)x.Progress!.Value.Mask)));
+        Assert.Equal([[300u], [301u, 300u]], found.Select(x => x.Enemies!));
+        Assert.All(found, x => Assert.Equal((EInteractionType.Combat, EEnemySpawnType.AutoOnEnterArea), (x.Type, x.Spawn!.Value)));
+    }
+
+    [Fact]
+    public void UnclearAmbushes_LeftOut()
+    {
+        Assert.Empty(Ambushes(1, Spots[..2], Spawns));
+        Assert.Empty(Ambushes(2, Spots, Spawns));
+        Assert.Empty(Ambushes(1, [.. Spots, new(1, 2, Npc, 1)], Spawns));
+        Assert.Empty(Ambushes(1, [.. Spots, new(1, 2, FirstTrigger, 10)], Spawns));
+        Assert.Empty(Ambushes(1, [.. Spots, new(1, 255, 302, 8)], Spawns));
+        Assert.Empty(Ambushes(1, Spots, Spawns[..2]));
+        Assert.Empty(Ambushes(1, Spots, [.. Spawns, new(0, 300, 132, Here)]));
+        Assert.Empty(Ambushes(1, Spots, [Spawns[0], Spawns[1] with { Position = Here }, Spawns[2]]));
+    }
 }

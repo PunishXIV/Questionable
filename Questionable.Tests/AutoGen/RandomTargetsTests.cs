@@ -16,6 +16,8 @@ public sealed class RandomTargetsTests
         Assert.Equal([(1, null, (byte?)2)], Values(random.Of(1, 1001)));
         Assert.Equal([(2, (byte?)2, null)], Values(random.Of(255, 1001)));
         Assert.Equal(6, random.Of(1, 1000).Count);
+        Assert.True(random.Covers(1));
+        Assert.False(random.Covers(2));
     }
 
     [Fact]

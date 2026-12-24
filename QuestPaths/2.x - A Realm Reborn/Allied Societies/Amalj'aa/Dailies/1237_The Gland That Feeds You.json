@@ -9,49 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 146,
-      "Steps": [
-        {
-          "DataId": 2003176,
-          "InteractionType": "Interact",
-          "RequiredQuestVariables": [null,[
-              {"Low": 1}
-            ],null,null,null,null
-          ]
-        },
-        {
-          "DataId": 2003174,
-          "InteractionType": "Interact",
-          "RequiredQuestVariables": [null,[
-              {"Low": 2}
-            ],null,null,null,null
-          ]
-        },
-        {
-          "DataId": 2003175,
-          "InteractionType": "Interact",
-          "RequiredQuestVariables": [null,[
-              {"Low": 3}
-            ],null,null,null,null
-          ]
-        },
-        {
-          "DataId": 2003177,
-          "InteractionType": "Interact",
-          "RequiredQuestVariables": [null,[
-              {"Low": 4}
-            ],null,null,null,null
-          ]
-        },
-        {
-          "DataId": 2003173,
-          "InteractionType": "Interact",
-          "RequiredQuestVariables": [null,[
-              {"Low": 5}
-            ],null,null,null,null
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

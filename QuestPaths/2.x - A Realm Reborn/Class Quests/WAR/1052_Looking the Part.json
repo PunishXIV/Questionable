@@ -102,26 +102,7 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 2002311,
-          "Position": [-282.7345, 33.798706, 300.98413],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "ComplexCombatData": [
-            {
-              "DataId": 1921,
-              "CompletionQuestVariablesFlags": [1,null,null,null,null,null]
-            }
-          ]
-        },
-        {
-          "DataId": 2002311,
-          "Position": [-282.7345, 33.798706, 300.98413],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
