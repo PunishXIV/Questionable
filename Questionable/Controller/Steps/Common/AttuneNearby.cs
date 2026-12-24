@@ -49,11 +49,13 @@ internal static class AttuneNearby
             .DistinctBy(x => x.DataId),
     ];
 
-    // On arrival in a zone the paths attuned the aetheryte and porter the quest needs next, however far.
     internal static IEnumerable<Spot> OnArrival(IEnumerable<Spot> missing, Vector3 target) =>
         missing.Where(x => x.Kind is EKind.Aetheryte or EKind.Porter)
             .OrderBy(x => Vector3.Distance(x.Position, target))
             .DistinctBy(x => x.Kind);
+
+    internal static bool LeadsToTarget(Spot spot, Vector3 player, Vector3 target) =>
+        Vector3.Distance(spot.Position, target) < Vector3.Distance(player, target);
 
     // MappingTheRealm can find no way off a landing and teleport out of the zone instead (528).
     internal static bool ComesFirst(Spot spot, Vector3 player, QuestStep step, uint zone, bool firstStepHere) =>
@@ -106,8 +108,9 @@ internal static class AttuneNearby
             List<Spot> spots = Pick(missing, player.Position);
             if (_arrived && step.TerritoryId == zone && step.Position is { } target)
             {
-                spots.AddRange(OnArrival(missing, target).Where(x => spots.TrueForAll(y => y.DataId != x.DataId)));
-                _arrived = first;
+                List<Spot> arrival = [.. OnArrival(missing, target)];
+                spots.AddRange(arrival.Where(x => LeadsToTarget(x, player.Position, target) && spots.TrueForAll(y => y.DataId != x.DataId)));
+                _arrived = first || arrival.Exists(x => !LeadsToTarget(x, player.Position, target));
             }
 
             spots.RemoveAll(x => !ComesFirst(x, player.Position, step, zone, first));

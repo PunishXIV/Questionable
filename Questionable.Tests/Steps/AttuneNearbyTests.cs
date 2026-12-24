@@ -87,6 +87,13 @@ public sealed class AttuneNearbyTests
             Unlock(EKind.Porter, 6, 300),
         ]), Vector3.Zero).Select(x => (x.Kind, x.DataId)));
 
+    [Theory]
+    [InlineData(-230, 355, -170, -76, -143, -130, false)] // 738
+    [InlineData(437, 95, -336, 149, -585, -2, false)] // 3861
+    [InlineData(437, 95, -336, 149, 411, 88, true)]
+    public void ArrivalSpot_OnlyTowardsTarget(float x, float z, float playerX, float playerZ, float targetX, float targetZ, bool expected) =>
+        Assert.Equal(expected, LeadsToTarget(new(EKind.Aetheryte, 6, 1, new(x, 0, z)), new(playerX, 0, playerZ), new(targetX, 0, targetZ)));
+
     [Fact]
     public void UnknownAetheryte_Ignored() =>
         Assert.Empty(Missing(unlocks: Unlock(EKind.Aetheryte, 99999, 5)));

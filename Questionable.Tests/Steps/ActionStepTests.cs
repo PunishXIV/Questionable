@@ -117,6 +117,13 @@ public sealed class ActionStepTests
     public void ItemUse_WaitsForItsCast(int castSeconds, int expected) =>
         Assert.Equal(TimeSpan.FromSeconds(expected), UseItem.UseTime(castSeconds));
 
+    [Theory]
+    [InlineData(true, 1, 0, true)]
+    [InlineData(true, 1, 1, false)]
+    [InlineData(false, 1, 0, false)]
+    public void InterruptedItem_UsedUpOnlyWhenGone(bool sameTask, int before, int now, bool expected) =>
+        Assert.Equal(expected, UseItem.IsUsedUp(sameTask, before, now));
+
     [Fact]
     public void QueuedAction_IsNotStarted()
     {

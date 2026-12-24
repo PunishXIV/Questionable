@@ -58,6 +58,8 @@ internal static class UseItem
     // The game can still refuse an item up to 2 s after its use.
     internal static TimeSpan UseTime(int castSeconds) => TimeSpan.FromSeconds(Math.Max(castSeconds, 2) + 1);
 
+    internal static bool IsUsedUp(bool sameTask, int countBefore, int count) => sameTask && count < countBefore;
+
     internal interface IUseTask : ITask
     {
         ElementId? QuestId { get; }
@@ -77,6 +79,9 @@ internal static class UseItem
     {
         private const int MaxRefusals = 3;
         private static readonly TimeSpan RefusalWindow = TimeSpan.FromSeconds(2);
+
+        private static T? _lastTask;
+        private static int _lastCount;
 
         private DateTime _continueAt;
         private bool _usedItem;
@@ -103,9 +108,18 @@ internal static class UseItem
             if (inventoryManager == null)
                 throw new TaskException(_LE("No InventoryManager"));
 
-            if (inventoryManager->GetInventoryItemCount(ItemId) == 0)
+            int count = inventoryManager->GetInventoryItemCount(ItemId);
+            // A fight can interrupt the use before the game takes the item (1162).
+            if (IsUsedUp(ReferenceEquals(Task, _lastTask), _lastCount, count))
+            {
+                logger.LogInformation("Item {ItemId} was already used before the interruption", ItemId);
+                return false;
+            }
+
+            if (count == 0)
                 throw new NeedsPlayerException(_LE("You don't have any {0} (normal quality) in your inventory.", dataManager.ItemName(ItemId)));
 
+            (_lastTask, _lastCount) = (Task, count);
             UseNow();
             return true;
         }
