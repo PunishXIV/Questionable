@@ -125,7 +125,7 @@ internal sealed class MovementController
     private void TryStartRoute()
     {
         if (_waitingRoute == null ||
-            Travel.Executor.WaitsForOldRoute(mappingTheRealm.GetPathing() == true, DateTime.Now - StartedAt))
+            Travel.Executor.WaitsForOldRoute(mappingTheRealm.IsBusy(), DateTime.Now - StartedAt))
             return;
 
         _route = _waitingRoute();

@@ -50,6 +50,7 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
 
     public bool? GetPathing() => IpcInvoke.SafeFunc<bool?>(() => _isPathing(), null);
     public bool? GetMoving() => IpcInvoke.SafeFunc<bool?>(() => _isMoving(), null);
+    public bool IsBusy() => GetPathing() == true || GetMoving() == true;
     public bool? GetPathfinding() => IpcInvoke.SafeFunc<bool?>(() => _isPathfinding(), null);
 
     public bool IsMeshBuilding() => IpcInvoke.SafeFunc(() => _getMeshStatus() is { IsBuilding: true, GroundReady: false }, false);

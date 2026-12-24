@@ -158,7 +158,7 @@ internal static class Purchase
             long now = TimeProvider.System.GetTimestamp();
             // MappingTheRealm refuses Knightshopper's route until the stopped one ends (1509).
             _routeSeen ??= now;
-            if (Travel.Executor.WaitsForOldRoute(_mappingTheRealm?.GetPathing() == true, TimeProvider.System.GetElapsedTime(_routeSeen.Value)))
+            if (Travel.Executor.WaitsForOldRoute(_mappingTheRealm?.IsBusy() == true, TimeProvider.System.GetElapsedTime(_routeSeen.Value)))
                 return true;
 
             // Knightshopper's own pick teleported a new Limsa character away from Summerford's vendor (463).

@@ -198,7 +198,7 @@ internal static class Travel
         private void TryGo()
         {
             if (DateTime.Now < _readyAfter || mappingTheRealm.IsMeshBuilding() ||
-                WaitsForOldRoute(mappingTheRealm.GetPathing() == true, DateTime.Now - _readyAfter))
+                WaitsForOldRoute(mappingTheRealm.IsBusy(), DateTime.Now - _readyAfter))
                 return;
             // There is no route out of a duty (261, 1640).
             if (WaitsInDuty(condition[ConditionFlag.BoundByDuty], clientState.TerritoryType == Task.TerritoryId))
@@ -364,8 +364,8 @@ internal static class Travel
         internal static Vector3? GoalOf(bool escort, Vector3? target, Vector3? spot) =>
             escort ? spot ?? target : target ?? spot;
 
-        // MappingTheRealm refuses a new route until the stopped one's teleport ends.
-        internal static bool WaitsForOldRoute(bool pathing, TimeSpan waited) => pathing && waited < BusyWait;
+        // MappingTheRealm refuses a new route until the stopped one's teleport or another plugin's walk ends.
+        internal static bool WaitsForOldRoute(bool busy, TimeSpan waited) => busy && waited < BusyWait;
 
         public override ETaskResult Update()
         {
