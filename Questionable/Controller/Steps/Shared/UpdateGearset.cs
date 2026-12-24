@@ -55,15 +55,7 @@ internal static class UpdateGearset
             byte job = Task.TargetClass is { } target
                 ? (byte)target
                 : FFXIVClientStructs.FFXIV.Client.Game.UI.PlayerState.Instance()->CurrentClassJobId;
-            byte?[] jobsBySlot = new byte?[100];
-            for (int i = 0; i < jobsBySlot.Length; ++i)
-            {
-                RaptureGearsetModule.GearsetEntry* gearset = gearsetModule->GetGearset(i);
-                if (gearset != null && gearset->Flags.HasFlag(RaptureGearsetModule.GearsetFlag.Exists))
-                    jobsBySlot[i] = gearset->ClassJob;
-            }
-
-            int gearsetId = PickGearset(jobsBySlot, job, gearsetModule->CurrentGearsetIndex);
+            int gearsetId = PickOrTakeOver(JobsBySlot(gearsetModule), job, gearsetModule->CurrentGearsetIndex);
             if (gearsetId < 0)
             {
                 logger.LogError("No gearset found for job {ClassJob}", job);
@@ -82,6 +74,25 @@ internal static class UpdateGearset
             logger.LogInformation("Successfully updated gearset {GearsetId}", gearsetId);
             return true;
         }
+
+        internal static unsafe byte?[] JobsBySlot(RaptureGearsetModule* gearsetModule)
+        {
+            byte?[] jobsBySlot = new byte?[100];
+            for (int i = 0; i < jobsBySlot.Length; ++i)
+            {
+                RaptureGearsetModule.GearsetEntry* gearset = gearsetModule->GetGearset(i);
+                if (gearset != null && gearset->Flags.HasFlag(RaptureGearsetModule.GearsetFlag.Exists))
+                    jobsBySlot[i] = gearset->ClassJob;
+            }
+
+            return jobsBySlot;
+        }
+
+        // A new job has no set of its own yet, so it takes over its class's set.
+        internal static int PickOrTakeOver(IReadOnlyList<byte?> jobsBySlot, byte job, int current) =>
+            PickGearset(jobsBySlot, job, current) is >= 0 and var own
+                ? own
+                : PickGearset(jobsBySlot, (byte)ClassJobUtils.ClassOf((Job)job), current);
 
         internal static int PickGearset(IReadOnlyList<byte?> jobsBySlot, byte job, int current)
         {

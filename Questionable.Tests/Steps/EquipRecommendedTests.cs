@@ -2,6 +2,7 @@ using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.UI.Misc;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Plugin.Services;
+using ECommons.ExcelServices;
 using Microsoft.Extensions.Logging.Abstractions;
 using NSubstitute;
 using Questionable.Controller.Steps;
@@ -90,6 +91,15 @@ public sealed class EquipRecommendedTests
         Assert.Equal([1874u, 2314u], EquipRecommended.QuestItems(quest));
     }
 
+    [Theory]
+    [InlineData(Job.PLD, EInteractionType.AcceptQuest, true)]
+    [InlineData(Job.WAR, EInteractionType.AcceptQuest, false)]
+    [InlineData(Job.PLD, EInteractionType.UnequipItem, false)]
+    [InlineData(Job.PLD, EInteractionType.SwitchClass, false)]
+    public void NewCrystal_WornUnlessTakenOff(Job job, EInteractionType type, bool expected) =>
+        Assert.Equal(expected, EquipRecommended.BeforeDutyOrInstance.CanWearCrystal([Job.GLA, Job.PLD], job,
+            new QuestSequence { Steps = [new QuestStep { InteractionType = type }] }));
+
     [Fact]
     public void QuestWeapon_StaysOnBeforeDuty()
     {
@@ -99,7 +109,7 @@ public sealed class EquipRecommendedTests
 
         (quest, sequence, step) = QuestTestData.FactoryContext(new QuestId(1127), 12, new QuestStep { InteractionType = EInteractionType.Duty });
         var beforeDuty = Assert.IsType<EquipRecommended.EquipTask>(
-            Assert.Single(new EquipRecommended.BeforeDutyOrInstance(Substitute.For<IObjectTable>(), Substitute.For<IDataManager>()).CreateAllTasks(quest, sequence, step)));
+            Assert.Single(new EquipRecommended.BeforeDutyOrInstance(Substitute.For<IObjectTable>(), Substitute.For<IDataManager>(), Substitute.For<ICondition>()).CreateAllTasks(quest, sequence, step)));
         Assert.False(beforeDuty.PutSetOn);
         Assert.Null(beforeDuty.TakeOff);
     }

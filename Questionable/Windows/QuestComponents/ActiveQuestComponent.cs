@@ -560,67 +560,61 @@ internal sealed partial class ActiveQuestComponent
         if (ImGui.IsItemHovered())
         {
             using ImRaii.TooltipDisposable tooltip = ImRaii.Tooltip();
-            ImGui.Text(_L("Stop conditions:"));
-            ImGui.Separator();
-
+            using var wrap = ImRaii.TextWrapPos(ImGui.GetFontSize() * 35);
+            List<string> stops = [], presets = [];
             if (hasLevelCondition)
             {
                 unsafe
                 {
                     int currentLevel = PlayerState.Instance()->CurrentLevel;
-                    ImGui.BulletText(_LF("Stop at level {0}", configuration.Stop.TargetLevel));
-                    if (currentLevel > 0)
-                    {
-                        ImGui.SameLine();
-                        if (currentLevel >= configuration.Stop.TargetLevel)
-                            ImGui.TextColored(QstTheme.Success, _LF("(Current: {0} - Reached!)", currentLevel));
-                        else
-                            ImGui.TextColored(QstTheme.Info, _LF("(Current: {0})", currentLevel));
-                    }
+                    stops.Add(currentLevel > 0
+                        ? _LF("You reach level {0} (now {1})", configuration.Stop.TargetLevel, currentLevel)
+                        : _LF("You reach level {0}", configuration.Stop.TargetLevel));
                 }
             }
 
             if (hasCompleteConditions)
             {
-                if (hasLevelCondition)
-                    ImGui.Spacing();
-
-                ImGui.BulletText(_L("Stop after completing any of these quests:"));
-                DrawStopQuests(configuration.Stop.QuestsToStopAfter);
+                foreach (ElementId questId in configuration.Stop.QuestsToStopAfter.Where(x => !questFunctions.IsQuestComplete(x) && !questFunctions.IsQuestUnobtainable(x)))
+                    (configuration.Stop.GetPreset(questId) == null ? stops : presets).Add(_LF("You finish '{0}'", QuestName(questId)));
             }
 
             if (hasAcceptConditions)
             {
-                if (hasLevelCondition || hasCompleteConditions)
-                    ImGui.Spacing();
-
-                ImGui.BulletText(_L("Stop after accepting any of these quests:"));
-                DrawStopQuests(configuration.Stop.QuestsToStopWhenAccepted);
+                stops.AddRange(configuration.Stop.QuestsToStopWhenAccepted
+                    .Where(x => !questFunctions.IsQuestAcceptedOrComplete(x) && !questFunctions.IsQuestUnobtainable(x))
+                    .Select(x => _LF("You accept '{0}'", QuestName(x))));
             }
 
             if (preventQuestCompletion)
-            {
-                if (hasLevelCondition || hasCompleteConditions || hasAcceptConditions)
-                    ImGui.Spacing();
+                stops.Add(_L("A quest is ready to hand in, so you can do that yourself"));
 
-                ImGui.BulletText(_L("Prevent quest completion"));
+            DrawBullets(_L("Questing stops when:"), stops);
+            DrawBullets(_L("Continues with a quest preset when:"), presets);
+
+            if (hasLevelCondition || hasCompleteConditions || hasAcceptConditions)
+            {
+                ImGui.Separator();
+                using ImRaii.ColorDisposable muted = ImRaii.PushColor(ImGuiCol.Text, QstTheme.TextMuted);
+                ImGui.TextUnformatted(_L("You can change this in Settings > Stopping."));
             }
         }
     }
 
-    private void DrawStopQuests(IEnumerable<ElementId> questIds)
-    {
-        ImGui.Indent();
-        foreach (ElementId questId in questIds)
-        {
-            if (questRegistry.TryGetQuest(questId, out Quest? quest))
-            {
-                (Vector4 color, FontAwesomeIcon icon, string _) = uiUtils.GetQuestStyle(questId);
-                uiUtils.ChecklistItem($"{quest.Info.Name} ({questId})", color, icon, iconOverride: quest.Info is QuestInfo stopInfo ? QuestJournalUtils.GetIconOverride(stopInfo, icon) : null);
-            }
-        }
+    private string QuestName(ElementId questId) =>
+        questRegistry.TryGetQuest(questId, out Quest? quest) ? quest.Info.Name : questId.ToString();
 
-        ImGui.Unindent();
+    private static void DrawBullets(string title, List<string> lines)
+    {
+        if (lines.Count == 0)
+            return;
+
+        ImGui.TextUnformatted(title);
+        foreach (string line in lines)
+        {
+            ImGui.Bullet();
+            ImGui.TextUnformatted(line);
+        }
     }
 
     private static void DrawPatchChip(QuestController.QuestProgress currentQuest)
@@ -1110,43 +1104,65 @@ internal sealed partial class ActiveQuestComponent
     {
         if (sameLine)
             ImGui.SameLine();
-        ImGui.TextColored(anyAvailable || anyUnavailable ? QstTheme.Amber : QstTheme.Text, SeIconChar.Hydaelyn.ToIconString());
+        List<ElementId> started = questFunctions.StartedPriorityQuests;
+        ImGui.TextColored(anyAvailable || anyUnavailable || started.Count > 0 ? QstTheme.Amber : QstTheme.Text, SeIconChar.Hydaelyn.ToIconString());
         if (ImGui.IsItemHovered())
         {
-            List<ElementId> availablePriorityQuests = PriorityQuests
-                .Where(x => x.IsAvailable)
-                .Select(x => x.QuestId)
-                .ToList();
-            List<PriorityQuestInfo> unavailablePriorityQuests = PriorityQuests
-                .Where(x => !x.IsAvailable)
-                .ToList();
+            List<PriorityQuestInfo> quests = [.. PriorityQuests.Where(x => !SetAsideQuests.Contains(x.QuestId, questFunctions.GetQuestSequence(x.QuestId)))];
+            List<ElementId> classQuests = questFunctions.GetPriorityQuests(onlyClassAndRoleQuests: true);
             using ImRaii.TooltipDisposable tooltip = ImRaii.Tooltip();
-            using (ImRaii.TextWrapPos(ImGui.GetFontSize() * 35))
-                ImGui.TextUnformatted(
-                    _L("Some quests (e.g. class quests) may be done first, usually when the story moves to another zone."));
+            using var wrap = ImRaii.TextWrapPos(ImGui.GetFontSize() * 35);
+            ImGui.TextUnformatted(_L("During the story, Questionable also does your class quests and other useful quests by itself. You don't have to do anything."));
             ImGui.Separator();
-            ImGui.Text(_L("Available Priority Quests:"));
-            if (availablePriorityQuests.Count > 0)
-            {
-                foreach (ElementId questId in availablePriorityQuests)
-                {
-                    if (questRegistry.TryGetQuest(questId, out Quest? quest))
-                        ImGui.BulletText($"{quest.Info.Name} ({questId})");
-                }
-            }
-            else
-                ImGui.BulletText(_L("(none)"));
+            if (quests.Count == 0 && started.Count == 0)
+                ImGui.TextUnformatted(_L("None are ready right now."));
 
-            if (unavailablePriorityQuests.Count > 0)
-            {
-                ImGui.Text(_L("Unavailable Priority Quests:"));
-                foreach ((ElementId questId, string? reason) in unavailablePriorityQuests)
-                {
-                    if (questRegistry.TryGetQuest(questId, out Quest? quest))
-                        ImGui.BulletText($"{quest.Info.Name} ({questId}) - {reason}");
-                }
-            }
+            DrawPriorityQuests(_L("Already started:"), started.Select(x => new PriorityQuestInfo(x)), x => StartedQuestTime(x.QuestId, classQuests.Contains(x.QuestId)), QstTheme.TextMuted);
+            DrawPriorityQuests(_L("Up next:"), quests.Where(x => x.IsAvailable), x => PriorityQuestTime(x.QuestId, classQuests.Contains(x.QuestId)), QstTheme.TextMuted);
+            DrawPriorityQuests(_L("Can't start yet:"), quests.Where(x => !x.IsAvailable), x => x.UnavailableReason, QstTheme.Amber);
+
+            ImGui.Separator();
+            using ImRaii.ColorDisposable muted = ImRaii.PushColor(ImGuiCol.Text, QstTheme.TextMuted);
+            ImGui.TextUnformatted(_L("You can change this in Settings > Questing."));
         }
-
     }
+
+    private void DrawPriorityQuests(string title, IEnumerable<PriorityQuestInfo> quests, Func<PriorityQuestInfo, string?> detail, Vector4 detailColor)
+    {
+        bool first = true;
+        foreach (PriorityQuestInfo info in quests)
+        {
+            if (!questRegistry.TryGetQuest(info.QuestId, out Quest? quest))
+                continue;
+            if (first)
+                ImGui.TextUnformatted(title);
+            first = false;
+
+            ImGui.Bullet();
+            ImGui.TextUnformatted($"{quest.Info.Name} {SeIconChar.LevelEn.ToIconString()}{quest.Info.Level}");
+            using (ImRaii.PushIndent())
+            using (ImRaii.PushColor(ImGuiCol.Text, detailColor))
+                ImGui.TextUnformatted(detail(info) ?? string.Empty);
+        }
+    }
+
+    private string StartedQuestTime(ElementId questId, bool classQuest)
+    {
+        if (IsCurrent(questId))
+            return _L("This is the current quest");
+        return classQuest && questFunctions.CanContinue(questId)
+            ? _L("Continues before the next story quest")
+            : _L("Continues when it's at the top of your duty list");
+    }
+
+    private string PriorityQuestTime(ElementId questId, bool classQuest)
+    {
+        if (IsCurrent(questId))
+            return _L("This is the current quest");
+        return classQuest
+            ? _L("The next time the story moves to another zone, or before the next story quest")
+            : _L("The next time the story moves to another zone");
+    }
+
+    private bool IsCurrent(ElementId questId) => (questController.StartedQuest ?? questController.CurrentQuest)?.Quest.Id == questId;
 }

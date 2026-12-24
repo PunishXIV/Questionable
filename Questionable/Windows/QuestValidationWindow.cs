@@ -40,32 +40,36 @@ internal sealed class QuestValidationWindow : LWindow
     {
         if (ImGuiComponentsLocal.IconButton("###QuestValidationCopy", FontAwesomeIcon.Copy))
             ImGui.SetClipboardText(JsonSerializer.Serialize(_questValidator.Issues, JsonOptions.Default));
+        if (ImGui.IsItemHovered())
+            QstWidgets.Tooltip(_L("Copy the list to the clipboard"));
 
         ImGui.SameLine();
 
-        _ = ImGui.InputTextWithHint("Filter###QuestValidationFilter", _L("Filter quest validation results"), ref _filter, maxLength: 20);
+        ImGui.SetNextItemWidth(-1);
+        _ = ImGui.InputTextWithHint("###QuestValidationFilter", _L("Filter quest validation results"), ref _filter, maxLength: 100);
 
-        using ImRaii.TableDisposable table = ImRaii.Table("QuestSelection", 5, ImGuiTableFlags.Borders | ImGuiTableFlags.ScrollY);
+        using ImRaii.TableDisposable table = ImRaii.Table("QuestSelection", 5, ImGuiTableFlags.Borders | ImGuiTableFlags.ScrollY | ImGuiTableFlags.SizingFixedFit);
         if (!table)
         {
             ImGui.Text(_L("Not table"));
             return;
         }
 
-        ImGui.TableSetupColumn("", ImGuiTableColumnFlags.WidthFixed, 90);
-        ImGui.TableSetupColumn(_L("Quest"), ImGuiTableColumnFlags.WidthFixed, 125);
-        ImGui.TableSetupColumn(_L("Seq"), ImGuiTableColumnFlags.WidthFixed, 5);
-        ImGui.TableSetupColumn(_L("Step"), ImGuiTableColumnFlags.WidthFixed, 5);
+        ImGui.TableSetupColumn("");
+        ImGui.TableSetupColumn(_L("Quest"));
+        ImGui.TableSetupColumn(_L("Seq"));
+        ImGui.TableSetupColumn(_L("Step"));
         ImGui.TableSetupColumn(_L("Issue"), ImGuiTableColumnFlags.WidthStretch, 1.0f);
         ImGui.TableHeadersRow();
 
+        int row = 0;
         foreach (ValidationIssue issue in _questValidator.Issues.OrderBy(i => i.Description, StringComparer.OrdinalIgnoreCase))
         {
-            if (!_filter.IsNullOrEmpty() &&
-                issue.ElementId != null &&
-                !issue.ElementId.Value.ToString(CultureInfo.InvariantCulture).Contains(_filter, StringComparison.Ordinal) &&
-                !issue.Description.Contains(_filter, StringComparison.Ordinal))
+            string questName = issue.ElementId != null ? $"{issue.ElementId} {_questData.GetQuestInfo(issue.ElementId).Name}" : string.Empty;
+            if (!questName.Contains(_filter, StringComparison.OrdinalIgnoreCase) &&
+                !issue.Description.Contains(_filter, StringComparison.OrdinalIgnoreCase))
                 continue;
+            using ImRaii.IdDisposable id = ImRaii.PushId(row++);
             ImGui.TableNextRow();
             if (ImGui.TableNextColumn())
             {
@@ -102,23 +106,30 @@ internal sealed class QuestValidationWindow : LWindow
 
             if (ImGui.TableNextColumn())
             {
-                if (issue.ElementId != null &&
-                    _questData.GetQuestInfo(issue.ElementId) is { QuestId.Value: var id, SimplifiedName: var name } info)
+                if (issue.ElementId != null)
                 {
-                    ImGui.TextUnformatted($"{id} {name}");
+                    ImGui.AlignTextToFramePadding();
+                    ImGui.TextUnformatted(questName);
                     if (ImGui.IsItemHovered())
-                        _questTooltipComponent.Draw(info);
+                        _questTooltipComponent.Draw(_questData.GetQuestInfo(issue.ElementId));
                 }
             }
 
             if (ImGui.TableNextColumn())
+            {
+                ImGui.AlignTextToFramePadding();
                 ImGui.TextUnformatted(issue.Sequence?.ToString(CultureInfo.InvariantCulture) ?? string.Empty);
-
-            if (ImGui.TableNextColumn())
-                ImGui.TextUnformatted(issue.Step?.ToString(CultureInfo.InvariantCulture) ?? string.Empty);
+            }
 
             if (ImGui.TableNextColumn())
             {
+                ImGui.AlignTextToFramePadding();
+                ImGui.TextUnformatted(issue.Step?.ToString(CultureInfo.InvariantCulture) ?? string.Empty);
+            }
+
+            if (ImGui.TableNextColumn())
+            {
+                ImGui.AlignTextToFramePadding();
                 using (_ = _pluginInterface.UiBuilder.IconFontFixedWidthHandle.Push())
                 {
                     if (issue.Severity == EIssueSeverity.Error)
@@ -134,6 +145,7 @@ internal sealed class QuestValidationWindow : LWindow
                 }
 
                 ImGui.SameLine();
+                using var wrap = ImRaii.TextWrapPos(0);
                 ImGui.TextUnformatted(issue.Description);
             }
         }

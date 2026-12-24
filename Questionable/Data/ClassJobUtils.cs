@@ -229,6 +229,9 @@ internal sealed class ClassJobUtils
         classJob == Job.ACN && arcanistJob == Job.SCH ? (Job.SCH, ScholarStone)
         : JobStones.TryGetValue(classJob, out var value) ? value : null;
 
+    internal static Job ClassOf(Job job) =>
+        job == Job.SCH ? Job.ACN : JobStones.FirstOrDefault(x => x.Value.Item1 == job).Key;
+
     public static (Job?, ushort?) ClassToJobStone(Job classJob)
     {
         if (JobStoneFor(classJob, Configuration.Instance().General.ArcanistJob) is var (job, item))

@@ -47,23 +47,28 @@ internal static class CreateGearset
             }
 
             byte job = FFXIVClientStructs.FFXIV.Client.Game.UI.PlayerState.Instance()->CurrentClassJobId;
-            for (int i = 0; i < 100; ++i)
+            byte?[] jobsBySlot = UpdateGearset.Executor.JobsBySlot(gearsetModule);
+            int existing = UpdateGearset.Executor.PickOrTakeOver(jobsBySlot, job, gearsetModule->CurrentGearsetIndex);
+            if (existing >= 0 && jobsBySlot[existing] == job)
             {
-                RaptureGearsetModule.GearsetEntry* gearset = gearsetModule->GetGearset(i);
-                if (gearset != null && gearset->Flags.HasFlag(RaptureGearsetModule.GearsetFlag.Exists) &&
-                    gearset->ClassJob == job)
+                // Equipping a job's weapon leaves another job's set marked as current.
+                if (gearsetModule->CurrentGearsetIndex == existing)
                 {
-                    // Equipping a job's weapon leaves another job's set marked as current.
-                    if (gearsetModule->CurrentGearsetIndex == i)
-                    {
-                        logger.LogInformation("Gearset {GearsetId} already exists for the current job", i);
-                        return false;
-                    }
-
-                    logger.LogInformation("Switching to gearset {GearsetId}, which already exists for the current job", i);
-                    gearsetModule->EquipGearset(i);
-                    return true;
+                    logger.LogInformation("Gearset {GearsetId} already exists for the current job", existing);
+                    return false;
                 }
+
+                logger.LogInformation("Switching to gearset {GearsetId}, which already exists for the current job", existing);
+                gearsetModule->EquipGearset(existing);
+                return true;
+            }
+
+            if (existing >= 0)
+            {
+                logger.LogInformation("Saving the new job over its class's gearset {GearsetId}", existing);
+                if (gearsetModule->UpdateGearset(existing) < 0)
+                    throw new TaskException(_LE("Failed to update gearset {0}", existing));
+                return true;
             }
 
             int gearsetId = gearsetModule->CreateGearset();

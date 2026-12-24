@@ -83,8 +83,13 @@ internal static class EquipRecommended
         }
     }
 
-    internal sealed class BeforeDutyOrInstance(IObjectTable objectTable, IDataManager dataManager) : ITaskFactory
+    internal sealed class BeforeDutyOrInstance(IObjectTable objectTable, IDataManager dataManager, ICondition condition) : ITaskFactory
     {
+        // Putting it back on would undo a stage that takes it off or switches to the plain class (1097).
+        internal static bool CanWearCrystal(IReadOnlyList<Job> questJobs, Job job, QuestSequence sequence) =>
+            questJobs.Contains(job) &&
+            !sequence.Steps.Any(x => x.InteractionType is EInteractionType.UnequipItem or EInteractionType.SwitchClass);
+
         public IEnumerable<ITask> CreateAllTasks(Quest quest, QuestSequence sequence, QuestStep step)
         {
             IReadOnlyList<uint> anima = objectTable[0] is IPlayerCharacter wearer
@@ -104,11 +109,6 @@ internal static class EquipRecommended
                 yield break;
             }
 
-            if (step.InteractionType != EInteractionType.Duty &&
-                step.InteractionType != EInteractionType.SinglePlayerDuty &&
-                step.InteractionType != EInteractionType.Combat)
-                yield break;
-
             if (sequence.Steps.Any(x => x.InteractionType is EInteractionType.EquipItem))
                 yield break;
             if (objectTable[0] is IPlayerCharacter player &&
@@ -121,12 +121,17 @@ internal static class EquipRecommended
                     if (inventoryManager->GetItemCountInContainer(jobStone, InventoryType.ArmorySoulCrystal) != 0)
                         hasJobStone = true;
                 }
-                if (hasJobStone && quest.GetQuestInfo().ClassJobs.Contains(targetJob))
+                if (hasJobStone && !condition[ConditionFlag.InCombat] && !condition[ConditionFlag.BoundByDuty] &&
+                    CanWearCrystal(quest.Info.ClassJobs, targetJob, sequence))
                 {
                     yield return new EquipItem.Task(jobStone);
                     yield return new CreateGearset.Task();
                 }
             }
+
+            if (step.InteractionType is not (EInteractionType.Duty or EInteractionType.SinglePlayerDuty or EInteractionType.Combat))
+                yield break;
+
             // PutSetOn would take off the unfinished relic the Hydra duty needs (1127).
             yield return new EquipTask([.. QuestItems(quest), .. anima]);
         }

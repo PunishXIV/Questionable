@@ -35,7 +35,7 @@ internal sealed class BasicSequenceValidator : IQuestValidator
                     Step = null,
                     Type = EIssueType.InstantQuestWithMultipleSteps,
                     Severity = EIssueSeverity.Error,
-                    Description = _L("Instant quest should not have any sequences after the start")
+                    Description = _L("This quest ends as soon as it's accepted, so its path shouldn't have later sequences")
                 };
             }
         }

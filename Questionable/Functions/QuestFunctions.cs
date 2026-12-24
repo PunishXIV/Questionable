@@ -519,6 +519,11 @@ internal sealed class QuestFunctions
 
     private CachedValue<List<PriorityQuestInfo>> _nextPriorityQuests = new(ttlSeconds: 2);
     public List<PriorityQuestInfo> NextPriorityQuests => _nextPriorityQuests.Get(GetNextPriorityQuests);
+
+    private CachedValue<List<ElementId>> _startedPriorityQuests = new(ttlSeconds: 2);
+    public List<ElementId> StartedPriorityQuests => _startedPriorityQuests.Get(() =>
+        [.. GetPriorityQuests().Where(x => IsQuestAccepted(x) && !IsSetAside(x))]);
+
     private List<PriorityQuestInfo> GetNextPriorityQuests()
     {
         int gil = state.Gil;
@@ -551,7 +556,7 @@ internal sealed class QuestFunctions
 
                 EAetheryteLocation? firstLockedAetheryte = GetFirstLockedAetheryte(quest, strict: true);
                 if (firstLockedAetheryte != null)
-                    return new(x, _LF("Aetheryte locked: {0}", firstLockedAetheryte));
+                    return new(x, _LF("Aetheryte locked: {0}", AetheryteData.NameOf(firstLockedAetheryte.Value)));
 
                 return new PriorityQuestInfo(x);
             })
@@ -563,14 +568,17 @@ internal sealed class QuestFunctions
     private ElementId? GetClassQuestFirst(ElementId msq)
     {
         if (_classQuestFirst is { } kept && kept.Msq == msq &&
-            (CanContinue(kept.Quest) || NextPriorityQuests.Any(x => x.QuestId == kept.Quest && x.IsAvailable)))
+            (CanContinue(kept.Quest) || NextPriorityQuests.Any(x => x.QuestId == kept.Quest && x.IsAvailable && !IsSetAside(x.QuestId))))
             return kept.Quest;
         _classQuestFirst = null;
 
-        List<ElementId> classQuests = GetPriorityQuests(onlyClassAndRoleQuests: true);
         QuestStep? msqStart = catalog.TryGetQuest(msq, out Quest? msqData) ? msqData.FindSequence(0)?.FindStep(0) : null;
+        if (!CanReturnTo(msqStart?.TerritoryId))
+            return null;
+
+        List<ElementId> classQuests = GetPriorityQuests(onlyClassAndRoleQuests: true);
         ElementId? pick = classQuests.FirstOrDefault(CanContinue) ?? NextPriorityQuests
-            .Where(x => x.IsAvailable && classQuests.Contains(x.QuestId) && IsFreeClassQuestDetour(x.QuestId, msqStart))
+            .Where(x => x.IsAvailable && classQuests.Contains(x.QuestId) && !IsSetAside(x.QuestId))
             .Select(x => x.QuestId)
             .FirstOrDefault();
         if (pick != null)
@@ -584,14 +592,18 @@ internal sealed class QuestFunctions
 
     // A role quest in a locked zone would hold up the story (3245).
     internal bool CanContinue(ElementId questId) =>
-        IsQuestAccepted(questId) && !IsQuestHidden(questId) &&
+        IsQuestAccepted(questId) && !IsQuestHidden(questId) && !IsSetAside(questId) &&
         !(catalog.TryGetQuest(questId, out Quest? quest) && GetFirstLockedAetheryte(quest, strict: true) != null);
 
     public byte GetQuestSequence(ElementId questId) => state.GetQuestSequence(questId.Value);
 
-    public bool IsFreeClassQuestDetour(ElementId questId, QuestStep? teleportStep) =>
-        catalog.TryGetQuest(questId, out Quest? quest) && quest.FindSequence(0)?.FindStep(0) is { } start &&
-        QuestSelectionController.IsFreeClassQuestDetour(start, state.TerritoryType, teleportStep);
+    // Later zones only open through the story, so leaving one without a teleport back can strand the run.
+    internal bool CanReturnTo(uint? territory) => HasTeleport(state.TerritoryType) || HasTeleport(territory);
+
+    private bool HasTeleport(uint? territory) =>
+        territory is { } zone && QuestSelectionController.CityZones(zone).SelectMany(state.AetherytesIn).Any(state.IsAetheryteUnlocked);
+
+    private bool IsSetAside(ElementId questId) => SetAsideQuests.Contains(questId, GetQuestSequence(questId));
 
     private IEnumerable<(uint From, uint To)> ZoneChanges(Quest quest)
     {
@@ -907,7 +919,7 @@ internal sealed class QuestFunctions
         // The story moves the player into new zones itself (4860).
         if (!questInfo.IsMainScenarioQuest && catalog.TryGetQuest(questId, out Quest? quest) &&
             GetFirstLockedAetheryte(quest) is EAetheryteLocation firstLockedAetheryte)
-            lockedReason.Add(_LF("Aetheryte locked: {0}", firstLockedAetheryte));
+            lockedReason.Add(_LF("Aetheryte locked: {0}", AetheryteData.NameOf(firstLockedAetheryte)));
 
         if (QuestData.SpecialPrerequisites.TryGetValue(questId.Value, out QuestPrerequisite? prerequisite) &&
             prerequisite.GetUnmetReason(state) is { } unmetReason)

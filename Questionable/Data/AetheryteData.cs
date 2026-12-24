@@ -1,5 +1,7 @@
 ﻿using System.Collections.ObjectModel;
 using Lumina.Excel.Sheets;
+using Questionable.Model.Common.Converter;
+using Questionable.Model.Questing.Converter;
 namespace Questionable.Data;
 
 [RegisterSingleton]
@@ -26,6 +28,12 @@ internal sealed class AetheryteData
     }
 
     public ReadOnlyDictionary<EAetheryteLocation, Vector3> Locations { get; } = OrderedLocations.AsReadOnly<EAetheryteLocation, Vector3>();
+    public static string NameOf(EAetheryteLocation location) =>
+        AetheryteConverter.Values.TryGetValue(location, out string? name) ||
+        AethernetShardConverter.Values.TryGetValue(location, out name)
+            ? name
+            : location.ToString();
+
     public static OrderedDictionary<EAetheryteLocation, Vector3> OrderedLocations { get; } =
         new OrderedDictionary<EAetheryteLocation, Vector3>
             {

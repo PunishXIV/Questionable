@@ -479,12 +479,11 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Validation/Validators/BasicSequenceValidator.cs -->
-    <Key>Instant quest should not have any sequences after the start</Key>
-    <Value lang="en">Instant quest should not have any sequences after the start</Value>
-    <Value lang="ja-jp">インスタントクエストには開始後のシーケンスが存在しないはずです</Value>
-    <Value lang="zh-cn">即时任务在开始后不应有序列</Value>
-    <Value lang="zh-tw">即時任務在開始後不應有序列</Value>
-    <Value lang="ko">즉시 퀘스트는 시작 후에 시퀀스가 없어야 합니다</Value>
+    <Key>This quest ends as soon as it's accepted, so its path shouldn't have later sequences</Key>
+    <Value lang="en">This quest ends as soon as it's accepted, so its path shouldn't have later sequences</Value>
+    <Value lang="ja-jp">このクエストは受注するとすぐに完了するため、パスにその後のシーケンスは不要です</Value>
+    <Value lang="zh-cn">此任务接受后立即完成，因此路径中不应有后续序列</Value>
+    <Value lang="zh-tw">此任務接受後立即完成，因此路徑中不應有後續序列</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Validation/Validators/BasicSequenceValidator.cs -->
@@ -560,12 +559,11 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Validation/Validators/QuestBattleValidator.cs -->
-    <Key>Single player instance {0} not used</Key>
-    <Value lang="en">Single player instance {0} not used</Value>
-    <Value lang="ja-jp">シングルプレイヤーインスタンス {0} は使用されていません</Value>
-    <Value lang="zh-cn">单人副本 {0} 未使用</Value>
-    <Value lang="zh-tw">單人副本 {0} 未使用</Value>
-    <Value lang="ko">싱글 플레이어 인스턴스 {0}이(가) 사용되지 않았습니다</Value>
+    <Key>No step in the path starts quest battle {0}</Key>
+    <Value lang="en">No step in the path starts quest battle {0}</Value>
+    <Value lang="ja-jp">クエストバトル {0} を開始するステップがパスにありません</Value>
+    <Value lang="zh-cn">路径中没有步骤开始任务战斗 {0}</Value>
+    <Value lang="zh-tw">路徑中沒有步驟開始任務戰鬥 {0}</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Validation/Validators/UniqueQuestBattleValidator.cs -->
@@ -2342,6 +2340,150 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Questing stops when:</Key>
+    <Value lang="en">Questing stops when:</Value>
+    <Value lang="ja-jp">次の場合にクエスト進行を停止します：</Value>
+    <Value lang="zh-cn">出现以下情况时停止任务：</Value>
+    <Value lang="zh-tw">出現以下情況時停止任務：</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>You reach level {0} (now {1})</Key>
+    <Value lang="en">You reach level {0} (now {1})</Value>
+    <Value lang="ja-jp">レベル {0} に到達（現在 {1}）</Value>
+    <Value lang="zh-cn">达到 {0} 级（当前 {1} 级）</Value>
+    <Value lang="zh-tw">達到 {0} 級（目前 {1} 級）</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>You reach level {0}</Key>
+    <Value lang="en">You reach level {0}</Value>
+    <Value lang="ja-jp">レベル {0} に到達</Value>
+    <Value lang="zh-cn">达到 {0} 级</Value>
+    <Value lang="zh-tw">達到 {0} 級</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>You finish '{0}'</Key>
+    <Value lang="en">You finish '{0}'</Value>
+    <Value lang="ja-jp">「{0}」を完了</Value>
+    <Value lang="zh-cn">完成“{0}”</Value>
+    <Value lang="zh-tw">完成「{0}」</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>You accept '{0}'</Key>
+    <Value lang="en">You accept '{0}'</Value>
+    <Value lang="ja-jp">「{0}」を受注</Value>
+    <Value lang="zh-cn">接受“{0}”</Value>
+    <Value lang="zh-tw">接受「{0}」</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>A quest is ready to hand in, so you can do that yourself</Key>
+    <Value lang="en">A quest is ready to hand in, so you can do that yourself</Value>
+    <Value lang="ja-jp">クエストが報告できる状態になった（報告は自分で行います）</Value>
+    <Value lang="zh-cn">任务可以提交时（由你自己提交）</Value>
+    <Value lang="zh-tw">任務可以提交時（由你自己提交）</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Continues with a quest preset when:</Key>
+    <Value lang="en">Continues with a quest preset when:</Value>
+    <Value lang="ja-jp">次の場合はクエストプリセットに進みます：</Value>
+    <Value lang="zh-cn">出现以下情况时继续执行任务预设：</Value>
+    <Value lang="zh-tw">出現以下情況時繼續執行任務預設：</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>You can change this in Settings &gt; Stopping.</Key>
+    <Value lang="en">You can change this in Settings &gt; Stopping.</Value>
+    <Value lang="ja-jp">「設定 &gt; 停止中」で変更できます。</Value>
+    <Value lang="zh-cn">可在“设置 &gt; 停止中”中更改。</Value>
+    <Value lang="zh-tw">可在「設定 &gt; 停止中」中變更。</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>During the story, Questionable also does your class quests and other useful quests by itself. You don't have to do anything.</Key>
+    <Value lang="en">During the story, Questionable also does your class quests and other useful quests by itself. You don't have to do anything.</Value>
+    <Value lang="ja-jp">メインクエストを進めながら、クラスクエストなどの役立つクエストも自動で進めます。操作は必要ありません。</Value>
+    <Value lang="zh-cn">在推进主线时，Questionable 还会自动完成职业任务和其他有用的任务，你无需操作。</Value>
+    <Value lang="zh-tw">在推進主線時，Questionable 還會自動完成職業任務和其他有用的任務，你無需操作。</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>None are ready right now.</Key>
+    <Value lang="en">None are ready right now.</Value>
+    <Value lang="ja-jp">今すぐ進められるものはありません。</Value>
+    <Value lang="zh-cn">目前没有可进行的任务。</Value>
+    <Value lang="zh-tw">目前沒有可進行的任務。</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Already started:</Key>
+    <Value lang="en">Already started:</Value>
+    <Value lang="ja-jp">受注済み：</Value>
+    <Value lang="zh-cn">已接受：</Value>
+    <Value lang="zh-tw">已接受：</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>This is the current quest</Key>
+    <Value lang="en">This is the current quest</Value>
+    <Value lang="ja-jp">現在進行中のクエストです</Value>
+    <Value lang="zh-cn">这是当前任务</Value>
+    <Value lang="zh-tw">這是目前任務</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Continues before the next story quest</Key>
+    <Value lang="en">Continues before the next story quest</Value>
+    <Value lang="ja-jp">次のメインクエストの前に続きを進めます</Value>
+    <Value lang="zh-cn">将在下一个主线任务之前继续</Value>
+    <Value lang="zh-tw">將在下一個主線任務之前繼續</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Continues when it's at the top of your duty list</Key>
+    <Value lang="en">Continues when it's at the top of your duty list</Value>
+    <Value lang="ja-jp">クエストリストの一番上にあるときに続きを進めます</Value>
+    <Value lang="zh-cn">位于任务列表最上方时继续</Value>
+    <Value lang="zh-tw">位於任務列表最上方時繼續</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Up next:</Key>
+    <Value lang="en">Up next:</Value>
+    <Value lang="ja-jp">次に進めるクエスト：</Value>
+    <Value lang="zh-cn">接下来：</Value>
+    <Value lang="zh-tw">接下來：</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Can't start yet:</Key>
+    <Value lang="en">Can't start yet:</Value>
+    <Value lang="ja-jp">まだ開始できません：</Value>
+    <Value lang="zh-cn">暂时无法开始：</Value>
+    <Value lang="zh-tw">暫時無法開始：</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>The next time the story moves to another zone, or before the next story quest</Key>
+    <Value lang="en">The next time the story moves to another zone, or before the next story quest</Value>
+    <Value lang="ja-jp">次にメインクエストが別のエリアに移るとき、または次のメインクエストの前</Value>
+    <Value lang="zh-cn">主线剧情下次前往其他区域时，或下一个主线任务之前</Value>
+    <Value lang="zh-tw">主線劇情下次前往其他區域時，或下一個主線任務之前</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>The next time the story moves to another zone</Key>
+    <Value lang="en">The next time the story moves to another zone</Value>
+    <Value lang="ja-jp">次にメインクエストが別のエリアに移るとき</Value>
+    <Value lang="zh-cn">主线剧情下次前往其他区域时</Value>
+    <Value lang="zh-tw">主線劇情下次前往其他區域時</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
     <Key>New version available!</Key>
     <Value lang="en">New version available!</Value>
     <Value lang="ja-jp">新しいバージョンが利用可能です！</Value>
@@ -2405,33 +2547,6 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
-    <Key>Stop conditions:</Key>
-    <Value lang="en">Stop conditions:</Value>
-    <Value lang="ja-jp">停止条件：</Value>
-    <Value lang="zh-cn">停止条件：</Value>
-    <Value lang="zh-tw">停止條件：</Value>
-    <Value lang="ko">중지 조건:</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
-    <Key>Stop at level {0}</Key>
-    <Value lang="en">Stop at level {0}</Value>
-    <Value lang="ja-jp">レベル {0} で停止</Value>
-    <Value lang="zh-cn">达到等级 {0} 时停止</Value>
-    <Value lang="zh-tw">達到等級 {0} 時停止</Value>
-    <Value lang="ko">레벨 {0}에서 중지</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
-    <Key>(Current: {0} - Reached!)</Key>
-    <Value lang="en">(Current: {0} - Reached!)</Value>
-    <Value lang="ja-jp">（現在: {0} - 達成！）</Value>
-    <Value lang="zh-cn">（当前：{0} - 已达到！）</Value>
-    <Value lang="zh-tw">（目前：{0} - 已達到！）</Value>
-    <Value lang="ko">(현재: {0} - 도달!)</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
     <Key>Stop after completing any of these quests:</Key>
     <Value lang="en">Stop after completing any of these quests:</Value>
     <Value lang="ja-jp">以下のクエストのいずれかを完了後に停止：</Value>
@@ -2447,15 +2562,6 @@
     <Value lang="zh-cn">接受以下任一任务后停止：</Value>
     <Value lang="zh-tw">接受以下任一任務後停止：</Value>
     <Value lang="ko">다음 퀘스트 중 하나를 수락한 후 중지:</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
-    <Key>(none)</Key>
-    <Value lang="en">(none)</Value>
-    <Value lang="ja-jp">（なし）</Value>
-    <Value lang="zh-cn">（无）</Value>
-    <Value lang="zh-tw">（無）</Value>
-    <Value lang="ko">(선택 안 함)</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
@@ -8503,15 +8609,6 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
-    <Key>Available Priority Quests:</Key>
-    <Value lang="en">Available Priority Quests:</Value>
-    <Value lang="ja-jp">実行可能な優先クエスト：</Value>
-    <Value lang="zh-cn">可执行的优先任务：</Value>
-    <Value lang="zh-tw">可執行的優先任務：</Value>
-    <Value lang="ko">진행 가능한 우선 순위 퀘스트:</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
     <Key>Cancel scheduled stop after attuning.</Key>
     <Value lang="en">Cancel scheduled stop after attuning.</Value>
     <Value lang="ja-jp">交感後の停止予約を取り消します。</Value>
@@ -8627,15 +8724,6 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
-    <Key>Some quests (e.g. class quests) may be done first, usually when the story moves to another zone.</Key>
-    <Value lang="en">Some quests (e.g. class quests) may be done first, usually when the story moves to another zone.</Value>
-    <Value lang="ja-jp">一部のクエスト（クラスクエストなど）は、通常、物語が別のエリアに移る際に先に実行することがあります。</Value>
-    <Value lang="zh-cn">某些任务（如职业任务）可能会优先执行，通常在剧情转移到其他区域时进行。</Value>
-    <Value lang="zh-tw">某些任務（如職業任務）可能會優先執行，通常在劇情轉移至其他區域時進行。</Value>
-    <Value lang="ko">일부 퀘스트(클래스 퀘스트 등)는 먼저 진행될 수 있으며, 보통 스토리가 다른 지역으로 넘어갈 때입니다.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
     <Key>Something else</Key>
     <Value lang="en">Something else</Value>
     <Value lang="ja-jp">その他</Value>
@@ -8695,15 +8783,6 @@
     <Value lang="zh-cn">此任务于版本{0}加入游戏。\n点击此处查看该版本的更新说明。</Value>
     <Value lang="zh-tw">此任務於版本{0}加入遊戲。\n點擊此處查看該版本的更新說明。</Value>
     <Value lang="ko">이 퀘스트는 패치 {0}에서 게임에 추가되었습니다.\n여기를 누르면 그 패치의 변경 사항을 봅니다.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
-    <Key>Unavailable Priority Quests:</Key>
-    <Value lang="en">Unavailable Priority Quests:</Value>
-    <Value lang="ja-jp">実行できない優先クエスト：</Value>
-    <Value lang="zh-cn">不可执行的优先任务：</Value>
-    <Value lang="zh-tw">無法執行的優先任務：</Value>
-    <Value lang="ko">진행할 수 없는 우선 순위 퀘스트:</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->

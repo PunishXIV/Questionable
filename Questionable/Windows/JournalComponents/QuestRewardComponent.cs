@@ -1,8 +1,6 @@
 using Dalamud.Utility;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using Lumina.Excel.Sheets;
-using Questionable.Model.Common.Converter;
-using Questionable.Model.Questing.Converter;
 namespace Questionable.Windows.JournalComponents;
 
 [RegisterSingleton]
@@ -147,7 +145,7 @@ internal sealed class QuestRewardComponent
             if (_hideCompleted && aetheryteFunctions.IsAetheryteUnlocked(aetheryteLocation))
                 continue;
             JournalTable.BeginRow();
-            ImGui.Text(AetheryteName(aetheryteLocation));
+            ImGui.Text(AetheryteData.NameOf(aetheryteLocation));
             if (ImGui.IsItemHovered() && aetheryteData.TerritoryIds.TryGetValue(aetheryteLocation, out var territoryId))
             {
                 QstWidgets.Tooltip(TerritoryData.GetNameAndId(territoryId));
@@ -251,12 +249,6 @@ internal sealed class QuestRewardComponent
 
         return total;
     }
-
-    internal static string AetheryteName(EAetheryteLocation location) =>
-        AetheryteConverter.Values.TryGetValue(location, out string? name) ||
-        AethernetShardConverter.Values.TryGetValue(location, out name)
-            ? name
-            : location.ToString();
 
     private static void DrawNoResults()
     {

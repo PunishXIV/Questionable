@@ -462,22 +462,6 @@ public sealed class QuestSelectionControllerTests
     public void LevelStop_WaitsWhileBusy(int level, bool running, bool busy, bool expected) =>
         Assert.Equal(expected, QuestSelectionController.IsLevelStopDue(level, 50, running, busy));
 
-    private static QuestStep Start(uint territory) => new(EInteractionType.AcceptQuest, 1, null, territory);
-
-    [Theory]
-    [InlineData(145u, 140u, true)]
-    [InlineData(128u, 129u, true)]
-    [InlineData(140u, 140u, true)]
-    [InlineData(140u, 129u, false)]
-    [InlineData(140u, 145u, false)]
-    public void ClassQuestDetour_FreeWhenNoExtraTrip(uint classTerritory, uint nextTerritory, bool expected) =>
-        Assert.Equal(expected,
-            QuestSelectionController.IsFreeClassQuestDetour(Start(classTerritory), 145, Start(nextTerritory)));
-
-    [Fact]
-    public void ClassQuestDetour_FreeAnywhereInThisCity() =>
-        Assert.True(QuestSelectionController.IsFreeClassQuestDetour(Start(128), 129, null));
-
     [Theory]
     [InlineData(128u, 129u, true)]
     [InlineData(131u, 130u, true)]

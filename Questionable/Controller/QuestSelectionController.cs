@@ -108,16 +108,10 @@ internal sealed class QuestSelectionController(Configuration configuration)
 
     private static readonly uint[][] Cities = [[128, 129], [130, 131], [132, 133], [418, 419]];
 
+    internal static uint[] CityZones(uint territory) => Cities.FirstOrDefault(x => x.Contains(territory)) ?? [territory];
+
     internal static bool IsSameCity(uint a, uint? b) =>
         a == b || Cities.Any(x => x.Contains(a) && b is { } other && x.Contains(other));
-
-    internal static bool IsFreeClassQuestDetour(QuestStep classStart, uint? territory, QuestStep? teleportStep)
-    {
-        if (IsSameCity(classStart.TerritoryId, territory))
-            return true;
-        return teleportStep != null && !IsSameCity(teleportStep.TerritoryId, territory) &&
-               IsSameCity(classStart.TerritoryId, teleportStep.TerritoryId);
-    }
 
     internal static bool IsOtherQuestRunning(QuestProgress? started, ElementId priorityQuestId, IQuestSelectionState state,
         Func<ElementId?> journalQuest)

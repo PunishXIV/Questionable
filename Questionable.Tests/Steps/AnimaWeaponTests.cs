@@ -59,7 +59,7 @@ public sealed class AnimaWeaponTests(GameDataFixture fixture) : IClassFixture<Ga
         var data = Substitute.For<IDataManager>();
         data.GetExcelSheet<AnimaWeaponItem>().Returns(Sheet<AnimaWeaponItem>());
         var (quest, sequence, step) = QuestTestData.FactoryContext(new QuestId(questId), stage, new QuestStep { InteractionType = type });
-        return [.. new EquipRecommended.BeforeDutyOrInstance(objects, data).CreateAllTasks(quest, sequence, step)];
+        return [.. new EquipRecommended.BeforeDutyOrInstance(objects, data, Substitute.For<ICondition>()).CreateAllTasks(quest, sequence, step)];
     }
 
     private ExcelSheet<T> Sheet<T>() where T : struct, IExcelRow<T> => fixture.GameData!.GameData.GetExcelSheet<T>()!;

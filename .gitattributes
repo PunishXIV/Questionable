@@ -11,6 +11,7 @@
 *.cs         text eol=crlf
 *.csproj     text eol=crlf
 *.sln        text eol=crlf
+*.slnx       text eol=crlf
 *.editorconfig text eol=crlf
 
 ###############################################################################

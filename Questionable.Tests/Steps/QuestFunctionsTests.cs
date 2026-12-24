@@ -2,6 +2,7 @@ using System.Collections.Immutable;
 using Dalamud.Plugin.Services;
 using ECommons.ExcelServices;
 using NSubstitute;
+using Questionable.Controller;
 using Questionable.Data;
 using Questionable.Domain;
 using Questionable.Functions;
@@ -13,6 +14,7 @@ using Xunit;
 
 namespace Questionable.Tests.Steps;
 
+[Collection(nameof(SetAsideQuestsTests))]
 public sealed class QuestFunctionsTests
 {
     private readonly FakeQuestGameState _state = new();
@@ -153,7 +155,7 @@ public sealed class QuestFunctionsTests
         _state.Aetherytes[956] = [EAetheryteLocation.LabyrinthosAporia];
         _state.LockedAetherytes.Add(EAetheryteLocation.LabyrinthosAporia);
 
-        Assert.Equal(["Aetheryte locked: LabyrinthosAporia"], LockReasons(1));
+        Assert.Equal(["Aetheryte locked: Labyrinthos - Aporia"], LockReasons(1));
         Assert.Empty(LockReasons(2));
     }
 
@@ -391,16 +393,74 @@ public sealed class QuestFunctionsTests
         Assert.False(_functions.IsReadyToAcceptQuest(new QuestId(1113)));
     }
 
-    [Fact]
-    public void AcceptedClassQuest_BeforeNewMsq()
+    [Theory]
+    [InlineData(false, 313)]
+    [InlineData(true, 462)]
+    public void AcceptedClassQuest_BeforeNewMsq(bool locked, ushort expected)
     {
         GuideShows(462);
+        _state.TerritoryType = 145;
+        _state.Aetherytes[145] = [EAetheryteLocation.EasternThanalanCampDrybone];
+        if (locked)
+            _state.LockedAetherytes.Add(EAetheryteLocation.EasternThanalanCampDrybone);
         _state.CurrentClassJobId = (byte)Job.MRD;
         _catalog.ClassJobQuests.Add((QuestInfo)_catalog.Add(TestQuestInfo.Create(313)).Info);
         Assert.Equal(new QuestId(462), _functions.GetCurrentQuestInternal(allowNewMsq: true).CurrentQuest);
 
         _state.Accepted.Add(313);
-        Assert.Equal(new QuestId(313), _functions.GetCurrentQuestInternal(allowNewMsq: true).CurrentQuest);
+        Assert.Equal(new QuestId(expected), _functions.GetCurrentQuestInternal(allowNewMsq: true).CurrentQuest);
+    }
+
+    [Fact]
+    public void StartedPriority_OnlyAccepted()
+    {
+        _catalog.Add(TestQuestInfo.Create(1162));
+        Assert.DoesNotContain(_functions.GetPriorityQuests(), x => _functions.IsQuestAccepted(x));
+
+        _state.Accepted.Add(1162);
+        Assert.Equal([new QuestId(1162)], _functions.StartedPriorityQuests);
+    }
+
+    [Theory]
+    [InlineData(false, false, 313)]
+    [InlineData(true, false, 462)]
+    [InlineData(false, true, 462)]
+    public void ReadyClassQuest_BeforeNewMsq(bool setAside, bool locked, ushort expected)
+    {
+        GuideShows(462);
+        _state.CurrentClassJobId = (byte)Job.MRD;
+        _state.TerritoryType = 145;
+        _state.Aetherytes[145] = [EAetheryteLocation.EasternThanalanCampDrybone];
+        if (locked)
+            _state.LockedAetherytes.Add(EAetheryteLocation.EasternThanalanCampDrybone);
+        _catalog.ClassJobQuests.Add((QuestInfo)_catalog.Add(TestQuestInfo.Create(313),
+            QuestTestData.Seq(0, new QuestStep { TerritoryId = 128 })).Info);
+        if (setAside)
+            SetAsideQuests.Add(new QuestId(313), 0);
+
+        try
+        {
+            Assert.Equal(new QuestId(expected), _functions.GetCurrentQuestInternal(allowNewMsq: true).CurrentQuest);
+        }
+        finally
+        {
+            SetAsideQuests.Remove(new QuestId(313));
+        }
+    }
+
+    [Theory]
+    [InlineData(401u, 397u, false)]
+    [InlineData(401u, 419u, true)]
+    [InlineData(418u, 397u, true)]
+    [InlineData(401u, null, false)]
+    public void CanReturnTo_NeedsTeleport(uint current, uint? next, bool expected)
+    {
+        _state.TerritoryType = current;
+        _state.Aetherytes[418] = [EAetheryteLocation.Ishgard];
+        _state.Aetherytes[397] = [EAetheryteLocation.CoerthasWesternHighlandsFalconsNest];
+        _state.LockedAetherytes.Add(EAetheryteLocation.CoerthasWesternHighlandsFalconsNest);
+
+        Assert.Equal(expected, _functions.CanReturnTo(next));
     }
 
     [Fact]

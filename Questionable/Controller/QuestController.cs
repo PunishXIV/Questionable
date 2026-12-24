@@ -1829,19 +1829,14 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         if (_dailies != null)
             return false;
         if (!_priorityManager.CanInterrupt || !QuestSelectionController.IsInterruptible(CurrentQuestDetails, AutomationType, HasExternalOperation,
-                _priorityManager.Contains))
+                _priorityManager.Contains) ||
+            !_questFunctions.CanReturnTo(CurrentQuestDetails?.Progress.FindStep()?.TerritoryId))
             return false;
 
-        QuestStep? teleportStep = CurrentQuestDetails?.Progress.FindStep();
         ElementId? questId = QuestSelectionController.PickPriorityQuest(Slots,
             StopAfterCurrentQuest || StopAfterNextAccept || StopBeforeTeleport || StopAfterAttune,
-            () =>
-            {
-                List<ElementId> classQuests = _questFunctions.GetPriorityQuests(onlyClassAndRoleQuests: true);
-                return _questFunctions.NextPriorityQuests.Where(x =>
-                    !SetAsideQuests.Contains(x.QuestId, _questFunctions.GetQuestSequence(x.QuestId)) &&
-                    (!classQuests.Contains(x.QuestId) || _questFunctions.IsFreeClassQuestDetour(x.QuestId, teleportStep)));
-            });
+            () => _questFunctions.NextPriorityQuests.Where(x =>
+                !SetAsideQuests.Contains(x.QuestId, _questFunctions.GetQuestSequence(x.QuestId))));
         if (questId != null && _questRegistry.TryGetQuest(questId, out Quest? quest))
         {
             SetNextQuest(quest);
