@@ -45,14 +45,7 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 960,
-      "Steps": [
-        {
-          "DataId": 2012360,
-          "InteractionType": "Snipe",
-          "Comment": "Find Errant Omicron"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,

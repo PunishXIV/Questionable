@@ -204,7 +204,8 @@ public sealed class DailiesSafetyTests
     [InlineData(false, true)]
     [InlineData(true, false)]
     public void SnipeDaily_NeedsAutoSnipe(bool autoSnipe, bool needsPlayer) =>
-        Assert.Equal(needsPlayer, QuestFunctions.NeedsPlayer(Load(2991, EAlliedSociety.Kojin, repeatable: true), autoSnipe));
+        Assert.Equal(needsPlayer, QuestFunctions.NeedsPlayer(_catalog.Add(TestQuestInfo.Create(2991).With(nameof(QuestInfo.IsRepeatable), true),
+            [QuestTestData.Seq(1, new QuestStep { InteractionType = EInteractionType.Snipe })]), autoSnipe));
 
     [Theory]
     [InlineData(true, false, true, true)]

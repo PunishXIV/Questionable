@@ -16,14 +16,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 787,
-      "Steps": [
-        {
-          "DataId": 2009477,
-          "InteractionType": "Snipe",
-          "Comment": "Far on the left"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

@@ -49,7 +49,9 @@ public sealed class CraftingBatchTests
     [InlineData(4850u)]
     public void Culinarian268_FinalGroupFromAnyStep(uint itemId)
     {
-        var task = LoadTask(268, itemId);
+        QuestStep[] steps = [.. new uint[] { 5522, 4712, 4733, 4850, 4749 }.Select(x => CraftStep(x, 1))];
+        var quest = QuestTestData.CreateQuest(new QuestId(268), QuestTestData.Seq(255, steps));
+        var task = new Craft.Task(quest, 255, steps.Single(x => x.ItemId == itemId));
         var outputs = CraftingBatch.Resolve(task, Culinarian268Outputs);
 
         Assert.NotNull(outputs);

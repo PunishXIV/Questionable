@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1190,
-      "Steps": [
-        {
-          "DataId": 2014046,
-          "InteractionType": "Snipe",
-          "Comment": "Click (from left to right) pump, middle of the connecting pipes, barrels"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

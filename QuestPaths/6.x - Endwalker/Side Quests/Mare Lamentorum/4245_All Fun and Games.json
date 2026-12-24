@@ -14,21 +14,14 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 959,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 2012595,
-          "InteractionType": "Snipe",
-          "Comment": "Shoot the targets in the scene",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_AKTKZE006_04245_Q1_000_000",
-              "Answer": "TEXT_AKTKZE006_04245_A1_000_003",
-              "Type": "List"
-            }
-          ]
+          "Prompt": "TEXT_AKTKZE006_04245_Q1_000_000",
+          "Answer": "TEXT_AKTKZE006_04245_A1_000_003",
+          "Type": "List"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,

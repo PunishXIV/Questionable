@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1188,
-      "Steps": [
-        {
-          "DataId": 1046614,
-          "InteractionType": "Snipe",
-          "Comment": "Click (from left to right) worn tools, Kaahe, crafting materials, untouched meal"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

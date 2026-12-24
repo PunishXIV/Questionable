@@ -14,30 +14,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 132,
-      "Steps": [
-        {
-          "InteractionType": "Craft",
-          "ItemId": 1823,
-          "ItemCount": 1
-        },
-        {
-          "InteractionType": "Craft",
-          "ItemId": 1895,
-          "ItemCount": 1
-        },
-        {
-          "DataId": 1000200,
-          "InteractionType": "Interact",
-          "AllowHighQuality": true
-        },
-        {
-          "DataId": 1000254,
-          "TerritoryId": 133,
-          "InteractionType": "Interact",
-          "AllowHighQuality": true
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

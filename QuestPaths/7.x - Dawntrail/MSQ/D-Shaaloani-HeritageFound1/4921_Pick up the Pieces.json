@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 2014033,
-          "InteractionType": "Snipe",
-          "Comment": "Inspect Helm, Corpse, Weapon"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

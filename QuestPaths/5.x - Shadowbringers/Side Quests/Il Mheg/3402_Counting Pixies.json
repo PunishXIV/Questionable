@@ -12,14 +12,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 2010157,
-          "InteractionType": "Snipe",
-          "Comment": "Three pixies visible, plus one\nup here, answer is four"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,

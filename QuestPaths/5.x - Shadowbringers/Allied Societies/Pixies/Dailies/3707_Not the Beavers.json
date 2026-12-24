@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1032170,
-          "InteractionType": "Snipe",
-          "Comment": "Throw Porxies at Beavers"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

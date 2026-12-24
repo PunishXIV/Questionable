@@ -37,25 +37,11 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 614,
-      "Steps": [
-        {
-          "DataId": 1020282,
-          "InteractionType": "Snipe",
-          "Comment": "Snipe soldiers"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 614,
-      "Steps": [
-        {
-          "DataId": 2007835,
-          "InteractionType": "Snipe",
-          "Comment": "Snipe soldiers"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
@@ -63,14 +49,7 @@
     },
     {
       "Sequence": 7,
-      "TerritoryId": 614,
-      "Steps": [
-        {
-          "DataId": 2007915,
-          "InteractionType": "Snipe",
-          "Comment": "Snipe soldiers"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 8,

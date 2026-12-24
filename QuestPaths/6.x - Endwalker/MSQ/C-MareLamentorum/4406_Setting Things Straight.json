@@ -41,14 +41,7 @@
     },
     {
       "Sequence": 6,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 2012337,
-          "InteractionType": "Snipe",
-          "Comment": "Find \"Runninway?\""
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

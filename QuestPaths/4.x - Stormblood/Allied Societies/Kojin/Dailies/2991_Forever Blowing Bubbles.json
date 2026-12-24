@@ -10,14 +10,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "DataId": 1024307,
-          "InteractionType": "Snipe",
-          "Comment": "Snipe the stingray"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
