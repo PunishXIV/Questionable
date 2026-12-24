@@ -20,11 +20,11 @@ internal sealed class DebugConfigComponent
     private void DrawGameplay()
     {
         using Genesis.Widgets.CardScope card = QstWidgets.TitledCard(_L("Gameplay"));
-        DrawCheckbox(_L("Never fly: MappingTheRealm stays on the ground and flying steps are skipped as locked"),
+        DrawSwitch(_L("Never fly: MappingTheRealm stays on the ground and flying steps are skipped as locked"),
             () => Configuration.Advanced.NeverFly,
             value => Configuration.Advanced.NeverFly = value);
 
-        bool highlightNpc = DrawCheckbox(_L("Highlight NPCs related to the current quest sequence"),
+        bool highlightNpc = DrawSwitch(_L("Highlight NPCs related to the current quest sequence"),
             () => Configuration.Advanced.HighlightSelectedNpc,
             value => Configuration.Advanced.HighlightSelectedNpc = value);
 
@@ -44,33 +44,29 @@ internal sealed class DebugConfigComponent
     private void DrawPathWriting()
     {
         using Genesis.Widgets.CardScope card = QstWidgets.TitledCard(_L("Path writing"));
-        string displayName = Configuration.General.DisplayName;
-        ImGui.SetNextItemWidth(Genesis.Widgets.Available / 2);
-        if (ImGui.InputText(_L("Author name for quest paths") + "###Display name", ref displayName, 20))
-            Configuration.General.DisplayName = displayName;
-
-        if (ImGui.IsItemDeactivatedAfterEdit())
+        Vector2 size = ControlSize;
+        Genesis.Widgets.SettingRow(_L("Author name for quest paths"), size, () =>
         {
-            if (string.IsNullOrWhiteSpace(Configuration.General.DisplayName))
-                Configuration.General.DisplayName = _L("Anonymous");
-            Save();
-        }
+            string displayName = Configuration.General.DisplayName;
+            ImGui.SetNextItemWidth(size.X);
+            if (ImGui.InputText("###Display name", ref displayName, 20))
+                Configuration.General.DisplayName = displayName;
 
-        if (ImGui.IsItemHovered())
-        {
-            using (ImRaii.Tooltip())
+            if (ImGui.IsItemDeactivatedAfterEdit())
             {
-                ImGui.Text(_L("Your name as the author of quest paths you create or generate here."));
-                ImGui.Text(_L("Defaults to \"Anonymous\" if left blank."));
+                if (string.IsNullOrWhiteSpace(Configuration.General.DisplayName))
+                    Configuration.General.DisplayName = _L("Anonymous");
+                Save();
             }
-        }
+        }, _L("Your name as the author of quest paths you create or generate here.") + "\n" +
+           _L("Defaults to \"Anonymous\" if left blank."));
 
-        DrawCheckbox(_L("Open editor when starting quest"),
+        DrawSwitch(_L("Open editor when starting quest"),
             () => Configuration.Advanced.OpenEditor,
             value => Configuration.Advanced.OpenEditor = value,
             _L("On starting a quest, Questionable will open the path for it in your default text editor."));
 
-        bool allowPathGeneration = DrawCheckbox(_L("Allow quest path generation (experimental)"),
+        bool allowPathGeneration = DrawSwitch(_L("Allow quest path generation (experimental)"),
             () => Configuration.Advanced.AllowPathGeneration,
             value => Configuration.Advanced.AllowPathGeneration = value);
 
@@ -78,7 +74,7 @@ internal sealed class DebugConfigComponent
         {
             using (ImRaii.PushIndent())
             {
-                ImGui.TextColored(QstTheme.Accent,
+                ImGui.TextColored(QstTheme.Amber,
                     _L("Unreviewed drafts: expect wrong steps; stay at the keyboard."));
                 ImGui.TextUnformatted(
                     _L("Right-click a quest without a path in the Journal Progress window to generate a draft."));
@@ -94,18 +90,18 @@ internal sealed class DebugConfigComponent
         if (!Configuration.Advanced.Debug)
             return;
 
-        ImGui.Separator();
-        string adminToken = Configuration.Reports.AdminToken;
-        ImGui.SetNextItemWidth(Genesis.Widgets.Available / 2);
-        if (ImGui.InputText(_L("Report admin token"), ref adminToken, 128, ImGuiInputTextFlags.Password))
+        Genesis.Widgets.SettingRow(_L("Report admin token"), size, () =>
         {
-            Configuration.Reports.AdminToken = adminToken.Trim();
-            Save();
-        }
+            string adminToken = Configuration.Reports.AdminToken;
+            ImGui.SetNextItemWidth(size.X);
+            if (ImGui.InputText("##AdminToken", ref adminToken, 128, ImGuiInputTextFlags.Password))
+            {
+                Configuration.Reports.AdminToken = adminToken.Trim();
+                Save();
+            }
+        }, _L("Lets you read problem reports from a quest's right-click menu (Community reports). Each admin has their own token."));
 
-        ImGuiComponents.HelpMarker(_L("Lets you read problem reports from a quest's right-click menu (Community reports). Each admin has their own token."));
-
-        DrawCheckbox(_L("Report project-folder paths too (testing)"),
+        DrawSwitch(_L("Report project-folder paths too (testing)"),
             () => Configuration.Reports.ReportProjectPaths,
             value => Configuration.Reports.ReportProjectPaths = value);
     }
@@ -118,12 +114,12 @@ internal sealed class DebugConfigComponent
 
         if (Configuration.Advanced.Debug)
         {
-            DrawCheckbox(_L("Stop MSQ"),
+            DrawSwitch(_L("Stop MSQ"),
                 () => Configuration.Advanced.StopMSQ,
                 value => Configuration.Advanced.StopMSQ = value);
         }
 
-        bool preventQuestCompletion = DrawCheckbox(_L("Prevent quest completion"),
+        bool preventQuestCompletion = DrawSwitch(_L("Prevent quest completion"),
             () => Configuration.Advanced.PreventQuestCompletion,
             value => Configuration.Advanced.PreventQuestCompletion = value,
             _L("When enabled, Questionable will not attempt to turn-in and complete quests. This will do everything automatically except the final turn-in step."));
@@ -133,25 +129,23 @@ internal sealed class DebugConfigComponent
             bool abandonBeforeComplete;
             using (ImRaii.Disabled(!preventQuestCompletion))
             {
-                abandonBeforeComplete = DrawCheckbox(_L("Abandon quest before completion"),
+                abandonBeforeComplete = DrawSwitch(_L("Abandon quest before completion"),
                     () => Configuration.Advanced.AbandonQuestBeforeCompletion,
-                    value => Configuration.Advanced.AbandonQuestBeforeCompletion = value);
+                    value => Configuration.Advanced.AbandonQuestBeforeCompletion = value,
+                    _L("When enabled, Questionable abandons the quest instead of turning it in. " +
+                       "This setting is reset to Off when the plugin is loaded to avoid confusion with quests not being completed."));
             }
-
-            ImGuiComponents.HelpMarker(_L("When enabled, Questionable abandons the quest instead of turning it in. " +
-                "This setting is reset to Off when the plugin is loaded to avoid confusion with quests not being completed."));
 
             using (ImRaii.PushIndent())
             {
                 using (ImRaii.Disabled(!preventQuestCompletion || !abandonBeforeComplete))
                 {
-                    DrawCheckbox(_L("Remove from Priority Quests when abandoned"),
+                    DrawSwitch(_L("Remove from Priority Quests when abandoned"),
                         () => Configuration.Advanced.RemoveFromPriorityWhenAbandoned,
-                        value => Configuration.Advanced.RemoveFromPriorityWhenAbandoned = value);
+                        value => Configuration.Advanced.RemoveFromPriorityWhenAbandoned = value,
+                        _L("When enabled, Questionable also removes an abandoned quest from Priority Quests. " +
+                           "This setting is reset to Off when the plugin is loaded to avoid confusion with quests not being completed."));
                 }
-
-                ImGuiComponents.HelpMarker(_L("When enabled, Questionable also removes an abandoned quest from Priority Quests. " +
-                    "This setting is reset to Off when the plugin is loaded to avoid confusion with quests not being completed."));
             }
         }
     }
@@ -159,7 +153,7 @@ internal sealed class DebugConfigComponent
     private void DrawReadouts()
     {
         using Genesis.Widgets.CardScope card = QstWidgets.TitledCard(_L("Debug readouts"));
-        bool debugOverlay = DrawCheckbox(_L("Enable debug overlay"),
+        bool debugOverlay = DrawSwitch(_L("Enable debug overlay"),
             () => Configuration.Advanced.DebugOverlay,
             value => Configuration.Advanced.DebugOverlay = value);
 
@@ -167,19 +161,19 @@ internal sealed class DebugConfigComponent
         {
             using (ImRaii.PushIndent())
             {
-                DrawCheckbox(_L("Show saved position"),
+                DrawSwitch(_L("Show saved position"),
                     () => Configuration.Advanced.ShowSavedPos,
                     value => Configuration.Advanced.ShowSavedPos = value);
-                DrawCheckbox(_L("Show flag position"),
+                DrawSwitch(_L("Show flag position"),
                     () => Configuration.Advanced.ShowFlagPos,
                     value => Configuration.Advanced.ShowFlagPos = value);
-                DrawCheckbox(_L("Enable combat data overlay"),
+                DrawSwitch(_L("Enable combat data overlay"),
                     () => Configuration.Advanced.CombatDataOverlay,
                     value => Configuration.Advanced.CombatDataOverlay = value);
             }
         }
 
-        bool showStatusInfo = DrawCheckbox(_L("Draw additional status information"),
+        bool showStatusInfo = DrawSwitch(_L("Draw additional status information"),
             () => Configuration.Advanced.AdditionalStatusInformation,
             value => Configuration.Advanced.AdditionalStatusInformation = value);
 
@@ -187,22 +181,22 @@ internal sealed class DebugConfigComponent
         {
             using (ImRaii.PushIndent())
             {
-                DrawCheckbox(_L("Show Tracked Quests"),
+                DrawSwitch(_L("Show Tracked Quests"),
                     () => Configuration.Advanced.ShowTracked,
                     value => Configuration.Advanced.ShowTracked = value);
-                DrawCheckbox(_L("Show Accepted/Complete Daily Quests"),
+                DrawSwitch(_L("Show Accepted/Complete Daily Quests"),
                     () => Configuration.Advanced.ShowDailies,
                     value => Configuration.Advanced.ShowDailies = value);
-                DrawCheckbox(_L("Show Director info"),
+                DrawSwitch(_L("Show Director info"),
                     () => Configuration.Advanced.ShowDirector,
                     value => Configuration.Advanced.ShowDirector = value);
-                DrawCheckbox(_L("Show Action Manager"),
+                DrawSwitch(_L("Show Action Manager"),
                     () => Configuration.Advanced.ShowActionManager,
                     value => Configuration.Advanced.ShowActionManager = value);
-                DrawCheckbox(_L("Show NG+ Chapter"),
+                DrawSwitch(_L("Show NG+ Chapter"),
                     () => Configuration.Advanced.ShowNewGamePlus,
                     value => Configuration.Advanced.ShowNewGamePlus = value);
-                DrawCheckbox(_L("Show Hovered Item"),
+                DrawSwitch(_L("Show Hovered Item"),
                     () => Configuration.Advanced.ShowHoveredItem,
                     value => Configuration.Advanced.ShowHoveredItem = value);
             }

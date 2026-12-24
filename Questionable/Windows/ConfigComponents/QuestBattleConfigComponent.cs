@@ -287,7 +287,7 @@ internal sealed class QuestBattleConfigComponent : ConfigComponent, IDisposable
     private void DrawMainScenarioTab()
     {
         (int totalEnabled, int totalCount) = GetMainScenarioCounts();
-        using ImRaii.TabItemDisposable tab = ImRaii.TabItem(_LF("Main Scenario Quests ({0}/{1})", totalEnabled, totalCount) + "###MSQ");
+        using ImRaii.TabItemDisposable tab = Genesis.Widgets.Tab(_LF("Main Scenario Quests ({0}/{1})", totalEnabled, totalCount) + "###MSQ");
         if (!tab)
             return;
 
@@ -401,7 +401,7 @@ internal sealed class QuestBattleConfigComponent : ConfigComponent, IDisposable
     private void DrawJobQuestTab()
     {
         (int totalEnabled, int totalCount) = GetJobQuestCounts();
-        using ImRaii.TabItemDisposable tab = ImRaii.TabItem(_LF("Class/Job Quests ({0}/{1})", totalEnabled, totalCount) + "###JobQuests");
+        using ImRaii.TabItemDisposable tab = Genesis.Widgets.Tab(_LF("Class/Job Quests ({0}/{1})", totalEnabled, totalCount) + "###JobQuests");
         if (!tab)
             return;
 
@@ -459,7 +459,7 @@ internal sealed class QuestBattleConfigComponent : ConfigComponent, IDisposable
     private void DrawRoleQuestTab()
     {
         (int totalEnabled, int totalCount) = GetRoleQuestCounts();
-        using ImRaii.TabItemDisposable tab = ImRaii.TabItem(_LF("Role Quests ({0}/{1})", totalEnabled, totalCount) + "###RoleQuests");
+        using ImRaii.TabItemDisposable tab = Genesis.Widgets.Tab(_LF("Role Quests ({0}/{1})", totalEnabled, totalCount) + "###RoleQuests");
         if (!tab)
             return;
 
@@ -525,7 +525,7 @@ internal sealed class QuestBattleConfigComponent : ConfigComponent, IDisposable
     private void DrawOtherQuestTab()
     {
         (int totalEnabled, int totalCount) = GetOtherQuestCounts();
-        using ImRaii.TabItemDisposable tab = ImRaii.TabItem(_LF("Other Quests ({0}/{1})", totalEnabled, totalCount) + "###MiscQuests");
+        using ImRaii.TabItemDisposable tab = Genesis.Widgets.Tab(_LF("Other Quests ({0}/{1})", totalEnabled, totalCount) + "###MiscQuests");
         if (!tab)
             return;
 

@@ -43,7 +43,7 @@ internal sealed class QuestJournalComponent
             }
         }
 
-        ImGuiComponents.HelpMarker(_L("Right-click a quest or a group to add it to Priority Quests."));
+        Genesis.Widgets.HelpMarker(_L("Right-click a quest or a group to add it to Priority Quests."));
 
         ImGui.SameLine();
         ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X - ImGui.CalcTextSize("9999").X - ImGui.GetStyle().ItemSpacing.X);

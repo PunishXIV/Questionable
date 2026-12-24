@@ -164,8 +164,7 @@ internal sealed partial class ActiveQuestComponent
 
             if (ImGui.IsItemHovered())
                 QstWidgets.Tooltip(_L("Cancel what is left after the run: travel, commands, logging out or the next character."));
-            ImGui.SameLine();
-            ImGui.TextColored(QstTheme.Amber, ending);
+            DrawStatusText(ending, QstTheme.Amber);
         }
 
         if (retainerPass.Status is { } pass)
@@ -174,8 +173,7 @@ internal sealed partial class ActiveQuestComponent
                 retainerPass.Cancel();
             if (ImGui.IsItemHovered())
                 QstWidgets.Tooltip(_L("Don't log back in to this character or resume questing after AutoRetainer's pass. The pass itself keeps going."));
-            ImGui.SameLine();
-            ImGui.TextColored(QstTheme.Accent, pass);
+            DrawStatusText(pass, QstTheme.Accent);
         }
 
         if (characterRun.Status is not { } status)
@@ -185,8 +183,14 @@ internal sealed partial class ActiveQuestComponent
             characterRun.Cancel();
         if (ImGui.IsItemHovered())
             QstWidgets.Tooltip(_L("Cancel the character list. Questing on the current character keeps going."));
+        DrawStatusText(status, QstTheme.Accent);
+    }
+
+    private static void DrawStatusText(string text, Vector4 color)
+    {
         ImGui.SameLine();
-        ImGui.TextColored(QstTheme.Accent, status);
+        using ImRaii.TextWrapDisposable wrap = ImRaii.TextWrapPos(0);
+        ImGui.TextColored(color, text);
     }
 
     private void DrawCurrentQuest(QuestController.QuestProgress currentQuest, QuestController.ECurrentQuestType? currentQuestType, bool isMinimized)

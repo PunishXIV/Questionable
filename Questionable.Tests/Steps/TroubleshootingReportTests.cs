@@ -303,7 +303,7 @@ public sealed class TroubleshootingReportTests
     public void FailedRoutes_NewestOwnTen()
     {
         IEnumerable<string> reports = Enumerable.Range(1, 12)
-            .Select(x => $"route report\nCaller: Questionable\nFrom: Alt Name {x};")
+            .Select(x => string.Create(CultureInfo.InvariantCulture, $"route report\nCaller: Questionable\nFrom: Alt Name {x};"))
             .Prepend("route report\nCaller: AutoDuty\n");
 
         string text = TroubleshootingReport.FailedRoutes(reports, ["Alt Name"])!;

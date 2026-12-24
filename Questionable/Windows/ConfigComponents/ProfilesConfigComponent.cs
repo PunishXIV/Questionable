@@ -170,7 +170,7 @@ internal sealed class ProfilesConfigComponent
         // Wrapping at the full width pushes the help marker past the card edge.
         using (ImRaii.TextWrapPos(ImGui.GetCursorPosX() + Widgets.Available - ImGui.GetFrameHeight() - ImGui.GetStyle().ItemSpacing.X))
             ImGui.TextUnformatted(_L("Tick characters to quest on them in a row. Start on a ticked one; when its run ends, Questionable moves to the next. Each uses its own profile and stop conditions."));
-        ImGuiComponents.HelpMarker(_L("The run-end commands on the Stopping page run for every character; logging out or closing the game only happens after the last one."));
+        Genesis.Widgets.HelpMarker(_L("The run-end commands on the Stopping page run for every character; logging out or closing the game only happens after the last one."));
         DrawSwitch(_L("Stop at duties without Duty Support"),
             () => Configuration.Characters.StopAtGroupDuties,
             value => Configuration.Characters.StopAtGroupDuties = value,

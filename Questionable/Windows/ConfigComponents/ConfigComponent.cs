@@ -79,23 +79,6 @@ internal abstract class ConfigComponent(IDalamudPluginInterface pluginInterface,
         }, help);
     }
 
-    protected bool DrawCheckbox(string label, Func<bool> get, Action<bool> set, string? help = null)
-    {
-        bool value = get();
-        if (ImGui.Checkbox(label, ref value))
-        {
-            set(value);
-            Save();
-        }
-
-        if (help != null)
-        {
-            ImGuiComponents.HelpMarker(help);
-        }
-
-        return value;
-    }
-
     protected static string FormatLevel(int level, bool includePrefix = true)
     {
         if (level == 0)
