@@ -3,11 +3,12 @@
 [RegisterSingleton]
 internal sealed class YesAlreadyIpc : Ipc, IDisposable
 {
+    private const string StopRequestsTag = "YesAlready.StopRequests";
+
     public override string InternalName => "YesAlready";
     public override bool IsReady() => IsLoaded();
-    private readonly EzIPCDisposalToken[] _disposalTokens;
-    [EzIPC("IsPluginEnabled")] private readonly Func<bool> _isPluginEnabled = null!;
-    [EzIPC("SetPluginEnabled")] private readonly Action<bool> _setPluginEnabled = null!;
+    private readonly IDalamudPluginInterface _pluginInterface;
+    private readonly HashSet<string> _stopRequests;
     private readonly IClientState _clientState;
 
     private readonly IFramework _framework;
@@ -15,21 +16,20 @@ internal sealed class YesAlreadyIpc : Ipc, IDisposable
     private readonly QuestController _questController;
     private readonly TerritoryData _territoryData;
 
-    // Only true while Questionable turned YesAlready off.
-    private bool _disabledByQuestionable;
-
-    public YesAlreadyIpc(IFramework framework,
+    public YesAlreadyIpc(IDalamudPluginInterface pluginInterface,
+        IFramework framework,
         QuestController questController,
         TerritoryData territoryData,
         IClientState clientState,
         ILogger<YesAlreadyIpc> logger)
     {
+        _pluginInterface = pluginInterface;
         _framework = framework;
         _questController = questController;
         _territoryData = territoryData;
         _clientState = clientState;
         _logger = logger;
-        _disposalTokens = EzIPC.Init(this, InternalName, SafeWrapper.IPCException);
+        _stopRequests = pluginInterface.GetOrCreateData<HashSet<string>>(StopRequestsTag, () => []);
 
         _framework.Update += OnUpdate;
     }
@@ -37,48 +37,21 @@ internal sealed class YesAlreadyIpc : Ipc, IDisposable
     public void Dispose()
     {
         _framework.Update -= OnUpdate;
-        IpcInvoke.TryOnFrameworkThread(_framework, () =>
-        {
-            if (IsPluginLoaded(InternalName) && _disabledByQuestionable && !_isPluginEnabled())
-            {
-                _logger.LogDebug("Re-enabling YesAlready on dispose");
-                _setPluginEnabled(true);
-            }
-
-            _disabledByQuestionable = false;
-            DisposeAll(_disposalTokens);
-        }, _logger);
+        IpcInvoke.TryOnFrameworkThread(_framework,
+            () => SetPaused(_stopRequests, _pluginInterface.InternalName, false), _logger);
+        _pluginInterface.RelinquishData(StopRequestsTag);
     }
 
     private void OnUpdate(IFramework framework)
     {
-        if (!IsPluginLoaded(InternalName))
-            return;
-
         bool hasActiveQuest = (_questController.IsRunning ||
                                _questController.AutomationType != QuestController.EAutomationType.Manual) &&
                               !_territoryData.IsDutyInstance(_clientState.TerritoryType);
-        (bool? setEnabled, _disabledByQuestionable) =
-            DecideToggle(hasActiveQuest, _isPluginEnabled(), _disabledByQuestionable);
-        if (setEnabled is { } enabled)
-        {
-            _logger.LogDebug("Requested YesAlready {State}", enabled ? "on" : "off");
-            _setPluginEnabled(enabled);
-        }
+        if (SetPaused(_stopRequests, _pluginInterface.InternalName, hasActiveQuest))
+            _logger.LogDebug("YesAlready {State}", hasActiveQuest ? "paused" : "resumed");
     }
 
-    internal static (bool? SetEnabled, bool DisabledByQuestionable) DecideToggle(bool hasActiveQuest, bool isEnabled,
-        bool disabledByQuestionable)
-    {
-        if (hasActiveQuest)
-        {
-            if (isEnabled && !disabledByQuestionable)
-                return (false, true);
-            return (null, disabledByQuestionable);
-        }
-
-        if (disabledByQuestionable && !isEnabled)
-            return (true, false);
-        return (null, false);
-    }
+    // Asked every frame: YesAlready empties the set when it loads.
+    internal static bool SetPaused(HashSet<string> requests, string name, bool paused) =>
+        paused ? requests.Add(name) : requests.Remove(name);
 }

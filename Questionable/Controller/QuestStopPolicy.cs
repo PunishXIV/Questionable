@@ -27,6 +27,7 @@ internal sealed class QuestStopPolicy
     private readonly Action? _saveConfig;
     private readonly Func<bool> _isTraveling;
     private readonly Func<bool> _hasLifestream;
+    private readonly Action _goHome;
     private Ending? _ending;
 
     public QuestStopPolicy(Configuration configuration, NotificationMasterIpc notifications,
@@ -35,16 +36,17 @@ internal sealed class QuestStopPolicy
         : this(configuration, notifications.NotifyOnFailure, notifications.Notify,
             command => Run(command, commands.ProcessCommand, chatFunctions.ExecuteCommand), chatGui, logger,
             () => pluginInterface.SavePluginConfig(configuration), () => lifestream.IsBusy,
-            () => lifestream.IsLoaded())
+            () => lifestream.IsLoaded(), lifestream.GoHome)
     {
     }
 
     internal QuestStopPolicy(Configuration configuration, Action<string> notifyOnFailure, Action<string> notify,
         Action<string> runCommand, IChatGui chatGui, ILogger<QuestStopPolicy> logger, Action? saveConfig = null,
-        Func<bool>? isTraveling = null, Func<bool>? hasLifestream = null)
+        Func<bool>? isTraveling = null, Func<bool>? hasLifestream = null, Action? goHome = null)
     {
         _isTraveling = isTraveling ?? (() => false);
         _hasLifestream = hasLifestream ?? (() => true);
+        _goHome = goHome ?? (() => { });
         _configuration = configuration;
         _notifyOnFailure = notifyOnFailure;
         _notify = notify;
@@ -111,7 +113,9 @@ internal sealed class QuestStopPolicy
         bool nextCharacter = StopHandler?.Invoke(!endsList) == true;
         EEndAction action = endAction ?? stop.EndAction;
         string? final = nextCharacter ? null : GetCommand(action);
-        string? travel = GetCommand(stop.Destination);
+        Action? travel = stop.Destination == EDestination.HomeWorld ? _goHome
+            : GetCommand(stop.Destination) is { } command ? () => _runCommand(command)
+            : null;
         if (travel != null && !_hasLifestream())
         {
             Print(_L("'Go to' needs Lifestream, so Questionable stays here."));
@@ -120,7 +124,7 @@ internal sealed class QuestStopPolicy
 
         DateTime now = DateTime.Now;
         if (travel != null)
-            TryRun(() => _runCommand(travel), "travel");
+            TryRun(travel, "travel");
 
         _ending = new Ending
         {
@@ -213,7 +217,6 @@ internal sealed class QuestStopPolicy
 
     internal static string? GetCommand(EDestination destination) => destination switch
     {
-        EDestination.HomeWorld => "/li",
         EDestination.Auto => "/li auto",
         EDestination.Inn => "/li inn",
         EDestination.PrivateEstate => "/li home",
