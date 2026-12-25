@@ -174,7 +174,6 @@ internal sealed unsafe class GameQuestState(
 
     public short GetClassJobLevel(Job classJob) => classJob.Level();
 
-    public byte StartTown => PlayerState.Instance()->StartTown;
     public byte MaxExpansion => PlayerState.Instance()->MaxExpansion;
     public byte FirstClass => PlayerState.Instance()->FirstClass;
     public byte GrandCompany => PlayerState.Instance()->GrandCompany;

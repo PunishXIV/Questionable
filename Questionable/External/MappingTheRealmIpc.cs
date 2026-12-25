@@ -19,7 +19,7 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     [EzIPC("PathToArea")] private readonly Func<uint, Vector3, float, bool, MovementOptions?, Task> _pathToArea = null!;
     [EzIPC("PathToInteractable")] private readonly Func<uint, Vector3, uint, float, MovementOptions?, Task> _pathToInteractable = null!;
     [EzIPC("PathToInteractableById")] private readonly Func<uint, uint, float, MovementOptions?, Task> _pathToInteractableById = null!;
-    [EzIPC("PathToNearestEobj")] private readonly Func<uint[], MovementOptions?, Task> _pathToNearestEobj = null!;
+    [EzIPC("PathToNearestInteractable")] private readonly Func<uint[], MovementOptions?, Task> _pathToNearestInteractable = null!;
     [EzIPC("CanReach")] private readonly Func<uint, Vector3, CancellationToken, MovementOptions?, Task<bool>> _canReach = null!;
     [EzIPC("Stop")] private readonly Action _stop = null!;
     [EzIPC("GetUnlocks")] private readonly Func<uint, (byte Kind, uint DataId, uint UnlockId, Vector3 Position, bool Unlocked, bool Available)[]> _getUnlocks = null!;
@@ -88,12 +88,12 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
         return Track(() => _pathToArea(territoryId, center, radius, withHeight, options));
     }
 
-    public Task TravelToNearest(uint[] objectIds)
+    public Task TravelToNearest(uint[] dataIds)
     {
-        _logger.LogDebug("Asking MappingTheRealm for a route to the nearest of {Objects}", string.Join(", ", objectIds));
+        _logger.LogDebug("Asking MappingTheRealm for a route to the nearest of {Count} targets", dataIds.Length);
         MovementOptions? options = Options(null);
-        LastCall = "PathToNearestEobj";
-        return Track(() => _pathToNearestEobj(objectIds, options));
+        LastCall = "PathToNearestInteractable";
+        return Track(() => _pathToNearestInteractable(dataIds, options));
     }
 
     private MovementOptions? Options(MovementOptions? options) =>

@@ -6714,12 +6714,12 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
-    <Key>Between quests, Questionable repairs gear below the set condition: with Dark Matter when one of your crafters can, otherwise at your Grand Company's mender (or your starting city's) for gil.</Key>
-    <Value lang="en">Between quests, Questionable repairs gear below the set condition: with Dark Matter when one of your crafters can, otherwise at your Grand Company's mender (or your starting city's) for gil.</Value>
-    <Value lang="ja-jp">クエストの合間に、耐久度が設定値未満の装備を修理します。クラフターで修理可能ならダークマターを使い、それ以外は所属グランドカンパニー（または開始都市）の修理屋でギルを払います。</Value>
-    <Value lang="zh-cn">任务之间修理耐久低于设定值的装备。生产职业可修理时使用暗物质，否则前往所属大国防联军（或初始主城）的修理商支付金币修理。</Value>
-    <Value lang="zh-tw">任務之間修理耐久低於設定值的裝備。生產職業可修理時使用暗物質，否則前往所屬大國防聯軍（或初始主城）的修理商支付金幣修理。</Value>
-    <Value lang="ko">퀘스트 사이에 Questionable이 설정한 내구도 아래의 장비를 수리합니다: 제작자가 할 수 있으면 암흑물질로, 아니면 총사령부(또는 시작 도시)의 수리공에게 길을 내고 수리합니다.</Value>
+    <Key>Between quests, Questionable repairs gear below the set condition: with Dark Matter when one of your crafters can, otherwise at the nearest mender for gil.</Key>
+    <Value lang="en">Between quests, Questionable repairs gear below the set condition: with Dark Matter when one of your crafters can, otherwise at the nearest mender for gil.</Value>
+    <Value lang="ja-jp">クエストの合間に、耐久度が設定値未満の装備を修理します。クラフターで修理可能ならダークマターを使い、それ以外は最寄りの修理屋でギルを払います。</Value>
+    <Value lang="zh-cn">任务之间修理耐久低于设定值的装备。生产职业可修理时使用暗物质，否则前往最近的修理商支付金币修理。</Value>
+    <Value lang="zh-tw">任務之間修理耐久低於設定值的裝備。生產職業可修理時使用暗物質，否則前往最近的修理商支付金幣修理。</Value>
+    <Value lang="ko">퀘스트 사이에 Questionable이 설정한 내구도 아래의 장비를 수리합니다: 제작자가 할 수 있으면 암흑물질로, 아니면 가장 가까운 수리공에게 길을 내고 수리합니다.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->

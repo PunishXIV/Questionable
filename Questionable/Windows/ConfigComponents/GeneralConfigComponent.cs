@@ -374,7 +374,7 @@ internal sealed class GeneralConfigComponent : ConfigComponent
         bool repairGear = DrawSwitch(_L("Repair gear"),
             () => Configuration.General.RepairGear,
             value => Configuration.General.RepairGear = value,
-            _L("Between quests, Questionable repairs gear below the set condition: with Dark Matter when one of your crafters can, otherwise at your Grand Company's mender (or your starting city's) for gil."));
+            _L("Between quests, Questionable repairs gear below the set condition: with Dark Matter when one of your crafters can, otherwise at the nearest mender for gil."));
 
         using (ImRaii.Disabled(!repairGear))
         using (ImRaii.PushIndent())

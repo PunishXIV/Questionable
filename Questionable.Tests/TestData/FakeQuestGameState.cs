@@ -60,7 +60,6 @@ internal sealed class FakeQuestGameState : IQuestGameState
     public IReadOnlyList<short> ClassJobLevels { get; set; } = [];
     public Dictionary<Job, short> JobLevels { get; } = [];
     public short GetClassJobLevel(Job classJob) => JobLevels.GetValueOrDefault(classJob, CurrentLevel);
-    public byte StartTown { get; set; } = 1;
     public byte MaxExpansion { get; set; } = (byte)EExpansionVersion.Dawntrail;
     public byte FirstClass { get; set; }
     public byte GrandCompany { get; set; }

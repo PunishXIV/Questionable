@@ -14,24 +14,23 @@ namespace Questionable.Controller.Steps.Shared;
 internal static class Repair
 {
     private const uint RepairAction = 6;
+    private const uint RepairTalk = 720915; // CmnDefNpcRepair
     private const float ConditionPerPercent = 300f;
     private static readonly BetweenQuests.Backoff Retry = new();
 
     internal static bool Active { get; private set; }
 
-    internal sealed record Mender(uint NpcId, uint TerritoryId, Vector3 Position);
+    // The menders named in the script can be locked behind a quest (1008910).
+    internal static uint[] FindMenders(IEnumerable<ENpcBase> npcs, CustomTalk talk)
+    {
+        HashSet<uint> locked = [.. talk.Script.Where(x => x.ScriptInstruction.ExtractText().StartsWith("ENPC_", StringComparison.Ordinal))
+            .Select(x => x.ScriptArg)];
+        return [.. npcs.Where(x => !locked.Contains(x.RowId) && x.ENpcData.Any(y => y.RowId == talk.RowId)).Select(x => x.RowId)];
+    }
 
-    // Grand Company headquarters menders, the same ones AutoDuty uses.
-    internal static readonly Mender[] Menders =
-    [
-        new(1003251, 128, new(17.715698f, 40.200005f, 3.9520264f)), // Maelstrom, Limsa Lominsa
-        new(1000394, 132, new(24.826416f, -8f, 93.18677f)), // Twin Adder, Gridania
-        new(1004416, 130, new(32.85266f, 6.999999f, -81.31531f)), // Immortal Flames, Ul'dah
-    ];
-
-    // Grand Companies and starting cities share the order 1 Limsa, 2 Gridania, 3 Ul'dah.
-    internal static Mender ChooseMender(byte grandCompany, byte startTown) =>
-        Menders[Math.Clamp((grandCompany is >= 1 and <= 3 ? grandCompany : startTown) - 1, 0, Menders.Length - 1)];
+    // Many menders list their shops first.
+    internal static int RepairEntry(IEnumerable<string> entries, string repairOption) =>
+        entries.ToList().FindIndex(x => GameFunctions.GameStringEquals(repairOption, x));
 
     internal static bool IsWorn(ushort condition, int belowPercent) => condition / ConditionPerPercent < belowPercent;
 
@@ -73,12 +72,14 @@ internal static class Repair
         Configuration configuration,
         QuestFunctions questFunctions,
         GameFunctions gameFunctions,
-        IQuestGameState gameState,
         ICondition condition,
         IDataManager dataManager,
         QuestPriorityManager priorityManager,
         ILogger<Factory> logger) : ITaskFactory
     {
+        private readonly Lazy<uint[]> _menders = new(() => FindMenders(dataManager.GetExcelSheet<ENpcBase>(),
+            dataManager.GetExcelSheet<CustomTalk>().GetRow(RepairTalk)));
+
         public IEnumerable<ITask> CreateAllTasks(Quest quest, QuestSequence sequence, QuestStep step)
         {
             int belowPercent = configuration.General.RepairBelowPercent;
@@ -93,26 +94,26 @@ internal static class Repair
             if (worn.All(x => CanSelfRepair(dataManager, x)))
             {
                 logger.LogInformation("Repairing {Count} worn items with Dark Matter", worn.Count);
-                return [new Take(0, belowPercent), new Done()];
+                return [new Take([], belowPercent), new Done()];
             }
 
-            Mender mender = ChooseMender(gameState.GrandCompany, gameState.StartTown);
-            logger.LogInformation("Repairing {Count} worn items at mender {NpcId}", worn.Count, mender.NpcId);
+            logger.LogInformation("Repairing {Count} worn items at the nearest mender", worn.Count);
             return
             [
-                new Travel.Task(mender.TerritoryId, mender.Position, mender.NpcId),
-                new Take(mender.NpcId, belowPercent),
+                new Travel.Task(0, null, null, AnyOf: _menders.Value),
+                new Take(_menders.Value, belowPercent),
                 new Done(),
             ];
         }
     }
 
-    internal sealed record Take(uint NpcId, int BelowPercent) : ITask
+    internal sealed record Take(uint[] Menders, int BelowPercent) : ITask
     {
-        public override string ToString() => NpcId == 0 ? "SelfRepair" : $"Repair({NpcId})";
+        public override string ToString() => Menders.Length == 0 ? "SelfRepair" : "Repair(nearest mender)";
     }
 
-    internal sealed class TakeExecutor(GameFunctions gameFunctions, ICondition condition, ILogger<TakeExecutor> logger)
+    internal sealed class TakeExecutor(GameFunctions gameFunctions, ICondition condition, IObjectTable objectTable,
+        IDataManager dataManager, ILogger<TakeExecutor> logger)
         : TaskExecutor<Take>, IStoppable
     {
         private static readonly TimeSpan GiveUpAfter = TimeSpan.FromSeconds(60);
@@ -164,7 +165,7 @@ internal static class Repair
                 return ETaskResult.StillRunning;
             }
 
-            if (Task.NpcId == 0)
+            if (Task.Menders.Length == 0)
             {
                 ActionManager.Instance()->UseAction(ActionType.GeneralAction, RepairAction);
                 _nextTry = DateTime.Now.AddSeconds(2);
@@ -173,11 +174,16 @@ internal static class Repair
 
             if (GenericHelpers.TryGetAddonMaster<AddonMaster.SelectIconString>(out var iconMenu) && iconMenu.IsAddonReady)
             {
-                iconMenu.Entries[0].Select();
+                string option = dataManager.GetExcelSheet<CustomTalk>().GetRow(RepairTalk).MainOption.ExtractText();
+                int entry = RepairEntry(iconMenu.Entries.Select(x => x.Text), option);
+                if (entry >= 0)
+                    iconMenu.Entries[entry].Select();
                 return ETaskResult.StillRunning;
             }
 
-            NpcVisit.Talk(Task.NpcId, gameFunctions, condition, ref _nextTry);
+            if (objectTable[0] is { } player && objectTable.Where(x => Task.Menders.Contains(GameFunctions.GetBaseId(x)))
+                    .MinBy(x => Vector3.Distance(x.Position, player.Position)) is { } mender)
+                NpcVisit.Talk(GameFunctions.GetBaseId(mender), gameFunctions, condition, ref _nextTry);
             return ETaskResult.StillRunning;
         }
 
