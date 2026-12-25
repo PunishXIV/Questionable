@@ -1,4 +1,4 @@
-import { getStatus, type PathStatus } from "./status";
+import { getStatus, questList, type PathStatus } from "./status";
 
 export const DASHBOARD_URL = "https://qst-reports.kagekazu.workers.dev/";
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -119,11 +119,12 @@ export function zipMessage(zip: ZipNotice, names: Record<string, string> = {}): 
 }
 
 // The status page's rules (evaluate() in dashboard.ts), on each quest's newest path.
-export function statusGroups(quests: Record<string, Record<string, PathStatus>>, now: number):
+export function statusGroups(quests: Record<string, Record<string, PathStatus>>, now: number, all: string[] = []):
   { issues: number; review: number; verified: number } {
   const cutoff = now - RECENT_MS;
   const recent = (at: number | null) => at !== null && at >= cutoff;
-  const counts = { issues: 0, review: 0, verified: 0 };
+  // A quest nobody has reported still needs verification.
+  const counts = { issues: 0, review: all.filter(quest => !(quest in quests)).length, verified: 0 };
   for (const paths of Object.values(quests)) {
     const s = Object.values(paths).sort((a, b) =>
       (b.lastReportAt ?? b.verifiedAt ?? 0) - (a.lastReportAt ?? a.verifiedAt ?? 0))[0];
@@ -168,7 +169,7 @@ export async function dailyCounts(env: Env, now: number): Promise<DailyCounts> {
     zips: zips?.n ?? 0,
     problemQuests,
     errorGroups,
-    ...statusGroups(quests, now),
+    ...statusGroups(quests, now, await questList()),
   };
 }
 

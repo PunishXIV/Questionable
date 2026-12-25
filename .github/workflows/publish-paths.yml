@@ -83,6 +83,9 @@ jobs:
           zip -r -q -X out/paths.zip QuestPaths/?.x*
           zip -q -X -j out/paths.zip manifest.json
 
+          # Every quest with a path; the report status page lists the ones nobody has reported yet.
+          python3 -c "import json, pathlib; print(json.dumps(sorted({p.stem.split('_')[0] for p in pathlib.Path('QuestPaths').glob('?.x*/**/*.json')})))" > out/quests.json
+
           SHA=$(sha256sum out/paths.zip | cut -d' ' -f1)
           BUNDLE_URL="https://github.com/${{ github.repository }}/releases/download/paths-${CHANNEL}/paths.zip"
 
@@ -117,6 +120,7 @@ jobs:
             Updated automatically when path data changes. This does not trigger a plugin release.
           files: |
             out/paths.zip
+            out/quests.json
             out/manifest-${{ steps.channel.outputs.channel }}.json
           draft: false
           prerelease: ${{ steps.channel.outputs.channel == 'testing' }}

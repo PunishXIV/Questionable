@@ -6,6 +6,8 @@ const WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
 const ADMIN_REPORT_LIMIT = 200;
 const STATUS_TTL_SECONDS = 600;
 const STATUS_CACHE_KEY = "https://qst-reports.internal/v2/status";
+const QUEST_LIST_URL = "https://github.com/PunishXIV/Questionable/releases/download/paths-latest/quests.json";
+const QUEST_LIST_TIMEOUT_MS = 5000;
 let memoryStatus: { body: string; expiresAt: number } | null = null;
 
 export interface PathStatus {
@@ -73,6 +75,26 @@ function questId(value: unknown): value is string {
 
 function eventId(value: unknown, allowZero = false): value is number {
   return typeof value === "number" && Number.isSafeInteger(value) && value >= (allowZero ? 0 : 1);
+}
+
+// Every quest with a path, published with the live path bundle; empty when it can't be read.
+export async function questList(): Promise<string[]> {
+  try {
+    const response = await fetch(QUEST_LIST_URL, {
+      cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": STATUS_TTL_SECONDS, "300-599": 0 } },
+      signal: AbortSignal.timeout(QUEST_LIST_TIMEOUT_MS),
+    });
+    const list: unknown = response.ok ? await response.json() : null;
+    return Array.isArray(list) ? list.filter(questId) : [];
+  } catch (error) {
+    console.error(error);
+    return [];
+  }
+}
+
+export async function getQuestList(): Promise<Response> {
+  const quests = await questList();
+  return quests.length > 0 ? cachedResponse(JSON.stringify({ quests })) : reply({ quests });
 }
 
 export async function getStatus(env: Env, now?: number): Promise<Response> {
