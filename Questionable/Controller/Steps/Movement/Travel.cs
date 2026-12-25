@@ -1,4 +1,6 @@
 using FFXIVClientStructs.FFXIV.Client.Game;
+using FFXIVClientStructs.FFXIV.Client.Game.Event;
+using Questionable.Controller.Steps.Interactions;
 using static Questionable.Controller.Steps.ITaskExecutor;
 using Route = System.Threading.Tasks.Task;
 
@@ -213,7 +215,15 @@ internal static class Travel
                 return;
             // There is no route out of a duty (261, 1640).
             if (WaitsInDuty(condition[ConditionFlag.BoundByDuty], clientState.TerritoryType == Task.TerritoryId))
+            {
+                if (FieldZone.CanLeave(clientState.TerritoryType, condition[ConditionFlag.InCombat]))
+                {
+                    logger.LogInformation("Leaving {Zone}, the next step is in {Target}", clientState.TerritoryType, Task.TerritoryId);
+                    EventFramework.LeaveCurrentContent(forced: false);
+                    _readyAfter = DateTime.Now.AddSeconds(5);
+                }
                 return;
+            }
 
             _waiting = false;
             if (Task.AnyOf is { } targets)

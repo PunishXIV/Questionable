@@ -13408,6 +13408,14 @@
     <Value lang="ko">장비가 {0}초 안에 수리되지 않았습니다</Value>
   </Entry>
   <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Interactions/FieldZone.cs -->
+    <Key>Questionable couldn't get you into {0}. Enter it yourself, then start Questionable again.</Key>
+    <Value lang="en">Questionable couldn't get you into {0}. Enter it yourself, then start Questionable again.</Value>
+    <Value lang="ja-jp">Questionableは{0}に入れませんでした。自分で入ってから、Questionableを再開してください。</Value>
+    <Value lang="zh-cn">Questionable 无法带你进入 {0}。请自行进入后重新启动 Questionable。</Value>
+    <Value lang="zh-tw">Questionable 無法帶你進入 {0}。請自行進入後重新啟動 Questionable。</Value>
+  </Entry>
+  <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/SwitchClassJob.cs -->
     <Key>No gearset found for {0}</Key>
     <Value lang="en">No gearset found for {0}</Value>
@@ -13487,15 +13495,6 @@
     <Value lang="zh-cn">无法将 {0} 转换为 {1}</Value>
     <Value lang="zh-tw">無法將 {0} 轉換為 {1}</Value>
     <Value lang="ko">{0}을(를) {1}(으)로 변환할 수 없습니다</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/Utils/PartyWatchDog.cs -->
-    <Key>you entered an unsupported area ({0})</Key>
-    <Value lang="en">you entered an unsupported area ({0})</Value>
-    <Value lang="ja-jp">非対応のエリアに入りました（{0}）</Value>
-    <Value lang="zh-cn">你进入了不支持的区域（{0}）</Value>
-    <Value lang="zh-tw">你進入了不支援的區域（{0}）</Value>
-    <Value lang="ko">지원하지 않는 지역에 들어갔습니다 ({0})</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Utils/PartyWatchDog.cs -->

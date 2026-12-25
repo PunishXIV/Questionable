@@ -6,17 +6,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 128,
-      "Steps": [
-        {
-          "InteractionType": "SwitchClass",
-          "TargetClass": "Marauder"
-        },
-        {
-          "DataId": 1000927,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,

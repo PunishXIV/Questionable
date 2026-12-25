@@ -349,6 +349,20 @@ public sealed class ImplicitStepsTests
     }
 
     [GameDataFact]
+    public void FieldZone_EntersFirst()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+        StageTargets stages = GameStages.Create(gameData);
+        string[] Steps(ushort id, byte stage) => [.. stages.For(id, stage).Select(x => x.Setup ?? x.ToStep())
+            .Select(x => $"{x.InteractionType} {x.DataId} {x.SkipConditions?.StepIf?.InTerritory.FirstOrDefault()}".Trim())];
+
+        Assert.Equal(["Interact 1032080 920", "AcceptQuest 1032428"], Steps(3942, 0));
+        Assert.Equal(["Interact 1032080 975", "CompleteQuest 1036752"], Steps(4084, 255));
+        Assert.Equal(["AcceptQuest 1000254"], Steps(1067, 0));
+    }
+
+    [GameDataFact]
     public void PickUp_AcceptsAtQuestGiver()
     {
         using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(

@@ -12,16 +12,6 @@
       "Steps": []
     },
     {
-      "Sequence": 2,
-      "TerritoryId": 400,
-      "Steps": [
-        {
-          "DataId": 1012077,
-          "InteractionType": "Interact"
-        }
-      ]
-    },
-    {
       "Sequence": 255,
       "Position": [379.91397, -69.42943, 695.07056],
       "NextQuestId": 1978,

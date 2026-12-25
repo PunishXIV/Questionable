@@ -6,17 +6,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "InteractionType": "SwitchClass",
-          "TargetClass": "Conjurer"
-        },
-        {
-          "DataId": 1000692,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,

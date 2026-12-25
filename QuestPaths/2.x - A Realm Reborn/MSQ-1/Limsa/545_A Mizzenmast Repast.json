@@ -24,20 +24,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 177,
-      "Steps": [
-        {
-          "DataId": 1001029,
-          "TerritoryId": 129,
-          "InteractionType": "Interact",
-          "TargetTerritoryId": 198
-        },
-        {
-          "DataId": 1002694,
-          "TerritoryId": 198,
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

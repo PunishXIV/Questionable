@@ -3,6 +3,7 @@ using ECommons.ExcelServices;
 using Lumina.Excel.Sheets;
 using Questionable.AutoGen;
 using Questionable.AutoGen.Analysis;
+using Questionable.Controller.Steps.Interactions;
 using ExcelQuest = Lumina.Excel.Sheets.Quest;
 
 namespace Questionable.Domain;
@@ -336,11 +337,21 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
     });
 
     // A class unlock quest sets up the new class's gear right after it is accepted (345).
-    private static StageTarget[] Setup(ExcelQuest quest, byte stage, uint territoryId) =>
-        stage == 1 && quest.ClassJobUnlock.RowId != 0
+    private StageTarget[] Setup(ExcelQuest quest, byte stage, uint territoryId) =>
+        territoryId is FieldZone.Bozja or FieldZone.Zadnor ? [EnterField(territoryId)]
+        : stage == 1 && quest.ClassJobUnlock.RowId != 0
             ? [.. new[] { EInteractionType.CreateGearset, EInteractionType.EquipRecommended, EInteractionType.UpdateGearset }
                 .Select(x => Gear(x, territoryId))]
             : [];
+
+    private StageTarget EnterField(uint territoryId) => new(EInteractionType.Interact, 0, territoryId, default)
+    {
+        Setup = new(EInteractionType.Interact, FieldZone.Sjeros, SpotOf(FieldZone.Sjeros, FieldZone.Gangos), FieldZone.Gangos)
+        {
+            TargetTerritoryId = (ushort)territoryId,
+            SkipConditions = new() { StepIf = new() { InTerritory = [territoryId] } },
+        },
+    };
 
     // The quest before hands out the first weapon of a class, or the crystal of a job, that nobody had until then (205, 1050).
     private StageTarget[] FirstGear(ExcelQuest quest, uint territoryId)
