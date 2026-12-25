@@ -15,7 +15,7 @@ const WEBHOOK = "https://discord.test/api/webhooks/1/token";
 const CHARACTER = "c".repeat(64);
 
 const NOTICE: ZipNotice = {
-  code: "ABC234", quest: "1189", kind: "mtr", version: "16.0.0.19", size: 4096,
+  code: "ABC234", quest: "1189", kind: "mtr", version: "16.1.0.0", size: 4096,
   sequence: 2, step: 3, territory: 205, task: "MoveTo", error: "No route was found",
 };
 
@@ -111,7 +111,7 @@ describe("zip notices", () => {
     });
     const response = await postZip(
       new Request("https://reports.test/v2/logs", { method: "POST", body }), env,
-      new URL(`https://reports.test/v2/logs?quest=1189&character=${CHARACTER}&kind=mtr&version=16.0.0.19`),
+      new URL(`https://reports.test/v2/logs?quest=1189&character=${CHARACTER}&kind=mtr&version=16.1.0.0`),
       async character => character, zip => stored.push(zip));
 
     expect(response.status).toBe(200);
