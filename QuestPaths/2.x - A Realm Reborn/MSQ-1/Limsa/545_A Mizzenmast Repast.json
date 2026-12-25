@@ -28,20 +28,6 @@
       "TerritoryId": 177,
       "Steps": [
         {
-          "DataId": 1001029,
-          "Position": [9.170593, 20.999403, -15.213318],
-          "TerritoryId": 129,
-          "InteractionType": "Interact",
-          "TargetTerritoryId": 198,
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANSEA009_00545_Q1_000_1",
-              "Yes": true
-            }
-          ]
-        },
-        {
           "DataId": 1002694,
           "Position": [-0.045776367, 1.6001425, -7.0039062],
           "TerritoryId": 198,

@@ -20,19 +20,6 @@
       "TerritoryId": 759,
       "Steps": [
         {
-          "DataId": 1024974,
-          "Position": [-10.330383, 0.19997318, 12.893799],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_STMBDD101_03070_EVENTAREA_WARP_100_027",
-              "Yes": true
-            }
-          ],
-          "TargetTerritoryId": 744
-        },
-        {
           "DataId": 1025552,
           "Position": [0.045776367, 0.021091362, -2.9145508],
           "TerritoryId": 744,

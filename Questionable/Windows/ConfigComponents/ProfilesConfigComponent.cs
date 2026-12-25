@@ -24,13 +24,13 @@ internal sealed class ProfilesConfigComponent
     {
         ImGui.TextWrapped(_L("A profile lets a character use different settings. It only stores what you change while editing it; everything else follows the default settings."));
 
-        using (QstWidgets.TitledCard(_L("Edit a profile")))
+        using (QstWidgets.Section(_L("Edit a profile")))
             DrawEditedProfile();
-        using (QstWidgets.TitledCard(_L("New profile")))
+        using (QstWidgets.Section(_L("New profile")))
             DrawCreateProfile();
-        using (QstWidgets.TitledCard(_L("Characters")))
+        using (QstWidgets.Section(_L("Characters")))
             DrawCharacters();
-        using (QstWidgets.TitledCard(_L("Shared settings")))
+        using (QstWidgets.Section(_L("Shared settings")))
             DrawShare();
     }
 
@@ -59,7 +59,7 @@ internal sealed class ProfilesConfigComponent
         {
             uint bit = 1u << i;
             bool ticked = (settings.ShareCategories & bit) != 0;
-            if (ImGui.Checkbox(labels[i] + "###ShareCategory" + i, ref ticked))
+            if (Widgets.Check(labels[i], ref ticked))
             {
                 settings.ShareCategories = ticked ? settings.ShareCategories | bit : settings.ShareCategories & ~bit;
                 Save();
@@ -171,11 +171,11 @@ internal sealed class ProfilesConfigComponent
         using (ImRaii.TextWrapPos(ImGui.GetCursorPosX() + Widgets.Available - ImGui.GetFrameHeight() - ImGui.GetStyle().ItemSpacing.X))
             ImGui.TextUnformatted(_L("Tick characters to quest on them in a row. Start on a ticked one; when its run ends, Questionable moves to the next. Each uses its own profile and stop conditions."));
         Genesis.Widgets.HelpMarker(_L("The run-end commands on the Stopping page run for every character; logging out or closing the game only happens after the last one."));
-        DrawSwitch(_L("Stop at duties without Duty Support"),
+        DrawCheck(_L("Stop at duties without Duty Support"),
             () => Configuration.Characters.StopAtGroupDuties,
             value => Configuration.Characters.StopAtGroupDuties = value,
             _L("Only while questing through the character list. For duties such as Thornmarch: each character stops there and the list moves on to the next, so you can run them together later. Applies even if the duty could be run unsynced."));
-        DrawSwitch(_L("Quest window stop buttons end the whole list"),
+        DrawCheck(_L("Quest window stop buttons end the whole list"),
             () => Configuration.Characters.StopButtonsEndList,
             value => Configuration.Characters.StopButtonsEndList = value,
             _L("Only while questing through the character list. A stop you arm in the quest window (after this quest, after the next accept, before the next zone trip, after attuning) normally ends just this character and the list moves on. With this on, the list ends there."));
@@ -229,7 +229,7 @@ internal sealed class ProfilesConfigComponent
                 ImGui.TableNextColumn();
                 ulong numericId = ulong.Parse(contentId, CultureInfo.InvariantCulture);
                 bool ticked = Configuration.Characters.EnabledIds.Contains(numericId);
-                if (ImGui.Checkbox("##Ticked", ref ticked))
+                if (QstWidgets.TickBox("Ticked", ref ticked))
                 {
                     if (ticked)
                         Configuration.Characters.EnabledIds.Add(numericId);
@@ -307,7 +307,7 @@ internal sealed class ProfilesConfigComponent
         ImGui.TableNextColumn();
         List<ulong> ids = [.. characters.Select(x => ulong.Parse(x.ContentId, CultureInfo.InvariantCulture))];
         bool all = ids.All(Configuration.Characters.EnabledIds.Contains);
-        if (ImGui.Checkbox("##Ticked", ref all))
+        if (QstWidgets.TickBox("Ticked", ref all))
         {
             Configuration.Characters.EnabledIds.RemoveAll(ids.Contains);
             if (all)

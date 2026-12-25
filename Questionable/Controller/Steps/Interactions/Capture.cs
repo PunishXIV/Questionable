@@ -176,7 +176,7 @@ internal static class Capture
             {
                 if (!movementController.IsPathRunning)
                     movementController.NavigateTo(EMovementType.Combat, target.BaseId, target.Position,
-                        new() { StopDistance = Reach - 0.5f });
+                        new() { StopDistance = Reach - 0.5f, TargetId = target.GameObjectId });
                 return ETaskResult.StillRunning;
             }
 

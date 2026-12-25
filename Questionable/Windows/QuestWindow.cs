@@ -49,6 +49,7 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
         IFramework framework,
         InteractionUiController interactionUiController,
         ConfigWindow configWindow,
+        JournalProgressWindow journalProgressWindow,
         QueueComponent queueComponent,
         PluginConfigComponent pluginConfigComponent)
         : base((configuration.Advanced.Debug ? "(!) " : "") + $"QST v{PluginVersion.ToString(4)}###Questionable",
@@ -93,6 +94,15 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
             AvailableClickthrough = true
         };
         TitleBarButtons.Add(_minimizeButton);
+
+        TitleBarButtons.Add(new()
+        {
+            Icon = FontAwesomeIcon.BookBookmark,
+            IconOffset = TitleBarIconOffset,
+            Click = _ => journalProgressWindow.ToggleOrUncollapse(),
+            Priority = TitleBarButtonPriority,
+            ShowTooltip = () => QstWidgets.Tooltip(_L("Journal Progress") + "\n" + _L("Quests, unlocks, allied societies and custom deliveries"))
+        });
 
         TitleBarButtons.Add(new()
         {
@@ -195,7 +205,7 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
                 }
             }
 
-            using ImRaii.TabItemDisposable upNext = ImRaii.TabItem(_L("Priority Quests") + "###UpNext",
+            using ImRaii.TabItemDisposable upNext = ImRaii.TabItem(QueueLabel() + "###UpNext",
                 _selectQueue ? ImGuiTabItemFlags.SetSelected : ImGuiTabItemFlags.None);
             _selectQueue = false;
             if (upNext)
@@ -214,20 +224,25 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
     {
         _activeQuestComponent.Draw(false);
         _quickAccessComponent.Draw();
-        ImGui.Spacing();
+        if (_aRealmRebornComponent.ShouldDraw && QstWidgets.SectionHeader(_L("A Realm Reborn"), "ARealmReborn"))
+            _aRealmRebornComponent.Draw();
 
-        using Genesis.Widgets.CardScope card = QstWidgets.Card();
-        if (_aRealmRebornComponent.ShouldDraw)
-            QstWidgets.FoldSection(_L("A Realm Reborn"), "ARealmReborn", _aRealmRebornComponent.Draw);
-
-        if (_eventInfoComponent.ShouldDraw)
-            QstWidgets.FoldSection(_L("Events"), "Events", _eventInfoComponent.Draw);
+        if (_eventInfoComponent.ShouldDraw && QstWidgets.SectionHeader(_L("Events"), "Events"))
+            _eventInfoComponent.Draw();
 
         int tasks = _remainingTasksComponent.Tasks.Count;
-        if ((_configuration.Advanced.Debug || _configuration.General.ShowRemainingTasks) && (tasks > 0 || _questController.IsRunning))
-            QstWidgets.FoldSection(_L("Remaining tasks"), "RemainingTasks", _remainingTasksComponent.Draw, tasks);
+        if ((_configuration.Advanced.Debug || _configuration.General.ShowRemainingTasks) && (tasks > 0 || _questController.IsRunning) &&
+            QstWidgets.SectionHeader(_L("Remaining tasks"), "RemainingTasks", tasks))
+            _remainingTasksComponent.Draw();
 
-        QstWidgets.FoldSection(_L("Target tools"), "PathTools", _creationUtilsComponent.Draw, defaultOpen: false);
+        if (QstWidgets.SectionHeader(_L("Target tools"), "PathTools", defaultOpen: false))
+            _creationUtilsComponent.Draw();
+    }
+
+    private string QueueLabel()
+    {
+        int count = _questController.PriorityManager.Quests.Count;
+        return _L("Priority Quests") + (count > 0 ? string.Create(CultureInfo.CurrentCulture, $" ({count})") : string.Empty);
     }
 
     private void OnQueueRequested(object? sender, EventArgs e)

@@ -56,6 +56,10 @@ public sealed class QuestPathGenerationTests(GameDataFixture fixture)
 
         Assert.NotNull(result);
         Assert.All(SequenceOf(result.Root, 2).Steps, step => Assert.Equal(EInteractionType.UseItem, step.InteractionType));
+
+        string journal = gameData.JournalText(481, 2);
+        Assert.NotEmpty(journal);
+        Assert.NotEqual(fixture.GameData!.JournalText(481, 2), journal);
     }
 
     [GameDataFact]

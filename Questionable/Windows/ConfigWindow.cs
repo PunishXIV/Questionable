@@ -15,8 +15,8 @@ internal sealed class ConfigWindow
     private readonly StopConditionComponent _stopConditionComponent;
     private readonly NotificationConfigComponent _notificationConfigComponent;
     private readonly GameIcons _gameIcons;
-    private readonly QstWidgets.MenuPage[] _pages;
-    private readonly QstWidgets.MenuSearch _search = new();
+    private readonly Genesis.MenuPage[] _pages;
+    private readonly Genesis.SideMenu _menu = new("QuestionableConfig");
     private readonly List<(string Page, string? Card, string Text)> _index = [];
     private Dictionary<string, (int Hits, HashSet<string> Cards)>? _matches;
     private string _matchedFor = string.Empty;
@@ -45,6 +45,8 @@ internal sealed class ConfigWindow
         _stopConditionComponent = stopConditionComponent;
         _notificationConfigComponent = notificationConfigComponent;
         _gameIcons = gameIcons;
+
+        _menu.Collapsed = WindowConfig.MenuCollapsed;
 
         // Saved as the last open page; don't rename.
         string playing = _L("Playing"), content = _L("Content"), automation = _L("Automation"), plugin = _L("Setup");
@@ -81,7 +83,7 @@ internal sealed class ConfigWindow
     public override void OnClose()
     {
         _profileController.ActivateCharacterProfile();
-        _search.Text = string.Empty;
+        _menu.Search = string.Empty;
     }
 
     public override void DrawContent()
@@ -94,19 +96,18 @@ internal sealed class ConfigWindow
             QstWidgets.ScrollToMark = true;
         }
 
-        bool collapsed = WindowConfig.MenuCollapsed;
-        using QstWidgets.PageScope content =
-            QstWidgets.SideMenu("QuestionableConfig", _pages, ref page, ref collapsed, _gameIcons.PluginIcon(), _search,
-                SaveTheme);
-        if (page != WindowConfig.Page || collapsed != WindowConfig.MenuCollapsed)
+        _menu.Draw(_pages, ref page, QstWidgets.MenuTexts, _gameIcons.PluginIcon(), search: true,
+            _matches?.ToDictionary(x => x.Key, x => x.Value.Hits, StringComparer.Ordinal));
+        if (page != WindowConfig.Page || _menu.Collapsed != WindowConfig.MenuCollapsed)
         {
             QstWidgets.ScrollToMark |= page != WindowConfig.Page && _matches != null;
             WindowConfig.Page = page;
-            WindowConfig.MenuCollapsed = collapsed;
+            WindowConfig.MenuCollapsed = _menu.Collapsed;
             SaveWindowConfig();
         }
 
-        if (!content)
+        using Genesis.SideMenu.PageScope content = QstWidgets.MenuPage(_menu, _pages.First(x => x.Id == page).Label, SaveTheme);
+        if (!content.Visible)
             return;
 
         if (_configuration.Profiles.Count > 0 && page is not ("Plugins" or "Profiles" or "About"))
@@ -137,11 +138,10 @@ internal sealed class ConfigWindow
 
     private bool UpdateSearch()
     {
-        string query = _search.Text.Trim();
+        string query = _menu.Search.Trim();
         if (query.Length < 2)
         {
             _matches = null;
-            _search.Hits = null;
             _matchedFor = string.Empty;
             return false;
         }
@@ -152,7 +152,6 @@ internal sealed class ConfigWindow
             return false;
 
         _matches = Match(_index, query);
-        _search.Hits = _matches.ToDictionary(x => x.Key, x => x.Value.Hits, StringComparer.Ordinal);
         _matchedFor = query;
         return true;
     }
@@ -168,7 +167,7 @@ internal sealed class ConfigWindow
         {
             if (child)
             {
-                foreach (QstWidgets.MenuPage page in _pages.Where(x => x.Id != "About"))
+                foreach (Genesis.MenuPage page in _pages.Where(x => x.Id != "About"))
                 {
                     string? card = null;
                     int start = _index.Count;

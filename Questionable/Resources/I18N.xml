@@ -2513,15 +2513,6 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
-    <Key>Manual (no active quest)</Key>
-    <Value lang="en">Manual (no active quest)</Value>
-    <Value lang="ja-jp">手動（アクティブなクエストなし）</Value>
-    <Value lang="zh-cn">手动（无进行中的任务）</Value>
-    <Value lang="zh-tw">手動（無進行中的任務）</Value>
-    <Value lang="ko">수동 (활성 퀘스트 없음)</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
     <Key>Simulated quest: </Key>
     <Value lang="en">Simulated quest: </Value>
     <Value lang="ja-jp">シミュレートクエスト：</Value>
@@ -2537,15 +2528,6 @@
     <Value lang="zh-cn">{0} ({1}) / {2} / {3}</Value>
     <Value lang="zh-tw">{0} ({1}) / {2} / {3}</Value>
     <Value lang="ko">{0} ({1}) / {2} / {3}</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
-    <Key>Quest: </Key>
-    <Value lang="en">Quest: </Value>
-    <Value lang="ja-jp">クエスト：</Value>
-    <Value lang="zh-cn">任务：</Value>
-    <Value lang="zh-tw">任務：</Value>
-    <Value lang="ko">퀘스트: </Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
@@ -2609,51 +2591,6 @@
     <Value lang="zh-cn">立即停止所有动作。</Value>
     <Value lang="zh-tw">立即停止所有動作。</Value>
     <Value lang="ko">모든 동작을 지금 중지합니다.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
-    <Key>Cancel scheduled stop after current quest.</Key>
-    <Value lang="en">Cancel scheduled stop after current quest.</Value>
-    <Value lang="ja-jp">現在のクエスト完了後の停止予約をキャンセル。</Value>
-    <Value lang="zh-cn">取消当前任务完成后的计划停止。</Value>
-    <Value lang="zh-tw">取消目前任務完成後的計劃停止。</Value>
-    <Value lang="ko">현재 퀘스트 완료 후 예약된 중지를 취소합니다.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
-    <Key>Stop after the current quest completes.</Key>
-    <Value lang="en">Stop after the current quest completes.</Value>
-    <Value lang="ja-jp">現在のクエスト完了後に停止。</Value>
-    <Value lang="zh-cn">当前任务完成后停止。</Value>
-    <Value lang="zh-tw">目前任務完成後停止。</Value>
-    <Value lang="ko">현재 퀘스트 완료 후 중지합니다.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
-    <Key>Cancel scheduled stop after accepting the next quest.</Key>
-    <Value lang="en">Cancel scheduled stop after accepting the next quest.</Value>
-    <Value lang="ja-jp">次のクエスト受注後の停止予約をキャンセル。</Value>
-    <Value lang="zh-cn">取消接受下一个任务后的计划停止。</Value>
-    <Value lang="zh-tw">取消接受下一個任務後的計劃停止。</Value>
-    <Value lang="ko">다음 퀘스트 수락 후 예약된 중지를 취소합니다.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
-    <Key>Stop after accepting the next quest.</Key>
-    <Value lang="en">Stop after accepting the next quest.</Value>
-    <Value lang="ja-jp">次のクエスト受注後に停止。</Value>
-    <Value lang="zh-cn">接受下一个任务后停止。</Value>
-    <Value lang="zh-tw">接受下一個任務後停止。</Value>
-    <Value lang="ko">다음 퀘스트 수락 후 중지합니다.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
-    <Key>Skip</Key>
-    <Value lang="en">Skip</Value>
-    <Value lang="ja-jp">スキップ</Value>
-    <Value lang="zh-cn">跳过</Value>
-    <Value lang="zh-tw">跳過</Value>
-    <Value lang="ko">건너뛰기</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
@@ -3063,15 +3000,6 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
-    <Key>Rebuild navmesh</Key>
-    <Value lang="en">Rebuild navmesh</Value>
-    <Value lang="ja-jp">ナビメッシュを再構築</Value>
-    <Value lang="zh-cn">重建导航网格</Value>
-    <Value lang="zh-tw">重建導航網格</Value>
-    <Value lang="ko">Navmesh 다시빌드</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
     <Key>MappingTheRealm is not available. Please install it first.</Key>
     <Value lang="en">MappingTheRealm is not available. Please install it first.</Value>
     <Value lang="ja-jp">MappingTheRealmが利用できません。先にインストールしてください。</Value>
@@ -3087,15 +3015,6 @@
     <Value lang="zh-cn">按住 CTRL 以启用此按钮。重建导航网格将需要一些时间。</Value>
     <Value lang="zh-tw">按住 CTRL 以啟用此按鈕。重建導航網格將需要一些時間。</Value>
     <Value lang="ko">이 버튼을 활성화하려면 CTRL 키를 누른 상태로 유지하십시오. 내비메시를 재구성하는 데는 다소 시간이 걸립니다.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
-    <Key>Reload data</Key>
-    <Value lang="en">Reload data</Value>
-    <Value lang="ja-jp">データを再読み込み</Value>
-    <Value lang="zh-cn">重新加载数据</Value>
-    <Value lang="zh-tw">重新載入資料</Value>
-    <Value lang="ko">데이터 새로고침</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
@@ -4534,15 +4453,6 @@
     <Value lang="zh-cn">在 {0} 结束</Value>
     <Value lang="zh-tw">{0} 後結束</Value>
     <Value lang="ko">{0} 후 종료</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
-    <Key>Pending</Key>
-    <Value lang="en">Pending</Value>
-    <Value lang="ja-jp">保留中</Value>
-    <Value lang="zh-cn">等待中</Value>
-    <Value lang="zh-tw">待處理</Value>
-    <Value lang="ko">대기 중</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/PathData/PathDataUpdater.cs -->
@@ -8619,30 +8529,12 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
-    <Key>Cancel scheduled stop after attuning.</Key>
-    <Value lang="en">Cancel scheduled stop after attuning.</Value>
-    <Value lang="ja-jp">交感後の停止予約を取り消します。</Value>
-    <Value lang="zh-cn">取消交感后停止的预约。</Value>
-    <Value lang="zh-tw">取消交感後停止的預約。</Value>
-    <Value lang="ko">교감 후 예약한 중지를 취소합니다.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
     <Key>Cancel the character list. Questing on the current character keeps going.</Key>
     <Value lang="en">Cancel the character list. Questing on the current character keeps going.</Value>
     <Value lang="ja-jp">キャラクターリストの実行を中止します。現在のキャラクターでのクエスト実行は継続します。</Value>
     <Value lang="zh-cn">取消角色列表。当前角色会继续执行任务。</Value>
     <Value lang="zh-tw">取消角色清單。目前角色會繼續執行任務。</Value>
     <Value lang="ko">캐릭터 목록을 취소합니다. 현재 캐릭터의 퀘스트 진행은 계속됩니다.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
-    <Key>Cancel the stop before the next zone trip.</Key>
-    <Value lang="en">Cancel the stop before the next zone trip.</Value>
-    <Value lang="ja-jp">次のエリア移動前の停止を取り消します。</Value>
-    <Value lang="zh-cn">取消下次跨区域移动前的停止。</Value>
-    <Value lang="zh-tw">取消下次跨區域移動前的停止。</Value>
-    <Value lang="ko">다음 지역 이동 전 중지를 취소합니다.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
@@ -8661,15 +8553,6 @@
     <Value lang="zh-cn">卡住了</Value>
     <Value lang="zh-tw">卡住了</Value>
     <Value lang="ko">막혔음</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
-    <Key>How did this quest's path go?</Key>
-    <Value lang="en">How did this quest's path go?</Value>
-    <Value lang="ja-jp">このクエストのルートはどうでしたか？</Value>
-    <Value lang="zh-cn">此任务路线运行得如何？</Value>
-    <Value lang="zh-tw">此任務路線執行得如何？</Value>
-    <Value lang="ko">이 퀘스트 경로는 어땠나요?</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
@@ -8725,39 +8608,12 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
-    <Key>Report how this quest's path went</Key>
-    <Value lang="en">Report how this quest's path went</Value>
-    <Value lang="ja-jp">このクエストのルートの動作を報告</Value>
-    <Value lang="zh-cn">报告此任务路线的运行情况</Value>
-    <Value lang="zh-tw">回報此任務路線的執行情況</Value>
-    <Value lang="ko">이 퀘스트 경로가 어땠는지 보고</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
     <Key>Something else</Key>
     <Value lang="en">Something else</Value>
     <Value lang="ja-jp">その他</Value>
     <Value lang="zh-cn">其他问题</Value>
     <Value lang="zh-tw">其他問題</Value>
     <Value lang="ko">기타</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
-    <Key>Stop after attuning to the next aetheryte.</Key>
-    <Value lang="en">Stop after attuning to the next aetheryte.</Value>
-    <Value lang="ja-jp">次のエーテライトと交感した後に停止します。</Value>
-    <Value lang="zh-cn">与下一个以太之光交感后停止。</Value>
-    <Value lang="zh-tw">與下一個乙太之光交感後停止。</Value>
-    <Value lang="ko">다음 에테라이트와 교감한 뒤 멈춥니다.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
-    <Key>Stop before the next trip to another zone.</Key>
-    <Value lang="en">Stop before the next trip to another zone.</Value>
-    <Value lang="ja-jp">次に別のエリアへ移動する前に停止します。</Value>
-    <Value lang="zh-cn">下次前往其他区域前停止。</Value>
-    <Value lang="zh-tw">下次前往其他區域前停止。</Value>
-    <Value lang="ko">다음에 다른 지역으로 이동하기 전에 멈춥니다.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
@@ -8793,24 +8649,6 @@
     <Value lang="zh-cn">此任务于版本{0}加入游戏。\n点击此处查看该版本的更新说明。</Value>
     <Value lang="zh-tw">此任務於版本{0}加入遊戲。\n點擊此處查看該版本的更新說明。</Value>
     <Value lang="ko">이 퀘스트는 패치 {0}에서 게임에 추가되었습니다.\n여기를 누르면 그 패치의 변경 사항을 봅니다.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
-    <Key>When this run ends</Key>
-    <Value lang="en">When this run ends</Value>
-    <Value lang="ja-jp">今回の実行終了時</Value>
-    <Value lang="zh-cn">本轮结束时</Value>
-    <Value lang="zh-tw">本輪結束時</Value>
-    <Value lang="ko">이 실행이 끝나면</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
-    <Key>When this run ends: {0}. Click to change it for this run only.</Key>
-    <Value lang="en">When this run ends: {0}. Click to change it for this run only.</Value>
-    <Value lang="ja-jp">今回の実行終了時：{0}。クリックすると、今回のみの設定を変更できます。</Value>
-    <Value lang="zh-cn">本轮结束时：{0}。点击可仅修改本轮设置。</Value>
-    <Value lang="zh-tw">本輪結束時：{0}。點擊可僅修改本輪設定。</Value>
-    <Value lang="ko">이 실행이 끝나면: {0}. 누르면 이번 실행에서만 바꿉니다.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
@@ -9098,15 +8936,6 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
-    <Key>Clear Boss Mod obstacle maps</Key>
-    <Value lang="en">Clear Boss Mod obstacle maps</Value>
-    <Value lang="ja-jp">Boss Modの障害物マップを消去</Value>
-    <Value lang="zh-cn">清除 Boss Mod 障碍物地图</Value>
-    <Value lang="zh-tw">清除 Boss Mod 障礙物地圖</Value>
-    <Value lang="ko">Boss Mod 장애물 지도 지우기</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
     <Key>Clear Boss Mod obstacle maps to fix pathfinding issues. Hold CTRL to enable this button.</Key>
     <Value lang="en">Clear Boss Mod obstacle maps to fix pathfinding issues. Hold CTRL to enable this button.</Value>
     <Value lang="ja-jp">経路探索の問題を解消するため、Boss Modの障害物マップを消去します。CTRLを押し続けるとボタンが有効になります。</Value>
@@ -9134,30 +8963,12 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
-    <Key>Quests done as soon as possible.</Key>
-    <Value lang="en">Quests done as soon as possible.</Value>
-    <Value lang="ja-jp">可能になり次第実行するクエストです。</Value>
-    <Value lang="zh-cn">尽快执行的任务。</Value>
-    <Value lang="zh-tw">儘快執行的任務。</Value>
-    <Value lang="ko">가능한 한 빨리 진행하는 퀘스트.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
     <Key>Quests, unlocks, allied societies and custom deliveries</Key>
     <Value lang="en">Quests, unlocks, allied societies and custom deliveries</Value>
     <Value lang="ja-jp">クエスト、開放要素、友好部族、お得意様取引</Value>
     <Value lang="zh-cn">任务、解锁内容、友好部族及老主顾交易</Value>
     <Value lang="zh-tw">任務、解鎖內容、友好部族及老主顧交易</Value>
     <Value lang="ko">퀘스트, 해금, 우호 부족, 단골 납품</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
-    <Key>Redeem reward items</Key>
-    <Value lang="en">Redeem reward items</Value>
-    <Value lang="ja-jp">報酬アイテムを使用</Value>
-    <Value lang="zh-cn">使用奖励物品</Value>
-    <Value lang="zh-tw">使用獎勵物品</Value>
-    <Value lang="ko">보상 아이템 사용</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
@@ -11908,15 +11719,6 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
-    <Key>Allied society dailies</Key>
-    <Value lang="en">Allied society dailies</Value>
-    <Value lang="ja-jp">友好部族のデイリー</Value>
-    <Value lang="zh-cn">友好部族日常任务</Value>
-    <Value lang="zh-tw">友好部族每日任務</Value>
-    <Value lang="ko">우호 부족 일일 퀘스트</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
     <Key>Does today's allied society dailies for the societies ticked on the Allied Societies page in Journal Progress. Same as /qst dailies.</Key>
     <Value lang="en">Does today's allied society dailies for the societies ticked on the Allied Societies page in Journal Progress. Same as /qst dailies.</Value>
     <Value lang="ja-jp">ジャーナル進捗の「友好部族」ページでチェックした部族の今日のデイリーを実行します。/qst dailiesと同じです。</Value>
@@ -14389,5 +14191,374 @@
     <Value lang="zh-cn">知道了</Value>
     <Value lang="zh-tw">知道了</Value>
     <Value lang="ko">확인</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>After accepting the next quest</Key>
+    <Value lang="en">After accepting the next quest</Value>
+    <Value lang="ja-jp">次のクエストを受注した後</Value>
+    <Value lang="zh-cn">接受下一个任务后</Value>
+    <Value lang="zh-tw">接受下一個任務後</Value>
+    <Value lang="ko">다음 퀘스트를 수락한 뒤</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>After the next aetheryte</Key>
+    <Value lang="en">After the next aetheryte</Value>
+    <Value lang="ja-jp">次のエーテライトの後</Value>
+    <Value lang="zh-cn">下一个以太之光之后</Value>
+    <Value lang="zh-tw">下一個乙太之光之後</Value>
+    <Value lang="ko">다음 에테라이트 이후</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>After this quest</Key>
+    <Value lang="en">After this quest</Value>
+    <Value lang="ja-jp">このクエストの後</Value>
+    <Value lang="zh-cn">此任务完成后</Value>
+    <Value lang="zh-tw">此任務完成後</Value>
+    <Value lang="ko">이 퀘스트 이후</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Before going to another zone</Key>
+    <Value lang="en">Before going to another zone</Value>
+    <Value lang="ja-jp">別のエリアへ移動する前</Value>
+    <Value lang="zh-cn">前往其他区域前</Value>
+    <Value lang="zh-tw">前往其他區域前</Value>
+    <Value lang="ko">다른 지역으로 이동하기 전</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
+    <Key>Clear Boss Mod maps (hold Ctrl)</Key>
+    <Value lang="en">Clear Boss Mod maps (hold Ctrl)</Value>
+    <Value lang="ja-jp">Boss Modのマップを消去（Ctrlを押しながら）</Value>
+    <Value lang="zh-cn">清除 Boss Mod 地图（按住 Ctrl）</Value>
+    <Value lang="zh-tw">清除 Boss Mod 地圖（按住 Ctrl）</Value>
+    <Value lang="ko">Boss Mod 지도 지우기 (Ctrl 누르고 클릭)</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Click to switch to this job.</Key>
+    <Value lang="en">Click to switch to this job.</Value>
+    <Value lang="ja-jp">クリックするとこのジョブに切り替えます。</Value>
+    <Value lang="zh-cn">点击切换到此职业。</Value>
+    <Value lang="zh-tw">點擊切換到此職業。</Value>
+    <Value lang="ko">클릭하면 이 잡으로 바꿉니다.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Done</Key>
+    <Value lang="en">Done</Value>
+    <Value lang="ja-jp">完了</Value>
+    <Value lang="zh-cn">完成</Value>
+    <Value lang="zh-tw">完成</Value>
+    <Value lang="ko">완료</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Fight</Key>
+    <Value lang="en">Fight</Value>
+    <Value lang="ja-jp">戦う</Value>
+    <Value lang="zh-cn">战斗</Value>
+    <Value lang="zh-tw">戰鬥</Value>
+    <Value lang="ko">전투</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/QuestStepsComponent.cs -->
+    <Key>Hide</Key>
+    <Value lang="en">Hide</Value>
+    <Value lang="ja-jp">隠す</Value>
+    <Value lang="zh-cn">隐藏</Value>
+    <Value lang="zh-tw">隱藏</Value>
+    <Value lang="ko">숨기기</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>In your journal</Key>
+    <Value lang="en">In your journal</Value>
+    <Value lang="ja-jp">ジャーナル内</Value>
+    <Value lang="zh-cn">任务日志中</Value>
+    <Value lang="zh-tw">任務日誌中</Value>
+    <Value lang="ko">저널에 있는 퀘스트</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Level {0}</Key>
+    <Value lang="en">Level {0}</Value>
+    <Value lang="ja-jp">レベル{0}</Value>
+    <Value lang="zh-cn">等级 {0}</Value>
+    <Value lang="zh-tw">等級 {0}</Value>
+    <Value lang="ko">레벨 {0}</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Lv {0}</Key>
+    <Value lang="en">Lv {0}</Value>
+    <Value lang="ja-jp">Lv {0}</Value>
+    <Value lang="zh-cn">Lv {0}</Value>
+    <Value lang="zh-tw">Lv {0}</Value>
+    <Value lang="ko">Lv {0}</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Not started yet</Key>
+    <Value lang="en">Not started yet</Value>
+    <Value lang="ja-jp">まだ開始していません</Value>
+    <Value lang="zh-cn">尚未开始</Value>
+    <Value lang="zh-tw">尚未開始</Value>
+    <Value lang="ko">아직 시작하지 않음</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Nothing to do</Key>
+    <Value lang="en">Nothing to do</Value>
+    <Value lang="ja-jp">することがありません</Value>
+    <Value lang="zh-cn">无事可做</Value>
+    <Value lang="zh-tw">無事可做</Value>
+    <Value lang="ko">할 일이 없습니다</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Now: {0}</Key>
+    <Value lang="en">Now: {0}</Value>
+    <Value lang="ja-jp">現在：{0}</Value>
+    <Value lang="zh-cn">当前：{0}</Value>
+    <Value lang="zh-tw">目前：{0}</Value>
+    <Value lang="ko">지금: {0}</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Only for this run. The Stopping page in settings has the one for every run.</Key>
+    <Value lang="en">Only for this run. The Stopping page in settings has the one for every run.</Value>
+    <Value lang="ja-jp">今回の実行のみ有効です。毎回の設定は、設定の停止ページにあります。</Value>
+    <Value lang="zh-cn">仅对本轮有效。每轮通用的设置在设置的停止页面。</Value>
+    <Value lang="zh-tw">僅對本輪有效。每輪通用的設定在設定的停止頁面。</Value>
+    <Value lang="ko">이번 실행에만 적용됩니다. 매번 적용되는 설정은 설정의 중지 페이지에 있습니다.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Patch {0}</Key>
+    <Value lang="en">Patch {0}</Value>
+    <Value lang="ja-jp">パッチ{0}</Value>
+    <Value lang="zh-cn">版本 {0}</Value>
+    <Value lang="zh-tw">版本 {0}</Value>
+    <Value lang="ko">패치 {0}</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Press Done when you've finished it.</Key>
+    <Value lang="en">Press Done when you've finished it.</Value>
+    <Value lang="ja-jp">終わったら「完了」を押してください。</Value>
+    <Value lang="zh-cn">完成后请按“完成”。</Value>
+    <Value lang="zh-tw">完成後請按「完成」。</Value>
+    <Value lang="ko">끝나면 완료를 누르세요.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Questionable goes on by itself once it's done.</Key>
+    <Value lang="en">Questionable goes on by itself once it's done.</Value>
+    <Value lang="ja-jp">終わるとQuestionableが自動で続行します。</Value>
+    <Value lang="zh-cn">完成后 Questionable 会自动继续。</Value>
+    <Value lang="zh-tw">完成後 Questionable 會自動繼續。</Value>
+    <Value lang="ko">끝나면 Questionable이 알아서 계속합니다.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Questionable needs you here</Key>
+    <Value lang="en">Questionable needs you here</Value>
+    <Value lang="ja-jp">ここはあなたの操作が必要です</Value>
+    <Value lang="zh-cn">此处需要你来操作</Value>
+    <Value lang="zh-tw">此處需要你來操作</Value>
+    <Value lang="ko">여기서는 직접 해야 합니다</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
+    <Key>Rebuild navmesh (hold Ctrl)</Key>
+    <Value lang="en">Rebuild navmesh (hold Ctrl)</Value>
+    <Value lang="ja-jp">ナビメッシュを再構築（Ctrlを押しながら）</Value>
+    <Value lang="zh-cn">重建导航网格（按住 Ctrl）</Value>
+    <Value lang="zh-tw">重建導航網格（按住 Ctrl）</Value>
+    <Value lang="ko">Navmesh 다시 빌드 (Ctrl 누르고 클릭)</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
+    <Key>Redeem items</Key>
+    <Value lang="en">Redeem items</Value>
+    <Value lang="ja-jp">アイテムを使用</Value>
+    <Value lang="zh-cn">使用物品</Value>
+    <Value lang="zh-tw">使用物品</Value>
+    <Value lang="ko">아이템 사용</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
+    <Key>Reload quest data</Key>
+    <Value lang="en">Reload quest data</Value>
+    <Value lang="ja-jp">クエストデータを再読み込み</Value>
+    <Value lang="zh-cn">重新加载任务数据</Value>
+    <Value lang="zh-tw">重新載入任務資料</Value>
+    <Value lang="ko">퀘스트 데이터 새로고침</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
+    <Key>Save a report file</Key>
+    <Value lang="en">Save a report file</Value>
+    <Value lang="ja-jp">レポートファイルを保存</Value>
+    <Value lang="zh-cn">保存报告文件</Value>
+    <Value lang="zh-tw">儲存回報檔案</Value>
+    <Value lang="ko">보고 파일 저장</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/QuestStepsComponent.cs -->
+    <Key>Show</Key>
+    <Value lang="en">Show</Value>
+    <Value lang="ja-jp">表示</Value>
+    <Value lang="zh-cn">显示</Value>
+    <Value lang="zh-tw">顯示</Value>
+    <Value lang="ko">보기</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/QuestStepsComponent.cs -->
+    <Key>Show fewer</Key>
+    <Value lang="en">Show fewer</Value>
+    <Value lang="ja-jp">折りたたむ</Value>
+    <Value lang="zh-cn">收起</Value>
+    <Value lang="zh-tw">收起</Value>
+    <Value lang="ko">줄이기</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Skip step</Key>
+    <Value lang="en">Skip step</Value>
+    <Value lang="ja-jp">手順をスキップ</Value>
+    <Value lang="zh-cn">跳过步骤</Value>
+    <Value lang="zh-tw">跳過步驟</Value>
+    <Value lang="ko">단계 건너뛰기</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
+    <Key>Society dailies</Key>
+    <Value lang="en">Society dailies</Value>
+    <Value lang="ja-jp">友好部族デイリー</Value>
+    <Value lang="zh-cn">友好部族日常</Value>
+    <Value lang="zh-tw">友好部族每日</Value>
+    <Value lang="ko">우호 부족 일일</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
+    <Key>Start something else</Key>
+    <Value lang="en">Start something else</Value>
+    <Value lang="ja-jp">ほかのことを始める</Value>
+    <Value lang="zh-cn">开始其他内容</Value>
+    <Value lang="zh-tw">開始其他內容</Value>
+    <Value lang="ko">다른 일 시작</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/QuestStepsComponent.cs -->
+    <Key>Step {0} of {1}</Key>
+    <Value lang="en">Step {0} of {1}</Value>
+    <Value lang="ja-jp">手順 {0} / {1}</Value>
+    <Value lang="zh-cn">第 {0} 步，共 {1} 步</Value>
+    <Value lang="zh-tw">第 {0} 步，共 {1} 步</Value>
+    <Value lang="ko">{1}단계 중 {0}단계</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Stop early</Key>
+    <Value lang="en">Stop early</Value>
+    <Value lang="ja-jp">早めに停止</Value>
+    <Value lang="zh-cn">提前停止</Value>
+    <Value lang="zh-tw">提前停止</Value>
+    <Value lang="ko">일찍 멈추기</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/QuestStepsComponent.cs -->
+    <Key>Talk</Key>
+    <Value lang="en">Talk</Value>
+    <Value lang="ja-jp">話す</Value>
+    <Value lang="zh-cn">对话</Value>
+    <Value lang="zh-tw">對話</Value>
+    <Value lang="ko">대화</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Tell us how this quest went</Key>
+    <Value lang="en">Tell us how this quest went</Value>
+    <Value lang="ja-jp">このクエストの結果を報告</Value>
+    <Value lang="zh-cn">告诉我们此任务的情况</Value>
+    <Value lang="zh-tw">告訴我們此任務的情況</Value>
+    <Value lang="ko">이 퀘스트가 어땠는지 알려주기</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Waiting for the game</Key>
+    <Value lang="en">Waiting for the game</Value>
+    <Value lang="ja-jp">ゲームを待っています</Value>
+    <Value lang="zh-cn">正在等待游戏</Value>
+    <Value lang="zh-tw">正在等待遊戲</Value>
+    <Value lang="ko">게임을 기다리는 중</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Walking to {0}</Key>
+    <Value lang="en">Walking to {0}</Value>
+    <Value lang="ja-jp">{0}へ移動中</Value>
+    <Value lang="zh-cn">正在前往{0}</Value>
+    <Value lang="zh-tw">正在前往{0}</Value>
+    <Value lang="ko">{0}(으)로 이동 중</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>When it ends</Key>
+    <Value lang="en">When it ends</Value>
+    <Value lang="ja-jp">終了したら</Value>
+    <Value lang="zh-cn">结束时</Value>
+    <Value lang="zh-tw">結束時</Value>
+    <Value lang="ko">끝나면</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>{0} chosen</Key>
+    <Value lang="en">{0} chosen</Value>
+    <Value lang="ja-jp">{0}件選択中</Value>
+    <Value lang="zh-cn">已选 {0} 项</Value>
+    <Value lang="zh-tw">已選 {0} 項</Value>
+    <Value lang="ko">{0}개 선택됨</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/QuestStepsComponent.cs -->
+    <Key>{0} done</Key>
+    <Value lang="en">{0} done</Value>
+    <Value lang="ja-jp">{0}件完了</Value>
+    <Value lang="zh-cn">已完成 {0} 步</Value>
+    <Value lang="zh-tw">已完成 {0} 步</Value>
+    <Value lang="ko">{0}개 완료</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/QuestStepsComponent.cs -->
+    <Key>{0} more</Key>
+    <Value lang="en">{0} more</Value>
+    <Value lang="ja-jp">ほか{0}件</Value>
+    <Value lang="zh-cn">还有 {0} 步</Value>
+    <Value lang="zh-tw">還有 {0} 步</Value>
+    <Value lang="ko">{0}개 더</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Building the zone map</Key>
+    <Value lang="en">Building the zone map</Value>
+    <Value lang="ja-jp">エリアのマップを作成中</Value>
+    <Value lang="zh-cn">正在生成区域地图</Value>
+    <Value lang="zh-tw">正在產生區域地圖</Value>
+    <Value lang="ko">지역 지도를 만드는 중</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Finishing the zone map in the background</Key>
+    <Value lang="en">Finishing the zone map in the background</Value>
+    <Value lang="ja-jp">エリアのマップの残りを裏で作成中</Value>
+    <Value lang="zh-cn">正在后台完成区域地图</Value>
+    <Value lang="zh-tw">正在背景完成區域地圖</Value>
+    <Value lang="ko">백그라운드에서 지역 지도를 마무리하는 중</Value>
   </Entry>
 </I18N>

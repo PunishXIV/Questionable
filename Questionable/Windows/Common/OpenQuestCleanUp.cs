@@ -9,13 +9,6 @@ internal sealed class OpenQuestCleanUp(
     IObjectTable objectTable,
     IChatGui chatGui)
 {
-    public void DrawRailButton()
-    {
-        (bool enabled, string tooltip) = GetState();
-        if (QstWidgets.RailButton(FontAwesomeIcon.Broom, _L("Clean up"), tooltip, enabled: enabled))
-            Run();
-    }
-
     public void DrawButton()
     {
         (bool enabled, string tooltip) = GetState();

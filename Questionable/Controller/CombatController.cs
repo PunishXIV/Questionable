@@ -613,6 +613,8 @@ internal sealed class CombatController : IDisposable
                 StopDistance = maxDistance + hitboxOffset - 0.25f,
                 VerticalStopDistance = float.MaxValue,
                 MayRide = MayRide(_condition[ConditionFlag.InCombat], _condition[ConditionFlag.Mounted], _gameFunctions.IsMountOrSprintBlocked()),
+                MayLand = !_condition.Any(ConditionFlag.Swimming, ConditionFlag.Diving),
+                TargetId = gameObject.GameObjectId,
             };
             if (_currentFight != null)
                 _currentFight.Rode |= options.MayRide;

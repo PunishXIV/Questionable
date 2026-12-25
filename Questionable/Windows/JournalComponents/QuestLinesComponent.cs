@@ -39,9 +39,9 @@ internal sealed class QuestLinesComponent
 
         DrawRow(_selected);
 
-        using (QstWidgets.TitledCard(_L("Needed first")))
+        using (QstWidgets.Section(_L("Needed first")))
             DrawChildren(Before(_selected), before: true);
-        using (QstWidgets.TitledCard(_L("Unlocks next")))
+        using (QstWidgets.Section(_L("Unlocks next")))
             DrawChildren(_followUps.Value[_selected.QuestId].ToList(), before: false);
     }
 

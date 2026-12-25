@@ -221,6 +221,7 @@ public sealed class QuestionablePlugin(
         Configuration.InitializeRuntime(configuration);
         Genesis.Theme.Choice = configuration.General.SelectedTheme
             ?? (configuration.General.UseDalamudTheme ? Genesis.ThemeChoice.Dalamud : Genesis.ThemeChoice.Punish);
+        Genesis.Theme.LoadTitleFont(pluginInterface.UiBuilder);
         LocalizeShortcut.Initialize(configuration, dataManager, clientState);
 
         serviceCollection.AddQuestionable();

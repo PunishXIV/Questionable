@@ -11,9 +11,6 @@ internal sealed class QuickAccessComponent
     QuestFunctions questFunctions,
     QuestRegistry questRegistry,
     QuestValidationWindow questValidationWindow,
-    JournalProgressWindow journalProgressWindow,
-    QueueComponent queueComponent,
-    OpenQuestCleanUp openQuestCleanUp,
     BossModIpc bossModIpc,
     SatisfyIpc satisfy,
     DailiesController dailiesController,
@@ -26,6 +23,7 @@ internal sealed class QuickAccessComponent
     RecentLog recentLog,
     ReportApi reportApi,
     AutoRetainerIpc autoRetainer,
+    MappingTheRealmIpc mappingTheRealm,
     IChatGui chatGui,
     IDalamudPluginInterface pluginInterface)
 {
@@ -40,119 +38,76 @@ internal sealed class QuickAccessComponent
 
     public void Draw()
     {
-        DrawPriorityQuestsButton();
-        ImGui.SameLine();
-        DrawJournalProgressButton();
-        ImGui.SameLine();
-        openQuestCleanUp.DrawRailButton();
-        ImGui.SameLine();
-        DrawRedeemButton();
-        ImGui.SameLine();
-        DrawDeliveriesButton();
-        ImGui.SameLine();
-        DrawDailiesButton();
-        ImGui.SameLine();
-        DrawReloadDataButton();
-        ImGui.SameLine();
-        DrawRebuildNavmeshButton();
-        ImGui.SameLine();
-        DrawClearObstaclesButton();
+        Genesis.Widgets.Section(_L("Start something else"));
+        bool loggedIn = objectTable[0] != null;
+        bool ticked = configuration.Dailies.Societies.Count > 0;
+        if (DrawAction(_L("Society dailies"),
+                ticked ? _L("Does today's allied society dailies for the societies ticked on the Allied Societies page in Journal Progress. Same as /qst dailies.") : _L("Tick the societies to include on the Allied Societies page in Journal Progress first."),
+                ticked && loggedIn && dailiesController.CanStart, first: true))
+            dailiesController.Start();
 
-        if (pluginInterface.IsDev)
-        {
-            ImGui.SameLine();
-            DrawValidationButton();
-        }
-    }
+        if (DrawAction(_L("Custom Deliveries"),
+                satisfy.IsInstalled
+                    ? _L("Has Satisfy do this week's custom deliveries for the NPCs ticked on the Custom Deliveries page in Journal Progress. Same as /qst deliveries.")
+                    : _L("Satisfy (vsatisfy) is not available. Please install it first."),
+                loggedIn && !questController.IsRunning && satisfy.IsInstalled))
+            questStarter.RunCustomDeliveries();
 
-    internal void DrawPriorityQuestsButton(bool showLabel = false)
-    {
-        if (QstWidgets.RailButton(FontAwesomeIcon.AngleDoubleUp,
-                _L("Priority Quests"),
-                _L("Quests done as soon as possible."),
-                enabled: objectTable[0] != null,
-                showLabel: showLabel))
-            queueComponent.Open();
-    }
-
-    internal void DrawRedeemButton(bool showLabel = false)
-    {
-        if (QstWidgets.RailButton(FontAwesomeIcon.Gift,
-                _L("Redeem reward items"),
+        if (DrawAction(_L("Redeem items"),
                 _L("Opens reward items in your inventory now (mounts, minions, orchestrion rolls...), except ones set to never open. Same as /qst redeem."),
-                enabled: objectTable[0] != null && !questController.IsRunning,
-                showLabel: showLabel))
+                loggedIn && !questController.IsRunning))
             questStarter.RedeemRewards();
     }
 
-    internal void DrawDeliveriesButton()
+    private static bool DrawAction(string label, string tooltip, bool enabled, bool first = false)
     {
-        string tooltip = satisfy.IsInstalled
-            ? _L("Has Satisfy do this week's custom deliveries for the NPCs ticked on the Custom Deliveries page in Journal Progress. Same as /qst deliveries.")
-            : _L("Satisfy (vsatisfy) is not available. Please install it first.");
-        if (QstWidgets.RailButton(FontAwesomeIcon.Truck, _L("Custom Deliveries"), tooltip,
-                enabled: objectTable[0] != null && !questController.IsRunning && satisfy.IsInstalled))
-            questStarter.RunCustomDeliveries();
+        if (!first)
+            QstWidgets.SameLineIfFits(ImGui.CalcTextSize(label).X + ImGui.GetStyle().FramePadding.X * 2f);
+        bool clicked;
+        using (ImRaii.Disabled(!enabled))
+            clicked = ImGui.Button(label);
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+            QstWidgets.Tooltip(tooltip);
+        return clicked;
     }
 
-    internal void DrawDailiesButton()
+    internal void DrawReportItem()
     {
-        bool ticked = configuration.Dailies.Societies.Count > 0;
-        if (QstWidgets.RailButton(FontAwesomeIcon.Handshake, _L("Allied society dailies"),
-                ticked ? _L("Does today's allied society dailies for the societies ticked on the Allied Societies page in Journal Progress. Same as /qst dailies.") : _L("Tick the societies to include on the Allied Societies page in Journal Progress first."),
-                enabled: ticked && objectTable[0] != null && dailiesController.CanStart))
-            dailiesController.Start();
+        if (DrawMenuItem(_L("Save a report file"),
+                _L("Saves a zip with troubleshooting information and the recent log, to attach to a report in #questionable-issues"),
+                objectTable[0] != null))
+            Export(auto: false);
     }
 
-    internal void DrawRebuildNavmeshButton(bool showLabel = false)
+    internal void DrawRepairItems()
     {
+        if (DrawMenuItem(_L("Reload quest data"), _L("Reset sequence progress and reload quest data from disk")))
+            Reload?.Invoke(this, EventArgs.Empty);
+
+        bool ctrl = ImGui.IsKeyDown(ImGuiKey.ModCtrl);
         bool isNavmeshAvailable = commandManager.Commands.ContainsKey("/mtr");
-        string tooltip = isNavmeshAvailable
-            ? _L("Hold CTRL to enable this button. Rebuilding the navmesh will take some time.")
-            : _L("MappingTheRealm is not available. Please install it first.");
-        if (QstWidgets.RailButton(FontAwesomeIcon.Route, _L("Rebuild navmesh"), tooltip,
-                enabled: isNavmeshAvailable && ImGui.IsKeyDown(ImGuiKey.ModCtrl),
-                showLabel: showLabel))
+        if (DrawMenuItem(_L("Rebuild navmesh (hold Ctrl)"),
+                isNavmeshAvailable
+                    ? _L("Hold CTRL to enable this button. Rebuilding the navmesh will take some time.")
+                    : _L("MappingTheRealm is not available. Please install it first."),
+                isNavmeshAvailable && ctrl))
             commandManager.ProcessCommand("/mtr rebuild");
-    }
 
-    internal void DrawClearObstaclesButton(bool showLabel = false)
-    {
         bool isBossModAvailable = commandManager.Commands.ContainsKey("/vbm");
-        string tooltip = isBossModAvailable
-            ? _L("Clear Boss Mod obstacle maps to fix pathfinding issues. Hold CTRL to enable this button.")
-            : _L("Boss Mod is not available. Please install it first.");
-        if (QstWidgets.RailButton(FontAwesomeIcon.RoadBarrier, _L("Clear Boss Mod obstacle maps"), tooltip,
-                enabled: isBossModAvailable && ImGui.IsKeyDown(ImGuiKey.ModCtrl),
-                showLabel: showLabel))
+        if (DrawMenuItem(_L("Clear Boss Mod maps (hold Ctrl)"),
+                isBossModAvailable
+                    ? _L("Clear Boss Mod obstacle maps to fix pathfinding issues. Hold CTRL to enable this button.")
+                    : _L("Boss Mod is not available. Please install it first."),
+                isBossModAvailable && ctrl))
             bossModIpc.ClearObstacleMaps();
     }
 
-    internal void DrawReloadDataButton(bool showLabel = false)
+    private static bool DrawMenuItem(string label, string tooltip, bool enabled = true)
     {
-        if (QstWidgets.RailButton(FontAwesomeIcon.RedoAlt, _L("Reload data"),
-                _L("Reset sequence progress and reload quest data from disk"),
-                showLabel: showLabel))
-            Reload?.Invoke(this, EventArgs.Empty);
-    }
-
-    internal void DrawJournalProgressButton(bool showLabel = false)
-    {
-        if (QstWidgets.RailButton(FontAwesomeIcon.BookBookmark, _L("Journal Progress"),
-                _L("Quests, unlocks, allied societies and custom deliveries"),
-                showLabel: showLabel))
-            journalProgressWindow.ToggleOrUncollapse();
-    }
-
-    internal void DrawTroubleshootingButton(bool showLabel = false)
-    {
-        bool leftClicked = QstWidgets.RailButton(FontAwesomeIcon.LifeRing,
-            _L("Stuck?"),
-            _L("Saves a zip with troubleshooting information and the recent log, to attach to a report in #questionable-issues"),
-            enabled: objectTable[0] != null,
-            showLabel: showLabel);
-        if (leftClicked)
-            Export(auto: false);
+        bool clicked = ImGui.MenuItem(label, string.Empty, selected: false, enabled);
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+            QstWidgets.Tooltip(tooltip);
+        return clicked;
     }
 
     internal void Export(bool auto, ProblemEventArgs? problem = null)
@@ -169,8 +124,9 @@ internal sealed class QuickAccessComponent
             : null;
         if (auto)
             _lastAutoExport = DateTime.Now;
+        string? travel = TravelSettings();
         if (Interlocked.Exchange(ref _exporting, 1) == 0)
-            Task.Run(() => WriteReportFile(report, summary, input.PrivateTexts, contentId, auto, upload));
+            Task.Run(() => WriteReportFile(report, summary, input.PrivateTexts, travel, auto, upload));
     }
 
     private sealed record Upload(string Character, string? Quest, string? Kind);
@@ -202,12 +158,12 @@ internal sealed class QuickAccessComponent
 
     private static readonly string[] ProblemPlugins = ["BossMod", "BossModReborn"];
 
-    private async Task WriteReportFile(string report, string summary, IReadOnlyList<string> privateTexts, string? contentId,
+    private async Task WriteReportFile(string report, string summary, IReadOnlyList<string> privateTexts, string? travel,
         bool auto, Upload? upload)
     {
         try
         {
-            (DirectoryInfo folder, string file) = SaveZip(report, summary, privateTexts, contentId, auto);
+            (DirectoryInfo folder, string file) = SaveZip(report, summary, privateTexts, travel, auto);
             if (auto)
             {
                 foreach (FileInfo old in folder.GetFiles("Questionable-error-*.zip").OrderByDescending(x => x.Name, StringComparer.Ordinal).Skip(AutoExportsKept))
@@ -240,7 +196,7 @@ internal sealed class QuickAccessComponent
     }
 
     private (DirectoryInfo Folder, string File) SaveZip(string report, string summary, IReadOnlyList<string> privateTexts,
-        string? contentId, bool auto)
+        string? travel, bool auto)
     {
         string? root = DalamudLog.FindFolder(pluginInterface.ConfigDirectory.Parent?.Parent?.FullName, File.Exists);
         List<string> entries = root == null
@@ -258,7 +214,7 @@ internal sealed class QuickAccessComponent
             AddText(zip, "report.json", summary);
             AddText(zip, "dalamud-questionable.log", TroubleshootingReport.LogText(entries, privateTexts));
             AddText(zip, "questionable-recent.log", TroubleshootingReport.LogText(recentLog.GetLines(), privateTexts));
-            if (TravelSettings(contentId) is { } travel)
+            if (travel != null)
                 AddText(zip, "mappingtherealm-settings.txt", travel);
             if (FailedRoutes(privateTexts) is { } routes)
                 AddText(zip, "mappingtherealm-failed-routes.txt", routes);
@@ -267,18 +223,11 @@ internal sealed class QuickAccessComponent
         return (folder, file);
     }
 
-    private string? TravelSettings(string? contentId)
+    private string? TravelSettings()
     {
         try
         {
-            string? folder = pluginInterface.ConfigDirectory.Parent?.FullName;
-            string path = Path.Combine(folder ?? "", "MappingTheRealm.json");
-            if (folder == null || !File.Exists(path))
-                return null;
-
-            string character = Path.Combine(folder, "MappingTheRealm", "Navigation",
-                string.Create(CultureInfo.InvariantCulture, $"world-travel-{(ulong.TryParse(contentId, CultureInfo.InvariantCulture, out ulong id) ? id : 0):X16}.json"));
-            return TroubleshootingReport.TravelSettings(ReadShared(path), File.Exists(character) ? ReadShared(character) : null);
+            return mappingTheRealm.GetTravelSettings() is { } json ? TroubleshootingReport.TravelSettings(json) : null;
         }
         catch (Exception e)
         {
@@ -339,6 +288,9 @@ internal sealed class QuickAccessComponent
             DescribePlugins(),
             TroubleshootingReport.DescribeFailure(movementController.LastFailure, DateTimeOffset.UtcNow,
                 progress?.Quest.Id.ToString()),
+            mappingTheRealm.GetLastFailure() is { Code.Length: > 0 } failure
+                ? $"MappingTheRealm's last failure: {failure.Code} | {failure.Message}"
+                : null,
         ];
 
         return new()
@@ -424,8 +376,11 @@ internal sealed class QuickAccessComponent
         return $"Plugins: {string.Join(", ", related)} ({loaded.Count} loaded)";
     }
 
-    internal void DrawValidationButton(bool showLabel = false)
+    internal bool ShowsValidation => pluginInterface.IsDev;
+
+    internal void DrawValidationButton()
     {
+
         bool running = questRegistry.ValidationRunning;
         int errorCount = questRegistry.ValidationErrorCount;
         int infoCount = questRegistry.ValidationIssueCount - questRegistry.ValidationErrorCount;
@@ -434,8 +389,7 @@ internal sealed class QuickAccessComponent
         if (QstWidgets.RailButton(hasErrors ? FontAwesomeIcon.ExclamationTriangle : FontAwesomeIcon.InfoCircle,
                 _L("Quest Validation"),
                 (running ? "(!) " : "") + _LF("Quest validation: {0} errors, {1} notes", errorCount, infoCount),
-                tint: hasErrors ? QstTheme.DangerButton : (running || infoCount > 0 ? QstTheme.Info : null),
-                showLabel: showLabel))
+                tint: hasErrors ? QstTheme.DangerButton : (running || infoCount > 0 ? QstTheme.Info : null)))
             questValidationWindow.ToggleOrUncollapse();
     }
 }

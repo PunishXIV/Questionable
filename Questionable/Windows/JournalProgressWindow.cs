@@ -12,7 +12,8 @@ internal sealed class JournalProgressWindow : LWindow, IDisposable
     private readonly RedoComponent _redoComponent;
     private readonly Configuration _configuration;
     private readonly IDalamudPluginInterface _pluginInterface;
-    private readonly QstWidgets.MenuPage[] _pages;
+    private readonly Genesis.MenuPage[] _pages;
+    private readonly Genesis.SideMenu _menu = new("Journal");
     private readonly ContentProgressComponent _contentProgressComponent;
     private readonly TravelUnlockComponent _travelUnlockComponent;
     private readonly ZoneMapComponent _zoneMapComponent;
@@ -43,6 +44,8 @@ internal sealed class JournalProgressWindow : LWindow, IDisposable
         _contentProgressComponent = contentProgressComponent;
         _travelUnlockComponent = travelUnlockComponent;
         _pluginInterface = pluginInterface;
+
+        _menu.Collapsed = configuration.JournalWindowConfig.MenuCollapsed;
 
         // Saved as the last open page; don't rename.
         string completion = _L("Completion"), browse = _L("Browse"), societies = _L("Societies & deliveries");
@@ -100,16 +103,16 @@ internal sealed class JournalProgressWindow : LWindow, IDisposable
     {
         WindowConfig windowConfig = _configuration.JournalWindowConfig;
         string page = windowConfig.Page;
-        bool collapsed = windowConfig.MenuCollapsed;
-        using QstWidgets.PageScope content = QstWidgets.SideMenu("Journal", _pages, ref page, ref collapsed, _gameIcons.PluginIcon());
-        if (page != windowConfig.Page || collapsed != windowConfig.MenuCollapsed)
+        _menu.Draw(_pages, ref page, QstWidgets.MenuTexts, _gameIcons.PluginIcon());
+        if (page != windowConfig.Page || _menu.Collapsed != windowConfig.MenuCollapsed)
         {
             windowConfig.Page = page;
-            windowConfig.MenuCollapsed = collapsed;
+            windowConfig.MenuCollapsed = _menu.Collapsed;
             _pluginInterface.SavePluginConfig(_configuration);
         }
 
-        if (!content)
+        using Genesis.SideMenu.PageScope content = QstWidgets.MenuPage(_menu, _pages.First(x => x.Id == page).Label);
+        if (!content.Visible)
             return;
 
         switch (page)

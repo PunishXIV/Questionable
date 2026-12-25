@@ -12,8 +12,8 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     [EzIPC("GetJumpsEnabled")] private readonly Func<bool> _getJumpsEnabled = null!;
     [EzIPC("IsMoving")] private readonly Func<bool> _isMoving = null!;
     [EzIPC("IsPathfinding")] private readonly Func<bool> _isPathfinding = null!;
-    [EzIPC("MoveTo")] private readonly Func<Vector3, bool, Task> _moveTo = null!;
     [EzIPC("IsPathing")] private readonly Func<bool> _isPathing = null!;
+    [EzIPC("IsPathingForCaller")] private readonly Func<bool> _isPathingForCaller = null!;
     [EzIPC("PathToTerritory")] private readonly Func<uint, MovementOptions?, Task> _pathToTerritory = null!;
     [EzIPC("PathTo")] private readonly Func<uint, Vector3, MovementOptions?, Task> _pathTo = null!;
     [EzIPC("PathToArea")] private readonly Func<uint, Vector3, float, bool, MovementOptions?, Task> _pathToArea = null!;
@@ -21,11 +21,19 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     [EzIPC("PathToInteractableById")] private readonly Func<uint, uint, float, MovementOptions?, Task> _pathToInteractableById = null!;
     [EzIPC("PathToNearestInteractable")] private readonly Func<uint[], MovementOptions?, Task> _pathToNearestInteractable = null!;
     [EzIPC("CanReach")] private readonly Func<uint, Vector3, CancellationToken, MovementOptions?, Task<bool>> _canReach = null!;
+    [EzIPC("TravelToVesperBay")] private readonly Func<MovementOptions?, Task> _travelToVesperBay = null!;
+    [EzIPC("FollowObject")] private readonly Func<ulong, float, float, bool, MovementOptions?, Task> _followObject = null!;
+    [EzIPC("GetObjectLocations")] private readonly Func<uint, CancellationToken, Task<(uint TerritoryId, Vector3 Position)[]>> _getObjectLocations = null!;
+    [EzIPC("GetLastRouteFailure")] private readonly Func<(string Code, string Message, string Report)> _getLastRouteFailure = null!;
+    [EzIPC("GetTravelSettings")] private readonly Func<string> _getTravelSettings = null!;
     [EzIPC("Stop")] private readonly Action _stop = null!;
+    [EzIPC("StopAsync")] private readonly Func<Task> _stopAsync = null!;
     [EzIPC("GetUnlocks")] private readonly Func<uint, (byte Kind, uint DataId, uint UnlockId, Vector3 Position, bool Unlocked, bool Available)[]> _getUnlocks = null!;
 
     internal const uint OwnMount = 0;
     internal const uint RouletteMount = uint.MaxValue;
+    internal const string UnknownLocation = "UnknownLocation";
+    internal const string TargetNotLoaded = "TargetNotLoaded";
 
     private readonly Configuration _configuration;
 
@@ -50,21 +58,41 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
 
     public bool? GetPathing() => IpcInvoke.SafeFunc<bool?>(() => _isPathing(), null);
     public bool? GetMoving() => IpcInvoke.SafeFunc<bool?>(() => _isMoving(), null);
-    public bool IsBusy() => GetPathing() == true || GetMoving() == true;
+    public bool IsOwnRouteRunning() => IpcInvoke.SafeFunc(() => _isPathingForCaller(), false);
     public bool? GetPathfinding() => IpcInvoke.SafeFunc<bool?>(() => _isPathfinding(), null);
 
-    public bool IsMeshBuilding() => IpcInvoke.SafeFunc(() => _getMeshStatus() is { IsBuilding: true, GroundReady: false }, false);
+    public bool IsMeshBuilding() => GetMeshBuild() is { GroundReady: false };
+
+    // Progress is 0 to 1, or -1 while MappingTheRealm doesn't know it yet.
+    public (bool GroundReady, float Progress)? GetMeshBuild() => IpcInvoke.SafeFunc<(bool, float)?>(
+        () => _getMeshStatus() is { IsBuilding: true } status ? (status.GroundReady, status.Progress) : null, null);
 
     public bool AreJumpsOff() => IpcInvoke.SafeFunc(() => !_getJumpsEnabled(), false);
 
-    public Task WalkTo(Vector3 destination) => Track(() => _moveTo(destination, false));
+    public Task Follow(ulong objectId, float min, float max)
+    {
+        LastCall = "FollowObject";
+        return Track(() => _followObject(objectId, min, max, false, Queued(null)));
+    }
+
+    public Task Approach(ulong objectId, float distance)
+    {
+        LastCall = "FollowObject";
+        return Track(() => _followObject(objectId, distance * 0.9f, distance, true, Queued(null)));
+    }
+
+    public Task TravelToVesperBay()
+    {
+        LastCall = "TravelToVesperBay";
+        return Track(() => _travelToVesperBay(Queued(null)));
+    }
 
     // Above 0 is yalms to the loaded object; 0 is the game's interaction range.
     // A society's quest mount must not be swapped for the travel mount.
     public Task Travel(uint territoryId, Vector3? position, uint? dataId, float range = 0, MovementOptions? options = null,
         bool keepMount = false)
     {
-        options = keepMount ? WithoutFlight(options, _configuration.Advanced.NeverFly) : Options(options);
+        options = Options(options, keepMount);
         (LastCall, Func<Task> start) = ((string, Func<Task>))((position, dataId) switch
         {
             ({ } at, { } id) => ("PathToInteractable", () => _pathToInteractable(territoryId, at, id, range, options)),
@@ -74,7 +102,7 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
         });
         _logger.LogDebug("Asking MappingTheRealm ({Call}) for a route to T{TerritoryId}, position {Position}, object {DataId}, range {Range}{Options}",
             LastCall, territoryId, position?.ToString("G5", CultureInfo.InvariantCulture) ?? "-", dataId?.ToString(CultureInfo.InvariantCulture) ?? "-", range,
-            options is null ? "" : $", {options}");
+            $", {options}");
         return Track(start);
     }
 
@@ -83,7 +111,7 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     {
         _logger.LogDebug("Asking MappingTheRealm for ground within {Radius} of {Center} in T{TerritoryId}", radius,
             center.ToString("G5", CultureInfo.InvariantCulture), territoryId);
-        options = keepMount ? WithoutFlight(options, _configuration.Advanced.NeverFly) : Options(options);
+        options = Options(options, keepMount);
         LastCall = "PathToArea";
         return Track(() => _pathToArea(territoryId, center, radius, withHeight, options));
     }
@@ -91,13 +119,16 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     public Task TravelToNearest(uint[] dataIds)
     {
         _logger.LogDebug("Asking MappingTheRealm for a route to the nearest of {Count} targets", dataIds.Length);
-        MovementOptions? options = Options(null);
+        MovementOptions options = Options(null);
         LastCall = "PathToNearestInteractable";
         return Track(() => _pathToNearestInteractable(dataIds, options));
     }
 
-    private MovementOptions? Options(MovementOptions? options) =>
-        WithoutFlight(WithMount(options, _configuration.General.TravelMount), _configuration.Advanced.NeverFly);
+    private MovementOptions Options(MovementOptions? options, bool keepMount = false) =>
+        Queued(WithoutFlight(keepMount ? options : WithMount(options, _configuration.General.TravelMount), _configuration.Advanced.NeverFly));
+
+    internal static MovementOptions Queued(MovementOptions? options) =>
+        (options ?? new()) with { ReplaceOwnRoute = true, QueueIfBusy = true };
 
     internal static MovementOptions? WithoutFlight(MovementOptions? options, bool neverFly) =>
         neverFly ? (options ?? new()) with { UseFlight = false } : options;
@@ -134,12 +165,27 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     public (byte Kind, uint DataId, uint UnlockId, Vector3 Position, bool Unlocked, bool Available)[] GetUnlocks(uint territoryId) =>
         IpcInvoke.SafeFunc(() => _getUnlocks(territoryId), []);
 
+    public Task<(uint TerritoryId, Vector3 Position)[]> GetLocations(uint dataId) =>
+        IpcInvoke.SafeFunc(() => _getObjectLocations(dataId, CancellationToken.None), Task.FromResult<(uint, Vector3)[]>([]));
+
+    public (string Code, string Message, string Report) GetLastFailure() => IpcInvoke.SafeFunc(() => _getLastRouteFailure(), ("", "", ""));
+
+    public string? GetTravelSettings() => IpcInvoke.SafeFunc<string?>(() => _getTravelSettings(), null);
+
+    internal static string? FailureCode(Exception? failure) => failure?.GetBaseException().Data["MappingTheRealm.Code"] as string;
+
+    public Task StopAsync() => Track(() => _stopAsync());
+
     public void Stop() => IpcInvoke.SafeAction(() => _stop(), _logger, "Could not stop MappingTheRealm");
 
     public void Dispose() => DisposeAll(_disposalTokens);
 
     internal sealed record MovementOptions
     {
+        public bool? ReplaceOwnRoute { get; init; }
+        public bool? QueueIfBusy { get; init; }
+        public bool? StayInZone { get; init; }
+        public bool? LandAndDismount { get; init; }
         public bool? UseMount { get; init; }
         public bool? UseMountRoulette { get; init; }
         public uint? MountId { get; init; }

@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using Dalamud.Interface.Textures.TextureWraps;
 using Dalamud.Interface.Utility;
 
 namespace Questionable.Windows.Common.Ui;
@@ -13,37 +12,8 @@ internal static class QstWidgets
         ImGui.TextUnformatted(text);
     }
 
-    public static bool SectionHeader(string label, string id, int? count = null, bool defaultOpen = true)
-    {
-        ImGuiTreeNodeFlags flags = defaultOpen ? ImGuiTreeNodeFlags.DefaultOpen : ImGuiTreeNodeFlags.None;
-
-        using ImRaii.ColorDisposable headerColor =
-            ImRaii.PushColor(ImGuiCol.Header, QstTheme.WithAlpha(QstTheme.Text, 0f));
-        using ImRaii.ColorDisposable hoverColor =
-            ImRaii.PushColor(ImGuiCol.HeaderHovered, QstTheme.WithAlpha(QstTheme.Text, 0.06f));
-        using ImRaii.ColorDisposable activeColor =
-            ImRaii.PushColor(ImGuiCol.HeaderActive, QstTheme.WithAlpha(QstTheme.Text, 0.09f));
-        using ImRaii.ColorDisposable textColor = ImRaii.PushColor(ImGuiCol.Text, QstTheme.TextMuted);
-
-        string headerLabel = label.ToUpper(CultureInfo.CurrentUICulture);
-        bool open = ImGui.CollapsingHeader($"{headerLabel}###{id}", flags);
-
-        if (count != null)
-        {
-            string countText = count.Value.ToString(CultureInfo.CurrentCulture);
-            Vector2 textSize = ImGui.CalcTextSize(countText);
-            Vector2 min = ImGui.GetItemRectMin();
-            Vector2 max = ImGui.GetItemRectMax();
-            float labelEnd = ImGui.GetFontSize() + ImGui.GetStyle().FramePadding.X * 3
-                             + ImGui.CalcTextSize(headerLabel).X;
-            Vector2 pos = new(
-                min.X + labelEnd + ImGui.GetStyle().ItemInnerSpacing.X * 2,
-                min.Y + (max.Y - min.Y - textSize.Y) / 2f);
-            ImGui.GetWindowDrawList().AddText(pos, QstTheme.ToU32(QstTheme.TextMuted), countText);
-        }
-
-        return open;
-    }
+    public static bool SectionHeader(string label, string id, int? count = null, bool defaultOpen = true) =>
+        Genesis.Widgets.FoldSection($"{label}{(count is { } number ? string.Create(CultureInfo.CurrentCulture, $" ({number})") : "")}###{id}", defaultOpen);
 
     public static void TitleBarPill(string text, Vector4 color, string windowTitle, bool alignCenter = true)
     {
@@ -52,46 +22,60 @@ internal static class QstWidgets
         float windowWidth = ImGui.GetWindowWidth();
         float scale = ImGuiHelpers.GlobalScale;
 
-        Vector2 textSize = ImGui.CalcTextSize(text);
-        float dotRadius = 3f * scale;
-        Vector2 padding = new(7f * scale, 1.5f * scale);
-        float height = Math.Min(textSize.Y + padding.Y * 2f, frameHeight - 4f * scale);
-        float width = padding.X * 2f + dotRadius * 2f + 4f * scale + textSize.X;
-
+        float textHeight = ImGui.GetTextLineHeight();
+        float block = MathF.Round(7f * scale);
         string visibleTitle = windowTitle.Split("###")[0];
         float titleStart = ImGui.GetFontSize() + ImGui.GetStyle().FramePadding.X;
         Vector2 topLeft = new(
-            windowPos.X + titleStart + (alignCenter ? ImGui.CalcTextSize(visibleTitle).X - 3f * scale : 0f),
-            windowPos.Y + (frameHeight - height) / 2f);
+            windowPos.X + titleStart + (alignCenter ? ImGui.CalcTextSize(visibleTitle).X + 6f * scale : 0f),
+            MathF.Round(windowPos.Y + (frameHeight - block) / 2f));
 
         ImDrawListPtr drawList = ImGui.GetWindowDrawList();
         drawList.PushClipRect(windowPos, windowPos + new Vector2(windowWidth, frameHeight), intersectWithCurrentClipRect: false);
-        drawList.AddRectFilled(topLeft, topLeft + new Vector2(width, height),
-            QstTheme.ToU32(QstTheme.WithAlpha(color, 0.15f)), height / 2f);
-        drawList.AddCircleFilled(new Vector2(topLeft.X + padding.X + dotRadius, topLeft.Y + height / 2f),
-            dotRadius, QstTheme.ToU32(color));
-        drawList.AddText(new Vector2(topLeft.X + padding.X + dotRadius * 2f + 4f * scale,
-            topLeft.Y + (height - textSize.Y) / 2f), QstTheme.ToU32(color), text);
+        drawList.AddRectFilled(topLeft, topLeft + new Vector2(block), QstTheme.ToU32(color));
+        drawList.AddText(new Vector2(topLeft.X + block + 6f * scale, windowPos.Y + (frameHeight - textHeight) / 2f), QstTheme.ToU32(color), text);
         drawList.PopClipRect();
     }
 
-    public static void ThinProgressBar(float fraction, Vector4 color, float height = 4f)
+    public static void ThinProgressBar(float fraction, Vector4 color) => Genesis.Widgets.Bar(fraction, Genesis.Widgets.Available, color);
+
+    public static bool TickBox(string id, ref bool value)
     {
-        float barHeight = height * ImGuiHelpers.GlobalScale;
+        using ImRaii.IdDisposable pushed = ImRaii.PushId(id);
+        return Genesis.Widgets.Check("", ref value);
+    }
+
+    public static bool ListRow(string id, string left, string middle, string right, float leftWidth, bool current = false, string? tooltip = null)
+    {
+        float scale = ImGuiHelpers.GlobalScale;
+        float line = ImGui.GetTextLineHeight();
+        float padding = 8f * scale;
         float width = Genesis.Widgets.Available;
-        float rounding = barHeight / 2f;
-
         Vector2 pos = ImGui.GetCursorScreenPos();
+        bool clicked = Genesis.Widgets.ListRow(id, line + 10f * scale, current);
+        bool hovered = ImGui.IsItemHovered();
         ImDrawListPtr drawList = ImGui.GetWindowDrawList();
-        drawList.AddRectFilled(pos, pos + new Vector2(width, barHeight),
-            QstTheme.ToU32(QstTheme.PanelDark), rounding);
+        float top = pos.Y + 5f * scale;
+        float rightWidth = ImGui.CalcTextSize(right).X;
+        float room = width - leftWidth - rightWidth - padding * 3f;
+        Vector4 text = current ? QstTheme.Accent : QstTheme.Text;
+        drawList.AddText(new Vector2(pos.X + padding, top), QstTheme.ToU32(current ? text : QstTheme.TextMuted), left);
+        drawList.AddText(new Vector2(pos.X + padding + leftWidth, top), QstTheme.ToU32(text), FitText(middle, room, x => ImGui.CalcTextSize(x).X));
+        drawList.AddText(new Vector2(pos.X + width - padding - rightWidth, top), QstTheme.ToU32(QstTheme.TextMuted), right);
+        if (hovered && (tooltip != null || ImGui.CalcTextSize(middle).X > room))
+            Tooltip(tooltip ?? middle);
+        return clicked;
+    }
 
-        float clamped = Math.Clamp(fraction, 0f, 1f);
-        if (clamped > 0f)
-            drawList.AddRectFilled(pos, pos + new Vector2(width * clamped, barHeight),
-                QstTheme.ToU32(color), rounding);
+    internal static string FitText(string text, float width, Func<string, float> measure)
+    {
+        if (measure(text) <= width)
+            return text;
 
-        ImGui.Dummy(new Vector2(0, barHeight));
+        int length = text.Length;
+        while (length > 0 && measure(text[..length].TrimEnd() + "...") > width)
+            length--;
+        return length == 0 ? string.Empty : text[..length].TrimEnd() + "...";
     }
 
     public static bool Chip(string text, Vector4 color)
@@ -107,52 +91,19 @@ internal static class QstWidgets
             ImGui.SameLine();
     }
 
-    public static bool BigButton(FontAwesomeIcon icon, string label, float width, bool stop = false)
-    {
-        Vector4 red = QstTheme.Danger;
-        Genesis.Accent accent = Genesis.Theme.Colors.Accent;
-        (Vector4 back, Vector4 hover, Vector4 active, Vector4 text) = stop
-            ? (QstTheme.WithAlpha(red, 0.20f), QstTheme.WithAlpha(red, 0.32f), QstTheme.WithAlpha(red, 0.45f),
-                Vector4.Lerp(red, QstTheme.Text, 0.35f))
-            : (accent.Main, accent.Bright, accent.Dark, Genesis.Theme.Colors.OnAccent);
-
-        bool clicked;
-        using (ImRaii.PushColor(ImGuiCol.Button, back).Push(ImGuiCol.ButtonHovered, hover).Push(ImGuiCol.ButtonActive, active))
-            clicked = ImGui.Button($"##{icon}", new Vector2(width, ImGui.GetFrameHeight()));
-
-        string glyph = icon.ToIconString();
-        Vector2 glyphSize;
-        using (ImRaii.PushFont(UiBuilder.IconFont))
-            glyphSize = ImGui.CalcTextSize(glyph);
-        Vector2 labelSize = ImGui.CalcTextSize(label);
-        float gap = ImGui.GetStyle().ItemInnerSpacing.X;
-        Vector2 min = ImGui.GetItemRectMin();
-        Vector2 size = ImGui.GetItemRectSize();
-        float left = min.X + (size.X - glyphSize.X - gap - labelSize.X) / 2f;
-        ImDrawListPtr drawList = ImGui.GetWindowDrawList();
-        using (ImRaii.PushFont(UiBuilder.IconFont))
-            drawList.AddText(new Vector2(left, min.Y + (size.Y - glyphSize.Y) / 2f), ImGui.GetColorU32(text), glyph);
-        drawList.AddText(new Vector2(left + glyphSize.X + gap, min.Y + (size.Y - labelSize.Y) / 2f), ImGui.GetColorU32(text), label);
-        return clicked;
-    }
-
     public static bool RailButton(FontAwesomeIcon icon, string label, string? tooltip = null, Vector4? tint = null,
-        bool enabled = true, string? countBadge = null, Vector4? badgeColor = null, bool showLabel = false,
+        bool enabled = true, string? countBadge = null, Vector4? badgeColor = null,
         [CallerFilePath] string file = "", [CallerLineNumber] int line = 0)
     {
         float size = ImGui.GetFrameHeight();
         bool clicked;
         using (ImRaii.Disabled(!enabled))
         {
-            if (showLabel)
-                clicked = ImGuiComponentsLocal.IconButtonWithText(icon, label, tint, activeColor: null, hoveredColor: null,
-                    file: file, line: line);
-            else
-                clicked = ImGuiComponentsLocal.IconButton(icon, tint, activeColor: null, hoveredColor: null,
-                    new Vector2(size, size), file, line);
+            clicked = ImGuiComponentsLocal.IconButton(icon, tint, activeColor: null, hoveredColor: null,
+                new Vector2(size, size), file, line);
         }
 
-        if (!showLabel && countBadge != null)
+        if (countBadge != null)
         {
             Vector2 max = ImGui.GetItemRectMax();
             Vector2 badgeSize = ImGui.CalcTextSize(countBadge);
@@ -162,14 +113,9 @@ internal static class QstWidgets
 
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
         {
-            if (showLabel && tooltip?.Length != 0)
-                Tooltip(tooltip ?? string.Empty);
-            else
-            {
-                if (tooltip?.Length != 0)
-                    tooltip = $"\n{tooltip}";
-                Tooltip($"{label}{tooltip}");
-            }
+            if (tooltip?.Length != 0)
+                tooltip = $"\n{tooltip}";
+            Tooltip($"{label}{tooltip}");
         }
 
         return clicked && enabled;
@@ -182,356 +128,59 @@ internal static class QstWidgets
 
     public static Genesis.Widgets.CardScope Card(bool highlighted = false) => Genesis.Widgets.Card(null, highlighted);
 
-    public static void FoldSection(string title, string id, Action draw, int? count = null, bool defaultOpen = true)
-    {
-        ImGuiStoragePtr storage = ImGui.GetStateStorage();
-        uint key = ImGui.GetID(id);
-        bool open = storage.GetBool(key, defaultOpen);
-        Vector2 pos = ImGui.GetCursorScreenPos();
-        Vector2 size = new(Genesis.Widgets.Available, ImGui.GetTextLineHeight());
-        if (ImGui.InvisibleButton($"##{id}", size))
-        {
-            open = !open;
-            storage.SetBool(key, open);
-        }
-
-        uint color = QstTheme.ToU32(ImGui.IsItemHovered() ? QstTheme.Text : QstTheme.TextMuted);
-        ImDrawListPtr drawList = ImGui.GetWindowDrawList();
-        using (ImRaii.PushFont(UiBuilder.IconFont))
-            drawList.AddText(pos, color, (open ? FontAwesomeIcon.AngleDown : FontAwesomeIcon.AngleRight).ToIconString());
-        drawList.AddText(pos + new Vector2(ImGui.GetFontSize() * 1.2f, 0f), color, title);
-        if (count is { } number)
-        {
-            string text = number.ToString(CultureInfo.CurrentCulture);
-            drawList.AddText(pos + new Vector2(size.X - ImGui.CalcTextSize(text).X, 0f), color, text);
-        }
-
-        if (open)
-            draw();
-    }
-
     internal static Action<string>? CardStarted;
     internal static IReadOnlySet<string>? MarkedCards;
     internal static bool ScrollToMark;
 
-    public static Genesis.Widgets.CardScope TitledCard(string title)
+    // Only a section the settings search found gets a card around it.
+    public static IDisposable Section(string title)
     {
         CardStarted?.Invoke(title);
-        bool marked = MarkedCards?.Contains(title) == true;
-        if (marked && ScrollToMark)
+        if (MarkedCards?.Contains(title) != true)
+            return new SectionScope(title);
+
+        if (ScrollToMark)
         {
             ImGui.SetScrollHereY(0f);
             ScrollToMark = false;
         }
 
-        return Genesis.Widgets.Card(title, marked);
+        return Genesis.Widgets.Card(title, highlighted: true);
     }
 
-    internal sealed record MenuPage(string Group, string Id, string Label, FontAwesomeIcon Icon);
-
-    internal sealed class MenuSearch
+    private sealed class SectionScope : IDisposable
     {
-        public string Text = string.Empty;
-        public IReadOnlyDictionary<string, int>? Hits;
-        public bool Focus;
+        internal SectionScope(string title)
+        {
+            Genesis.Widgets.Section(title);
+            ImGui.PushTextWrapPos(ImGui.GetCursorPosX() + Genesis.Widgets.Available);
+        }
+
+        public void Dispose() => ImGui.PopTextWrapPos();
     }
 
-    public static PageScope SideMenu(string id, IReadOnlyList<MenuPage> pages, ref string selected, ref bool collapsed,
-        IDalamudTextureWrap? logo, MenuSearch? search = null, Action? themeChanged = null)
+    private static readonly string Version = $"v{typeof(QstWidgets).Assembly.GetName().Version!.ToString(4)}";
+
+    public static Genesis.MenuTexts MenuTexts => new("Questionable", _L("Search settings"), _L("No settings found"),
+        _L("Collapse menu"), _L("Expand menu"), _L("Widen the window to search settings"));
+
+    public static Genesis.SideMenu.PageScope MenuPage(Genesis.SideMenu menu, string title, Action? themeChanged = null)
     {
-        float scale = ImGuiHelpers.GlobalScale;
-        string current = selected;
-        if (!pages.Any(x => x.Id == current))
-            selected = pages[0].Id;
-
-        bool narrow = ImGui.GetContentRegionAvail().X < 560f * scale;
-        bool iconsOnly = collapsed || narrow;
-        float rowHeight = 36f * scale;
-        float width = (iconsOnly ? 60f : 200f) * scale;
-        DrawMenuPanel(width);
-
-        using (ImRaii.ChildDisposable menu = ImRaii.Child($"{id}Menu", new Vector2(width, 0), border: false))
+        if (themeChanged != null)
         {
-            if (menu)
-            {
-                MenuTitle(logo, iconsOnly, rowHeight);
-                if (search != null && iconsOnly)
-                {
-                    if (MenuRow("SearchMenu", FontAwesomeIcon.Search,
-                            narrow ? _L("Widen the window to search settings") : _L("Search settings"), false, true, rowHeight) && !narrow)
-                    {
-                        collapsed = false;
-                        search.Focus = true;
-                    }
-                }
-                else if (search != null)
-                {
-                    ImGui.SetNextItemWidth(-1);
-                    if (search.Focus)
-                    {
-                        ImGui.SetKeyboardFocusHere();
-                        search.Focus = false;
-                    }
-
-                    ImGui.InputTextWithHint($"##{id}Search", _L("Search settings"), ref search.Text, 100,
-                        ImGuiInputTextFlags.AutoSelectAll);
-                    float focus = Ease($"{id}SearchFocus", ImGui.IsItemActive());
-                    if (focus > 0.01f)
-                        ImGui.GetWindowDrawList().AddRect(ImGui.GetItemRectMin(), ImGui.GetItemRectMax(),
-                            QstTheme.ToU32(QstTheme.WithAlpha(QstTheme.Accent, focus)), ImGui.GetStyle().FrameRounding, 0, 1.5f * scale);
-                }
-
-                IReadOnlyDictionary<string, int>? hits = iconsOnly ? null : search?.Hits;
-                float listHeight = ImGui.GetContentRegionAvail().Y - (narrow ? 0 : rowHeight + ImGui.GetStyle().ItemSpacing.Y);
-                using (ImRaii.ChildDisposable list = ImRaii.Child($"{id}MenuList", new Vector2(0, listHeight), border: false))
-                {
-                    if (list)
-                    {
-                        if (hits is { Count: 0 })
-                            ImGui.TextColored(QstTheme.TextMuted, _L("No settings found"));
-
-                        _navTarget = null;
-                        string? group = null;
-                        foreach (MenuPage page in pages)
-                        {
-                            if (hits != null && !hits.ContainsKey(page.Id))
-                                continue;
-
-                            if (page.Group != group)
-                            {
-                                group = page.Group;
-                                ImGui.Spacing();
-                                if (iconsOnly)
-                                    ImGui.Separator();
-                                else
-                                {
-                                    ImGui.SetWindowFontScale(0.85f);
-                                    ImGui.TextColored(QstTheme.TextMuted, group.ToUpper(CultureInfo.CurrentUICulture));
-                                    ImGui.SetWindowFontScale(1f);
-                                }
-                            }
-
-                            string? badge = hits?[page.Id].ToString(CultureInfo.CurrentCulture);
-                            if (MenuRow(page.Id, page.Icon, page.Label, page.Id == selected, iconsOnly, rowHeight, badge))
-                                selected = page.Id;
-                            ImGui.Dummy(new Vector2(0, 2f * scale));
-                        }
-
-                        DrawNavBar(id, rowHeight);
-                    }
-                }
-
-                if (!narrow && MenuRow("CollapseMenu", collapsed ? FontAwesomeIcon.AngleDoubleRight : FontAwesomeIcon.AngleDoubleLeft,
-                        collapsed ? _L("Expand menu") : _L("Collapse menu"), false, iconsOnly, rowHeight))
-                    collapsed = !collapsed;
-            }
+            Vector2 start = ImGui.GetCursorPos();
+            float left = start.X + ImGui.GetContentRegionAvail().X - ImGui.CalcTextSize(Version).X -
+                         Genesis.Widgets.ThemeDotsWidth - ImGui.GetStyle().ItemSpacing.X;
+            float dotsHeight = ImGui.GetFrameHeight() - 10f * ImGuiHelpers.GlobalScale;
+            ImGui.SetCursorPos(new Vector2(left, start.Y + (ImGui.GetTextLineHeight() - dotsHeight) / 2f));
+            if (Genesis.Widgets.ThemeDots(choice => choice == Genesis.ThemeChoice.Dalamud
+                    ? _L("Dalamud theme: the colors you set in Dalamud")
+                    : _LF("{0} theme", choice)))
+                themeChanged();
+            ImGui.SetCursorPos(start);
         }
 
-        ImGui.SameLine();
-        string open = selected;
-        return new PageScope(id, pages.First(x => x.Id == open).Label, themeChanged);
-    }
-
-    // The window's own clip rect stops at its padding.
-    private static void DrawMenuPanel(float width)
-    {
-        ImGuiStylePtr style = ImGui.GetStyle();
-        Vector2 window = ImGui.GetWindowPos();
-        float left = window.X + style.WindowBorderSize;
-        float top = window.Y + ImGui.GetCursorStartPos().Y - style.WindowPadding.Y;
-        float right = ImGui.GetCursorScreenPos().X + width + style.ItemSpacing.X / 2f;
-        float bottom = window.Y + ImGui.GetWindowSize().Y - style.WindowBorderSize;
-
-        ImDrawListPtr drawList = ImGui.GetWindowDrawList();
-        drawList.PushClipRect(new Vector2(left, top), new Vector2(right + 1, bottom), false);
-        drawList.AddRectFilled(new Vector2(left, top), new Vector2(right, bottom), ImGui.GetColorU32(ImGuiCol.TitleBg),
-            style.WindowRounding, ImDrawFlags.RoundCornersBottomLeft);
-        drawList.AddLine(new Vector2(right, top), new Vector2(right, bottom), QstTheme.ToU32(QstTheme.Edge));
-        drawList.PopClipRect();
-    }
-
-    private static void MenuTitle(IDalamudTextureWrap? logo, bool iconsOnly, float height)
-    {
-        float scale = ImGuiHelpers.GlobalScale;
-        Vector2 pos = ImGui.GetCursorScreenPos();
-        ImDrawListPtr drawList = ImGui.GetWindowDrawList();
-        float size = 36f * scale;
-        height = MathF.Max(height, size);
-        float x = iconsOnly ? pos.X + (ImGui.GetContentRegionAvail().X - size) / 2f : pos.X;
-        if (logo != null)
-            drawList.AddImage(logo.Handle, new Vector2(x, pos.Y + (height - size) / 2f), new Vector2(x + size, pos.Y + (height + size) / 2f));
-        else
-        {
-            using (ImRaii.PushFont(UiBuilder.IconFont))
-            {
-                string icon = FontAwesomeIcon.QuestionCircle.ToIconString();
-                Vector2 iconSize = ImGui.CalcTextSize(icon);
-                drawList.AddText(new Vector2(x + (size - iconSize.X) / 2f, pos.Y + (height - iconSize.Y) / 2f),
-                    QstTheme.ToU32(QstTheme.Accent), icon);
-            }
-        }
-
-        if (!iconsOnly)
-        {
-            const string name = "Questionable";
-            Vector2 textSize = ImGui.CalcTextSize(name);
-            drawList.AddText(new Vector2(x + size + 8f * scale, pos.Y + (height - textSize.Y) / 2f), QstTheme.ToU32(QstTheme.Text), name);
-        }
-
-        ImGui.Dummy(new Vector2(ImGui.GetContentRegionAvail().X, height));
-    }
-
-    private static bool MenuRow(string id, FontAwesomeIcon icon, string label, bool active, bool iconsOnly, float height,
-        string? badge = null)
-    {
-        float scale = ImGuiHelpers.GlobalScale;
-        Vector2 pos = ImGui.GetCursorScreenPos();
-        Vector2 size = new(ImGui.GetContentRegionAvail().X, height);
-        bool clicked = ImGui.InvisibleButton(id, size);
-        bool hovered = ImGui.IsItemHovered();
-        float hoverT = Ease(id + "Hover", hovered);
-        float activeT = Ease(id + "Active", active);
-
-        ImDrawListPtr drawList = ImGui.GetWindowDrawList();
-        float rounding = 8f * scale;
-        if (hoverT * (1f - activeT) > 0.01f)
-            drawList.AddRectFilled(pos, pos + size,
-                QstTheme.ToU32(QstTheme.WithAlpha(QstTheme.CardHovered, QstTheme.CardHovered.W * hoverT * (1f - activeT))), rounding);
-        if (activeT > 0.01f)
-            drawList.AddRectFilled(pos, pos + size,
-                QstTheme.ToU32(QstTheme.WithAlpha(QstTheme.AccentSoft, QstTheme.AccentSoft.W * activeT)), rounding);
-        if (active)
-            _navTarget = pos - ImGui.GetWindowPos();
-
-        string glyph = icon.ToIconString();
-        using (ImRaii.PushFont(UiBuilder.IconFont))
-        {
-            Vector2 iconSize = ImGui.CalcTextSize(glyph);
-            drawList.AddText(pos + (new Vector2(height) - iconSize) / 2f,
-                QstTheme.ToU32(Vector4.Lerp(Vector4.Lerp(QstTheme.TextMuted, QstTheme.Text, hoverT), QstTheme.Accent, activeT)), glyph);
-        }
-
-        if (iconsOnly)
-        {
-            if (hovered)
-                Tooltip(label);
-        }
-        else
-        {
-            Vector2 textSize = ImGui.CalcTextSize(label);
-            drawList.AddText(new Vector2(pos.X + height + 2f * scale, pos.Y + (height - textSize.Y) / 2f),
-                QstTheme.ToU32(Vector4.Lerp(QstTheme.TextMuted, QstTheme.Text, MathF.Max(hoverT, activeT))), label);
-            if (badge != null)
-            {
-                Vector2 badgeSize = ImGui.CalcTextSize(badge);
-                drawList.AddText(new Vector2(pos.X + size.X - badgeSize.X - 10f * scale, pos.Y + (height - badgeSize.Y) / 2f),
-                    QstTheme.ToU32(QstTheme.TextMuted), badge);
-            }
-        }
-
-        return clicked;
-    }
-
-    // Easing, sliding bar and page fade are from WrathCombo.
-    private static readonly Dictionary<uint, float> Eased = [];
-    private static readonly Dictionary<string, Vector2> NavBars = [];
-    private static readonly Dictionary<string, (string Key, float Fade)> PageFades = [];
-    private static Vector2? _navTarget;
-
-    private static float Step(float rate) => 1f - MathF.Exp(-rate * Math.Min(ImGui.GetIO().DeltaTime, 0.1f));
-
-    private static float Ease(string id, bool on, float rate = 18f)
-    {
-        uint key = ImGui.GetID(id);
-        float target = on ? 1f : 0f;
-        if (!Eased.TryGetValue(key, out float value))
-            value = target;
-        else
-        {
-            value += (target - value) * Step(rate);
-            if (MathF.Abs(target - value) < 0.005f)
-                value = target;
-        }
-
-        Eased[key] = value;
-        return value;
-    }
-
-    private static void DrawNavBar(string id, float rowHeight)
-    {
-        if (_navTarget is not { } target)
-            return;
-
-        Vector2 at = NavBars.TryGetValue(id, out Vector2 last) ? last + (target - last) * Step(22f) : target;
-        if (Vector2.Distance(at, target) < 0.3f)
-            at = target;
-        NavBars[id] = at;
-
-        float barHeight = rowHeight / 2f;
-        Vector2 topLeft = ImGui.GetWindowPos() + at + new Vector2(0, (rowHeight - barHeight) / 2f);
-        ImGui.GetWindowDrawList().AddRectFilled(topLeft, topLeft + new Vector2(3f * ImGuiHelpers.GlobalScale, barHeight),
-            QstTheme.ToU32(QstTheme.Accent));
-    }
-
-    private static float PageFade(string id, string key)
-    {
-        if (!PageFades.TryGetValue(id, out (string Key, float Fade) page) || page.Key != key)
-            page = (key, PageFades.ContainsKey(id) ? 0f : 1f);
-        else if (page.Fade < 1f)
-        {
-            page.Fade += (1f - page.Fade) * Step(14f);
-            if (page.Fade > 0.995f)
-                page.Fade = 1f;
-        }
-
-        PageFades[id] = page;
-        return page.Fade;
-    }
-
-    internal ref struct PageScope : IDisposable
-    {
-        private static readonly string Version = $"v{typeof(QstWidgets).Assembly.GetName().Version!.ToString(4)}";
-        private readonly bool _visible;
-        private readonly ImRaii.StyleDisposable _fade;
-
-        internal PageScope(string id, string title, Action? themeChanged)
-        {
-            ImGui.BeginGroup();
-            float top = ImGui.GetCursorPosY();
-            float barHeight = 52f * ImGuiHelpers.GlobalScale;
-            float textTop = top + (barHeight - ImGui.GetTextLineHeight()) / 2f;
-            ImGui.SetCursorPosY(textTop);
-            ImGui.TextUnformatted(title);
-            float versionLeft = ImGui.GetContentRegionMax().X - ImGui.CalcTextSize(Version).X;
-            if (themeChanged != null)
-            {
-                float dotsHeight = ImGui.GetFrameHeight() - 10f * ImGuiHelpers.GlobalScale;
-                ImGui.SetCursorPos(new Vector2(versionLeft - Genesis.Widgets.ThemeDotsWidth - ImGui.GetStyle().ItemSpacing.X,
-                    top + (barHeight - dotsHeight) / 2f));
-                if (Genesis.Widgets.ThemeDots(choice => choice == Genesis.ThemeChoice.Dalamud
-                        ? _L("Dalamud theme: the colors you set in Dalamud")
-                        : _LF("{0} theme", choice)))
-                    themeChanged();
-            }
-
-            ImGui.SetCursorPos(new Vector2(versionLeft, textTop));
-            ImGui.TextColored(QstTheme.TextMuted, Version);
-            ImGui.SetCursorPosY(top + barHeight);
-            ImGui.Separator();
-            float fade = PageFade(id, title);
-            ImGui.SetCursorPosY(ImGui.GetCursorPosY() + (1f - fade) * 8f * ImGuiHelpers.GlobalScale);
-            _fade = ImRaii.PushStyle(ImGuiStyleVar.Alpha, 0.15f + 0.85f * fade);
-            _visible = ImGui.BeginChild($"{id}Page", Vector2.Zero, false);
-        }
-
-        public static implicit operator bool(PageScope scope) => scope._visible;
-
-        public void Dispose()
-        {
-            ImGui.EndChild();
-            _fade.Dispose();
-            ImGui.EndGroup();
-        }
+        return menu.Page(title, Version);
     }
 
     public static bool SegmentToggle(FontAwesomeIcon icon, bool active, string tooltipOn, string tooltipOff,
@@ -560,9 +209,9 @@ internal static class QstWidgets
             Vector2 min = ImGui.GetCursorScreenPos() - inset with { X = 0f };
             Vector2 max = min + new Vector2(SegmentWidth(count), ImGui.GetFrameHeight() + inset.Y * 2f);
             ImDrawListPtr drawList = ImGui.GetWindowDrawList();
-            drawList.AddRectFilled(min, max, QstTheme.ToU32(QstTheme.InputBg), 6f * scale);
+            drawList.AddRectFilled(min, max, QstTheme.ToU32(QstTheme.InputBg), 2f * scale);
             drawList.AddRect(min, max,
-                QstTheme.ToU32(armed ? QstTheme.WithAlpha(QstTheme.Accent, 0.55f) : QstTheme.Edge), 6f * scale);
+                QstTheme.ToU32(armed ? QstTheme.WithAlpha(QstTheme.Accent, 0.55f) : QstTheme.Edge), 2f * scale);
 
             ImGui.SetCursorPosX(ImGui.GetCursorPosX() + inset.X);
             _spacing = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, new Vector2(1f * scale, ImGui.GetStyle().ItemSpacing.Y));

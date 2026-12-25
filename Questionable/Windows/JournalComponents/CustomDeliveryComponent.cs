@@ -31,7 +31,7 @@ internal sealed class CustomDeliveryComponent(
         }
         List<DeliveryNpc> rows = _rows;
 
-        using (QstWidgets.TitledCard(_L("This week")))
+        using (QstWidgets.Section(_L("This week")))
             DrawWeek(order, rows);
 
         ImGui.TextDisabled(_L("Deliver: what Satisfy does for that NPC (craft, gather or fish). Amber items are this week's bonus."));
@@ -59,6 +59,7 @@ internal sealed class CustomDeliveryComponent(
         {
             ImGui.TableNextRow();
             ImGui.TableNextColumn();
+            ImGui.AlignTextToFramePadding();
             DrawTick(order, npc.RowId);
             ImGui.SameLine();
             if (npc.Unlocked)
@@ -121,7 +122,7 @@ internal sealed class CustomDeliveryComponent(
         ImGui.Spacing();
         using (ImRaii.Disabled(order.Count == 0 || questController.IsRunning || !satisfy.IsInstalled))
         {
-            if (QstWidgets.BigButton(FontAwesomeIcon.Play, _L("Do deliveries"), Genesis.Widgets.Available))
+            if (Genesis.Widgets.PrimaryButton(_L("Do deliveries")))
                 questStarter.RunCustomDeliveries();
         }
 
@@ -136,7 +137,7 @@ internal sealed class CustomDeliveryComponent(
     private void DrawTick(List<uint> ticked, uint id)
     {
         bool on = ticked.Contains(id);
-        if (!ImGui.Checkbox($"##DeliveryNpc{id}", ref on))
+        if (!QstWidgets.TickBox($"DeliveryNpc{id}", ref on))
             return;
 
         if (on)

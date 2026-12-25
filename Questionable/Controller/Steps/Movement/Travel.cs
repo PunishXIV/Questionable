@@ -1,5 +1,4 @@
 using FFXIVClientStructs.FFXIV.Client.Game;
-using Questionable.AutoGen;
 using static Questionable.Controller.Steps.ITaskExecutor;
 using Route = System.Threading.Tasks.Task;
 
@@ -70,11 +69,12 @@ internal static class Travel
     }
 
     internal sealed class Executor(MappingTheRealmIpc mappingTheRealm, IClientState clientState,
-        ICondition condition, IObjectTable objectTable, GameFunctions gameFunctions, QuestGameData gameData,
+        ICondition condition, IObjectTable objectTable, GameFunctions gameFunctions,
         ILogger<Executor> logger)
         : TaskExecutor<Task>, IStoppable
     {
-        private static readonly TimeSpan BusyWait = TimeSpan.FromSeconds(15);
+        private static readonly TimeSpan SpotWait = TimeSpan.FromSeconds(5);
+        private static readonly TimeSpan StandStill = TimeSpan.FromSeconds(2);
         private static readonly MappingTheRealmIpc.MovementOptions WalkOptions = new() { UseMount = false, UseSprint = false };
         // A teleport takes away a society's quest mount (2178); carrying blocks teleports (5204).
         internal static readonly MappingTheRealmIpc.MovementOptions QuestMountOptions = new()
@@ -89,14 +89,18 @@ internal static class Travel
         // A teleport leaves the area where a quest's borrowed outfit lasts (4403).
         internal static readonly MappingTheRealmIpc.MovementOptions GuiseOptions = new()
         {
-            UseAetherytes = false, UseAethernet = false, UseWarps = false, UseChocoboPorter = false,
+            UseAetherytes = false, UseAethernet = false, UseWarps = false, UseChocoboPorter = false, StayInZone = true,
         };
         private const uint VesperBayTicket = 30362;
         internal static readonly Vector3 VesperBay = new(-408.92343f, 23.167036f, -351.16223f);
 
         private Route? _route;
         private Route? _walk;
+        private DateTime _walkSince;
         private int _walkFails;
+        private Task<(uint TerritoryId, Vector3 Position)[]>? _spots;
+        private Vector3? _stoodAt;
+        private DateTime _stoodSince;
         private bool _started;
         private uint _zone;
         private bool _byPosition;
@@ -104,14 +108,14 @@ internal static class Travel
         private bool _escortTried;
         private DateTime? _catchUpSince;
         private bool _pace;
-        private bool _paused;
-        private Vector3? _heading;
+        private bool _resting;
         private Vector3? _leaderAt;
         private DateTime _leaderMoved;
         private bool _waiting;
         private DateTime _readyAfter;
         private bool _following;
         private bool _ticketTried;
+        private bool _onTicket;
         private DateTime? _leftOpening;
 
         protected override bool Start()
@@ -122,9 +126,9 @@ internal static class Travel
             _walk = null;
             _walkFails = 0;
             _ticketTried = false;
-            _paused = false;
-            _heading = null;
             _leaderAt = null;
+            _stoodAt = null;
+            _spots = null;
             _zone = clientState.TerritoryType;
             if (Task.Position == null && _zone == Task.TerritoryId)
                 return false;
@@ -155,6 +159,8 @@ internal static class Travel
 
             // A route from a stopped run can still be moving.
             mappingTheRealm.Stop();
+            if (Task is { DataId: { } id, Position: not null })
+                _spots = mappingTheRealm.GetLocations(id);
             Restart(TimeSpan.Zero);
             return true;
         }
@@ -162,8 +168,12 @@ internal static class Travel
         private string Call => mappingTheRealm.LastCall;
 
         // By id MappingTheRealm goes to the first spot it knows, not where the NPC or object stands during the quest (4358).
-        private bool UseId => Task.DataId is { } id && !_byPosition &&
-            (Task.Position is not { } spot || gameData.IsOnlySpot(id, Task.TerritoryId, spot));
+        private bool UseId => Task.DataId != null && !_byPosition &&
+            (Task.Position is not { } spot ||
+             _spots is { IsCompletedSuccessfully: true } known && IsOnlySpot(known.Result, Task.TerritoryId, spot));
+
+        internal static bool IsOnlySpot((uint TerritoryId, Vector3 Position)[] known, uint zone, Vector3 at) =>
+            known.Where(x => x.TerritoryId == zone).ToArray() is [var only] && Vector3.Distance(only.Position, at) <= 1;
 
         private bool OnQuestMount => gameFunctions.IsQuestMount(GameFunctions.GetMountId());
 
@@ -190,6 +200,7 @@ internal static class Travel
         {
             _route = null;
             _started = false;
+            _onTicket = false;
             _waiting = true;
             _readyAfter = DateTime.Now + settle;
         }
@@ -198,7 +209,7 @@ internal static class Travel
         private void TryGo()
         {
             if (DateTime.Now < _readyAfter || mappingTheRealm.IsMeshBuilding() ||
-                WaitsForOldRoute(mappingTheRealm.IsBusy(), DateTime.Now - _readyAfter))
+                _spots is { IsCompleted: false } && DateTime.Now - _readyAfter < SpotWait)
                 return;
             // There is no route out of a duty (261, 1640).
             if (WaitsInDuty(condition[ConditionFlag.BoundByDuty], clientState.TerritoryType == Task.TerritoryId))
@@ -214,7 +225,6 @@ internal static class Travel
             bool questMount = OnQuestMount;
             bool here = clientState.TerritoryType == Task.TerritoryId;
 
-            // shortcut: MappingTheRealm doesn't use the free Vesper Bay ticket yet; drop this once it does.
             if (!_ticketTried && !questMount && !gameFunctions.IsMountOrSprintBlocked() && HasTicket() &&
                 UsesVesperTicket(Task.TerritoryId, Task.Position, clientState.TerritoryType))
             {
@@ -226,12 +236,10 @@ internal static class Travel
                 }
 
                 _ticketTried = true;
-                if (gameFunctions.UseItem(VesperBayTicket))
-                {
-                    logger.LogInformation("Using a Vesper Bay aetheryte ticket");
-                    Restart(TimeSpan.FromSeconds(8));
-                    return;
-                }
+                _onTicket = true;
+                logger.LogInformation("Using a Vesper Bay aetheryte ticket");
+                _route = mappingTheRealm.TravelToVesperBay();
+                return;
             }
             // A full route starts too slowly to follow a leader.
             if (_pace && here && !questMount)
@@ -266,7 +274,7 @@ internal static class Travel
             else if (Task.Walk && here)
                 options = WalkOptions;
             if (Task.StayInZone)
-                options = (options ?? new()) with { UseAetherytes = false, UseWarps = false, UseChocoboPorter = false };
+                options = (options ?? new()) with { UseAetherytes = false, UseWarps = false, UseChocoboPorter = false, StayInZone = here };
             // With a position MappingTheRealm only looks for the id on the way.
             _route = _escort
                 ? mappingTheRealm.Travel(Task.TerritoryId, Task.Position, null, options: options, keepMount: questMount)
@@ -276,14 +284,11 @@ internal static class Travel
         }
 
         // Passing the NPC fails the step, and a resting one waits until the player is close (4798).
-        internal static bool KeepWalking(bool walking, float gap, bool resting)
-        {
-            float stop = resting ? 2 : 3;
-            return walking ? gap > stop : gap > (resting ? stop : 5);
-        }
+        internal static (float Min, float Max) FollowRange(bool resting) => resting ? (1.8f, 2) : (3, 5);
 
-        private ETaskResult Pace(Vector3 goal, Vector3 player, Vector3 npc)
+        private ETaskResult Pace(Vector3 goal, IGameObject leader)
         {
+            Vector3 npc = leader.Position;
             if (Vector3.Distance(npc, goal) <= 8)
             {
                 mappingTheRealm.Stop();
@@ -297,47 +302,33 @@ internal static class Travel
             }
 
             bool resting = DateTime.Now - _leaderMoved > TimeSpan.FromSeconds(2);
-            _paused = !KeepWalking(!_paused, Vector3.Distance(player, npc), resting);
-            if (!_paused)
+            if (_walk is { IsFaulted: true } failed)
             {
-                // MappingTheRealm refuses a new walk until the last one has ended.
-                if (_walk is { IsCompleted: false })
+                if (!EzThrottler.Throttle("Travel.WalkBehind", 1000))
                     return ETaskResult.StillRunning;
-                if (_walk is { IsFaulted: true } failed)
-                {
-                    if (!EzThrottler.Throttle("Travel.WalkBehind", 1000))
-                        return ETaskResult.StillRunning;
 
-                    string reason = failed.Exception!.GetBaseException().Message;
-                    if (++_walkFails >= 3)
-                        throw new TaskException(_LE("MappingTheRealm couldn't walk behind the NPC: {0}", reason));
-                    logger.LogWarning("MappingTheRealm couldn't walk behind {Leader}, trying again: {Reason}", Task.Leader, reason);
-                    _walk = null;
-                    // A resting leader waits for the player, so the same spot must be tried again.
-                    _heading = null;
-                }
-                else if (_walk != null)
+                string reason = failed.Exception!.GetBaseException().Message;
+                if (DateTime.Now - _walkSince > TimeSpan.FromSeconds(10))
                     _walkFails = 0;
-
-                if (_heading is not { } heading || Vector3.Distance(heading, npc) > 2)
-                {
-                    _walk = mappingTheRealm.WalkTo(npc);
-                    _heading = npc;
-                }
+                if (++_walkFails >= 3)
+                    throw new TaskException(_LE("MappingTheRealm couldn't walk behind the NPC: {0}", reason));
+                logger.LogWarning("MappingTheRealm couldn't walk behind {Leader}, trying again: {Reason}", Task.Leader, reason);
             }
-            else
+
+            if (_walk is not { IsCompleted: false } || resting != _resting)
             {
-                _heading = null;
-                if (_walk is { IsCompleted: false })
-                    mappingTheRealm.Stop();
+                _resting = resting;
+                _walkSince = DateTime.Now;
+                (float min, float max) = FollowRange(resting);
+                _walk = mappingTheRealm.Follow(leader.GameObjectId, min, max);
             }
 
             return ETaskResult.StillRunning;
         }
 
         private ETaskResult FollowLeader() =>
-            objectTable[0] is { } player && gameFunctions.FindObjectByDataId(Task.Leader!.Value) is { } npc
-                ? Pace(Task.Position!.Value, player.Position, npc.Position)
+            gameFunctions.FindObjectByDataId(Task.Leader!.Value) is { } npc
+                ? Pace(Task.Position!.Value, npc)
                 : ETaskResult.StillRunning;
 
         internal static bool UsesVesperTicket(uint targetZone, Vector3? target, uint currentZone) =>
@@ -355,17 +346,12 @@ internal static class Travel
 
         internal static bool LeftOpening(uint target, uint here) => target != here && QuestFunctions.IsOpeningZone(target);
 
-        internal static bool IsUnindexed(string message) => message.Contains("no indexed location", StringComparison.Ordinal);
-
         private Vector3? Goal => GoalOf(_escort,
             Task.DataId is { } id ? gameFunctions.FindObjectByDataId(id)?.Position : null, Task.Position);
 
         // A follower is always beside the player, so reaching them says nothing about the step's spot (4934).
         internal static Vector3? GoalOf(bool escort, Vector3? target, Vector3? spot) =>
             escort ? spot ?? target : target ?? spot;
-
-        // MappingTheRealm refuses a new route until the stopped one's teleport or another plugin's walk ends.
-        internal static bool WaitsForOldRoute(bool busy, TimeSpan waited) => busy && waited < BusyWait;
 
         public override ETaskResult Update()
         {
@@ -378,7 +364,7 @@ internal static class Travel
             {
                 _zone = clientState.TerritoryType;
                 // A restart here cancelled MappingTheRealm's next aethernet step.
-                if (KeepsRoute(_route is { IsCompleted: false }, mappingTheRealm.GetPathing() == true))
+                if (KeepsRoute(_route is { IsCompleted: false }, mappingTheRealm.IsOwnRouteRunning()))
                     return ETaskResult.StillRunning;
 
                 mappingTheRealm.Stop();
@@ -408,7 +394,7 @@ internal static class Travel
             if (_following)
                 return FollowLeader();
 
-            if (mappingTheRealm.GetPathing() == true)
+            if (mappingTheRealm.IsOwnRouteRunning())
             {
                 _started = true;
                 return ETaskResult.StillRunning;
@@ -417,9 +403,17 @@ internal static class Travel
             if (_route is not { IsCompleted: true })
                 return ETaskResult.StillRunning;
 
+            if (_onTicket && !_route.IsCanceled)
+            {
+                if (_route.Exception?.GetBaseException() is { } refused)
+                    logger.LogWarning("Couldn't use the Vesper Bay ticket, travelling normally: {Reason}", refused.Message);
+                Restart(TimeSpan.Zero);
+                return ETaskResult.StillRunning;
+            }
+
             // Some targets have no known location; only the step's position works for them (1516).
             if (_route is { IsFaulted: true } byId && UseId && Task.Position != null &&
-                IsUnindexed(byId.Exception!.GetBaseException().Message))
+                MappingTheRealmIpc.FailureCode(byId.Exception) == MappingTheRealmIpc.UnknownLocation)
             {
                 logger.LogInformation("MappingTheRealm couldn't route to {DataId} ({Reason}), trying the step's position",
                     Task.DataId, byId.Exception!.GetBaseException().Message);
@@ -488,7 +482,6 @@ internal static class Travel
                 mappingTheRealm.Stop();
         }
 
-        // MappingTheRealm refuses to teleport in combat.
         internal static bool BeforeRoute(bool started, bool following) => !started && !following;
 
         // Fighting back takes away the quest mount the next step needs (3061).
@@ -499,6 +492,25 @@ internal static class Travel
 
         public override bool WasInterrupted() =>
             (BeforeRoute(_started, _following) && !OnQuestMount && (condition[ConditionFlag.InCombat] || base.WasInterrupted())) ||
-            FightBrokeRoute(_route is { IsFaulted: true }, condition[ConditionFlag.InCombat], OnQuestMount);
+            FightBrokeRoute(_route is { IsFaulted: true }, condition[ConditionFlag.InCombat], OnQuestMount) ||
+            StandsInFight();
+
+        // MappingTheRealm waits for combat to end before it teleports, however long that takes.
+        private bool StandsInFight()
+        {
+            if (objectTable[0]?.Position is not { } here || _stoodAt is not { } spot || Vector3.Distance(here, spot) > 0.5f ||
+                !condition[ConditionFlag.InCombat] ||
+                condition.Any(ConditionFlag.Casting, ConditionFlag.Casting87, ConditionFlag.BetweenAreas, ConditionFlag.BetweenAreas51))
+            {
+                _stoodAt = objectTable[0]?.Position;
+                _stoodSince = DateTime.Now;
+                return false;
+            }
+
+            return FightsBack(_started, _following, OnQuestMount, DateTime.Now - _stoodSince);
+        }
+
+        internal static bool FightsBack(bool started, bool following, bool questMount, TimeSpan stood) =>
+            started && !following && !questMount && stood >= StandStill;
     }
 }

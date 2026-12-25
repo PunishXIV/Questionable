@@ -227,10 +227,10 @@ internal sealed class QuestBattleConfigComponent : ConfigComponent, IDisposable
     public void DrawSection()
     {
         bool useBossMod;
-        using (QstWidgets.TitledCard("Boss Mod"))
+        using (QstWidgets.Section("Boss Mod"))
             useBossMod = DrawBossMod();
 
-        using (QstWidgets.TitledCard(_L("Quest battles")))
+        using (QstWidgets.Section(_L("Quest battles")))
         using (ImRaii.Disabled(!useBossMod))
         {
             ImGui.TextUnformatted(
@@ -298,74 +298,20 @@ internal sealed class QuestBattleConfigComponent : ConfigComponent, IDisposable
         (int limsaEnabled, int limsaTotal) = GetQuestBattleCounts(_startingCityBattles[EAetheryteLocation.Limsa]);
         string limsaHeaderText = _L("Limsa Lominsa") + string.Create(CultureInfo.CurrentCulture, $" ({FormatLevel(5)} - {FormatLevel(14)}) ({limsaEnabled}/{limsaTotal})");
         string limsaKey = "Limsa";
-        bool isLimsaHeaderOpen = Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(limsaKey, defaultValue: false);
-        ImGui.SetNextItemOpen(isLimsaHeaderOpen, ImGuiCond.Always);
-        if (ImGui.CollapsingHeader(limsaHeaderText))
-        {
-            if (!Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(limsaKey, defaultValue: false))
-            {
-                Configuration.SinglePlayerDuties.HeaderStates[limsaKey] = true;
-                Save();
-            }
-
+        if (DrawFold(limsaHeaderText, limsaKey))
             DrawQuestTable(_L("Limsa Lominsa"), _startingCityBattles[EAetheryteLocation.Limsa]);
-        }
-        else
-        {
-            if (Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(limsaKey, defaultValue: false))
-            {
-                Configuration.SinglePlayerDuties.HeaderStates[limsaKey] = false;
-                Save();
-            }
-        }
 
         (int gridaniaEnabled, int gridaniaTotal) = GetQuestBattleCounts(_startingCityBattles[EAetheryteLocation.Gridania]);
         string gridaniaHeaderText = _L("Gridania") + string.Create(CultureInfo.CurrentCulture, $" ({FormatLevel(5)} - {FormatLevel(14)}) ({gridaniaEnabled}/{gridaniaTotal})");
         string gridaniaKey = "Gridania";
-        bool isGridaniaHeaderOpen = Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(gridaniaKey, defaultValue: false);
-        ImGui.SetNextItemOpen(isGridaniaHeaderOpen, ImGuiCond.Always);
-        if (ImGui.CollapsingHeader(gridaniaHeaderText))
-        {
-            if (!Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(gridaniaKey, defaultValue: false))
-            {
-                Configuration.SinglePlayerDuties.HeaderStates[gridaniaKey] = true;
-                Save();
-            }
-
+        if (DrawFold(gridaniaHeaderText, gridaniaKey))
             DrawQuestTable(_L("Gridania"), _startingCityBattles[EAetheryteLocation.Gridania]);
-        }
-        else
-        {
-            if (Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(gridaniaKey, defaultValue: false))
-            {
-                Configuration.SinglePlayerDuties.HeaderStates[gridaniaKey] = false;
-                Save();
-            }
-        }
 
         (int uldahEnabled, int uldahTotal) = GetQuestBattleCounts(_startingCityBattles[EAetheryteLocation.Uldah]);
         string uldahHeaderText = _L("Ul'dah") + string.Create(CultureInfo.CurrentCulture, $" ({FormatLevel(4)} - {FormatLevel(14)}) ({uldahEnabled}/{uldahTotal})");
         string uldahKey = "Uldah";
-        bool isUldahHeaderOpen = Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(uldahKey, defaultValue: false);
-        ImGui.SetNextItemOpen(isUldahHeaderOpen, ImGuiCond.Always);
-        if (ImGui.CollapsingHeader(uldahHeaderText))
-        {
-            if (!Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(uldahKey, defaultValue: false))
-            {
-                Configuration.SinglePlayerDuties.HeaderStates[uldahKey] = true;
-                Save();
-            }
-
+        if (DrawFold(uldahHeaderText, uldahKey))
             DrawQuestTable(_L("Uldah"), _startingCityBattles[EAetheryteLocation.Uldah]);
-        }
-        else
-        {
-            if (Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(uldahKey, defaultValue: false))
-            {
-                Configuration.SinglePlayerDuties.HeaderStates[uldahKey] = false;
-                Save();
-            }
-        }
 
         foreach (EExpansionVersion expansion in Enum.GetValues<EExpansionVersion>())
         {
@@ -374,26 +320,8 @@ internal sealed class QuestBattleConfigComponent : ConfigComponent, IDisposable
                 (int enabledCount, int totalCountForExpansion) = GetQuestBattleCounts(battles);
                 string expansionHeaderText = string.Create(CultureInfo.CurrentCulture, $"{expansion.ToFriendlyString()} ({enabledCount}/{totalCountForExpansion})");
                 string expansionKey = expansion.ToString();
-                bool isExpansionHeaderOpen = Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(expansionKey, defaultValue: false);
-                ImGui.SetNextItemOpen(isExpansionHeaderOpen, ImGuiCond.Always);
-                if (ImGui.CollapsingHeader(expansionHeaderText))
-                {
-                    if (!Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(expansionKey, defaultValue: false))
-                    {
-                        Configuration.SinglePlayerDuties.HeaderStates[expansionKey] = true;
-                        Save();
-                    }
-
+                if (DrawFold(expansionHeaderText, expansionKey))
                     DrawQuestTable($"Duties{expansion}", battles);
-                }
-                else
-                {
-                    if (Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(expansionKey, defaultValue: false))
-                    {
-                        Configuration.SinglePlayerDuties.HeaderStates[expansionKey] = false;
-                        Save();
-                    }
-                }
             }
         }
     }
@@ -432,26 +360,8 @@ internal sealed class QuestBattleConfigComponent : ConfigComponent, IDisposable
                 (int enabledCount, int totalCountForJob) = GetQuestBattleCounts(battles);
                 string jobHeaderText = string.Create(CultureInfo.CurrentCulture, $"{jobName} ({enabledCount}/{totalCountForJob})");
                 string jobKey = classJob.ToString();
-                bool isJobHeaderOpen = Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(jobKey, defaultValue: false);
-                ImGui.SetNextItemOpen(isJobHeaderOpen, ImGuiCond.Always);
-                if (ImGui.CollapsingHeader(jobHeaderText))
-                {
-                    if (!Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(jobKey, defaultValue: false))
-                    {
-                        Configuration.SinglePlayerDuties.HeaderStates[jobKey] = true;
-                        Save();
-                    }
-
+                if (DrawFold(jobHeaderText, jobKey))
                     DrawQuestTable($"JobQuests{classJob}", battles);
-                }
-                else
-                {
-                    if (Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(jobKey, defaultValue: false))
-                    {
-                        Configuration.SinglePlayerDuties.HeaderStates[jobKey] = false;
-                        Save();
-                    }
-                }
             }
         }
     }
@@ -474,52 +384,16 @@ internal sealed class QuestBattleConfigComponent : ConfigComponent, IDisposable
                 (int enabledCount, int totalCountForRole) = GetQuestBattleCounts(battles);
                 string roleHeaderText = string.Create(CultureInfo.CurrentCulture, $"{label} ({enabledCount}/{totalCountForRole})");
                 string roleKey = $"Role_{classJob}";
-                bool isRoleHeaderOpen = Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(roleKey, defaultValue: false);
-                ImGui.SetNextItemOpen(isRoleHeaderOpen, ImGuiCond.Always);
-                if (ImGui.CollapsingHeader(roleHeaderText))
-                {
-                    if (!Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(roleKey, defaultValue: false))
-                    {
-                        Configuration.SinglePlayerDuties.HeaderStates[roleKey] = true;
-                        Save();
-                    }
-
+                if (DrawFold(roleHeaderText, roleKey))
                     DrawQuestTable($"RoleQuests{classJob}", battles);
-                }
-                else
-                {
-                    if (Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(roleKey, defaultValue: false))
-                    {
-                        Configuration.SinglePlayerDuties.HeaderStates[roleKey] = false;
-                        Save();
-                    }
-                }
             }
         }
 
         (int otherEnabled, int otherTotal) = GetQuestBattleCounts(_otherRoleQuestBattles);
         string otherRoleHeaderText = _LF("General Role Quests ({0}/{1})", otherEnabled, otherTotal);
         string otherRoleKey = "Role_General";
-        bool isOtherRoleHeaderOpen = Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(otherRoleKey, defaultValue: false);
-        ImGui.SetNextItemOpen(isOtherRoleHeaderOpen, ImGuiCond.Always);
-        if (ImGui.CollapsingHeader(otherRoleHeaderText))
-        {
-            if (!Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(otherRoleKey, defaultValue: false))
-            {
-                Configuration.SinglePlayerDuties.HeaderStates[otherRoleKey] = true;
-                Save();
-            }
-
+        if (DrawFold(otherRoleHeaderText, otherRoleKey))
             DrawQuestTable("RoleQuestsGeneral", _otherRoleQuestBattles);
-        }
-        else
-        {
-            if (Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(otherRoleKey, defaultValue: false))
-            {
-                Configuration.SinglePlayerDuties.HeaderStates[otherRoleKey] = false;
-                Save();
-            }
-        }
     }
 
     private void DrawOtherQuestTab()
@@ -538,26 +412,8 @@ internal sealed class QuestBattleConfigComponent : ConfigComponent, IDisposable
             (int enabledCount, int totalCountForCategory) = GetQuestBattleCounts(battles);
             string otherHeaderText = string.Create(CultureInfo.CurrentCulture, $"{label} ({enabledCount}/{totalCountForCategory})");
             string otherKey = $"Other_{label}";
-            bool isOtherHeaderOpen = Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(otherKey, defaultValue: false);
-            ImGui.SetNextItemOpen(isOtherHeaderOpen, ImGuiCond.Always);
-            if (ImGui.CollapsingHeader(otherHeaderText))
-            {
-                if (!Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(otherKey, defaultValue: false))
-                {
-                    Configuration.SinglePlayerDuties.HeaderStates[otherKey] = true;
-                    Save();
-                }
-
+            if (DrawFold(otherHeaderText, otherKey))
                 DrawQuestTable($"Other{label}", battles);
-            }
-            else
-            {
-                if (Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(otherKey, defaultValue: false))
-                {
-                    Configuration.SinglePlayerDuties.HeaderStates[otherKey] = false;
-                    Save();
-                }
-            }
         }
     }
 
@@ -628,6 +484,8 @@ internal sealed class QuestBattleConfigComponent : ConfigComponent, IDisposable
             }
         }
     }
+
+    private bool DrawFold(string title, string key) => DrawFold(title, key, Configuration.SinglePlayerDuties.HeaderStates);
 
     private static ImRaii.ChildDisposable BeginChildArea() => ImRaii.Child("DutyConfiguration", new(Genesis.Widgets.Available, 300), border: true);
 

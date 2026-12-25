@@ -18,24 +18,6 @@
       "TerritoryId": 960,
       "Steps": [
         {
-          "DataId": 1043865,
-          "Position": [301.8081, 482.13644, 165.02625],
-          "InteractionType": "Interact",
-          "TargetTerritoryId": 960,
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_BANOMI003_04603_Q9_000_000",
-              "Yes": true
-            },
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_BANOMI003_04603_Q8_000_000",
-              "Yes": true
-            }
-          ]
-        },
-        {
           "DataId": 1043539,
           "Position": [205.92041, 566, 257.2517],
           "InteractionType": "Interact"
@@ -149,12 +131,6 @@
       "Sequence": 255,
       "TerritoryId": 960,
       "Steps": [
-        {
-          "DataId": 1043864,
-          "Position": [244.83093, 564.8203, 261.76843],
-          "InteractionType": "Interact",
-          "TargetTerritoryId": 960
-        },
         {
           "DataId": 1043951,
           "Position": [303.8529, 481.99442, 154.83325],

@@ -54,10 +54,10 @@ internal sealed class DutyConfigComponent : ConfigComponent
 
     public void DrawDuties()
     {
-        using (QstWidgets.TitledCard("AutoDuty"))
+        using (QstWidgets.Section("AutoDuty"))
             DrawAutoDuty();
 
-        using (QstWidgets.TitledCard(_L("Dungeons & trials")))
+        using (QstWidgets.Section(_L("Dungeons & trials")))
         using (ImRaii.Disabled(!_useAutoDuty))
         {
             ImGui.TextUnformatted(
@@ -90,7 +90,7 @@ internal sealed class DutyConfigComponent : ConfigComponent
                 _L("When off, AutoDuty skips treasure coffers in duties for side quests, job quests and relic steps. Main story duties always open them."));
 
             int levelGap = Math.Clamp(Configuration.Duties.UnsyncLevelGap, Duty.MinLevelGap, Duty.MaxLevelGap);
-            bool runUnsynced = DrawSwitch(_L("Run content unsynced where safe"),
+            bool runUnsynced = DrawCheck(_L("Run content unsynced where safe"),
                 () => Configuration.Duties.RunUnsynced,
                 value => Configuration.Duties.RunUnsynced = value,
                 _LF("Experimental. If your current job is at least {0} levels above a duty's sync level, or your average item level is at least 200 above " +
@@ -105,7 +105,7 @@ internal sealed class DutyConfigComponent : ConfigComponent
             }
         }
 
-        DrawSwitch(_L("Set aside quests that wait on a duty AutoDuty won't run"),
+        DrawCheck(_L("Set aside quests that wait on a duty AutoDuty won't run"),
             () => Configuration.Duties.SetAsideManualDuties,
             value => Configuration.Duties.SetAsideManualDuties = value,
             _L("Applies to dungeons, trials and raids AutoDuty won't run: ones set to Disabled in the list below, ones AutoDuty has no path for, and every duty while 'Run duties with AutoDuty' is off. Questionable opens the Duty Finder, puts the quest aside and carries on with other quests. Once you've run the duty, the quest comes back on its own. Quest battles aren't affected."));
@@ -129,30 +129,13 @@ internal sealed class DutyConfigComponent : ConfigComponent
 
         string headerText = string.Create(CultureInfo.CurrentCulture, $"{expansion.ToFriendlyString()} ({enabledCount}/{totalCount})");
 
-        string expansionKey = expansion.ToString();
-        bool wasOpen = Configuration.Duties.ExpansionHeaderStates.GetValueOrDefault(expansionKey, defaultValue: false);
-
-        ImGui.SetNextItemOpen(wasOpen, ImGuiCond.Always);
-        bool isOpen = ImGui.CollapsingHeader(headerText);
-
-        UpdateHeaderState(expansionKey, isOpen, wasOpen);
-
-        if (!isOpen)
+        if (!DrawFold(headerText, expansion.ToString(), Configuration.Duties.ExpansionHeaderStates))
             return;
 
         if (!_dutiesByExpansion.TryGetValue(expansion, out List<DutyInfo>? duties))
             return;
 
         DrawDutyTable(expansion, duties);
-    }
-
-    private void UpdateHeaderState(string expansionKey, bool isOpen, bool wasOpen)
-    {
-        if (isOpen == wasOpen)
-            return;
-
-        Configuration.Duties.ExpansionHeaderStates[expansionKey] = isOpen;
-        Save();
     }
 
     private void DrawDutyTable(EExpansionVersion expansion, List<DutyInfo> duties)

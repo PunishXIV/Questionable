@@ -15,6 +15,25 @@ public sealed class MappingTheRealmIpcTests
         Assert.Equal(expected, MappingTheRealmIpc.IsTooOld(apiVersion, ready));
 
     [Fact]
+    public void QueuedRoute_KeepsItsOptions()
+    {
+        Assert.Equal(new() { ReplaceOwnRoute = true, QueueIfBusy = true }, MappingTheRealmIpc.Queued(null));
+        Assert.Equal(71u, MappingTheRealmIpc.Queued(new() { MountId = 71 }).MountId);
+    }
+
+    [Fact]
+    public async Task FailedRoute_GivesItsCode()
+    {
+        InvalidOperationException failure = new("no location") { Data = { ["MappingTheRealm.Code"] = "UnknownLocation" } };
+        Task route = Task.FromException(failure);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => route);
+
+        Assert.Equal(MappingTheRealmIpc.UnknownLocation, MappingTheRealmIpc.FailureCode(route.Exception));
+        Assert.Null(MappingTheRealmIpc.FailureCode(new InvalidOperationException("other")));
+        Assert.Null(MappingTheRealmIpc.FailureCode(null));
+    }
+
+    [Fact]
     public void OwnMount_LeavesOptionsAlone() =>
         Assert.Null(MappingTheRealmIpc.WithMount(null, MappingTheRealmIpc.OwnMount));
 

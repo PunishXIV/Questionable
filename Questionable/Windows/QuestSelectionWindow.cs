@@ -145,7 +145,7 @@ internal sealed class QuestSelectionWindow : LWindow
         if (_offeredQuests.Count != 0)
         {
             ImGui.SameLine();
-            ImGui.Checkbox(_L("Only show quests currently offered"), ref _onlyOffered);
+            Genesis.Widgets.Check(_L("Only show quests currently offered"), ref _onlyOffered);
         }
 
         using ImRaii.TableDisposable table = ImRaii.Table("QuestSelection", 4, ImGuiTableFlags.Borders | ImGuiTableFlags.ScrollY);

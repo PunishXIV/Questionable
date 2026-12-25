@@ -36,22 +36,20 @@ internal sealed class AlliedSocietyComponent
         bool debug = configuration.Advanced.Debug;
         bool addPending = debug && DrawTesterTools();
 
-        float width = (Widgets.Available - Widgets.CardGap) / 2f;
-        Widgets.CardRow("Dailies", (width, false, () => DrawToday(debug)), (width, false, DrawOrder));
+        Widgets.Columns(240f, () => DrawToday(debug), DrawOrder);
         DrawPreview();
 
         _needsAttention = 0;
         _incomplete = 0;
 
-        using Widgets.CardScope card = QstWidgets.TitledCard(_L("Allied Societies"));
+        using IDisposable section = QstWidgets.Section(_L("Allied Societies"));
         foreach (EAlliedSociety alliedSociety in alliedSocietyFunctions.GetAlliedSocieties())
             DrawSociety(alliedSociety, addPending, debug);
     }
 
     private void DrawToday(bool debug)
     {
-        ImGui.TextColored(QstTheme.TextMuted, _L("Today"));
-        ImGui.Spacing();
+        Widgets.Section(_L("Today"));
 
         uint allowances;
         unsafe
@@ -80,10 +78,9 @@ internal sealed class AlliedSocietyComponent
 
         List<EAlliedSociety> societies = configuration.Dailies.Societies;
         string previewLabel = _preview == null ? _L("Preview") : _L("Hide preview");
-        float preview = ImGuiComponents.GetIconButtonWithTextWidth(FontAwesomeIcon.Eye, previewLabel);
         using (ImRaii.Disabled(societies.Count == 0 || !dailiesController.CanStart))
         {
-            if (QstWidgets.BigButton(FontAwesomeIcon.Play, _L("Do dailies"), Widgets.Available - preview - ImGui.GetStyle().ItemSpacing.X))
+            if (Widgets.PrimaryButton(_L("Do dailies")))
                 dailiesController.Start();
         }
 
@@ -96,7 +93,7 @@ internal sealed class AlliedSocietyComponent
         ImGui.SameLine();
         using (ImRaii.Disabled(societies.Count == 0))
         {
-            if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Eye, previewLabel))
+            if (ImGui.Button(previewLabel))
             {
                 _previewReasons = [];
                 _preview = _preview == null ? dailiesController.Preview(societies, _previewReasons) : null;
@@ -109,8 +106,7 @@ internal sealed class AlliedSocietyComponent
 
     private void DrawOrder()
     {
-        ImGui.TextColored(QstTheme.TextMuted, _L("Order"));
-        ImGui.Spacing();
+        Widgets.Section(_L("Order"));
 
         List<EAlliedSociety> societies = configuration.Dailies.Societies;
         if (societies.Count == 0)
@@ -134,7 +130,7 @@ internal sealed class AlliedSocietyComponent
         if (_preview is not { } preview)
             return;
 
-        using var card = QstWidgets.TitledCard(_L("Do dailies preview"));
+        using IDisposable section = QstWidgets.Section(_L("Do dailies preview"));
         if (preview.StopReason != null)
         {
             using (ImRaii.PushColor(ImGuiCol.Text, QstTheme.Amber))
@@ -175,7 +171,7 @@ internal sealed class AlliedSocietyComponent
         using var disabled = ImRaii.Disabled(questController.IsRunning);
         List<EAlliedSociety> societies = configuration.Dailies.Societies;
         bool ticked = societies.Contains(alliedSociety);
-        if (ImGui.Checkbox($"##Dailies{(int)alliedSociety}", ref ticked))
+        if (QstWidgets.TickBox($"Dailies{alliedSociety}", ref ticked))
         {
             if (ticked)
                 societies.Add(alliedSociety);
@@ -361,7 +357,7 @@ internal sealed class AlliedSocietyComponent
         Vector2 after = ImGui.GetCursorScreenPos();
         ImDrawListPtr drawList = ImGui.GetWindowDrawList();
         if (open || hovered)
-            drawList.AddRectFilled(pos, pos + size, ImGui.GetColorU32(open ? QstTheme.AccentSoft : QstTheme.CardHovered), 6f * scale);
+            drawList.AddRectFilled(pos, pos + size, ImGui.GetColorU32(QstTheme.CardHovered), 2f * scale);
 
         float textTop = pos.Y + (size.Y - ImGui.GetTextLineHeight()) / 2f;
         uint muted = ImGui.GetColorU32(QstTheme.TextMuted);
@@ -372,8 +368,7 @@ internal sealed class AlliedSocietyComponent
 
         if (TypeName(society) is { } type)
         {
-            ImGui.SetCursorScreenPos(new Vector2(pos.X + width * 0.25f, pos.Y + (size.Y - ImGui.GetTextLineHeight()) / 2f - 2f * scale));
-            QstWidgets.Chip(type, QstTheme.TextMuted);
+            drawList.AddText(new Vector2(pos.X + width * 0.25f, textTop), muted, type);
         }
 
         float left = pos.X + width * 0.58f;
