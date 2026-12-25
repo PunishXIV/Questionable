@@ -1,6 +1,11 @@
 <Project>
-    <PropertyGroup Condition="$(MSBuildProjectName) != 'GatheringPathRenderer'">
-        <Version>15.756.3.65</Version>
+    <PropertyGroup Condition="'$(MSBuildProjectName)' != 'PunishLib'">
+        <Version>16.1.0.0</Version>
+    </PropertyGroup>
+
+    <!-- The PunishLib submodule doesn't track a lock file; writing one would leave the submodule dirty. -->
+    <PropertyGroup Condition="'$(MSBuildProjectName)' == 'PunishLib'">
+        <RestorePackagesWithLockFile>false</RestorePackagesWithLockFile>
     </PropertyGroup>
 
     <PropertyGroup>

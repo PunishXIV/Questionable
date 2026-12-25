@@ -1,12 +1,8 @@
-﻿using Questionable.Model.Questing;
-namespace Questionable.Validation.Validators;
+﻿namespace Questionable.Validation.Validators;
 
 [RegisterSingleton<IQuestValidator, BasicSequenceValidator>(Duplicate = DuplicateStrategy.Append)]
 internal sealed class BasicSequenceValidator : IQuestValidator
 {
-    /// <summary>
-    ///     A quest should have sequences from 0 to N, and (if more than 'AcceptQuest' exists), a 255 sequence.
-    /// </summary>
     public IEnumerable<ValidationIssue> Validate(Quest quest)
     {
         List<QuestSequence> sequences = quest.Root.QuestSequence;
@@ -39,7 +35,7 @@ internal sealed class BasicSequenceValidator : IQuestValidator
                     Step = null,
                     Type = EIssueType.InstantQuestWithMultipleSteps,
                     Severity = EIssueSeverity.Error,
-                    Description = _L("Instant quest should not have any sequences after the start")
+                    Description = _L("This quest ends as soon as it's accepted, so its path shouldn't have later sequences")
                 };
             }
         }

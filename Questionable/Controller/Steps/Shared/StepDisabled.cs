@@ -1,25 +1,29 @@
-﻿using Questionable.Model.Questing;
-namespace Questionable.Controller.Steps.Shared;
+﻿namespace Questionable.Controller.Steps.Shared;
 
 internal static class StepDisabled
 {
-    internal sealed class Factory : SimpleTaskFactory
+    internal sealed class Factory(QuestFunctions questFunctions, QuestPriorityManager priorityManager) : ITaskFactory
     {
-        public override ITask? CreateTask(Quest quest, QuestSequence sequence, QuestStep step)
+        public IEnumerable<ITask> CreateAllTasks(Quest quest, QuestSequence sequence, QuestStep step)
         {
-            if (!step.Disabled)
-                return null;
+            if (quest.Root.Disabled && sequence.Sequence == 0 && step.InteractionType == EInteractionType.Instruction &&
+                priorityManager.IsAcceptOnly(quest.Id))
+                return [new WaitAtEnd.NextStep(quest.Id, sequence.Sequence)];
 
-            return new SkipRemainingTasks();
+            if (!step.Disabled && (step.InteractionType == EInteractionType.CompleteQuest ||
+                                   !questFunctions.OnlyTurnInLeft(quest, sequence.Sequence)))
+                return [];
+
+            return [new Task()];
         }
     }
 
-    internal sealed class SkipRemainingTasks : ITask
+    internal sealed class Task : ITask
     {
         public override string ToString() => "StepDisabled";
     }
 
-    internal sealed class SkipDisabledStepsExecutor(ILogger<SkipRemainingTasks> logger) : TaskExecutor<SkipRemainingTasks>
+    internal sealed class Executor(ILogger<Executor> logger) : TaskExecutor<Task>
     {
         protected override bool Start() => true;
 

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://qstxiv.github.io/schema/quest-v2.json",
+  "Author": "Censored",
+  "QuestSequence": [
+    {
+      "Sequence": 0,
+      "TerritoryId": 815,
+      "Steps": [
+        {
+          "DataId": 1030284,
+          "Position": [-359.33472, 1.9094794, -656.0311],
+          "InteractionType": "AcceptQuest"
+        }
+      ]
+    },
+    {
+      "Sequence": 1,
+      "TerritoryId": 815,
+      "Steps": [
+        {
+          "DataId": 1030436,
+          "Position": [-395.229, -20.1382, -566.818],
+          "InteractionType": "Interact"
+        }
+      ]
+    },
+    {
+      "Sequence": 2,
+      "TerritoryId": 815,
+      "Steps": [
+        {
+          "Position": [-448.6305, -5.8179474, -645.9907],
+          "InteractionType": "Combat",
+          "EnemySpawnType": "OverworldEnemies",
+          "KillEnemyDataIds": [
+            10335
+          ]
+        }
+      ]
+    },
+    {
+      "Sequence": 3,
+      "TerritoryId": 815,
+      "Steps": [
+        {
+          "DataId": 1030436,
+          "Position": [-395.25446, -20.13821, -566.8269],
+          "InteractionType": "Interact"
+        }
+      ]
+    },
+    {
+      "Sequence": 255,
+      "TerritoryId": 815,
+      "Steps": [
+        {
+          "DataId": 1030284,
+          "Position": [-359.335, 1.90948, -656.031],
+          "InteractionType": "CompleteQuest"
+        }
+      ]
+    }
+  ]
+}

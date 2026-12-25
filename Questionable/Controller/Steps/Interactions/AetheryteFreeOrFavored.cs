@@ -1,6 +1,4 @@
 using Dalamud.Game.ClientState.Objects.Enums;
-using Questionable.Model.Common;
-using Questionable.Model.Questing;
 namespace Questionable.Controller.Steps.Interactions;
 
 internal static class AetheryteFreeOrFavored
@@ -12,7 +10,7 @@ internal static class AetheryteFreeOrFavored
             if (step.InteractionType != EInteractionType.RegisterFreeOrFavoredAetheryte)
                 return null;
             if (!step.Aetheryte.HasValue)
-                throw new ArgumentNullException(nameof(step.Aetheryte));
+                throw new ArgumentException($"{nameof(step.Aetheryte)} is missing", nameof(step));
 
             return new Register(step.Aetheryte.Value);
         }
@@ -24,18 +22,18 @@ internal static class AetheryteFreeOrFavored
         public override string ToString() => $"RegisterFreeOrFavoredAetheryte({AetheryteLocation})";
     }
 
-    internal sealed class DoRegister
+    internal sealed class RegisterExecutor
     (
         AetheryteFunctions aetheryteFunctions,
         GameFunctions gameFunctions,
-        ILogger<DoRegister> logger) : TaskExecutor<Register>
+        ILogger<RegisterExecutor> logger) : AttuneExecutorBase<Register>(gameFunctions)
     {
         protected override bool Start()
         {
             if (!aetheryteFunctions.IsAetheryteUnlocked(Task.AetheryteLocation))
-                throw new TaskException($"Aetheryte {Task.AetheryteLocation} is not attuned");
+                throw new NeedsPlayerException(_LE("Aetheryte {0} is not attuned", Task.AetheryteLocation));
 
-            if (aetheryteFunctions.CanRegisterFreeOrFavoriteAetheryte(Task.AetheryteLocation) ==
+            if (aetheryteFunctions.CanRegisterFreeOrFavored(Task.AetheryteLocation) ==
                 AetheryteRegistrationResult.NotPossible)
             {
                 logger.LogInformation("Could not register aetheryte {AetheryteLocation} as free or favored",
@@ -43,19 +41,12 @@ internal static class AetheryteFreeOrFavored
                 return false;
             }
 
-            ProgressContext = InteractionProgressContext.FromActionUseOrDefault(() =>
-                gameFunctions.InteractWith((uint)Task.AetheryteLocation, ObjectKind.Aetheryte));
-            return true;
+            return BeginInteract();
         }
 
-        public override ETaskResult Update()
-        {
-            return aetheryteFunctions.CanRegisterFreeOrFavoriteAetheryte(Task.AetheryteLocation) ==
-                   AetheryteRegistrationResult.NotPossible
-                ? ETaskResult.TaskComplete
-                : ETaskResult.StillRunning;
-        }
+        protected override bool IsDone() =>
+            aetheryteFunctions.CanRegisterFreeOrFavored(Task.AetheryteLocation) == AetheryteRegistrationResult.NotPossible;
 
-        public override bool ShouldInterruptOnDamage() => true;
+        protected override bool Interact() => GameFunctions.InteractWith((uint)Task.AetheryteLocation, ObjectKind.Aetheryte);
     }
 }

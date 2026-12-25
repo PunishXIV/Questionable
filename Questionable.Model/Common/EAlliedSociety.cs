@@ -1,5 +1,4 @@
-﻿using Questionable.Model.Common.Converter;
-namespace Questionable.Model.Common;
+﻿namespace Questionable.Model.Common;
 
 public enum EAlliedSociety : byte
 {
@@ -25,4 +24,3 @@ public enum EAlliedSociety : byte
     MamoolJa = 19,
     YokHuy = 20
 }
-public sealed class AlliedSocietyConverter() : EnumConverter<EAlliedSociety>();

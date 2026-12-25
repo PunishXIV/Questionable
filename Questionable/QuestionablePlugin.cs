@@ -1,13 +1,13 @@
 ﻿using PunishLib;
 using Questionable.AutoGen;
 using WrathCombo.API;
-using WrathError = WrathCombo.API.WrathIPCWrapper.ErrorType;
 
 namespace Questionable;
 
 public sealed class QuestionablePlugin(
     IDalamudPluginInterface pluginInterface,
     IClientState clientState,
+    IDutyState dutyState,
     ITargetManager targetManager,
     IFramework framework,
     IGameGui gameGui,
@@ -19,91 +19,152 @@ public sealed class QuestionablePlugin(
     IChatGui chatGui,
     ICommandManager commandManager,
     IAddonLifecycle addonLifecycle,
-    IKeyState keyState,
     IContextMenu contextMenu,
     IToastGui toastGui,
     IGameInteropProvider gameInteropProvider,
-    ITextureProvider textureProvider) : IAsyncDalamudPlugin
+    ITextureProvider textureProvider,
+    ISeStringEvaluator seStringEvaluator) : IAsyncDalamudPlugin
 {
-    private ServiceProvider? _serviceProvider;
+    private readonly PluginLifetime _lifetime = new();
+    private readonly CancellationTokenSource _buildCancel = new();
+#pragma warning disable CA2213 // PluginLifetime disposes these.
+    private DalamudInitializer? _initializer;
+    private QuestController? _questController;
+    private PathDataUpdater? _pathDataUpdater;
+#pragma warning restore CA2213
+    private Configuration? _runtimeConfiguration;
     private bool _ecommonsInitialized;
+    private readonly Stopwatch _loadClock = new();
+    private readonly List<string> _loadStages = [];
 
-    public async Task LoadAsync(CancellationToken cancellationToken)
+    public Task LoadAsync(CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(pluginInterface);
         ArgumentNullException.ThrowIfNull(chatGui);
+        _ = BuildInBackground();
+        return Task.CompletedTask;
+    }
 
+    private async Task BuildInBackground()
+    {
         try
         {
-            // Off the thread-pool thread LoadAsync runs on; Dalamud warns against blocking there.
-            _serviceProvider = await Task.Run(BuildAndInitialize, cancellationToken).ConfigureAwait(false);
+            // Dalamud warns against blocking LoadAsync's thread.
+            await _lifetime.InitializeAsync(
+                () => Task.Run(BuildAndInitialize, _buildCancel.Token), StopEventSourcesAsync, ReleaseGlobals,
+                e => pluginLog.Error(e, "Unable to finish plugin cleanup"), _buildCancel.Token).ConfigureAwait(false);
         }
-        catch (OperationCanceledException)
+        catch (Exception) when (_buildCancel.IsCancellationRequested)
         {
-            throw;
         }
-        catch (Exception)
+        catch (Exception e)
         {
-            chatGui.PrintError(_L("Unable to load plugin, check /xllog for details"), _L("Questionable"));
-            throw;
+            pluginLog.Error(e, "Unable to load plugin");
+            try
+            {
+                chatGui.PrintError(_L("Unable to load plugin, check /xllog for details"), _L("Questionable"));
+            }
+            catch
+            {
+                // Reporting a load failure must not hide it from the log above.
+            }
         }
     }
 
     public async ValueTask DisposeAsync()
     {
-        var serviceProvider = Interlocked.Exchange(ref _serviceProvider, value: null);
+        await _buildCancel.CancelAsync().ConfigureAwait(false);
+        await _lifetime.DisposeAsync().ConfigureAwait(false);
+        _buildCancel.Dispose();
+    }
 
-        // Unhook Dalamud event sources (Framework.Update, UiBuilder callbacks, toast hooks, ...)
-        // before disposing the container. MS.DI marks the root scope as disposed at the *start* of
-        // Dispose/DisposeAsync, so any GetService call after that point throws ObjectDisposedException.
-        // Under IAsyncDalamudPlugin.DisposeAsync the framework thread can tick between "scope flagged
-        // disposed" and DalamudInitializer being reached in the disposal walk, and other singletons'
-        // per-frame container access would blow up. Disposing DalamudInitializer up-front removes the
-        // event subscriptions before that window opens; its Dispose is idempotent so MS.DI's later
-        // disposal pass is a no-op.
+    private async ValueTask StopEventSourcesAsync()
+    {
+        var initializer = Interlocked.Exchange(ref _initializer, null);
+        var questController = Interlocked.Exchange(ref _questController, null);
         try
         {
-            serviceProvider?.GetService<DalamudInitializer>()?.Dispose();
+            // Stop background work before its dependencies are disposed.
+#pragma warning disable CA1849 // Only cancel here; it is disposed once events have stopped.
+            Interlocked.Exchange(ref _pathDataUpdater, null)?.Dispose();
+#pragma warning restore CA1849
         }
-        catch (ObjectDisposedException)
+        finally
         {
-            // Container already torn down elsewhere — nothing to unhook.
-        }
-
-        if (serviceProvider is IAsyncDisposable asyncDisposable)
-            await asyncDisposable.DisposeAsync().ConfigureAwait(false);
-        else
-#pragma warning disable MA0042 // Do not use blocking calls when the calling method is async
-            serviceProvider?.Dispose();
-#pragma warning restore MA0042 // Do not use blocking calls when the calling method is async
-
-        if (_ecommonsInitialized)
-        {
-            _ecommonsInitialized = false;
-            ECommonsMain.Dispose();
+            if (!framework.IsFrameworkUnloading && (initializer != null || questController != null))
+            {
+                try
+                {
+                    await framework.RunOnFrameworkThread(() =>
+                    {
+                        try
+                        {
+                            initializer?.Dispose();
+                        }
+                        finally
+                        {
+                            questController?.Shutdown();
+                        }
+                    }).ConfigureAwait(false);
+                }
+                catch
+                {
+                    // Dispatch can fail during shutdown; still detach the events.
+                    initializer?.Dispose();
+#pragma warning disable CA2219 // PluginLifetime logs this and still cleans up.
+                    throw;
+#pragma warning restore CA2219
+                }
+            }
+            else
+                initializer?.Dispose();
         }
     }
 
-    private ServiceProvider BuildAndInitialize()
+    private void ReleaseGlobals()
     {
+        try
+        {
+            if (Interlocked.Exchange(ref _runtimeConfiguration, null) is { } configuration)
+                Configuration.ClearRuntime(configuration);
+        }
+        finally
+        {
+            if (_ecommonsInitialized)
+            {
+                _ecommonsInitialized = false;
+                ECommonsMain.Dispose();
+            }
+        }
+    }
+
+    private void BuildAndInitialize()
+    {
+        long loadStart = Stopwatch.GetTimestamp();
+        _loadClock.Restart();
         ECommonsMain.Init(pluginInterface, this, Module.DalamudReflector);
         _ecommonsInitialized = true;
-        WrathIPCWrapper.Init(pluginInterface, WrathError.IPCNotReady | WrathError.Unexpected);
+        WrathIPCWrapper.Init(pluginInterface);
         PunishLibMain.Init(pluginInterface, "Questionable", new AboutPlugin()
         {
-            Developer = "alydev",
-            Sponsor = "https://ko-fi.com/alydev"
+            Developer = "alydev and Kagekazu",
         });
+        LoadStage("ECommons");
 
+        HashSet<string> namespaces = typeof(QuestionablePlugin).Assembly.GetTypes()
+            .Select(x => x.Namespace).OfType<string>().ToHashSet();
         ServiceCollection serviceCollection = [];
         serviceCollection.AddLogging(builder => builder.SetMinimumLevel(LogLevel.Trace)
             .ClearProviders()
-            .AddDalamudLogger(pluginLog, t => t[(t.LastIndexOf('.') + 1)..]));
+            .AddDalamudLogger(pluginLog, t => LogCategory(t, namespaces)));
+        serviceCollection.AddSingleton(_ => new RecentLog(t => LogCategory(t, namespaces)));
+        serviceCollection.AddSingleton<ILoggerProvider>(x => x.GetRequiredService<RecentLog>());
 
-        // Dalamud services supplied to the plugin constructor - Injectio can't discover these.
+        // Injectio can't discover these.
         serviceCollection.AddSingleton<IAsyncDalamudPlugin>(this);
         serviceCollection.AddSingleton(pluginInterface);
         serviceCollection.AddSingleton(clientState);
+        serviceCollection.AddSingleton(dutyState);
         serviceCollection.AddSingleton(targetManager);
         serviceCollection.AddSingleton(framework);
         serviceCollection.AddSingleton(gameGui);
@@ -115,68 +176,110 @@ public sealed class QuestionablePlugin(
         serviceCollection.AddSingleton(chatGui);
         serviceCollection.AddSingleton(commandManager);
         serviceCollection.AddSingleton(addonLifecycle);
-        serviceCollection.AddSingleton(keyState);
         serviceCollection.AddSingleton(contextMenu);
         serviceCollection.AddSingleton(toastGui);
         serviceCollection.AddSingleton(gameInteropProvider);
         serviceCollection.AddSingleton(textureProvider);
+        serviceCollection.AddSingleton(seStringEvaluator);
         serviceCollection.AddSingleton(new WindowSystem(nameof(Questionable)));
 
         var savedConfig = (Configuration?)pluginInterface.GetPluginConfig();
         if (savedConfig != null && savedConfig.Version != Configuration.PluginConfigVersion)
         {
-            // Backup config when version changes
             pluginInterface.ConfigFile.CopyTo(Path.ChangeExtension(pluginInterface.ConfigFile.FullName, ".json.bak"), overwrite: true);
             savedConfig.Version = Configuration.PluginConfigVersion;
         }
 
         var configuration = savedConfig ?? new Configuration();
+       
+        if (savedConfig == null)
+            configuration.WhatsNewVersion = WhatsNew.Current;
+
         if (!configuration.AutoRedeemOffResetApplied)
         {
-            configuration.ApplyAutoRedeemRewardItemsInitialReset();
+            configuration.ResetAutoRedeem();
             configuration.AutoRedeemOffResetApplied = true;
             pluginInterface.SavePluginConfig(configuration);
         }
 
-        serviceCollection.AddSingleton(configuration);
-        Questionable.Utils.LocalizeShortcut.Initialize(configuration, dataManager, clientState);
-        Windows.Common.Ui.QstTheme.Initialize(configuration);
+        if (!configuration.ProblemStopApplied)
+        {
+            configuration.KeepProblemStop();
+            configuration.ProblemStopApplied = true;
+            pluginInterface.SavePluginConfig(configuration);
+        }
 
-        // Injectio-discovered registrations: every class carrying [RegisterSingleton]/[RegisterTransient],
-        // and the [RegisterServices] task-registration module in ServiceCollectionExtensions.
+        if (!configuration.ClaimMailOnApplied)
+        {
+            configuration.TurnOnClaimMail();
+            configuration.ClaimMailOnApplied = true;
+            pluginInterface.SavePluginConfig(configuration);
+        }
+
+        serviceCollection.AddSingleton(configuration);
+        _runtimeConfiguration = configuration;
+        Configuration.InitializeRuntime(configuration);
+        Genesis.Theme.Choice = configuration.General.SelectedTheme
+            ?? (configuration.General.UseDalamudTheme ? Genesis.ThemeChoice.Dalamud : Genesis.ThemeChoice.Punish);
+        Genesis.Theme.LoadTitleFont(pluginInterface.UiBuilder);
+        LocalizeShortcut.Initialize(configuration, dataManager, clientState);
+
         serviceCollection.AddQuestionable();
 
-        // Questpath auto-generation (Questionable/AutoGen): reads game data through Dalamud's Lumina
-        // instance, which QuestGameData borrows without disposing.
         serviceCollection.AddSingleton(sp =>
             new QuestGameData(sp.GetRequiredService<IDataManager>().GameData));
 
-        // Same-instance forwards: AetheryteData and JsonSchemaValidator each satisfy an additional
-        // service registration that must resolve to the singleton already registered above, not to
-        // a second independently-constructed instance.
-        serviceCollection.AddSingleton<IAetheryteTerritoryProvider>(sp => sp.GetRequiredService<AetheryteData>());
+        // Must be the same instance as IQuestValidator.
         serviceCollection.AddSingleton<IQuestValidator>(sp => sp.GetRequiredService<JsonSchemaValidator>());
 
-        // Breaks the QuestController <-> MovementController ctor cycle without handing MovementController
-        // the whole IServiceProvider. Once .Value is evaluated the container isn't touched again, so a
-        // framework tick during shutdown can't hit a disposed scope through this path.
+        // Breaks the QuestController <-> MovementController constructor cycle.
         serviceCollection.AddSingleton(sp => new Lazy<QuestController>(sp.GetRequiredService<QuestController>));
+        // Breaks the MovementController <-> operation providers cycle.
+        serviceCollection.AddSingleton(sp =>
+            new Lazy<OperationCoordinator>(sp.GetRequiredService<OperationCoordinator>));
 
         var serviceProvider = serviceCollection.BuildServiceProvider();
+        _lifetime.SetServices(serviceProvider);
+        LoadStage("settings and container");
         Initialize(serviceProvider);
-        return serviceProvider;
+        LoadStage("everything else");
+        pluginLog.Information("Loaded in {Total} ms: {Stages}",
+            (long)Stopwatch.GetElapsedTime(loadStart).TotalMilliseconds, string.Join(", ", _loadStages));
+        _loadStages.Clear();
     }
 
-    // Task factories and executors are now registered in ServiceCollectionExtensions:AddTaskRegistrations
-
-    private static void Initialize(IServiceProvider serviceProvider)
+    private void LoadStage(string name)
     {
-        // Resolve before the registry loads — its constructor discards a bundle left by an older
-        // plugin version, so the registry doesn't pick up a stale one.
-        PathDataUpdater pathDataUpdater = serviceProvider.GetRequiredService<PathDataUpdater>();
-        serviceProvider.GetRequiredService<QuestRegistry>().Reload();
-        serviceProvider.GetRequiredService<GatheringPointRegistry>().Reload();
-        serviceProvider.GetRequiredService<SinglePlayerDutyConfigComponent>().Reload();
+        _loadStages.Add(string.Create(CultureInfo.InvariantCulture, $"{name} {_loadClock.ElapsedMilliseconds} ms"));
+        _loadClock.Restart();
+    }
+
+
+    private void Initialize(IServiceProvider serviceProvider)
+    {
+        serviceProvider.GetRequiredService<QuestData>();
+        LoadStage("quest data");
+        serviceProvider.GetRequiredService<TerritoryData>();
+        LoadStage("territory data");
+        serviceProvider.GetRequiredService<JsonSchemaValidator>();
+        LoadStage("schemas");
+        serviceProvider.GetRequiredService<QuestValidator>();
+        LoadStage("validators");
+        // Before the registry loads: it discards a bundle from an older version.
+        _pathDataUpdater = serviceProvider.GetRequiredService<PathDataUpdater>();
+        LoadStage("path updater");
+        serviceProvider.GetRequiredService<QuestRegistry>().Reload(projectInBackground: true);
+        LoadStage("quest paths");
+        serviceProvider.GetRequiredService<QuestBattleConfigComponent>().Reload();
+        serviceProvider.GetRequiredService<ProfileController>();
+        _questController = serviceProvider.GetRequiredService<QuestController>();
+        serviceProvider.GetRequiredService<CharacterRun>();
+        serviceProvider.GetRequiredService<RetainerPass>();
+        serviceProvider.GetRequiredService<PluginSwitch>();
+        serviceProvider.GetRequiredService<ErrorZip>();
+        serviceProvider.GetRequiredService<BossModPresetCleanup>();
+        // Resolve now, so unloading never reaches into a disposed container.
+        _ = serviceProvider.GetRequiredService<Lazy<OperationCoordinator>>().Value;
         serviceProvider.GetRequiredService<CommandHandler>();
         serviceProvider.GetRequiredService<ContextMenuController>();
         serviceProvider.GetRequiredService<CraftworksSupplyController>();
@@ -184,16 +287,29 @@ public sealed class QuestionablePlugin(
         serviceProvider.GetRequiredService<HelpUiController>();
         serviceProvider.GetRequiredService<PointMenuHandler>();
         serviceProvider.GetRequiredService<HousingSelectBlockHandler>();
+        serviceProvider.GetRequiredService<RewardPickHandler>();
         serviceProvider.GetRequiredService<YesNoChoiceHandler>();
         serviceProvider.GetRequiredService<DialogueChoiceHandler>();
-        serviceProvider.GetRequiredService<ShopController>();
-        serviceProvider.GetRequiredService<GrandCompanyExchangeController>();
         serviceProvider.GetRequiredService<ChocoboNamingController>();
+        serviceProvider.GetRequiredService<ActiveTimeManeuver>();
         serviceProvider.GetRequiredService<QuestionableIpc>();
-        serviceProvider.GetRequiredService<DalamudInitializer>();
+        _initializer = serviceProvider.GetRequiredService<DalamudInitializer>();
         serviceProvider.GetRequiredService<TextAdvanceIpc>();
         serviceProvider.GetRequiredService<YesAlreadyIpc>();
+        serviceProvider.GetRequiredService<PandorasBoxIpc>();
 
-        pathDataUpdater.CheckForUpdates();
+        _pathDataUpdater.CheckForUpdates();
+    }
+
+    // Categories use dots for nested types too, so cut only the namespace: Craft.Executor, not Executor.
+    private static string LogCategory(string category, HashSet<string> namespaces)
+    {
+        for (int i = category.LastIndexOf('.'); i > 0; i = category.LastIndexOf('.', i - 1))
+        {
+            if (namespaces.Contains(category[..i]))
+                return category[(i + 1)..];
+        }
+
+        return category[(category.LastIndexOf('.') + 1)..];
     }
 }

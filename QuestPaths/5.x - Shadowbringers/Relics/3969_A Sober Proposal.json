@@ -1,0 +1,42 @@
+{
+  "$schema": "https://qstxiv.github.io/schema/quest-v2.json",
+  "Author": "Kage",
+  "QuestSequence": [
+    {
+      "Sequence": 0,
+      "TerritoryId": 915,
+      "Steps": [
+        {
+          "DataId": 1034885,
+          "Position": [-26.7491, -0.6, -37.0032],
+          "InteractionType": "AcceptQuest",
+          "DialogueChoices": [
+            {
+              "Type": "List",
+              "Prompt": "TEXT_LUCKSA150_03969_Q1_000_100",
+              "Answer": "TEXT_LUCKSA150_03969_A1_000_100"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Sequence": 255,
+      "TerritoryId": 915,
+      "Steps": [
+        {
+          "DataId": 1032879,
+          "Position": [5.99871, 2.91206, -53.6124],
+          "InteractionType": "CompleteQuest",
+          "DialogueChoices": [
+            {
+              "Type": "List",
+              "Prompt": "TEXT_LUCKSA150_03969_Q2_000_200",
+              "Answer": "TEXT_LUCKSA150_03969_A1_000_200"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

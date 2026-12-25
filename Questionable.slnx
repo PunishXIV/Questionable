@@ -1,0 +1,36 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/Solution Items/">
+    <File Path=".woodpecker/build.yaml" />
+    <File Path="Directory.Build.targets" />
+  </Folder>
+  <Project Path="PunishLib/PunishLib/PunishLib.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="Questionable.IpcTest/Questionable.IpcTest.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="Questionable.Model/Questionable.Model.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="Questionable.Tests/Questionable.Tests.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="Questionable/Questionable.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="QuestPathGenerator.Tests/QuestPathGenerator.Tests.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="QuestPathGenerator/QuestPathGenerator.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="QuestPaths.JsonValidator/QuestPaths.JsonValidator.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="QuestPaths/QuestPaths.csproj">
+    <Platform Project="x64" />
+  </Project>
+</Solution>

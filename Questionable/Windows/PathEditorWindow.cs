@@ -1,10 +1,4 @@
-using Dalamud.Bindings.ImGui;
-using Dalamud.Interface;
 using Dalamud.Interface.Utility;
-using Dalamud.Interface.Utility.Raii;
-using Questionable.Model.Questing;
-using Questionable.Windows.Common;
-using Questionable.Windows.Common.Ui;
 using Questionable.Windows.PathEditorComponents;
 
 namespace Questionable.Windows;
@@ -19,12 +13,13 @@ internal sealed class PathEditorWindow : LWindow
     private readonly QuestValidator _questValidator;
     private readonly QuestSelector _questSelector;
     private readonly IChatGui _chatGui;
+    private readonly JsonSchemaValidator _schema;
 
     private ElementId? _pendingQuestId;
 
     public PathEditorWindow(PathEditorSession session, StepFormComponent stepFormComponent,
         StepCaptureComponent stepCaptureComponent, QuestController questController, QuestValidator questValidator,
-        QuestSelector questSelector, IChatGui chatGui)
+        QuestSelector questSelector, IChatGui chatGui, JsonSchemaValidator schema)
         : base(_L("Path Editor") + "###QuestionablePathEditor")
     {
         _session = session;
@@ -34,6 +29,7 @@ internal sealed class PathEditorWindow : LWindow
         _questValidator = questValidator;
         _questSelector = questSelector;
         _chatGui = chatGui;
+        _schema = schema;
 
         Size = new Vector2(760, 480);
         SizeCondition = ImGuiCond.Once;
@@ -42,31 +38,48 @@ internal sealed class PathEditorWindow : LWindow
             MinimumSize = new Vector2(640, 360)
         };
 
-        _questSelector.QuestSelected = quest =>
-        {
-            if (_session.Dirty && _session.QuestId != null && _session.QuestId != quest.Id)
-                _pendingQuestId = quest.Id;
-            else
-                _session.Load(quest.Id);
-        };
+        _questSelector.OnSelect = quest => Request(quest.Id);
+        _questSelector.Opens = true;
     }
 
     public void Open(ElementId questId)
     {
-        if (_session.QuestId != questId)
-            _session.Load(questId);
+        Request(questId);
+        Open();
+    }
+
+    public void Open()
+    {
         IsOpenAndUncollapsed = true;
         BringToFront();
     }
 
+    private void Request(ElementId questId)
+    {
+        if (_session.QuestId == questId)
+            return;
+
+        if ((_session.Dirty || _session.HasPendingJson) && _session.QuestId != null)
+            _pendingQuestId = questId;
+        else
+            _session.Load(questId);
+    }
+
+    private bool CanSave => _session.Dirty && !_session.HasPendingJson && _session.Info != null && _session.WorkingRoot != null;
+
     public override void DrawContent()
     {
+        if (CanSave && ImGui.IsWindowFocused(ImGuiFocusedFlags.RootAndChildWindows) && ImGui.GetIO().KeyCtrl &&
+            ImGui.IsKeyPressed(ImGuiKey.S))
+            Save();
+
         DrawToolbar();
         DrawUnsavedChangesGuard();
 
         using (ImRaii.ChildDisposable tree = ImRaii.Child("PathEditorTree",
                    new Vector2(240 * ImGuiHelpers.GlobalScale, 0), border: true))
         {
+            using ImRaii.DisabledDisposable locked = ImRaii.Disabled(_session.HasPendingJson);
             if (tree)
                 DrawSequenceTree();
         }
@@ -76,7 +89,8 @@ internal sealed class PathEditorWindow : LWindow
         using ImRaii.ChildDisposable detail = ImRaii.Child("PathEditorDetail", Vector2.Zero, border: false);
         if (detail)
         {
-            _stepCaptureComponent.Draw(_session);
+            using (ImRaii.Disabled(_session.HasPendingJson))
+                _stepCaptureComponent.Draw(_session);
             if (QstWidgets.SectionHeader(_L("Step"), "PathEditorStep"))
                 _stepFormComponent.Draw(_session);
             DrawValidationFooter();
@@ -90,6 +104,13 @@ internal sealed class PathEditorWindow : LWindow
         if (_session.Info is { } info)
         {
             ImGui.TextUnformatted(QuestRegistry.GetFilename(info));
+            if (_session.Source == Quest.ESource.UserDirectory)
+            {
+                ImGui.SameLine();
+                if (QstWidgets.Chip(_L("your saved copy"), QstTheme.Info))
+                    QstWidgets.Tooltip(_L("Loaded from your Quests folder; it overrides Questionable's own path for this quest."));
+            }
+
             if (_session.Dirty)
             {
                 ImGui.SameLine();
@@ -102,27 +123,48 @@ internal sealed class PathEditorWindow : LWindow
             ImGui.TextUnformatted(_L("Select a quest to edit."));
         }
 
-        using (ImRaii.Disabled(!_session.Dirty || _session.Info == null || _session.WorkingRoot == null))
+        using (ImRaii.Disabled(!CanSave))
         {
-            if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Save, _L("Save"), QstTheme.Success))
+            if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Save, _L("Save"), QstTheme.SuccessButton))
                 Save();
         }
 
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-            ImGui.SetTooltip(_L("Writes the path to your user quest directory and reloads all quest data.\nSaving reformats the file (property order, omitted defaults)."));
+            QstWidgets.Tooltip(_L("Writes the path to your user quest directory and reloads all quest data (Ctrl+S).\nSaving reformats the file (property order, omitted defaults)."));
 
         ImGui.SameLine();
         using (ImRaii.Disabled(!_session.Dirty))
         {
             if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Undo, _L("Discard")))
-                _session.Discard();
+                _session.Reload();
         }
+
+        if (_session.Source == Quest.ESource.UserDirectory && _session.QuestId is { } savedId)
+        {
+            ImGui.SameLine();
+            if (ImGuiComponentsLocal.CtrlIconButtonWithText(FontAwesomeIcon.Trash, _L("Remove my saved copy"),
+                    _L("Hold CTRL to delete your saved file. Questionable's own path is used again."), QstTheme.DangerButton))
+                RemoveSavedCopy(savedId);
+        }
+
+        ImGui.SameLine();
+        using (ImRaii.Disabled(_session.Dirty || _session.QuestId == null))
+        {
+            if (ImGuiComponentsLocal.IconButton(FontAwesomeIcon.Sync))
+            {
+                _questController.Reload();
+                _session.Reload();
+            }
+        }
+
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+            QstWidgets.Tooltip(_L("Reload this quest from disk, e.g. after editing the file in a text editor. Save or discard your changes first."));
 
         ImGui.SameLine();
         if (ImGuiComponentsLocal.IconButton(FontAwesomeIcon.FolderOpen))
             QuestRegistry.OpenFolder();
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip(_L("Open Quests folder"));
+            QstWidgets.Tooltip(_L("Open Quests folder"));
 
         if (_session.Info is { } editableInfo)
         {
@@ -130,7 +172,7 @@ internal sealed class PathEditorWindow : LWindow
             if (ImGuiComponentsLocal.IconButton(FontAwesomeIcon.ExternalLinkAlt))
                 QuestRegistry.OpenEditor(editableInfo);
             if (ImGui.IsItemHovered())
-                ImGui.SetTooltip(_L("Open this quest in your default .json text editor"));
+                QstWidgets.Tooltip(_L("Open this quest in your default .json text editor"));
         }
     }
 
@@ -141,9 +183,9 @@ internal sealed class PathEditorWindow : LWindow
 
         ImGui.TextColored(QstTheme.Accent, _L("You have unsaved changes."));
         ImGui.SameLine();
-        if (ImGui.SmallButton(_L("Save first")))
+        if (ImGui.SmallButton(_L("Save first")) &&
+            (!_session.HasPendingJson || _session.ApplyJson(_schema.CheckStep)) && Save())
         {
-            Save();
             _session.Load(pendingQuestId);
             _pendingQuestId = null;
         }
@@ -185,10 +227,25 @@ internal sealed class PathEditorWindow : LWindow
                 QuestStep step = sequence.Steps[stepIndex];
                 bool selected = _session.SelectedSequenceIndex == sequenceIndex
                                 && _session.SelectedStepIndex == stepIndex;
-                if (ImGui.Selectable($"{stepIndex}: {step.InteractionType}###Step{stepIndex}", selected))
+                bool current = _questController.CurrentQuest is { } progress && progress.Quest.Id.Equals(_session.QuestId) &&
+                               progress.Sequence == sequence.Sequence && progress.Step == stepIndex;
+                List<(Vector4 Color, string Text)> problems = _stepFormComponent.Problems(_session, step);
+                using (ImRaii.PushColor(ImGuiCol.Text, current ? QstTheme.Accent : QstTheme.Amber, current || problems.Count > 0))
                 {
-                    _session.SelectedSequenceIndex = sequenceIndex;
-                    _session.SelectedStepIndex = stepIndex;
+                    if (ImGui.Selectable($"{(current ? "> " : "")}{_stepFormComponent.StepLabel(stepIndex, step)}###Step{stepIndex}",
+                            selected))
+                    {
+                        _session.SelectedSequenceIndex = sequenceIndex;
+                        _session.SelectedStepIndex = stepIndex;
+                    }
+                }
+
+                if (ImGui.IsItemHovered() && (current || problems.Count > 0))
+                {
+                    IEnumerable<string> lines = problems.Select(x => x.Text);
+                    if (current)
+                        lines = lines.Prepend(_L("The game is on this step."));
+                    QstWidgets.Tooltip(string.Join('\n', lines));
                 }
             }
 
@@ -203,12 +260,12 @@ internal sealed class PathEditorWindow : LWindow
             }
 
             if (ImGui.IsItemHovered())
-                ImGui.SetTooltip(_L("Add a step to this sequence"));
+                QstWidgets.Tooltip(_L("Add a step to this sequence"));
 
             if (sequence.Steps.Count == 0)
             {
                 ImGui.SameLine();
-                if (ImGuiComponentsLocal.IconButton(FontAwesomeIcon.Trash, QstTheme.Danger))
+                if (ImGuiComponentsLocal.IconButton(FontAwesomeIcon.Trash, QstTheme.DangerButton))
                 {
                     root.QuestSequence.RemoveAt(sequenceIndex);
                     _session.SelectedSequenceIndex = 0;
@@ -218,7 +275,7 @@ internal sealed class PathEditorWindow : LWindow
                 }
 
                 if (ImGui.IsItemHovered())
-                    ImGui.SetTooltip(_L("Remove this empty sequence"));
+                    QstWidgets.Tooltip(_L("Remove this empty sequence"));
             }
         }
 
@@ -271,10 +328,18 @@ internal sealed class PathEditorWindow : LWindow
         }
     }
 
-    private void Save()
+    private void RemoveSavedCopy(ElementId questId)
     {
-        if (_session.Info == null || _session.WorkingRoot == null || _session.QuestId is not { } questId)
-            return;
+        int removed = QuestRegistry.RemoveUserPath(questId);
+        _chatGui.Print(_LF("Removed {0} saved file(s) for this quest.", removed), CommandHandler.MessageTag, CommandHandler.TagColor);
+        _questController.Reload();
+        _session.Load(questId);
+    }
+
+    private bool Save()
+    {
+        if (_session.Info == null || _session.WorkingRoot == null || _session.QuestId == null)
+            return false;
 
         (bool success, string message) = QuestRegistry.SaveUserPath(_session.Info, _session.WorkingRoot);
         if (success)
@@ -282,9 +347,11 @@ internal sealed class PathEditorWindow : LWindow
             _chatGui.Print(_LF("Saved quest path to '{0}'", message), CommandHandler.MessageTag,
                 CommandHandler.TagColor);
             _questController.Reload();
-            _session.Load(questId);
+            _session.Reload();
         }
         else
             _chatGui.PrintError(message, CommandHandler.MessageTag, CommandHandler.TagColor);
+
+        return success;
     }
 }

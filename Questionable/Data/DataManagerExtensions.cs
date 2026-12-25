@@ -5,6 +5,18 @@ namespace Questionable.Data;
 
 public static class DataManagerExtensions
 {
+    public static string ItemName(this IDataManager dataManager, uint itemId)
+    {
+        string? name = itemId >= 2_000_000
+            ? dataManager.GetExcelSheet<Lumina.Excel.Sheets.EventItem>().GetRowOrDefault(itemId)?.Singular.ExtractText()
+            : dataManager.GetExcelSheet<Lumina.Excel.Sheets.Item>().GetRowOrDefault(itemId)?.Name.ExtractText();
+        return string.IsNullOrEmpty(name) ? itemId.ToString(CultureInfo.InvariantCulture) : name;
+    }
+
+    public static int ItemCastSeconds(this IDataManager dataManager, uint itemId) => itemId >= 2_000_000
+        ? dataManager.GetExcelSheet<Lumina.Excel.Sheets.EventItem>().GetRowOrDefault(itemId)?.CastTime ?? 0
+        : dataManager.GetExcelSheet<Lumina.Excel.Sheets.Item>().GetRowOrDefault(itemId)?.CastTimeSeconds ?? 0;
+
     public static ReadOnlySeString? GetSeString<T>(this IDataManager dataManager, uint rowId, Func<T, ReadOnlySeString?> mapper)
     where T : struct, IExcelRow<T>
     {
@@ -22,7 +34,7 @@ public static class DataManagerExtensions
         IPluginLog? pluginLog = null)
     where T : struct, IExcelRow<T>
     {
-        string? text = dataManager.GetSeString(rowId, mapper)?.WithCertainMacroCodeReplacements();
+        string? text = dataManager.GetSeString(rowId, mapper)?.WithMacrosReplaced();
 
         pluginLog?.Verbose($"{typeof(T).Name}.{rowId} => {text}");
         return text;
@@ -49,10 +61,11 @@ public static class DataManagerExtensions
                 return Regex.Escape(payload.ToString());
 
             return "(.*)";
-        })), RegexOptions.CultureInvariant, matchTimeout: TimeSpan.FromMilliseconds(1000));
+            // Game-filled lists arrive with real line breaks (Addon 4609).
+        })), RegexOptions.CultureInvariant | RegexOptions.Singleline, matchTimeout: TimeSpan.FromMilliseconds(1000));
     }
 
-    public static string WithCertainMacroCodeReplacements(this ReadOnlySeString text)
+    public static string WithMacrosReplaced(this ReadOnlySeString text)
     {
         return string.Join("", text.Select(payload =>
         {

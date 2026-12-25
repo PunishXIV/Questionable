@@ -8,17 +8,14 @@
 
         <IsPackable>false</IsPackable>
         <IsTestProject>true</IsTestProject>
-        <NoWarn>NU1510</NoWarn>
+        <NoWarn>NU1510;CA1707</NoWarn>
     </PropertyGroup>
 
     <ItemGroup>
         <PackageReference Include="JsonSchema.Net" Version="7.4.0" />
-        <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.13.0" />
-        <PackageReference Include="System.Net.Http" Version="4.3.4" />
-        <PackageReference Include="System.Text.Json" Version="10.0.12" />
-        <PackageReference Include="System.Text.RegularExpressions" Version="4.3.1" />
+        <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
         <PackageReference Include="xunit" Version="2.9.3" />
-        <PackageReference Include="xunit.runner.visualstudio" Version="3.1.3">
+        <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2">
           <PrivateAssets>all</PrivateAssets>
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
@@ -48,6 +45,8 @@
         <EmbeddedResource Include="..\QuestPaths\7.x - Dawntrail\**\*.json">
             <LogicalName>$([System.String]::new('%(RelativeDir)').Substring(3).Replace('\','/'))%(FileName)%(Extension)</LogicalName>
         </EmbeddedResource>
+        <EmbeddedResource Include="..\QuestPaths\game-facts.json" LogicalName="game-facts.json" />
+        <EmbeddedResource Include="..\QuestPaths\game-facts-allow.json" LogicalName="game-facts-allow.json" />
     </ItemGroup>
 
 </Project>

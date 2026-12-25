@@ -1,5 +1,4 @@
 ﻿using Dalamud.Game.ClientState.Objects.Enums;
-using Questionable.Model.Questing;
 namespace Questionable.Controller.Steps.Interactions;
 
 internal static class AetherCurrent
@@ -14,14 +13,14 @@ internal static class AetherCurrent
             if (step.InteractionType != EInteractionType.AttuneAetherCurrent)
                 return null;
             if (!step.DataId.HasValue)
-                throw new ArgumentNullException(nameof(step.DataId));
+                throw new ArgumentException($"{nameof(step.DataId)} is missing", nameof(step));
             if (!step.AetherCurrentId.HasValue)
-                throw new ArgumentNullException(nameof(step.AetherCurrentId));
+                throw new ArgumentException($"{nameof(step.AetherCurrentId)} is missing", nameof(step));
 
-            if (!aetherCurrentData.IsValidAetherCurrent(step.TerritoryId, step.AetherCurrentId.Value))
+            if (!aetherCurrentData.IsValid(step.TerritoryId, step.AetherCurrentId.Value))
             {
                 chatGui.PrintError(
-                    $"Aether current with id {step.AetherCurrentId} is referencing an invalid aether current, will skip attunement",
+                    _LF("Aether current with id {0} is referencing an invalid aether current, will skip attunement", step.AetherCurrentId),
                     CommandHandler.MessageTag, CommandHandler.TagColor);
                 return null;
             }
@@ -36,21 +35,18 @@ internal static class AetherCurrent
         public override string ToString() => $"AttuneAetherCurrent({AetherCurrentId})";
     }
 
-    internal sealed class DoAttune
+    internal sealed class AttuneExecutor
     (
         GameFunctions gameFunctions,
-        ILogger<DoAttune> logger) : TaskExecutor<Attune>
+        ILogger<AttuneExecutor> logger) : AttuneExecutorBase<Attune>(gameFunctions)
     {
         protected override bool Start()
         {
-            if (!gameFunctions.IsAetherCurrentUnlocked(Task.AetherCurrentId))
+            if (!GameFunctions.IsAetherCurrentUnlocked(Task.AetherCurrentId))
             {
                 logger.LogInformation("Attuning to aether current {AetherCurrentId} / {DataId}", Task.AetherCurrentId,
                     Task.DataId);
-                ProgressContext =
-                    InteractionProgressContext.FromActionUseOrDefault(() =>
-                        gameFunctions.InteractWith(Task.DataId, ObjectKind.EventObj));
-                return true;
+                return BeginInteract();
             }
 
             logger.LogInformation("Already attuned to aether current {AetherCurrentId} / {DataId}",
@@ -59,13 +55,8 @@ internal static class AetherCurrent
             return false;
         }
 
-        public override ETaskResult Update()
-        {
-            return gameFunctions.IsAetherCurrentUnlocked(Task.AetherCurrentId)
-                ? ETaskResult.TaskComplete
-                : ETaskResult.StillRunning;
-        }
+        protected override bool IsDone() => GameFunctions.IsAetherCurrentUnlocked(Task.AetherCurrentId);
 
-        public override bool ShouldInterruptOnDamage() => true;
+        protected override bool Interact() => GameFunctions.InteractWith(Task.DataId, ObjectKind.EventObj);
     }
 }

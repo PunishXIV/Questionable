@@ -1,9 +1,24 @@
 using ECommons.ExcelServices;
+using FFXIVClientStructs.FFXIV.Client.Game.UI;
+using Lumina.Excel.Sheets;
 
 namespace Questionable.Data;
 
 internal static class JobExtensions
 {
+    // SelectRecipe indexes these by job; keep the order CRP to CUL.
+    public static RowRef<Recipe>[] ByCrafter(this RecipeLookup lookup) =>
+        [lookup.CRP, lookup.BSM, lookup.ARM, lookup.GSM, lookup.LTW, lookup.WVR, lookup.ALC, lookup.CUL];
+
+    public static unsafe short Level(this Job classJob)
+    {
+        PlayerState* playerState = PlayerState.Instance();
+        int index = classJob.GetData().ExpArrayIndex;
+        return playerState != null && index >= 0 && index < playerState->ClassJobLevels.Length
+            ? playerState->ClassJobLevels[index]
+            : (short)0;
+    }
+
     public static bool IsClass(this Job classJob)
     {
         return classJob is >= Job.GLA and <= Job.THM
@@ -76,16 +91,9 @@ internal static class JobExtensions
 
     public static bool IsGatherer(this Job classJob) => classJob.IsDol();
 
-    public static string ToFriendlyString(this Job classJob)
-    {
-        return classJob switch
-        {
-            Job.WHM => _L("White Mage"),
-            Job.BLM => _L("Black Mage"),
-            Job.DRK => _L("Dark Knight"),
-            Job.RDM => _L("Red Mage"),
-            Job.BLU => _L("Blue Mage"),
-            var _ => classJob.ToString()
-        };
-    }
+    // The sheet writes English names in lower case.
+    public static string ToFriendlyString(this Job classJob) =>
+        Svc.Data.GetExcelSheet<ClassJob>().GetRowOrDefault((uint)classJob)?.Name.ExtractText() is { Length: > 0 } name
+            ? CultureInfo.CurrentCulture.TextInfo.ToTitleCase(name)
+            : classJob.ToString();
 }

@@ -1,9 +1,5 @@
 ﻿using System.Runtime.CompilerServices;
-using Dalamud.Bindings.ImGui;
-using Dalamud.Interface;
-using Dalamud.Interface.Components;
 using Dalamud.Interface.Utility;
-using Dalamud.Interface.Utility.Raii;
 
 namespace Questionable.Utils;
 
@@ -13,7 +9,7 @@ internal static class ImGuiComponentsLocal
                    [CallerFilePath] string file = "",
                  [CallerLineNumber] int line = 0)
     {
-        return IconButton(icon, defaultColor: null, activeColor: null, hoveredColor: null, size: null, file, line, id);
+        return IconButton(icon, defaultColor, activeColor: null, hoveredColor: null, size: null, file, line, id);
     }
     internal static bool IconButton(FontAwesomeIcon icon,
                    [CallerFilePath] string file = "",
@@ -36,11 +32,24 @@ internal static class ImGuiComponentsLocal
                  [CallerLineNumber] int line = 0,
                                     string? id = null)
     {
-        id ??= $"{Path.GetFileName(file)}:{line}";
+        id ??= string.Create(CultureInfo.InvariantCulture, $"{Path.GetFileName(file)}:{line}");
         ImGui.PushID(id);
         bool result = ImGuiComponents.IconButton(icon, defaultColor, activeColor, hoveredColor, size / ImGuiHelpers.GlobalScale);
         ImGui.PopID();
         return result;
+    }
+
+    internal static bool CtrlIconButtonWithText(FontAwesomeIcon icon, string text, string tooltip, Vector4? defaultColor = null,
+                           [CallerFilePath] string file = "",
+                         [CallerLineNumber] int line = 0)
+    {
+        bool clicked;
+        using (ImRaii.Disabled(!ImGui.GetIO().KeyCtrl))
+            clicked = IconButtonWithText(icon, text, defaultColor, file: file, line: line);
+
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+            Questionable.Windows.Common.Ui.QstWidgets.Tooltip(tooltip);
+        return clicked;
     }
 
     internal static bool IconButtonWithText(FontAwesomeIcon icon,
@@ -62,20 +71,16 @@ internal static class ImGuiComponentsLocal
                          [CallerLineNumber] int line = 0,
                                     string? id = null)
     {
-        id ??= $"{Path.GetFileName(file)}:{line}";
+        id ??= string.Create(CultureInfo.InvariantCulture, $"{Path.GetFileName(file)}:{line}");
         ImGui.PushID(id);
         bool result = ImGuiComponents.IconButtonWithText(icon, text, defaultColor, activeColor, hoveredColor, size);
         ImGui.PopID();
         return result;
     }
 
-    /// <summary>
-    ///     Draws a searchable combo (BeginCombo + InputTextWithHint filter) for large option lists.
-    ///     The search box stays pinned at the top of the popup; only the option list scrolls.
-    /// </summary>
     internal static bool DrawSearchableCombo<T>(
         string label, T[] values, string[] labels, T active, ref string searchString, ref T selected,
-        bool labelAsPreview = false,
+        bool labelAsPreview = false, int limit = 0, float? width = null,
                            [CallerFilePath] string file = "",
                          [CallerLineNumber] int line = 0)
     {
@@ -95,7 +100,7 @@ internal static class ImGuiComponentsLocal
         else
         {
             var size = ImGui.GetWindowContentRegionMax();
-            ImGui.SetNextItemWidth(size.X / 2);
+            ImGui.SetNextItemWidth(width ?? size.X / 2);
         }
         using var combo = ImRaii.Combo($"{(!labelAsPreview ? label : "")}##SearchableCombo:{Path.GetFileName(file)}:{line}", preview, ImGuiComboFlags.HeightLarge);
         if (!combo)
@@ -106,25 +111,32 @@ internal static class ImGuiComponentsLocal
             ImGui.SetKeyboardFocusHere();
         ImGui.InputTextWithHint("##filter", "Search...", ref searchString, 256);
 
-        // The option list lives in its own fixed-height scrollable child so the search box above
-        // stays pinned and visible; SetItemDefaultFocus() then scrolls the child, not the popup.
+        bool picked = false;
         int visibleRows = Math.Clamp(labels.Length, 1, 12);
         var listSize = ImGui.GetContentRegionAvail() with { Y = ImGui.GetTextLineHeightWithSpacing() * visibleRows };
         using (var child = ImRaii.Child("##searchableComboList", listSize))
         {
             if (child)
             {
+                int shown = 0;
                 for (int i = 0; i < labels.Length; i++)
                 {
                     if (!string.IsNullOrEmpty(searchString) &&
                         !labels[i].Contains(searchString, StringComparison.CurrentCultureIgnoreCase))
                         continue;
-                    if (labels[i].StartsWith("##D"))
+                    // Drawing every row of a big sheet stalls the game.
+                    if (limit > 0 && shown++ >= limit)
+                    {
+                        ImGui.TextDisabled(_L("Type to narrow down the list."));
+                        break;
+                    }
+
+                    if (labels[i].StartsWith("##D", StringComparison.Ordinal))
                     {
                         ImGui.TextDisabled(labels[i].Substring(3));
                         continue;
                     }
-                    if (labels[i].StartsWith("##S"))
+                    if (labels[i].StartsWith("##S", StringComparison.Ordinal))
                     {
                         ImGui.Separator();
                         continue;
@@ -135,6 +147,7 @@ internal static class ImGuiComponentsLocal
                     {
                         selected = values[i];
                         searchString = string.Empty;
+                        picked = true;
                     }
 
                     if (isSelected)
@@ -143,7 +156,7 @@ internal static class ImGuiComponentsLocal
             }
         }
 
-        return true;
+        return picked;
     }
 
     public static void HelpMarker(string helpText, string[]? bullets) => HelpMarker(helpText, FontAwesomeIcon.InfoCircle, bullets: bullets);
@@ -174,12 +187,12 @@ internal static class ImGuiComponentsLocal
         }
     }
 
-    public static bool QuestNotice(QuestController questController, Quest quest, string? label = null)
+    public static bool QuestNotice(QuestController questController, QuestStarter questStarter, Quest quest, string? label = null)
     {
         if (IconButton(FontAwesomeIcon.Play))
         {
             questController.SetNextQuest(quest);
-            questController.Start(_L("QuestNotice"));
+            questStarter.Start("QuestNotice");
         }
 
         bool hovered = ImGui.IsItemHovered();

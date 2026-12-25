@@ -1,43 +1,67 @@
-using Dalamud.Bindings.ImGui;
-using Dalamud.Game.Text;
-using Dalamud.Interface;
-using Dalamud.Interface.Utility.Raii;
-using Questionable.Windows.Common.Ui;
+using Dalamud.Interface.Utility;
+using Genesis;
 namespace Questionable.Windows.ConfigComponents;
 
 internal abstract class ConfigComponent(IDalamudPluginInterface pluginInterface, Configuration configuration)
 {
-    protected const char DutyClipboardSeparator = ';';
-    protected const char DutyWhitelistPrefix = '+';
-    protected const char DutyBlacklistPrefix = '-';
-
     private readonly IDalamudPluginInterface _pluginInterface = pluginInterface;
 
     protected readonly string[] SupportedCfcOptions =
     [
-        $"{SeIconChar.Circle.ToIconChar()} " + _L("Enabled (Default)"),
+        $"{SeIconChar.Circle.ToIconChar()} " + _L("Enabled (default)"),
         $"{SeIconChar.Circle.ToIconChar()} " + _L("Enabled"),
         $"{SeIconChar.Cross.ToIconChar()} " + _L("Disabled")
     ];
 
     protected readonly string[] UnsupportedCfcOptions =
     [
-        $"{SeIconChar.Cross.ToIconChar()} " + _L("Disabled (Default)"),
+        $"{SeIconChar.Cross.ToIconChar()} " + _L("Disabled (default)"),
         $"{SeIconChar.Circle.ToIconChar()} " + _L("Enabled"),
         $"{SeIconChar.Cross.ToIconChar()} " + _L("Disabled")
     ];
 
     protected Configuration Configuration { get; } = configuration;
 
-    public abstract void DrawTab();
-
     protected void Save() => _pluginInterface.SavePluginConfig(Configuration);
 
-    /// <summary>
-    ///     Draws an ImGui combo that maps a configuration value to/from an entry in <paramref name="values"/>.
-    ///     If the current value is not in <paramref name="values"/>, resets to <paramref name="values"/>[0] and saves.
-    /// </summary>
-    protected void DrawComboOption<T>(string label, T[] values, string[] labels, Func<T> get, Action<T> set)
+    protected static Vector2 ControlSize =>
+        new(Math.Min(280f * ImGuiHelpers.GlobalScale, Widgets.Available * 0.5f), ImGui.GetFrameHeight());
+
+    protected bool DrawSwitch(string label, Func<bool> get, Action<bool> set, string? help = null)
+    {
+        bool value = get();
+        if (Widgets.SwitchRow(label, ref value, help))
+        {
+            set(value);
+            Save();
+        }
+
+        return value;
+    }
+
+    protected bool DrawCheck(string label, Func<bool> get, Action<bool> set, string? help = null)
+    {
+        bool value = get();
+        if (Widgets.CheckRow(label, ref value, help))
+        {
+            set(value);
+            Save();
+        }
+
+        return value;
+    }
+
+    protected void DrawNumber(string label, Func<int> get, Action<int> set, int min, int max, int step = 1, string? help = null)
+    {
+        int value = Math.Clamp(get(), min, max);
+        if (Widgets.NumberRow(label, ref value, min, max, step, help: help))
+        {
+            set(value);
+            Save();
+        }
+    }
+
+    protected void DrawComboOption<T>(string label, T[] values, string[] labels, Func<T> get, Action<T> set, string? help = null)
     {
         if (values.Length == 0)
             return;
@@ -50,11 +74,36 @@ internal abstract class ConfigComponent(IDalamudPluginInterface pluginInterface,
             Save();
         }
 
-        if (ImGui.Combo(label, ref index, labels, labels.Length))
+        Widgets.ComboRow(label, labels[index], () =>
         {
-            set(values[index]);
+            for (int i = 0; i < labels.Length; i++)
+            {
+                using ImRaii.IdDisposable id = ImRaii.PushId(i);
+                if (ImGui.Selectable(labels[i], i == index))
+                {
+                    set(values[i]);
+                    Save();
+                }
+
+                if (i == index)
+                    ImGui.SetItemDefaultFocus();
+            }
+        }, help);
+    }
+
+    protected bool DrawFold(string title, string key, Dictionary<string, bool> states)
+    {
+        bool wasOpen = states.GetValueOrDefault(key);
+        // The saved state wins over ImGui's: a profile switch changes it.
+        ImGui.GetStateStorage().SetBool(ImGui.GetID($"###{key}"), wasOpen);
+        bool open = Widgets.FoldSection($"{title}###{key}", wasOpen);
+        if (open != wasOpen)
+        {
+            states[key] = open;
             Save();
         }
+
+        return open;
     }
 
     protected static string FormatLevel(int level, bool includePrefix = true)
@@ -87,5 +136,15 @@ internal abstract class ConfigComponent(IDalamudPluginInterface pluginInterface,
             _L("While testing, the following issues have been found:"));
         foreach (string note in notes)
             ImGui.BulletText(note);
+    }
+
+    protected void DrawResetButton(HashSet<uint> whitelisted, HashSet<uint> blacklisted)
+    {
+        if (ImGuiComponentsLocal.CtrlIconButtonWithText(FontAwesomeIcon.Undo, _L("Reset to default"), _L("Hold CTRL to enable this button.")))
+        {
+            whitelisted.Clear();
+            blacklisted.Clear();
+            Save();
+        }
     }
 }

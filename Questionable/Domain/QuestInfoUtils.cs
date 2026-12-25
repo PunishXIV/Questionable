@@ -60,7 +60,7 @@ internal static class QuestInfoUtils
                 { Job.SGE, classJobCategory.SGE },
                 { Job.VPR, classJobCategory.VPR },
                 { Job.PCT, classJobCategory.PCT },
-                { Job.BST, classJobCategory.ExcelPage.ReadBool(classJobCategory.RowOffset + 47) } // TODO: update when ClassJobCategory.BST is added
+                { Job.BST, classJobCategory.ExcelPage.ReadBool(classJobCategory.RowOffset + 47) } // Lumina's ClassJobCategory has no BST column yet.
             }
             .Where(y => y.Value)
             .Select(y => y.Key)

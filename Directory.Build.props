@@ -1,11 +1,18 @@
 <Project>
-    <ItemGroup>
+    <PropertyGroup Condition="'$(MSBuildProjectName)' != 'PunishLib'">
+        <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    </PropertyGroup>
+    <!-- The PunishLib submodule is not our code; our analyzer rules don't apply to it. -->
+    <PropertyGroup Condition="'$(MSBuildProjectName)' == 'PunishLib'">
+        <RunAnalyzers>false</RunAnalyzers>
+    </PropertyGroup>
+    <ItemGroup Condition="'$(MSBuildProjectName)' != 'PunishLib'">
         <!--
             MA0003 — "Add parameter name to improve readability".
             Lightly enforce named arguments for boolean and null literals
             (configured in .editorconfig). Analyzer-only, no runtime cost.
         -->
-        <PackageReference Include="Meziantou.Analyzer" Version="3.0.296"
+        <PackageReference Include="Meziantou.Analyzer" Version="3.0.362"
                          PrivateAssets="all" ExcludeAssets="runtime" />
     </ItemGroup>
 </Project>

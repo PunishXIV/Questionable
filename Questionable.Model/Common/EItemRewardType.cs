@@ -12,4 +12,7 @@ public enum EItemRewardType
     Duty,
     RecipeBook,
     FolkloreBook,
+    Mgp,
+    Barding,
+    FramersKit,
 }

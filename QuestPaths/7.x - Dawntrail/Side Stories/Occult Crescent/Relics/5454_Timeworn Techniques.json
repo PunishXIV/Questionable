@@ -1,0 +1,101 @@
+{
+  "$schema": "https://qstxiv.github.io/schema/quest-v2.json",
+  "Author": "Kage",
+  "QuestSequence": [
+    {
+      "Sequence": 0,
+      "TerritoryId": 1278,
+      "Steps": [
+        {
+          "DataId": 1039457,
+          "Position": [25.802979, 0, 13.38208],
+          "InteractionType": "AcceptQuest"
+        }
+      ]
+    },
+    {
+      "Sequence": 1,
+      "TerritoryId": 1278,
+      "Steps": [
+        {
+          "DataId": 1039456,
+          "Position": [28.854736, 0, 13.351624],
+          "InteractionType": "Interact"
+        }
+      ]
+    },
+    {
+      "Sequence": 2,
+      "TerritoryId": 1278,
+      "Steps": [
+        {
+          "DataId": 1058068,
+          "Position": [-56.2762, 5, 23.4149],
+          "InteractionType": "Interact",
+          "DialogueChoices": [
+            {
+              "Type": "List",
+              "Prompt": "TEXT_KINGKW201_05454_Q1_000_000",
+              "Answer": "TEXT_KINGKW201_05454_A1_000_001"
+            },
+            {
+              "Type": "List",
+              "Prompt": "TEXT_KINGKW201_05454_Q1_000_000",
+              "Answer": "TEXT_KINGKW201_05454_A1_000_002"
+            },
+            {
+              "Type": "List",
+              "Prompt": "TEXT_KINGKW201_05454_Q1_000_000",
+              "Answer": "TEXT_KINGKW201_05454_A1_000_003"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Sequence": 3,
+      "TerritoryId": 1278,
+      "Steps": [
+        {
+          "DataId": 1053908,
+          "Position": [28.854736, 0, 13.351624],
+          "InteractionType": "Interact"
+        }
+      ]
+    },
+    {
+      "Sequence": 4,
+      "TerritoryId": 1278,
+      "Steps": [
+        {
+          "DataId": 1039458,
+          "Position": [29.6126, 0, 12.2067],
+          "InteractionType": "Interact"
+        }
+      ]
+    },
+    {
+      "Sequence": 255,
+      "TerritoryId": 1278,
+      "Steps": [
+        {
+          "DataId": 1039458,
+          "Position": [29.6126, 0, 12.2067],
+          "InteractionType": "CompleteQuest",
+          "DialogueChoices": [
+            {
+              "Type": "List",
+              "Prompt": "TEXT_KINGKW201_05454_Q3_000_000",
+              "Answer": "TEXT_KINGKW201_05454_A3_000_001"
+            },
+            {
+              "Type": "List",
+              "Prompt": "TEXT_KINGKW201_05454_Q4_000_000",
+              "Answer": "TEXT_KINGKW201_05454_A4_000_001"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

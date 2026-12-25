@@ -1,14 +1,13 @@
-using System.Diagnostics;
-using Dalamud.Bindings.ImGui;
-using Dalamud.Interface;
-using Dalamud.Interface.Utility.Raii;
-using Questionable.Windows.Common;
-using Questionable.Windows.Common.Ui;
+using Dalamud.Interface.Utility;
+
 namespace Questionable.Windows;
 
 [RegisterSingleton]
 internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
 {
+    private const float ContentWidth = 350f;
+    private const float MinimizedWidth = 300f;
+
     private static readonly Version PluginVersion = typeof(QuestionablePlugin).Assembly.GetName().Version!;
     private readonly ActiveQuestComponent _activeQuestComponent;
     private readonly ARealmRebornComponent _aRealmRebornComponent;
@@ -19,18 +18,20 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
     private readonly IFramework _framework;
     private readonly InteractionUiController _interactionUiController;
     private readonly TitleBarButton _minimizeButton;
-    //private readonly TitleBarButton _collapseButton;
+    private bool _isMinimized;
     private readonly IObjectTable _objectTable;
 
     private readonly IDalamudPluginInterface _pluginInterface;
     private readonly QuestController _questController;
-    private readonly QuickAccessButtonsComponent _quickAccessButtonsComponent;
+    private readonly QuickAccessComponent _quickAccessComponent;
     private readonly RemainingTasksComponent _remainingTasksComponent;
     private readonly ReportWarningComponent _reportWarningComponent;
     private readonly TerritoryData _territoryData;
-    private readonly BossModIpc _bossModIpc;
+    private readonly PluginConfigComponent _pluginConfigComponent;
 
+    private readonly QueueComponent _queueComponent;
     private bool _wasRunning;
+    private bool _selectQueue;
 
     public QuestWindow(IDalamudPluginInterface pluginInterface,
         QuestController questController,
@@ -42,13 +43,15 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
         ARealmRebornComponent aRealmRebornComponent,
         EventInfoComponent eventInfoComponent,
         CreationUtilsComponent creationUtilsComponent,
-        QuickAccessButtonsComponent quickAccessButtonsComponent,
+        QuickAccessComponent quickAccessComponent,
         RemainingTasksComponent remainingTasksComponent,
         ReportWarningComponent reportWarningComponent,
         IFramework framework,
         InteractionUiController interactionUiController,
         ConfigWindow configWindow,
-        BossModIpc bossModIpc)
+        JournalProgressWindow journalProgressWindow,
+        QueueComponent queueComponent,
+        PluginConfigComponent pluginConfigComponent)
         : base((configuration.Advanced.Debug ? "(!) " : "") + $"QST v{PluginVersion.ToString(4)}###Questionable",
             ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoFocusOnAppearing)
     {
@@ -62,12 +65,12 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
         _aRealmRebornComponent = aRealmRebornComponent;
         _eventInfoComponent = eventInfoComponent;
         _creationUtilsComponent = creationUtilsComponent;
-        _quickAccessButtonsComponent = quickAccessButtonsComponent;
+        _quickAccessComponent = quickAccessComponent;
         _remainingTasksComponent = remainingTasksComponent;
         _reportWarningComponent = reportWarningComponent;
         _framework = framework;
         _interactionUiController = interactionUiController;
-        _bossModIpc = bossModIpc;
+        _pluginConfigComponent = pluginConfigComponent;
 
         SizeConstraints = new WindowSizeConstraints
         {
@@ -75,90 +78,67 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
             MaximumSize = default
         };
         RespectCloseHotkey = false;
-        ShowCloseButton = true;//false;
+        ShowCloseButton = true;
         AllowClickthrough = false;
 
-        // Close button
-        //TitleBarButtons.Add(new()
-        //{
-        //    Icon = FontAwesomeIcon.Times,
-        //    Priority = int.MinValue,
-        //    IconOffset = new(1, 1),
-        //    Click = _ =>
-        //    {
-        //        IsOpen = false;
-        //    },
-        //    AvailableClickthrough = true
-        //});
-
-        // Collapse button
-        //_collapseButton = new()
-        //{
-        //    Icon = FontAwesomeIcon.ArrowDown,
-        //    Priority = int.MinValue,
-        //    IconOffset = new(1, 1),
-        //    Click = _ =>
-        //    {
-        //        Collapsed = !Collapsed ?? true;
-        //        _collapseButton!.Icon = (bool)Collapsed ? FontAwesomeIcon.ArrowRight : FontAwesomeIcon.ArrowDown;
-        //    },
-        //    AvailableClickthrough = true
-        //};
-        //TitleBarButtons.Add(_collapseButton);
-
-        // Minimize button
         _minimizeButton = new()
         {
-            Icon = FontAwesomeIcon.Minus,
+            Icon = FontAwesomeIcon.CompressAlt,
             Priority = TitleBarButtonPriority,
             IconOffset = TitleBarIconOffset,
             Click = _ =>
             {
                 IsOpenAndUncollapsed = true;
                 IsMinimized = !IsMinimized;
-                _minimizeButton!.Icon = IsMinimized ? FontAwesomeIcon.WindowMaximize : FontAwesomeIcon.Minus;
             },
             AvailableClickthrough = true
         };
         TitleBarButtons.Add(_minimizeButton);
 
-        // Settings button
+        TitleBarButtons.Add(new()
+        {
+            Icon = FontAwesomeIcon.BookBookmark,
+            IconOffset = TitleBarIconOffset,
+            Click = _ => journalProgressWindow.ToggleOrUncollapse(),
+            Priority = TitleBarButtonPriority,
+            ShowTooltip = () => QstWidgets.Tooltip(_L("Journal Progress") + "\n" + _L("Quests, unlocks, allied societies and custom deliveries"))
+        });
+
         TitleBarButtons.Add(new()
         {
             Icon = FontAwesomeIcon.Cog,
             IconOffset = TitleBarIconOffset,
             Click = _ => configWindow.IsOpenAndUncollapsed = true,
             Priority = TitleBarButtonPriority,
-            ShowTooltip = () =>
-            {
-                using ImRaii.TooltipDisposable _ = ImRaii.Tooltip();
-                ImGui.Text(_L("Open Configuration"));
-            }
+            ShowTooltip = () => QstWidgets.Tooltip(_L("Open settings"))
         });
 
-        // Sponsor button
-        if (!_configuration.General.HideSponsorButton)
-            TitleBarButtons.Add(new()
-            {
-                Icon = FontAwesomeIcon.Heart,
-                IconOffset = TitleBarIconOffset,
-                Click = _ => Process.Start(new ProcessStartInfo { FileName = "https://ko-fi.com/alydev", UseShellExecute = true }),
-                Priority = TitleBarButtonPriority,
-                ShowTooltip = () =>
-                {
-                    using ImRaii.TooltipDisposable _ = ImRaii.Tooltip();
-                    ImGui.Text(_L("Sponsor QST development"));
-                }
-            });
+        AddSponsorButton();
 
-        _quickAccessButtonsComponent.Reload += OnReload;
+        _queueComponent = queueComponent;
+        _queueComponent.OpenRequested += OnQueueRequested;
+        _quickAccessComponent.Reload += OnReload;
         _questController.IsQuestWindowOpenFunction = () => IsOpen;
     }
-    public bool IsMinimized { get; set; }
+    public bool IsMinimized
+    {
+        get => _isMinimized;
+        set
+        {
+            _isMinimized = value;
+            _minimizeButton.Icon = value ? FontAwesomeIcon.ExpandAlt : FontAwesomeIcon.CompressAlt;
+        }
+    }
 
     public WindowConfig WindowConfig => _configuration.DebugWindowConfig;
 
     public void SaveWindowConfig() => _pluginInterface.SavePluginConfig(_configuration);
+
+    public override void PreDraw()
+    {
+        base.PreDraw();
+        ImGui.SetNextWindowContentSize(new Vector2((IsMinimized ? MinimizedWidth : ContentWidth) * ImGuiHelpers.GlobalScale, 0f));
+    }
 
     public override void PreOpenCheck()
     {
@@ -187,48 +167,51 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
     {
         try
         {
-#if REPORTING
-            if (!_configuration.General.DismissedReportWarning)
+            if (_configuration.Reports.Share == null)
             {
-                _reportWarningComponent.Draw();
-                ImGui.Separator();
+                using (QstWidgets.Card(highlighted: true))
+                    _reportWarningComponent.Draw();
             }
-#endif
-            string notice = "";
-            if (_bossModIpc.BossModRebornDetected())
-                notice = _L("Questionable is not compatible with BossMod Reborn!");
-            if (notice.Length != 0)
+
+            List<string> notices = [];
+            string missing = _pluginConfigComponent.MissingRequiredPlugins();
+            if (missing.Length != 0)
+                notices.Add(_LF("Required plugins are missing: {0}. Install them on the Plugins page in settings.", missing));
+            if (notices.Count != 0)
             {
+                using Genesis.Widgets.CardScope card = QstWidgets.Card();
                 ImGui.TextColored(QstTheme.Danger, _L("Notice"));
-                ImGui.TextWrapped(notice);
-                ImGui.Separator();
+                foreach (string notice in notices)
+                    ImGui.TextWrapped(notice);
             }
 
             _activeQuestComponent.DrawTitleBarPill(WindowName);
-            _activeQuestComponent.Draw(IsMinimized);
-            if (!IsMinimized)
+            if (IsMinimized)
             {
-                if (false)
+                _activeQuestComponent.Draw(true);
+                return;
+            }
+
+            using ImRaii.TabBarDisposable tabs = ImRaii.TabBar("QuestWindowTabs");
+            if (!tabs)
+                return;
+
+            using (ImRaii.TabItemDisposable now = ImRaii.TabItem(_L("Now") + "###Now"))
+            {
+                if (now)
                 {
-                    // TODO add tests
+                    Genesis.Widgets.TabUnderline();
+                    DrawNow();
                 }
+            }
 
-                _quickAccessButtonsComponent.Draw();
-
-                if (_aRealmRebornComponent.ShouldDraw
-                    && QstWidgets.SectionHeader(_L("A Realm Reborn"), "ARealmReborn"))
-                    _aRealmRebornComponent.Draw();
-
-                if (_eventInfoComponent.ShouldDraw
-                    && QstWidgets.SectionHeader(_L("Events"), "Events"))
-                    _eventInfoComponent.Draw();
-
-                if (QstWidgets.SectionHeader(_L("Path Tools"), "PathTools", defaultOpen: false))
-                    _creationUtilsComponent.Draw();
-
-                if (!_configuration.General.HideRemainingTasks &&
-                        QstWidgets.SectionHeader(_L("Remaining Tasks"), "RemainingTasks", count: _remainingTasksComponent.Tasks.Count))
-                    _remainingTasksComponent.Draw();
+            using ImRaii.TabItemDisposable upNext = ImRaii.TabItem(QueueLabel() + "###UpNext",
+                _selectQueue ? ImGuiTabItemFlags.SetSelected : ImGuiTabItemFlags.None);
+            _selectQueue = false;
+            if (upNext)
+            {
+                Genesis.Widgets.TabUnderline();
+                _queueComponent.Draw();
             }
         }
         catch (Exception e)
@@ -237,12 +220,44 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
         }
     }
 
+    private void DrawNow()
+    {
+        _activeQuestComponent.Draw(false);
+        _quickAccessComponent.Draw();
+        if (_aRealmRebornComponent.ShouldDraw && QstWidgets.SectionHeader(_L("A Realm Reborn"), "ARealmReborn"))
+            _aRealmRebornComponent.Draw();
+
+        if (_eventInfoComponent.ShouldDraw && QstWidgets.SectionHeader(_L("Events"), "Events"))
+            _eventInfoComponent.Draw();
+
+        int tasks = _remainingTasksComponent.Tasks.Count;
+        if ((_configuration.Advanced.Debug || _configuration.General.ShowRemainingTasks) && (tasks > 0 || _questController.IsRunning) &&
+            QstWidgets.SectionHeader(_L("Remaining tasks"), "RemainingTasks", tasks))
+            _remainingTasksComponent.Draw();
+
+        if (QstWidgets.SectionHeader(_L("Target tools"), "PathTools", defaultOpen: false))
+            _creationUtilsComponent.Draw();
+    }
+
+    private string QueueLabel()
+    {
+        int count = _questController.PriorityManager.Quests.Count;
+        return _L("Priority Quests") + (count > 0 ? string.Create(CultureInfo.CurrentCulture, $" ({count})") : string.Empty);
+    }
+
+    private void OnQueueRequested(object? sender, EventArgs e)
+    {
+        IsOpenAndUncollapsed = true;
+        IsMinimized = false;
+        _selectQueue = true;
+    }
+
     private void OnReload(object? sender, EventArgs e) => Reload();
 
     internal void Reload()
     {
         _questController.Reload();
-        _ = _framework.RunOnTick(_interactionUiController.HandleCurrentDialogueChoices,
+        _ = _framework.RunOnTick(_interactionUiController.CheckOpenDialogues,
             TimeSpan.FromMilliseconds(200));
     }
 }

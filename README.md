@@ -4,7 +4,7 @@
     </p>
     <h1 style="text-align:center;" align="center">Questionable</h1>
     <p style="text-align:center;" align="center">
-        Automated quest helper designed to do your quests for you.
+        Does your quests for you, from the main story to daily quests.
     </p>
 </section>
 
@@ -31,184 +31,74 @@
   <!-- Discord -->
   <a href="https://discord.gg/Zzrcc8kmvy" alt="Discord">
     <img src="https://discordapp.com/api/guilds/1001823907193552978/embed.png?style=banner2" /></a>
-</div>
 </p>
 
-<section id="contents">
+Questionable is a third-party plugin for [XIVLauncher](https://goatcorp.github.io/). It travels to each quest objective, talks, fights, uses items and turns quests in, then moves on to the next one.
 
-### Contents
-* [About](#about)
-* [Companion Plugins](#deps)
-* [Installation](#installation)
-* [Commands](#commands)
-* [Contributing](CONTRIBUTING.md)
+It does the main story, class, job and role quests, side quests you pick, allied society dailies and custom deliveries. It can also run dungeons and quest battles if you turn them on. Not every quest is supported; the journal (`/qst journal`) shows which ones are.
 
-</section>
+## Installation
 
-<section id="about">
+1. Type `/xlsettings` in the game chat and open the **Experimental** tab.
+2. Under **Custom Plugin Repositories**, add `https://love.puni.sh/ment.json`, click **+**, then save.
+3. Type `/xlplugins`, search for **Questionable** and install it.
+4. In the setup window, pick your combat plugin, click **Install all required plugins**, then **Finish setup**.
+5. Type `/qst start` to begin and `/qst stop` to stop.
 
-# About
+## Companion plugins
 
-<p> Questionable is a third-party plugin for <a href="https://goatcorp.github.io/" alt="XIVLauncher">XIVLauncher</a>.<br><br>
-    It automates quest completion by navigating to objectives while also handling dialogue, interaction, and task fulfillment for eligible quests, streamlining all quest progression processes. <br><br>
-    This plugin was originated by <a href="https://github.com/carvelli" alt="Liza">Liza Carvelli</a> and is maintained by the team at <a href="https://puni.sh/">Puni.sh</a>, specifically:
-    <ul>
-    <li><a href="https://github.com/alydevs">alydev</a></li>
-    <li><a href="https://github.com/Kiarra14">Kiarra</a></li>
-    <li><a href="https://github.com/Kagekazu">Kage</a></li>
-    <li><a href="https://github.com/Jaksuhn">Jaksuhn</a></li>
-    <li><a href="https://github.com/erdelf">erdelf</a></li>
-    <li><a href="https://github.com/NightmareXIV">Limiana</a></li>
-    </ul>
-</p>
-
-</section><br>
-
-<!-- Contributing -->
-<section id="contributing">
-
-# Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md)
-
-</section><br>
-
-<!-- Companion Plugins -->
-<section id="deps"><br>
-
-# Companion Plugins
-
-This plugin relies on other tools to function optimally.
-
-## Required
-
-Each of the following plugins is required for specific reasons:
-
-- ### [vnavmesh](https://github.com/awgil/ffxiv_navmesh)  
-Handles in-zone navigation. It enables your character to move seamlessly from one quest objective to the next.
-
-- ### [LifeStream](https://github.com/NightmareXIV/Lifestream)  
-Proper fast-travel functionality within cities using Aetherytes and Aethernet Shards.
-
-- ### [TextAdvance](https://github.com/NightmareXIV/TextAdvance)  
-Automated quest interactions, including accepting and turning in quests as well as skipping cutscenes and dialogue.
-
-## Optional
-
-The following plugins enable extra functionality in Questionable.
-
-### Combat Automation
-
-For rotation/combat automation, select one of these plugins. Questionable recommends and actively works with the developers of Boss Mod (VBM) and Wrath Combo to ensure the best experience for users of this plugin, but other options are supported.
-
-- ### [Boss Mod (VBM)](https://github.com/awgil/ffxiv_bossmod)
-A plugin that provides boss fight radar, auto-rotation, cooldown planning, and AI. All of its modules can be toggled individually.
+**Required:** [MappingTheRealm](https://github.com/PunishXIV/MappingTheRealm) for travel, [TextAdvance](https://github.com/NightmareXIV/TextAdvance) for dialogue, and [Boss Mod](https://github.com/awgil/ffxiv_bossmod) (recommended) or [Wrath Combo](https://github.com/PunishXIV/WrathCombo) for combat, unless you fight yourself.
 
 > [!WARNING]
-> Forks of Boss Mod, such as BossMod Reborn, are not supported by Questionable, and will likely lead to issues.
+> Forks of Boss Mod are not supported. Questionable won't start while BossMod Reborn is loaded.
 
-- ### [Wrath Combo](https://github.com/PunishXIV/WrathCombo)
-Wrath Combo is a heavily enhanced version of the XIVCombo plugin, offering highly customisable features and options to allow users to have their rotations be as complex or simple as possible, even to the point of a single button; for PvE, PvP, and more.
+<details>
+<summary><b>Optional plugins</b></summary>
 
-- ### [Rotation Solver Reborn](https://github.com/FFXIV-CombatReborn/RotationSolverReborn)
-RotationSolverReborn is a community-made fork of the original RotationSolver plugin for Final Fantasy XIV. This tool is designed to enhance your gameplay experience by performing your rotation as optimally as possible, including heals, interrupts, mitigations, and MP management.
+| Plugin | Used for |
+|---|---|
+| [AutoDuty](https://github.com/erdelf/AutoDuty) | Dungeons and trials |
+| [Artisan](https://github.com/PunishXIV/Artisan) | Crafting quests |
+| [Gather & Chill](https://github.com/LeontopodiumNivale14/Gather-Chill) | Gathering quests |
+| [WahTools](https://git.wahapp.com/wah/WahTools) | Fishing quests, through its Feesh module |
+| [Knightshopper](https://github.com/Knightmore/Knightshopper) | Buying quest items. Allow Questionable in its IPC settings. |
+| [Satisfy](https://github.com/awgil/ffxiv_satisfy) | Custom deliveries |
+| [AutoRetainer](https://github.com/PunishXIV/AutoRetainer) | Questing on several characters in a row, and sending out retainers |
+| [MogVault](https://github.com/Knightmore/MogVault) | Finding craft materials on your retainers, together with AutoRetainer |
+| [Lifestream](https://github.com/NightmareXIV/Lifestream) | Going home after a run, and switching characters |
+| [Mogmail](https://github.com/Nexaii/Mogmail) | Claiming Mog Station and reward mail |
+| [Stylist](https://github.com/NightmareXIV/Stylist) | Equipping gear upgrades |
+| [NotificationMaster](https://github.com/NightmareXIV/NotificationMaster) | Notifications outside the game |
+| [QuestMap](https://github.com/GemPlugins/QuestMap) | Looking up a quest and its rewards |
 
-### Other Features
+</details>
 
-The following plugins are recommended, but not required.
+## Commands
 
-- ### [CBT (formerly known as Automaton)](https://github.com/Jaksuhn/Automaton)
-CBT is a tweak collection plugin that largely focuses on automating small and frequent tasks. Questionable uses it for the "Sniper No Sniping" tweak, which automatically completes sniping tasks introduced in Stormblood.
+| Command | What it does |
+|---|---|
+| `/qst` | Opens the quest window |
+| `/qst start` | Starts doing quests |
+| `/qst stop` | Stops doing quests |
+| `/qst config` | Opens the settings |
+| `/qst journal` | Shows which quests are supported and what you've done |
+| `/qst priority` | Opens Priority Quests |
+| `/qst help` | Lists all commands in chat |
 
-- ### [Pandora's Box](https://github.com/PunishXIV/PandorasBox)
-Pandora's Box is a tweak collection plugin. Questionable uses it for the "Auto Active Time Maneuver" tweak, which automatically completes active time maneuvers in duties.
+## Help
 
-- ### [Artisan](https://github.com/PunishXIV/Artisan)
-Artisan is a plugin for automating crafting. Questionable uses it for quests that involve crafting.
+Ask questions in [#questionable-general](https://discord.com/channels/1001823907193552978/1408201462722596945) on the [Puni.sh Discord](https://discord.gg/Zzrcc8kmvy).
 
-- ### [Autohook](https://github.com/PunishXIV/Autohook)
-Autohook is a plugin for automating fishing. Questionable uses it for quests that involve fishing.
+Something went wrong? Make a new thread in [#questionable-issues](https://discord.com/channels/1001823907193552978/1432814065226612787), say which quest it was and what happened, and add one of these:
 
-- ### [AutoDuty](https://github.com/ffxivcode/AutoDuty)
-AutoDuty is a plugin that serves as a tool to assist in the creation and following of paths through dungeons and duties. Questionable uses it to automate the completion of duties that are required for certain quests.
+- **The report code**, if Questionable gave you one in chat. The zip is already uploaded then.
+- **The troubleshooting zip.** Questionable saves one when a quest errors. For anything else, click **Stuck?** (the life ring) in the quest window to make one.
 
-</section><br>
+The zip holds Questionable's log and settings, with your character names removed.
 
-<!-- Installation -->
-<section id="installation"><br>
+Want to help out? Read [CONTRIBUTING.md](CONTRIBUTING.md).
 
-# Installation
+## Credits
 
-<img src="https://github.com/PunishXIV/WrathCombo/raw/main/res/readme_images/adding_repo.jpg" width="450" />
-
-Open the Dalamud Settings menu in game and follow the steps below.
-This can be done through the button at the bottom of the plugin installer or by
-typing `/xlsettings` in the chat.
-
-1. Under Custom Plugin Repositories, enter `https://love.puni.sh/ment.json` into the empty box at the bottom.
-2. Click the "+" button.
-3. Click the "Save and Close" button.
-
-Open the Dalamud Plugin Installer menu in game and follow the steps below.
-This can be done through `/xlplugins` in the chat.
-
-1. Click the "All Plugins" tab on the left.
-2. Search for "Questionable".
-3. Click the "Install" button.
-</section><br>
-
-<!-- Commands -->
-<section id="commands">
-
-# Commands
-
-<table>
-<thead>
-<tr>
-<th align="left"><strong>Chat command</strong></th>
-<th align="left"><strong>Function</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td align="left"><code>/qst</code></td>
-<td align="left">Opens the Questing window.</td>
-</tr>
-<tr>
-<td align="left"><code>/qst config</code></td>
-<td align="left">Opens the Configuration window.</td>
-</tr>
-<tr>
-<td align="left"><code>/qst start</code></td>
-<td align="left">Starts doing quests.</td>
-</tr>
-<tr>
-<td align="left"><code>/qst stop</code></td>
-<td align="left">Stops doing quests.</td>
-</tr>
-<tr>
-<td align="left"><code>/qst reload</code></td>
-<td align="left">Reloads all quests data.</td>
-</tr>
-<tr>
-<td align="left"><code>/qst which</code></td>
-<td align="left">Shows all quests starting with your selected target.</td>
-</tr>
-<tr>
-<td align="left"><code>/qst zone</code></td>
-<td align="left">Shows all quests starting with your current zone.<br> (<b>NOTE</b>: This only includes quests with a valid quest path and are currently visible &amp; unaccepted.)</td>
-</tr>
-</tbody>
-</table>
-
-</section><br>
-
-<!-- Punish Logo & Discord -->
-<div align="center">
-  <a href="https://puni.sh/" alt="Puni.sh">
-    <img src="https://github.com/PunishXIV/AutoHook/assets/13919114/a8a977d6-457b-4e43-8256-ca298abd9009" /></a>
-<br>
-  <a href="https://discord.gg/Zzrcc8kmvy" alt="Discord">
-    <img src="https://discordapp.com/api/guilds/1001823907193552978/embed.png?style=banner2" /></a>
-</div>
-<br>
+Questionable was created by Liza Carvelli and is maintained by the team at [Puni.sh](https://puni.sh/):
+[alydev](https://github.com/alydevs), [Kiarra](https://github.com/Kiarra14), [Kage](https://github.com/Kagekazu), [Jaksuhn](https://github.com/Jaksuhn), [erdelf](https://github.com/erdelf) and [Limiana](https://github.com/NightmareXIV).

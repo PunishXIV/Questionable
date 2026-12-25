@@ -1,5 +1,5 @@
 {
-  "$schema": "https://qstxiv.github.io/schema/quest-v1.json",
+  "$schema": "https://qstxiv.github.io/schema/quest-v2.json",
   "Author": "Kiarra",
   "QuestSequence": [
     {
@@ -13,12 +13,7 @@
             "Z": -33.1762
           },
           "TerritoryId": 133,
-          "InteractionType": "AcceptQuest",
-          "AetheryteShortcut": "Gridania",
-          "AethernetShortcut": [
-            "[Gridania] Aetheryte Plaza",
-            "[Gridania] Conjurers' Guild"
-          ]
+          "InteractionType": "AcceptQuest"
         }
       ]
     },
@@ -36,11 +31,7 @@
           "InteractionType": "SinglePlayerDuty",
           "SinglePlayerDutyOptions": {
             "Enabled": true
-          },
-          "AethernetShortcut": [
-            "[Gridania] Conjurers' Guild",
-            "[Gridania] Lancers' Guild"
-          ]
+          }
         }
       ]
     },
@@ -54,12 +45,7 @@
             "Z": -258.165
           },
           "TerritoryId": 133,
-          "InteractionType": "WalkTo",
-          "AetheryteShortcut": "Gridania",
-          "AethernetShortcut": [
-            "[Gridania] Aetheryte Plaza",
-            "[Gridania] Mih Khetto's Amphitheatre"
-          ]
+          "InteractionType": "WalkTo"
         }
       ]
     },
@@ -74,9 +60,7 @@
             "Z": 152.174
           },
           "TerritoryId": 145,
-          "InteractionType": "Interact",
-          "Fly": true,
-          "AetheryteShortcut": "Eastern Thanalan - Camp Drybone"
+          "InteractionType": "Interact"
         }
       ]
     },
@@ -92,8 +76,6 @@
           },
           "TerritoryId": 145,
           "InteractionType": "Interact",
-          "Fly": true,
-          "AetheryteShortcut": "Eastern Thanalan - Camp Drybone",
           "DialogueChoices": [
             {
               "Prompt": "TEXT_FESSXT103_04798_Q1_000_085",
@@ -108,43 +90,58 @@
       "Sequence": 5,
       "Steps": [
         {
+          "DataId": 1046053,
+          "TerritoryId": 145,
+          "InteractionType": "Interact",
+          "DialogueChoices": [
+            {
+              "Prompt": "TEXT_FESSXT103_04798_Q1_000_085",
+              "Type": "YesNo",
+              "Yes": true
+            }
+          ]
+        },
+        {
+          "DataId": 1046053,
           "Position": {
             "X": 395.15833,
             "Y": -8.069527,
             "Z": 202.0083
           },
           "TerritoryId": 145,
-          "InteractionType": "WalkTo",
-          "StopDistance": 1,
-          "Mount": false,
-          "Sprint": false
+          "InteractionType": "WaitForNpcAtPosition",
+          "NpcWaitDistance": 10,
+          "Mount": false
         },
         {
+          "DataId": 1046053,
           "Position": {
             "X": 377.9299,
             "Y": -17.379961,
             "Z": 262.46588
           },
           "TerritoryId": 145,
-          "InteractionType": "WalkTo",
-          "StopDistance": 1,
-          "Mount": false,
-          "Sprint": false,
-          "DelaySecondsAtStart": 1
+          "InteractionType": "WaitForNpcAtPosition",
+          "NpcWaitDistance": 10,
+          "Mount": false
+        },
+        {
+          "DataId": 1046053,
+          "Position": {"X": 435.56238, "Y": -21.033821, "Z": 216.20306},
+          "InteractionType": "WaitForNpcAtPosition",
+          "NpcWaitDistance": 10,
+          "TerritoryId": 145
         },
         {
           "DataId": 1046052,
           "Position": {
             "X": 457.37253,
-            "Y": -3.6998415,
+            "Y": -14.22,
             "Z": 283.26285
           },
           "TerritoryId": 145,
-          "StopDistance": 1,
           "InteractionType": "Interact",
-          "Fly": false,
           "Mount": false,
-          "Sprint": false,
           "DelaySecondsAtStart": 2
         }
       ]
@@ -161,8 +158,7 @@
           },
           "TerritoryId": 145,
           "InteractionType": "CompleteQuest",
-          "Mount": false,
-          "AetheryteShortcut": "Eastern Thanalan - Camp Drybone"
+          "Mount": false
         }
       ]
     }

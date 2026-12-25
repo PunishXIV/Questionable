@@ -1,12 +1,10 @@
-﻿using Questionable.Model.Questing;
-namespace Questionable.Validation.Validators;
+﻿namespace Questionable.Validation.Validators;
 
 [RegisterSingleton<IQuestValidator, CompletionFlagsValidator>(Duplicate = DuplicateStrategy.Append)]
 internal sealed class CompletionFlagsValidator : IQuestValidator
 {
     public IEnumerable<ValidationIssue> Validate(Quest quest)
     {
-        // this maybe should check for skipconditions, but this applies to one quest only atm
         if (quest.Id.Value == 5149)
             yield break;
 
@@ -23,7 +21,7 @@ internal sealed class CompletionFlagsValidator : IQuestValidator
                                 if (value == null)
                                     return 0;
 
-                                // this isn't perfect, as it assumes {High: 1, Low: null} == {High: 1, Low: 0}
+                                // Treats {High: 1, Low: null} the same as {High: 1, Low: 0}.
                                 return (long)BitOperations.RotateLeft(
                                     (ulong)(value.High.GetValueOrDefault() * 16 + value.Low.GetValueOrDefault()), 8 * y);
                             })

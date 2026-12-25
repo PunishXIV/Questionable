@@ -37,14 +37,13 @@ public enum EInteractionType
     SwitchClass,
     UnlockTaxiStand,
 
-    /// <summary>
-    ///     Needs to be manually continued.
-    /// </summary>
     Instruction,
 
     AcceptQuest,
     CompleteQuest,
     Fish,
-    Macro,
     CleanUpOtherQuests,
+    FillGauge,
+    AssignBattlehorn,
+    Capture,
 }

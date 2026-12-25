@@ -1,13 +1,8 @@
+using Dalamud.Interface.Utility;
+using System.Collections.Concurrent;
 using System.Collections.ObjectModel;
 using System.Reflection;
-using Dalamud.Bindings.ImGui;
-using Dalamud.Interface;
-using Dalamud.Interface.Textures.TextureWraps;
-using Dalamud.Interface.Utility.Raii;
 using Dalamud.Utility;
-using ECommons.ImGuiMethods;
-using Questionable.Model.Common;
-using Questionable.Windows.Common.Ui;
 namespace Questionable.Windows.ConfigComponents;
 
 [RegisterSingleton]
@@ -16,24 +11,20 @@ internal sealed class PluginConfigComponent
     IDalamudPluginInterface pluginInterface,
     Configuration configuration,
     CombatController combatController,
-    UiUtils uiUtils,
     ICommandManager commandManager,
     IChatGui chatGui,
-    IFramework framework,
-    ILogger<PluginConfigComponent> logger,
-    AutomatonIpc automatonIpc,
-    PandorasBoxIpc pandorasBoxIpc) : ConfigComponent(pluginInterface, configuration)
+    ILogger<PluginConfigComponent> logger) : ConfigComponent(pluginInterface, configuration)
 {
     private const string NightmareXivRepositoryUrl =
         "https://github.com/NightmareXIV/MyDalamudPlugins/raw/main/pluginmaster.json";
 
-    private static readonly string[] NightmareXivRepositoryAlternates =
+    private static readonly string[] NightmareXivMirrors =
     [
         "https://raw.githubusercontent.com/NightmareXIV/MyDalamudPlugins/main/pluginmaster.json"
     ];
 
     private const string PunishRepositoryUrl = "https://love.puni.sh/ment.json";
-    private static readonly string[] PunishRepositoryAlternates =
+    private static readonly string[] PunishMirrors =
     [
         "https://puni.sh/api/plugins"
     ];
@@ -42,13 +33,10 @@ internal sealed class PluginConfigComponent
     private readonly IDalamudPluginInterface _pluginInterface = pluginInterface;
     private readonly Configuration _configuration = configuration;
     private readonly CombatController _combatController = combatController;
-    private readonly UiUtils _uiUtils = uiUtils;
     private readonly ICommandManager _commandManager = commandManager;
     private readonly IChatGui _chatGui = chatGui;
-    private readonly IFramework _framework = framework;
     private readonly ILogger<PluginConfigComponent> _logger = logger;
-    private readonly HashSet<string> _installingPlugins = [];
-    private readonly HashSet<string> _enablingOptions = [];
+    private readonly ConcurrentDictionary<string, byte> _installingPlugins = new();
 
     private static readonly ReadOnlyDictionary<ECombatModule, PluginInfo> CombatPlugins =
         new Dictionary<ECombatModule, PluginInfo>
@@ -57,7 +45,7 @@ internal sealed class PluginConfigComponent
                 ECombatModule.BossMod,
                 new("Boss Mod",
                     "BossMod",
-                    "Automates all kinds of combat and interaction in overworld and duty content",
+                    _L("Combat and boss mechanics"),
                     new("https://github.com/awgil/ffxiv_bossmod"),
                     new("https://puni.sh/api/repository/veyn"),
                     "/vbm")
@@ -66,391 +54,285 @@ internal sealed class PluginConfigComponent
                 ECombatModule.WrathCombo,
                 new("Wrath Combo",
                     "WrathCombo",
-                    string.Empty,
+                    _L("Combat rotations, instead of Boss Mod's"),
                     new("https://github.com/PunishXIV/WrathCombo"),
                     new(PunishRepositoryUrl),
                     "/wrath",
-                    AlternateRepositoryUrls: PunishRepositoryAlternates)
-            },
-            {
-                ECombatModule.RotationSolverReborn,
-                new("Rotation Solver Reborn",
-                    "RotationSolver",
-                    string.Empty,
-                    new("https://github.com/FFXIV-CombatReborn/RotationSolverReborn"),
-                    new(
-                        "https://raw.githubusercontent.com/FFXIV-CombatReborn/CombatRebornRepo/main/pluginmaster.json"),
-                    "/rsr")
+                    MirrorUrls: PunishMirrors)
             }
         }.AsReadOnly();
 
     private static readonly IReadOnlyList<PluginInfo> RequiredPlugins =
     [
-        new("vnavmesh",
-            "vnavmesh",
-            _L("vnavmesh handles the navigation within a zone, moving your character to the next quest-related objective."),
-            new("https://github.com/awgil/ffxiv_navmesh/"),
-            new("https://puni.sh/api/repository/veyn"),
-            "/vnav"),
-        new("Lifestream",
-            "Lifestream",
-            _L("Used to travel to aethernet shards in cities."),
-            new("https://github.com/NightmareXIV/Lifestream"),
-            new(NightmareXivRepositoryUrl),
-            "/lifestream",
-            AlternateRepositoryUrls: NightmareXivRepositoryAlternates),
+        new("MappingTheRealm",
+            "MappingTheRealm",
+            _L("Moving to quest objectives, in any zone"),
+            new("https://github.com/PunishXIV/MappingTheRealm"),
+            new(PunishRepositoryUrl),
+            MirrorUrls: PunishMirrors),
         new("TextAdvance",
             "TextAdvance",
-            _L("Automatically accepts and turns in quests, skips cutscenes and dialogue."),
+            _L("Accepting and turning in quests, skipping dialogue"),
             new("https://github.com/NightmareXIV/TextAdvance"),
             new(NightmareXivRepositoryUrl),
             "/at c",
-            AlternateRepositoryUrls: NightmareXivRepositoryAlternates),
-        //CombatPlugins[ECombatModule.BossMod]
+            MirrorUrls: NightmareXivMirrors),
+        CombatPlugins[ECombatModule.BossMod],
     ];
 
     private readonly IReadOnlyList<PluginInfo> _recommendedPlugins =
     [
         new("Artisan",
             "Artisan",
-            _L("Automates crafting"),
+            _L("Crafting quests"),
             new("https://github.com/PunishXIV/Artisan"),
             new(PunishRepositoryUrl),
             "/artisan",
-            AlternateRepositoryUrls: PunishRepositoryAlternates),
+            MirrorUrls: PunishMirrors),
+        new("Gather & Chill",
+            "GatherChill",
+            _L("Gathering quests and the gathering journal"),
+            new("https://github.com/LeontopodiumNivale14/Gather-Chill"),
+            new("https://puni.sh/api/repository/ice"),
+            "/gatherchill"),
+        new("Knightshopper",
+            "Knightshopper",
+            _L("Buying quest items (allow Questionable in its settings)"),
+            new("https://github.com/Knightmore/Knightshopper"),
+            new("https://puni.sh/api/repository/knightmore")),
         new("AutoDuty",
             "AutoDuty",
-            _L("Automates duties"),
+            _L("Dungeons and trials"),
             new("https://github.com/erdelf/AutoDuty"),
             new("https://puni.sh/api/repository/erdelf"),
             "/ad"),
-        new("AutoHook",
-            "AutoHook",
-            _L("Automates fishing"),
-            new("https://github.com/PunishXIV/AutoHook"),
+        new("WahTools",
+            "WahTools",
+            _L("Fishing quests (Feesh)"),
+            new("https://git.wahapp.com/wah/WahTools"),
+            new("https://puni.sh/api/repository/wah"),
+            "/feesh"),
+        new("AutoRetainer",
+            "AutoRetainer",
+            _L("Questing on several characters in a row"),
+            new("https://github.com/PunishXIV/AutoRetainer"),
             new(PunishRepositoryUrl),
-            "/autohook",
-            AlternateRepositoryUrls: PunishRepositoryAlternates),
-        new("CBT (formerly known as Automaton)",
-            "Automaton",
-            _L("Automaton is a collection of automation-related tweaks."),
-            new("https://github.com/Jaksuhn/Automaton"),
-            new("https://puni.sh/api/repository/croizat"),
-            "/cbt",
-            [
-                new(_L("'Sniper no sniping' enabled"),
-                    _L("Automatically completes sniping tasks introduced in Stormblood"),
-                    () => automatonIpc.IsAutoSnipeEnabled,
-                    () => automatonIpc.SetAutoSnipeEnabled(true))
-            ]),
-        //new("MogMail",
-        //    "Mogmail",
-        //    _L("Claim mailed items during QST operation"),
-        //    new("https://github.com/Nexaii/Mogmail"),
-        //    new("https://puni.sh/api/plugins/nexai"),
-        //    "/mogmail"),
+            "/ays",
+            MirrorUrls: PunishMirrors),
+        new("MogVault",
+            "MogVault",
+            _L("Knowing which craft materials your retainers hold (with AutoRetainer)"),
+            new("https://github.com/Knightmore/MogVault"),
+            new("https://puni.sh/api/repository/knightmore")),
+        new("Lifestream",
+            "Lifestream",
+            _L("Going home after a run, and switching characters"),
+            new("https://github.com/NightmareXIV/Lifestream"),
+            new(NightmareXivRepositoryUrl),
+            "/lifestream",
+            MirrorUrls: NightmareXivMirrors),
+        new("Satisfy",
+            "vsatisfy",
+            _L("Custom deliveries"),
+            new("https://github.com/awgil/ffxiv_satisfy"),
+            new("https://puni.sh/api/repository/veyn"),
+            "/vsatisfy"),
+        new("Mogmail",
+            "Mogmail",
+            _L("Claiming Mog Station and reward mail"),
+            new("https://github.com/Nexaii/Mogmail"),
+            new("https://puni.sh/api/repository/nexai"),
+            "/mogmail"),
         new("NotificationMaster",
             "NotificationMaster",
-            _L("Sends a configurable out-of-game notification if a quest requires manual actions."),
+            _L("Notifications outside the game"),
             new("https://github.com/NightmareXIV/NotificationMaster"),
             null,
             "/pnotify"),
-        new("Pandora's Box",
-            "PandorasBox",
-            _L("Pandora's Box is a collection of tweaks."),
-            new("https://github.com/PunishXIV/PandorasBox"),
-            new(PunishRepositoryUrl),
-            "/pandora",
-            [
-                new(_L("'Auto Active Time Maneuver' enabled"),
-                    _L("Automatically completes active time maneuvers in single player instances, trials and raids"),
-                    () => pandorasBoxIpc.IsAutoActiveTimeManeuverEnabled,
-                    () => pandorasBoxIpc.SetAutoActiveTimeManeuverEnabled(enabled: true))
-            ],
-            AlternateRepositoryUrls: PunishRepositoryAlternates),
         new("Stylist",
             "Stylist",
-            _L("Gear manager"),
+            _L("Equipping gear upgrades"),
             new("https://github.com/NightmareXIV/Stylist"),
             new(NightmareXivRepositoryUrl),
             "/stylist c",
-            AlternateRepositoryUrls: NightmareXivRepositoryAlternates),
-        new("SelectString",
-            "SelectString",
-            "Select items in menus via 0-9 keys rather than mouse",
-            new("https://github.com/NightmareXIV/SelectString"),
-            new(NightmareXivRepositoryUrl),
-            "/ss",
-            AlternateRepositoryUrls: NightmareXivRepositoryAlternates),
+            MirrorUrls: NightmareXivMirrors),
         new("QuestMap",
             "QuestMap",
-            "Explore quests and their rewards.",
+            _L("'View in Quest Map' buttons (quest info and quest graph)"),
             new("https://github.com/GemPlugins/QuestMap"),
             null,
             "/quests"),
     ];
 
-    public override void DrawTab()
+    public void DrawPage()
     {
-        using ImRaii.TabItemDisposable tab = ImRaii.TabItem(_L("Dependencies") + "###Plugins");
-        if (!tab)
-            return;
-
+        using IDisposable section = QstWidgets.Section(_L("Plugins"));
         Draw(out bool allRequiredInstalled);
 
         ImGui.Spacing();
-        ImGui.Separator();
-        ImGui.Spacing();
-
         if (allRequiredInstalled)
             ImGui.TextColored(QstTheme.Success, _L("All required plugins are installed."));
         else
-        {
-            ImGui.TextColored(QstTheme.Danger,
-                _L("Required plugins are missing, Questionable will not work properly."));
-            if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Download, _L("Install all required plugins")))
-                InstallMissingRequiredPlugins();
-        }
+            ImGui.TextColored(QstTheme.Danger, _L("Required plugins are missing, Questionable will not work properly."));
     }
 
-    public void Draw(out bool allRequiredInstalled)
+    public void Draw(out bool allRequiredInstalled, bool combatPicker = false)
     {
-        float checklistPadding;
+        allRequiredInstalled = !HasMissingRequiredPlugins();
+        if (combatPicker)
+        {
+            DrawCombatPicker();
+            ImGui.Separator();
+        }
+
+        DrawTable(Genesis.Widgets.Available);
+    }
+
+    internal void DrawCombatPicker()
+    {
+        ECombatModule[] modules = [ECombatModule.None, ECombatModule.BossMod, ECombatModule.WrathCombo];
+        string[] labels =
+            [.. modules.Select(x => x == ECombatModule.None ? _L("None (fight yourself)") : CombatPlugins[x].DisplayName)];
+        using (ImRaii.Disabled(_combatController.IsRunning))
+        {
+            int index = Math.Max(0, Array.IndexOf(modules, _configuration.General.CombatModule));
+            Genesis.Widgets.ComboRow(_L("Combat plugin"), labels[index], () =>
+            {
+                for (int i = 0; i < modules.Length; i++)
+                {
+                    if (!ImGui.Selectable(labels[i], i == index))
+                        continue;
+
+                    _configuration.General.CombatModule = modules[i];
+                    _pluginInterface.SavePluginConfig(_configuration);
+                }
+            }, _L("Questionable is built and tested with Boss Mod. Wrath Combo is there for compatibility and testing."));
+        }
+
+        if (!IsCombatPluginReady())
+            ImGui.TextColored(QstTheme.Danger, _LF("{0} isn't installed or loaded; install it on the Plugins page.",
+                CombatPlugins[_configuration.General.CombatModule].DisplayName));
+    }
+
+    private void DrawTable(float width)
+    {
+        using ImRaii.TableDisposable table = ImRaii.Table("Plugins", 3,
+            ImGuiTableFlags.RowBg | ImGuiTableFlags.BordersInnerH | ImGuiTableFlags.SizingStretchProp,
+            new Vector2(width, 0));
+        if (!table)
+            return;
+
+        ImGui.TableSetupColumn("##Status", ImGuiTableColumnFlags.WidthFixed, ImGui.GetFrameHeight());
+        ImGui.TableSetupColumn("##Plugin", ImGuiTableColumnFlags.WidthStretch);
+        ImGui.TableSetupColumn("##Actions", ImGuiTableColumnFlags.WidthFixed);
+
+        List<PluginInfo> required = RequiredWithCombat();
+        DrawGroup(_L("Required"), required, installAll: true);
+        DrawGroup(_L("Optional"), [.. CombatPlugins.Values.Except(required), .. _recommendedPlugins], installAll: false);
+    }
+
+    private void DrawGroup(string label, IReadOnlyList<PluginInfo> plugins, bool installAll)
+    {
+        ImGui.TableNextRow();
+        ImGui.TableNextColumn();
+        ImGui.TableNextColumn();
+        ImGui.AlignTextToFramePadding();
+        ImGui.TextColored(QstTheme.Accent, label);
+        ImGui.TableNextColumn();
+        if (installAll && HasMissingRequiredPlugins())
+        {
+            if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Download, _L("Install all required plugins")))
+                InstallMissingPlugins();
+            if (ImGui.IsItemHovered())
+                QstWidgets.Tooltip(_L("Adds missing repositories and installs required plugins."));
+        }
+
+        foreach (PluginInfo plugin in plugins)
+            DrawRow(plugin);
+    }
+
+    private void DrawRow(PluginInfo plugin)
+    {
+        using ImRaii.IdDisposable id = ImRaii.PushId("plugin_" + plugin.DisplayName);
+        IExposedPlugin? installedPlugin = FindInstalledPlugin(plugin, requireLoaded: false);
+        bool isLoaded = installedPlugin is { IsLoaded: true };
+
+        ImGui.TableNextRow();
+        ImGui.TableNextColumn();
+        DrawStatus(isLoaded);
+
+        ImGui.TableNextColumn();
+        ImGui.AlignTextToFramePadding();
+        ImGui.TextUnformatted(installedPlugin != null
+            ? $"{plugin.DisplayName} v{installedPlugin.Version}"
+            : plugin.DisplayName);
+
+        if (installedPlugin != null && !isLoaded)
+            ImGui.TextColored(QstTheme.Amber, _L("Installed but not loaded"));
+        else
+            DrawNote(plugin.Details);
+
+        ImGui.TableNextColumn();
+        DrawActions(plugin, installedPlugin, isLoaded);
+    }
+
+    private static void DrawNote(string text)
+    {
+        if (string.IsNullOrEmpty(text))
+            return;
+
+        // The card's own wrap position lies behind the buttons column.
+        using (ImRaii.TextWrapPos(0))
+            ImGui.TextColored(QstTheme.TextMuted, text);
+    }
+
+    private void DrawStatus(bool ok)
+    {
         using (_pluginInterface.UiBuilder.IconFontFixedWidthHandle.Push())
         {
-            checklistPadding = ImGui.CalcTextSize(FontAwesomeIcon.Check.ToIconString()).X +
-                               ImGui.GetStyle().ItemSpacing.X;
+            ImGui.AlignTextToFramePadding();
+            ImGui.TextColored(ok ? QstTheme.Success : QstTheme.Danger,
+                (ok ? FontAwesomeIcon.Check : FontAwesomeIcon.Times).ToIconString());
         }
+    }
 
-        allRequiredInstalled = !HasMissingRequiredPlugins() && IsSelectedCombatPluginReady();
-        ImGui.SetNextItemOpen(isOpen: true, ImGuiCond.Once);
-        if (QstWidgets.SectionHeader(_L("Required plugins:"), "RequiredPlugins", defaultOpen: false))
+    private void DrawActions(PluginInfo plugin, IExposedPlugin? installedPlugin, bool isLoaded)
+    {
+        if (isLoaded)
         {
-            using (ImRaii.PushIndent())
+            bool hasCommand = plugin.ConfigCommand is { } command && command.StartsWith('/');
+            if (hasCommand || installedPlugin!.HasConfigUi || installedPlugin.HasMainUi)
             {
-                DrawInstallAllRequiredButton();
-                foreach (PluginInfo plugin in RequiredPlugins)
-                    DrawPlugin(plugin, checklistPadding);
-            }
-        }
-
-        if (QstWidgets.SectionHeader(_L("Rotation/Automation plugins:"), "RotationPlugins", defaultOpen: false))
-        {
-            using (ImRaii.Disabled(_combatController.IsRunning))
-            {
-                using (ImRaii.PushIndent())
+                if (ImGuiComponentsLocal.IconButton(FontAwesomeIcon.Cog))
                 {
-                    if (ImGui.RadioButton(_L("No rotation/combat plugin\n(combat must be done manually)"),
-                        _configuration.General.CombatModule == ECombatModule.None))
-                    {
-                        _configuration.General.CombatModule = ECombatModule.None;
-                        _pluginInterface.SavePluginConfig(_configuration);
-                    }
-
-                    DrawCombatPlugin(ECombatModule.BossMod, checklistPadding);
+                    if (hasCommand)
+                        _commandManager.ProcessCommand(plugin.ConfigCommand!);
+                    else if (installedPlugin!.HasConfigUi)
+                        installedPlugin.OpenConfigUi();
+                    else
+                        installedPlugin!.OpenMainUi();
                 }
 
-                ImGui.TextWrapped(_L("The following rotation/combat plugin(s) are provided for compatibility and testing purposes:"));
-                using (ImRaii.PushIndent())
-                {
-                    DrawCombatPlugin(ECombatModule.WrathCombo, checklistPadding);
-                    DrawCombatPlugin(ECombatModule.RotationSolverReborn, checklistPadding);
-                }
+                if (ImGui.IsItemHovered())
+                    QstWidgets.Tooltip(_L("Open settings"));
             }
         }
-
-        if (QstWidgets.SectionHeader(_L("Recommended/niche plugins:"), "NichePlugins", defaultOpen: false))
+        else if (installedPlugin != null)
         {
-            using (ImRaii.PushIndent())
-            {
-                foreach (PluginInfo plugin in _recommendedPlugins)
-                    DrawPlugin(plugin, checklistPadding);
-            }
+            if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Plug, _L("Open installer")))
+                _pluginInterface.OpenPluginInstallerTo(PluginInstallerOpenKind.InstalledPlugins, plugin.DisplayName);
         }
+        else
+            DrawInstallButtons(plugin);
     }
 
-    private void AddConfigClickable(IExposedPlugin? installedPlugin, PluginInfo plugin)
+    public void InstallMissingPlugins()
+        => _ = InstallMissingAsync();
+
+    private async Task InstallMissingAsync()
     {
-        if (installedPlugin != null && plugin.ConfigCommand != null && plugin.ConfigCommand.StartsWith('/'))
-        {
-            if (ImGui.IsItemHovered())
-            {
-                ImGui.SetTooltip(_L("Open Config"));
-                ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
-            }
-            if (ImGui.IsItemClicked())
-                _commandManager.ProcessCommand(plugin.ConfigCommand);
-
-        }
-    }
-
-    private bool DrawPlugin(PluginInfo plugin, float checklistPadding)
-    {
-        using (ImRaii.PushId("plugin_" + plugin.DisplayName))
-        {
-            IExposedPlugin? installedPlugin = FindInstalledPlugin(plugin, requireLoaded: false);
-            bool isLoaded = installedPlugin is { IsLoaded: true };
-            string label = plugin.DisplayName;
-            if (installedPlugin != null)
-                label += $" v{installedPlugin.Version}";
-
-            ImGui.BeginGroup();
-            if (installedPlugin != null && installedPlugin.InternalName.Equals("vnavmesh", StringComparison.Ordinal) && (installedPlugin.Manifest.Author.Contains("AtmoOmen")))
-                plugin = new(
-                    plugin.DisplayName,
-                    plugin.InternalName,
-                    plugin.Details,
-                    new("https://github.com/AtmoOmen/ffxiv_navmesh-cn"),
-                    new("https://gh.atmoomen.top/DalamudPlugins/main/pluginmaster.json"),
-                    plugin.ConfigCommand
-                );
-            _uiUtils.ChecklistItem(label, isLoaded);
-
-            DrawPluginDetails(plugin, checklistPadding, installedPlugin);
-            ImGui.EndGroup();
-            AddConfigClickable(installedPlugin, plugin);
-            return isLoaded;
-        }
-    }
-
-    private bool DrawCombatPlugin(ECombatModule combatModule, float checklistPadding)
-    {
-        ImGui.Spacing();
-
-        PluginInfo plugin = CombatPlugins[combatModule];
-        using (ImRaii.PushId("plugin_" + plugin.DisplayName))
-        {
-            IExposedPlugin? installedPlugin = FindInstalledPlugin(plugin, requireLoaded: false);
-            bool isLoaded = installedPlugin is { IsLoaded: true };
-            string label = plugin.DisplayName;
-            if (installedPlugin != null)
-                label += $" v{installedPlugin.Version}";
-
-            if (ImGui.RadioButton(label, _configuration.General.CombatModule == combatModule))
-            {
-                _configuration.General.CombatModule = combatModule;
-                _pluginInterface.SavePluginConfig(_configuration);
-            }
-
-            ImGui.SameLine(0);
-            using (_pluginInterface.UiBuilder.IconFontFixedWidthHandle.Push())
-            {
-                Vector4 iconColor = isLoaded ? QstTheme.Success : QstTheme.Danger;
-                FontAwesomeIcon icon = isLoaded ? FontAwesomeIcon.Check : FontAwesomeIcon.Times;
-
-                ImGui.AlignTextToFramePadding();
-                ImGui.TextColored(iconColor, icon.ToIconString());
-            }
-            AddConfigClickable(installedPlugin, plugin);
-
-            DrawPluginDetails(plugin, checklistPadding, installedPlugin, blurb: false);
-            return isLoaded || _configuration.General.CombatModule != combatModule;
-        }
-    }
-
-    private void DrawPluginDetails(PluginInfo plugin, float checklistPadding, IExposedPlugin? installedPlugin,
-        bool blurb = true)
-    {
-        bool isLoaded = installedPlugin is { IsLoaded: true };
-        using (ImRaii.PushIndent(checklistPadding))
-        {
-            if (!string.IsNullOrEmpty(plugin.Details) && blurb)
-                ImGui.TextWrapped(plugin.Details);
-
-            bool allDetailsOk = true;
-            if (plugin.DetailsToCheck != null)
-            {
-                foreach (PluginDetailInfo detail in plugin.DetailsToCheck)
-                {
-                    bool detailOk = detail.Predicate();
-                    allDetailsOk &= detailOk;
-
-                    _uiUtils.ChecklistItem(detail.DisplayName, isLoaded && detailOk);
-                    if (!string.IsNullOrEmpty(detail.Details))
-                    {
-                        using (ImRaii.PushIndent(checklistPadding))
-                        {
-                            ImGui.TextWrapped(detail.Details);
-                        }
-                    }
-                }
-            }
-
-            ImGui.Spacing();
-
-            if (isLoaded)
-            {
-                bool canEnableRecommended = !allDetailsOk && HasEnableableRecommendedOptions(plugin);
-                if (canEnableRecommended)
-                {
-                    bool enabling = _enablingOptions.Contains(plugin.InternalName);
-                    using (ImRaii.Disabled(enabling))
-                    {
-                        if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.ToggleOn,
-                                enabling ? _L("Enabling...") : _L("Enable recommended options")))
-                            StartEnableRecommendedOptions(plugin);
-                    }
-
-                    if (ImGui.IsItemHovered())
-                        ImGui.SetTooltip(_LF("Enable the recommended options for {0}.", plugin.DisplayName));
-                }
-
-                if (!allDetailsOk && plugin.ConfigCommand != null && plugin.ConfigCommand.StartsWith('/'))
-                {
-                    if (canEnableRecommended)
-                        ImGui.SameLine();
-
-                    ImRaii.ColorDisposable? color = null;
-                    if (!allDetailsOk)
-                        color = ImRaii.PushColor(ImGuiCol.Text, QstTheme.Accent);
-                    if (ImGuiComponentsLocal.IconButton(FontAwesomeIcon.Cog))
-                        _commandManager.ProcessCommand(plugin.ConfigCommand);
-                    color?.Dispose();
-                    if (ImGui.IsItemHovered())
-                        ImGui.SetTooltip(_L("Open Config"));
-                }
-            }
-            else if (installedPlugin != null)
-            {
-                ImGui.TextColored(QstTheme.Amber, _L("Installed but not loaded"));
-                if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Plug, _L("Open installer")))
-                    _pluginInterface.OpenPluginInstallerTo(PluginInstallerOpenKind.InstalledPlugins, plugin.DisplayName);
-            }
-            else
-            {
-                DrawInstallButtons(plugin);
-            }
-        }
-    }
-
-    private static bool PluginImageButton(PluginInfo plugin, float size, bool isInstalled, bool isActive)
-    {
-        string url = $"https://qstxiv.github.io/icons/{plugin.InternalName}.png";
-        if (ThreadLoadImageHandler.TryGetTextureWrap(url, out IDalamudTextureWrap? logo))
-        {
-            return ImGui.ImageButton(
-                logo.Handle,
-                new(size.Scale(), size.Scale()),
-                2,
-                isInstalled ? QstTheme.Success : QstTheme.Danger,
-                isActive ? Vector4.One : new(0.5f, 0.5f, 0.5f, 1f)
-            );
-        }
-
-        return false;
-    }
-
-    public void InstallMissingRequiredPlugins()
-        => _ = InstallMissingRequiredPluginsAsync();
-
-    private async Task InstallMissingRequiredPluginsAsync()
-    {
-        foreach (PluginInfo plugin in RequiredPlugins)
+        foreach (PluginInfo plugin in RequiredWithCombat())
             await TryInstallIfMissingAsync(plugin).ConfigureAwait(false);
-
-        ECombatModule combatModule = _configuration.General.CombatModule;
-        if (combatModule != ECombatModule.None)
-            await TryInstallIfMissingAsync(CombatPlugins[combatModule]).ConfigureAwait(false);
     }
 
     private async Task TryInstallIfMissingAsync(PluginInfo plugin)
@@ -468,53 +350,37 @@ internal sealed class PluginConfigComponent
         await StartInstallAsync(plugin).ConfigureAwait(false);
     }
 
-    private bool HasMissingRequiredPlugins()
-        => RequiredPlugins.Any(plugin => FindInstalledPlugin(plugin, requireLoaded: true) == null);
+    private string _missingRequired = "";
 
-    private bool IsSelectedCombatPluginReady()
+    internal string MissingRequiredPlugins()
     {
-        ECombatModule combatModule = _configuration.General.CombatModule;
-        return combatModule == ECombatModule.None
-               || FindInstalledPlugin(CombatPlugins[combatModule], requireLoaded: true) != null;
+        if (!EzThrottler.Throttle("MissingRequiredPlugins", 1000))
+            return _missingRequired;
+
+        _missingRequired = string.Join(", ", RequiredWithCombat()
+            .Where(plugin => FindInstalledPlugin(plugin, requireLoaded: true) == null)
+            .Select(plugin => plugin.DisplayName));
+        return _missingRequired;
     }
 
-    private void DrawInstallAllRequiredButton()
+    private List<PluginInfo> RequiredWithCombat()
+        => CombatPlugins.TryGetValue(_configuration.General.CombatModule, out PluginInfo? combat)
+            ? [.. RequiredPlugins.Union([combat])]
+            : [.. RequiredPlugins];
+
+    private bool HasMissingRequiredPlugins()
+        => RequiredWithCombat().Any(plugin => FindInstalledPlugin(plugin, requireLoaded: true) == null);
+
+    private bool IsCombatPluginReady()
     {
-        if (!HasMissingRequiredPlugins())
-            return;
-
-        if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Download, _L("Install all required plugins")))
-            InstallMissingRequiredPlugins();
-
-        if (ImGui.IsItemHovered())
-            ImGui.SetTooltip(_L("Adds missing repositories and installs required plugins."));
-
-        ImGui.Spacing();
+        ECombatModule combatModule = _configuration.General.CombatModule;
+        return combatModule == ECombatModule.None ||
+               FindInstalledPlugin(CombatPlugins[combatModule], requireLoaded: true) != null;
     }
 
     private void DrawInstallButtons(PluginInfo plugin)
     {
-        bool installing = _installingPlugins.Contains(plugin.InternalName);
-        bool repoAdded = IsRepositoryAdded(plugin);
-        bool firstButton = true;
-
-        if (!repoAdded && plugin.DalamudRepositoryUri != null)
-        {
-            using (ImRaii.Disabled(installing))
-            {
-                if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Plus, _L("Add repository")))
-                    TryAddRepository(plugin);
-            }
-
-            if (ImGui.IsItemHovered())
-                ImGui.SetTooltip(_LF("Add {0} to Custom Plugin Repositories.", plugin.DalamudRepositoryUri));
-
-            firstButton = false;
-        }
-
-        if (!firstButton)
-            ImGui.SameLine();
-
+        bool installing = _installingPlugins.ContainsKey(plugin.InternalName);
         using (ImRaii.Disabled(installing))
         {
             if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Download,
@@ -523,43 +389,50 @@ internal sealed class PluginConfigComponent
         }
 
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip(_LF("Install {0} from its plugin repository.", plugin.DisplayName));
+            QstWidgets.Tooltip(_LF("Install {0} from its plugin repository.", plugin.DisplayName));
 
         ImGui.SameLine();
-        if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Globe, _L("Open Website")))
+        if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Globe, _L("Open website")))
             Util.OpenLink(plugin.WebsiteUri.ToString());
     }
 
-    private static bool IsRepositoryAdded(PluginInfo plugin)
-        => plugin.RepositoryUrls.Any(DalamudReflector.HasRepo);
-
-    private void TryAddRepository(PluginInfo plugin)
+    private string? FindConfiguredRepository(PluginInfo plugin)
     {
-        if (plugin.DalamudRepositoryUri == null)
-            return;
+        List<string> configured = GetRepositoryUrls();
+        return plugin.RepositoryUrls.Select(url => FindMatchingRepository(configured, url)).FirstOrDefault(x => x != null);
+    }
 
-        string repoUrl = plugin.DalamudRepositoryUri.ToString();
-        if (DalamudReflector.HasRepo(repoUrl) || repoUrl.Equals(DalamudOfficialRepo, StringComparison.Ordinal))
+    internal static string? FindMatchingRepository(IEnumerable<string> configuredUrls, string repoUrl)
+        => configuredUrls.FirstOrDefault(configured => IsSameRepository(configured, repoUrl));
+
+    internal static bool IsSameRepository(string a, string b)
+        => string.Equals(WithoutQuery(a), WithoutQuery(b), StringComparison.OrdinalIgnoreCase);
+
+    private static string WithoutQuery(string url)
+    {
+        int query = url.IndexOf('?', StringComparison.Ordinal);
+        return (query >= 0 ? url[..query] : url).Trim().TrimEnd('/');
+    }
+
+    private List<string> GetRepositoryUrls()
+    {
+        try
         {
-            _chatGui.Print(_LF("{0} repository is already added.", plugin.DisplayName), CommandHandler.MessageTag,
-                CommandHandler.TagColor);
-            return;
-        }
+            object config = DalamudReflector.GetService("Dalamud.Configuration.Internal.DalamudConfiguration");
+            if (config.GetFoP("ThirdRepoList") is not System.Collections.IEnumerable repos)
+                return [];
 
-        DalamudReflector.AddRepo(repoUrl, enabled: true);
-        DalamudReflector.SaveDalamudConfig();
-        DalamudReflector.ReloadPluginMasters();
-        _chatGui.Print(_LF("Added {0} repository.", plugin.DisplayName), CommandHandler.MessageTag,
-            CommandHandler.TagColor);
+            return repos.Cast<object>().Select(repo => repo.GetFoP("Url") as string).OfType<string>().ToList();
+        }
+        catch (Exception e)
+        {
+            _logger.LogDebug(e, "Could not read the configured plugin repositories");
+            return [];
+        }
     }
 
     private async Task StartInstallAsync(PluginInfo plugin)
     {
-        //if (plugin.DalamudRepositoryUri == null)
-        //{
-        //    _pluginInterface.OpenPluginInstallerTo(PluginInstallerOpenKind.AllPlugins, plugin.DisplayName);
-        //    return;
-        //}
 
         if (IsPluginPresent(plugin.InternalName))
         {
@@ -570,10 +443,10 @@ internal sealed class PluginConfigComponent
             return;
         }
 
-        if (!_installingPlugins.Add(plugin.InternalName))
+        if (!_installingPlugins.TryAdd(plugin.InternalName, 0))
             return;
 
-        string repoUrl = plugin.RepositoryUrls.FirstOrDefault(DalamudReflector.HasRepo)
+        string repoUrl = FindConfiguredRepository(plugin)
                          ?? plugin.DalamudRepositoryUri?.ToString()
                          ?? DalamudOfficialRepo;
         try
@@ -582,7 +455,6 @@ internal sealed class PluginConfigComponent
             {
                 _chatGui.Print(_LF("Installed {0}.", plugin.DisplayName), CommandHandler.MessageTag,
                     CommandHandler.TagColor);
-                await EnableRecommendedOptionsAsync(plugin).ConfigureAwait(false);
             }
             else if (IsPluginPresent(plugin.InternalName))
             {
@@ -605,12 +477,11 @@ internal sealed class PluginConfigComponent
                 return;
             }
 
-            if (TryRemoveOrphanedPluginFiles(plugin.InternalName, out string? leftoverPath)
+            if (TryRemoveLeftoverFiles(plugin.InternalName, out string? leftoverPath)
                 && await InstallFromRepositoryAsync(repoUrl, plugin.InternalName).ConfigureAwait(false))
             {
                 _chatGui.Print(_LF("Removed leftover {0} files and installed the plugin.", plugin.DisplayName),
                     CommandHandler.MessageTag, CommandHandler.TagColor);
-                await EnableRecommendedOptionsAsync(plugin).ConfigureAwait(false);
                 return;
             }
 
@@ -637,7 +508,7 @@ internal sealed class PluginConfigComponent
         }
         finally
         {
-            _installingPlugins.Remove(plugin.InternalName);
+            _installingPlugins.TryRemove(plugin.InternalName, out _);
         }
     }
 
@@ -652,11 +523,7 @@ internal sealed class PluginConfigComponent
         return false;
     }
 
-    /// <summary>
-    ///     ECommons <c>AddPlugin</c> hard-codes <c>InstallPluginAsync</c> arguments. Dalamud added an
-    ///     optional <c>inheritedWorkingPluginId</c> parameter; reflection still requires it, which
-    ///     throws "Parameter count mismatch". Bind the live method's parameters by name instead.
-    /// </summary>
+    // ECommons' AddPlugin fails on Dalamud's optional parameter; bind by name.
     private async Task<bool> InstallFromRepositoryAsync(string repoUrl, string internalName)
     {
         var plugins = await DalamudReflector.GetPluginMaster(repoUrl).ConfigureAwait(false);
@@ -681,7 +548,7 @@ internal sealed class PluginConfigComponent
         DalamudReflector.ReloadPluginMasters();
 
         if (!IsPluginPresent(internalName))
-            TryRemoveOrphanedPluginFiles(internalName, out _);
+            TryRemoveLeftoverFiles(internalName, out _);
 
         object pluginManager = DalamudReflector.GetPluginManager();
         MethodInfo? installMethod = pluginManager.GetType()
@@ -731,10 +598,24 @@ internal sealed class PluginConfigComponent
     }
 
     private IExposedPlugin? FindInstalledPlugin(PluginInfo pluginInfo, bool requireLoaded = true)
+        => FindInstalledPlugin(_pluginInterface.InstalledPlugins, pluginInfo.InternalName, requireLoaded);
+
+    internal static IExposedPlugin? FindInstalledPlugin(IEnumerable<IExposedPlugin> installedPlugins, string internalName,
+        bool requireLoaded = true)
     {
-        return _pluginInterface.InstalledPlugins.FirstOrDefault(x =>
-            string.Equals(x.InternalName, pluginInfo.InternalName, StringComparison.OrdinalIgnoreCase)
-            && (!requireLoaded || x.IsLoaded));
+        IExposedPlugin? installedPlugin = null;
+        foreach (IExposedPlugin plugin in installedPlugins)
+        {
+            if (!string.Equals(plugin.InternalName, internalName, StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            if (plugin.IsLoaded)
+                return plugin;
+
+            installedPlugin ??= plugin;
+        }
+
+        return requireLoaded ? null : installedPlugin;
     }
 
     private bool IsPluginPresent(string internalName)
@@ -765,9 +646,9 @@ internal sealed class PluginConfigComponent
         return false;
     }
 
-    private bool TryRemoveOrphanedPluginFiles(string internalName, out string? pluginDir)
+    private bool TryRemoveLeftoverFiles(string internalName, out string? pluginDir)
     {
-        pluginDir = GetInstalledPluginDirectory(internalName);
+        pluginDir = GetPluginDirectory(internalName);
         if (pluginDir == null || !Directory.Exists(pluginDir))
             return true;
 
@@ -788,7 +669,7 @@ internal sealed class PluginConfigComponent
         }
     }
 
-    private string? GetInstalledPluginDirectory(string internalName)
+    private string? GetPluginDirectory(string internalName)
     {
         try
         {
@@ -798,7 +679,8 @@ internal sealed class PluginConfigComponent
             {
                 DirectoryInfo info => info.FullName,
                 string path => path,
-                _ => directory?.GetFoP("FullName") as string
+                null => null,
+                _ => directory.GetFoP("FullName") as string
             };
             if (string.IsNullOrEmpty(root))
                 return null;
@@ -831,8 +713,7 @@ internal sealed class PluginConfigComponent
         Uri WebsiteUri,
         Uri? DalamudRepositoryUri,
         string? ConfigCommand = null,
-        List<PluginDetailInfo>? DetailsToCheck = null,
-        string[]? AlternateRepositoryUrls = null)
+        string[]? MirrorUrls = null)
     {
         public IReadOnlyList<string> RepositoryUrls
         {
@@ -841,78 +722,11 @@ internal sealed class PluginConfigComponent
                 if (DalamudRepositoryUri == null)
                     return [];
 
-                if (AlternateRepositoryUrls is { Length: > 0 })
-                    return [DalamudRepositoryUri.ToString(), .. AlternateRepositoryUrls];
+                if (MirrorUrls is { Length: > 0 })
+                    return [DalamudRepositoryUri.ToString(), .. MirrorUrls];
 
                 return [DalamudRepositoryUri.ToString()];
             }
         }
     }
-
-    private static bool HasEnableableRecommendedOptions(PluginInfo plugin)
-        => plugin.DetailsToCheck?.Any(detail => detail.Enable != null) == true;
-
-    private void StartEnableRecommendedOptions(PluginInfo plugin)
-    {
-        if (!HasEnableableRecommendedOptions(plugin) || _enablingOptions.Contains(plugin.InternalName))
-            return;
-
-        _ = EnableRecommendedOptionsAsync(plugin);
-    }
-
-    private async Task EnableRecommendedOptionsAsync(PluginInfo plugin)
-    {
-        if (!_enablingOptions.Add(plugin.InternalName))
-            return;
-
-        try
-        {
-            if (plugin.DetailsToCheck is not { Count: > 0 } details
-                || details.All(detail => detail.Enable == null))
-                return;
-
-            const int maxAttempts = 20;
-            for (int attempt = 0; attempt < maxAttempts; attempt++)
-            {
-                bool allEnabled = await _framework.RunOnTick(() =>
-                {
-                    bool ok = true;
-                    foreach (PluginDetailInfo detail in details)
-                    {
-                        if (detail.Predicate())
-                            continue;
-
-                        ok &= detail.Enable?.Invoke() == true;
-                    }
-
-                    return ok;
-                }).ConfigureAwait(false);
-
-                if (allEnabled)
-                {
-                    _chatGui.Print(_LF("Enabled recommended options on {0}.", plugin.DisplayName),
-                        CommandHandler.MessageTag, CommandHandler.TagColor);
-                    return;
-                }
-
-                await Task.Delay(250).ConfigureAwait(false);
-            }
-
-            _logger.LogWarning("Could not enable recommended options for {Plugin}", plugin.InternalName);
-            _chatGui.PrintError(
-                _LF("Could not enable recommended options on {0}. Open the plugin config to enable them.",
-                    plugin.DisplayName),
-                CommandHandler.MessageTag, CommandHandler.TagColor);
-        }
-        finally
-        {
-            _enablingOptions.Remove(plugin.InternalName);
-        }
-    }
-
-    private sealed record PluginDetailInfo(
-        string DisplayName,
-        string Details,
-        Func<bool> Predicate,
-        Func<bool>? Enable = null);
 }

@@ -12,5 +12,6 @@ public enum EStatus : uint
     Eukrasia = 2606,
     Jog = 4209,
     Transfiguration = 2727,
-    Transparent = 416
+    Transparent = 416,
+    Guise = 2579
 }

@@ -1,20 +1,15 @@
-﻿using Dalamud.Game.ClientState.Conditions;
-using Dalamud.Game.ClientState.Objects.Enums;
+﻿using Dalamud.Game.ClientState.Objects.Enums;
 using Dalamud.Game.ClientState.Objects.SubKinds;
-using Dalamud.Game.ClientState.Objects.Types;
+using ECommons.ExcelServices;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Client.System.Framework;
 using FFXIVClientStructs.FFXIV.Common.Component.BGCollision;
-using Questionable.Model.Common;
-using Questionable.Model.Questing;
 using BattleNpcSubKind = Dalamud.Game.ClientState.Objects.Enums.BattleNpcSubKind;
 
 namespace Questionable.Controller;
 
-// TODO: refactor — heavy nesting (21 lines indented ≥6 levels, max indent 16 levels).
-//       High max indent likely reflects LINQ / method-chain continuations rather than control flow; verify before restructuring.
 [RegisterSingleton]
 internal sealed class CombatController : IDisposable
 {
@@ -28,10 +23,13 @@ internal sealed class CombatController : IDisposable
 
     private const float MaxTargetRange = 55f;
     private const float MaxNameplateRange = 50f;
+    private static readonly TimeSpan NoTargetGrace = TimeSpan.FromSeconds(10);
+    private static readonly TimeSpan AmbushWait = TimeSpan.FromSeconds(15);
     private readonly ChatFunctions _chatFunctions;
+    private readonly GameFunctions _gameFunctions;
     private readonly IClientState _clientState;
 
-    private readonly List<ICombatModule> _combatModules;
+    private readonly List<ICombatModule> _modules;
     private readonly ICondition _condition;
     private readonly ILogger<CombatController> _logger;
     private readonly MovementController _movementController;
@@ -39,11 +37,17 @@ internal sealed class CombatController : IDisposable
     private readonly QuestFunctions _questFunctions;
     private readonly IFramework _framework;
     private readonly ITargetManager _targetManager;
+    private readonly Configuration _configuration;
+    private readonly IDalamudPluginInterface _pluginInterface;
 
     private CurrentFight? _currentFight;
+    private ICombatModule? _pendingCleanup;
+    private bool _cleanupFailureLogged;
     private ulong? _lastTargetId;
     private List<byte>? _previousQuestVariables;
     private bool _wasInCombat;
+    private DateTime? _noTargetSince;
+    private bool _noTargetLogged;
 
     public CombatController(
         IEnumerable<ICombatModule> combatModules,
@@ -54,12 +58,15 @@ internal sealed class CombatController : IDisposable
         IClientState clientState,
         QuestFunctions questFunctions,
         ChatFunctions chatFunctions,
+        GameFunctions gameFunctions,
         IFramework framework,
+        Configuration configuration,
+        IDalamudPluginInterface pluginInterface,
         ILogger<CombatController> logger)
     {
-        _combatModules = [.. combatModules];
-        logger.LogInformation("Combat modules registered (in order): {Modules}",
-            string.Join(", ", _combatModules.Select(x => x.GetType().Name)));
+        _configuration = configuration;
+        _pluginInterface = pluginInterface;
+        _modules = [.. combatModules];
         _movementController = movementController;
         _targetManager = targetManager;
         _objectTable = objectTable;
@@ -67,65 +74,139 @@ internal sealed class CombatController : IDisposable
         _clientState = clientState;
         _questFunctions = questFunctions;
         _chatFunctions = chatFunctions;
+        _gameFunctions = gameFunctions;
         _framework = framework;
         _logger = logger;
 
-        _clientState.TerritoryChanged += TerritoryChanged;
+        _clientState.TerritoryChanged += OnTerritoryChanged;
     }
 
     public bool IsRunning => _currentFight != null;
 
+    private static readonly Dictionary<ECombatModule, (string Name, string InternalName)> CombatPlugins = new()
+    {
+        [ECombatModule.BossMod] = ("Boss Mod", "BossMod"),
+        [ECombatModule.WrathCombo] = ("Wrath Combo", "WrathCombo"),
+    };
+
+    internal static LocalText CantFightMessage =>
+        _LE("This step is a fight, but you're on a crafter or gatherer. Switch to a combat job, then press Start.");
+
+    internal static bool CantFight(Job job) => job is >= Job.CRP and <= Job.FSH;
+
+    internal static LocalText NoModuleMessage(ECombatModule picked) => CombatPlugins.TryGetValue(picked, out var plugin)
+        ? _LE("{0} is the combat plugin, but it didn't take this fight. Check that it's installed and loaded on the Plugins page.", plugin.Name)
+        : _LE("No combat plugin is set up for this fight. Pick one on the Basics page.");
+
+    private void LogNoModule()
+    {
+        ECombatModule picked = _configuration.General.CombatModule;
+        if (!CombatPlugins.TryGetValue(picked, out var plugin))
+            return;
+
+        IExposedPlugin? installed = _pluginInterface.InstalledPlugins.FirstOrDefault(x => x.InternalName == plugin.InternalName);
+        _logger.LogWarning("Combat plugin {Plugin} didn't take the fight: installed {Installed}, loaded {Loaded}, version {Version}",
+            plugin.Name, installed != null, installed?.IsLoaded == true, installed?.Version);
+    }
+    public bool HasPendingCleanup => _pendingCleanup != null;
+    private LocalText? _block;
+    public string? BlockReason => _block?.Shown;
+
     public void Dispose()
     {
-        _clientState.TerritoryChanged -= TerritoryChanged;
-        IpcInvoke.TryOnFrameworkThread(_framework, () => Stop(_L("Dispose")), _logger);
+        _clientState.TerritoryChanged -= OnTerritoryChanged;
+        IpcInvoke.TryOnFrameworkThread(_framework, () => Stop("Dispose"), _logger);
     }
 
     public bool Start(CombatData combatData)
     {
-        Stop(_L("Starting combat"));
+        Stop("Starting combat");
+        if (HasPendingCleanup)
+            throw new TaskException(_block!.Value);
+        if (combatData.SpawnType == EEnemySpawnType.FinishCombatIfAny && !_condition[ConditionFlag.InCombat])
+            return false;
+        if (_objectTable[0] is IPlayerCharacter player && CantFight((Job)player.ClassJob.RowId))
+            throw new NeedsPlayerException(CantFightMessage);
 
         ICombatModule? combatModule = null;
         if (combatData.CombatItemUse != null)
-            combatModule = _combatModules.OfType<ItemUseModule>().FirstOrDefault(x => x.CanHandleFight(combatData));
-        combatModule ??= _combatModules.FirstOrDefault(x => x.CanHandleFight(combatData));
+            combatModule = _modules.OfType<ItemUseModule>().FirstOrDefault(x => x.CanHandleFight(combatData));
+        combatModule ??= _modules.FirstOrDefault(x => x.CanHandleFight(combatData));
         if (combatModule == null)
-            return false;
-        _logger.LogInformation($"Combat module: {combatModule}");
-
-        if (combatModule.Start(combatData))
         {
+            LogNoModule();
+            throw new NeedsPlayerException(NoModuleMessage(_configuration.General.CombatModule));
+        }
+        _logger.LogInformation("Combat module: {CombatModule}", combatModule);
+
+        // Record cleanup first: a throwing start can still hold resources.
+        _pendingCleanup = combatModule;
+        try
+        {
+            if (!combatModule.Start(combatData))
+                throw new TaskException(_LE("{0} refused to start the fight.", combatModule.Name));
+
             _currentFight = new()
             {
                 Module = combatModule,
                 Data = combatData,
+                StartedAt = DateTime.Now,
                 LastDistanceCheck = DateTime.Now
             };
             _wasInCombat =
                 combatData.SpawnType is EEnemySpawnType.QuestInterruption or EEnemySpawnType.FinishCombatIfAny;
-            UpdateLastTargetAndQuestVariables(target: null);
+            _noTargetSince = null;
+            _noTargetLogged = false;
+            ResetTracking();
+            _pendingCleanup = null;
             return true;
         }
-
-        return false;
+        catch
+        {
+            Stop("Combat startup failed");
+            throw;
+        }
     }
 
     public EStatus Update()
     {
+        if (HasPendingCleanup)
+            throw new TaskException(_block ?? _LE("Waiting for combat cleanup."));
         if (_currentFight == null)
             return EStatus.Complete;
 
-        if (_movementController.IsPathfinding ||
-            _movementController.IsPathRunning ||
-            _movementController.MovementStartedAt > DateTime.Now.AddSeconds(-1))
+        try
+        {
+            _currentFight.Module.VerifyActive();
+            return UpdateCurrentFight();
+        }
+        catch (Exception e)
+        {
+            Stop("Combat interrupted");
+            if (e is TaskException)
+                throw;
+            throw new TaskException(_LE("Combat provider failed; quest execution stopped."), e);
+        }
+    }
+
+    private EStatus UpdateCurrentFight()
+    {
+        if (_currentFight == null)
+            return EStatus.Complete;
+        CountKillOfLastTarget();
+
+        if (_movementController.IsPathRunning ||
+            _movementController.StartedAt > DateTime.Now.AddSeconds(-1))
             return EStatus.Moving;
 
-        // Overworld enemies typically means that if we want to kill 3 enemies, we could have anywhere from 0 to 20
-        // enemies in the area (0 if someone else killed them before, like can happen with bots in Fools' Falls in
-        // La Noscea).
-        //
-        // For all 'normal' types, e.g. auto-spawning on entering an area, there's a fixed number of enemies that you're
-        // fighting with, and the enemies in the overworld aren't relevant.
+        // Combat plugins never attack from a mount (1121).
+        if (_currentFight.Rode && _condition[ConditionFlag.Mounted])
+        {
+            if (EzThrottler.Throttle("Combat.GetOff", 1000))
+                _gameFunctions.Unmount();
+            return EStatus.Moving;
+        }
+
         if (_currentFight.Data.SpawnType is EEnemySpawnType.OverworldEnemies)
         {
             if (_targetManager.Target != null)
@@ -137,18 +218,17 @@ internal sealed class CombatController : IDisposable
                     IGameObject? lastTarget = _objectTable.FirstOrDefault(x => x.GameObjectId == _lastTargetId);
                     if (lastTarget != null)
                     {
-                        // wait until the game cleans up the target
                         if (lastTarget.IsDead)
                         {
                             ElementId? elementId = _currentFight.Data.ElementId;
                             QuestProgressInfo? questProgressInfo = elementId != null
-                                ? QuestFunctions.GetQuestProgressInfo(elementId)
+                                ? _questFunctions.GetQuestProgressInfo(elementId)
                                 : null;
 
                             if (questProgressInfo != null &&
                                 questProgressInfo.Sequence == _currentFight.Data.Sequence &&
                                 QuestWorkUtils.HasCompletionFlags(_currentFight.Data.CompletionQuestVariablesFlags) &&
-                                QuestWorkUtils.MatchesQuestWork(_currentFight.Data.CompletionQuestVariablesFlags,
+                                QuestWorkUtils.Matches(_currentFight.Data.CompletionQuestVariablesFlags,
                                     questProgressInfo))
                                 return EStatus.InCombat;
 
@@ -156,7 +236,7 @@ internal sealed class CombatController : IDisposable
                                                                  questProgressInfo.Sequence == _currentFight.Data.Sequence &&
                                                                  _previousQuestVariables != null &&
                                                                  !questProgressInfo.Variables.SequenceEqual(_previousQuestVariables))
-                                UpdateLastTargetAndQuestVariables(target: null);
+                                ResetTracking();
                             else
                                 return EStatus.InCombat;
                         }
@@ -177,17 +257,7 @@ internal sealed class CombatController : IDisposable
             if (nextTarget != null && nextTarget.Equals(target))
             {
                 if (!IsMovingOrShouldMove(target))
-                {
-                    try
-                    {
-                        _currentFight.Module.Update(target);
-                    }
-                    catch (TaskException e)
-                    {
-                        _logger.LogWarning(e, "Combat was interrupted, stopping: {Exception}", e.Message);
-                        SetTarget(target: null);
-                    }
-                }
+                    _currentFight!.Module.Update(target);
             }
             else if (nextTarget != null)
             {
@@ -201,7 +271,12 @@ internal sealed class CombatController : IDisposable
         {
             IGameObject? nextTarget = FindNextTarget();
             if (nextTarget is { IsDead: false })
+            {
                 SetTarget(nextTarget);
+                _noTargetSince = null;
+            }
+            else if (_condition[ConditionFlag.InCombat])
+                LogNoTarget();
         }
 
         if (_condition[ConditionFlag.InCombat])
@@ -213,7 +288,43 @@ internal sealed class CombatController : IDisposable
         if (_wasInCombat)
             return EStatus.Complete;
 
+        if (AmbushIsOver(_currentFight.Data.SpawnType, _targetManager.Target != null, DateTime.Now - _currentFight.StartedAt))
+        {
+            _logger.LogInformation("Nothing attacked here, so the ambush was already fought on the way");
+            return EStatus.Complete;
+        }
+
         return EStatus.InCombat;
+    }
+
+    // An ambush that starts while still riding in is fought as an interruption and never comes back (939).
+    internal static bool AmbushIsOver(EEnemySpawnType spawnType, bool hasTarget, TimeSpan waited) =>
+        spawnType == EEnemySpawnType.AutoOnEnterArea && !hasTarget && waited >= AmbushWait;
+
+    // A fight that never picks a target leaves no trace otherwise (5220).
+    private void LogNoTarget()
+    {
+        _noTargetSince ??= DateTime.Now;
+        if (_noTargetLogged || DateTime.Now - _noTargetSince < NoTargetGrace || _currentFight == null)
+            return;
+
+        _noTargetLogged = true;
+        Vector3 own = _objectTable[0]?.Position ?? Vector3.Zero;
+        List<string> nearby = [.. _objectTable.OfType<IBattleNpc>()
+            .Where(x => Vector3.Distance(x.Position, own) < MaxTargetRange)
+            .Select(x => Describe(x, own))];
+        IEnumerable<uint> wanted = _currentFight.Data.KillEnemyDataIds
+            .Concat(_currentFight.Data.ComplexCombatDatas.Select(x => x.DataId));
+        _logger.LogWarning("In combat for {Seconds} s with nothing to target; wanted {Wanted}; nearby: {Nearby}",
+            (int)NoTargetGrace.TotalSeconds, string.Join(",", wanted), nearby.Count > 0 ? string.Join("; ", nearby) : "none");
+    }
+
+    private unsafe string Describe(IBattleNpc npc, Vector3 own)
+    {
+        GameObject* gameObject = (GameObject*)npc.Address;
+        (int priority, string reason) = GetKillPriority(npc);
+        return string.Create(CultureInfo.InvariantCulture,
+            $"{npc.Name} base {GameFunctions.GetBaseId(npc)} kind {npc.BattleNpcKind} marker {gameObject->NamePlateIconId} fate {gameObject->FateId} targetable {npc.IsTargetable} on me {npc.TargetObjectId == _objectTable[0]?.GameObjectId} {Vector3.Distance(npc.Position, own):0} y: {priority} {reason}");
     }
 
     private IGameObject? FindNextTarget()
@@ -221,7 +332,6 @@ internal sealed class CombatController : IDisposable
         if (_currentFight == null)
             return null;
 
-        // check if any complex combat conditions are fulfilled
         List<ComplexCombatData> complexCombatData = _currentFight.Data.ComplexCombatDatas;
         if (complexCombatData.Count > 0)
         {
@@ -251,9 +361,9 @@ internal sealed class CombatController : IDisposable
                 if (QuestWorkUtils.HasCompletionFlags(condition.CompletionQuestVariablesFlags) &&
                     _currentFight.Data.ElementId is QuestId questId)
                 {
-                    QuestProgressInfo? questWork = QuestFunctions.GetQuestProgressInfo(questId);
+                    QuestProgressInfo? questWork = _questFunctions.GetQuestProgressInfo(questId);
                     if (questWork != null &&
-                        QuestWorkUtils.MatchesQuestWork(condition.CompletionQuestVariablesFlags, questWork))
+                        QuestWorkUtils.Matches(condition.CompletionQuestVariablesFlags, questWork))
                     {
                         _logger.LogInformation("Complex combat condition fulfilled: QuestWork matches");
                         _currentFight.Data.CompletedComplexDatas.Add(i);
@@ -285,20 +395,17 @@ internal sealed class CombatController : IDisposable
         if (rawPriority == null)
             return (0, reason);
 
-        // priority is a value between 0 and 100 inclusive; we want to always kill enemies we have fight with on first
         if (gameObject is IBattleNpc battleNpc && battleNpc.StatusFlags.HasFlag(StatusFlags.InCombat))
         {
-            // stuff trying to kill us
             if (gameObject.TargetObjectId == _objectTable[0]?.GameObjectId)
-                return (rawPriority.Value + 150, reason + "/" + _L("Targeted"));
+                return (rawPriority.Value + 150, reason + "/" + "Targeted");
 
-            // stuff on our enmity list that's not necessarily targeting us
             Hater haters = UIState.Instance()->Hater;
             for (int i = 0; i < haters.HaterCount; ++i)
             {
                 HaterInfo hater = haters.Haters[i];
                 if (hater.EntityId == gameObject.GameObjectId)
-                    return (rawPriority.Value + 125, reason + "/" + _L("Enmity"));
+                    return (rawPriority.Value + 125, reason + "/" + "Enmity");
             }
         }
 
@@ -308,25 +415,29 @@ internal sealed class CombatController : IDisposable
     private unsafe (int? Priority, string Reason) GetRawKillPriority(IGameObject gameObject)
     {
         if (_currentFight == null)
-            return (null, _L("Not Fighting"));
+            return (null, "Not Fighting");
 
         if (gameObject is IBattleNpc battleNpc)
         {
             if (!_currentFight.Module.CanAttack(battleNpc))
-                return (null, _L("Can't attack"));
+                return (null, "Can't attack");
 
             if (battleNpc.IsDead)
-                return (null, _L("Dead"));
+                return (null, "Dead");
 
             if (!battleNpc.IsTargetable)
-                return (null, _L("Untargetable"));
+                return (null, "Untargetable");
 
             List<ComplexCombatData> complexCombatData = _currentFight.Data.ComplexCombatDatas;
             GameObject* gameObjectStruct = (GameObject*)gameObject.Address;
             if (gameObjectStruct->FateId != 0 &&
                 gameObject.TargetObjectId != _objectTable[0]?.GameObjectId &&
                 _currentFight.Data.SpawnType != EEnemySpawnType.FateEnemies)
-                return (null, _L("FATE mob"));
+                return (null, "FATE mob");
+
+            // The same enemy also roams outside the FATE, where kills don't count.
+            if (_currentFight.Data.SpawnType == EEnemySpawnType.FateEnemies && gameObjectStruct->FateId == 0)
+                return (0, "Not in FATE");
 
             Vector3 ownPosition = _objectTable[0]?.Position ?? Vector3.Zero;
             bool expectQuestMarker;
@@ -350,7 +461,7 @@ internal sealed class CombatController : IDisposable
                         gameObjectStruct->NamePlateIconId == 0)
                         continue;
 
-                    if (complexCombatData[i].DataId == GameFunctions.GetBaseID(battleNpc) &&
+                    if (complexCombatData[i].DataId == GameFunctions.GetBaseId(battleNpc) &&
                         (complexCombatData[i].NameId == null || complexCombatData[i].NameId == battleNpc.NameId))
                     {
                         return (100, "CCD");
@@ -360,7 +471,7 @@ internal sealed class CombatController : IDisposable
             else
             {
                 if ((!expectQuestMarker || gameObjectStruct->NamePlateIconId != 0 || _currentFight.Data.SpawnType == EEnemySpawnType.FateEnemies) &&
-                    _currentFight.Data.KillEnemyDataIds.Contains(GameFunctions.GetBaseID(battleNpc)))
+                    _currentFight.Data.KillEnemyDataIds.Contains(GameFunctions.GetBaseId(battleNpc)))
                 {
                     if (_currentFight.Data.SpawnType == EEnemySpawnType.FateEnemies && !PlayerState.Instance()->IsLevelSynced && EzThrottler.Throttle("lsync", miliseconds: 1000))
                         _chatFunctions.ExecuteCommand("/lsync");
@@ -368,20 +479,54 @@ internal sealed class CombatController : IDisposable
                 }
             }
 
-            // enemies that we have aggro on
             if (battleNpc.BattleNpcKind is BattleNpcSubKind.BNpcPart or BattleNpcSubKind.Combatant)
             {
-                // npc that starts a fate or does turn-ins; not sure why they're marked as hostile
                 if (gameObjectStruct->NamePlateIconId is 60093 or 60732)
-                    return (null, _L("FATE NPC"));
+                    return (null, "FATE NPC");
 
-                return (0, _L("Not part of quest"));
+                return (0, "Not part of quest");
             }
 
-            return (null, _L("Wrong BattleNpcKind"));
+            return (null, "Wrong BattleNpcKind");
         }
 
-        return (null, _L("Not BattleNpc"));
+        return (null, "Not BattleNpc");
+    }
+
+    private void CountKillOfLastTarget()
+    {
+        if (_currentFight?.LastTargetId is not { } lastTargetId)
+            return;
+
+        if (_objectTable.FirstOrDefault(x => x.GameObjectId == lastTargetId) is not IBattleNpc { IsDead: true } battleNpc ||
+            !_currentFight.CountedKills.Add(lastTargetId))
+            return;
+
+        List<ComplexCombatData> complexCombatData = _currentFight.Data.ComplexCombatDatas;
+        for (int i = 0; i < complexCombatData.Count; ++i)
+        {
+            ComplexCombatData condition = complexCombatData[i];
+            if (!condition.IgnoreQuestMarker || condition.MinimumKillCount is not { } minimumKillCount ||
+                _currentFight.Data.CompletedComplexDatas.Contains(i))
+                continue;
+
+            if (condition.DataId != GameFunctions.GetBaseId(battleNpc) ||
+                (condition.NameId != null && condition.NameId != battleNpc.NameId))
+                continue;
+
+            int kills = _currentFight.KillCounts.GetValueOrDefault(i) + 1;
+            _currentFight.KillCounts[i] = kills;
+            _logger.LogInformation("Killed {DataId} ({Kills}/{MinimumKillCount})", condition.DataId, kills,
+                minimumKillCount);
+            if (kills >= minimumKillCount)
+            {
+                _logger.LogInformation("Complex combat condition fulfilled: killed {Kills}x {DataId}", kills,
+                    condition.DataId);
+                _currentFight.Data.CompletedComplexDatas.Add(i);
+            }
+
+            return;
+        }
     }
 
     private void SetTarget(IGameObject? target)
@@ -412,13 +557,15 @@ internal sealed class CombatController : IDisposable
             _logger.LogInformation("Setting target to {TargetName} ({TargetId:X8})", target.Name.ToString(),
                 target.GameObjectId);
             _targetManager.Target = target;
+            if (_currentFight != null)
+                _currentFight.LastTargetId = target.GameObjectId;
             MoveToTarget(target);
         }
     }
 
     private bool IsMovingOrShouldMove(IGameObject gameObject)
     {
-        if (_movementController.IsPathfinding || _movementController.IsPathRunning)
+        if (_movementController.IsPathRunning)
             return true;
 
         if (DateTime.Now > _currentFight!.LastDistanceCheck.AddSeconds(10))
@@ -431,43 +578,49 @@ internal sealed class CombatController : IDisposable
         return false;
     }
 
+    // Boss Mod only plans 30y around the player (1122), but all of a FATE, where a route of ours fights its movement and fails (1204).
+    internal static float ModuleRange(bool fate) => fate ? MaxTargetRange : 30f;
+
+    internal static bool ModuleWalks(bool movesPlayer, bool fate, float distance) => movesPlayer && distance <= ModuleRange(fate);
+
+    // Already mounted here means a quest's own mount, which must stay.
+    internal static bool MayRide(bool inCombat, bool mounted, bool mountBlocked) => !inCombat && !mounted && !mountBlocked;
+
     private void MoveToTarget(IGameObject gameObject)
     {
         IGameObject? player = _objectTable[0];
         if (player == null)
-            return; // uh oh
+            return;
 
         float hitboxOffset = player.HitboxRadius + gameObject.HitboxRadius;
         float actualDistance = Vector3.Distance(player.Position, gameObject.Position);
-        float maxDistance = ((IPlayerCharacter)player).ClassJob.ValueNullable?.Role is 3 or 4 ? 20f : 2.9f;
+        bool movesPlayer = _currentFight?.Module.MovesPlayer == true;
+        bool fate = _currentFight?.Data.SpawnType == EEnemySpawnType.FateEnemies;
+        if (ModuleWalks(movesPlayer, fate, actualDistance))
+            return;
+
+        float maxDistance = movesPlayer ? ModuleRange(fate) - 5f
+            : ((IPlayerCharacter)player).ClassJob.ValueNullable?.Role is 3 or 4 ? 20f : 2.9f;
         bool outOfRange = actualDistance - hitboxOffset >= maxDistance;
         bool isInLineOfSight = IsInLineOfSight(gameObject);
         if (outOfRange || !isInLineOfSight)
         {
-            bool useNavmesh = actualDistance - hitboxOffset > 5f;
             if (!outOfRange && !isInLineOfSight)
-            {
                 maxDistance = Math.Min(maxDistance, actualDistance) / 2;
-                useNavmesh = true;
-            }
 
             MovementController.NavigationOptions options = new()
             {
                 StopDistance = maxDistance + hitboxOffset - 0.25f,
                 VerticalStopDistance = float.MaxValue,
+                MayRide = MayRide(_condition[ConditionFlag.InCombat], _condition[ConditionFlag.Mounted], _gameFunctions.IsMountOrSprintBlocked()),
+                MayLand = !_condition.Any(ConditionFlag.Swimming, ConditionFlag.Diving),
+                TargetId = gameObject.GameObjectId,
             };
-            if (!useNavmesh)
-            {
-                _logger.LogInformation("Moving to {TargetName} ({DataId}) to attack", gameObject.Name,
-                    GameFunctions.GetBaseID(gameObject));
-                _movementController.NavigateTo(EMovementType.Combat, dataId: null, [gameObject.Position], options);
-            }
-            else
-            {
-                _logger.LogInformation("Moving to {TargetName} ({DataId}) to attack (with navmesh)", gameObject.Name,
-                    GameFunctions.GetBaseID(gameObject));
-                _movementController.NavigateTo(EMovementType.Combat, dataId: null, gameObject.Position, options);
-            }
+            if (_currentFight != null)
+                _currentFight.Rode |= options.MayRide;
+            _logger.LogInformation("Moving to {TargetName} ({DataId}) to attack", gameObject.Name,
+                GameFunctions.GetBaseId(gameObject));
+            _movementController.NavigateTo(EMovementType.Combat, dataId: null, gameObject.Position, options);
         }
     }
 
@@ -484,51 +637,79 @@ internal sealed class CombatController : IDisposable
 
         direction = Vector3.Normalize(direction);
 
-        Vector3 originVect = new(sourcePos.X, sourcePos.Y, sourcePos.Z);
-        Vector3 directionVect = new(direction.X, direction.Y, direction.Z);
+        Vector3 origin = new(sourcePos.X, sourcePos.Y, sourcePos.Z);
+        Vector3 rayDirection = new(direction.X, direction.Y, direction.Z);
 
         RaycastHit hit;
         int* flags = stackalloc int[] { 0x4000, 0, 0x4000, 0 };
-        bool isLoSBlocked =
-            Framework.Instance()->BGCollisionModule->RaycastMaterialFilter(&hit, &originVect, &directionVect, distance,
+        bool isBlocked =
+            Framework.Instance()->BGCollisionModule->RaycastMaterialFilter(&hit, &origin, &rayDirection, distance,
                 1, flags);
 
-        return !isLoSBlocked;
+        return !isBlocked;
     }
 
-    private void UpdateLastTargetAndQuestVariables(IGameObject? target)
+    private void ResetTracking()
     {
-        _lastTargetId = target?.GameObjectId;
+        _lastTargetId = null;
         _previousQuestVariables = _currentFight!.Data.ElementId != null
-            ? QuestFunctions.GetQuestProgressInfo(_currentFight.Data.ElementId)?.Variables
+            ? _questFunctions.GetQuestProgressInfo(_currentFight.Data.ElementId)?.Variables
             : null;
-        /*
-        _logger.LogTrace("UpdateTargetData: {TargetId}; {QuestVariables}",
-            target?.GameObjectId.ToString("X8", CultureInfo.InvariantCulture) ?? "null",
-            _previousQuestVariables != null ? string.Join(", ", _previousQuestVariables) : "null");
-        */
     }
 
     public void Stop(string label)
     {
         using IDisposable? scope = _logger.BeginScope(label);
-        if (_currentFight != null)
-        {
-            _logger.LogInformation("Stopping current fight");
-            _currentFight.Module.Stop();
-        }
-
+        CurrentFight? fight = _currentFight;
         _currentFight = null;
         _wasInCombat = false;
+        if (fight != null)
+        {
+            _logger.LogInformation("Stopping current fight");
+            _pendingCleanup = fight.Module;
+        }
+        RetryCleanup();
     }
 
-    private void TerritoryChanged(uint territoryId) => Stop(_L("TerritoryChanged"));
+    public void RetryCleanup()
+    {
+        if (_pendingCleanup == null)
+            return;
+
+        try
+        {
+            if (_pendingCleanup.Stop())
+            {
+                _pendingCleanup = null;
+                _cleanupFailureLogged = false;
+                _block = null;
+                return;
+            }
+            _block = _LE("Waiting for {0} to give back combat control.", _pendingCleanup.Name);
+        }
+        catch (Exception e)
+        {
+            _block = _LE("Combat cleanup failed: {0}", e.Message);
+            if (!_cleanupFailureLogged)
+            {
+                _logger.LogWarning(e, "Could not release combat control; keeping cleanup for retry");
+                _cleanupFailureLogged = true;
+            }
+        }
+    }
+
+    private void OnTerritoryChanged(uint territoryId) => Stop("TerritoryChanged");
 
     private sealed class CurrentFight
     {
         public required ICombatModule Module { get; init; }
         public required CombatData Data { get; init; }
+        public required DateTime StartedAt { get; init; }
         public required DateTime LastDistanceCheck { get; set; }
+        public ulong? LastTargetId { get; set; }
+        public bool Rode { get; set; }
+        public HashSet<ulong> CountedKills { get; } = [];
+        public Dictionary<int, int> KillCounts { get; } = [];
     }
 
     public sealed class CombatData

@@ -1,6 +1,4 @@
-﻿using Questionable.Model.Common;
-using Questionable.Model.Questing;
-using ObjectKind = Dalamud.Game.ClientState.Objects.Enums.ObjectKind;
+﻿using ObjectKind = Dalamud.Game.ClientState.Objects.Enums.ObjectKind;
 
 namespace Questionable.Controller.Steps.Interactions;
 
@@ -13,7 +11,7 @@ internal static class AethernetShard
             if (step.InteractionType != EInteractionType.AttuneAethernetShard)
                 return null;
             if (!step.AethernetShard.HasValue)
-                throw new ArgumentNullException(nameof(step.AethernetShard));
+                throw new ArgumentException($"{nameof(step.AethernetShard)} is missing", nameof(step));
 
             return new Attune(step.AethernetShard.Value);
         }
@@ -25,33 +23,26 @@ internal static class AethernetShard
         public override string ToString() => $"AttuneAethernetShard({AetheryteLocation})";
     }
 
-    internal sealed class DoAttune
+    internal sealed class AttuneExecutor
     (
         AetheryteFunctions aetheryteFunctions,
         GameFunctions gameFunctions,
-        ILogger<DoAttune> logger) : TaskExecutor<Attune>
+        ILogger<AttuneExecutor> logger) : AttuneExecutorBase<Attune>(gameFunctions)
     {
         protected override bool Start()
         {
             if (!aetheryteFunctions.IsAetheryteUnlocked(Task.AetheryteLocation))
             {
                 logger.LogInformation("Attuning to aethernet shard {AethernetShard}", Task.AetheryteLocation);
-                ProgressContext = InteractionProgressContext.FromActionUseOrDefault(() =>
-                    gameFunctions.InteractWith((uint)Task.AetheryteLocation, ObjectKind.Aetheryte));
-                return true;
+                return BeginInteract();
             }
 
             logger.LogInformation("Already attuned to aethernet shard {AethernetShard}", Task.AetheryteLocation);
             return false;
         }
 
-        public override ETaskResult Update()
-        {
-            return aetheryteFunctions.IsAetheryteUnlocked(Task.AetheryteLocation)
-                ? ETaskResult.TaskComplete
-                : ETaskResult.StillRunning;
-        }
+        protected override bool IsDone() => aetheryteFunctions.IsAetheryteUnlocked(Task.AetheryteLocation);
 
-        public override bool ShouldInterruptOnDamage() => true;
+        protected override bool Interact() => GameFunctions.InteractWith((uint)Task.AetheryteLocation, ObjectKind.Aetheryte);
     }
 }

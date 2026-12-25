@@ -1,7 +1,3 @@
-using Dalamud.Bindings.ImGui;
-using Dalamud.Game.Text;
-using Dalamud.Interface.Components;
-using Dalamud.Interface.Utility.Raii;
 using Dalamud.Utility;
 namespace Questionable.Windows.ConfigComponents;
 
@@ -13,69 +9,95 @@ internal sealed class NotificationConfigComponent
     NotificationMasterIpc notificationMasterIpc) : ConfigComponent(pluginInterface, configuration)
 {
 
-    public override void DrawTab()
+    public void Draw()
     {
-        using ImRaii.TabItemDisposable tab = ImRaii.TabItem(_L("Notifications") + "###Notifications");
-        if (!tab)
-            return;
+        using (QstWidgets.Section(_L("Alerts")))
+            DrawAlerts();
+        using (QstWidgets.Section("NotificationMaster"))
+            DrawNotificationMaster();
+    }
 
-        bool enabled = Configuration.Notifications.Enabled;
-        if (ImGui.Checkbox(_L("Enable notifications when manual interaction is required"), ref enabled))
+    private void DrawAlerts()
+    {
+        bool enabled = DrawSwitch(_L("Use alerts"),
+            () => Configuration.Notifications.Enabled,
+            value => Configuration.Notifications.Enabled = value);
+
+        using var disabled = ImRaii.Disabled(!enabled);
+        using var indent = ImRaii.PushIndent();
+        ImGui.TextUnformatted(_L("Alert me when"));
+        using (ImRaii.PushIndent())
         {
-            Configuration.Notifications.Enabled = enabled;
-            Save();
+            ImGui.TextDisabled(_L("Questionable needs you for a step (always)"));
+            DrawCheck(_L("A stop condition is reached"),
+                () => Configuration.Notifications.NotifyOnStopCondition, x => Configuration.Notifications.NotifyOnStopCondition = x);
+            DrawCheck(_L("Questionable can't continue"),
+                () => Configuration.Notifications.NotifyOnCriticalFailure, x => Configuration.Notifications.NotifyOnCriticalFailure = x);
+            DrawCheck(_L("You or another plugin stops it"),
+                () => Configuration.Notifications.NotifyOnRequestedStop, x => Configuration.Notifications.NotifyOnRequestedStop = x,
+                _L("/qst stop, or a plugin such as Automaton or a Something Need Doing (SND) script. The Stop button never alerts."));
         }
 
-        using (ImRaii.Disabled(!Configuration.Notifications.Enabled))
+        XivChatType[] chatTypes = Enum.GetValues<XivChatType>()
+            .Where(x => x != XivChatType.StandardEmote)
+            .ToArray();
+        string[] chatTypeNames = chatTypes
+            .Select(t => t.GetAttribute<XivChatTypeInfoAttribute>()?.FancyName ?? t.ToString())
+            .ToArray();
+        DrawComboOption(_L("Chat channel"), chatTypes, chatTypeNames,
+            () => Configuration.Notifications.ChatType,
+            v => Configuration.Notifications.ChatType = v,
+            _L("Only for steps that need you. Stop and problem messages always show in Questionable's own chat line."));
+    }
+
+    private void DrawNotificationMaster()
+    {
+        if (!notificationMasterIpc.Enabled)
+            ImGui.TextColored(QstTheme.TextMuted, _L("Requires the plugin 'NotificationMaster' to be installed."));
+
+        using var disabled = ImRaii.Disabled(!Configuration.Notifications.Enabled || !notificationMasterIpc.Enabled);
+        string[] sounds = ["", .. GetSounds()];
+        string[] soundNames = [_L("None"), .. sounds.Skip(1).Select(Path.GetFileNameWithoutExtension).Cast<string>()];
+        DrawComboOption(_L("Sound"), sounds, soundNames,
+            () => Configuration.Notifications.Sound,
+            v => Configuration.Notifications.Sound = v);
+
+        DrawCheck(_L("Only when the game is not focused"),
+            () => Configuration.Notifications.OnlyWhenUnfocused,
+            value => Configuration.Notifications.OnlyWhenUnfocused = value);
+        DrawCheck(_L("Show tray notification"),
+            () => Configuration.Notifications.ShowTrayMessage,
+            value => Configuration.Notifications.ShowTrayMessage = value);
+        DrawCheck(_L("Flash taskbar icon"),
+            () => Configuration.Notifications.FlashTaskbar,
+            value => Configuration.Notifications.FlashTaskbar = value);
+
+        if (ImGuiComponentsLocal.IconButtonWithText(Dalamud.Interface.FontAwesomeIcon.Bell, _L("Test")))
+            notificationMasterIpc.Notify(_L("Test message"));
+        ImGui.SameLine();
+        using (ImRaii.Disabled(string.IsNullOrEmpty(Configuration.Notifications.Sound)))
         {
-            using (ImRaii.PushIndent())
-            {
-                XivChatType[] xivChatTypes = Enum.GetValues<XivChatType>()
-                    .Where(x => x != XivChatType.StandardEmote)
-                    .ToArray();
-                string[] chatTypeNames = xivChatTypes
-                    .Select(t => t.GetAttribute<XivChatTypeInfoAttribute>()?.FancyName ?? t.ToString())
-                    .ToArray();
-                DrawComboOption(_L("Chat channel"), xivChatTypes, chatTypeNames,
-                    () => Configuration.Notifications.ChatType,
-                    v => Configuration.Notifications.ChatType = v);
+            if (ImGuiComponentsLocal.IconButtonWithText(Dalamud.Interface.FontAwesomeIcon.Play, _L("Sound")))
+                notificationMasterIpc.PlaySound(Configuration.Notifications.Sound);
+        }
+    }
 
-                ImGui.Separator();
-                ImGui.Text(_L("NotificationMaster settings"));
-                ImGui.SameLine();
-                ImGuiComponents.HelpMarker(_L("Requires the plugin 'NotificationMaster' to be installed."));
-                ImGui.SameLine();
-                using (ImRaii.Disabled(!notificationMasterIpc.Enabled))
-                {
-                    if (ImGuiComponentsLocal.IconButtonWithText(Dalamud.Interface.FontAwesomeIcon.NotesMedical, _L("Test")))
-                        notificationMasterIpc.Notify(_L("Test message"));
-                    bool showTrayMessage = Configuration.Notifications.ShowTrayMessage;
-                    if (ImGui.Checkbox(_L("Show tray notification"), ref showTrayMessage))
-                    {
-                        Configuration.Notifications.ShowTrayMessage = showTrayMessage;
-                        Save();
-                    }
+    private string[]? _sounds;
 
-                    bool flashTaskbar = Configuration.Notifications.FlashTaskbar;
-                    if (ImGui.Checkbox(_L("Flash taskbar icon"), ref flashTaskbar))
-                    {
-                        Configuration.Notifications.FlashTaskbar = flashTaskbar;
-                        Save();
-                    }
-                }
-                bool notifyOnStopCondition = Configuration.Notifications.NotifyOnStopCondition;
-                if (ImGui.Checkbox(_L("Notify when stop condition is reached"), ref notifyOnStopCondition))
-                {
-                    Configuration.Notifications.NotifyOnStopCondition = notifyOnStopCondition;
-                    Save();
-                }
-                bool notifyOnCriticalFailure = Configuration.Notifications.NotifyOnCriticalFailure;
-                if (ImGui.Checkbox(_L("Notify when QST is unable to continue automatic questing"), ref notifyOnCriticalFailure))
-                {
-                    Configuration.Notifications.NotifyOnCriticalFailure = notifyOnCriticalFailure;
-                    Save();
-                }
-            }
+    private string[] GetSounds()
+    {
+        try
+        {
+            return _sounds ??= Directory.GetFiles(NotificationMasterIpc.SoundFolder, "*.wav")
+                .Select(Path.GetFileName).Cast<string>().Order(StringComparer.OrdinalIgnoreCase).ToArray();
+        }
+        catch (IOException)
+        {
+            return _sounds = [];
+        }
+        catch (UnauthorizedAccessException)
+        {
+            return _sounds = [];
         }
     }
 }

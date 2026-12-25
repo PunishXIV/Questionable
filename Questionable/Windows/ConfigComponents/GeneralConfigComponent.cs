@@ -1,19 +1,14 @@
-using Dalamud.Bindings.ImGui;
-using Dalamud.Interface;
-using Dalamud.Interface.Utility.Raii;
+using System.Xml.Linq;
 using ECommons.ExcelServices;
-using ECommons.ImGuiMethods;
+using FFXIVClientStructs.FFXIV.Client.Game.UI;
+using Genesis;
 using Lumina.Excel.Sheets;
-using Questionable.Model.Common;
-using Questionable.Model.Questing;
-using Questionable.Windows.Common.Ui;
 using GrandCompany = FFXIVClientStructs.FFXIV.Client.UI.Agent.GrandCompany;
 namespace Questionable.Windows.ConfigComponents;
 
 [RegisterSingleton]
 internal sealed class GeneralConfigComponent : ConfigComponent
 {
-    private static readonly (uint Id, string Name) DefaultMount = (0, _L("Mount Roulette"));
     private static readonly (Job ClassJob, string Name) DefaultClassJob = (Job.ADV, _L("Auto (highest level/item level)"));
 
     private readonly string[] _grandCompanyNames =
@@ -21,13 +16,21 @@ internal sealed class GeneralConfigComponent : ConfigComponent
 
     private readonly QuestRegistry _questRegistry;
     private readonly TerritoryData _territoryData;
+    private readonly PathDataUpdater _pathDataUpdater;
+    private readonly IDataManager _dataManager;
+    private readonly ItemBlacklistSelector _itemBlacklistSelector;
+    private readonly PluginConfigComponent _plugins;
+    private readonly AutoRetainerIpc _autoRetainer;
+    private uint? _itemToRemove;
     private readonly Lazy<List<Job>> _sortedClassJobs;
-    private readonly Lazy<(uint[] Ids, string[] Names)> _mounts;
-    private readonly Lazy<(Job[] Ids, string[] Names)> _classJobs;
+    private readonly Lazy<(Job[] Ids, string[] Names)> _combatJobs;
     private readonly Lazy<(Job[] Ids, string[] Names)> _craftJobs;
     private readonly Lazy<(Job[] Ids, string[] Names)> _gatherJobs;
-    private string _mountSearchString = string.Empty;
-    private string _langSearchString = string.Empty;
+    private readonly Lazy<(uint[] Ids, string[] Names)> _bells;
+    private readonly Lazy<(uint[] Ids, string[] Names)> _mounts;
+    private (ulong ContentId, ushort Owned, uint[] Ids, string[] Names)? _ownedMounts;
+    private string _languageSearch = string.Empty;
+    private string _mountSearch = string.Empty;
 
     public GeneralConfigComponent(
         IDalamudPluginInterface pluginInterface,
@@ -35,36 +38,75 @@ internal sealed class GeneralConfigComponent : ConfigComponent
         IDataManager dataManager,
         ClassJobUtils classJobUtils,
         QuestRegistry questRegistry,
-        TerritoryData territoryData)
+        TerritoryData territoryData,
+        PathDataUpdater pathDataUpdater,
+        PluginConfigComponent plugins,
+        AutoRetainerIpc autoRetainer)
         : base(pluginInterface, configuration)
     {
+        _plugins = plugins;
+        _autoRetainer = autoRetainer;
         _questRegistry = questRegistry;
         _territoryData = territoryData;
+        _pathDataUpdater = pathDataUpdater;
+        _dataManager = dataManager;
+        _itemBlacklistSelector = new(dataManager);
 
-        _sortedClassJobs = new(() => [.. classJobUtils.SortedClassJobs.Select(x => x.ClassJob)]);
-        _mounts = new(() => BuildMounts(dataManager));
-        _classJobs = new(() => BuildJobList(
+        _sortedClassJobs = new(() => [.. classJobUtils.SortedJobs.Select(x => x.ClassJob)]);
+        _combatJobs = new(() => BuildJobList(
             Enum.GetValues<Job>().Where(x => x != Job.ADV && !x.IsCrafter() && !x.IsGatherer() && !x.IsClass()),
             prependDefault: true));
         _craftJobs = new(() => BuildJobList(
             Enum.GetValues<Job>().Where(x => x != Job.ADV && x.IsCrafter()),
-            prependDefault: false));
+            prependDefault: true));
+        _bells = new(() =>
+        (
+            [SummoningBell.Nearest, SummoningBell.Inn, SummoningBell.Apartment, SummoningBell.PrivateHouse,
+                SummoningBell.FcHouse, .. SummoningBell.Bells.Select(x => x.TerritoryId)],
+            [_L("Nearest bell, found by MappingTheRealm"), _L("Inn room"), _L("Apartment"), _L("Private house"),
+                _L("Free company house"),
+                .. SummoningBell.Bells.Select(x => dataManager.GetExcelSheet<TerritoryType>().GetRow(x.TerritoryId).PlaceName.Value.Name.ExtractText())]
+        ));
         _gatherJobs = new(() => BuildJobList(
             Enum.GetValues<Job>().Where(x => x == Job.MIN || x == Job.BTN),
-            prependDefault: false));
+            prependDefault: true));
+        _mounts = new(() => BuildMounts(dataManager));
     }
 
     private static (uint[] Ids, string[] Names) BuildMounts(IDataManager dataManager)
     {
-        List<(uint MountId, string Name)> mounts = dataManager.GetExcelSheet<Mount>()
+        List<(uint Id, string Name)> mounts = [.. dataManager.GetExcelSheet<Mount>()
             .Where(x => x is { RowId: > 0, Icon: > 0 })
-            .Select(x => (MountId: x.RowId, Name: x.Singular.ToString()))
+            .Select(x => (Id: x.RowId, Name: x.Singular.ExtractText()))
             .Where(x => !string.IsNullOrEmpty(x.Name))
-            .OrderBy(x => x.Name, StringComparer.Ordinal)
-            .ToList();
-        uint[] ids = [DefaultMount.Id, .. mounts.Select(x => x.MountId)];
-        string[] names = [DefaultMount.Name, .. mounts.Select(x => x.Name)];
-        return (ids, names);
+            .OrderBy(x => x.Name, StringComparer.Ordinal)];
+        return ([MappingTheRealmIpc.OwnMount, MappingTheRealmIpc.RouletteMount, .. mounts.Select(x => x.Id)],
+            [_L("MappingTheRealm's setting"), _L("Mount Roulette"), .. mounts.Select(x => x.Name)]);
+    }
+
+    private unsafe (uint[] Ids, string[] Names) OwnedMounts()
+    {
+        (uint[] ids, string[] names) = _mounts.Value;
+        PlayerState* playerState = PlayerState.Instance();
+        if (playerState == null || !playerState->IsLoaded)
+            return (ids, names);
+
+        if (_ownedMounts is not { } cached || cached.ContentId != playerState->ContentId ||
+            cached.Owned != playerState->NumOwnedMounts)
+        {
+            (uint[] ownedIds, string[] ownedNames) = KeepOwned(ids, names, id => PlayerState.Instance()->IsMountUnlocked(id));
+            cached = (playerState->ContentId, playerState->NumOwnedMounts, ownedIds, ownedNames);
+            _ownedMounts = cached;
+        }
+
+        return (cached.Ids, cached.Names);
+    }
+
+    internal static (uint[] Ids, string[] Names) KeepOwned(uint[] ids, string[] names, Func<uint, bool> isOwned)
+    {
+        int[] keep = [.. Enumerable.Range(0, ids.Length)
+            .Where(i => ids[i] is MappingTheRealmIpc.OwnMount or MappingTheRealmIpc.RouletteMount || isOwned(ids[i]))];
+        return ([.. keep.Select(i => ids[i])], [.. keep.Select(i => names[i])]);
     }
 
     private (Job[] Ids, string[] Names) BuildJobList(IEnumerable<Job> source, bool prependDefault)
@@ -81,427 +123,516 @@ internal sealed class GeneralConfigComponent : ConfigComponent
         return ([.. jobs], [.. jobs.Select(x => x.ToString())]);
     }
 
-    public override void DrawTab()
+    public void DrawGeneral()
     {
-        using ImRaii.TabItemDisposable tab = ImRaii.TabItem(_L("General") + "###General");
-        if (!tab)
-            return;
-        var size = ImGui.GetWindowContentRegionMax();
-        using var _ = ImRaii.TextWrapPos(size.X);
+        using var _ = ImRaii.TextWrapPos(ImGui.GetWindowContentRegionMax().X);
+        DrawPreferences();
+        DrawUi();
+        DrawUpdates();
+    }
+
+    public void DrawQuestingPage()
+    {
+        using var _ = ImRaii.TextWrapPos(ImGui.GetWindowContentRegionMax().X);
+        DrawQuesting();
+        DrawRecovery();
+        DrawOptionalQuests();
+    }
+
+    public void DrawRewardsPage()
+    {
+        using var _ = ImRaii.TextWrapPos(ImGui.GetWindowContentRegionMax().X);
+        DrawBetweenQuests();
+        DrawRewardRules();
+        DrawRewardRedemption();
+    }
+
+    private static readonly Dictionary<string, string> EnglishNames = new(StringComparer.Ordinal)
+    {
+        ["en"] = "English",
+        ["ja-jp"] = "Japanese",
+        ["zh-cn"] = "Chinese (Simplified)",
+        ["zh-tw"] = "Chinese (Traditional)",
+        ["ko"] = "Korean",
+    };
+
+    private static readonly Lazy<Dictionary<string, string>> LanguageSamples = new(() =>
+    {
+        string[] keys = ["Language", "Preferences", "Preferred combat job", "Mount for travel",
+            "The mount MappingTheRealm calls on Questionable's trips. 'MappingTheRealm's setting' uses the mount chosen in MappingTheRealm."];
+        using Stream stream = typeof(GeneralConfigComponent).Assembly.GetManifestResourceStream("Resources.I18N.xml")!;
+        return XDocument.Load(stream).Root!.Elements("Entry")
+            .Where(x => keys.Contains(x.Element("Key")?.Value))
+            .SelectMany(x => x.Elements("Value"))
+            .GroupBy(x => x.Attribute("lang")!.Value, StringComparer.Ordinal)
+            .ToDictionary(x => x.Key, x => string.Concat(x.Select(v => v.Value)), StringComparer.Ordinal);
+    });
+
+    private static unsafe bool CanDraw(string text)
+    {
+        var font = ImGui.GetFont();
+        foreach (char character in text)
+        {
+            if (character > 0x7F && font.FindGlyphNoFallback(character) == null)
+                return false;
+        }
+
+        return true;
+    }
+
+    private void DrawPreferences()
+    {
+        using IDisposable section = QstWidgets.Section(_L("Preferences"));
+        Vector2 size = ControlSize;
         Dictionary<string, string> languages = new(StringComparer.Ordinal){
             { "en",    _L("English") },
             { "ja-jp", _L("Japanese") },
             { "zh-cn", _L("Chinese (Simplified)") },
             { "zh-tw", _L("Chinese (Traditional)") },
-            { "ko",    _L("Korean") + " (WIP)" }
+            { "ko",    _L("Korean") }
         };
         string language = Configuration.General.Language;
-        if (ImGuiComponentsLocal.DrawSearchableCombo(_L("Language"), languages.Keys.ToArray(), languages.Values.ToArray(),
-            Configuration.General.Language, ref _langSearchString, ref language))
+        // Dalamud only loads Korean / Chinese glyphs when Dalamud itself uses that language; without them the window is boxes.
+        string[] codes = languages.Keys.Where(x => x == language || CanDraw(LanguageSamples.Value.GetValueOrDefault(x, ""))).ToArray();
+        string[] names = codes.Select(x => CanDraw(languages[x]) ? languages[x] : EnglishNames[x]).ToArray();
+        Widgets.SettingRow(_L("Language"), size, () =>
         {
-            var was = Configuration.General.Language;
-            Configuration.General.Language = language;
-            Save();
-            if (was != Configuration.General.Language)
-                DalamudInitializer.SetupI18N(Configuration.General.Language);
+            if (ImGuiComponentsLocal.DrawSearchableCombo("", codes, names, Configuration.General.Language,
+                    ref _languageSearch, ref language, width: size.X))
+            {
+                Configuration.SetLanguage(language);
+                Save();
+            }
+        });
+
+        DrawComboOption(_L("Preferred Grand Company"), [.. Enumerable.Range(0, _grandCompanyNames.Length).Select(x => (GrandCompany)x)],
+            _grandCompanyNames,
+            () => Configuration.General.GrandCompany,
+            value => Configuration.General.GrandCompany = value);
+
+        (uint[] mountIds, string[] mountNames) = OwnedMounts();
+        uint mount = Configuration.General.TravelMount;
+        Widgets.SettingRow(_L("Mount for travel"), size, () =>
+        {
+            if (ImGuiComponentsLocal.DrawSearchableCombo("", mountIds, mountNames, Configuration.General.TravelMount,
+                    ref _mountSearch, ref mount, width: size.X))
+            {
+                Configuration.General.TravelMount = mount;
+                Save();
+            }
+        }, _L("The mount MappingTheRealm calls on Questionable's trips. 'MappingTheRealm's setting' uses the mount chosen in MappingTheRealm."));
+
+        _plugins.DrawCombatPicker();
+
+        (Job[] combatJobIds, string[] combatJobNames) = _combatJobs.Value;
+        DrawComboOption(_L("Preferred combat job"), combatJobIds, combatJobNames,
+            () => Configuration.General.CombatJob,
+            v => Configuration.General.CombatJob = v,
+            _L("The job Questionable switches to when a quest needs a combat job and you're on another one, such as after a crafting or gathering quest, some A Realm Reborn side quests and allied society quests. Jobs without a gearset are skipped, so with only one levelled job it just uses that one."));
+
+        DrawComboOption(_L("Arcanist job line"), [Job.SMN, Job.SCH], [_L("Summoner"), _L("Scholar")],
+            () => Configuration.General.ArcanistJob,
+            v => Configuration.General.ArcanistJob = v,
+            _L("Which job's quests and soul crystal an Arcanist works towards."));
+
+        (Job[] craftJobIds, string[] craftJobNames) = _craftJobs.Value;
+        DrawComboOption(_L("Preferred crafting job"), craftJobIds, craftJobNames,
+            () => Configuration.General.CraftingJob,
+            v => Configuration.General.CraftingJob = v);
+
+        (Job[] gatherJobIds, string[] gatherJobNames) = _gatherJobs.Value;
+        DrawComboOption(_L("Preferred gathering job"), gatherJobIds, gatherJobNames,
+            () => Configuration.General.GatheringJob,
+            v => Configuration.General.GatheringJob = v);
+
+        DrawComboOption(_L("Allied society combat job"),
+            [(Job.ADV, false), (Job.ADV, true), .. combatJobIds[1..].Select(x => (x, false))],
+            [_L("Same as preferred combat job"), _L("Lowest level that can take the quest"), .. combatJobNames[1..]],
+            () => (Configuration.General.SocietyCombatJob, Configuration.General.SocietyLowestJob),
+            v => (Configuration.General.SocietyCombatJob, Configuration.General.SocietyLowestJob) = v,
+            _L("Battle society quests switch to this job. 'Lowest level' picks your lowest combat job that can take the quest, to level alt jobs. The next other quest switches back to your preferred combat job."));
+
+        DrawCheck(_L("Namazu: do them as a crafter, not a gatherer"),
+            () => Configuration.Advanced.NamazuPreferCraft,
+            value => Configuration.Advanced.NamazuPreferCraft = value,
+            _L("Namazu quests can be done as a crafter or a gatherer; this picks which."));
+
+        using (ImRaii.Disabled(!StylistIpc.IsInstalled))
+        {
+            DrawComboOption(_L("Equip gear with"), Enum.GetValues<EGearsetUpdateSource>(), Enum.GetNames<EGearsetUpdateSource>(),
+                () => Configuration.General.GearsetUpdateSource,
+                value => Configuration.General.GearsetUpdateSource = value,
+                StylistIpc.IsInstalled ? null : _L("Stylist is not installed."));
         }
 
-        if (QstWidgets.SectionHeader(_L("Preferences"), "Preferences", defaultOpen: false))
+        Widgets.SettingRow(_L("Chocobo name"), size, () =>
         {
-            ECombatModule combatModule = Configuration.General.CombatModule;
-            ImGui.SetNextItemWidth(size.X / 2);
-            if (ImGuiEx.EnumCombo(_L("Preferred Combat Module"), ref combatModule))
-            {
-                Configuration.General.CombatModule = combatModule;
-                Save();
-            }
-
-            (uint[] mountIds, string[] mountNames) = _mounts.Value;
-            uint mountId = Configuration.General.MountId;
-            ImGui.SetNextItemWidth(size.X / 2);
-            if (ImGuiComponentsLocal.DrawSearchableCombo(_L("Preferred Mount"), mountIds, mountNames,
-                Configuration.General.MountId, ref _mountSearchString, ref mountId))
-            {
-                Configuration.General.MountId = mountId;
-                Save();
-            }
-
-            int grandCompany = (int)Configuration.General.GrandCompany;
-            ImGui.SetNextItemWidth(size.X / 2);
-            if (ImGui.Combo(_L("Preferred Grand Company"), ref grandCompany, _grandCompanyNames,
-                _grandCompanyNames.Length))
-            {
-                Configuration.General.GrandCompany = (GrandCompany)grandCompany;
-                Save();
-            }
-
-            (Job[] classJobIds, string[] classJobNames) = _classJobs.Value;
-            ImGui.SetNextItemWidth(size.X / 2);
-            DrawComboOption(_L("Preferred Combat Job"), classJobIds, classJobNames,
-                () => Configuration.General.CombatJob,
-                v => Configuration.General.CombatJob = v);
-
-            (Job[] craftJobIds, string[] craftJobNames) = _craftJobs.Value;
-            ImGui.SetNextItemWidth(size.X / 2);
-            DrawComboOption(_L("Preferred Crafting Job"), craftJobIds, craftJobNames,
-                () => Configuration.General.CraftingJob,
-                v => Configuration.General.CraftingJob = v);
-
-            (Job[] gatherJobIds, string[] gatherJobNames) = _gatherJobs.Value;
-            ImGui.SetNextItemWidth(size.X / 2);
-            DrawComboOption(_L("Preferred Gathering Job"), gatherJobIds, gatherJobNames,
-                () => Configuration.General.GatheringJob,
-                v => Configuration.General.GatheringJob = v);
-
-            ImGui.BeginGroup();
-            using (ImRaii.Disabled(!StylistIpc.IsInstalled))
-            {
-                EGearsetUpdateSource gearsetSource = Configuration.General.GearsetUpdateSource;
-                ImGui.SetNextItemWidth(size.X / 2);
-                if (ImGuiEx.EnumCombo(_L("Preferred Gear Upgrade Source"), ref gearsetSource))
-                {
-                    Configuration.General.GearsetUpdateSource = gearsetSource;
-                    Save();
-                }
-                if (!StylistIpc.IsInstalled && gearsetSource is EGearsetUpdateSource.Stylist)
-                {
-                    Svc.Chat.Print(_L("You've set Stylist to manage equipped gear, but it is not installed. Resetting to Vanilla."), CommandHandler.MessageTag, CommandHandler.TagColor);
-                    Configuration.General.GearsetUpdateSource = EGearsetUpdateSource.Vanilla;
-                    Save();
-                }
-            }
-            ImGui.EndGroup();
-            if (!StylistIpc.IsInstalled && ImGui.IsItemHovered())
-                ImGui.SetTooltip(_L("Stylist is not installed."));
-
             string chocoboName = Configuration.General.ChocoboName;
-            ImGui.SetNextItemWidth(size.X / 2);
-            var genName = NameGenerator.GenerateFirstName(fast: grandCompany == 0);
-            if (ImGui.InputTextEx(_L("Chocobo name"), genName, ref chocoboName, 20))
+            string randomName = NameGenerator.GenerateFirstName(fast: Configuration.General.GrandCompany == 0);
+            ImGui.SetNextItemWidth(size.X);
+            if (ImGui.InputTextEx("##ChocoboName", randomName, ref chocoboName, 20))
                 Configuration.General.ChocoboName = chocoboName;
 
             if (ImGui.IsItemDeactivatedAfterEdit())
             {
                 if (string.IsNullOrWhiteSpace(Configuration.General.ChocoboName))
-                    Configuration.General.ChocoboName = genName;
+                    Configuration.General.ChocoboName = randomName;
                 Save();
             }
+        }, _L("The name to give your chocobo during the \"My Little Chocobo\" quest.") + "\n" +
+           _L("Generates a random name if invalid or left blank."));
+    }
 
-            if (ImGui.IsItemHovered())
-            {
-                using (ImRaii.Tooltip())
-                {
-                    ImGui.Text(_L("The name to give your chocobo during the \"My Little Chocobo\" quest."));
-                    ImGui.Text(_L("Generates a random name if invalid or left blank."));
-                }
-            }
+    private void DrawUi()
+    {
+        using IDisposable section = QstWidgets.Section(_L("UI"));
+        bool showEvents = DrawCheck(_L("Show seasonal events"),
+            () => Configuration.General.ShowIncompleteSeasonalEvents,
+            value => Configuration.General.ShowIncompleteSeasonalEvents = value);
 
-            string displayName = Configuration.General.DisplayName;
-            ImGui.SetNextItemWidth(size.X / 2);
-            if (ImGui.InputText(_L("Display name"), ref displayName, 20))
-                Configuration.General.DisplayName = displayName;
-
-            if (ImGui.IsItemDeactivatedAfterEdit())
-            {
-                if (string.IsNullOrWhiteSpace(Configuration.General.DisplayName))
-                    Configuration.General.DisplayName = _L("Anonymous");
-                Save();
-            }
-
-            if (ImGui.IsItemHovered())
-            {
-                using (ImRaii.Tooltip())
-                {
-                    ImGui.Text(_L("The name associated with submissions to help with QST's development."));
-                    ImGui.Text(_L("Defaults to \"Anonymous\" if left blank."));
-                }
-            }
-        }
-
-        if (QstWidgets.SectionHeader(_L("UI"), "UI", defaultOpen: false))
-        {
-            using (ImRaii.PushIndent())
-            {
-                bool useQuestionableTheme = Configuration.General.UseQuestionableTheme;
-                if (ImGui.Checkbox(_L("Use Questionable theme"), ref useQuestionableTheme))
-                {
-                    Configuration.General.UseQuestionableTheme = useQuestionableTheme;
-                    Save();
-                }
-
-                if (ImGui.IsItemHovered())
-                {
-                    using (ImRaii.Tooltip())
-                    {
-                        ImGui.Text(_L("When disabled, Questionable's windows use your Dalamud style/theme instead."));
-                    }
-                }
-
-                bool useEscToCancelQuesting = Configuration.General.UseEscToCancelQuesting;
-                if (ImGui.Checkbox(_L("Use ESC to cancel questing/movement"), ref useEscToCancelQuesting))
-                {
-                    Configuration.General.UseEscToCancelQuesting = useEscToCancelQuesting;
-                    Save();
-                }
-
-                bool showIncompleteSeasonalEvents = Configuration.General.ShowIncompleteSeasonalEvents;
-                if (ImGui.Checkbox(_L("Show details for incomplete seasonal events"), ref showIncompleteSeasonalEvents))
-                {
-                    Configuration.General.ShowIncompleteSeasonalEvents = showIncompleteSeasonalEvents;
-                    Save();
-                }
-
-                using (ImRaii.Disabled(!showIncompleteSeasonalEvents))
-                {
-                    bool showCompleteSeasonalEvents = Configuration.General.ShowCompleteSeasonalEvents;
-                    if (ImGui.Checkbox(_L("Continue showing completed seasonal events"), ref showCompleteSeasonalEvents))
-                    {
-                        Configuration.General.ShowCompleteSeasonalEvents = showCompleteSeasonalEvents;
-                        Save();
-                    }
-                }
-
-                bool questIcons = Configuration.General.QuestIcons;
-                if (ImGui.Checkbox(_L("Show quest icons"), ref questIcons))
-                {
-                    Configuration.General.QuestIcons = questIcons;
-                    Save();
-                }
-
-                bool hideInAllInstances = Configuration.General.HideInAllInstances;
-                if (ImGui.Checkbox(_L("Hide quest window in all instanced duties"), ref hideInAllInstances))
-                {
-                    Configuration.General.HideInAllInstances = hideInAllInstances;
-                    Save();
-                }
-
-                bool hideSponsorButton = Configuration.General.HideSponsorButton;
-                if (ImGui.Checkbox(_L("Hide Sponsor button"), ref hideSponsorButton))
-                {
-                    Configuration.General.HideSponsorButton = hideSponsorButton;
-                    Save();
-                }
-                if (ImGui.IsItemHovered())
-                    ImGui.SetTooltip(_L("Takes effect next time the plugin is loaded"));
-
-                bool hideRemainingTasks = Configuration.General.HideRemainingTasks;
-                if (ImGui.Checkbox(_L("Hide remaining tasks"), ref hideRemainingTasks))
-                {
-                    Configuration.General.HideRemainingTasks = hideRemainingTasks;
-                    Save();
-                }
-
-                bool hidePatch = Configuration.General.HidePatch;
-                if (ImGui.Checkbox(_L("Hide quest patch badge"), ref hidePatch))
-                {
-                    Configuration.General.HidePatch = hidePatch;
-                    Save();
-                }
-
-                bool hideLevel = Configuration.General.HideQuestRequiredLevel;
-                if (ImGui.Checkbox(_L("Hide quest level badge"), ref hideLevel))
-                {
-                    Configuration.General.HideQuestRequiredLevel = hideLevel;
-                    Save();
-                }
-
-                bool hideQuestStartedJob = Configuration.General.HideQuestStartedJob;
-                if (ImGui.Checkbox(_L("Hide which job a quest was started with"), ref hideQuestStartedJob))
-                {
-                    Configuration.General.HideQuestStartedJob = hideQuestStartedJob;
-                    Save();
-                }
-
-                bool hideThingsNotAvailable = Configuration.General.HideThingsNotAvailable;
-                if (ImGui.Checkbox(_L("Hide things unavailable in your account's unlocked expansions"), ref hideThingsNotAvailable))
-                {
-                    Configuration.General.HideThingsNotAvailable = hideThingsNotAvailable;
-                    Save();
-                }
-                if (ImGui.IsItemHovered())
-                    ImGui.SetTooltip(_L("If you are on free trial, or do not own the current expansion, this will hide content in locked expansions"));
-            }
-        }
-
-#if REPORTING
-        ImGui.Separator();
-        ImGui.Text(_L("Bug Report"));
+        using (ImRaii.Disabled(!showEvents))
         using (ImRaii.PushIndent())
         {
-            bool reportOptOut = Configuration.General.ReportsDisabled;
-            if (ImGui.Checkbox(_L("Opt out of bug reports"), ref reportOptOut))
-            {
-                Configuration.General.ReportsDisabled = reportOptOut;
-                Configuration.General.DismissedReportWarning = true;
-                Save();
-            }
-
-            bool dismissedReportWarning = Configuration.General.DismissedReportWarning;
-            if (ImGui.Checkbox(_L("Hide Report warning"), ref dismissedReportWarning))
-            {
-                Configuration.General.DismissedReportWarning = dismissedReportWarning;
-                Save();
-            }
-
-            if (!reportOptOut)
-            {
-                string reportMessage = Configuration.General.ReportMessage;
-                if (ImGui.InputText(_L("Report message"), ref reportMessage, 256))
-                {
-                    Configuration.General.ReportMessage = reportMessage;
-                    Save();
-                }
-            }
+            DrawCheck(_L("Also show finished event quests"),
+                () => Configuration.General.ShowCompleteSeasonalEvents,
+                value => Configuration.General.ShowCompleteSeasonalEvents = value);
         }
-#endif
 
-        if (QstWidgets.SectionHeader(_L("Questing"), "Questing", defaultOpen: false))
+        DrawCheck(_L("Hide quest window in all instanced duties"),
+            () => Configuration.General.HideInAllInstances,
+            value => Configuration.General.HideInAllInstances = value);
+
+        DrawCheck(_L("Show remaining tasks"),
+            () => Configuration.General.ShowRemainingTasks,
+            value => Configuration.General.ShowRemainingTasks = value,
+            _L("Lists what Questionable is doing now and the next few steps in the quest window."));
+
+        DrawCheck(_L("Show window on start"),
+            () => Configuration.Advanced.ShowWindowOnStart,
+            value => Configuration.Advanced.ShowWindowOnStart = value,
+            _L("When enabled, the quest window opens when the plugin loads."));
+
+        DrawCheck(_L("Start minimized"),
+            () => Configuration.Advanced.StartMinimized,
+            value => Configuration.Advanced.StartMinimized = value,
+            _L("When enabled, the quest window starts minimized."));
+    }
+
+    private void DrawQuesting()
+    {
+        using IDisposable section = QstWidgets.Section(_L("While questing"));
+        bool textAdvance = DrawSwitch(_L("Set up TextAdvance for questing"),
+            () => Configuration.General.ConfigureTextAdvance,
+            value => Configuration.General.ConfigureTextAdvance = value,
+            _L("While Questionable runs, TextAdvance accepts and turns in quests, skips cutscenes and dialogue, and hands over requested items. Quest reward choices need this."));
+
+        if (textAdvance)
         {
             using (ImRaii.PushIndent())
             {
-                bool configureTextAdvance = Configuration.General.ConfigureTextAdvance;
-                if (ImGui.Checkbox(_L("Automatically configure TextAdvance with the recommended settings"),
-                    ref configureTextAdvance))
-                {
-                    Configuration.General.ConfigureTextAdvance = configureTextAdvance;
-                    Save();
-                }
+                DrawCheck(_L("Don't skip cutscenes or dialogue"),
+                    () => Configuration.General.DontSkipCutscenes,
+                    value => Configuration.General.DontSkipCutscenes = value,
+                    _L("TextAdvance still accepts and turns in quests, but you watch cutscenes and click through dialogue yourself."));
+            }
+        }
 
-                if (configureTextAdvance)
-                {
-                    bool dontSkipCutscenes = Configuration.General.DontSkipCutscenes;
-                    using (ImRaii.PushIndent())
-                    {
-                        if (ImGui.Checkbox(_L("but don't skip cutscenes or dialogue"), ref dontSkipCutscenes))
-                        {
-                            Configuration.General.DontSkipCutscenes = dontSkipCutscenes;
-                            Save();
-                        }
-                    }
-                }
-                bool dontShowAnswerSuggestions = Configuration.General.DontShowAnswerSuggestions;
-                if (ImGui.Checkbox(_L("Hide dialogue answer suggestions/notifications"), ref dontShowAnswerSuggestions))
-                {
-                    Configuration.General.DontShowAnswerSuggestions = dontShowAnswerSuggestions;
-                    Save();
-                }
+        DrawCheck(_L("Keep going when a reward goes over a currency cap"),
+            () => Configuration.General.ConfirmCurrencyOverCap,
+            value => Configuration.General.ConfirmCurrencyOverCap = value,
+            _L("When a quest reward would take your gil, company seals or tomestones over the cap. Off: Questionable stops so you can spend them. On: it keeps going and the extra is lost."));
 
-                bool skipLowPriorityInstances = Configuration.General.SkipLowPriorityDuties;
-                if (ImGui.Checkbox(_L("Unlock certain optional dungeons and raids (instead of waiting for completion)"), ref skipLowPriorityInstances))
-                {
-                    Configuration.General.SkipLowPriorityDuties = skipLowPriorityInstances;
-                    Save();
-                }
+        DrawSwitch(_L("Switch back to the job a quest was started with"),
+            () => Configuration.General.SameJobThroughoutQuest,
+            value => Configuration.General.SameJobThroughoutQuest = value,
+            _L("Class and job quests must be finished on the class they were accepted on. If you've changed job since, Questionable switches back before talking to the quest's NPCs."));
 
-                ImGui.SameLine();
-                using (ImRaii.PushFont(UiBuilder.IconFont))
-                {
-                    ImGui.TextDisabled(FontAwesomeIcon.InfoCircle.ToIconString());
-                }
+        DrawSwitch(_L("Keep your chocobo companion summoned"),
+            () => Configuration.General.SummonChocobo,
+            value => Configuration.General.SummonChocobo = value,
+            _L("Summons your chocobo companion in the field with Gysahl Greens when it isn't summoned or has under 5 minutes left (needs 'My Feisty Little Chocobo'). Knightshopper buys 99 more when you run out. Pandora's Box auto-summon pauses while Questionable runs."));
 
-                if (ImGui.IsItemHovered())
-                {
-                    using (ImRaii.Tooltip())
-                    {
-                        ImGui.Text(_L("Questionable automatically picks up some optional quests (e.g. for aether currents, or the ARR alliance raids)."));
-                        ImGui.Text(_L("If this setting is enabled, Questionable will continue with other quests, instead of waiting for manual completion of the duty."));
+        DrawSwitch(_L("Skip sniping"),
+            () => Configuration.General.SkipSniping,
+            value => Configuration.General.SkipSniping = value,
+            _L("Skips the sniping minigame in quests while Questionable runs. Off: Questionable waits there so you can do it yourself, and dailies with sniping are skipped."));
 
-                        ImGui.Separator();
-                        ImGui.Text(_L("This affects the following dungeons and raids:"));
-                        foreach ((uint ContentFinderConditionId, ElementId QuestId, int Sequence) lowPriorityCfc in _questRegistry.LowPriorityContentFinderConditionQuests)
-                        {
-                            if (_territoryData.TryGetContentFinderCondition(lowPriorityCfc.ContentFinderConditionId, out TerritoryData.ContentFinderConditionData? cfcData))
-                                ImGui.BulletText($"{cfcData.Name}");
-                        }
-                    }
-                }
+        DrawSwitch(_L("Do active time maneuvers"),
+            () => Configuration.General.ClearTimeManeuvers,
+            value => Configuration.General.ClearTimeManeuvers = value,
+            _L("Presses the buttons for you when a prompt appears in a duty or quest battle while Questionable runs. Off: you press them yourself."));
+    }
 
-                bool useTickets = Configuration.General.UseTickets;
-                if (ImGui.Checkbox(_L("Use aetheryte tickets where available"), ref useTickets))
-                {
-                    Configuration.General.UseTickets = useTickets;
-                    Save();
-                }
+    private void DrawBetweenQuests()
+    {
+        using IDisposable section = QstWidgets.Section(_L("Between quests"));
+        DrawSwitch(_L("Collect free job gear"),
+            () => Configuration.General.CollectJobGear,
+            value => Configuration.General.CollectJobGear = value,
+            _L("Between quests, fetches the free level 80, 89 and 99 job gear (The Tempest, Old Sharlayan, Tuliyollal) once its shop is unlocked and it beats what you wear, then equips your best gear. Once per character and job."));
 
-                if (ImGui.IsItemHovered())
-                {
-                    using (ImRaii.Tooltip())
-                    {
-                        ImGui.Text(_L("Ideally this should be set in the in-game Teleport settings, but is provided here for convenience."));
-                    }
-                }
+        bool repairGear = DrawSwitch(_L("Repair gear"),
+            () => Configuration.General.RepairGear,
+            value => Configuration.General.RepairGear = value,
+            _L("Between quests, Questionable repairs gear below the set condition: with Dark Matter when one of your crafters can, otherwise at the nearest mender for gil."));
 
-                bool sameJobThroughoutQuest = Configuration.General.SameJobThroughoutQuest;
-                if (ImGui.Checkbox(_L("Before each Interact, switch to the job a quest was accepted with"), ref sameJobThroughoutQuest))
-                {
-                    Configuration.General.SameJobThroughoutQuest = sameJobThroughoutQuest;
-                    Save();
-                }
+        using (ImRaii.Disabled(!repairGear))
+        using (ImRaii.PushIndent())
+        {
+            DrawNumber(_L("Repair below condition (%)"),
+                () => Configuration.General.RepairBelowPercent,
+                value => Configuration.General.RepairBelowPercent = value, 1, 99, 5);
+        }
 
-                bool ignoreNextQuestIfPrioSet = Configuration.General.IgnoreNextQuestIfPrioSet;
-                if (ImGui.Checkbox(_L("Ignore 'next quest' if Priority Quests has valid alternative"), ref ignoreNextQuestIfPrioSet))
-                {
-                    Configuration.General.IgnoreNextQuestIfPrioSet = ignoreNextQuestIfPrioSet;
-                    Save();
-                }
+        DrawSwitch(_L("Claim Mog Station and reward mail"),
+            () => Configuration.General.ClaimMail,
+            value => Configuration.General.ClaimMail = value,
+            _L("Between quests, when a delivery moogle is nearby or you're in Limsa Lominsa, Gridania or Ul'dah, walks to it and has Mogmail claim waiting Mog Station and reward mail. Never teleports just for mail. Mogmail's Auto Pop decides whether items get used. Needs Mogmail."));
 
-                //bool claimMail = Configuration.General.ClaimMail;
-                //if (ImGui.Checkbox(_L("Claim mail"), ref claimMail))
-                //{
-                //    Configuration.General.ClaimMail = claimMail;
-                //    Save();
-                //}
+        DrawSwitch(_L("Run the Hall of the Novice for the Neophyte's Ring"),
+            () => Configuration.General.RunNoviceHall,
+            value => Configuration.General.RunNoviceHall = value,
+            _L("Before a main story quest, at class level 49-59 without the Neophyte's Ring, AutoDuty runs the three new Hall of the Novice exercises. The ring gives 30% more EXP up to level 60. Needs AutoDuty with duties on."));
+    }
 
-                //if (ImGui.IsItemHovered())
-                //{
-                //    using (ImRaii.Tooltip())
-                //    {
-                //        ImGui.Text(_L("Use MogMail to claim all letters from Delivery Moogles when accepting a quest"));
-                //    }
-                //}
+    public void DrawRetainersPage()
+    {
+        using var _ = ImRaii.TextWrapPos(ImGui.GetWindowContentRegionMax().X);
+        using IDisposable section = QstWidgets.Section(_L("AutoRetainer"));
+        using var disabled = ImRaii.Disabled(!_autoRetainer.IsReady());
+        Configuration.GeneralConfiguration general = Configuration.General;
 
-#if false
-            ImGui.Spacing();
-            bool autoStepRefreshEnabled = Configuration.General.AutoStepRefreshEnabled;
-            if (ImGui.Checkbox(_L("Automatically refresh quest steps when stuck (WIP see tooltip)"), ref autoStepRefreshEnabled))
+        DrawSwitch(_L("Send out between quests"), () => general.SendRetainers, value => general.SendRetainers = value);
+        DrawSwitch(_L("Send out when you start questing"), () => general.RetainersOnStart,
+            value => general.RetainersOnStart = value);
+
+        using (ImRaii.Disabled(!general.SendRetainers && !general.RetainersOnStart))
+        {
+            DrawComboOption(_L("Characters"), [false, true],
+                [_L("All AutoRetainer characters (multi-mode)"), _L("Only this character, at a summoning bell")],
+                () => general.RetainersAtBell, value => general.RetainersAtBell = value,
+                general.RetainersAtBell
+                    ? _L("Questionable goes to the summoning bell you pick and AutoRetainer sends this character's retainers there, then switches AutoRetainer off again. No character switching. Inn and housing bells need Lifestream.")
+                    : _L("AutoRetainer does one multi-mode pass over all its multi-mode characters, then Questionable logs back in to this character and keeps questing. Needs Lifestream."));
+
+            if (general.RetainersAtBell)
             {
-                Configuration.General.AutoStepRefreshEnabled = autoStepRefreshEnabled;
-                Save();
+                (uint[] ids, string[] names) = _bells.Value;
+                DrawComboOption(_L("Summoning bell"), ids, names, () => general.RetainerBell,
+                    value => general.RetainerBell = value);
+            }
+
+            DrawCheck(_L("Retainers"), () => general.SendVentures, value => general.SendVentures = value);
+            using (ImRaii.Disabled(general.RetainersAtBell))
+                DrawCheck(_L("Submersibles"), () => general.SendSubmersibles, value => general.SendSubmersibles = value,
+                    general.RetainersAtBell ? _L("Submersibles go through AutoRetainer's multi-mode only.") : null);
+        }
+    }
+
+    private void DrawRecovery()
+    {
+        using IDisposable section = QstWidgets.Section(_L("Recovery and reports"));
+        DrawNumber(_L("Deaths on one step before stopping"),
+            () => Configuration.General.DeathLimit,
+            value => Configuration.General.DeathLimit = value, 1, 10,
+            help: _L("After a death Questionable returns and retries the step; it stops once you die this many times on the same step."));
+
+        DrawSwitch(_L("Share quest results to help fix paths"),
+            () => Configuration.Reports.Share == true,
+            value => Configuration.Reports.Share = value,
+            _L("After each quest Questionable runs, it sends whether the path worked. If it stopped, also the step, what went wrong, plugin versions and its last ten actions. When a quest errors, it also uploads the troubleshooting zip (Questionable's logs and settings, with your character names removed), kept for 30 days. Never your account or IP address. Reports are kept for 180 days."));
+    }
+
+    private void DrawOptionalQuests()
+    {
+        using (QstWidgets.Section(_L("Optional quests")))
+        {
+            DrawPickUp(_L("Pick up aether currents and aether current quests"),
+                () => Configuration.Advanced.SkipAetherCurrents,
+                value => Configuration.Advanced.SkipAetherCurrents = value,
+                _L("When off, you pick up aether currents yourself, or later with an aether current preset in Priority Quests."));
+
+            DrawPickUp(_L("Pick up class/job/role quests"),
+                () => Configuration.Advanced.SkipClassJobQuests,
+                value => Configuration.Advanced.SkipClassJobQuests = value,
+                _L("ARR, Heavensward and Stormblood (level 70) skills come from these quests. Not recommended if you queue with the Duty Finder or Party Finder."));
+
+            DrawPickUp(_L("Pick up ARR hard mode primal quests"),
+                () => Configuration.Advanced.SkipARealmRebornHardModePrimals,
+                value => Configuration.Advanced.SkipARealmRebornHardModePrimals = value,
+                _L("Hard mode Ifrit/Garuda/Titan are required for the Patch 2.5 quest 'Good Intentions' and to start Heavensward."));
+
+            DrawPickUp(_L("Pick up Crystal Tower quests"),
+                () => Configuration.Advanced.SkipCrystalTowerRaids,
+                value => Configuration.Advanced.SkipCrystalTowerRaids = value,
+                _L("Crystal Tower raids are required for the Patch 2.55 quest 'A Time to Every Purpose' and to start Heavensward."));
+
+            DrawPickUp(_L("Pick up \"My Feisty Little Chocobo\""),
+                () => Configuration.Advanced.SkipFeistyLittleChocobo,
+                value => Configuration.Advanced.SkipFeistyLittleChocobo = value,
+                _L("'My Feisty Little Chocobo' lets your chocobo companion fight with you in the field. When on, it is done automatically after 'My Little Chocobo'."));
+
+            IEnumerable<string> duties = _questRegistry.LowPriorityCfcQuests
+                .Select(x => _territoryData.TryGetCfc(x.CfcId, out TerritoryData.CfcData? cfc) ? cfc.Name : null)
+                .OfType<string>();
+            DrawCheck(_L("Don't wait on optional dungeons and raids"),
+                () => Configuration.General.SkipLowPriorityDuties,
+                value => Configuration.General.SkipLowPriorityDuties = value,
+                _L("Some optional quests (aether currents, ARR alliance raids) end in a duty. When on, Questionable moves on to other quests instead of waiting for you to run it.") +
+                "\n\n" + _L("This affects the following dungeons and raids:") + "\n- " + string.Join("\n- ", duties));
+        }
+    }
+
+    private void DrawRewardRules()
+    {
+        using IDisposable section = QstWidgets.Section(_L("Quest reward choice"));
+        using (ImRaii.PushColor(ImGuiCol.Text, QstTheme.TextMuted))
+            ImGui.TextWrapped(_L("The first ticked rule that matches picks the reward; otherwise the highest vendor value. Needs \"Set up TextAdvance for questing\" on the Questing page."));
+
+        List<Configuration.ERewardRule> order = Configuration.General.RewardOrder
+            .Concat(RewardPickHandler.DefaultOrder).Distinct().ToList();
+        for (int i = 0; i < order.Count; i++)
+        {
+            Configuration.ERewardRule rule = order[i];
+            using ImRaii.IdDisposable id = ImRaii.PushId((int)rule);
+            using (ImRaii.Disabled(i == 0))
+            {
+                if (ImGuiComponentsLocal.IconButton(FontAwesomeIcon.ArrowUp))
+                    MoveRewardRule(order, i, i - 1);
             }
 
             ImGui.SameLine();
-            using (ImRaii.PushFont(UiBuilder.IconFont))
+            using (ImRaii.Disabled(i == order.Count - 1))
             {
-                ImGui.TextDisabled(FontAwesomeIcon.InfoCircle.ToIconString());
+                if (ImGuiComponentsLocal.IconButton(FontAwesomeIcon.ArrowDown))
+                    MoveRewardRule(order, i, i + 1);
             }
 
-            if (ImGui.IsItemHovered())
+            ImGui.SameLine();
+            bool enabled = !Configuration.General.RewardRulesOff.Contains(rule);
+            if (Widgets.CheckRow(RewardRuleLabel(rule), ref enabled))
             {
-                using (ImRaii.Tooltip())
+                if (enabled)
+                    Configuration.General.RewardRulesOff.Remove(rule);
+                else
+                    Configuration.General.RewardRulesOff.Add(rule);
+                Save();
+            }
+        }
+    }
+
+    private void MoveRewardRule(List<Configuration.ERewardRule> order, int from, int to)
+    {
+        (order[from], order[to]) = (order[to], order[from]);
+        Configuration.General.RewardOrder = order;
+        Save();
+    }
+
+    private static string RewardRuleLabel(Configuration.ERewardRule rule) => rule switch
+    {
+        Configuration.ERewardRule.UnownedCollectible => _L("Unowned collectible (mount, minion, orchestrion roll, card, fashion accessory)"),
+        Configuration.ERewardRule.GearUpgrade => _L("Gear upgrade for your current job"),
+        Configuration.ERewardRule.Coffer => _L("Gear coffer for your current job"),
+        Configuration.ERewardRule.AllaganPieces => _L("Allagan pieces (sold for gil)"),
+        _ => _L("Highest vendor value"),
+    };
+
+    // The settings store "skip".
+    private void DrawPickUp(string label, Func<bool> getSkip, Action<bool> setSkip, string help) =>
+        DrawCheck(label, () => !getSkip(), value => setSkip(!value), help);
+
+    private void DrawRewardRedemption()
+    {
+        using (QstWidgets.Section(_L("Reward item redemption")))
+        {
+            bool autoRedeemRewardItems = DrawSwitch(_L("Automatically open redeemable items (coffers, minions, emotes, etc.)"),
+                () => Configuration.Advanced.AutoRedeemRewardItems,
+                value => Configuration.Advanced.AutoRedeemRewardItems = value,
+                _L("After turning in a quest (or before accepting one), uses items that unlock mounts, minions, orchestrion rolls, emotes and similar. Turn off to open them yourself."));
+
+            using (ImRaii.Disabled(!autoRedeemRewardItems))
+            {
+                using (ImRaii.PushIndent())
                 {
-                    ImGui.Text(_L("Questionable will automatically refresh a quest step if it appears to be stuck after the configured delay."));
-                    ImGui.Text(_L("This helps resume automated quest completion when interruptions occur."));
-                    ImGui.Text(_L("WIP feature, rather than remove it, this is a warning that it isn't fully complete."));
+                    ImGui.TextWrapped(_L(
+                        "Items on this list are never opened automatically. Add venture coffers, Grand Company coffers, or anything else you want to keep closed."));
+
+                    HashSet<uint> blacklist = Configuration.Advanced.AutoRedeemItemBlacklist;
+                    _itemBlacklistSelector.OnSelect = itemId =>
+                    {
+                        if (blacklist.Add(itemId))
+                            Save();
+                    };
+                    _itemBlacklistSelector.DrawSelection(blacklist);
+
+                    if (blacklist.Count > 0)
+                    {
+                        if (ImGuiComponentsLocal.CtrlIconButtonWithText(FontAwesomeIcon.Trash, _L("Clear all"), _L("Hold CTRL to enable this button.")))
+                        {
+                            blacklist.Clear();
+                            Save();
+                        }
+
+                        ImGui.Separator();
+                    }
+
+                    foreach (uint itemId in blacklist.OrderBy(x => x))
+                    {
+                        using (ImRaii.PushId($"BlacklistItem{itemId}"))
+                        {
+                            float right = ImGui.GetCursorPosX() + Widgets.Available;
+                            string name = _dataManager.ItemName(itemId);
+                            ImGui.AlignTextToFramePadding();
+                            ImGui.Text($"{name} ({itemId})");
+
+                            using (ImRaii.PushFont(UiBuilder.IconFont))
+                            {
+                                ImGui.SameLine();
+                                ImGui.SetCursorPosX(right - ImGui.CalcTextSize(FontAwesomeIcon.Times.ToIconString()).X -
+                                                    ImGui.GetStyle().FramePadding.X * 2);
+                            }
+
+                            if (ImGuiComponentsLocal.IconButton(FontAwesomeIcon.Times))
+                                _itemToRemove = itemId;
+                        }
+                    }
+
+                    if (_itemToRemove is uint removeId)
+                    {
+                        blacklist.Remove(removeId);
+                        _itemToRemove = null;
+                        Save();
+                    }
                 }
             }
+        }
+    }
 
-            using (ImRaii.Disabled(!autoStepRefreshEnabled))
-            {
-                ImGui.Indent();
-                int autoStepRefreshDelay = Configuration.General.AutoStepRefreshDelaySeconds;
-                ImGui.SetNextItemWidth(150f);
-                if (ImGui.SliderInt(_L("Refresh delay (seconds)"), ref autoStepRefreshDelay, 30, 180))
-                {
-                    Configuration.General.AutoStepRefreshDelaySeconds = autoStepRefreshDelay;
-                    Save();
-                }
+    private void DrawUpdates()
+    {
+        using (QstWidgets.Section(_L("Updates")))
+        {
+            DrawSwitch(_L("Automatically download quest/gathering path updates"),
+                () => Configuration.PathData.AutoUpdate,
+                value => Configuration.PathData.AutoUpdate = value,
+                _L("Downloads newer quest/gathering paths without needing a full plugin update."));
 
-                ImGui.TextColored(new System.Numerics.Vector4(0.7f, 0.7f, 0.7f, 1.0f),
-                    _LF("Quest steps will refresh automatically after {0} seconds if no progress is made.", autoStepRefreshDelay));
-                ImGui.Unindent();
-            }
-#endif
-            }
+            DrawCheck(_L("Show community quest results"),
+                () => Configuration.Reports.ShowCounts,
+                value => Configuration.Reports.ShowCounts = value,
+                _L("Shows how often each quest's path worked for others in the last 30 days: green works, orange needs more reports, red has problems, grey has no data. Sends nothing about you."));
+
+            if (ImGui.Button(_L("Check for path updates now")))
+                _pathDataUpdater.CheckForUpdatesManually();
+
+            ImGui.SameLine();
+            ImGui.TextColored(QstTheme.TextMuted, _pathDataUpdater.Status);
+
+            long installedVersion = Configuration.PathData.InstalledDataVersion;
+            ImGui.TextColored(QstTheme.TextMuted,
+                installedVersion == 0
+                    ? _L("Using the path data bundled with the plugin.")
+                    : _LF("Downloaded path data version: {0}", installedVersion));
         }
     }
 }

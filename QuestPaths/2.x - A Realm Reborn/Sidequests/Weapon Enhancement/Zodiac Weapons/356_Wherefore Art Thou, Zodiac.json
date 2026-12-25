@@ -1,0 +1,32 @@
+{
+  "$schema": "https://qstxiv.github.io/schema/quest-v2.json",
+  "Author": "Kage",
+  "QuestSequence": [
+    {
+      "Sequence": 0,
+      "Steps": []
+    },
+    {
+      "Sequence": 1,
+      "TerritoryId": 154,
+      "Steps": [
+        {
+          "DataId": 1003075,
+          "Position": [440.60822, -0.9374456, -63.35452],
+          "InteractionType": "Interact"
+        }
+      ]
+    },
+    {
+      "Sequence": 255,
+      "TerritoryId": 154,
+      "Steps": [
+        {
+          "DataId": 1008948,
+          "Position": [405.12, -4.49814, -89.1504],
+          "InteractionType": "CompleteQuest"
+        }
+      ]
+    }
+  ]
+}

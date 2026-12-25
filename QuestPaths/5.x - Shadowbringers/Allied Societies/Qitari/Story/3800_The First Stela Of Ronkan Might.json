@@ -1,36 +1,28 @@
 {
-  "$schema": "https://qstxiv.github.io/schema/quest-v1.json",
+  "$schema": "https://qstxiv.github.io/schema/quest-v2.json",
   "Author": "plogon_enjoyer",
   "QuestSequence": [
     {
       "Sequence": 0,
+      "TerritoryId": 817,
       "Steps": [
         {
           "DataId": 1032660,
-          "Position": {
-            "X": 804.4098,
-            "Y": -45.9255,
-            "Z": -216.41876
-          },
-          "TerritoryId": 817,
-          "InteractionType": "AcceptQuest"
+          "Position": [804.412, -45.9255, -216.413],
+          "InteractionType": "AcceptQuest",
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "TEXT_BANQIQ021_03800_Q1_000_000",
+              "Yes": true
+            }
+          ]
         }
       ]
     },
     {
       "Sequence": 255,
-      "Steps": [
-        {
-          "DataId": 1032660,
-          "Position": {
-            "X": 804.4098,
-            "Y": -45.9255,
-            "Z": -216.41876
-          },
-          "TerritoryId": 817,
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

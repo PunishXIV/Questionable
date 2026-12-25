@@ -1,7 +1,5 @@
-﻿using System.Diagnostics.CodeAnalysis;
-namespace Questionable.Model.Common;
+﻿namespace Questionable.Model.Common;
 
-[SuppressMessage("Design", "CA1028", Justification = "Game type")]
 public enum EAlliedSocietyRank : byte
 {
     None = 0,

@@ -28,7 +28,7 @@ where T : class, ITask
             return Start();
         }
 
-        throw new TaskException($"Unable to cast {task.GetType()} to {typeof(T)}");
+        throw new TaskException(_LE("Unable to cast {0} to {1}", task.GetType(), typeof(T)));
     }
 
     public abstract ETaskResult Update();

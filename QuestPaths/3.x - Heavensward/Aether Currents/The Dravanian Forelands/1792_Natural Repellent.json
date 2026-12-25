@@ -1,0 +1,70 @@
+﻿{
+  "$schema": "https://qstxiv.github.io/schema/quest-v2.json",
+  "Author": "Kagekazu",
+  "QuestSequence": [
+    {
+      "Sequence": 0,
+      "TerritoryId": 398,
+      "Steps": [
+        {
+          "DataId": 1011928,
+          "Position": [73.2041, -49.1958, -139.04],
+          "InteractionType": "AcceptQuest"
+        }
+      ]
+    },
+    {
+      "Sequence": 1,
+      "TerritoryId": 398,
+      "Steps": [
+        {
+          "DataId": 2005620,
+          "Position": [388.303, -41.1592, 80.7772],
+          "InteractionType": "Interact",
+          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
+        },
+        {
+          "DataId": 2005621,
+          "Position": [413.32, -50.8851, 98.3544],
+          "InteractionType": "Interact",
+          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
+        },
+        {
+          "DataId": 2005619,
+          "Position": [352.361, -48.012, 68.5107],
+          "InteractionType": "Interact",
+          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
+        },
+        {
+          "DataId": 2005623,
+          "Position": [414.505, -50.9935, 35.8339],
+          "InteractionType": "Interact",
+          "CompletionQuestVariablesFlags": [null,null,null,null,null,8]
+        },
+        {
+          "DataId": 2005624,
+          "Position": [437.668, -51.1414, 80.1131],
+          "InteractionType": "Interact",
+          "CompletionQuestVariablesFlags": [null,null,null,null,null,4]
+        },
+        {
+          "DataId": 2005622,
+          "Position": [435.439, -51.1414, 56.2812],
+          "InteractionType": "Interact",
+          "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
+        }
+      ]
+    },
+    {
+      "Sequence": 255,
+      "TerritoryId": 398,
+      "Steps": [
+        {
+          "DataId": 1011928,
+          "Position": [73.2041, -49.1958, -139.04],
+          "InteractionType": "CompleteQuest"
+        }
+      ]
+    }
+  ]
+}
