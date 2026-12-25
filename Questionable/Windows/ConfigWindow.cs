@@ -98,7 +98,7 @@ internal sealed class ConfigWindow
 
         _menu.Draw(_pages, ref page, QstWidgets.MenuTexts, _gameIcons.PluginIcon(), search: true,
             _matches?.ToDictionary(x => x.Key, x => x.Value.Hits, StringComparer.Ordinal));
-        if (page != WindowConfig.Page || _menu.Collapsed != WindowConfig.MenuCollapsed)
+        if (!string.Equals(page, WindowConfig.Page, StringComparison.Ordinal) || _menu.Collapsed != WindowConfig.MenuCollapsed)
         {
             QstWidgets.ScrollToMark |= !string.Equals(page, WindowConfig.Page, StringComparison.Ordinal) && _matches != null;
             WindowConfig.Page = page;
@@ -106,7 +106,7 @@ internal sealed class ConfigWindow
             SaveWindowConfig();
         }
 
-        using Genesis.SideMenu.PageScope content = QstWidgets.MenuPage(_menu, _pages.First(x => x.Id == page).Label, SaveTheme);
+        using Genesis.SideMenu.PageScope content = QstWidgets.MenuPage(_menu, _pages.First(x => string.Equals(x.Id, page, StringComparison.Ordinal)).Label, SaveTheme);
         if (!content.Visible)
             return;
 
@@ -167,7 +167,7 @@ internal sealed class ConfigWindow
         {
             if (child)
             {
-                foreach (Genesis.MenuPage page in _pages.Where(x => x.Id != "About"))
+                foreach (Genesis.MenuPage page in _pages.Where(x => !string.Equals(x.Id, "About", StringComparison.Ordinal)))
                 {
                     string? card = null;
                     int start = _index.Count;

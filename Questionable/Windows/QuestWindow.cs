@@ -101,7 +101,7 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
             IconOffset = TitleBarIconOffset,
             Click = _ => journalProgressWindow.ToggleOrUncollapse(),
             Priority = TitleBarButtonPriority,
-            ShowTooltip = () => QstWidgets.Tooltip(_L("Journal Progress") + "\n" + _L("Quests, unlocks, allied societies and custom deliveries"))
+            ShowTooltip = () => QstWidgets.Tooltip(_L("Journal Progress") + "\n" + _L("Quests, unlocks, allied societies and custom deliveries")),
         });
 
         TitleBarButtons.Add(new()

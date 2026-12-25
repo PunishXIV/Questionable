@@ -388,7 +388,7 @@ internal sealed partial class ActiveQuestComponent
     private void DrawNoQuestReason(float width)
     {
         using ImRaii.TextWrapDisposable wrap = ImRaii.TextWrapPos(ImGui.GetCursorPosX() + width);
-        if (pathDataUpdater.Status != _L("Idle") && (DateTime.Now - pathDataUpdater.StatusLastChanged).TotalSeconds < 30)
+        if (!string.Equals(pathDataUpdater.Status, _L("Idle"), StringComparison.Ordinal) && (DateTime.Now - pathDataUpdater.StatusLastChanged).TotalSeconds < 30)
         {
             ImGui.TextColored(QstTheme.TextMuted, pathDataUpdater.Status);
             if (ImGui.IsItemHovered())

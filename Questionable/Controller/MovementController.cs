@@ -46,7 +46,7 @@ internal sealed class MovementController
 
             if (_route.IsFaulted)
             {
-                if (MappingTheRealmIpc.FailureCode(_route.Exception) == MappingTheRealmIpc.TargetNotLoaded)
+                if (string.Equals(MappingTheRealmIpc.FailureCode(_route.Exception), MappingTheRealmIpc.TargetNotLoaded, StringComparison.Ordinal))
                 {
                     ClearLocalState();
                     return;

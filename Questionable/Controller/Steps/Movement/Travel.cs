@@ -413,7 +413,7 @@ internal static class Travel
 
             // Some targets have no known location; only the step's position works for them (1516).
             if (_route is { IsFaulted: true } byId && UseId && Task.Position != null &&
-                MappingTheRealmIpc.FailureCode(byId.Exception) == MappingTheRealmIpc.UnknownLocation)
+                string.Equals(MappingTheRealmIpc.FailureCode(byId.Exception), MappingTheRealmIpc.UnknownLocation, StringComparison.Ordinal))
             {
                 logger.LogInformation("MappingTheRealm couldn't route to {DataId} ({Reason}), trying the step's position",
                     Task.DataId, byId.Exception!.GetBaseException().Message);

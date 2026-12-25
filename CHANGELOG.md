@@ -6,3 +6,4 @@
 - Change: When something is missing for a quest, such as materia, Questionable sets it aside, goes on with other quests and comes back once you have it. Hover "set aside" in the main window to see what each quest waits for. -Kage
 - Change: Optional raids and dungeons no longer hold up your other quests. The setting for it is gone. -Kage
 - Change: The society dailies tooltip now says that the number is per day. -Kage
+- Bug fix: If you're still on a society's quest mount, Questionable now gets off before it picks up a quest in another zone. Before, every one of those quests failed with "no route". -Kage

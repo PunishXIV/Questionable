@@ -35,6 +35,16 @@ public sealed class TravelTests
         Assert.Null(QuestCleanUp.Issuer(quest, lights, [1016087]));
     }
 
+    [Theory]
+    [InlineData(0, 613u, true)]
+    [InlineData(0, 1188u, false)]
+    [InlineData(1, 613u, false)]
+    public void PickupInOtherZone_LeavesMount(byte sequence, uint giverZone, bool keeps)
+    {
+        QuestStep step = new(EInteractionType.AcceptQuest, 1051711, null, giverZone);
+        Assert.Equal(keeps, QuestCleanUp.KeepsForPickup(QuestTestData.Seq(sequence, step), step, 613));
+    }
+
     [Fact]
     public void OtherQuestOnMount_NoIssuerNeeded()
     {

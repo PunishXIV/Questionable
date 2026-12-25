@@ -306,7 +306,7 @@ internal sealed class ProfilesConfigComponent
 
         ImGui.TableNextColumn();
         List<ulong> ids = [.. characters.Select(x => ulong.Parse(x.ContentId, CultureInfo.InvariantCulture))];
-        bool all = ids.All(Configuration.Characters.EnabledIds.Contains);
+        bool all = ids.TrueForAll(Configuration.Characters.EnabledIds.Contains);
         if (QstWidgets.TickBox("Ticked", ref all))
         {
             Configuration.Characters.EnabledIds.RemoveAll(ids.Contains);
