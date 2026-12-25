@@ -1,6 +1,6 @@
 import { env, exports } from "cloudflare:workers";
 import { createScheduledController } from "cloudflare:test";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import worker, { prune, rateKey } from "../src/index";
 import { getStatus, resetStatusCache, type PathStatus } from "../src/status";
 
@@ -30,6 +30,10 @@ async function counts(): Promise<Counts> {
   return Object.fromEntries(Object.entries((await status()).quests).map(([quest, paths]) =>
     [quest, Object.fromEntries(Object.entries(paths).map(([path, s]) => [path, [s.worked, s.total]]))]));
 }
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 async function sha256Hex(text: string): Promise<string> {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
@@ -241,6 +245,20 @@ describe("report status", () => {
     expect(response.status).toBe(200);
     expect(response.headers.get("Content-Type")).toContain("text/html");
     expect(await response.text()).toContain("fetch(\"/v2/status\")");
+  });
+
+  it("lists the live paths' quests", async () => {
+    const fetched = vi.spyOn(globalThis, "fetch").mockImplementation(async () =>
+      Response.json(["1", "A7", "1189x2", "<b>", 5]));
+    const list = await exports.default.fetch("https://reports.test/v2/quests");
+    expect(await list.json()).toEqual({ quests: ["1", "A7", "1189x2"] });
+    expect(list.headers.get("Cache-Control")).toContain("max-age");
+
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    fetched.mockRejectedValue(new Error("down"));
+    const failed = await exports.default.fetch("https://reports.test/v2/quests");
+    expect(await failed.json()).toEqual({ quests: [] });
+    expect(failed.headers.get("Cache-Control")).toBe("no-store");
   });
 
   it("rate-limits fresh reads", async () => {
