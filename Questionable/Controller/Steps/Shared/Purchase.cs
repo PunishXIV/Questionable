@@ -1,5 +1,4 @@
 using FFXIVClientStructs.FFXIV.Client.Game;
-using Questionable.Controller.Steps.Movement;
 using static Questionable.Controller.Steps.ITaskExecutor;
 using LuminaItem = Lumina.Excel.Sheets.Item;
 
@@ -61,11 +60,13 @@ internal static class Purchase
         private static readonly TimeSpan LoadWait = TimeSpan.FromSeconds(30);
         private static readonly TimeSpan LoadRetry = TimeSpan.FromSeconds(2);
         private static readonly TimeSpan VendorWait = TimeSpan.FromSeconds(10);
+        private static readonly TimeSpan StopWait = TimeSpan.FromSeconds(15);
 
         private Guid? _operationId;
         private Task<uint?>? _vendor;
         private long _vendorAsked;
-        private long? _routeSeen;
+        private System.Threading.Tasks.Task? _stopped;
+        private long _stopAsked;
         private long? _completedAt;
         private long? _loadingSince;
         private long _lastTry;
@@ -91,7 +92,7 @@ internal static class Purchase
             _completedAt = null;
             _loadingSince = null;
             _vendor = null;
-            _routeSeen = null;
+            _stopped = null;
             _fightFirst = false;
             try
             {
@@ -157,8 +158,13 @@ internal static class Purchase
             _movementController.Stop();
             long now = TimeProvider.System.GetTimestamp();
             // MappingTheRealm refuses Knightshopper's route until the stopped one ends (1509).
-            _routeSeen ??= now;
-            if (Travel.Executor.WaitsForOldRoute(_mappingTheRealm?.IsBusy() == true, TimeProvider.System.GetElapsedTime(_routeSeen.Value)))
+            if (_stopped == null)
+            {
+                _stopped = _mappingTheRealm?.StopAsync() ?? System.Threading.Tasks.Task.CompletedTask;
+                _stopAsked = now;
+            }
+
+            if (WaitsForStop(_stopped.IsCompleted, TimeProvider.System.GetElapsedTime(_stopAsked)))
                 return true;
 
             // Knightshopper's own pick teleported a new Limsa character away from Summerford's vendor (463).
@@ -199,13 +205,15 @@ internal static class Purchase
 
         internal static bool WaitsForVendor(bool answered, TimeSpan waited) => !answered && waited < VendorWait;
 
+        internal static bool WaitsForStop(bool stopped, TimeSpan waited) => !stopped && waited < StopWait;
+
         internal static bool FightsFirst(bool started, bool inCombat) => !started && inCombat;
 
         private bool InCombat => _condition?[ConditionFlag.InCombat] == true;
 
         private ETaskResult UpdateBuying()
         {
-            if (_operationId == null && (_fightFirst || _loadingSince != null || _vendor != null || _routeSeen != null))
+            if (_operationId == null && (_fightFirst || _loadingSince != null || _vendor != null || _stopped != null))
             {
                 if (_vendor != null && WaitsForVendor(_vendor.IsCompleted, TimeProvider.System.GetElapsedTime(_vendorAsked)))
                     return ETaskResult.StillRunning;

@@ -386,19 +386,6 @@ public sealed class ImplicitStepsTests
     }
 
     [GameDataFact]
-    public void OnlySpot_NeedsLayoutAndSamePlace()
-    {
-        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
-            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
-
-        Vector3 baderon = gameData.LevelSpot(1000972, 128)!.Value;
-        Assert.True(gameData.IsOnlySpot(1000972, 128, baderon));
-        Assert.False(gameData.IsOnlySpot(1000972, 128, baderon + new Vector3(5, 0, 0)));
-        Assert.False(gameData.IsOnlySpot(1010548, 133, gameData.LevelSpot(1010548, 133)!.Value));
-        Assert.False(gameData.IsOnlySpot(2001467, 148, gameData.LayerPositions(2001467, 148)[0]));
-    }
-
-    [GameDataFact]
     public void ShippedEmptySequences_AreFillable()
     {
         using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(

@@ -73,7 +73,7 @@ internal sealed class StopConditionComponent : ConfigComponent
 
     private void DrawConditions()
     {
-        using Widgets.CardScope card = QstWidgets.TitledCard(_L("Stop the run when"));
+        using IDisposable section = QstWidgets.Section(_L("Stop the run when"));
 
         bool enabled = DrawSwitch(_L("Use stop conditions"),
             () => Configuration.Stop.Enabled,
@@ -82,7 +82,7 @@ internal sealed class StopConditionComponent : ConfigComponent
         using var disabled = ImRaii.Disabled(!enabled);
         using var indent = ImRaii.PushIndent();
 
-        DrawSwitch(_L("Stop at level"),
+        DrawCheck(_L("Stop at level"),
             () => Configuration.Stop.LevelToStopAfter,
             value => Configuration.Stop.LevelToStopAfter = value);
 
@@ -101,12 +101,12 @@ internal sealed class StopConditionComponent : ConfigComponent
                 value => Configuration.Stop.TargetLevel = value, 1, 100);
         }
 
-        DrawSwitch(_L("Stop when the Priority Quests list is empty"),
+        DrawCheck(_L("Stop when the Priority Quests list is empty"),
             () => Configuration.Stop.PriorityListEmpty,
             value => Configuration.Stop.PriorityListEmpty = value,
             _L("Questionable only does your Priority Quests, then stops instead of going on with the story or other quests."));
 
-        DrawSwitch(_L("Stop Do dailies before unlock and rank-up quests"),
+        DrawCheck(_L("Stop Do dailies before unlock and rank-up quests"),
             () => Configuration.Stop.BeforeRankUpQuests,
             value => Configuration.Stop.BeforeRankUpQuests = value,
             _L("Do dailies stops when a society's unlock or rank-up quest is next, so you can play it yourself. Start dailies again afterwards and it carries on."));
@@ -114,7 +114,7 @@ internal sealed class StopConditionComponent : ConfigComponent
 
     private void DrawQuestStops()
     {
-        using (QstWidgets.TitledCard(_L("Stop after completing any of these quests:")))
+        using (QstWidgets.Section(_L("Stop after completing any of these quests:")))
         {
             DrawQuestStopSection(
                 "Complete",
@@ -127,12 +127,12 @@ internal sealed class StopConditionComponent : ConfigComponent
                 },
                 withPreset: true);
 
-            DrawSwitch(_L("Remove from the list once completed"),
+            DrawCheck(_L("Remove from the list once completed"),
                 () => Configuration.Stop.RemoveWhenCompleteConditionMet,
                 value => Configuration.Stop.RemoveWhenCompleteConditionMet = value);
         }
 
-        using (QstWidgets.TitledCard(_L("Stop after accepting any of these quests:")))
+        using (QstWidgets.Section(_L("Stop after accepting any of these quests:")))
         {
             DrawQuestStopSection(
                 "Accept",
@@ -144,7 +144,7 @@ internal sealed class StopConditionComponent : ConfigComponent
 
     private void DrawAfterStop()
     {
-        using Widgets.CardScope card = QstWidgets.TitledCard(_L("After the run stops"));
+        using IDisposable section = QstWidgets.Section(_L("After the run stops"));
 
         // A saved pick that is no longer offered must not be reset.
         Configuration.EDestination[] destinations = Destinations.Contains(Configuration.Stop.Destination)
@@ -187,7 +187,7 @@ internal sealed class StopConditionComponent : ConfigComponent
             () => Configuration.Stop.EndAction, x => Configuration.Stop.EndAction = x,
             _L("What Questionable does once the commands have run. The game shows its own countdown, which you can cancel. With a character list, this waits for the last character."));
 
-        DrawSwitch(_L("Do this after a problem stop too (stuck, too many deaths, missing path)"),
+        DrawCheck(_L("Do this after a problem stop too (stuck, too many deaths, missing path)"),
             () => Configuration.Stop.RunAfterProblemStop, x => Configuration.Stop.RunAfterProblemStop = x,
             _L("Off: travel, commands and the action above only run after a normal finish (nothing left, a stop condition, or a stop button in the quest window). A character list also stops at a character that hit a problem."));
     }

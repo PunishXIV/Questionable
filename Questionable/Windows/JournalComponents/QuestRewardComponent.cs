@@ -33,9 +33,9 @@ internal sealed class QuestRewardComponent
 
     public void Draw()
     {
-        ImGui.Checkbox(_L("Show rewards from seasonal event quests"), ref _showEventRewards);
-        ImGui.Checkbox(_L("Hide unobtainable quests"), ref _hideUnobtainable);
-        ImGui.Checkbox(_L("Hide unlocked items"), ref _hideCompleted);
+        Genesis.Widgets.Check(_L("Show rewards from seasonal event quests"), ref _showEventRewards);
+        Genesis.Widgets.Check(_L("Hide unobtainable quests"), ref _hideUnobtainable);
+        Genesis.Widgets.Check(_L("Hide unlocked items"), ref _hideCompleted);
         ImGui.Spacing();
 
         ImGui.BulletText(
@@ -61,7 +61,7 @@ internal sealed class QuestRewardComponent
         };
     private unsafe void DrawChocoboPorterGroup()
     {
-        if (!ImGui.CollapsingHeader($"{_T<Addon>(2730)}###RewardChocoboPorter"))
+        if (!Genesis.Widgets.FoldSection($"{_T<Addon>(2730)}###RewardChocoboPorter"))
             return;
         var total = 0;
         var uiState = UIState.Instance();
@@ -116,7 +116,7 @@ internal sealed class QuestRewardComponent
 
     private void DrawAetheryteGroup()
     {
-        if (!ImGui.CollapsingHeader($"{_T<HowTo>(15)}###RewardAetheryte"))
+        if (!Genesis.Widgets.FoldSection($"{_T<HowTo>(15)}###RewardAetheryte"))
             return;
         switch (_aetheryteLoadState)
         {
@@ -169,7 +169,7 @@ internal sealed class QuestRewardComponent
 
     private void DrawGroup(string label, EItemRewardType type)
     {
-        if (!ImGui.CollapsingHeader($"{label}###Reward{type}"))
+        if (!Genesis.Widgets.FoldSection($"{label}###Reward{type}"))
             return;
 
         using ImRaii.TableDisposable table = journalTable.Begin($"Reward{type}", owned: true);
@@ -215,7 +215,7 @@ internal sealed class QuestRewardComponent
 
     private void DrawMentorRoulette()
     {
-        if (!ImGui.CollapsingHeader(_L("Duty Roulette: Mentor") + "###RewardMentorRoulette"))
+        if (!Genesis.Widgets.FoldSection(_L("Duty Roulette: Mentor") + "###RewardMentorRoulette"))
             return;
 
         using ImRaii.TableDisposable table = journalTable.Begin("RewardMentorRoulette");

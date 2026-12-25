@@ -141,7 +141,7 @@ internal sealed class StepFormComponent(
         }
 
         bool hasPosition = step.Position != null;
-        if (ImGui.Checkbox($"{_L("Position")}###HasPosition", ref hasPosition))
+        if (Genesis.Widgets.Check(_L("Position"), ref hasPosition))
         {
             step.Position = hasPosition ? Vector3.Zero : null;
             session.Dirty = true;
@@ -481,7 +481,7 @@ internal sealed class StepFormComponent(
             if (choice.Type == EDialogChoiceType.YesNo)
             {
                 bool yes = choice.Yes;
-                if (ImGui.Checkbox(_L("Yes"), ref yes))
+                if (Genesis.Widgets.Check(_L("Yes"), ref yes))
                 {
                     choice.Yes = yes;
                     session.Dirty = true;

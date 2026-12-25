@@ -108,10 +108,6 @@ internal sealed class QuestGameData : IDisposable
         LevelsForObject(dataId).Where(x => x.Territory.RowId == territoryId).Select(x => new Vector3(x.X, x.Y, x.Z)).Distinct().Take(2).ToArray()
             is [var spot] ? spot : null;
 
-    // By id MappingTheRealm fails for what isn't in the zone's layout (236), and goes to the usual spot when a quest moves the NPC (4358).
-    internal bool IsOnlySpot(uint dataId, uint territoryId, Vector3 position) =>
-        LayerPositions(dataId, territoryId) is [var spot] && Vector3.Distance(spot, position) <= 1;
-
     private Dictionary<uint, List<Vector3>> LayerPlacements(uint territoryId) => _layerPlacements.GetOrAdd(territoryId, ReadLayers);
 
     private Dictionary<uint, List<Vector3>> ReadLayers(uint territoryId)
@@ -179,7 +175,20 @@ internal sealed class QuestGameData : IDisposable
         return level is { Territory.RowId: > 0 } ? level : null;
     }
 
-    internal IReadOnlyList<string> TodoTexts(Quest quest)
+    internal string JournalText(ushort questId, byte sequence)
+    {
+        if (FindByQuestId(questId) is not { } quest)
+            return string.Empty;
+
+        IReadOnlyList<string> texts = TodoTexts(quest, playerLanguage: true);
+        return string.Join('\n', Enumerable.Range(0, Math.Min(texts.Count, quest.TodoParams.Count))
+            .Where(x => quest.TodoParams[x].ToDoCompleteSeq == sequence)
+            .Select(x => texts[x].Trim())
+            .Where(x => x.Length > 0)
+            .Distinct(StringComparer.Ordinal));
+    }
+
+    internal IReadOnlyList<string> TodoTexts(Quest quest, bool playerLanguage = false)
     {
         if (QuestFolder(quest, out string id) is not { } folder)
             return [];
@@ -187,7 +196,8 @@ internal sealed class QuestGameData : IDisposable
         ExcelSheet<QuestDialogueText>? sheet;
         try
         {
-            sheet = TextSheet<QuestDialogueText>($"quest/{folder}/{id}");
+            string name = $"quest/{folder}/{id}";
+            sheet = playerLanguage ? _gameData.Excel.GetSheet<QuestDialogueText>(name: name) : TextSheet<QuestDialogueText>(name);
         }
         catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or NotSupportedException)
         {

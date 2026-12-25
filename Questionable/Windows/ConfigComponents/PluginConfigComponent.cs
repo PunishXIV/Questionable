@@ -166,7 +166,7 @@ internal sealed class PluginConfigComponent
 
     public void DrawPage()
     {
-        using Genesis.Widgets.CardScope card = QstWidgets.TitledCard(_L("Plugins"));
+        using IDisposable section = QstWidgets.Section(_L("Plugins"));
         Draw(out bool allRequiredInstalled);
 
         ImGui.Spacing();

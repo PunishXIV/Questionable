@@ -48,15 +48,28 @@ public sealed class TravelTests
     }
 
     [Theory]
-    [InlineData(true, 3.5f, false, true)]
-    [InlineData(true, 3, false, false)]
-    [InlineData(false, 4.5f, false, false)]
-    [InlineData(false, 5.5f, false, true)]
-    [InlineData(true, 2.5f, true, true)]
-    [InlineData(false, 2.5f, true, true)]
-    [InlineData(false, 2, true, false)]
-    public void KeepWalking_StaysNearNpc(bool walking, float gap, bool resting, bool expected) =>
-        Assert.Equal(expected, Travel.Executor.KeepWalking(walking, gap, resting));
+    [InlineData(false, 3f, 5f)]
+    [InlineData(true, 1.8f, 2f)]
+    public void FollowRange_ClosesInOnRestingNpc(bool resting, float min, float max) =>
+        Assert.Equal((min, max), Travel.Executor.FollowRange(resting));
+
+    [Theory]
+    [InlineData(155u, 0.5f, true)]
+    [InlineData(155u, 5f, false)]
+    [InlineData(156u, 0.5f, false)]
+    [InlineData(157u, 0.5f, false)]
+    public void KnownSpot_OnlyWhenSingleAndClose(uint zone, float gap, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.IsOnlySpot(
+            [(155, Vector3.Zero), (156, Vector3.Zero), (156, new(50, 0, 0))], zone, new(gap, 0, 0)));
+
+    [Theory]
+    [InlineData(true, false, false, 2, true)]
+    [InlineData(true, false, false, 1, false)]
+    [InlineData(false, false, false, 5, false)]
+    [InlineData(true, true, false, 5, false)]
+    [InlineData(true, false, true, 5, false)]
+    public void StandingInFight_FightsBack(bool started, bool following, bool questMount, int seconds, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.FightsBack(started, following, questMount, TimeSpan.FromSeconds(seconds)));
 
     [Theory]
     [InlineData(true, true, true)]
@@ -85,20 +98,6 @@ public sealed class TravelTests
     [InlineData(EInteractionType.WaitForNpcAtPosition, 300u, false)]
     public void StepAfterFight_TravelsBack(EInteractionType type, uint? dataId, bool expected) =>
         Assert.Equal(expected, Travel.RedoAfterFight(new QuestStep { InteractionType = type, DataId = dataId }));
-
-    [Theory]
-    [InlineData("MappingTheRealm has no indexed location for base ID 395 in T155 (Coerthas Central Highlands).", true)]
-    [InlineData("local navigation stopped following the path at <25.2, 1.0, 0.4>", false)]
-    public void UnindexedTarget_UsesPosition(string message, bool expected) =>
-        Assert.Equal(expected, Travel.Executor.IsUnindexed(message));
-
-    [Theory]
-    [InlineData(true, 0, true)]
-    [InlineData(true, 14, true)]
-    [InlineData(true, 15, false)]
-    [InlineData(false, 0, false)]
-    public void OldRoute_WaitsUpTo15Seconds(bool pathing, int seconds, bool expected) =>
-        Assert.Equal(expected, Travel.Executor.WaitsForOldRoute(pathing, TimeSpan.FromSeconds(seconds)));
 
     [Theory]
     [InlineData(EInteractionType.WalkTo, false, true)]

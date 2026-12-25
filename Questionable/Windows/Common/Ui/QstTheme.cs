@@ -5,7 +5,6 @@ namespace Questionable.Windows.Common.Ui;
 internal static class QstTheme
 {
     public static Vector4 Accent => Theme.Colors.Accent.Main;
-    public static Vector4 AccentSoft => WithAlpha(Accent, Puni.AccentSoft.W);
     public static Vector4 Danger => Theme.Danger;
     public static Vector4 DangerButton => WithAlpha(Danger, 0.20f);
     public static Vector4 Amber => Theme.Warning;
@@ -18,7 +17,6 @@ internal static class QstTheme
     public static Vector4 TextMuted => Theme.Colors.Muted;
     public static Vector4 InputBg => Theme.Colors.Track;
     public static Vector4 Edge => Theme.Colors.PanelBorder;
-    public static Vector4 CardBg => Theme.Colors.Panel;
     public static Vector4 CardHovered => Theme.Choice == ThemeChoice.Punish ? Puni.PanelHover : WithAlpha(Text, 0.1f);
 
     public static Vector4 PanelDark => Theme.Colors.Track;
@@ -36,11 +34,7 @@ internal static class QstTheme
         internal WindowStyleScope()
         {
             Theme.Push();
-            bool ownTheme = !Theme.UseDalamudTheme;
-            _styles = ImRaii.PushStyle(ImGuiStyleVar.ChildRounding, 8f, ownTheme)
-                .Push(ImGuiStyleVar.ScrollbarSize, 10f, ownTheme)
-                .Push(ImGuiStyleVar.WindowBorderSize, 1f, ownTheme)
-                .Push(ImGuiStyleVar.WindowPadding, new Vector2(10, 9))
+            _styles = ImRaii.PushStyle(ImGuiStyleVar.WindowPadding, new Vector2(10, 9))
                 .Push(ImGuiStyleVar.ItemInnerSpacing, new Vector2(6, 4))
                 .Push(ImGuiStyleVar.CellPadding, new Vector2(4, 4));
         }

@@ -39,6 +39,18 @@ internal abstract class ConfigComponent(IDalamudPluginInterface pluginInterface,
         return value;
     }
 
+    protected bool DrawCheck(string label, Func<bool> get, Action<bool> set, string? help = null)
+    {
+        bool value = get();
+        if (Widgets.CheckRow(label, ref value, help))
+        {
+            set(value);
+            Save();
+        }
+
+        return value;
+    }
+
     protected void DrawNumber(string label, Func<int> get, Action<int> set, int min, int max, int step = 1, string? help = null)
     {
         int value = Math.Clamp(get(), min, max);
@@ -77,6 +89,21 @@ internal abstract class ConfigComponent(IDalamudPluginInterface pluginInterface,
                     ImGui.SetItemDefaultFocus();
             }
         }, help);
+    }
+
+    protected bool DrawFold(string title, string key, Dictionary<string, bool> states)
+    {
+        bool wasOpen = states.GetValueOrDefault(key);
+        // The saved state wins over ImGui's: a profile switch changes it.
+        ImGui.GetStateStorage().SetBool(ImGui.GetID($"###{key}"), wasOpen);
+        bool open = Widgets.FoldSection($"{title}###{key}", wasOpen);
+        if (open != wasOpen)
+        {
+            states[key] = open;
+            Save();
+        }
+
+        return open;
     }
 
     protected static string FormatLevel(int level, bool includePrefix = true)

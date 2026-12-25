@@ -11,9 +11,9 @@ internal sealed class NotificationConfigComponent
 
     public void Draw()
     {
-        using (QstWidgets.TitledCard(_L("Alerts")))
+        using (QstWidgets.Section(_L("Alerts")))
             DrawAlerts();
-        using (QstWidgets.TitledCard("NotificationMaster"))
+        using (QstWidgets.Section("NotificationMaster"))
             DrawNotificationMaster();
     }
 
@@ -29,11 +29,11 @@ internal sealed class NotificationConfigComponent
         using (ImRaii.PushIndent())
         {
             ImGui.TextDisabled(_L("Questionable needs you for a step (always)"));
-            DrawSwitch(_L("A stop condition is reached"),
+            DrawCheck(_L("A stop condition is reached"),
                 () => Configuration.Notifications.NotifyOnStopCondition, x => Configuration.Notifications.NotifyOnStopCondition = x);
-            DrawSwitch(_L("Questionable can't continue"),
+            DrawCheck(_L("Questionable can't continue"),
                 () => Configuration.Notifications.NotifyOnCriticalFailure, x => Configuration.Notifications.NotifyOnCriticalFailure = x);
-            DrawSwitch(_L("You or another plugin stops it"),
+            DrawCheck(_L("You or another plugin stops it"),
                 () => Configuration.Notifications.NotifyOnRequestedStop, x => Configuration.Notifications.NotifyOnRequestedStop = x,
                 _L("/qst stop, or a plugin such as Automaton or a Something Need Doing (SND) script. The Stop button never alerts."));
         }
@@ -62,13 +62,13 @@ internal sealed class NotificationConfigComponent
             () => Configuration.Notifications.Sound,
             v => Configuration.Notifications.Sound = v);
 
-        DrawSwitch(_L("Only when the game is not focused"),
+        DrawCheck(_L("Only when the game is not focused"),
             () => Configuration.Notifications.OnlyWhenUnfocused,
             value => Configuration.Notifications.OnlyWhenUnfocused = value);
-        DrawSwitch(_L("Show tray notification"),
+        DrawCheck(_L("Show tray notification"),
             () => Configuration.Notifications.ShowTrayMessage,
             value => Configuration.Notifications.ShowTrayMessage = value);
-        DrawSwitch(_L("Flash taskbar icon"),
+        DrawCheck(_L("Flash taskbar icon"),
             () => Configuration.Notifications.FlashTaskbar,
             value => Configuration.Notifications.FlashTaskbar = value);
 

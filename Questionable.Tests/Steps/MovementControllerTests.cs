@@ -17,13 +17,14 @@ public sealed class MovementControllerTests
         Assert.Equal(byId, MovementController.ById(kind));
 
     [Theory]
-    [InlineData(EMovementType.Combat, false, false, null)]
-    [InlineData(EMovementType.Combat, true, null, false)]
-    [InlineData(EMovementType.Quest, false, null, null)]
-    public void FightWalk_RidesWhenAllowed(EMovementType type, bool mayRide, bool? useMount, bool? useFlight)
+    [InlineData(EMovementType.Combat, false, true, false, null, null)]
+    [InlineData(EMovementType.Combat, true, true, null, null, true)]
+    [InlineData(EMovementType.Combat, true, false, null, false, null)]
+    [InlineData(EMovementType.Quest, false, true, null, null, null)]
+    public void FightWalk_RidesWhenAllowed(EMovementType type, bool mayRide, bool mayLand, bool? useMount, bool? useFlight, bool? lands)
     {
-        var options = MovementController.OptionsFor(type, mayRide);
-        Assert.Equal((useMount, useFlight), (options?.UseMount, options?.UseFlight));
+        var options = MovementController.OptionsFor(type, mayRide, mayLand);
+        Assert.Equal((useMount, useFlight, lands), (options?.UseMount, options?.UseFlight, options?.LandAndDismount));
         Assert.Null(options?.MinMountDistance);
         Assert.Null(options?.UseSprint);
     }
