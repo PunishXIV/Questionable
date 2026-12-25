@@ -94,7 +94,7 @@ export const DASHBOARD = `<!doctype html>
 const DAY = 86400000, RECENT_DAYS = 30;
 const GROUPS = [
   { key: "problems", title: "Has issues", cls: "red", note: "Unresolved problem, or 3+ players stopping at the same step, in the last 30 days" },
-  { key: "review", title: "Needs verification", cls: "amber", note: "Fewer than 5 recent successful runs and no recent verification" },
+  { key: "review", title: "Needs verification", cls: "amber", note: "No reports yet, or fewer than 5 recent successful runs and no recent verification" },
   { key: "working", title: "Verified", cls: "green", note: "Verified by an admin or 5 players' runs worked in the last 30 days" },
 ];
 const shown = new Set(GROUPS.map(g => g.key));
@@ -463,7 +463,8 @@ if (token) loadZips();
 async function load() {
   const summary = document.getElementById("summary");
   try {
-    const reply = await fetch("/v2/status");
+    const [reply, all] = await Promise.all([fetch("/v2/status"),
+      fetch("/v2/quests").then(async r => r.ok ? (await r.json()).quests : []).catch(() => [])]);
     if (!reply.ok) throw new Error(String(reply.status));
     const { at, quests } = await reply.json();
     const cutoff = Date.now() - RECENT_DAYS * DAY;
@@ -475,8 +476,12 @@ async function load() {
       if (result) rows.push({ quest, s, group: result[0], reason: result[1] });
     }
     rows.sort((a, b) => (b.s.lastProblemAt ?? b.s.lastReportAt ?? 0) - (a.s.lastProblemAt ?? a.s.lastReportAt ?? 0));
-    summary.textContent = rows.length + " quests with reports · data from " + new Date(at).toLocaleString() +
+    summary.textContent = rows.length + (all.length ? " of " + all.length : "") + " quests with reports · data from " + new Date(at).toLocaleString() +
       " (refreshes every 10 minutes)";
+    const none = { worked: 0, total: 0, recentProblems: 0, lastReportAt: null };
+    for (const quest of all.filter(q => !(q in quests)).sort((a, b) => a.localeCompare(b, "en", { numeric: true }))) {
+      rows.push({ quest, s: none, group: "review", reason: "No reports yet" });
+    }
     render();
     loadNames(rows.map(r => r.quest));
   } catch (e) {

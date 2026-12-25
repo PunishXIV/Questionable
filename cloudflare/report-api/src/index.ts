@@ -2,7 +2,7 @@ import { DASHBOARD } from "./dashboard";
 import { isSummaryTime, notifyZip, postDailySummary } from "./discord";
 import { deleteZip, downloadZip, listGroups, listZips, postZip, pruneZips } from "./logs";
 import { validateReport } from "./validate";
-import { getCachedStatus, getReportPage, resetStatusCache, resolveReport, verifyPath } from "./status";
+import { getCachedStatus, getQuestList, getReportPage, resetStatusCache, resolveReport, verifyPath } from "./status";
 
 const MAX_BODY_BYTES = 8 * 1024;
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -189,6 +189,10 @@ export default {
         const wantsFresh = url.searchParams.get("fresh") === "1";
         const limited = wantsFresh ? await rateLimited(env.ADMIN_IP_LIMITER, request) : null;
         return limited ?? await getCachedStatus(env, ctx, wantsFresh && await findAdmin(request, env) !== null);
+      }
+
+      if (url.pathname === "/v2/quests" && request.method === "GET") {
+        return await getQuestList();
       }
 
       if (url.pathname.startsWith("/v2/admin/")) {
