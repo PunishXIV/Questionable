@@ -79,17 +79,29 @@ internal static class Travel
         // A teleport takes away a society's quest mount (2178); carrying blocks teleports (5204).
         internal static readonly MappingTheRealmIpc.MovementOptions QuestMountOptions = new()
         {
-            UseMount = true, UseAetherytes = false, UseAethernet = false, UseWarps = false, UseChocoboPorter = false,
+            UseMount = true,
+            UseAetherytes = false,
+            UseAethernet = false,
+            UseWarps = false,
+            UseChocoboPorter = false,
         };
         internal static readonly MappingTheRealmIpc.MovementOptions CarryOptions = new()
         {
-            UseMount = false, UseSprint = false, UseAetherytes = false, UseAethernet = false, UseWarps = false,
+            UseMount = false,
+            UseSprint = false,
+            UseAetherytes = false,
+            UseAethernet = false,
+            UseWarps = false,
             UseChocoboPorter = false,
         };
         // A teleport leaves the area where a quest's borrowed outfit lasts (4403).
         internal static readonly MappingTheRealmIpc.MovementOptions GuiseOptions = new()
         {
-            UseAetherytes = false, UseAethernet = false, UseWarps = false, UseChocoboPorter = false, StayInZone = true,
+            UseAetherytes = false,
+            UseAethernet = false,
+            UseWarps = false,
+            UseChocoboPorter = false,
+            StayInZone = true,
         };
         private const uint VesperBayTicket = 30362;
         internal static readonly Vector3 VesperBay = new(-408.92343f, 23.167036f, -351.16223f);

@@ -63,7 +63,8 @@ public sealed class StepFormComponentTests
     {
         var step = new QuestStep(EInteractionType.Craft, null, null, 132)
         {
-            ItemId = 5371, ItemCount = 1,
+            ItemId = 5371,
+            ItemCount = 1,
             SkipConditions = new() { StepIf = new() { Item = new() { NotInInventory = false } } },
         };
         Assert.Single(StepFormComponent.Problems(step));
