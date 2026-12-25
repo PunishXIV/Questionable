@@ -17,28 +17,8 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 397,
       "Comment": "Buy 3x Chysahl Green from marketboard, or wait for 8am/pm ET",
-      "Steps": [
-        {
-          "InteractionType": "EquipRecommended"
-        },
-        {
-          "InteractionType": "Gather",
-          "ItemsToGather": [
-            {
-              "ItemId": 12900,
-              "ItemCount": 3
-            }
-          ],
-          "GatheringPoint": 344
-        },
-        {
-          "DataId": 1013245,
-          "TerritoryId": 419,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,

@@ -23,6 +23,7 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
     private const uint JobItem = 100;
     private const int MaxFlags = 8;
     private const uint RaidContent = 5;
+    private const int DeliveryCount = 6;
 
     private readonly ConcurrentDictionary<ushort, QuestScriptAnalysis> _scripts = [];
     private readonly ConcurrentDictionary<ushort, ProgressBits?> _bits = [];
@@ -44,6 +45,8 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         public IReadOnlyList<(uint Row, byte Grade)>? Materia { get; init; }
         public EExtendedClassJob? Job { get; init; }
         public bool Gather { get; init; }
+        public ushort Collectability { get; init; }
+        public bool Delivery { get; init; }
     }
 
     internal readonly record struct Marker(byte Stage, uint Id, uint TerritoryId, Vector3 Position);
@@ -188,8 +191,9 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
     {
         if (item.Job is null or EExtendedClassJob.DoH && _craftable.Value.Contains(item.ItemId))
             return EInteractionType.Craft;
-        // The game data doesn't say how good a collectable has to be (4997).
-        if (!item.Gather || item.HighQuality || gameData.GameData.GetExcelSheet<Item>()!.GetRowOrDefault(item.ItemId) is not { IsCollectable: false })
+        // Outside deliveries the game data doesn't say how good a collectable has to be.
+        if (!item.Gather || item.HighQuality ||
+            (item.Collectability == 0 && gameData.GameData.GetExcelSheet<Item>()!.GetRowOrDefault(item.ItemId) is not { IsCollectable: false }))
             return null;
         return _fish.Value.Contains(item.ItemId) ? EInteractionType.Fish
             : _gathered.Value.Contains(item.ItemId) ? EInteractionType.Gather : null;
@@ -207,7 +211,9 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
             step.ItemQuality = item.HighQuality ? EItemQuality.HQ : EItemQuality.Any;
         }
         else
-            step.ItemsToGather = [new GatheredItem { ItemId = item.ItemId, ItemCount = item.Count }];
+            step.ItemsToGather = [new GatheredItem { ItemId = item.ItemId, ItemCount = item.Count, Collectability = item.Collectability }];
+        if (item.Delivery)
+            step.SkipConditions = NotInNewGamePlus();
         return new(source, 0, territoryId, default) { Setup = step };
     }
 
@@ -264,6 +270,8 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
     {
         if (_handIns.TryGetValue(questId, out IReadOnlyList<StageItem>? handIns))
             return handIns;
+        if (DeliveryOf(quest) is { } delivery)
+            return _handIns[questId] = [delivery];
 
         QuestSymbols symbols = QuestSymbols.From(quest);
         HashSet<uint> wanted = [.. symbols.All.Where(x => x.Key.StartsWith("RITEM", StringComparison.Ordinal)).Select(x => x.Value)];
@@ -282,6 +290,30 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
                     .SelectMany(x => x.ItemId == JobItem ? PerJob(x, quest) : [x]),
             ];
     }
+
+    // A quest with more stages is story, even at a delivery NPC (4136).
+    private StageItem? DeliveryOf(ExcelQuest quest)
+    {
+        if (quest.TodoParams.Any(x => x.ToDoCompleteSeq is not (0 or 255)))
+            return null;
+
+        uint npc = quest.TargetEnd.RowId;
+        int level = quest.ClassJobLevel[0];
+        foreach (var shop in gameData.GameData.GetExcelSheet<SharlayanCraftWorks>()!.Where(x => x.Questgiver.RowId == npc))
+            foreach (var item in gameData.GameData.GetExcelSheet<SharlayanCraftWorksSupply>()!.GetRow(shop.RowId).Item.Where(x => x.Level == level))
+                return Delivery(npc, item.ItemId.RowId, item.CollectabilityMid, item.CollectabilityHigh);
+        foreach (var shop in gameData.GameData.GetExcelSheet<BankaCraftWorks>()!.Where(x => x.Questgiver.RowId == npc))
+            foreach (var item in gameData.GameData.GetExcelSheet<BankaCraftWorksSupply>()!.GetRow(shop.RowId).Item.Where(x => x.Level == level))
+                return Delivery(npc, item.ItemId.RowId, item.Collectability.Value.CollectabilityLow, item.Collectability.Value.CollectabilityMid);
+        return null;
+    }
+
+    private StageItem Delivery(uint npc, uint itemId, ushort lowest, ushort best) => new(255, npc, itemId, DeliveryCount, false)
+    {
+        Delivery = true,
+        Gather = !_craftable.Value.Contains(itemId),
+        Collectability = _fish.Value.Contains(itemId) ? lowest : best,
+    };
 
     private static IEnumerable<QuestClassJobSupply> SupplyOf(ExcelQuest quest) =>
         quest.QuestClassJobSupply.RowId != 0 && quest.QuestClassJobSupply.ValueNullable is { } rows ? rows.Where(x => x.Item.RowId != 0) : [];
@@ -371,9 +403,11 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
     {
         Setup = new QuestStep(type, null, null, territoryId)
         {
-            SkipConditions = new() { StepIf = new() { ExtraCondition = EExtraSkipCondition.NewGamePlus } },
+            SkipConditions = NotInNewGamePlus(),
         },
     };
+
+    private static SkipConditions NotInNewGamePlus() => new() { StepIf = new() { ExtraCondition = EExtraSkipCondition.NewGamePlus } };
 
     // Companions and lifts are listed like the targets that count (4360).
     internal static IReadOnlyList<StageTarget> Counted(IReadOnlyList<StageTarget> targets, Func<byte, int> neededIn, Func<uint, ProgressBits.Tick?> tickOf)

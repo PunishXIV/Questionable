@@ -28,34 +28,8 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 817,
       "Comment": "These stairs have very annoying collision. We haven't yet found a 100% reliable approach.",
-      "Steps": [
-        {
-          "DataId": 2009890,
-          "InteractionType": "UseItem",
-          "ItemId": 2002552,
-          "CompletionQuestVariablesFlags": [null, null, null, null, null, 16]
-        },
-        {
-          "DataId": 2009887,
-          "InteractionType": "UseItem",
-          "ItemId": 2002552,
-          "CompletionQuestVariablesFlags": [null, null, null, null, null, 128]
-        },
-        {
-          "DataId": 2009888,
-          "InteractionType": "UseItem",
-          "ItemId": 2002552,
-          "CompletionQuestVariablesFlags": [null, null, null, null, null, 64]
-        },
-        {
-          "DataId": 2009889,
-          "InteractionType": "UseItem",
-          "ItemId": 2002552,
-          "CompletionQuestVariablesFlags": [null, null, null, null, null, 32]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,

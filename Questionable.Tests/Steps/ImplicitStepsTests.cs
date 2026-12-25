@@ -184,6 +184,45 @@ public sealed class ImplicitStepsTests
     }
 
     [GameDataFact]
+    public void Delivery_GetsSheetItem()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+        StageTargets stages = GameStages.Create(gameData);
+
+        Check(4133, EInteractionType.Craft, 35588, 0);
+        Check(4158, EInteractionType.Gather, 35603, 600);
+        Check(4165, EInteractionType.Fish, 35607, 503);
+        Check(4980, EInteractionType.Craft, 43894, 0);
+        Check(4991, EInteractionType.Gather, 43900, 600);
+        Check(4997, EInteractionType.Fish, 43903, 47);
+
+        void Check(ushort id, EInteractionType type, uint itemId, int collectability)
+        {
+            IReadOnlyList<StageTarget> targets = stages.For(id, 255);
+            QuestStep step = targets[0].Setup!;
+            GatheredItem? gathered = step.ItemsToGather.SingleOrDefault();
+
+            Assert.Equal((type, itemId, 6, collectability),
+                (step.InteractionType, step.ItemId ?? gathered!.ItemId, step.ItemCount ?? gathered!.ItemCount, gathered?.Collectability ?? 0));
+            Assert.Equal(EExtraSkipCondition.NewGamePlus, step.SkipConditions!.StepIf!.ExtraCondition);
+            Assert.Equal(EInteractionType.CompleteQuest, Assert.Single(targets.Skip(1)).Type);
+            Assert.False(stages.NeedsPath(id));
+        }
+    }
+
+    [GameDataFact]
+    public void DeliveryNpcStory_KeepsItsItem()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+
+        QuestStep step = Assert.Single(GameStages.Create(gameData).For(4136, 255).Select(x => x.Setup).OfType<QuestStep>());
+
+        Assert.Equal((35836u, 1, null), (step.ItemId!.Value, step.ItemCount!.Value, step.SkipConditions));
+    }
+
+    [GameDataFact]
     public void HandIns_ReadFromGame()
     {
         using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
@@ -196,9 +235,8 @@ public sealed class ImplicitStepsTests
         Assert.Equal(["Interact 1025770 DoH", "Craft 22725 DoH", "Gather 22621 Miner", "Gather 22647 Botanist", "Fish 22673 Fisher", "Interact 1025769"], Steps(3103, 2));
         Assert.Equal(["Interact 1025642 DoH", "Craft 22726 DoH", "Gather 22622 Miner", "Gather 22648 Botanist", "Fish 22674 Fisher", "CompleteQuest 1025602"], Steps(3105, 255));
         Assert.Equal("Interact 1044042", Steps(4607, 1)[^1]);
-        Assert.Equal(["CompleteQuest 1047097"], Steps(4997, 255));
         Assert.Equal(["EquipRecommended ", "Gather 5124", "CompleteQuest 1002298"], Steps(602, 255));
-        Assert.True(stages.NeedsPath(4997));
+        Assert.True(stages.NeedsPath(232));
         Assert.Equal(["Craft 2670", "Craft 3322", "CompleteQuest 1003818"], Steps(590, 255));
         Assert.Equal((5276u, 12, EItemQuality.Any), Craft(135));
         Assert.Equal((3823u, 1, EItemQuality.HQ), Craft(593));

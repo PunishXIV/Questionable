@@ -28,15 +28,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 819,
-      "Comment": "Fishing turn-ins will need to be done manually",
-      "Steps": [
-        {
-          "DataId": 1027237,
-          "InteractionType": "CompleteQuest",
-          "$": "No next quest, since that requires turn-ins before being available"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

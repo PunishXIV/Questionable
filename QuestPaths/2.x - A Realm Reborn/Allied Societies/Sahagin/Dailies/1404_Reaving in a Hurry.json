@@ -9,41 +9,9 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 138,
       "Comment": "Doesn't work if the FATE Watch Your Tongue is active,\nas all the normal mob spawns are FATE mobs instead",
-      "Steps": [
-        {
-          "Position": [-423.56384, -40.76118, -220.52809],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 773,
-              "MinimumKillCount": 1
-            },
-            {
-              "DataId": 2878,
-              "MinimumKillCount": 1
-            },
-            {
-              "DataId": 776,
-              "MinimumKillCount": 1
-            },
-            {
-              "DataId": 2879,
-              "MinimumKillCount": 1
-            },
-            {
-              "DataId": 774,
-              "MinimumKillCount": 1
-            },
-            {
-              "DataId": 2880,
-              "MinimumKillCount": 1
-            }
-          ]
-        }
-      ]
+      "Position": [-423.56384, -40.76118, -220.52809],
+      "Steps": []
     },
     {
       "Sequence": 255,

@@ -10,27 +10,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "Position": [445.06152, 138.58499, -144.78017],
-          "TerritoryId": 961,
-          "InteractionType": "Fish",
-          "ItemsToGather": [
-            {
-              "ItemId": 35607,
-              "ItemCount": 6,
-              "Collectability": 503
-            }
-          ],
-          "SkipConditions": { "StepIf": { "ExtraCondition": "NewGamePlus" } }
-        },
-        {
-          "DataId": 1038551,
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1038551 (T'laqa Tia)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

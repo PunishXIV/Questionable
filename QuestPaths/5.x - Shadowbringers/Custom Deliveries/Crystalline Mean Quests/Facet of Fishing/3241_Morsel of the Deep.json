@@ -29,39 +29,8 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 818,
       "Comment": "Fish for 1x Prospero Eel (!) using Moyebi Shrimp or Versatile Lure",
-      "Steps": [
-        {
-          "$": "Teleport and fly to fishing hole",
-          "Position": [463.6224, 312.5834, -292.67758],
-          "InteractionType": "WalkTo",
-          "SkipConditions": {
-            "StepIf": {
-              "NearPosition": {
-                "Position": [463.6224, 312.5834, -292.67758],
-                "TerritoryId": 818,
-                "MaximumDistance": 20
-              }
-            }
-          }
-        },
-        {
-          "Comment": "Fish for 1x Prospero Eel (!) using Moyebi Shrimp or Versatile Lure",
-          "InteractionType": "Fish",
-          "ItemsToGather": [
-            {
-              "ItemId": 26751,
-              "ItemCount": 1
-            }
-          ]
-        },
-        {
-          "DataId": 1027237,
-          "TerritoryId": 819,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,

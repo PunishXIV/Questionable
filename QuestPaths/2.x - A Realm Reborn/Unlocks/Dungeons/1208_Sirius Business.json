@@ -13,14 +13,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 138,
       "Comment": "Must complete dungeon and Why So Sirius quest\nfor the Hard mode quest to be available",
-      "Steps": [
-        {
-          "DataId": 1006503,
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }
