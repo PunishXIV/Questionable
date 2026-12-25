@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Questionable.External;
 using Xunit;
 
@@ -5,53 +6,40 @@ namespace Questionable.Tests.Steps;
 
 public sealed class YesAlreadyIpcTests
 {
+    private const string Name = "Questionable";
+
     [Fact]
-    public void Enabled_OffForRunThenBackOn()
+    public void Run_PausesOnceThenResumes()
     {
-        var (set, owned) = YesAlreadyIpc.DecideToggle(hasActiveQuest: true, isEnabled: true, disabledByQuestionable: false);
-        Assert.Equal(false, set);
-        Assert.True(owned);
+        HashSet<string> requests = [];
 
-        (set, owned) = YesAlreadyIpc.DecideToggle(hasActiveQuest: true, isEnabled: false, disabledByQuestionable: owned);
-        Assert.Null(set);
-        Assert.True(owned);
+        Assert.True(YesAlreadyIpc.SetPaused(requests, Name, true));
+        Assert.False(YesAlreadyIpc.SetPaused(requests, Name, true));
+        Assert.Contains(Name, requests);
 
-        (set, owned) = YesAlreadyIpc.DecideToggle(hasActiveQuest: false, isEnabled: false, disabledByQuestionable: owned);
-        Assert.Equal(true, set);
-        Assert.False(owned);
-    }
-
-    [Theory]
-    [InlineData(true)]
-    [InlineData(false)]
-    public void DisabledByUser_IsNeverTurnedOn(bool hasActiveQuest)
-    {
-        var (set, owned) = YesAlreadyIpc.DecideToggle(hasActiveQuest, isEnabled: false, disabledByQuestionable: false);
-        Assert.Null(set);
-        Assert.False(owned);
+        Assert.True(YesAlreadyIpc.SetPaused(requests, Name, false));
+        Assert.False(YesAlreadyIpc.SetPaused(requests, Name, false));
+        Assert.Empty(requests);
     }
 
     [Fact]
-    public void UserEnablesYesAlready_KeepsItEnabled()
+    public void Resume_KeepsOtherPluginsPause()
     {
-        var (set, owned) = YesAlreadyIpc.DecideToggle(hasActiveQuest: true, isEnabled: true, disabledByQuestionable: true);
-        Assert.Null(set);
-        Assert.True(owned);
+        HashSet<string> requests = ["Other", Name];
 
-        (set, owned) = YesAlreadyIpc.DecideToggle(hasActiveQuest: false, isEnabled: true, disabledByQuestionable: owned);
-        Assert.Null(set);
-        Assert.False(owned);
+        YesAlreadyIpc.SetPaused(requests, Name, false);
 
-        (set, owned) = YesAlreadyIpc.DecideToggle(hasActiveQuest: true, isEnabled: true, disabledByQuestionable: owned);
-        Assert.Equal(false, set);
-        Assert.True(owned);
+        Assert.Equal(["Other"], requests);
     }
 
     [Fact]
-    public void IdleWithoutControl_DoesNothing()
+    public void YesAlreadyReload_PausesAgain()
     {
-        var (set, owned) = YesAlreadyIpc.DecideToggle(hasActiveQuest: false, isEnabled: true, disabledByQuestionable: false);
-        Assert.Null(set);
-        Assert.False(owned);
+        HashSet<string> requests = [];
+        YesAlreadyIpc.SetPaused(requests, Name, true);
+        requests.Clear();
+
+        Assert.True(YesAlreadyIpc.SetPaused(requests, Name, true));
+        Assert.Contains(Name, requests);
     }
 }

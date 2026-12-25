@@ -9,6 +9,7 @@ internal sealed class LifestreamIpc : Ipc, IDisposable
     [EzIPC("IsBusy")] private readonly Func<bool> _isBusy = null!;
     [EzIPC("CanAutoLogin")] private readonly Func<bool> _canAutoLogin = null!;
     [EzIPC("ChangeCharacter")] private readonly Func<string, string, ErrorCode> _changeCharacter = null!;
+    [EzIPC("ChangeWorldById")] private readonly Func<uint, bool> _changeWorld = null!;
     [EzIPC("EnqueueInnShortcut")] private readonly Action<int?> _innShortcut = null!;
     [EzIPC("EnqueuePropertyShortcut")] private readonly Action<EPropertyType, EHouseEnterMode?> _propertyShortcut = null!;
     [EzIPC("HasApartment")] private readonly Func<bool?> _hasApartment = null!;
@@ -44,6 +45,13 @@ internal sealed class LifestreamIpc : Ipc, IDisposable
     public bool IsBusy => IpcInvoke.SafeFunc(() => _isBusy(), fallback: false);
 
     public bool IsAtTitleScreen => IpcInvoke.SafeFunc(() => _canAutoLogin(), fallback: false);
+
+    public void GoHome()
+    {
+        bool started = IpcInvoke.SafeFunc(() => _changeWorld(Svc.PlayerState.HomeWorld.RowId), false, _logger,
+            "Unable to ask Lifestream for the home world");
+        _logger.LogInformation("Asked Lifestream to go to the home world: {Started}", started);
+    }
 
     public bool GoInside(EPropertyType type)
     {

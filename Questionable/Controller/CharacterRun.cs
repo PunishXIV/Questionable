@@ -36,7 +36,6 @@ internal sealed class CharacterRun : IDisposable
     private readonly QuestController _questController;
     private readonly QuestStarter _questStarter;
     private readonly ConfigShare _configShare;
-    private readonly ICommandManager _commandManager;
     private readonly QuestStopPolicy _stopPolicy;
     private readonly IClientState _clientState;
     private readonly IObjectTable _objectTable;
@@ -58,7 +57,7 @@ internal sealed class CharacterRun : IDisposable
 
     public CharacterRun(Configuration configuration, AutoRetainerIpc autoRetainer, LifestreamIpc lifestream,
         NotificationMasterIpc notifications, QuestController questController, QuestStarter questStarter,
-        ConfigShare configShare, AetheryteFunctions aetheryteFunctions, ICommandManager commandManager, QuestStopPolicy stopPolicy, IClientState clientState, IObjectTable objectTable, ICondition condition,
+        ConfigShare configShare, AetheryteFunctions aetheryteFunctions, QuestStopPolicy stopPolicy, IClientState clientState, IObjectTable objectTable, ICondition condition,
         IFramework framework, IChatGui chatGui, ILogger<CharacterRun> logger, IQuestGameState gameState,
         IDalamudPluginInterface pluginInterface)
     {
@@ -72,7 +71,6 @@ internal sealed class CharacterRun : IDisposable
         _questStarter = questStarter;
         _configShare = configShare;
         _aetheryteFunctions = aetheryteFunctions;
-        _commandManager = commandManager;
         _stopPolicy = stopPolicy;
         _clientState = clientState;
         _objectTable = objectTable;
@@ -365,7 +363,7 @@ internal sealed class CharacterRun : IDisposable
                 return true;
 
             case EShareTrip.HomeWorld:
-                _commandManager.ProcessCommand("/li");
+                _lifestream.GoHome();
                 break;
 
             default:

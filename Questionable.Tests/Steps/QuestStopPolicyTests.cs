@@ -198,6 +198,20 @@ public sealed class QuestStopPolicyTests
     }
 
     [Fact]
+    public void HomeWorld_AsksLifestream()
+    {
+        var configuration = Config();
+        configuration.Stop.Destination = Configuration.EDestination.HomeWorld;
+        List<string> effects = [];
+        var policy = new QuestStopPolicy(configuration, _ => effects.Add("notify"), _ => { }, effects.Add,
+            Substitute.For<IChatGui>(), NullLogger<QuestStopPolicy>.Instance, goHome: () => effects.Add("home"));
+
+        policy.Apply("Skip", true, finished: true);
+
+        Assert.Equal(["notify", "home"], effects);
+    }
+
+    [Fact]
     public void NoLifestream_SkipsTravel()
     {
         var configuration = Config();
@@ -258,7 +272,6 @@ public sealed class QuestStopPolicyTests
 
     [Theory]
     [InlineData(0, null)]
-    [InlineData(1, "/li")]
     [InlineData(2, "/li auto")]
     [InlineData(3, "/li inn")]
     [InlineData(6, "/li apt")]
