@@ -35,19 +35,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "Comment": "Taking sidequest to ensure we have\nenough XP for lv10",
-          "DataId": 1003898,
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 163
-        },
-        {
-          "DataId": 1001353,
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

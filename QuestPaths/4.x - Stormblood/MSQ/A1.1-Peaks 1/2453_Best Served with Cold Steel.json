@@ -9,23 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1019517,
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 2639
-        },
-        {
-          "DataId": 2007955,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [
-            8048,
-            8049
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

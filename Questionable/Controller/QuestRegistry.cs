@@ -31,6 +31,7 @@ internal sealed class QuestRegistry : IDisposable
     private readonly TerritoryData _territoryData;
     private CancellationTokenSource? _projectLoad;
     private List<Ready>? _untested;
+    private CheckedQuests? _listed;
     private bool _showsUntested;
 
     public QuestRegistry(
@@ -80,6 +81,7 @@ internal sealed class QuestRegistry : IDisposable
         _projectLoad?.Cancel();
         _projectLoad = null;
         _untested = null;
+        _listed = null;
         _questValidator.Reset();
         _quests.Clear();
         _cfcSteps.Clear();
@@ -292,24 +294,25 @@ internal sealed class QuestRegistry : IDisposable
         {
             try
             {
-                List<Ready> listed = Checked(CheckedQuests.ReadFrom(projectDirectory));
+                CheckedQuests? list = CheckedQuests.ReadFrom(projectDirectory);
+                List<Ready> listed = Checked(list);
                 List<ParsedQuest> quests = ReadProject(projectDirectory, token);
                 // Filling takes seconds; on the game's thread the game freezes meanwhile.
                 foreach (Ready quest in listed)
                 {
                     token.ThrowIfCancellationRequested();
-                    FillSteps(quest.Id, quest.Root, quest.PickUps);
+                    FillSteps(quest.Id, quest.Root, list);
                 }
 
                 foreach (ParsedQuest quest in quests)
                 {
                     token.ThrowIfCancellationRequested();
-                    FillSteps(quest.QuestId, quest.Root);
+                    FillSteps(quest.QuestId, quest.Root, list);
                 }
 
                 HashSet<ElementId> known = [.. listed.Select(x => x.Id), .. quests.Select(x => x.QuestId)];
                 List<Ready> untested = Untested(known.Contains, token);
-                await _framework.RunOnFrameworkThread(() => ApplyProject(listed, quests, untested, load)).ConfigureAwait(false);
+                await _framework.RunOnFrameworkThread(() => ApplyProject(list, listed, quests, untested, load)).ConfigureAwait(false);
             }
             catch (OperationCanceledException)
             {
@@ -358,13 +361,14 @@ internal sealed class QuestRegistry : IDisposable
             ReadDirectory(childDirectory, quests, token);
     }
 
-    private void ApplyProject(List<Ready> listed, List<ParsedQuest> quests, List<Ready> untested, CancellationTokenSource load)
+    private void ApplyProject(CheckedQuests? list, List<Ready> listed, List<ParsedQuest> quests, List<Ready> untested, CancellationTokenSource load)
     {
         if (_projectLoad != load || load.IsCancellationRequested)
             return;
 
         _projectLoad = null;
         load.Dispose();
+        _listed = list;
         foreach (Ready quest in listed)
             AddQuest(quest.Id, quest.Root, quest.Info, Quest.ESource.ProjectDirectory, filled: true);
         foreach (ParsedQuest quest in quests)
@@ -471,7 +475,7 @@ internal sealed class QuestRegistry : IDisposable
 
     internal sealed record ParsedQuest(ElementId QuestId, JsonNode Node, QuestRoot Root);
 
-    internal sealed record Ready(ElementId Id, QuestRoot Root, IQuestInfo Info, Func<byte, IReadOnlyList<ushort>>? PickUps = null);
+    internal sealed record Ready(ElementId Id, QuestRoot Root, IQuestInfo Info);
 
     private static ParsedQuest? ParseQuest(string fileName, Stream stream)
     {
@@ -491,12 +495,12 @@ internal sealed class QuestRegistry : IDisposable
         AddQuest(parsed.QuestId, parsed.Root, _questData.GetQuestInfo(parsed.QuestId), source, filled);
     }
 
-    private void FillSteps(ElementId questId, QuestRoot root, Func<byte, IReadOnlyList<ushort>>? pickUps = null)
+    private void FillSteps(ElementId questId, QuestRoot root, CheckedQuests? listed)
     {
         if (!ImplicitSteps.Place(root, _stageTargets.SpotOf))
             _logger.LogWarning("Quest {QuestId} has a step without a position the game data doesn't know either", questId);
         if (!ImplicitSteps.Fill(root, stage => questId is QuestId quest
-                ? [.. (pickUps?.Invoke(stage) ?? []).Select(_stageTargets.PickUp).OfType<StageTarget>(), .. _stageTargets.For(quest.Value, stage)]
+                ? [.. (listed?.PickUpsOf(quest.Value, stage) ?? []).Select(_stageTargets.PickUp).OfType<StageTarget>(), .. _stageTargets.For(quest.Value, stage)]
                 : []))
             _logger.LogWarning("Quest {QuestId} has an empty sequence the game data can't fill", questId);
     }
@@ -504,7 +508,7 @@ internal sealed class QuestRegistry : IDisposable
     private void AddQuest(ElementId questId, QuestRoot root, IQuestInfo info, Quest.ESource source, bool filled = false)
     {
         if (!filled)
-            FillSteps(questId, root);
+            FillSteps(questId, root, _listed);
 
         _quests[questId] = new Quest
         {
@@ -517,10 +521,11 @@ internal sealed class QuestRegistry : IDisposable
 
     private uint AddChecked(CheckedQuests? listed, Quest.ESource source)
     {
+        _listed = listed;
         List<Ready> quests = Checked(listed);
         foreach (Ready quest in quests)
         {
-            FillSteps(quest.Id, quest.Root, quest.PickUps);
+            FillSteps(quest.Id, quest.Root, listed);
             AddQuest(quest.Id, quest.Root, quest.Info, source, filled: true);
         }
         return (uint)quests.Count;
@@ -537,7 +542,7 @@ internal sealed class QuestRegistry : IDisposable
             QuestId questId = new(id);
             // The list can be newer than this client's game.
             if (_questData.TryGetQuestInfo(questId, out IQuestInfo? info))
-                quests.Add(new(questId, listed.CreateRoot(id, _stageTargets.Stages(id)), info, stage => listed.PickUpsOf(id, stage)));
+                quests.Add(new(questId, listed.CreateRoot(id, _stageTargets.Stages(id)), info));
         }
 
         return quests;

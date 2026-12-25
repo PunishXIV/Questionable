@@ -65,7 +65,7 @@ internal static class Travel
         public bool ShouldRedoOnInterrupt() => Redo;
 
         public override string ToString() => AnyOf != null
-            ? $"Travel(nearest of {string.Join(", ", AnyOf)})"
+            ? $"Travel(nearest of {AnyOf.Length})"
             : $"Travel({TerritoryData.GetNameAndId(TerritoryId)})";
     }
 
@@ -205,9 +205,9 @@ internal static class Travel
                 return;
 
             _waiting = false;
-            if (Task.AnyOf is { } objects)
+            if (Task.AnyOf is { } targets)
             {
-                _route = mappingTheRealm.TravelToNearest(objects);
+                _route = mappingTheRealm.TravelToNearest(targets);
                 return;
             }
 

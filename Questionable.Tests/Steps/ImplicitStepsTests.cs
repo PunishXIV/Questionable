@@ -1,9 +1,13 @@
 using System.Globalization;
 using System.Numerics;
+using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Text.Json;
 using Questionable.AutoGen;
+using Questionable.Controller;
 using Questionable.Data;
 using Questionable.Domain;
+using Questionable.Model;
 using Questionable.Model.Questing;
 using Questionable.Tests.AutoGen;
 using Questionable.Tests.TestData;
@@ -160,7 +164,7 @@ public sealed class ImplicitStepsTests
         Assert.DoesNotContain(listed.Quests.Keys, x => files.Contains(x.ToString(CultureInfo.InvariantCulture)));
         Assert.All(listed.NotInterruptible, x => Assert.True(listed.Quests.ContainsKey(x)));
         Assert.All(listed.NextQuests.Keys, x => Assert.True(listed.Quests.ContainsKey(x)));
-        Assert.All(listed.PickUps ?? [], x => Assert.True(listed.Quests.ContainsKey(x.Key)));
+        Assert.All(listed.PickUps ?? [], x => Assert.True(listed.Quests.ContainsKey(x.Key) || files.Contains(x.Key.ToString(CultureInfo.InvariantCulture))));
     }
 
     [Fact]
@@ -317,6 +321,30 @@ public sealed class ImplicitStepsTests
         Assert.Equal((EInteractionType.AcceptQuest, 1005411u, 128u), (step.InteractionType, step.DataId!.Value, step.TerritoryId));
         Assert.Equal(new QuestId(1431), step.PickUpQuestId);
         Assert.Null(GameStages.Create(gameData).PickUp(65000));
+    }
+
+    [GameDataFact]
+    public void PickUps_AlsoForQuestWithFile()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+        var registry = (QuestRegistry)RuntimeHelpers.GetUninitializedObject(typeof(QuestRegistry));
+        Set("_stageTargets", GameStages.Create(gameData));
+        Set("_quests", new Dictionary<ElementId, Quest>());
+        Set("_listed", new CheckedQuests([], [], [], new() { [801] = new() { [1] = [802] } }));
+        QuestInfo info = TestQuestInfo.Create(801);
+
+        typeof(QuestRegistry).GetMethod("AddQuest", BindingFlags.Instance | BindingFlags.NonPublic,
+                [typeof(ElementId), typeof(QuestRoot), typeof(IQuestInfo), typeof(Quest.ESource), typeof(bool)])!
+            .Invoke(registry, [info.QuestId, ImplicitSteps.EmptyRoot([1]), info, Quest.ESource.ProjectDirectory, false]);
+
+        Assert.True(registry.TryGetQuest(info.QuestId, out Quest? quest));
+        IList<QuestStep> steps = quest.Root.QuestSequence[0].Steps;
+        Assert.Equal(new QuestId(802), steps[0].PickUpQuestId);
+        Assert.True(steps.Count > 1);
+
+        void Set(string field, object value) =>
+            typeof(QuestRegistry).GetField(field, BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(registry, value);
     }
 
     [GameDataFact]

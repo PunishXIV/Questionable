@@ -28,7 +28,6 @@ internal interface IQuestGameState : IPrerequisiteState
     byte CurrentClassJobId { get; }
     IReadOnlyList<short> ClassJobLevels { get; }
     short GetClassJobLevel(Job classJob);
-    byte StartTown { get; }
     byte MaxExpansion { get; }
     byte FirstClass { get; }
     byte GrandCompany { get; }

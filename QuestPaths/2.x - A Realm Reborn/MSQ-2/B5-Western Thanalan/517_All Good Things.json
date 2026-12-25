@@ -14,27 +14,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 140,
-      "Steps": [
-        {
-          "DataId": 1004990,
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 699,
-          "SkipConditions": { "StepIf": { "QuestsCompleted": [699] } }
-        },
-        {
-          "DataId": 1004990,
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 3017,
-          "SkipConditions": { "StepIf": { "QuestsCompleted": [3017] } }
-        },
-        {
-          "Position": [-480.9181, 18.00103, -386.862],
-          "InteractionType": "WalkTo",
-          "TargetTerritoryId": 212,
-          "SkipConditions": { "StepIf": { "InTerritory": [212] } }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,

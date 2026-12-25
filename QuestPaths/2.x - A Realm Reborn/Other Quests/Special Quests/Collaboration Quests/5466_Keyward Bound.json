@@ -9,15 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 144,
-      "Steps": [
-        {
-          "DataId": 1058754,
-          "InteractionType": "Interact",
-          "TargetTerritoryId": 1360,
-          "$": "auto: todo location -> 1058754 (W'zazanh)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

@@ -9,23 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1189,
-      "Steps": [
-        {
-          "DataId": 1051052,
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 5103
-        },
-        {
-          "DataId": 1050884,
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 5114
-        },
-        {
-          "DataId": 1047701,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
