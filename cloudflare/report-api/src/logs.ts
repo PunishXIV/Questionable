@@ -9,7 +9,7 @@ const LIST_LIMIT = 100;
 const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const VERSION = /^\d{1,5}(\.\d{1,5}){1,3}$/;
 // Older builds report problems that are already fixed, and copies with an old version (15.756.3.1673) don't match our code.
-const MIN_VERSION = "16.0.0.19";
+const MIN_VERSION = "16.1.0.0";
 const ZIP_KINDS = ["path", "mtr", "death", "step", "other", "artisan", "autoduty", "feesh", "gatherchill", "knightshopper", "vnavmesh"] as const;
 
 const ZIP_COLUMNS = "code, quest_id, kind, version, size, created_at, sequence, step, path, interaction, territory, task, error, error_group";
