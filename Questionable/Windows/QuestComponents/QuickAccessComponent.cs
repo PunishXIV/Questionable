@@ -286,6 +286,7 @@ internal sealed class QuickAccessComponent
             $"State: {questController.AutomationType}, {(questController.IsRunning ? "running" : "idle")} | task: {questController.ToStatString()} | status: {questController.DebugState ?? "-"} | executor: {questController.CurrentTaskState ?? "-"}{(questController.HasExternalOperation ? " | plugin operation active" : "")}",
             string.Create(CultureInfo.InvariantCulture, $"Character: {player.ClassJob.Value.Abbreviation} {player.Level} | {TerritoryData.GetNameAndId(clientState.TerritoryType)} | {player.Position.ToInternalString()} | target {targetManager.Target?.BaseId.ToString(CultureInfo.InvariantCulture) ?? "none"} | flags: {DescribeConditions()}"),
             DescribePlugins(),
+            $"MappingTheRealm: {mappingTheRealm.GetStatus() ?? "-"}{(mappingTheRealm.WaitsForOthers() ? " (another caller's route)" : "")}",
             TroubleshootingReport.DescribeFailure(movementController.LastFailure, DateTimeOffset.UtcNow,
                 progress?.Quest.Id.ToString()),
             mappingTheRealm.GetLastFailure() is { Code.Length: > 0 } failure

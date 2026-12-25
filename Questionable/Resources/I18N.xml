@@ -14544,6 +14544,105 @@
     <Value lang="ko">{0}개 더</Value>
   </Entry>
   <Entry>
+    <!-- Found in: ../Questionable/External/MappingTheRealmIpc.cs -->
+    <Key>Waiting for another MappingTheRealm route to finish</Key>
+    <Value lang="en">Waiting for another MappingTheRealm route to finish</Value>
+    <Value lang="ja-jp">MappingTheRealmの別の移動が終わるのを待っています</Value>
+    <Value lang="zh-cn">正在等待 MappingTheRealm 的其他路线结束</Value>
+    <Value lang="zh-tw">正在等待 MappingTheRealm 的其他路線結束</Value>
+    <Value lang="ko">MappingTheRealm의 다른 이동이 끝나기를 기다리는 중</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/External/MappingTheRealmIpc.cs -->
+    <Key>Walking</Key>
+    <Value lang="en">Walking</Value>
+    <Value lang="ja-jp">移動中</Value>
+    <Value lang="zh-cn">正在步行</Value>
+    <Value lang="zh-tw">正在步行</Value>
+    <Value lang="ko">걷는 중</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/External/MappingTheRealmIpc.cs -->
+    <Key>Flying</Key>
+    <Value lang="en">Flying</Value>
+    <Value lang="ja-jp">飛行中</Value>
+    <Value lang="zh-cn">正在飞行</Value>
+    <Value lang="zh-tw">正在飛行</Value>
+    <Value lang="ko">비행 중</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/External/MappingTheRealmIpc.cs -->
+    <Key>Finding a route</Key>
+    <Value lang="en">Finding a route</Value>
+    <Value lang="ja-jp">ルートを検索中</Value>
+    <Value lang="zh-cn">正在寻找路线</Value>
+    <Value lang="zh-tw">正在尋找路線</Value>
+    <Value lang="ko">경로를 찾는 중</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/External/MappingTheRealmIpc.cs -->
+    <Key>Waiting for the zone map</Key>
+    <Value lang="en">Waiting for the zone map</Value>
+    <Value lang="ja-jp">エリアのマップを待っています</Value>
+    <Value lang="zh-cn">正在等待区域地图</Value>
+    <Value lang="zh-tw">正在等待區域地圖</Value>
+    <Value lang="ko">지역 지도를 기다리는 중</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/External/MappingTheRealmIpc.cs -->
+    <Key>Teleporting</Key>
+    <Value lang="en">Teleporting</Value>
+    <Value lang="ja-jp">テレポ中</Value>
+    <Value lang="zh-cn">正在传送</Value>
+    <Value lang="zh-tw">正在傳送</Value>
+    <Value lang="ko">텔레포 중</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/External/MappingTheRealmIpc.cs -->
+    <Key>Changing zones</Key>
+    <Value lang="en">Changing zones</Value>
+    <Value lang="ja-jp">エリア移動中</Value>
+    <Value lang="zh-cn">正在切换区域</Value>
+    <Value lang="zh-tw">正在切換區域</Value>
+    <Value lang="ko">지역 이동 중</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/External/MappingTheRealmIpc.cs -->
+    <Key>Using the aethernet</Key>
+    <Value lang="en">Using the aethernet</Value>
+    <Value lang="ja-jp">都市内エーテライトを利用中</Value>
+    <Value lang="zh-cn">正在使用城内以太之晶</Value>
+    <Value lang="zh-tw">正在使用城內以太之晶</Value>
+    <Value lang="ko">도시 내 에테라이트 이용 중</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/External/MappingTheRealmIpc.cs -->
+    <Key>Taking a chocobo porter</Key>
+    <Value lang="en">Taking a chocobo porter</Value>
+    <Value lang="ja-jp">チョコボポーターを利用中</Value>
+    <Value lang="zh-cn">正在乘坐陆行鸟运输</Value>
+    <Value lang="zh-tw">正在搭乘陸行鳥運輸</Value>
+    <Value lang="ko">초코보 포터 이용 중</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/External/MappingTheRealmIpc.cs -->
+    <Key>Taking a shortcut</Key>
+    <Value lang="en">Taking a shortcut</Value>
+    <Value lang="ja-jp">近道を利用中</Value>
+    <Value lang="zh-cn">正在走捷径</Value>
+    <Value lang="zh-tw">正在走捷徑</Value>
+    <Value lang="ko">지름길 이용 중</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Movement/Travel.cs -->
+    <Key>Following the NPC</Key>
+    <Value lang="en">Following the NPC</Value>
+    <Value lang="ja-jp">NPCについていっています</Value>
+    <Value lang="zh-cn">正在跟随NPC</Value>
+    <Value lang="zh-tw">正在跟隨NPC</Value>
+    <Value lang="ko">NPC를 따라가는 중</Value>
+  </Entry>
+  <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
     <Key>Building the zone map</Key>
     <Value lang="en">Building the zone map</Value>

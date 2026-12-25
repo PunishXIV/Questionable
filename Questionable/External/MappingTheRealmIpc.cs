@@ -25,6 +25,7 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     [EzIPC("FollowObject")] private readonly Func<ulong, float, float, bool, MovementOptions?, Task> _followObject = null!;
     [EzIPC("GetObjectLocations")] private readonly Func<uint, CancellationToken, Task<(uint TerritoryId, Vector3 Position)[]>> _getObjectLocations = null!;
     [EzIPC("GetLastRouteFailure")] private readonly Func<(string Code, string Message, string Report)> _getLastRouteFailure = null!;
+    [EzIPC("GetNavigationStatus")] private readonly Func<string> _getNavigationStatus = null!;
     [EzIPC("GetTravelSettings")] private readonly Func<string> _getTravelSettings = null!;
     [EzIPC("Stop")] private readonly Action _stop = null!;
     [EzIPC("StopAsync")] private readonly Func<Task> _stopAsync = null!;
@@ -58,6 +59,25 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
 
     public bool? GetPathing() => IpcInvoke.SafeFunc<bool?>(() => _isPathing(), null);
     public bool? GetMoving() => IpcInvoke.SafeFunc<bool?>(() => _isMoving(), null);
+    public bool WaitsForOthers() => GetPathing() == true && !IsOwnRouteRunning();
+    public string? GetStatus() => IpcInvoke.SafeFunc<string?>(() => _getNavigationStatus(), null);
+    public string? RouteText() => WaitsForOthers() ? WaitingText : StatusText(GetStatus());
+    public static string WaitingText => _L("Waiting for another MappingTheRealm route to finish");
+
+    internal static string? StatusText(string? status) => status switch
+    {
+        "Walking" or "Move" => _L("Walking"),
+        "Flying" => _L("Flying"),
+        "Pathfinding" or "Planning" => _L("Finding a route"),
+        "WaitingForMesh" => _L("Waiting for the zone map"),
+        "Teleporting" => _L("Teleporting"),
+        "WaitingForTerritory" => _L("Changing zones"),
+        "UseAethernet" => _L("Using the aethernet"),
+        "UseChocoboPorter" => _L("Taking a chocobo porter"),
+        "UseWarp" or "UsePortal" or "UseMoonTravel" or "UseEventPathMove" => _L("Taking a shortcut"),
+        _ => null,
+    };
+
     public bool IsOwnRouteRunning() => IpcInvoke.SafeFunc(() => _isPathingForCaller(), false);
     public bool? GetPathfinding() => IpcInvoke.SafeFunc<bool?>(() => _isPathfinding(), null);
 

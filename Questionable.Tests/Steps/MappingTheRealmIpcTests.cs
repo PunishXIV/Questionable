@@ -14,6 +14,16 @@ public sealed class MappingTheRealmIpcTests
     public void VnavmeshBuild_IsTooOld(int? apiVersion, bool? ready, bool expected) =>
         Assert.Equal(expected, MappingTheRealmIpc.IsTooOld(apiVersion, ready));
 
+    [Theory]
+    [InlineData("Teleporting", "Teleporting")]
+    [InlineData("Planning", "Finding a route")]
+    [InlineData("UseWarp", "Taking a shortcut")]
+    [InlineData("Idle", null)]
+    [InlineData("SomethingNew", null)]
+    [InlineData(null, null)]
+    public void RouteStatus_IsPlainText(string? status, string? expected) =>
+        Assert.Equal(expected, MappingTheRealmIpc.StatusText(status));
+
     [Fact]
     public void QueuedRoute_KeepsItsOptions()
     {

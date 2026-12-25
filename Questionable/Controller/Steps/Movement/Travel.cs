@@ -71,7 +71,7 @@ internal static class Travel
     internal sealed class Executor(MappingTheRealmIpc mappingTheRealm, IClientState clientState,
         ICondition condition, IObjectTable objectTable, GameFunctions gameFunctions,
         ILogger<Executor> logger)
-        : TaskExecutor<Task>, IStoppable
+        : TaskExecutor<Task>, IStoppable, IDebugStateProvider
     {
         private static readonly TimeSpan SpotWait = TimeSpan.FromSeconds(5);
         private static readonly TimeSpan StandStill = TimeSpan.FromSeconds(2);
@@ -475,6 +475,11 @@ internal static class Travel
             if (height > 5 || across > 10)
                 logger.LogWarning("MappingTheRealm finished {Across:F1} y across and {Height:F1} y above/below the target", across, height);
         }
+
+        public string? GetDebugState() =>
+            (_route ?? _walk) is not { IsCompleted: false } ? null
+            : _following && !mappingTheRealm.WaitsForOthers() ? _L("Following the NPC")
+            : mappingTheRealm.RouteText();
 
         public void StopNow()
         {
