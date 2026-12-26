@@ -8,33 +8,19 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 960,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1038012,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKZJ012_04348_Q2_000_200",
-              "Answer": "TEXT_AKTKZJ012_04348_A2_000_200"
-            }
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKZJ012_04348_Q2_000_200",
+          "Answer": "TEXT_AKTKZJ012_04348_A2_000_200"
         },
         {
-          "DataId": 1038013,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKZJ012_04348_Q1_000_100",
-              "Answer": "TEXT_AKTKZJ012_04348_A1_000_100"
-            }
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKZJ012_04348_Q1_000_100",
+          "Answer": "TEXT_AKTKZJ012_04348_A1_000_100"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,

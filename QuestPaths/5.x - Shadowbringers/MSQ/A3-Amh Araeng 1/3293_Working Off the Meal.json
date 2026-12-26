@@ -9,31 +9,14 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 815,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 2009935,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKMA303_03293_Q1_000_000",
-              "Answer": "TEXT_LUCKMA303_03293_A1_000_002"
-            }
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 2009934,
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 2009936,
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKMA303_03293_Q1_000_000",
+          "Answer": "TEXT_LUCKMA303_03293_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,

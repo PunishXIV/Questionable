@@ -14,14 +14,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1000681,
-          "InteractionType": "CompleteQuest",
-          "Emote": "kneel"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

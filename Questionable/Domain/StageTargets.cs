@@ -13,6 +13,7 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
 {
     internal const uint FirstTrigger = 5_000_000;
     private const uint FirstNpc = 1_000_000;
+    private const uint FirstObject = 2_000_000;
     private const uint FirstLevel = 3_000_000;
     private const byte Bystander = 255;
     private const byte EnterArea = 10;
@@ -56,6 +57,13 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         .Where(x => x is { ContentLinkType: 1, Content.RowId: not 0 })
         .GroupBy(x => x.Content.RowId)
         .ToDictionary(x => x.Key, x => (x.First().RowId, x.First().TerritoryType.RowId)));
+
+    private readonly Lazy<ILookup<uint, SpecialShop>> _shops = new(() =>
+        gameData.GameData.GetExcelSheet<SpecialShop>()!
+            .SelectMany(x => x.Item.SelectMany(y => y.ReceiveItems).Select(y => y.Item.RowId).Where(y => y != 0).Distinct().Select(y => (Item: y, Shop: x)))
+            .ToLookup(x => x.Item, x => x.Shop));
+    private readonly Lazy<HashSet<uint>> _tomestones = new(() =>
+        [.. gameData.GameData.GetExcelSheet<TomestonesItem>()!.Select(x => x.Tomestones.RowId).Where(x => x != 0)]);
 
     private readonly Lazy<HashSet<uint>> _dutySupport = new(() =>
         [.. gameData.GameData.GetExcelSheet<DawnContent>()!.Where(x => x.RowId > 0 && x.Content.RowId != 0).Select(x => x.Content.RowId)]);
@@ -121,7 +129,7 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         return
         [
             .. Setup(quest, stage, zone), .. stage == 0 ? FirstGear(quest, zone) : [], .. suppliers, .. GatheringGear(quest, items, zone),
-            .. items.Select(x => Get(x, SourceOf(x)!.Value, zone)), .. found,
+            .. items.Select(x => Get(x, SourceOf(x)!.Value, zone, ShopOf(x))), .. found,
         ];
     }
 
@@ -129,10 +137,13 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
     {
         if (stage == 0 || (stage == 255 && quest.TargetEnd.RowId == quest.IssuerStart.RowId))
         {
-            return quest.IssuerStart.RowId != 0 && quest.IssuerLocation.ValueNullable is { Territory.RowId: > 0 } start
-                ? [new(stage == 0 ? EInteractionType.AcceptQuest : EInteractionType.CompleteQuest, quest.IssuerStart.RowId,
-                    start.Territory.RowId, new(start.X, start.Y, start.Z))]
-                : [];
+            if (quest.IssuerStart.RowId == 0 || quest.IssuerLocation.ValueNullable is not { Territory.RowId: > 0 } start)
+                return [];
+
+            StageTarget giver = new(stage == 0 ? EInteractionType.AcceptQuest : EInteractionType.CompleteQuest, quest.IssuerStart.RowId,
+                start.Territory.RowId, new(start.X, start.Y, start.Z));
+            Use use = stage == 0 ? default : UseOf(questId, stage, giver.DataId);
+            return [use.Known && ListenersOf(quest).Any(x => x.Stage == stage && x.Id == giver.DataId && x.Todo != Bystander) ? giver.With(use) : giver];
         }
 
         IReadOnlyList<StageTarget> found = Listed(questId, quest, stage, []);
@@ -164,7 +175,7 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
             return levels.Length > 0 || zones is not [var zone] ? levels
                 : [.. gameData.LayerPositions(id, zone).Take(2).Select(x => new Marker(stage, id, zone, x))];
         };
-        Func<uint, Use> useOf = id => uses.For(questId).FirstOrDefault(x => x.Sequence == stage && x.DataId == id);
+        Func<uint, Use> useOf = id => UseOf(questId, stage, id);
         IReadOnlyList<StageTarget> found = Read(stage, quest.TargetEnd.RowId, listeners, markers, placements, useOf,
             x => uses.Enemies(questId, x));
         // One companion without a clear spot would leave the whole stage unread (111).
@@ -177,6 +188,8 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
             ? Read(stage, quest.TargetEnd.RowId, ScriptListeners(stage, target, listeners, useOf(target)), markers, placements, useOf, _ => [])
             : found;
     }
+
+    private Use UseOf(ushort questId, byte stage, uint id) => uses.For(questId).FirstOrDefault(x => x.Sequence == stage && x.DataId == id);
 
     private static Listener[] ListenersOf(ExcelQuest quest) =>
         [.. quest.QuestListenerParams.Select(x => new Listener(x.ActorSpawnSeq, x.ActorDespawnSeq, x.Listener, x.QuestUInt8A))];
@@ -192,6 +205,8 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
     {
         if (item.Job is null or EExtendedClassJob.DoH && _craftable.Value.Contains(item.ItemId))
             return EInteractionType.Craft;
+        if (ShopOf(item) != null)
+            return EInteractionType.PurchaseItem;
         // Outside deliveries the game data doesn't say how good a collectable has to be.
         if (!item.Gather || item.HighQuality ||
             (item.Collectability == 0 && gameData.GameData.GetExcelSheet<Item>()!.GetRowOrDefault(item.ItemId) is not { IsCollectable: false }))
@@ -200,7 +215,13 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
             : _gathered.Value.Contains(item.ItemId) ? EInteractionType.Gather : null;
     }
 
-    internal static StageTarget Get(StageItem item, EInteractionType source, uint territoryId)
+    private uint? ShopOf(StageItem item) =>
+        item is { Job: null, HighQuality: false } && _shops.Value[item.ItemId].ToArray() is [var shop] &&
+        shop.Item.Any(x => x.ReceiveItems.Any(y => y.Item.RowId == item.ItemId) &&
+            x.ItemCosts.Any(y => TomestoneShopData.IsTomestoneCost(y.ItemCost.RowId, shop.UseCurrencyType, _tomestones.Value)))
+            ? shop.RowId : null;
+
+    internal static StageTarget Get(StageItem item, EInteractionType source, uint territoryId, uint? shop = null)
     {
         QuestStep step = new(source, null, null, territoryId);
         if (item.Job is { } job)
@@ -210,6 +231,12 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
             step.ItemId = item.ItemId;
             step.ItemCount = item.Count;
             step.ItemQuality = item.HighQuality ? EItemQuality.HQ : EItemQuality.Any;
+        }
+        else if (source == EInteractionType.PurchaseItem)
+        {
+            step.ItemId = item.ItemId;
+            step.ItemCount = item.Count;
+            step.PurchaseMenu = new() { ExcelSheet = nameof(SpecialShop), Key = ExcelRef.FromRowId(shop!.Value) };
         }
         else
             step.ItemsToGather = [new GatheredItem { ItemId = item.ItemId, ItemCount = item.Count, Collectability = item.Collectability }];
@@ -528,6 +555,15 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
             stageMarkers = [.. stageMarkers.Where(x => x.Id != 0)];
         }
 
+        // This person walks with the player, so their own marker is where they stood before (4411).
+        if (objects is [{ Id: >= FirstNpc and < FirstObject, Use: 1 } person, _, ..] && objects.Skip(1).All(x => x is { Id: FirstTrigger, Use: EnterArea }))
+        {
+            if (stageMarkers.Where(x => x.Id == 0).ToArray() is not [var area])
+                return [];
+            objects = [person];
+            stageMarkers = [area with { Id = person.Id }];
+        }
+
         if (wanted.Length > 0 && objects.All(x => x.Id >= FirstTrigger))
             return Area(objects, stageMarkers, enemies) is { } area ? [area] : [];
 
@@ -544,7 +580,7 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
                 target.Key, place.TerritoryId, place.Position) { Todo = target.First().Todo };
             if (QuestUses.Kind(target.Select(x => x.Use)) != EUse.Talk)
             {
-                if (found.Type == EInteractionType.CompleteQuest || useOf(target.Key) is not { DataId: not 0, Known: true } use)
+                if (useOf(target.Key) is not { DataId: not 0, Known: true } use || (found.Type == EInteractionType.CompleteQuest && use.Kind == EUse.Action))
                     return [];
                 found = found.With(use);
             }
@@ -563,9 +599,18 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
     {
         List<(byte Todo, List<uint> Enemies)> groups = [];
         bool open = false;
+        bool followed = false;
         foreach (Listener listener in listeners.Where(x => x.Stage == stage && x.Id != 0))
         {
             bool enemy = IsEnemy(listener.Id);
+            // The quest's NPC is listed for the same to-do, but only the fight counts (2639).
+            if (listener is { Use: 1, Todo: not Bystander, Id: >= FirstNpc and < FirstLevel } && groups.Count == 1 && groups[0].Todo == listener.Todo)
+            {
+                followed = true;
+                open = false;
+                continue;
+            }
+
             if ((listener.Todo != Bystander && listener is not { Id: FirstTrigger, Use: EnterArea }) || (enemy && listener.Use is not (Kill or KillAny)))
                 return [];
 
@@ -577,7 +622,7 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         }
 
         // With spawns for another stage in between, it isn't clear which ones belong here.
-        if (groups.Count is < 2 or > MaxFlags || groups.Exists(x => x.Enemies.Count == 0) ||
+        if (groups.Count is 0 or > MaxFlags || (groups.Count == 1 && !followed) || groups.Exists(x => x.Enemies.Count == 0) ||
             groups.SelectMany(x => x.Enemies).GroupBy(x => x).Any(x => spawns.Count(y => y.Id == x.Key) != x.Count()))
             return [];
 
@@ -676,12 +721,14 @@ internal readonly record struct StageTarget(EInteractionType Type, uint DataId, 
 
     internal StageTarget With(Use use) => use.Kind switch
     {
-        EUse.Item => this with { Type = EInteractionType.UseItem, ItemId = use.ItemId, Ground = use.Ground ? true : null },
-        EUse.Emote => this with { Type = EInteractionType.Emote, Emote = use.Emote },
-        EUse.Action => this with { Type = EInteractionType.Action, Action = use.Action },
-        EUse.Say => this with { Type = EInteractionType.Say, SayKey = use.SayKey },
+        EUse.Item => this with { Type = Using(EInteractionType.UseItem), ItemId = use.ItemId, Ground = use.Ground ? true : null },
+        EUse.Emote => this with { Type = Using(EInteractionType.Emote), Emote = use.Emote },
+        EUse.Action => this with { Type = Using(EInteractionType.Action), Action = use.Action },
+        EUse.Say => this with { Type = Using(EInteractionType.Say), SayKey = use.SayKey },
         _ => this,
     };
+
+    private EInteractionType Using(EInteractionType type) => Type == EInteractionType.CompleteQuest ? Type : type;
 
     internal StageTarget Fight(IReadOnlyList<uint> enemies) => this with
     {

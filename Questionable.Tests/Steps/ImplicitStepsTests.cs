@@ -110,6 +110,16 @@ public sealed class ImplicitStepsTests
     }
 
     [Fact]
+    public void StageAnswers_OnEveryTarget()
+    {
+        QuestRoot root = Root("""{"Sequence":2,"DialogueChoices":[{"Type":"List"},{"Type":"YesNo"}],"Steps":[]}""");
+
+        Assert.True(ImplicitSteps.Fill(root, _ => [Near, Far]));
+
+        Assert.Equal([2, 2], root.QuestSequence[0].Steps.Select(x => x.DialogueChoices.Count));
+    }
+
+    [Fact]
     public void ShortPlace_ReplacesMarker()
     {
         QuestRoot root = Root("""{"Sequence":2,"Position":[7,8,9],"Steps":[]}""");
@@ -122,6 +132,7 @@ public sealed class ImplicitStepsTests
 
     [Theory]
     [InlineData(EInteractionType.Interact, true)]
+    [InlineData(EInteractionType.WalkTo, true)]
     [InlineData(EInteractionType.Combat, false)]
     public void ShortBattle_StartsAtTalk(EInteractionType type, bool expected)
     {
@@ -147,7 +158,6 @@ public sealed class ImplicitStepsTests
     }
 
     [Theory]
-    [InlineData("""{"Sequence":2,"DialogueChoices":[{"Type":"YesNo"}],"Steps":[]}""")]
     [InlineData("""{"Sequence":2,"Position":[7,8,9],"Steps":[]}""")]
     [InlineData("""{"Sequence":2,"SinglePlayerDutyOptions":{"Enabled":true},"Steps":[]}""")]
     public void ShortEntryWithSeveralTargets_Unfilled(string json) =>

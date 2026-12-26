@@ -22,15 +22,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 1030786,
-          "InteractionType": "CompleteQuest",
-          "Emote": "rally",
-          "NextQuestId": 3559
-        }
-      ]
+      "NextQuestId": 3559,
+      "Steps": []
     }
   ]
 }

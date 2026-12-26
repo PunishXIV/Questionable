@@ -25,21 +25,15 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 963,
-      "Steps": [
+      "Position": [116.01684, 26.99999, 45.689087],
+      "DialogueChoices": [
         {
-          "DataId": 1042803,
-          "Position": [116.01684, 26.99999, 45.689087],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_STMBDR601_04586_Q5_000_225",
-              "Answer": "TEXT_STMBDR601_04586_A5_000_228"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_STMBDR601_04586_Q5_000_225",
+          "Answer": "TEXT_STMBDR601_04586_A5_000_228"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 6,

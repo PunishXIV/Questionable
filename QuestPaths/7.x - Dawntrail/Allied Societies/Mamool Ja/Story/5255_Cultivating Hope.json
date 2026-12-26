@@ -17,45 +17,24 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1189,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1052569,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANMAM001_05255_Q1_000_000",
-              "Answer": "TEXT_BANMAM001_05255_A1_000_001"
-            }
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
+          "Type": "List",
+          "Prompt": "TEXT_BANMAM001_05255_Q1_000_000",
+          "Answer": "TEXT_BANMAM001_05255_A1_000_001"
         },
         {
-          "DataId": 1053754,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANMAM001_05255_Q2_000_000",
-              "Answer": "TEXT_BANMAM001_05255_A2_000_002"
-            }
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
+          "Type": "List",
+          "Prompt": "TEXT_BANMAM001_05255_Q2_000_000",
+          "Answer": "TEXT_BANMAM001_05255_A2_000_002"
         },
         {
-          "DataId": 1053755,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANMAM001_05255_Q3_000_000",
-              "Answer": "TEXT_BANMAM001_05255_A3_000_001"
-            }
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
+          "Type": "List",
+          "Prompt": "TEXT_BANMAM001_05255_Q3_000_000",
+          "Answer": "TEXT_BANMAM001_05255_A3_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 4,

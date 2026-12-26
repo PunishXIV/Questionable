@@ -24,69 +24,34 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 895,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1035148,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKTA503_04036_Q9_000_000",
-              "Answer": "TEXT_LUCKTA503_04036_A9_000_002"
-            }
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,8]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKTA503_04036_Q9_000_000",
+          "Answer": "TEXT_LUCKTA503_04036_A9_000_002"
         },
         {
-          "DataId": 1035144,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKTA503_04036_Q6_000_000",
-              "Answer": "TEXT_LUCKTA503_04036_A6_000_002"
-            }
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKTA503_04036_Q6_000_000",
+          "Answer": "TEXT_LUCKTA503_04036_A6_000_002"
         },
         {
-          "DataId": 1035145,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKTA503_04036_Q7_000_000",
-              "Answer": "TEXT_LUCKTA503_04036_A7_000_002"
-            }
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKTA503_04036_Q7_000_000",
+          "Answer": "TEXT_LUCKTA503_04036_A7_000_002"
         },
         {
-          "DataId": 1035146,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKTA503_04036_Q8_000_000",
-              "Answer": "TEXT_LUCKTA503_04036_A8_000_001"
-            }
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKTA503_04036_Q8_000_000",
+          "Answer": "TEXT_LUCKTA503_04036_A8_000_001"
         },
         {
-          "DataId": 1035147,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKTA503_04036_Q10_000_000",
-              "Answer": "TEXT_LUCKTA503_04036_A10_000_002"
-            }
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKTA503_04036_Q10_000_000",
+          "Answer": "TEXT_LUCKTA503_04036_A10_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 6,

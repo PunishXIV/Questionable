@@ -15,23 +15,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 963,
-      "Steps": [
-        {
-          "DataId": 1043892,
-          "InteractionType": "PurchaseItem",
-          "PurchaseMenu": {
-            "ExcelSheet": "SpecialShop",
-            "Key": 1770624
-          },
-          "ItemId": 41032,
-          "ItemCount": 3
-        },
-        {
-          "DataId": 1043891,
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

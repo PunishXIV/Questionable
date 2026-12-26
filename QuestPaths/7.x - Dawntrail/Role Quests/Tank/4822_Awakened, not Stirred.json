@@ -13,31 +13,14 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 418,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1048286,
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 1048285,
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 1048287,
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32],
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_KINGBA141_04822_Q1_000_000",
-              "Answer": "TEXT_KINGBA141_04822_A1_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_KINGBA141_04822_Q1_000_000",
+          "Answer": "TEXT_KINGBA141_04822_A1_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 3,

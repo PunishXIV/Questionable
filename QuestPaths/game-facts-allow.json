@@ -13,6 +13,5 @@
   {"Quest": 4057, "Check": "sequence", "Seq": 2, "Reason": "Leftover sequence the game's script doesn't have; never reached"},
   {"Quest": 4390, "Check": "sequence", "Seq": 5, "Reason": "Leftover sequence the game's script doesn't have; never reached"},
   {"Quest": 4455, "Check": "marker", "Seq": 255, "Reason": "The wind confluence sits on the unnamed marker object; interacting with it is intended"},
-  {"Quest": 5320, "Check": "sequence", "Seq": 1, "Reason": "Leftover sequence the game's script doesn't have; never reached"},
   {"Quest": 5469, "Check": "sequence", "Seq": 1, "Reason": "Leftover sequence the game's script doesn't have; never reached"}
 ]

@@ -58,8 +58,8 @@ public sealed class EmbeddedQuest
         ImplicitSteps.Fill(root, stage => [.. quest.Filled.Where(x => x.Seq == stage)
             .Select(x => x.Type switch
             {
-                EInteractionType.Craft or EInteractionType.Gather or EInteractionType.Fish =>
-                    StageTargets.Get(new(x.Seq, 0, x.Item!.Value, x.Count!.Value, x.HQ == true) { Job = x.Job }, x.Type, x.Territory),
+                EInteractionType.Craft or EInteractionType.Gather or EInteractionType.Fish or EInteractionType.PurchaseItem =>
+                    StageTargets.Get(new(x.Seq, 0, x.Item!.Value, x.Count!.Value, x.HQ == true) { Job = x.Job }, x.Type, x.Territory, x.Shop),
                 EInteractionType.CreateGearset or EInteractionType.EquipRecommended or EInteractionType.UpdateGearset =>
                     StageTargets.Gear(x.Type, x.Territory),
                 EInteractionType.EquipItem =>
@@ -92,7 +92,7 @@ public sealed class EmbeddedQuest
 
     private readonly record struct Filled(byte Seq, byte Todo, EInteractionType Type, uint Object, uint Territory, float[] Pos,
         uint? Item, bool? Ground, EEmote? Emote, EAction? Action, string? Say, EEnemySpawnType? Spawn, IReadOnlyList<uint>? Enemies, uint? Duty,
-        int? Count, bool? HQ, EExtendedClassJob? Job, int[]? Progress, bool? Manual, bool? EntersZone);
+        int? Count, bool? HQ, EExtendedClassJob? Job, int[]? Progress, bool? Manual, bool? EntersZone, uint? Shop);
 
     public override string ToString() => ShortName;
 }

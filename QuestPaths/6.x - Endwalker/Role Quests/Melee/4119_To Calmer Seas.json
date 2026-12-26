@@ -35,69 +35,34 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 128,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1040190,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKBA351_04119_Q3_000_000",
-              "Answer": "TEXT_AKTKBA351_04119_A3_000_001"
-            }
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKBA351_04119_Q3_000_000",
+          "Answer": "TEXT_AKTKBA351_04119_A3_000_001"
         },
         {
-          "DataId": 1040191,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKBA351_04119_Q4_000_000",
-              "Answer": "TEXT_AKTKBA351_04119_A4_000_001"
-            }
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKBA351_04119_Q4_000_000",
+          "Answer": "TEXT_AKTKBA351_04119_A4_000_001"
         },
         {
-          "DataId": 1040192,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKBA351_04119_Q5_000_000",
-              "Answer": "TEXT_AKTKBA351_04119_A5_000_001"
-            }
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKBA351_04119_Q5_000_000",
+          "Answer": "TEXT_AKTKBA351_04119_A5_000_001"
         },
         {
-          "DataId": 1040193,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKBA351_04119_Q6_000_000",
-              "Answer": "TEXT_AKTKBA351_04119_A6_000_001"
-            }
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKBA351_04119_Q6_000_000",
+          "Answer": "TEXT_AKTKBA351_04119_A6_000_001"
         },
         {
-          "DataId": 1040194,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKBA351_04119_Q7_000_000",
-              "Answer": "TEXT_AKTKBA351_04119_A7_000_001"
-            }
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,8]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKBA351_04119_Q7_000_000",
+          "Answer": "TEXT_AKTKBA351_04119_A7_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 5,

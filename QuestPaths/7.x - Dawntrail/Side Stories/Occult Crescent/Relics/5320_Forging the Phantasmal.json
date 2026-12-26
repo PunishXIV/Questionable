@@ -14,19 +14,6 @@
       "Steps": []
     },
     {
-      "Sequence": 1,
-      "TerritoryId": 1278,
-      "Steps": [
-        {
-          "DataId": 1053904,
-          "Position": [40.81787, 0, 20.828491],
-          "InteractionType": "PurchaseItem",
-          "ItemId": 47750,
-          "ItemCount": 3
-        }
-      ]
-    },
-    {
       "Sequence": 255,
       "Steps": []
     }

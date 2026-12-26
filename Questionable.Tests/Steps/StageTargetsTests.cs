@@ -153,6 +153,26 @@ public sealed class StageTargetsTests
             .Count(x => x.Type == EInteractionType.CompleteQuest));
 
     [Fact]
+    public void TurnInWithEmote_KeepsBoth()
+    {
+        StageTarget target = Assert.Single(Find([new(255, 255, Npc, 1), new(255, 1, Npc, 2)], [new(255, Npc, 132, Here)],
+            use: new Use(255, Npc, EUse.Emote) { Emote = EEmote.Kneel }, stage: 255));
+
+        Assert.Equal((EInteractionType.CompleteQuest, EEmote.Kneel), (target.Type, target.Emote));
+    }
+
+    [Fact]
+    public void PersonBeforeArea_TalksInArea()
+    {
+        Listener person = new(2, 1, Npc, 1), area = new(2, 1, 5_000_000, 10);
+        Marker[] markers = [new(2, Npc, 132, Here), new(2, 0, 132, There)];
+
+        Assert.Equal([new StageTarget(EInteractionType.Interact, Npc, 132, There) { Todo = 1 }], Find([person, area], markers));
+        Assert.Empty(Find([area, person], markers));
+        Assert.Empty(Find([person, area], markers[..1]));
+    }
+
+    [Fact]
     public void HandIns_FetchedOnceAndSummed()
     {
         StageTargets.StageItem[] items =
@@ -189,6 +209,15 @@ public sealed class StageTargetsTests
         Assert.Equal((source, null), (step.InteractionType, step.ItemId));
         Assert.Equal([(10u, 3)], step.ItemsToGather.Select(x => (x.ItemId, x.ItemCount)));
         Assert.Equal(job is { } only ? [only] : [], step.RequiredQuestAcceptedJob);
+    }
+
+    [Fact]
+    public void SoldItem_BoughtAtItsShop()
+    {
+        QuestStep step = StageTargets.Get(new(255, 100, 10, 3, false), EInteractionType.PurchaseItem, 140, 7).Setup!;
+
+        Assert.Equal((EInteractionType.PurchaseItem, 10u, 3), (step.InteractionType, step.ItemId!.Value, step.ItemCount!.Value));
+        Assert.Equal(("SpecialShop", 7u), (step.PurchaseMenu!.ExcelSheet, step.PurchaseMenu.Key!.AsRowId()));
     }
 
     [Fact]
@@ -263,6 +292,17 @@ public sealed class StageTargetsTests
         Assert.Equal([(0, Here, 128), (1, There, 64)], found.Select(x => ((int)x.Todo, x.Position, (int)x.Progress!.Value.Mask)));
         Assert.Equal([[300u], [301u, 300u]], found.Select(x => x.Enemies!));
         Assert.All(found, x => Assert.Equal((EInteractionType.Combat, EEnemySpawnType.AutoOnEnterArea), (x.Type, x.Spawn!.Value)));
+    }
+
+    [Fact]
+    public void AmbushWithCompanion_OnlyFights()
+    {
+        Listener[] listed = [new(1, 0, FirstTrigger, 10), new(1, 255, 300, 5), new(1, 0, Npc, 1)];
+
+        StageTarget found = Assert.Single(Ambushes(1, listed, Spawns[..1]));
+
+        Assert.Equal((EInteractionType.Combat, 0u, Here), (found.Type, found.DataId, found.Position));
+        Assert.Empty(Ambushes(1, [listed[2], .. listed[..2]], Spawns[..1]));
     }
 
     [Fact]

@@ -13,26 +13,14 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 957,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1037631,
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128],
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKMH106_04531_Q1_000_000",
-              "Answer": "TEXT_AKTKMH106_04531_A1_000_002"
-            }
-          ]
-        },
-        {
-          "DataId": 1039606,
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKMH106_04531_Q1_000_000",
+          "Answer": "TEXT_AKTKMH106_04531_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,
