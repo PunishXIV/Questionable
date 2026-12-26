@@ -1,0 +1,70 @@
+{
+  "$schema": "https://qstxiv.github.io/schema/quest-v2.json",
+  "Author": "Censored",
+  "QuestSequence": [
+    {
+      "Sequence": 0,
+      "TerritoryId": 815,
+      "Steps": [
+        {
+          "DataId": 1030719,
+          "Position": [-585.727, -0.815549, 171.224],
+          "InteractionType": "AcceptQuest"
+        }
+      ]
+    },
+    {
+      "Sequence": 1,
+      "TerritoryId": 815,
+      "Steps": [
+        {
+          "DataId": 1030720,
+          "Position": [-464.652, 45.5082, -270.466],
+          "InteractionType": "Interact"
+        }
+      ]
+    },
+    {
+      "Sequence": 2,
+      "TerritoryId": 815,
+      "Steps": [
+        {
+          "DataId": 1030720,
+          "Position": [-464.65253, 45.508167, -270.4662],
+          "InteractionType": "Emote",
+          "Emote": "rally",
+          "DialogueChoices": [
+            {
+              "Type": "List",
+              "Prompt": "TEXT_LUCKZH103_03527_Q1_000_000",
+              "Answer": "TEXT_LUCKZH103_03527_A1_000_001"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Sequence": 3,
+      "TerritoryId": 815,
+      "Steps": [
+        {
+          "DataId": 1030419,
+          "Position": [-506.6148, 45.614502, -194.50684],
+          "InteractionType": "Interact"
+        }
+      ]
+    },
+    {
+      "Sequence": 255,
+      "TerritoryId": 815,
+      "Steps": [
+        {
+          "DataId": 1030723,
+          "Position": [-439.502, 30.2268, -202.564],
+          "InteractionType": "CompleteQuest",
+          "NextQuestId": "3528"
+        }
+      ]
+    }
+  ]
+}
