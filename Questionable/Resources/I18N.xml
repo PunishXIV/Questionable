@@ -14715,4 +14715,28 @@
     <Value lang="zh-tw">正在背景完成區域地圖</Value>
     <Value lang="ko">백그라운드에서 지역 지도를 마무리하는 중</Value>
   </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Shared/Purchase.cs -->
+    <Key>Not enough {0} to buy {1}x {2}: it costs {3} and you have {4}.</Key>
+    <Value lang="en">Not enough {0} to buy {1}x {2}: it costs {3} and you have {4}.</Value>
+    <Value lang="ja-jp">{2}を{1}個買う{0}が足りません：{3}必要ですが、所持は{4}です。</Value>
+    <Value lang="zh-cn">{0}不足，无法购买 {1}x {2}：需要 {3}，你有 {4}。</Value>
+    <Value lang="zh-tw">{0}不足，無法購買 {1}x {2}：需要 {3}，你有 {4}。</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Show on map</Key>
+    <Value lang="en">Show on map</Value>
+    <Value lang="ja-jp">マップに表示</Value>
+    <Value lang="zh-cn">在地图上显示</Value>
+    <Value lang="zh-tw">在地圖上顯示</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
+    <Key>Opens the map with a flag on this step's position.</Key>
+    <Value lang="en">Opens the map with a flag on this step's position.</Value>
+    <Value lang="ja-jp">このステップの位置にフラッグを立ててマップを開きます。</Value>
+    <Value lang="zh-cn">打开地图，并在此步骤的位置放置旗标。</Value>
+    <Value lang="zh-tw">開啟地圖，並在此步驟的位置放置旗標。</Value>
+  </Entry>
 </I18N>

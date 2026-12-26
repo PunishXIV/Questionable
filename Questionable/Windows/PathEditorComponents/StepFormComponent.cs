@@ -140,6 +140,17 @@ internal sealed class StepFormComponent(
             }
         }
 
+        ImGui.SameLine();
+        uint mapId = dataManager.GetExcelSheet<TerritoryType>().GetRowOrDefault(step.TerritoryId)?.Map.RowId ?? 0;
+        using (ImRaii.Disabled(step.Position == null || mapId == 0))
+        {
+            if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Flag, _L("Show on map")) && step.Position is { } flag)
+                gameGui.OpenMapWithMapLink(step.TerritoryId, mapId, flag);
+        }
+
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+            QstWidgets.Tooltip(_L("Opens the map with a flag on this step's position."));
+
         bool hasPosition = step.Position != null;
         if (Genesis.Widgets.Check(_L("Position"), ref hasPosition))
         {

@@ -53,7 +53,10 @@ internal sealed unsafe partial class GameFunctions
     }
 
     public bool CanFly(ushort? mountId) =>
-        mountId is { } id && dataManager.GetExcelSheet<Mount>().GetRowOrDefault(id)?.IsFlying > 0;
+        mountId is { } id && dataManager.GetExcelSheet<Mount>().GetRowOrDefault(id) is { } mount && CanFly(mount);
+
+    // IsFlying is also set on the Sylph goobbue, which can't fly (1271).
+    internal static bool CanFly(Mount mount) => mount.FlyingCondition.RowId > 0;
 
     public bool IsQuestMount(ushort? mountId) =>
         mountId is { } id && dataManager.GetExcelSheet<Mount>().GetRowOrDefault(id)?.Order < 0;

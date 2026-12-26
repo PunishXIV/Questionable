@@ -1,1 +1,6 @@
 - Bug fix: If you're still on a society's quest mount, Questionable now gets off before it picks up a quest in another zone. Before, every one of those quests failed with "no route". -Kage
+- Feature: The path editor has a "Show on map" button that puts a map flag on the step you're editing. -Kage
+- Change: "Locate quest issuer" in the journal now puts the map flag exactly on the NPC instead of close to it. -Kage
+- Bug fix: Quests on the Sylphs' goobbue, such as "Something to Sneeze At", stay on the ground. Before, the goobbue kept jumping because it tried to fly. -Kage
+- Bug fix: If a fight interrupts a quest step that was already done, Questionable goes on with the next one instead of trying the finished one again. -Kage
+- Bug fix: If you don't have enough tomestones for a quest item, such as the ones for the Manderville weapons, Questionable now tells you how many you need and how many you have. -Kage

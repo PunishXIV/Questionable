@@ -4,7 +4,9 @@ using Questionable.Controller.Steps;
 using Questionable.Controller;
 using Questionable.Controller.Steps.Movement;
 using Questionable.Domain;
+using Questionable.Functions;
 using Questionable.Model.Common;
+using Questionable.Tests.AutoGen;
 using Questionable.Tests.TestData;
 using Questionable.Model.Questing;
 using Xunit;
@@ -43,6 +45,16 @@ public sealed class TravelTests
     {
         QuestStep step = new(EInteractionType.AcceptQuest, 1051711, null, giverZone);
         Assert.Equal(keeps, QuestCleanUp.KeepsForPickup(QuestTestData.Seq(sequence, step), step, 613));
+    }
+
+    [GameDataFact]
+    public void SylphGoobbue_CantFly()
+    {
+        using var gameData = new Lumina.GameData(GameDataFixture.FindInstalledSqPackDirectory()
+                                                 ?? Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar)!);
+        var mounts = gameData.GetExcelSheet<Lumina.Excel.Sheets.Mount>()!;
+        Assert.False(GameFunctions.CanFly(mounts.GetRow(24)));
+        Assert.True(GameFunctions.CanFly(mounts.GetRow(66)));
     }
 
     [Fact]

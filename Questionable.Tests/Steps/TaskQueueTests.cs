@@ -1,5 +1,8 @@
 using Microsoft.Extensions.Logging.Abstractions;
 using Questionable.Controller.Steps;
+using Questionable.Controller.Steps.Shared;
+using Questionable.Model.Common;
+using Questionable.Model.Questing;
 using Xunit;
 
 namespace Questionable.Tests.Steps;
@@ -50,6 +53,21 @@ public sealed class TaskQueueTests
         Assert.Equal(1, executor.StopCount);
         Assert.Null(queue.CurrentTaskExecutor);
         Assert.Equal(new ITask[] { combat, current, pending }, queue.RemainingTasks);
+    }
+
+    [Fact]
+    public void Interruption_ChecksSkipAgain()
+    {
+        TaskQueue queue = new(NullLogger.Instance);
+        SkipCondition.Task check = new(new QuestStep(), new SkipStepConditions(), new QuestId(1));
+        TestTask interact = new("interact");
+        TestTask combat = new("combat");
+        queue.Enqueue(check);
+        queue.Enqueue(interact);
+        Assert.True(queue.TryDequeue(out _));
+
+        Assert.True(queue.InterruptWith([combat]));
+        Assert.Equal(new ITask[] { combat, check, interact }, queue.RemainingTasks);
     }
 
     [Fact]
