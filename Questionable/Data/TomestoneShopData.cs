@@ -1,6 +1,8 @@
 using Lumina.Excel.Sheets;
 namespace Questionable.Data;
 
+internal readonly record struct TomestonePrice(uint ItemId, uint Amount);
+
 [RegisterSingleton]
 internal sealed class TomestoneShopData(IDataManager dataManager)
 {
@@ -25,14 +27,19 @@ internal sealed class TomestoneShopData(IDataManager dataManager)
 
     public IReadOnlyList<uint> Items => _items.Value;
 
-    public bool IsSoldForTomestones(uint shopId, uint itemId)
+    public bool IsSoldForTomestones(uint shopId, uint itemId) => GetPrice(shopId, itemId) != null;
+
+    public TomestonePrice? GetPrice(uint shopId, uint itemId)
     {
         if (dataManager.GetExcelSheet<SpecialShop>().GetRowOrDefault(shopId) is not { } shop)
-            return false;
+            return null;
 
-        return shop.Item.Any(entry =>
-            entry.ReceiveItems.Any(x => x.Item.RowId == itemId) &&
-            entry.ItemCosts.Any(x => IsTomestoneCost(x.ItemCost.RowId, shop.UseCurrencyType, _tomestoneRows.Value)));
+        foreach (var entry in shop.Item.Where(entry => entry.ReceiveItems.Any(x => x.Item.RowId == itemId)))
+        foreach (var cost in entry.ItemCosts)
+            if (IsTomestoneCost(cost.ItemCost.RowId, shop.UseCurrencyType, _tomestoneRows.Value))
+                return new(dataManager.GetExcelSheet<TomestonesItem>()
+                    .First(x => x.Tomestones.RowId == cost.ItemCost.RowId).Item.RowId, cost.CurrencyCost);
+        return null;
     }
 
     internal static bool IsTomestoneCost(uint costId, int shopType, IReadOnlySet<uint> tomestoneRows) =>

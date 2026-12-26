@@ -1,35 +1,6 @@
-- Feature: Questionable 2.0, rebuilt from the ground up, with a new look for every window, three color themes (one uses your Dalamud colors) and a searchable settings window. -Kage
-- Feature: Quest on several characters in a row (Profiles page, needs AutoRetainer), and choose what happens when a run ends: travel, wait, log out or close the game. -Kage
-- Feature: Do dailies: tick your allied societies and Questionable unlocks them and does their dailies (/qst dailies). -Kage
-- Feature: Custom Deliveries page with every NPC's progress. Satisfy does the ones you tick (/qst deliveries). -Kage
-- Feature: Between quests, Questionable repairs your gear, collects free job gear, runs the Hall of the Novice for its EXP ring, and can send out your retainers and submarines. -Kage
-- Feature: Crafting quests get missing materials by themselves: from your retainers (needs MogVault), a shop or gathering. -Kage
-- Feature: Quest rewards are picked by rules you can reorder. -Kage
-- Feature: Duties you have to run yourself are set aside while other quests go on. If the story needs a higher level or item level, Questionable can run dungeons first. -Kage
-- Feature: Quest battles are retried when they fail, and Questionable gets back up after you die. -Kage
-- Feature: The quest window shows what Questionable is doing on the way, such as teleporting or changing zones. -Kage
-- Feature: When talking, attuning or an emote does nothing, Questionable tries again a few times, then stops and tells you why. -Kage
-- Feature: Questionable does sniping (thanks to croizat) and active time maneuvers itself, so you no longer need CBT or Pandora's Box for them. -Kage
-- Feature: The journal shows aether currents and duties per zone, a zone map with every quest, and what each quest needs and unlocks. -Kage
-- Feature: Share quest results if you want to, see how often a quest worked for others, and report problems under "Stuck?" in the quest window. -Kage
-- Feature: Repeatable quests, such as relic weapon upgrades, can be done again from Priority Quests, as often as you set. -Kage
-- Feature: Pick your travel mount, keep your chocobo out, and choose Summoner or Scholar for Arcanist. -Kage
-- Feature: Beastmaster quests set up your battlehorns and capture beasts for you. -Kage
-- Feature: Nearly everything new is also in Japanese, Chinese and Korean. -Kage
-- Change: All movement now goes through MappingTheRealm (2.0 or newer). Keep its "Jumps and drops" setting on; Questionable tells you when it is off. You no longer need vnavmesh, and Lifestream is now optional. -Kage
-- Change: Boss Mod is now required, also if you fight with Wrath Combo. -Kage
-- Change: Gathering now uses Gather & Chill, fishing uses Feesh (WahTools) instead of AutoHook, and shopping uses Knightshopper. You can install them from the Plugins page. -Kage
-- Change: Aetherytes, aethernet shards, chocobo porters and aether currents you're missing are picked up along the way. -Kage
-- Change: When a quest asks something Questionable has no set answer for, it picks the first answer or Yes instead of waiting. -Kage
-- Change: The Events list shows whatever events are running in game. -Kage
-- Change: Fewer settings: things that should always happen now just happen. -Kage
-- Removed: Rotation Solver Reborn. If you used it, your combat plugin is now Boss Mod; you can also pick Wrath Combo. -Kage
-- Removed: Boss Mod Reborn. Questionable doesn't start while it's loaded; use Boss Mod. -Kage
-- Removed: The journal's Gathering Points page and "Mine/Harvest with Questionable". Use Gather & Chill for gathering. -Kage
-- Removed: The option to cancel questing with ESC. Use the Stop button or /qst stop. -Kage
-- Bug fix: Fewer stalls when getting off a mount, when an NPC is just out of reach, or when a fight starts on the way. -Kage
-- Bug fix: Questionable goes to where NPCs and enemies really are during a quest. -Kage
-- Bug fix: When you follow or escort an NPC, Questionable stays on foot and keeps behind them. -Kage
-- Bug fix: Quests are no longer picked up before you meet all their requirements, and quests you hid in the journal are left alone. -Kage
-- Bug fix: Unlocking a job no longer overwrites another job's gear set. -Kage
-- Bug fix: With a full inventory or Armoury Chest, a missing item or too little gil, Questionable stops and tells you why. -Kage
+- Bug fix: If you're still on a society's quest mount, Questionable now gets off before it picks up a quest in another zone. Before, every one of those quests failed with "no route". -Kage
+- Feature: The path editor has a "Show on map" button that puts a map flag on the step you're editing. -Kage
+- Change: "Locate quest issuer" in the journal now puts the map flag exactly on the NPC instead of close to it. -Kage
+- Bug fix: Quests on the Sylphs' goobbue, such as "Something to Sneeze At", stay on the ground. Before, the goobbue kept jumping because it tried to fly. -Kage
+- Bug fix: If a fight interrupts a quest step that was already done, Questionable goes on with the next one instead of trying the finished one again. -Kage
+- Bug fix: If you don't have enough tomestones for a quest item, such as the ones for the Manderville weapons, Questionable now tells you how many you need and how many you have. -Kage

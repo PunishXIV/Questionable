@@ -15,13 +15,18 @@ internal static class QuestCleanUp
     internal static bool MissedIssuer(Quest quest, QuestSequence sequence, IEnumerable<uint> issuers) =>
         quest.Info.AlliedSociety != EAlliedSociety.None && Issuer(quest, sequence, issuers) == null;
 
+    // A quest mount blocks teleports, so a giver in another zone can't be reached on it (2979).
+    internal static bool KeepsForPickup(QuestSequence sequence, QuestStep step, uint zone) =>
+        sequence.Sequence == 0 && step.TerritoryId == zone;
+
     internal static QuestStep? Issuer(Quest quest, QuestSequence sequence, IEnumerable<uint> issuers) =>
         quest.AllSequences()
             .Where(x => x.Sequence > 0 && x.Sequence < sequence.Sequence)
             .SelectMany(x => x.Steps)
             .LastOrDefault(x => x.DataId is { } id && issuers.Contains(id));
 
-    internal sealed class CheckAlliedSocietyMount(AlliedSocietyData alliedSocietyData, ILogger<CheckAlliedSocietyMount> logger) : ITaskFactory
+    internal sealed class CheckAlliedSocietyMount(AlliedSocietyData alliedSocietyData, IClientState clientState,
+        ILogger<CheckAlliedSocietyMount> logger) : ITaskFactory
     {
         public IEnumerable<ITask> CreateAllTasks(Quest quest, QuestSequence sequence, QuestStep step)
         {
@@ -43,7 +48,7 @@ internal static class QuestCleanUp
 
         private MountStep.UnmountTask? OnMount(Quest quest, QuestSequence sequence, QuestStep step)
         {
-            if (sequence.Sequence == 0)
+            if (KeepsForPickup(sequence, step, clientState.TerritoryType))
                 return null;
 
             if (GameFunctions.GetMountId() is { } mountId &&
@@ -56,7 +61,7 @@ internal static class QuestCleanUp
                 }
 
                 // The turn-in can't be done on a society mount.
-                if (sequence.Sequence == 255 || !UsesSocietyMount(quest) ||
+                if (sequence.Sequence is 0 or 255 || !UsesSocietyMount(quest) ||
                     MissedIssuer(quest, sequence, mountConfiguration.IssuerDataIds))
                 {
                     logger.LogInformation("The society mount is no use for this step, unmounting");

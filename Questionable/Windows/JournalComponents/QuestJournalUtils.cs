@@ -1,4 +1,3 @@
-using Dalamud.Game.Text.SeStringHandling.Payloads;
 using Questionable.AutoGen.Plugin;
 namespace Questionable.Windows.JournalComponents;
 
@@ -297,13 +296,7 @@ internal sealed class QuestJournalUtils
             return;
 
         var location = info.IssuerLocation;
-        var mapLink = new MapLinkPayload(
-            location.Territory.RowId,
-            location.Map.RowId,
-            location.MapCoords.X,
-            location.MapCoords.Z
-        );
-        var _ = gameGui.OpenMapWithMapLink(mapLink);
+        gameGui.OpenMapWithMapLink(location.TerritoryId, location.Map.RowId, location.Position);
         if (!travel)
             return;
         // Thrown from window drawing it breaks the whole window.

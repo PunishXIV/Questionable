@@ -37,12 +37,13 @@ internal static class Purchase
                 return [];
 
             return [new BuyTask(step.ItemId!.Value, Math.Max(1, step.ItemCount.GetValueOrDefault(1)), step.ItemQuality,
-                currency, Vendor: currency == Tomestone ? null : step.DataId)];
+                currency, Vendor: currency == Tomestone ? null : step.DataId,
+                Price: currency == Tomestone ? tomestoneShopData.GetPrice(step.PurchaseMenu!.Key.AsRowId(), step.ItemId.Value) : null)];
         }
     }
 
     internal sealed record BuyTask(uint ItemId, int ItemCount, EItemQuality Quality = EItemQuality.Any,
-        int Currency = Gil, bool Optional = false, uint? Vendor = null) : ITask
+        int Currency = Gil, bool Optional = false, uint? Vendor = null, TomestonePrice? Price = null) : ITask
     {
         public override string ToString() => $"Buy({ItemCount}x {ItemId})";
     }
@@ -119,8 +120,10 @@ internal static class Purchase
             }
         }
 
-        private string ItemName() =>
-            _dataManager?.ItemName(Task.ItemId) ?? Task.ItemId.ToString(CultureInfo.InvariantCulture);
+        private string ItemName() => ItemName(Task.ItemId);
+
+        private string ItemName(uint itemId) =>
+            _dataManager?.ItemName(itemId) ?? itemId.ToString(CultureInfo.InvariantCulture);
 
         private void Skip(TaskException e)
         {
@@ -143,6 +146,10 @@ internal static class Purchase
 
             if (Task.Currency == Gil)
                 CheckGil(Task.ItemCount - owned);
+            else if (Task.Price is { } price &&
+                     TomestoneShortage(price.Amount, Task.ItemCount - owned, Inventory.Count(price.ItemId), ItemName(),
+                         ItemName(price.ItemId)) is { } reason)
+                throw new NeedsPlayerException(reason);
 
             if (!_knightshopperIpc.IsReady())
                 throw NeedsPlayerException.PluginMissing("Knightshopper", _LE("buying quest items"));
@@ -300,5 +307,13 @@ internal static class Purchase
     {
         long need = (long)price * count;
         return need > gil ? _LE("Not enough gil to buy {0}x {1}: it costs {2} gil and you have {3}.", count, item, need, gil) : null;
+    }
+
+    internal static LocalText? TomestoneShortage(uint price, int count, int owned, string item, string tomestone)
+    {
+        long need = (long)price * count;
+        return need > owned
+            ? _LE("Not enough {0} to buy {1}x {2}: it costs {3} and you have {4}.", tomestone, count, item, need, owned)
+            : null;
     }
 }
