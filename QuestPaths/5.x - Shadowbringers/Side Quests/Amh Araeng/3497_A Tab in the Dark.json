@@ -1,0 +1,50 @@
+{
+  "$schema": "https://qstxiv.github.io/schema/quest-v2.json",
+  "Author": "Censored",
+  "QuestSequence": [
+    {
+      "Sequence": 0,
+      "TerritoryId": 815,
+      "Steps": [
+        {
+          "DataId": 1030977,
+          "Position": [-513.597, 58.1611, -257.607],
+          "InteractionType": "AcceptQuest"
+        }
+      ]
+    },
+    {
+      "Sequence": 1,
+      "TerritoryId": 815,
+      "Steps": [
+        {
+          "Position": [-448.69604, 22.65076, -137.51288],
+          "InteractionType": "UseItem",
+          "ItemId": 2002724
+        }
+      ]
+    },
+    {
+      "Sequence": 2,
+      "TerritoryId": 815,
+      "Steps": [
+        {
+          "DataId": 2010435,
+          "Position": [-446.49426, 21.957703, -137.04132],
+          "InteractionType": "Interact"
+        }
+      ]
+    },
+    {
+      "Sequence": 255,
+      "TerritoryId": 815,
+      "Steps": [
+        {
+          "DataId": 1030977,
+          "Position": [-513.597, 58.1611, -257.607],
+          "InteractionType": "CompleteQuest"
+        }
+      ]
+    }
+  ]
+}
