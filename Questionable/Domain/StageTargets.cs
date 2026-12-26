@@ -20,7 +20,7 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
     private const byte Kill = 5;
     private const byte KillAny = 9;
     private const float AmbushSize = 15;
-    private const uint DutyCleared = 5_010_000;
+    internal const uint NoTarget = 5_010_000;
     private const uint ZoneEntered = 5_020_000;
     private const uint JobItem = 100;
     private const int MaxFlags = 8;
@@ -163,8 +163,12 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
             markers = [.. markers.Where(x => x.Id != 0)];
 
         // Lumina names these columns wrong: ActorSpawnSeq is the stage, ActorDespawnSeq the to-do, QuestUInt8A what to do.
-        if (quest.QuestListenerParams.Any(x => x.ActorSpawnSeq == stage && x.ActorDespawnSeq != Bystander && x.Listener == DutyCleared))
+        if (quest.QuestListenerParams.Any(x => x.ActorSpawnSeq == stage && x.ActorDespawnSeq != Bystander && x.Listener == NoTarget))
+        {
+            if (UseOf(questId, stage, NoTarget) is { Kind: not EUse.Talk } use)
+                return AtSpot(stage, ListenersOf(quest), markers, use) is { } spot ? [spot] : [];
             return DutyOf(quest, markers) is { } duty ? [new(EInteractionType.Duty, 0, 0, default) { Duty = duty, Manual = !Automatic(duty) }] : [];
+        }
 
         IReadOnlyList<Listener> listeners = Takers(stage, items, ListenersOf(quest));
         uint[] zones = [.. markers.Select(x => x.TerritoryId).Distinct()];
@@ -187,6 +191,14 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         return found.Count == 0 && ScriptTarget(questId, quest, stage) is { } target
             ? Read(stage, quest.TargetEnd.RowId, ScriptListeners(stage, target, listeners, useOf(target)), markers, placements, useOf, _ => [])
             : found;
+    }
+
+    internal static StageTarget? AtSpot(byte stage, IReadOnlyList<Listener> listeners, IReadOnlyList<Marker> markers, Use use)
+    {
+        Listener[] here = [.. listeners.Where(x => x.Stage == stage && x.Id != 0)];
+        Listener[] wanted = [.. here.Where(x => x.Todo != Bystander)];
+        return use.Known && !here.Any(x => IsEnemy(x.Id)) && wanted.Length > 0 && wanted.All(x => x.Id == NoTarget) && markers.Distinct().ToArray() is [var spot]
+            ? new StageTarget(EInteractionType.Interact, 0, spot.TerritoryId, spot.Position) { Todo = wanted[0].Todo }.With(use) : null;
     }
 
     private Use UseOf(ushort questId, byte stage, uint id) => uses.For(questId).FirstOrDefault(x => x.Sequence == stage && x.DataId == id);
@@ -542,6 +554,15 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         IReadOnlyList<uint> enemies = stage != 255 && here.Any(x => IsEnemy(x.Id)) && !IsAmbush(here) ? enemiesOf(here.Select(x => x.Id)) : [];
         Listener[] wanted = [.. here.Where(x => x.Todo != Bystander)];
         Listener[] objects = [.. wanted.Where(x => enemies.Count == 0 || !IsEnemy(x.Id))];
+        // Whoever is listed for the same to-do as the kills only talks about them (1376).
+        Listener[] kills = [.. wanted.Where(x => x is { Id: < FirstNpc, Use: Kill or KillAny })];
+        if (stage != 255 && kills.Length > 0 && enemies.Count > 0 && (objects.Length > 0 || stageMarkers.Length > 1) && stageMarkers.Where(x => x.Id == 0).ToArray() is [var fight, ..] &&
+            wanted.All(x => x.Todo == kills[0].Todo) && wanted.Except(kills).All(x => x is { Id: >= FirstNpc and < FirstObject, Use: 1 }))
+            return [new(EInteractionType.Combat, 0, fight.TerritoryId, fight.Position)
+            {
+                Todo = kills[0].Todo, Spawn = EEnemySpawnType.OverworldEnemies, Enemies = enemiesOf(kills.Select(x => x.Id)),
+            }];
+
         if (objects.Any(x => x.Id == ZoneEntered))
         {
             // Whoever is listed next to the zone takes the player there (3160).

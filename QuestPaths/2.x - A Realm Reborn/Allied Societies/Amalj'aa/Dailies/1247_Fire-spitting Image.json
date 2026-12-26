@@ -9,22 +9,9 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 146,
-      "Steps": [
-        {
-          "$": "There's a fortune teller that walks in a circle, moved the position so we don't get stuck following them forever without attacking",
-          "Position": [552.81537, 7.599618, -90.76926],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 2457,
-              "NameId": 2303,
-              "MinimumKillCount": 2
-            }
-          ]
-        }
-      ]
+      "$": "There's a fortune teller that walks in a circle, moved the position so we don't get stuck following them forever without attacking",
+      "Position": [552.81537, 7.599618, -90.76926],
+      "Steps": []
     },
     {
       "Sequence": 2,

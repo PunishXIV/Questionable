@@ -1,4 +1,5 @@
 using Questionable.Data;
+using Questionable.Domain;
 using Questionable.Model.Questing;
 using Xunit;
 
@@ -16,7 +17,7 @@ public sealed class QuestUsesTests
             new Dictionary<string, uint>(symbols ?? new Dictionary<string, uint>()) { ["ACTOR0"] = Npc },
             [(2, todo)],
             texts ?? new Dictionary<string, string>(),
-            [.. functions.Select(x => (IReadOnlySet<string>)x.ToHashSet())]);
+            [.. functions.Select(x => (IReadOnlySet<string>)x.ToHashSet())], []);
 
     private static Use Single(QuestFacts facts) =>
         Assert.Single(QuestUses.Read(facts, x => string.Equals(x, "/slap", StringComparison.Ordinal) ? EEmote.Slap : string.Equals(x, "/rally", global::System.StringComparison.Ordinal) ? EEmote.Rally : null, x => x == OtherItem));
@@ -57,6 +58,26 @@ public sealed class QuestUsesTests
         Use use = Single(Facts(8, new() { ["ITEM0"] = Item, ["ITEM1"] = OtherItem }));
 
         Assert.False(use.Known);
+    }
+
+    [Fact]
+    public void Item_UsableOnTarget()
+    {
+        QuestFacts facts = Facts(8, new() { ["ITEM0"] = Item, ["ITEM1"] = OtherItem });
+
+        Assert.Equal(OtherItem, Single(facts with { Usable = [new(2, Npc + 1, Item), new(2, Npc, OtherItem)] }).ItemId);
+        Assert.Equal(Item, Single(facts with { Usable = [new(1, Npc, OtherItem), new(2, 0, Item)] }).ItemId);
+        Assert.False(Single(facts with { Usable = [new(2, 0, Item), new(2, 0, OtherItem)] }).Known);
+    }
+
+    [Fact]
+    public void EmoteWithoutTarget_ById()
+    {
+        QuestFacts facts = new([(StageTargets.NoTarget, 2, 2)], new Dictionary<string, uint> { ["EMOTE0"] = (uint)EEmote.Wave },
+            [(2, "Use /slap here.")], new Dictionary<string, string>(), [], []);
+
+        Assert.Equal(EEmote.Wave, Single(facts).Emote);
+        Assert.False(Single(facts with { Symbols = new Dictionary<string, uint>() }).Known);
     }
 
     [Fact]

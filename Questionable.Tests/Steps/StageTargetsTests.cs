@@ -58,6 +58,34 @@ public sealed class StageTargetsTests
     }
 
     [Fact]
+    public void KillsWithOnlooker_OnlyFights()
+    {
+        StageTarget found = Assert.Single(Find([new(2, 1, 300, 5), new(2, 1, 301, 9), new(2, 1, Npc, 1)],
+            [new(2, 0, 132, Here), new(2, 0, 132, There), new(2, Npc, 132, There)], enemies: [300, 301]));
+
+        Assert.Equal((EInteractionType.Combat, EEnemySpawnType.OverworldEnemies, 0u, Here), (found.Type, found.Spawn!.Value, found.DataId, found.Position));
+        Assert.Equal([300u, 301u], found.Enemies!);
+    }
+
+    [Fact]
+    public void KillsInSeveralPlaces_LeftOut() =>
+        Assert.Empty(Find([new(2, 0, 300, 5), new(2, 1, 301, 5)], [new(2, 0, 132, Here), new(2, 0, 132, There)], enemies: [300, 301]));
+
+    [Fact]
+    public void ItemWithoutTarget_UsedAtSpot()
+    {
+        Use use = new(2, NoTarget, EUse.Item) { ItemId = 2_000_555 };
+        Listener[] listed = [new(2, 255, NoTarget, 1), new(2, 0, NoTarget, 8), new(2, 255, Npc, 1)];
+        Marker[] spot = [new(2, 0, 132, Here)];
+
+        Assert.Equal(new StageTarget(EInteractionType.UseItem, 0, 132, Here) { ItemId = 2_000_555 }, AtSpot(2, listed, spot, use));
+        Assert.Null(AtSpot(2, listed, spot, use with { ItemId = 0 }));
+        Assert.Null(AtSpot(2, listed, [.. spot, new(2, 0, 132, There)], use));
+        Assert.Null(AtSpot(2, [.. listed, new(2, 0, Npc, 1)], spot, use));
+        Assert.Null(AtSpot(2, [.. listed, new(2, 255, 300, 5)], spot, use));
+    }
+
+    [Fact]
     public void SeveralSpots_FightOwnEnemies()
     {
         IReadOnlyList<StageTarget> found = Find([new(2, 0, Npc, 1), new(2, 255, 300, 5), new(2, 0, Other, 1)],

@@ -18,15 +18,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 145,
-      "Steps": [
-        {
-          "DataId": 1006209,
-          "InteractionType": "CompleteQuest",
-          "ItemId": 2000975,
-          "$": "auto: todo turn-in -> 1006209 (Helmhart)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

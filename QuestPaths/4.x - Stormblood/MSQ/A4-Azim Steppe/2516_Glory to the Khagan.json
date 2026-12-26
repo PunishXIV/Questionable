@@ -17,14 +17,8 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 622,
-      "Steps": [
-        {
-          "Position": [545.6276, 38.841972, -482.91553],
-          "InteractionType": "Emote",
-          "Emote": "victorypose"
-        }
-      ]
+      "Position": [545.6276, 38.841972, -482.91553],
+      "Steps": []
     },
     {
       "Sequence": 255,

@@ -14,14 +14,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 2006104,
-          "InteractionType": "UseItem",
-          "ItemId": 2001773
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -37,23 +30,7 @@
     },
     {
       "Sequence": 6,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012134,
-          "InteractionType": "UseItem",
-          "ItemId": 2001776,
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 8}],
-          "$": "auto: todo location -> 1012134 (Notched Bone); use item ITEM3=2001776 on it"
-        },
-        {
-          "DataId": 1012136,
-          "InteractionType": "UseItem",
-          "ItemId": 2001776,
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 4}],
-          "$": "auto: todo location -> 1012136 (Dedean); use item ITEM3=2001776 on it"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

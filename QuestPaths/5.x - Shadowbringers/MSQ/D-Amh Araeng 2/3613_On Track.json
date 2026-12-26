@@ -13,39 +13,27 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 815,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "Position": [-410.60504, 46.19129, -245.38031],
-          "InteractionType": "UseItem",
-          "ItemId": 2002559,
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKMD108_03613_Q1_000_000",
-              "Answer": "TEXT_LUCKMD108_03613_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKMD108_03613_Q1_000_000",
+          "Answer": "TEXT_LUCKMD108_03613_A1_000_002"
         }
-      ]
+      ],
+      "Position": [-410.60504, 46.19129, -245.38031],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 815,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "Position": [-226.30658, 46.19127, -247.21143],
-          "InteractionType": "UseItem",
-          "ItemId": 2002559,
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKMD108_03613_Q2_000_000",
-              "Answer": "TEXT_LUCKMD108_03613_A2_000_003"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKMD108_03613_Q2_000_000",
+          "Answer": "TEXT_LUCKMD108_03613_A2_000_003"
         }
-      ]
+      ],
+      "Position": [-226.30658, 46.19127, -247.21143],
+      "Steps": []
     },
     {
       "Sequence": 4,

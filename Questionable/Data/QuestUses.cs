@@ -55,12 +55,14 @@ internal sealed class QuestUses(QuestGameData gameData)
     {
         IReadOnlyDictionary<string, uint> symbols = QuestSymbols.From(quest).All;
         Dictionary<string, string> texts = Texts(quest);
+        LuaProto? script = gameData.LoadScript(quest, out _);
         QuestFacts facts = new(
             [.. quest.QuestListenerParams.Select(x => (x.Listener, x.ActorSpawnSeq, x.QuestUInt8A))],
             symbols,
             Todos(quest, texts),
             texts,
-            Functions(gameData.LoadScript(quest, out _), symbols, texts));
+            Functions(script, symbols, texts),
+            script == null ? [] : UsableItems.Read(script, QuestSymbols.From(quest)));
 
         return Read(facts, FindEmote, IsGroundItem);
     }
@@ -69,7 +71,7 @@ internal sealed class QuestUses(QuestGameData gameData)
     {
         List<Use> uses = [];
         foreach (var target in facts.Listeners
-                     .Where(x => x.Listener is > 0 and < StageTargets.FirstTrigger)
+                     .Where(x => x.Listener is > 0 and < StageTargets.FirstTrigger or StageTargets.NoTarget)
                      .GroupBy(x => (x.Sequence, x.Listener)))
         {
             EUse kind = Kind(target.Select(x => x.Code));
@@ -89,7 +91,8 @@ internal sealed class QuestUses(QuestGameData gameData)
             switch (kind)
             {
                 case EUse.Item:
-                    uint item = Only(Values(facts.Symbols, near, IsItem)) ?? Only(Values(facts.Symbols, facts.Symbols.Keys, IsItem)) ?? 0;
+                    uint item = Only(Values(facts.Symbols, near, IsItem)) ?? Only(Values(facts.Symbols, facts.Symbols.Keys, IsItem)) ??
+                                Usable(facts, sequence, dataId) ?? 0;
                     use = use with { ItemId = item, Ground = item != 0 && ground(item) };
                     break;
 
@@ -97,6 +100,11 @@ internal sealed class QuestUses(QuestGameData gameData)
                     uint? action = Only(Values(facts.Symbols, near, IsAction)) ?? Only(Values(facts.Symbols, facts.Symbols.Keys, IsAction));
                     if (action is { } id && Enum.IsDefined((EAction)id))
                         use = use with { Action = (EAction)id };
+                    break;
+
+                case EUse.Emote when dataId == StageTargets.NoTarget:
+                    if (Only(Values(facts.Symbols, facts.Symbols.Keys, IsEmote)) is { } own && Enum.IsDefined((EEmote)own))
+                        use = use with { Emote = (EEmote)own };
                     break;
 
                 case EUse.Emote:
@@ -155,6 +163,15 @@ internal sealed class QuestUses(QuestGameData gameData)
 
     private static bool IsItem(string name, uint value) =>
         value >= FirstKeyItem && ItemNames.Any(x => name.StartsWith(x, StringComparison.Ordinal));
+
+    private static uint? Usable(QuestFacts facts, byte stage, uint target)
+    {
+        UsableItems.Pair[] here = [.. facts.Usable.Where(x => x.Stage == stage)];
+        return Only(here.Where(x => x.Target == target).Select(x => x.ItemId)) ?? Only(here.Select(x => x.ItemId));
+    }
+
+    private static bool IsEmote(string name, uint _) =>
+        name.StartsWith("EMOTE", StringComparison.Ordinal) && name.AsSpan(5).IndexOfAnyExceptInRange('0', '9') < 0;
 
     // ACTION_TIMELINE_... symbols are animations, not actions.
     private static bool IsAction(string name, uint _) =>
@@ -311,4 +328,5 @@ internal sealed record QuestFacts(
     IReadOnlyDictionary<string, uint> Symbols,
     IReadOnlyList<(byte Sequence, string Text)> Todos,
     IReadOnlyDictionary<string, string> Texts,
-    IReadOnlyList<IReadOnlySet<string>> Functions);
+    IReadOnlyList<IReadOnlySet<string>> Functions,
+    IReadOnlyList<UsableItems.Pair> Usable);

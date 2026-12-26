@@ -13,14 +13,8 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "Position": [580.9263, 18.753235, -43.01526],
-          "InteractionType": "UseItem",
-          "ItemId": 2002554
-        }
-      ]
+      "Position": [580.9263, 18.753235, -43.01526],
+      "Steps": []
     },
     {
       "Sequence": 3,
