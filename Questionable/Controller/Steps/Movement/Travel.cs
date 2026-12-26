@@ -75,6 +75,7 @@ internal static class Travel
     {
         private static readonly TimeSpan SpotWait = TimeSpan.FromSeconds(5);
         private static readonly TimeSpan StandStill = TimeSpan.FromSeconds(2);
+        private static readonly TimeSpan TargetWait = TimeSpan.FromSeconds(30);
         private static readonly MappingTheRealmIpc.MovementOptions WalkOptions = new() { UseMount = false, UseSprint = false };
         // A teleport takes away a society's quest mount (2178); carrying blocks teleports (5204).
         internal static readonly MappingTheRealmIpc.MovementOptions QuestMountOptions = new()
@@ -129,6 +130,7 @@ internal static class Travel
         private bool _ticketTried;
         private bool _onTicket;
         private DateTime? _leftOpening;
+        private DateTime? _missingSince;
 
         protected override bool Start()
         {
@@ -141,6 +143,7 @@ internal static class Travel
             _leaderAt = null;
             _stoodAt = null;
             _spots = null;
+            _missingSince = null;
             _zone = clientState.TerritoryType;
             if (Task.Position == null && _zone == Task.TerritoryId)
                 return false;
@@ -434,6 +437,16 @@ internal static class Travel
                 return ETaskResult.StillRunning;
             }
 
+            if (_route is { IsFaulted: true } missing && Task.DataId is { } target && _zone == Task.TerritoryId &&
+                MappingTheRealmIpc.FailureCode(missing.Exception) == MappingTheRealmIpc.TargetNotLoaded)
+            {
+                if (_missingSince == null)
+                    logger.LogInformation("Arrived, but {DataId} isn't there yet, waiting for it", target);
+                _missingSince ??= DateTime.Now;
+                if (AwaitTarget(gameFunctions.FindObjectByDataId(target)?.IsTargetable == true, DateTime.Now - _missingSince.Value) is { } result)
+                    return result;
+            }
+
             if (_route is { IsFaulted: true } faulted)
                 throw new TaskException(_LE("MappingTheRealm couldn't reach {0} ({1}): {2}", TerritoryData.GetNameAndId(Task.TerritoryId),
                     Call, faulted.Exception!.GetBaseException().Message));
@@ -473,6 +486,9 @@ internal static class Travel
             LogArrival();
             return ETaskResult.TaskComplete;
         }
+
+        internal static ETaskResult? AwaitTarget(bool here, TimeSpan waited) =>
+            here ? ETaskResult.TaskComplete : waited < TargetWait ? ETaskResult.StillRunning : null;
 
         internal static bool GetsOff(bool onFoot, bool mounted, bool inStepZone, bool questMount) =>
             onFoot && mounted && inStepZone && !questMount;

@@ -5443,6 +5443,14 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/QuestStopPolicy.cs -->
+    <Key>Stopped: still stuck on '{0}' after {1} retries. This quest uses the path in your own Quests folder, which may be out of date. Remove that file, press 'Reload data' and try again.</Key>
+    <Value lang="en">Stopped: still stuck on '{0}' after {1} retries. This quest uses the path in your own Quests folder, which may be out of date. Remove that file, press 'Reload data' and try again.</Value>
+    <Value lang="ja-jp">停止しました: 「{0}」は{1}回再試行しても進みません。このクエストは自分のQuestsフォルダーのパスを使用しており、古い可能性があります。そのファイルを削除し、「クエストデータを再読み込み」を押してもう一度お試しください。</Value>
+    <Value lang="zh-cn">已停止：“{0}”重试{1}次后仍然卡住。此任务使用的是你自己Quests文件夹中的路径，可能已过时。请删除该文件，按“重新加载任务数据”后再试。</Value>
+    <Value lang="zh-tw">已停止：「{0}」重試{1}次後仍然卡住。此任務使用的是你自己Quests資料夾中的路徑，可能已過時。請刪除該檔案，按「重新載入任務資料」後再試。</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/QuestStopPolicy.cs -->
     <Key>Stopped: still stuck on '{0}' after {1} retries. Report it with Stuck? if it keeps happening.</Key>
     <Value lang="en">Stopped: still stuck on '{0}' after {1} retries. Report it with Stuck? if it keeps happening.</Value>
     <Value lang="ja-jp">停止：{1}回再試行後も「{0}」で進行不能です。続く場合は「スタックしていますか？」で報告してください。</Value>
@@ -12443,6 +12451,22 @@
     <!-- Found in: ../Questionable/Controller/Steps/Interactions/Duty.cs -->
     <Key>Starting '{0}' with AutoDuty. It can take a moment before anything moves.</Key>
     <Value lang="en">Starting '{0}' with AutoDuty. It can take a moment before anything moves.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Functions/GameFunctions.cs -->
+    <Key>'{0}' can't be turned in yet, you still need: {1}. Get them, then press Start.</Key>
+    <Value lang="en">'{0}' can't be turned in yet, you still need: {1}. Get them, then press Start.</Value>
+    <Value lang="ja-jp">「{0}」はまだ完了報告できません。不足しているアイテム: {1}。入手してから「開始」を押してください。</Value>
+    <Value lang="zh-cn">“{0}”还不能交付，仍缺少：{1}。取得后请按“开始”。</Value>
+    <Value lang="zh-tw">「{0}」還不能交付，仍缺少：{1}。取得後請按「開始」。</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Functions/GameFunctions.cs -->
+    <Key>'{0}' can't be turned in: it needs gear of item level {1} or higher here: {2}. Equip it, then press Start.</Key>
+    <Value lang="en">'{0}' can't be turned in: it needs gear of item level {1} or higher here: {2}. Equip it, then press Start.</Value>
+    <Value lang="ja-jp">「{0}」は完了報告できません。次の部位にアイテムレベル{1}以上の装備が必要です: {2}。装備してから「開始」を押してください。</Value>
+    <Value lang="zh-cn">“{0}”无法交付：以下部位需要品级{1}或以上的装备：{2}。装备后请按“开始”。</Value>
+    <Value lang="zh-tw">「{0}」無法交付：以下部位需要品級{1}或以上的裝備：{2}。裝備後請按「開始」。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Functions/GameFunctions.cs -->

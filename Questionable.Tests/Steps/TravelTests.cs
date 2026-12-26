@@ -260,6 +260,14 @@ public sealed class TravelTests
         Assert.False(Travel.Executor.CarryOptions.UseMount);
     }
 
+    [Theory]
+    [InlineData(true, 0, nameof(ETaskResult.TaskComplete))]
+    [InlineData(true, 40, nameof(ETaskResult.TaskComplete))]
+    [InlineData(false, 29, nameof(ETaskResult.StillRunning))]
+    [InlineData(false, 30, null)]
+    public void MissingTarget_WaitsThenFails(bool here, int seconds, string? expected) =>
+        Assert.Equal(expected, Travel.Executor.AwaitTarget(here, TimeSpan.FromSeconds(seconds))?.ToString());
+
     [Fact]
     public void Escort_GoalIsTheSpot()
     {

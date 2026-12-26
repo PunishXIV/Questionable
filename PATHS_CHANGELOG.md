@@ -1,1 +1,2 @@
-- Bug fix: "Breath of Fresh Air" (Vath) no longer goes back to a spot you've already done after a fight. -Kage
+- Bug fix: "A Brother's Duty" no longer stops at the end of the chase. -Kage
+- Bug fix: "All Fun and Games" can be finished; the talk after the shooting scene was missing. -Kage

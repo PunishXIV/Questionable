@@ -1,11 +1,25 @@
 using Questionable.Controller;
 using Questionable.Functions;
+using Questionable.Model.Questing;
+using Questionable.Tests.TestData;
 using Xunit;
 
 namespace Questionable.Tests.Steps;
 
 public sealed class QuestControllerTests
 {
+    [Theory]
+    [InlineData(EInteractionType.CompleteQuest, false, true)]
+    [InlineData(EInteractionType.CompleteQuest, true, false)]
+    [InlineData(EInteractionType.Interact, false, false)]
+    public void HandIn_ChecksCurrentJob(EInteractionType type, bool switchesJob, bool expected)
+    {
+        var step = new QuestStep { InteractionType = type };
+        var first = new QuestStep { InteractionType = switchesJob ? EInteractionType.SwitchClass : EInteractionType.Interact };
+
+        Assert.Equal(expected, QuestController.IsHandInOnThisJob(QuestTestData.Seq(255, first, step), step));
+    }
+
     [Fact]
     public void StopKind_NamesProblemOrFinished()
     {

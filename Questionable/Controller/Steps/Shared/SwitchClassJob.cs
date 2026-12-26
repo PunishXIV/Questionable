@@ -101,10 +101,14 @@ internal static class SwitchClassJob
     internal sealed class Executor(ClassJobUtils classJobUtils, IDataManager dataManager)
         : DelayedTaskExecutor<Task>(TimeSpan.Zero), IToastAware
     {
+        private static readonly TimeSpan Settle = TimeSpan.FromSeconds(1.5);
         private Attempt? _attempt;
+        private bool _switching;
+        private DateTime? _settledAt;
 
         protected override bool StartInternal()
         {
+            _switching |= !IsCurrentJob(Task.ClassJob);
             _attempt ??= new(Task.ClassJob, dataManager);
             if (!classJobUtils.SwitchJob(Task.ClassJob))
                 throw new NeedsPlayerException(_LE("No gearset found for {0}", Task.ClassJob));
@@ -113,8 +117,11 @@ internal static class SwitchClassJob
 
         protected override ETaskResult UpdateInternal()
         {
+            // A teleport right after a job switch often fails.
             if (IsCurrentJob(Task.ClassJob))
-                return ETaskResult.TaskComplete;
+                return _switching && DateTime.Now < (_settledAt ??= DateTime.Now + Settle)
+                    ? ETaskResult.StillRunning
+                    : ETaskResult.TaskComplete;
 
             _attempt?.ThrowIfRefused();
             if (ClassJobUtils.CanSwitchJob && EzThrottler.Throttle("SwitchJob"))

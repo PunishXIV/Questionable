@@ -28,6 +28,16 @@ internal sealed class QuestData
             [3131] = new AchievementPrerequisite(1580),
             [5459] = new AchievementPrerequisite(3892, 3893, 3894),
             [3153] = new DomanEnclavePrerequisite(75),
+            [5323] = new UnlockLinkPrerequisite(541),
+            [5411] = new UnlockLinkPrerequisite(540),
+            [5412] = new UnlockLinkPrerequisite(540),
+            [5413] = new UnlockLinkPrerequisite(540),
+            [5450] = new UnlockLinkPrerequisite(595),
+            [5451] = new UnlockLinkPrerequisite(595),
+            [5453] = new UnlockLinkPrerequisite(595),
+            [5486] = new UnlockLinkPrerequisite(636),
+            [5488] = new UnlockLinkPrerequisite(636),
+            [5489] = new UnlockLinkPrerequisite(636),
         }.ToImmutableDictionary();
 
     public static readonly IReadOnlyList<QuestId> CrystalTowerQuests =

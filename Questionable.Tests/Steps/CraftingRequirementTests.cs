@@ -24,6 +24,22 @@ public sealed class CraftingRequirementTests
     }
 
     [Fact]
+    public void CostItems_NeedEachAtma()
+    {
+        Assert.Equal([(47744u, 3), (47745u, 3)], QuestCraftingRequirements.GetCostItems(
+            [("COST_ITEM_ATMA_1", 47744), ("ACTOR0", 1053908), ("COST_ITEM_ATMA_2", 47745), ("COST_USE_ATMA", 3)]));
+        Assert.Empty(QuestCraftingRequirements.GetCostItems([("COST_ITEM_645", 40322), ("COST_USE_645", 1)]));
+    }
+
+    [Fact]
+    public void LowGear_NamesEmptyAndWeakSlots()
+    {
+        Dictionary<int, uint> worn = new() { [3] = 5, [4] = 1, [6] = 20, [7] = 5 };
+
+        Assert.Equal([34u, 37u], QuestCraftingRequirements.LowGearSlots(x => worn.GetValueOrDefault(x)));
+    }
+
+    [Fact]
     public void PartialHighQuality_CraftsFullCount()
     {
         var task = CreateCraftTask(new QuestId(648), new CraftingItem(4599, 1, EItemQuality.Any));
