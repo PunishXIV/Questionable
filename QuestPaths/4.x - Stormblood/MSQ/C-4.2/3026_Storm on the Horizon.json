@@ -21,32 +21,12 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 759,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Doman Enclave] The Southern Enclave"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Doman Enclave] The Northern Enclave"
-        },
-        {
-          "DataId": 1024970,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 759,
-      "Steps": [
-        {
-          "DataId": 1024974,
-          "InteractionType": "Interact",
-          "TargetTerritoryId": 744
-        }
-      ]
+      "TargetTerritoryId": 744,
+      "Steps": []
     },
     {
       "Sequence": 6

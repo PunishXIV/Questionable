@@ -13,28 +13,12 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "Position": [142.47339, 14.7757225, 90.4707],
-          "InteractionType": "UseItem",
-          "ItemId": 2002099
-        }
-      ]
+      "Position": [142.47339, 14.7757225, 90.4707],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Kugane] Rakuza District"
-        },
-        {
-          "DataId": 1018982,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -46,21 +30,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Kugane] Pier #1"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Kugane] Thavnairian Consulate"
-        },
-        {
-          "DataId": 1020472,
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

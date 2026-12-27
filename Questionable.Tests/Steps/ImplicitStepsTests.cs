@@ -8,6 +8,7 @@ using Questionable.Controller;
 using Questionable.Data;
 using Questionable.Domain;
 using Questionable.Model;
+using Questionable.Model.Common;
 using Questionable.Model.Questing;
 using Questionable.Tests.AutoGen;
 using Questionable.Tests.TestData;
@@ -222,7 +223,8 @@ public sealed class ImplicitStepsTests
         Assert.DoesNotContain(listed.Quests.Keys, x => files.Contains(x.ToString(CultureInfo.InvariantCulture)));
         Assert.All(listed.NotInterruptible, x => Assert.True(listed.Quests.ContainsKey(x)));
         Assert.All(listed.NextQuests.Keys, x => Assert.True(listed.Quests.ContainsKey(x)));
-        Assert.All(listed.PickUps ?? [], x => Assert.True(listed.Quests.ContainsKey(x.Key) || files.Contains(x.Key.ToString(CultureInfo.InvariantCulture))));
+        Assert.All([.. listed.PickUps!.Keys, .. listed.Attunes!.Keys],
+            x => Assert.True(listed.Quests.ContainsKey(x) || files.Contains(x.ToString(CultureInfo.InvariantCulture))));
     }
 
     [Fact]
@@ -434,14 +436,40 @@ public sealed class ImplicitStepsTests
     }
 
     [GameDataFact]
-    public void PickUps_AlsoForQuestWithFile()
+    public void Attune_KnowsZoneAndKind()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+        StageTargets stages = GameStages.Create(gameData);
+
+        Assert.Equal([(EInteractionType.AttuneAethernetShard, 131u)], Steps(EAetheryteLocation.UldahWeaver, true));
+        Assert.Equal([(EInteractionType.AttuneAetheryte, 130u)], Steps(EAetheryteLocation.Uldah, false));
+        Assert.Equal([(EInteractionType.AttuneAetheryte, 130u), (EInteractionType.RegisterFreeOrFavoredAetheryte, 130u)], Steps(EAetheryteLocation.Uldah, true));
+        Assert.Empty(stages.Attune(65000, false));
+
+        IEnumerable<(EInteractionType, uint)> Steps(EAetheryteLocation place, bool favored) =>
+            stages.Attune((ushort)place, favored).Select(x => (x.Setup!.InteractionType, x.Setup.TerritoryId));
+    }
+
+    [Fact]
+    public void StageDelay_OnFirstStep()
+    {
+        QuestRoot root = Root("""{"Sequence":2,"DelaySecondsAtStart":3,"Steps":[]}""");
+
+        Assert.True(ImplicitSteps.Fill(root, _ => [Far with { Setup = new QuestStep(EInteractionType.AttuneAethernetShard, null, null, 140) }, Near]));
+
+        Assert.Equal([3f, null], root.QuestSequence[0].Steps.Select(x => x.DelaySecondsAtStart));
+    }
+
+    [GameDataFact]
+    public void Extras_AlsoForQuestWithFile()
     {
         using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
             Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
         var registry = (QuestRegistry)RuntimeHelpers.GetUninitializedObject(typeof(QuestRegistry));
         Set("_stageTargets", GameStages.Create(gameData));
         Set("_quests", new Dictionary<ElementId, Quest>());
-        Set("_listed", new CheckedQuests([], [], [], new() { [801] = new() { [1] = [802] } }));
+        Set("_listed", new CheckedQuests([], [], [], new() { [801] = new() { [1] = [802] } }, new() { [801] = new() { [1] = [9] } }));
         QuestInfo info = TestQuestInfo.Create(801);
 
         typeof(QuestRegistry).GetMethod("AddQuest", BindingFlags.Instance | BindingFlags.NonPublic,
@@ -451,7 +479,8 @@ public sealed class ImplicitStepsTests
         Assert.True(registry.TryGetQuest(info.QuestId, out Quest? quest));
         IList<QuestStep> steps = quest.Root.QuestSequence[0].Steps;
         Assert.Equal(new QuestId(802), steps[0].PickUpQuestId);
-        Assert.True(steps.Count > 1);
+        Assert.Equal(EAetheryteLocation.Uldah, steps[1].Aetheryte);
+        Assert.True(steps.Count > 2);
 
         void Set(string field, object value) =>
             typeof(QuestRegistry).GetField(field, BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(registry, value);

@@ -111,7 +111,7 @@ internal static class ImplicitSteps
         step.Comment = sequence.Comment;
         step.Mount = sequence.Mount;
         step.TargetTerritoryId = sequence.TargetTerritoryId ?? step.TargetTerritoryId;
-        step.DelaySecondsAtStart = sequence.DelaySecondsAtStart;
+        sequence.Steps[0].DelaySecondsAtStart = sequence.DelaySecondsAtStart;
         step.CombatItemUse = sequence.CombatItemUse;
         step.DutyOptions = sequence.DutyOptions ?? step.DutyOptions;
         step.SkipConditions = sequence.SkipConditions;

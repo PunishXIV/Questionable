@@ -4,6 +4,7 @@ using Lumina.Excel.Sheets;
 using Questionable.AutoGen;
 using Questionable.AutoGen.Analysis;
 using Questionable.Controller.Steps.Interactions;
+using ExcelAetheryte = Lumina.Excel.Sheets.Aetheryte;
 using ExcelQuest = Lumina.Excel.Sheets.Quest;
 
 namespace Questionable.Domain;
@@ -268,6 +269,21 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
             PickUpQuestId = new QuestId(questId),
         };
         return new(EInteractionType.AcceptQuest, 0, start.Territory.RowId, default) { Setup = step };
+    }
+
+    internal IEnumerable<StageTarget> Attune(ushort id, bool favored)
+    {
+        EAetheryteLocation place = (EAetheryteLocation)id;
+        if (!Enum.IsDefined(place) || gameData.GameData.GetExcelSheet<ExcelAetheryte>()!.GetRowOrDefault(id) is not { } row)
+            return [];
+
+        uint zone = row.Territory.RowId;
+        QuestStep[] steps = !row.IsAetheryte ? [new(EInteractionType.AttuneAethernetShard, null, null, zone) { AethernetShard = place }]
+            : favored ? [At(EInteractionType.AttuneAetheryte), At(EInteractionType.RegisterFreeOrFavoredAetheryte)]
+            : [At(EInteractionType.AttuneAetheryte)];
+        return steps.Select(x => new StageTarget(x.InteractionType, 0, zone, default) { Setup = x });
+
+        QuestStep At(EInteractionType type) => new(type, null, null, zone) { Aetheryte = place };
     }
 
     internal static StageTarget Supplier(StageTarget target)

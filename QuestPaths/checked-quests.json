@@ -83,6 +83,7 @@
     "169": "Between Captain and Conjurer",
     "171": "The Valued Vilekin",
     "173": "The Nose Knows",
+    "176": "On to Bentbranch",
     "177": "So You Want to Be a Gladiator",
     "178": "So You Want to Be a Pugilist",
     "179": "So You Want to Be a Marauder",
@@ -205,6 +206,7 @@
     "448": "Festive Endeavors",
     "451": "So You Want to Be an Arcanist",
     "452": "Way of the Arcanist",
+    "462": "On to Summerford",
     "466": "Double Dealing",
     "467": "Loam Maintenance",
     "471": "Rocks in a Hard Place",
@@ -293,6 +295,7 @@
     "663": "Fool Me Once",
     "671": "Nothing to See Here",
     "673": "Call of the Sea (Ul'dah)",
+    "674": "Call of the Sea (Limsa-Gridania)",
     "676": "Call of the Forest",
     "677": "Fire in the Gloom",
     "678": "Call of the Desert",
@@ -1410,6 +1413,7 @@
     "3275": "Freedom from Privilege",
     "3277": "Fellowship Restored",
     "3285": "A Fickle Existence",
+    "3289": "A Blessed Instrument",
     "3290": "Emergent Splendor",
     "3292": "City of the Mord",
     "3295": "Following in Her Footprints",
@@ -2012,6 +2016,7 @@
     "4375": "Tipping the Scale",
     "4376": "The Satrap of Radz-at-Han",
     "4378": "The Jewel of Thavnair",
+    "4379": "The Color of Joy",
     "4380": "Sound the Bell, School's In",
     "4381": "A Capital Idea",
     "4382": "Best of the Best",
@@ -2251,6 +2256,7 @@
     "4864": "The Rite of Succession",
     "4866": "A Festive People",
     "4867": "The Feat of Reeds",
+    "4869": "The Lifting of Wings",
     "4870": "Knowing the Hanuhanu",
     "4872": "Traders of Happiness",
     "4874": "Mablu's Dream",
@@ -3728,5 +3734,83 @@
         435
       ]
     }
-  }
+  },
+  "Attunes": {
+    "176": {
+      "255": [
+        3
+      ]
+    },
+    "435": {
+      "4": [
+        89,
+        69
+      ],
+      "5": [
+        66
+      ]
+    },
+    "462": {
+      "255": [
+        52
+      ]
+    },
+    "674": {
+      "255": [
+        47,
+        9
+      ]
+    },
+    "1580": {
+      "255": [
+        86,
+        85
+      ]
+    },
+    "2473": {
+      "3": [
+        119
+      ],
+      "255": [
+        113,
+        114
+      ]
+    },
+    "3026": {
+      "4": [
+        130,
+        129
+      ]
+    },
+    "3289": {
+      "2": [
+        135
+      ]
+    },
+    "3611": {
+      "3": [
+        141
+      ]
+    },
+    "4358": {
+      "8": [
+        188
+      ]
+    },
+    "4379": {
+      "5": [
+        199
+      ]
+    },
+    "4869": {
+      "5": [
+        238
+      ]
+    }
+  },
+  "Favored": [
+    3,
+    9,
+    52
+  ]
 }

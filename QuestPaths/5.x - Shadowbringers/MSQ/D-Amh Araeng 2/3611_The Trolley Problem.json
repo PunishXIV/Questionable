@@ -17,29 +17,8 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 815,
       "Comment": "We take a huge detour here to attune to Twine, because dying before that happens puts us at your home aetheryte and we don't have an easy way to recover and get back here",
-      "Steps": [
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Amh Araeng - Twine"
-        },
-        {
-          "DataId": 2009906,
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        },
-        {
-          "DataId": 2009904,
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 2009905,
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
