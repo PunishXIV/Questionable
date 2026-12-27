@@ -3,6 +3,7 @@ using ECommons.GameFunctions;
 using ECommons.UIHelpers.AddonMasterImplementations;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
+using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using Questionable.Controller.Steps.Interactions;
 using Questionable.Controller.Steps.Shared;
@@ -45,7 +46,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
     private readonly ICondition _condition;
     private readonly Configuration _configuration;
     private readonly GameFunctions _gameFunctions;
-    private readonly GameGuiAdapter _gameGui;
     private readonly GatheringController _gatheringController;
     private readonly OperationCoordinator _externalOperations;
     private readonly QuestRecoveryController _recovery;
@@ -270,7 +270,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         InterruptHandler interruptHandler,
         TaskToastClassifier toastClassifier,
         NotificationMasterIpc notificationMasterIpc,
-        GameGuiAdapter gameGui,
         QuestBattleConfigComponent questBattleConfig,
         QuestStopPolicy stopPolicy,
         StuckWatch stuckWatch,
@@ -285,7 +284,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         _clientState = clientState;
         _objectTable = objectTable;
         _gameFunctions = gameFunctions;
-        _gameGui = gameGui;
         _questFunctions = questFunctions;
         _classJobUtils = classJobUtils;
         _movementController = movementController;
@@ -1373,11 +1371,12 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
     unsafe bool IQuestRecoveryHost.TryConfirmReturnPrompt()
     {
-        if (!_gameGui.TryGetAddonByName("SelectYesno", out AtkUnitBase* addon) || !addon->IsVisible)
+        AtkUnitBase* question = YesNoWindow.From(AgentId.Revive);
+        if (question == null)
             return false;
 
         _logger.LogInformation("Confirming return-to-respawn prompt");
-        new AddonMaster.SelectYesno((nint)addon).Yes();
+        new AddonMaster.SelectYesno((nint)question).Yes();
         return true;
     }
 
