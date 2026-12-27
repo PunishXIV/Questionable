@@ -9,23 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1037867,
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 4240
-        },
-        {
-          "DataId": 1039520,
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 4241
-        },
-        {
-          "DataId": 1038928,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -41,58 +25,28 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1038929,
-          "Position": [595.4731, -167.50227, -511.4072],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Position": [595.4731, -167.50227, -511.4072],
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1038929,
-          "Position": [547.8397, -167.50174, -526.3702],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Position": [547.8397, -167.50174, -526.3702],
+      "Steps": []
     },
     {
       "Sequence": 7,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1038929,
-          "Position": [572.45984, -167.50163, -577.03906],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Position": [572.45984, -167.50163, -577.03906],
+      "Steps": []
     },
     {
       "Sequence": 8,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1038929,
-          "Position": [617.89886, -167.50163, -594.92847],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Position": [617.89886, -167.50163, -594.92847],
+      "Steps": []
     },
     {
       "Sequence": 9,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1038929,
-          "Position": [622.8754, -167.50217, -659.45184],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Position": [622.8754, -167.50217, -659.45184],
+      "Steps": []
     },
     {
       "Sequence": 255,

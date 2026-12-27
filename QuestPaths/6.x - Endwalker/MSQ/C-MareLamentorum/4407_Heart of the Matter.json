@@ -9,48 +9,12 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1041555,
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 4516
-        },
-        {
-          "DataId": 1041123,
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 4253,
-          "DialogueChoices": [
-            {
-              "ExcelSheet": "quest/042/AktKze014_04253",
-              "Type": "List",
-              "Prompt": "TEXT_AKTKZE014_04253_Q1_000_000",
-              "Answer": "TEXT_AKTKZE014_04253_A1_000_002"
-            }
-          ]
-        },
-        {
-          "DataId": 1038947,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "Position": [167.0076, -49.589592, -637.9577],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            13995,
-            13996,
-            13997,
-            13995
-          ]
-        }
-      ]
+      "Position": [167.0076, -49.589592, -637.9577],
+      "Steps": []
     },
     {
       "Sequence": 3,

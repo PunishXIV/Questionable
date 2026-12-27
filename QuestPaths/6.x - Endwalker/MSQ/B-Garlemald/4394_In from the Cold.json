@@ -9,44 +9,28 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 958,
-      "Steps": [
+      "SinglePlayerDutyOptions": {"Enabled": true},
+      "DialogueChoices": [
         {
-          "DataId": 1040898,
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 4216
+          "Type": "YesNo",
+          "Prompt": "TEXT_AKTKMB115_04394_Q1_000_042",
+          "Yes": true
         },
         {
-          "DataId": 1041765,
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 4502
+          "Type": "List",
+          "ExcelSheet": "ContentTalk",
+          "Prompt": 254,
+          "Answer": 247,
+          "SpecialCondition": "NoDutyActions"
         },
         {
-          "DataId": 1039932,
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {"Enabled": true},
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKMB115_04394_Q1_000_042",
-              "Yes": true
-            },
-            {
-              "Type": "List",
-              "ExcelSheet": "ContentTalk",
-              "Prompt": 254,
-              "Answer": 247,
-              "SpecialCondition": "NoDutyActions"
-            },
-            {
-              "Type": "List",
-              "ExcelSheet": "ContentTalk",
-              "Prompt": 254,
-              "Answer": 248
-            }
-          ]
+          "Type": "List",
+          "ExcelSheet": "ContentTalk",
+          "Prompt": 254,
+          "Answer": 248
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,

@@ -9,26 +9,8 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 621,
-      "Steps": [
-        {
-          "DataId": 1023167,
-          "TerritoryId": 620,
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 2851
-        },
-        {
-          "DataId": 1020893,
-          "TerritoryId": 620,
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 2860
-        },
-        {
-          "DataId": 1021705,
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {"Enabled": true}
-        }
-      ]
+      "SinglePlayerDutyOptions": {"Enabled": true},
+      "Steps": []
     },
     {
       "Sequence": 255,

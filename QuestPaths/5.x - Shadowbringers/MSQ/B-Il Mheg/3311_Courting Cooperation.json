@@ -9,27 +9,13 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1030618,
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 3398
-        },
-        {
-          "Position": [-629.64935, 35.484062, -173.54001],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "KillEnemyDataIds": [
-            10258
-          ],
-          "CombatItemUse": {
-            "ItemId": 2002572,
-            "Condition": "Health%",
-            "Value": 50
-          }
-        }
-      ]
+      "Position": [-629.64935, 35.484062, -173.54001],
+      "CombatItemUse": {
+        "ItemId": 2002572,
+        "Condition": "Health%",
+        "Value": 50
+      },
+      "Steps": []
     },
     {
       "Sequence": 2,

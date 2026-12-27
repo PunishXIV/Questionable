@@ -9,35 +9,14 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 397,
-      "Steps": [
+      "Position": [-365.48965, 85.44247, -360.56012],
+      "ComplexCombatData": [
         {
-          "DataId": 1011910,
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 1759
-        },
-        {
-          "DataId": 1011907,
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 1760
-        },
-        {
-          "DataId": 1011911,
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 2111
-        },
-        {
-          "Position": [-365.48965, 85.44247, -360.56012],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 3988,
-              "MinimumKillCount": 2
-            }
-          ]
+          "DataId": 3988,
+          "MinimumKillCount": 2
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,

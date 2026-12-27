@@ -9,48 +9,17 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "DataId": 1023280,
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 2632,
-          "DialogueChoices": [
-            {
-              "ExcelSheet": "quest/026/StmBdy001_02632",
-              "Type": "List",
-              "Prompt": "TEXT_STMBDY001_02632_Q1_000_050",
-              "Answer": "TEXT_STMBDY001_02632_A1_000_051"
-            }
-          ]
-        },
-        {
-          "DataId": 1019978,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "Position": [-220.46619, -193.02971, 222.901],
-          "InteractionType": "UseItem",
-          "ItemId": 2002243
-        }
-      ]
+      "Position": [-220.46619, -193.02971, 222.901],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "DataId": 2007920,
-          "Mount": false,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Mount": false,
+      "Steps": []
     },
     {
       "Sequence": 255,
