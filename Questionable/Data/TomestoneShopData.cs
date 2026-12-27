@@ -35,10 +35,10 @@ internal sealed class TomestoneShopData(IDataManager dataManager)
             return null;
 
         foreach (var entry in shop.Item.Where(entry => entry.ReceiveItems.Any(x => x.Item.RowId == itemId)))
-        foreach (var cost in entry.ItemCosts)
-            if (IsTomestoneCost(cost.ItemCost.RowId, shop.UseCurrencyType, _tomestoneRows.Value))
-                return new(dataManager.GetExcelSheet<TomestonesItem>()
-                    .First(x => x.Tomestones.RowId == cost.ItemCost.RowId).Item.RowId, cost.CurrencyCost);
+            foreach (var cost in entry.ItemCosts)
+                if (IsTomestoneCost(cost.ItemCost.RowId, shop.UseCurrencyType, _tomestoneRows.Value))
+                    return new(dataManager.GetExcelSheet<TomestonesItem>()
+                        .First(x => x.Tomestones.RowId == cost.ItemCost.RowId).Item.RowId, cost.CurrencyCost);
         return null;
     }
 

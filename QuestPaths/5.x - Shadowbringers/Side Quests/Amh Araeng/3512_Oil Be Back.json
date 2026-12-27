@@ -1,0 +1,88 @@
+{
+  "$schema": "https://qstxiv.github.io/schema/quest-v2.json",
+  "Author": "Censored",
+  "QuestSequence": [
+    {
+      "Sequence": 0,
+      "TerritoryId": 815,
+      "Steps": [
+        {
+          "DataId": 1027935,
+          "Position": [-354.073, 19.8217, 86.5957],
+          "InteractionType": "AcceptQuest"
+        }
+      ]
+    },
+    {
+      "Sequence": 1,
+      "TerritoryId": 815,
+      "Steps": [
+        {
+          "DataId": 2010383,
+          "Position": [-534.3252, 8.46875, 50.980347],
+          "InteractionType": "UseItem",
+          "ItemId": 2002734,
+          "CompletionQuestVariablesFlags": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "High": 4
+            }
+          ]
+        },
+        {
+          "DataId": 2010382,
+          "Position": [-593.49963, 6.576599, 44.144287],
+          "InteractionType": "UseItem",
+          "ItemId": 2002734,
+          "CompletionQuestVariablesFlags": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "High": 8
+            }
+          ]
+        },
+        {
+          "DataId": 2010385,
+          "Position": [-454.73413, -3.402832, 132.31091],
+          "InteractionType": "UseItem",
+          "ItemId": 2002734,
+          "CompletionQuestVariablesFlags": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "High": 1
+            }
+          ]
+        },
+        {
+          "DataId": 2010384,
+          "Position": [-575.2499, 7.94989, 129.65588],
+          "InteractionType": "UseItem",
+          "ItemId": 2002734
+        }
+      ]
+    },
+    {
+      "Sequence": 255,
+      "TerritoryId": 815,
+      "Steps": [
+        {
+          "DataId": 1027935,
+          "Position": [-354.073, 19.8217, 86.5957],
+          "InteractionType": "CompleteQuest"
+        }
+      ]
+    }
+  ]
+}
