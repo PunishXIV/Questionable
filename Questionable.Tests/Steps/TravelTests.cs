@@ -97,9 +97,9 @@ public sealed class TravelTests
     [Theory]
     [InlineData(EInteractionType.Interact, 4.5f)]
     [InlineData(EInteractionType.CompleteQuest, 4.5f)]
-    [InlineData(EInteractionType.UseItem, 2.5f)]
-    [InlineData(EInteractionType.Emote, 2.5f)]
-    [InlineData(EInteractionType.Combat, 2.5f)]
+    [InlineData(EInteractionType.UseItem, 2f)]
+    [InlineData(EInteractionType.Emote, 2f)]
+    [InlineData(EInteractionType.Combat, 2f)]
     public void StandRange_CloserUnlessTalking(EInteractionType type, float expected) =>
         Assert.Equal(expected, Travel.StandRange(new QuestStep { InteractionType = type }));
 
@@ -292,7 +292,17 @@ public sealed class TravelTests
 
         Assert.True(Travel.Executor.QuestMountOptions.UseMount);
         Assert.False(Travel.Executor.CarryOptions.UseMount);
+        Assert.False(Travel.Executor.CarryOptions.UseJumps);
     }
+
+    [Theory]
+    [InlineData(true, 1u, false, false, true)]
+    [InlineData(true, null, true, false, true)]
+    [InlineData(false, null, false, true, true)]
+    [InlineData(true, null, false, false, false)] // 3313
+    [InlineData(false, null, true, false, false)]
+    public void Company_NoJumps(bool walk, uint? leader, bool stayInZone, bool escort, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.HasCompany(new(1, null, null, Walk: walk, Leader: leader, StayInZone: stayInZone), escort));
 
     [Theory]
     [InlineData(true, 0, nameof(ETaskResult.TaskComplete))]

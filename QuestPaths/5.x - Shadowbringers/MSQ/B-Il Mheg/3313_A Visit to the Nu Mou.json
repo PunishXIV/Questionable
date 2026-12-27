@@ -45,8 +45,21 @@
       "TerritoryId": 816,
       "Steps": [
         {
+          "DataId": 1030579,
+          "Position": [-517.2656, 76.02325, -416.67816],
+          "InteractionType": "Interact",
+          "SkipConditions": {
+            "StepIf": {
+              "Never": true
+            }
+          },
+          "Comment": "Casts Fae Cloak again; has no quest marker"
+        },
+        {
           "Position": [-214.34406, 55.06957, -562.23914],
-          "InteractionType": "WalkTo"
+          "InteractionType": "WalkTo",
+          "Mount": false,
+          "Comment": "Mounting takes Fae Cloak off"
         }
       ]
     },

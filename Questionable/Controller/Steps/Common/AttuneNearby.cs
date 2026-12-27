@@ -9,8 +9,10 @@ internal static class AttuneNearby
 {
     internal const float Range = 50;
     internal const float CurrentRange = 150;
+    internal const float LongestWalk = 300;
     private const int PorterLevel = 10;
     private static readonly TimeSpan SkipAfterFailure = TimeSpan.FromMinutes(30);
+    private static readonly TimeSpan SkipWhenFar = TimeSpan.FromMinutes(2);
     private static readonly Dictionary<uint, DateTime> Failed = [];
 
     internal enum EKind : byte
@@ -61,6 +63,9 @@ internal static class AttuneNearby
     internal static bool ComesFirst(Spot spot, Vector3 player, QuestStep step, uint zone, bool firstStepHere) =>
         !firstStepHere || step.TerritoryId != zone ||
         (step.Position is { } target && Vector3.Distance(player, spot.Position) < Vector3.Distance(player, target));
+
+    // Without the zone's jumps MappingTheRealm can miss the only way there.
+    internal static bool IsTooFar(float? walk, bool lacksJumps) => walk is { } yalms ? yalms > LongestWalk : !lacksJumps;
 
     // A failed attempt skips its whole group, so an aether current out of reach (2550) must not take the others with it.
     internal static List<Spot> NextGroup(List<Spot> spots) =>
@@ -127,6 +132,7 @@ internal static class AttuneNearby
             logger.LogInformation("Attuning {Count} on the way: {Spots}", spots.Count, string.Join(", ", spots.Select(x => $"{x.Kind} {x.DataId}")));
             return
             [
+                .. spots.Where(x => x.Kind == EKind.AetherCurrent && !leftovers).Select(x => new CheckWalk(x.DataId, x.Position)),
                 .. spots.SelectMany(x => (ITask[])
                 [
                     new Travel.Task(spotZone, x.Position, x.DataId, StayInZone: !leftovers),
@@ -161,6 +167,39 @@ internal static class AttuneNearby
 
             return null;
         }
+    }
+
+    internal sealed record CheckWalk(uint DataId, Vector3 Position) : ITask
+    {
+        public override string ToString() => $"CheckWalk({DataId})";
+    }
+
+    internal sealed class CheckWalkExecutor(MappingTheRealmIpc mappingTheRealm, IObjectTable objectTable, ILogger<CheckWalkExecutor> logger)
+        : TaskExecutor<CheckWalk>
+    {
+        private Task<float?>? _walk;
+
+        protected override bool Start()
+        {
+            _walk = objectTable[0] is { } player ? mappingTheRealm.GetWalk(player.Position, Task.Position) : null;
+            return _walk != null;
+        }
+
+        public override ETaskResult Update()
+        {
+            if (_walk is not { IsCompleted: true })
+                return ETaskResult.StillRunning;
+
+            float? walk = _walk.GetAwaiter().GetResult();
+            if (!IsTooFar(walk, mappingTheRealm.LacksJumps()))
+                return ETaskResult.TaskComplete;
+
+            logger.LogInformation("Leaving {DataId} for later, the walk there is {Walk} yalms", Task.DataId, walk);
+            Failed[Task.DataId] = DateTime.Now + SkipWhenFar;
+            return ETaskResult.RetryStep;
+        }
+
+        public override bool ShouldInterruptOnDamage() => false;
     }
 
     internal sealed record Done(uint[] DataIds) : IOptionalGroupEnd

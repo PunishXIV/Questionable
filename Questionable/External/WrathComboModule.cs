@@ -20,6 +20,7 @@ internal sealed class WrathComboModule : ICombatModule, IDisposable
     private readonly BossModIpc _bossModIpc;
 
     private Guid? _lease;
+    private bool _jobChanged;
     private bool _cleanupFailureLogged;
 
     public WrathComboModule(ILogger<WrathComboModule> logger,
@@ -223,6 +224,10 @@ internal sealed class WrathComboModule : ICombatModule, IDisposable
     public void VerifyActive()
     {
         _bossModIpc.VerifyPreset();
+        // Wrath Combo drops every lease on a job change and wants a new one (2979).
+        if (_lease == null && _jobChanged)
+            StartRotation();
+        _jobChanged = false;
         if (_lease == null)
             throw new TaskException(_LE("Wrath Combo stopped letting Questionable control it."));
         try
@@ -254,6 +259,7 @@ internal sealed class WrathComboModule : ICombatModule, IDisposable
                            "({Reason}; for: {Info})",
             description, realReason.ToString(), additionalInfo);
         _lease = null;
+        _jobChanged = realReason == CancellationReason.JobChanged;
     }
 }
 

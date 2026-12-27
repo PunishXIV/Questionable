@@ -1,1 +1,2 @@
-- Bug fix: If you leave the Starlight Stalls during "Dashing through the Starlight" or "Sleigh Bells Ring", Questionable now goes back in. Before, it stopped with an error. -Kage
+- Bug fix: In "Gnome Ore Heroes", Questionable now also goes after the second kind of enemy. -Kage
+- Bug fix: In "A Visit to the Nu Mou", Questionable now stays off the mount so the fae cloak doesn't break, and asks Urianger for a new one when you were sent back. -Kage

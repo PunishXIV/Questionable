@@ -1,3 +1,11 @@
-- Bug fix: If you're already close enough to use a skill on a quest target, Questionable now uses it right away. Before, it could stop with an error when the target hangs high up, such as in the archer quest "Violators Will Be Shot". -Kage
-- Change: Questionable now stands at a random free spot near a quest NPC, instead of the same place every time. -Kage
-- Bug fix: When Questionable buys gear, repairs, or returns after you are knocked out, it only says yes to that question. Before, it could also accept something else that was open, such as a party invite. -Kage
+- Bug fix: Crafting for a quest no longer fails right after gathering when "Auto Interact" is on in Gather & Chill. Questionable now pauses that while it is running, and turns it back on afterwards. -Kage
+- Bug fix: Questionable no longer gives up with "There is no free spot near the NPC" or stops too far away next to NPCs on steps, ledges, balconies or in the water. -Kage
+- Bug fix: On the way to a quest NPC, Questionable no longer goes to the wrong side of a wall or the floor below first. -Kage
+- Bug fix: When the only way somewhere needs a jump, Questionable now waits until MappingTheRealm knows the jumps in that zone, and asks for them if needed. This needs "Jumps and drops" on in MappingTheRealm. -Kage
+- Bug fix: Class quests that start with putting on a soul crystal now switch to the right job first. -Kage
+- Bug fix: Going back to the story on another job after unlocking a new one no longer stops with "Unable to equip gear". -Kage
+- Bug fix: When a quest item is used from too far away, Questionable now really steps closer each time. -Kage
+- Bug fix: Changing job during a fight no longer stops Questionable when Wrath Combo is the combat plugin. -Kage
+- Bug fix: Questionable no longer jumps off a ledge while it follows or escorts someone, or carries something. -Kage
+- Change: Aether currents on the way are left for later when the walk there is long, instead of taking a big detour. -Kage
+- Change: On a trip to another zone, MappingTheRealm now starts on that zone's map before you get there. -Kage

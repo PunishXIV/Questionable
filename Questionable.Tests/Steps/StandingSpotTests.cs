@@ -19,47 +19,98 @@ public sealed class StandingSpotTests
         HashSet<Vector3> spots = [];
         for (int seed = 0; seed < 100; seed++)
         {
-            Vector3 spot = StandingSpot.Around(Npc, Player, [other], point => point with { Y = Npc.Y }, _ => true, random: new Random(seed))[0];
+            Vector3 spot = StandingSpot.Around(Npc, Player, [other], point => point with { Y = Npc.Y }, _ => true, _ => true, random: new Random(seed))[0];
             Assert.InRange(Vector3.Distance(spot, Npc), StandingSpot.Nearest - 0.01f, StandingSpot.Farthest + 0.01f);
             Assert.True(Vector3.Distance(spot, other) >= StandingSpot.Room - 0.01f);
             spots.Add(spot);
         }
 
         Assert.True(spots.Count > 90);
-        Assert.Empty(StandingSpot.Around(Npc, Player, [], point => point with { Y = 0 }, _ => true));
-        Assert.Empty(StandingSpot.Around(Npc, Player, [], point => point with { Y = Npc.Y }, _ => false));
+        Assert.Empty(StandingSpot.Around(Npc, Player, [], point => point with { Y = 0 }, _ => true, _ => true));
+        Assert.Empty(StandingSpot.Around(Npc, Player, [], point => point with { Y = Npc.Y }, _ => false, _ => true));
+    }
+
+    [Fact]
+    public void Around_LevelGroundFirst()
+    {
+        Vector3[] spots = StandingSpot.Around(Npc, Player, [Npc + new Vector3(2, 0, 0)], point => point with { Y = Npc.Y }, _ => true,
+            spot => spot.X > Npc.X, random: new Random(1));
+        int level = spots.Count(spot => spot.X > Npc.X);
+        Assert.InRange(level, 1, spots.Length - 1);
+        Assert.All(spots.Take(level), spot => Assert.True(spot.X > Npc.X));
     }
 
     [Fact]
     public async Task Walk_TakesFirstReachableSpot()
     {
+        List<Vector3> asked = [];
         List<Vector3> stood = [];
-        await StandingSpot.Walk(() => Task.CompletedTask, () => [Npc, Player], spot => Task.FromResult(spot == Player), spot =>
+        await StandingSpot.Walk(NoApproach, () => [Npc, Npc + new Vector3(0.5f, 0, 0), Player], spot =>
         {
-            stood.Add(spot);
-            return Task.CompletedTask;
-        }, "no spot", CancellationToken.None);
+            asked.Add(spot);
+            return Task.FromResult<float?>(spot == Player ? 5 : null);
+        }, spot => Stand(stood, spot), CancellationToken.None);
+        Assert.Equal([Npc, Player], asked);
         Assert.Equal([Player], stood);
+    }
 
-        InvalidOperationException none = await Assert.ThrowsAsync<InvalidOperationException>(() => StandingSpot.Walk(
-            () => Task.CompletedTask, () => [], _ => Task.FromResult(true), _ => Task.CompletedTask, "no spot", CancellationToken.None, lookMs: 0));
-        Assert.Equal("no spot", none.Message);
+    [Fact]
+    public async Task Walk_PassesWallBeforeStanding()
+    {
+        TaskCompletionSource route = new();
+        List<Vector3> stood = [];
+        int looks = 0;
+        await StandingSpot.Walk(() => route.Task, () => [Npc], _ => Task.FromResult<float?>(++looks < 3 ? 439 : 12),
+            spot => Stand(stood, spot), CancellationToken.None);
+        Assert.Equal(3, looks);
+        Assert.Equal([Npc], stood);
+        Assert.False(route.Task.IsCompleted);
+    }
+
+    [Fact]
+    public async Task Walk_NoFreeSpot_StaysAtNpc()
+    {
+        List<Vector3> stood = [];
+        await StandingSpot.Walk(() => Task.CompletedTask, () => [], _ => Task.FromResult<float?>(null), spot => Stand(stood, spot), CancellationToken.None);
+        Assert.Empty(stood);
+    }
+
+    [Fact]
+    public async Task Walk_FailedRoute_StopsLooking()
+    {
+        List<Vector3> stood = [];
+        int looks = 0;
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => StandingSpot.Walk(() => Task.FromCanceled(new CancellationToken(true)),
+            () => ++looks == 1 ? [] : [Npc], _ => Task.FromResult<float?>(5), spot => Stand(stood, spot), CancellationToken.None));
+        Assert.Empty(stood);
+    }
+
+    [Fact]
+    public void LengthTo_NeedsWholePath()
+    {
+        Assert.Equal(20.8f, MappingTheRealmIpc.LengthTo(Player, [Player, Npc, Npc + new Vector3(0, -0.8f, 0)], Npc)!.Value, 0.01f);
+        Assert.Null(MappingTheRealmIpc.LengthTo(Player, [Player, Npc + new Vector3(4, 0, 0)], Npc));
+        Assert.Null(MappingTheRealmIpc.LengthTo(Player, [], Npc));
     }
 
     [Fact]
     public async Task Walk_EndsWhenStopped()
     {
         using CancellationTokenSource stop = new();
-        bool stood = false;
-        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => StandingSpot.Walk(() => Task.CompletedTask, () => [Npc], async _ =>
+        List<Vector3> stood = [];
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => StandingSpot.Walk(NoApproach, () => [Npc], async _ =>
         {
             await stop.CancelAsync();
-            return true;
-        }, _ =>
-        {
-            stood = true;
-            return Task.CompletedTask;
-        }, "no spot", stop.Token));
-        Assert.False(stood);
+            return 5;
+        }, spot => Stand(stood, spot), stop.Token));
+        Assert.Empty(stood);
+    }
+
+    private static Task NoApproach() => throw new InvalidOperationException("already there");
+
+    private static Task Stand(List<Vector3> stood, Vector3 spot)
+    {
+        stood.Add(spot);
+        return Task.CompletedTask;
     }
 }
