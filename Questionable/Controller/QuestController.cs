@@ -471,7 +471,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
     public event EventHandler<AutomationEventArgs>? AutomationTypeChanged;
 
-    public void Reload()
+    public void Reload(Action? then = null) => _questRegistry.Reload(() =>
     {
         lock (_progressLock)
         {
@@ -484,11 +484,12 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
             ResetState();
 
-            _questRegistry.Reload();
             _questBattleConfig.Reload();
             _alliedSocietyQuests.Reload();
         }
-    }
+
+        then?.Invoke();
+    });
 
     private void ResetState()
     {

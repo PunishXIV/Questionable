@@ -540,15 +540,17 @@ public sealed class ImplicitStepsTests
             Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
         var registry = (QuestRegistry)RuntimeHelpers.GetUninitializedObject(typeof(QuestRegistry));
         Set("_stageTargets", GameStages.Create(gameData));
-        Set("_quests", new Dictionary<ElementId, Quest>());
-        Set("_listed", new CheckedQuests([], [], [], new() { [801] = new() { [1] = [802] } }, new() { [801] = new() { [1] = [9] } }));
+        QuestRegistry.Loaded loaded = new()
+        {
+            Listed = new CheckedQuests([], [], [], new() { [801] = new() { [1] = [802] } }, new() { [801] = new() { [1] = [9] } }),
+        };
         QuestInfo info = TestQuestInfo.Create(801);
 
         typeof(QuestRegistry).GetMethod("AddQuest", BindingFlags.Instance | BindingFlags.NonPublic,
-                [typeof(ElementId), typeof(QuestRoot), typeof(IQuestInfo), typeof(Quest.ESource), typeof(bool)])!
-            .Invoke(registry, [info.QuestId, ImplicitSteps.EmptyRoot([1]), info, Quest.ESource.ProjectDirectory, false]);
+                [typeof(QuestRegistry.Loaded), typeof(ElementId), typeof(QuestRoot), typeof(IQuestInfo), typeof(Quest.ESource)])!
+            .Invoke(registry, [loaded, info.QuestId, ImplicitSteps.EmptyRoot([1]), info, Quest.ESource.ProjectDirectory]);
 
-        Assert.True(registry.TryGetQuest(info.QuestId, out Quest? quest));
+        Assert.True(loaded.Quests.TryGetValue(info.QuestId, out Quest? quest));
         IList<QuestStep> steps = quest.Root.QuestSequence[0].Steps;
         Assert.Equal(new QuestId(802), steps[0].PickUpQuestId);
         Assert.Equal(EAetheryteLocation.Uldah, steps[1].Aetheryte);

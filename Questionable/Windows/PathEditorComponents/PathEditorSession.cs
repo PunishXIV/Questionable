@@ -68,6 +68,13 @@ internal sealed class PathEditorSession(QuestRegistry questRegistry, QuestData q
             (SelectedSequenceIndex, SelectedStepIndex) = (0, 0);
     }
 
+    // Loading takes seconds; edits made meanwhile have to stay.
+    public void Refresh()
+    {
+        if (!Dirty && !HasPendingJson)
+            Reload();
+    }
+
     public void EditJson(QuestStep step, string json)
     {
         _jsonFor = step;

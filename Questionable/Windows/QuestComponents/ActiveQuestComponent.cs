@@ -371,7 +371,10 @@ internal sealed partial class ActiveQuestComponent
 
         DrawDebugButtons(currentQuest: null);
         DrawTrackedQuests(GetTrackedQuests());
-        ImGui.TextColored(questRegistry.Count < 500 ? QstTheme.Danger : QstTheme.TextMuted, _LF("{0} quests loaded", questRegistry.Count));
+        if (questRegistry.Loading.IsCompleted)
+            ImGui.TextColored(questRegistry.Count < 500 ? QstTheme.Danger : QstTheme.TextMuted, _LF("{0} quests loaded", questRegistry.Count));
+        else
+            ImGui.TextColored(QstTheme.TextMuted, _L("Quest paths are still loading."));
         if (ImGui.IsItemClicked())
         {
             configuration.PathData.InstalledDataVersion = 0;

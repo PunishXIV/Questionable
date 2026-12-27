@@ -1,11 +1,19 @@
+using System.IO.Compression;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using Dalamud.Plugin;
+using Dalamud.Plugin.Services;
 using Microsoft.Extensions.Logging.Abstractions;
+using NSubstitute;
 using Questionable.Controller;
+using Questionable.Data;
 using Questionable.Domain;
 using Questionable.Model;
 using Questionable.Model.Questing;
+using Questionable.PathData;
 using Questionable.Tests.TestData;
+using Questionable.Validation;
+using Questionable.Validation.Validators;
 using Xunit;
 
 namespace Questionable.Tests.Steps;
@@ -32,7 +40,8 @@ public sealed class QuestRegistryTests : IDisposable
         AddFile(Path.Combine(expansion, "notes.json"));
         AddFile(Path.Combine("Elsewhere", "102_Third.json"));
 
-        List<QuestRegistry.ParsedQuest> quests = QuestRegistry.ReadProject(_root, CancellationToken.None);
+        List<QuestRegistry.ParsedQuest> quests = [];
+        QuestRegistry.ReadProject(_root, quests.Add, CancellationToken.None);
 
         Assert.Equal(["100", "101"], quests.Select(x => x.QuestId.ToString()).Order());
     }
@@ -44,7 +53,91 @@ public sealed class QuestRegistryTests : IDisposable
         using CancellationTokenSource cancelled = new();
         cancelled.Cancel();
 
-        Assert.ThrowsAny<OperationCanceledException>(() => QuestRegistry.ReadProject(_root, cancelled.Token));
+        Assert.ThrowsAny<OperationCanceledException>(() => QuestRegistry.ReadProject(_root, _ => { }, cancelled.Token));
+    }
+
+    private (QuestRegistry Registry, List<Action> Swaps) Bundled(params (string Name, string Json)[] files)
+    {
+        IDalamudPluginInterface plugin = Substitute.For<IDalamudPluginInterface>();
+        plugin.ConfigDirectory.Returns(_root);
+        plugin.AssemblyLocation.Returns(new FileInfo(Path.Combine(_root.FullName, "plugin", "dist", "Questionable.dll")));
+        Directory.CreateDirectory(PathDataBundle.GetDirectory(plugin));
+        using (ZipArchive zip = ZipFile.Open(PathDataBundle.GetFilePath(plugin), ZipArchiveMode.Create))
+        {
+            (string, string) manifest = (PathDataBundle.ManifestEntryName, $$"""{"minPluginDataFormat":{{PathDataFormat.CurrentVersion}}}""");
+            foreach ((string name, string json) in files.Select(x => (PathDataBundle.QuestPathPrefix + x.Name, x.Json)).Prepend(manifest))
+            {
+                using StreamWriter writer = new(zip.CreateEntry(name).Open());
+                writer.Write(json);
+            }
+        }
+
+        List<Action> swaps = [];
+        IFramework framework = Substitute.For<IFramework>();
+        framework.RunOnFrameworkThread(Arg.Do<Action>(swaps.Add)).Returns(Task.CompletedTask);
+        QuestInfo info = TestQuestInfo.Create(100);
+        var questData = (QuestData)RuntimeHelpers.GetUninitializedObject(typeof(QuestData));
+        typeof(QuestData).GetField("_quests", BindingFlags.Instance | BindingFlags.NonPublic)!
+            .SetValue(questData, new Dictionary<ElementId, IQuestInfo> { [info.QuestId] = info });
+        QuestRegistry registry = new(plugin, questData, new QuestValidator([], NullLogger<QuestValidator>.Instance), new JsonSchemaValidator(),
+            NullLogger<QuestRegistry>.Instance, (TerritoryData)RuntimeHelpers.GetUninitializedObject(typeof(TerritoryData)), new Configuration(),
+            framework, Substitute.For<IChatGui>(), (StageTargets)RuntimeHelpers.GetUninitializedObject(typeof(StageTargets)),
+            (AetherCurrentData)RuntimeHelpers.GetUninitializedObject(typeof(AetherCurrentData)));
+        return (registry, swaps);
+    }
+
+    [Fact]
+    public async Task Reload_KeepsQuestsUntilSwap()
+    {
+        (QuestRegistry registry, List<Action> swaps) = Bundled(("100_First.json", "{}"));
+        List<string> calls = [];
+        registry.Reloaded += (_, _) => calls.Add("reloaded");
+
+        registry.Reload();
+        Assert.True(registry.IsLoading);
+        await registry.Loading.ConfigureAwait(true);
+        Assert.Empty(registry.AllQuests);
+        swaps[0]();
+        Assert.False(registry.IsLoading);
+        Quest first = Assert.Single(registry.AllQuests);
+
+        registry.Reload(() => calls.Add("then"));
+        await registry.Loading.ConfigureAwait(true);
+        Assert.False(registry.IsLoading);
+        Assert.Same(first, Assert.Single(registry.AllQuests));
+        swaps[1]();
+        Assert.NotSame(first, Assert.Single(registry.AllQuests));
+        Assert.Equal(["reloaded", "reloaded", "then"], calls);
+    }
+
+    [Fact]
+    public async Task NewerReload_Wins()
+    {
+        (QuestRegistry registry, List<Action> swaps) = Bundled(("100_First.json", "{}"));
+        List<int> done = [];
+        registry.Reload(() => done.Add(1));
+        await registry.Loading.ConfigureAwait(true);
+        registry.Reload(() => done.Add(2));
+        await registry.Loading.ConfigureAwait(true);
+
+        swaps[0]();
+        Assert.Empty(registry.AllQuests);
+        Assert.Empty(done);
+        swaps[1]();
+        Assert.Single(registry.AllQuests);
+        Assert.Equal([1, 2], done);
+    }
+
+    [Fact]
+    public async Task BrokenBundleFile_Skipped()
+    {
+        (QuestRegistry registry, List<Action> swaps) = Bundled(("99_Broken.json", "{"), ("100_First.json", "{}"));
+
+        registry.Reload();
+        await registry.Loading.ConfigureAwait(true);
+        swaps[0]();
+
+        Assert.Equal(new QuestId(100), Assert.Single(registry.AllQuests).Id);
     }
 
     [Fact]

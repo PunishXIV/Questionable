@@ -258,10 +258,6 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
 
     private void OnReload(object? sender, EventArgs e) => Reload();
 
-    internal void Reload()
-    {
-        _questController.Reload();
-        _ = _framework.RunOnTick(_interactionUiController.CheckOpenDialogues,
-            TimeSpan.FromMilliseconds(200));
-    }
+    internal void Reload() => _questController.Reload(() =>
+        _ = _framework.RunOnTick(_interactionUiController.CheckOpenDialogues, TimeSpan.FromMilliseconds(200)));
 }

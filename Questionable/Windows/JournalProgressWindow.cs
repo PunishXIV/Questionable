@@ -89,7 +89,8 @@ internal sealed class JournalProgressWindow : LWindow, IDisposable
 
     private void OnQuestsReloaded(object? sender, EventArgs e)
     {
-        _questJournalComponent.RefreshCounts();
+        if (IsOpen)
+            _questJournalComponent.UpdateFilter();
         _questRewardComponent.ClearCache();
     }
 

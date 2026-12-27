@@ -266,7 +266,7 @@ public sealed class QuestionablePlugin(
         PathDataUpdater pathDataUpdater = serviceProvider.GetRequiredService<PathDataUpdater>();
         _stopPathUpdates = pathDataUpdater.Stop;
         LoadStage("path updater");
-        serviceProvider.GetRequiredService<QuestRegistry>().Reload(projectInBackground: true);
+        serviceProvider.GetRequiredService<QuestRegistry>().Reload();
         LoadStage("quest paths");
         serviceProvider.GetRequiredService<QuestBattleConfigComponent>().Reload();
         serviceProvider.GetRequiredService<ProfileController>();

@@ -94,6 +94,28 @@ public sealed class PathDataUpdaterLifetimeTests
     }
 
     [Fact]
+    public async Task LoadingPaths_NotFetchedAgain()
+    {
+        int requests = 0, quests = 0;
+        var context = new Context((request, _) =>
+        {
+            Interlocked.Increment(ref requests);
+            return Task.FromResult(Response(request));
+        }, questCount: () => quests, loading: () =>
+        {
+            quests = 600;
+            return Task.CompletedTask;
+        });
+        await using var _ = context.ConfigureAwait(true);
+        context.Config.PathData.InstalledDataVersion = 2;
+        context.Updater.CheckForUpdatesManually();
+        await context.Updater.UpdateTask.WaitAsync(TimeSpan.FromSeconds(5));
+
+        Assert.Equal(1, requests);
+        Assert.Equal(0, context.Reloads);
+    }
+
+    [Fact]
     public async Task QueuedReload_SkippedAfterDispose()
     {
         var queued = new TaskCompletionSource<Action>(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -193,7 +215,8 @@ public sealed class PathDataUpdaterLifetimeTests
         public int Reloads;
 
         public Context(Func<HttpRequestMessage, CancellationToken, Task<HttpResponseMessage>> respond,
-            Func<Action, Task>? dispatch = null, Func<TimeSpan, CancellationToken, Task>? delay = null)
+            Func<Action, Task>? dispatch = null, Func<TimeSpan, CancellationToken, Task>? delay = null,
+            Func<int>? questCount = null, Func<Task>? loading = null)
         {
             var plugin = Substitute.For<IDalamudPluginInterface>();
             plugin.ConfigDirectory.Returns(new DirectoryInfo(_directory));
@@ -201,10 +224,10 @@ public sealed class PathDataUpdaterLifetimeTests
             Config.PathData.BundlePluginVersion = typeof(PathDataUpdater).Assembly.GetName().Version?.ToString();
             Config.PathData.InstalledDataVersion = 1;
             Config.PathData.AutoUpdate = true;
-            Updater = new(plugin, Config, () => 600,
+            Updater = new(plugin, Config, questCount ?? (() => 600),
                 dispatch ?? (action => { action(); return Task.CompletedTask; }),
                 () => Interlocked.Increment(ref Reloads), NullLogger<PathDataUpdater>.Instance,
-                () => new HttpClient(new Handler(respond)), delay);
+                () => new HttpClient(new Handler(respond)), delay, loading);
         }
 
         public async ValueTask DisposeAsync()

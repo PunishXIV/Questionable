@@ -152,8 +152,8 @@ internal sealed class PathEditorWindow : LWindow
         {
             if (ImGuiComponentsLocal.IconButton(FontAwesomeIcon.Sync))
             {
-                _questController.Reload();
-                _session.Reload();
+                _session.RevertJson();
+                _questController.Reload(_session.Refresh);
             }
         }
 
@@ -330,8 +330,9 @@ internal sealed class PathEditorWindow : LWindow
     {
         int removed = QuestRegistry.RemoveUserPath(questId);
         _chatGui.Print(_LF("Removed {0} saved file(s) for this quest.", removed), CommandHandler.MessageTag, CommandHandler.TagColor);
-        _questController.Reload();
-        _session.Load(questId);
+        _session.RevertJson();
+        _session.Dirty = false;
+        _questController.Reload(_session.Refresh);
     }
 
     private bool Save()
@@ -344,8 +345,8 @@ internal sealed class PathEditorWindow : LWindow
         {
             _chatGui.Print(_LF("Saved quest path to '{0}'", message), CommandHandler.MessageTag,
                 CommandHandler.TagColor);
-            _questController.Reload();
-            _session.Reload();
+            _session.Dirty = false;
+            _questController.Reload(_session.Refresh);
         }
         else
             _chatGui.PrintError(message, CommandHandler.MessageTag, CommandHandler.TagColor);

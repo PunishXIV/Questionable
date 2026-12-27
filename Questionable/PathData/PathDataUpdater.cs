@@ -19,6 +19,7 @@ internal sealed class PathDataUpdater : IDisposable, IAsyncDisposable
     private readonly Func<int> _questCount;
     private readonly Func<Action, Task> _runOnFrameworkThread;
     private readonly Action _reload;
+    private readonly Func<Task> _loading;
     private readonly Func<HttpClient> _createHttpClient;
     private readonly Func<TimeSpan, CancellationToken, Task> _delay;
     private readonly ILogger<PathDataUpdater> _logger;
@@ -40,7 +41,7 @@ internal sealed class PathDataUpdater : IDisposable, IAsyncDisposable
         IFramework framework,
         ILogger<PathDataUpdater> logger)
         : this(pluginInterface, configuration, () => questRegistry.Count,
-            action => framework.RunOnFrameworkThread(action), questRegistry.Reload, logger)
+            action => framework.RunOnFrameworkThread(action), () => questRegistry.Reload(), logger, loading: () => questRegistry.Loading)
     {
     }
 
@@ -52,13 +53,15 @@ internal sealed class PathDataUpdater : IDisposable, IAsyncDisposable
         Action reload,
         ILogger<PathDataUpdater> logger,
         Func<HttpClient>? createHttpClient = null,
-        Func<TimeSpan, CancellationToken, Task>? delay = null)
+        Func<TimeSpan, CancellationToken, Task>? delay = null,
+        Func<Task>? loading = null)
     {
         _pluginInterface = pluginInterface;
         _configuration = configuration;
         _questCount = questCount;
         _runOnFrameworkThread = runOnFrameworkThread;
         _reload = reload;
+        _loading = loading ?? (() => Task.CompletedTask);
         _createHttpClient = createHttpClient ?? (() => new HttpClient { Timeout = TimeSpan.FromSeconds(30) });
         _delay = delay ?? ((duration, token) => Task.Delay(duration, token));
         _logger = logger;
@@ -268,6 +271,7 @@ internal sealed class PathDataUpdater : IDisposable, IAsyncDisposable
 
         if (manifest.DataVersion <= _configuration.PathData.InstalledDataVersion)
         {
+            await _loading().WaitAsync(_shutdownToken).ConfigureAwait(false);
             int questCount = 0;
             await OnGameThread(() => questCount = _questCount()).ConfigureAwait(false);
             if (questCount >= 500)

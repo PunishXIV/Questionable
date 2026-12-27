@@ -1,1 +1,2 @@
 - Bug fix: The game no longer freezes for minutes or uses a huge amount of memory while Questionable loads its quests. -Kage
+- Bug fix: The game no longer hangs for a few seconds when new quest paths come in or when you reload the quests; they now load in the background. -Kage

@@ -35,13 +35,7 @@ internal sealed class JournalData
             .RemoveAll(x =>
                 genreLimsa.Quests.Contains(x) || genreGridania.Quests.Contains(x) || genreUldah.Quests.Contains(x));
 
-        Genre instantGenre = new(GenreInstantQuests, _L("Instant Quests"), CategorySpecialQuests,
-            questRegistry.AllQuests
-                     .Where(x => x.Info is QuestInfo qInfo && qInfo.CompletesInstantly)
-                     .Select(x => x.Info)
-                     .OrderBy(x => x.QuestId.Value)
-                     .ToList()
-        );
+        Genre instantGenre = new(GenreInstantQuests, _L("Instant Quests"), CategorySpecialQuests, []);
         genres = genres.Append(instantGenre).ToList();
 
         Genre collabGenre = genres.Single(g => g.Id.Equals(GenreCollaborationQuests));
@@ -72,6 +66,18 @@ internal sealed class JournalData
             Genre target = genres.Single(g => g.Id.Equals(kvp.Value));
             target.Quests.Add(questData.GetQuestInfo(kvp.Key));
         }
+
+        // Quests come in after the journal is built.
+        questRegistry.Reloaded += (_, _) => ListInstantQuests();
+        ListInstantQuests();
+
+        void ListInstantQuests() => instantGenre.Quests =
+        [
+            .. questRegistry.AllQuests
+                .Where(x => x.Info is QuestInfo { CompletesInstantly: true } && x.Id is QuestId id && !reassignments.ContainsKey(id))
+                .Select(x => x.Info)
+                .OrderBy(x => x.QuestId.Value),
+        ];
 
         Section other = CreateOtherSection(questData.GetAll(), _T<Addon>(2445), x => _T<ExVersion>((uint)x));
         Genres = [.. genres, .. other.Categories.SelectMany(x => x.Genres)];
@@ -140,7 +146,7 @@ internal sealed class JournalData
         public uint Id { get; }
         public string Name { get; }
         public uint CategoryId { get; }
-        public List<IQuestInfo> Quests { get; }
+        public List<IQuestInfo> Quests { get; set; }
     }
 
     internal sealed class Category(uint id, string name, uint sectionId, IReadOnlyList<Genre> genres)

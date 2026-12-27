@@ -222,7 +222,7 @@ public sealed class DailiesRunTests
         using var context = new Context();
         var registry = (QuestRegistry)RuntimeHelpers.GetUninitializedObject(typeof(QuestRegistry));
         using var load = new CancellationTokenSource();
-        typeof(QuestRegistry).GetField("_projectLoad", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(registry, load);
+        typeof(QuestRegistry).GetField("_load", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(registry, load);
         TestQuestController.Set(context.Controller, "_questRegistry", registry);
 
         Assert.False(context.Controller.BeginDailies(context.Run));
