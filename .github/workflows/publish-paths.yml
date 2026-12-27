@@ -23,7 +23,7 @@ jobs:
     if: contains(fromJson(vars.RELEASE_USERNAMES), github.actor)
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -53,7 +53,7 @@ jobs:
           echo "Data version: $DATA_VERSION, minimum plugin data format: $MIN_FORMAT"
 
       - name: Set up .NET
-        uses: actions/setup-dotnet@v3
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
 
@@ -83,6 +83,9 @@ jobs:
           zip -r -q -X out/paths.zip QuestPaths/?.x*
           zip -q -X -j out/paths.zip manifest.json
 
+          # Every quest with a path; the report status page lists the ones nobody has reported yet.
+          python3 -c "import json, pathlib; print(json.dumps(sorted({p.stem.split('_')[0] for p in pathlib.Path('QuestPaths').glob('?.x*/**/*.json')})))" > out/quests.json
+
           SHA=$(sha256sum out/paths.zip | cut -d' ' -f1)
           BUNDLE_URL="https://github.com/${{ github.repository }}/releases/download/paths-${CHANNEL}/paths.zip"
 
@@ -104,7 +107,7 @@ jobs:
           ls -la out/
 
       - name: Publish path bundle release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: paths-${{ steps.channel.outputs.channel }}
           name: "Path data (${{ steps.channel.outputs.channel }})"
@@ -117,6 +120,7 @@ jobs:
             Updated automatically when path data changes. This does not trigger a plugin release.
           files: |
             out/paths.zip
+            out/quests.json
             out/manifest-${{ steps.channel.outputs.channel }}.json
           draft: false
           prerelease: ${{ steps.channel.outputs.channel == 'testing' }}

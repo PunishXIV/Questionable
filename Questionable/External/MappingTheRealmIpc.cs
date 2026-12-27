@@ -21,6 +21,7 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     [EzIPC("PathToInteractableById")] private readonly Func<uint, uint, float, MovementOptions?, Task> _pathToInteractableById = null!;
     [EzIPC("PathToNearestInteractable")] private readonly Func<uint[], MovementOptions?, Task> _pathToNearestInteractable = null!;
     [EzIPC("CanReach")] private readonly Func<uint, Vector3, CancellationToken, MovementOptions?, Task<bool>> _canReach = null!;
+    [EzIPC("GetFloor")] private readonly Func<Vector3, bool, float, Vector3?> _getFloor = null!;
     [EzIPC("TravelToVesperBay")] private readonly Func<MovementOptions?, Task> _travelToVesperBay = null!;
     [EzIPC("FollowObject")] private readonly Func<ulong, float, float, bool, MovementOptions?, Task> _followObject = null!;
     [EzIPC("GetObjectLocations")] private readonly Func<uint, CancellationToken, Task<(uint TerritoryId, Vector3 Position)[]>> _getObjectLocations = null!;
@@ -35,8 +36,10 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     internal const uint RouletteMount = uint.MaxValue;
     internal const string UnknownLocation = "UnknownLocation";
     internal const string TargetNotLoaded = "TargetNotLoaded";
+    internal const string RouteBroke = "Failed";
 
     private readonly Configuration _configuration;
+    private CancellationTokenSource _beside = new();
 
     public MappingTheRealmIpc(ILogger<MappingTheRealmIpc> logger, Configuration configuration)
     {
@@ -82,6 +85,7 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     public bool? GetPathfinding() => IpcInvoke.SafeFunc<bool?>(() => _isPathfinding(), null);
 
     public bool IsMeshBuilding() => GetMeshBuild() is { GroundReady: false };
+    public bool IsBusy() => GetPathing() == true || GetPathfinding() == true || GetMoving() == true || IsMeshBuilding();
 
     // Progress is 0 to 1, or -1 while MappingTheRealm doesn't know it yet.
     public (bool GroundReady, float Progress)? GetMeshBuild() => IpcInvoke.SafeFunc<(bool, float)?>(
@@ -135,6 +139,23 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
         LastCall = "PathToArea";
         return Track(() => _pathToArea(territoryId, center, radius, withHeight, options));
     }
+
+    public Task TravelBeside(uint territoryId, Vector3 npc, Func<IEnumerable<Vector3>> look, MovementOptions? options)
+    {
+        _beside = new();
+        CancellationToken token = _beside.Token;
+        _logger.LogDebug("Asking MappingTheRealm for a spot near {Npc} in T{TerritoryId}", npc.ToString("G5", CultureInfo.InvariantCulture), territoryId);
+        MovementOptions route = Options(options);
+        LastCall = "PathToArea";
+        return Track(() => Svc.Framework.Run(() => StandingSpot.Walk(
+            () => _pathToArea(territoryId, npc, StandingSpot.LookRange, true, route),
+            look,
+            spot => _canReach(territoryId, spot, token, route),
+            spot => _pathToArea(territoryId, spot, StandingSpot.Reach, true, route with { StayInZone = true, LandAndDismount = true }),
+            "There is no free spot near the NPC.", token), token));
+    }
+
+    public Vector3? GetFloor(Vector3 point) => IpcInvoke.SafeFunc<Vector3?>(() => _getFloor(point, false, StandingSpot.Reach), null);
 
     public Task TravelToNearest(uint[] dataIds)
     {
@@ -194,11 +215,24 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
 
     internal static string? FailureCode(Exception? failure) => failure?.GetBaseException().Data["MappingTheRealm.Code"] as string;
 
-    public Task StopAsync() => Track(() => _stopAsync());
+    public Task StopAsync()
+    {
+        Stop();
+        return Track(() => _stopAsync());
+    }
 
-    public void Stop() => IpcInvoke.SafeAction(() => _stop(), _logger, "Could not stop MappingTheRealm");
+    public void Stop()
+    {
+        _beside.Cancel();
+        IpcInvoke.SafeAction(() => _stop(), _logger, "Could not stop MappingTheRealm");
+    }
 
-    public void Dispose() => DisposeAll(_disposalTokens);
+    public void Dispose()
+    {
+        _beside.Cancel();
+        _beside.Dispose();
+        DisposeAll(_disposalTokens);
+    }
 
     internal sealed record MovementOptions
     {

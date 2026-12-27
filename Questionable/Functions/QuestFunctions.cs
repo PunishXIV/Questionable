@@ -464,6 +464,12 @@ internal sealed class QuestFunctions
             // Items the path gets itself can be handed in before the last stage (1114).
             !quest.AllSteps().Any(y => y.Step.ItemId == x.ItemId || y.Step.ItemsToGather.Any(z => z.ItemId == x.ItemId)));
 
+    // Coming back starts the stage over, which only gathering and fishing survive.
+    public bool CanHandInLater(Quest quest, byte sequence, int step) =>
+        sequence == 255 && quest.FindSequence(255)?.Steps is { } steps && step == steps.Count - 1 &&
+        steps.Take(step).All(x => x.InteractionType is EInteractionType.Gather or EInteractionType.Fish) &&
+        IsReadyToCompleteQuest(quest);
+
     public bool OnlyTurnInLeft(Quest quest, byte sequence) =>
         quest.Root.Disabled && sequence == 255 && IsQuestAccepted(quest.Id) && IsReadyToCompleteQuest(quest);
 

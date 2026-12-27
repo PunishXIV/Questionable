@@ -31,15 +31,16 @@ internal sealed class QuestStepsComponent(QuestGameData gameData, IDataManager d
             _showDone = _showAll = false;
         }
 
-        Genesis.Widgets.Section(Count(steps.Count, current));
+        if (!QstWidgets.SavedSection(Count(steps.Count, current), "QuestSteps", defaultOpen: false))
+            return;
+
         (int first, int end) = Visible(steps.Count, current, _showDone, _showAll);
         float scale = ImGuiHelpers.GlobalScale;
-        using ImRaii.StyleDisposable spacing = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, ImGui.GetStyle().ItemSpacing with { Y = 2f * scale });
-        float rowHeight = ImGui.GetTextLineHeight() + 12f * scale;
+        using ImRaii.StyleDisposable spacing = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, ImGui.GetStyle().ItemSpacing with { Y = QstWidgets.ListRowGap });
         bool hasMore = _showAll || end < steps.Count;
         int rows = end - first + (current > 0 ? 1 : 0) + (hasMore ? 1 : 0);
         using ImRaii.ChildDisposable child = ImRaii.Child("##QuestSteps",
-            new Vector2(Genesis.Widgets.Available, rowHeight * Math.Min(rows, MaxRows)), border: false);
+            new Vector2(Genesis.Widgets.Available, QstWidgets.ListHeight(Math.Min(rows, MaxRows))), border: false);
         if (!child)
             return;
 

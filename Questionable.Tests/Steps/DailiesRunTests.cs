@@ -55,6 +55,30 @@ public sealed class DailiesRunTests
     }
 
     [Theory]
+    [InlineData(EInteractionType.Gather, true, 1)]
+    [InlineData(EInteractionType.Fish, true, 1)]
+    [InlineData(EInteractionType.Gather, false, 0)]
+    [InlineData(EInteractionType.Combat, true, 0)]
+    public void GatheredDaily_WaitsWithHandIn(EInteractionType work, bool ready, int choices)
+    {
+        using var context = new Context();
+        Assert.True(context.Controller.BeginDailies(context.Run));
+        context.SetCurrent(QuestTestData.CreateQuest(new QuestId(123), QuestTestData.Seq(255,
+            new QuestStep { InteractionType = work }, new QuestStep { InteractionType = EInteractionType.CompleteQuest })), 255);
+        context.State.Accepted.Add(123);
+        context.State.Sequences[123] = 255;
+        if (ready)
+            context.State.ReadyToTurnIn.Add(123);
+        context.Controller.CurrentQuest!.SetStep(1);
+        context.Run.Choice = QuestTestData.CreateQuest(new QuestId(124));
+
+        Assert.True(context.Invoke("ChooseDaily"));
+
+        Assert.Equal(new QuestId(choices > 0 ? (ushort)124 : (ushort)123), context.Controller.CurrentQuest!.Quest.Id);
+        Assert.Equal(choices, context.Run.Choices);
+    }
+
+    [Theory]
     [InlineData(false)]
     [InlineData(true)]
     public void DailyEnd_UsesTodaysCompletion(bool today)
@@ -313,9 +337,9 @@ public sealed class DailiesRunTests
             TestQuestController.Set(Controller, "_selectionState", selection);
         }
 
-        public void SetCurrent()
+        public void SetCurrent(Quest? quest = null, byte sequence = 1)
         {
-            _tracker.StartedQuest = new(_quest, 1);
+            _tracker.StartedQuest = new(quest ?? _quest, sequence);
             Controller.AutomationType = QuestController.EAutomationType.Automatic;
         }
 

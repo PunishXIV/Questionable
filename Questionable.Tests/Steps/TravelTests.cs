@@ -4,7 +4,9 @@ using Questionable.Controller.Steps;
 using Questionable.Controller;
 using Questionable.Controller.Steps.Movement;
 using Questionable.Domain;
+using Questionable.Functions;
 using Questionable.Model.Common;
+using Questionable.Tests.AutoGen;
 using Questionable.Tests.TestData;
 using Questionable.Model.Questing;
 using Xunit;
@@ -35,6 +37,26 @@ public sealed class TravelTests
         Assert.Null(QuestCleanUp.Issuer(quest, lights, [1016087]));
     }
 
+    [Theory]
+    [InlineData(0, 613u, true)]
+    [InlineData(0, 1188u, false)]
+    [InlineData(1, 613u, false)]
+    public void PickupInOtherZone_LeavesMount(byte sequence, uint giverZone, bool keeps)
+    {
+        QuestStep step = new(EInteractionType.AcceptQuest, 1051711, null, giverZone);
+        Assert.Equal(keeps, QuestCleanUp.KeepsForPickup(QuestTestData.Seq(sequence, step), step, 613));
+    }
+
+    [GameDataFact]
+    public void SylphGoobbue_CantFly()
+    {
+        using var gameData = new Lumina.GameData(GameDataFixture.FindInstalledSqPackDirectory()
+                                                 ?? Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar)!);
+        var mounts = gameData.GetExcelSheet<Lumina.Excel.Sheets.Mount>()!;
+        Assert.False(GameFunctions.CanFly(mounts.GetRow(24)));
+        Assert.True(GameFunctions.CanFly(mounts.GetRow(66)));
+    }
+
     [Fact]
     public void OtherQuestOnMount_NoIssuerNeeded()
     {
@@ -61,6 +83,39 @@ public sealed class TravelTests
     public void KnownSpot_OnlyWhenSingleAndClose(uint zone, float gap, bool expected) =>
         Assert.Equal(expected, Travel.Executor.IsOnlySpot(
             [(155, Vector3.Zero), (156, Vector3.Zero), (156, new(50, 0, 0))], zone, new(gap, 0, 0)));
+
+    [Theory]
+    [InlineData(1006751u, 0f, false, true)]
+    [InlineData(1006751u, 3f, false, false)]
+    [InlineData(1006751u, 0f, true, false)]
+    [InlineData(2001481u, 0f, false, false)]
+    [InlineData(8u, 0f, false, false)]
+    [InlineData(null, 0f, false, false)]
+    public void Stands_OnlyForNpcs(uint? dataId, float range, bool walk, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.Stands(new Travel.Task(153, Vector3.Zero, dataId, range, walk)));
+
+    [Theory]
+    [InlineData(EInteractionType.Interact, 4.5f)]
+    [InlineData(EInteractionType.CompleteQuest, 4.5f)]
+    [InlineData(EInteractionType.UseItem, 2.5f)]
+    [InlineData(EInteractionType.Emote, 2.5f)]
+    [InlineData(EInteractionType.Combat, 2.5f)]
+    public void StandRange_CloserUnlessTalking(EInteractionType type, float expected) =>
+        Assert.Equal(expected, Travel.StandRange(new QuestStep { InteractionType = type }));
+
+    [Theory]
+    [InlineData("Failed", true, true)]
+    [InlineData("Failed", false, false)]
+    [InlineData("NoRoute", true, false)]
+    [InlineData("TargetNotLoaded", true, false)]
+    [InlineData("InCombat", true, false)]
+    [InlineData(null, true, false)]
+    public void TriesAgain_OnlyBrokenInZone(string? failure, bool inStepZone, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.TriesAgain(failure, inStepZone));
+
+    [Fact]
+    public void Stands_NeedsPosition() =>
+        Assert.False(Travel.Executor.Stands(new Travel.Task(153, null, 1006751)));
 
     [Theory]
     [InlineData(true, false, false, 2, true)]
@@ -192,8 +247,9 @@ public sealed class TravelTests
     [Theory]
     [InlineData(EInteractionType.WaitForNpcAtPosition, 60f)]
     [InlineData(EInteractionType.WalkTo, 60f)]
+    [InlineData(EInteractionType.Action, 60f)]
     [InlineData(EInteractionType.Interact, 0f)]
-    public void HoldBack_OnlyOnFollowSteps(EInteractionType type, float expected) =>
+    public void HoldBack_OnlyWithinReach(EInteractionType type, float expected) =>
         Assert.Equal(expected, Travel.HoldBack(new QuestStep { InteractionType = type, StopDistance = 60 }));
 
     [Theory]
@@ -237,6 +293,14 @@ public sealed class TravelTests
         Assert.True(Travel.Executor.QuestMountOptions.UseMount);
         Assert.False(Travel.Executor.CarryOptions.UseMount);
     }
+
+    [Theory]
+    [InlineData(true, 0, nameof(ETaskResult.TaskComplete))]
+    [InlineData(true, 40, nameof(ETaskResult.TaskComplete))]
+    [InlineData(false, 29, nameof(ETaskResult.StillRunning))]
+    [InlineData(false, 30, null)]
+    public void MissingTarget_WaitsThenFails(bool here, int seconds, string? expected) =>
+        Assert.Equal(expected, Travel.Executor.AwaitTarget(here, TimeSpan.FromSeconds(seconds))?.ToString());
 
     [Fact]
     public void Escort_GoalIsTheSpot()

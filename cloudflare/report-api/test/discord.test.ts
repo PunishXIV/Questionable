@@ -5,7 +5,7 @@ import worker from "../src/index";
 import {
   type DailyCounts, isSummaryTime, notifyZip, postDailySummary, statusGroups, summaryMessage, type ZipNotice, zipMessage,
 } from "../src/discord";
-import { postZip } from "../src/logs";
+import { postZip, ZIPS_PER_PROBLEM } from "../src/logs";
 import { resetStatusCache, type PathStatus } from "../src/status";
 import { zip } from "./zip";
 
@@ -15,19 +15,22 @@ const WEBHOOK = "https://discord.test/api/webhooks/1/token";
 const CHARACTER = "c".repeat(64);
 
 const NOTICE: ZipNotice = {
-  code: "ABC234", quest: "1189", kind: "mtr", version: "16.0.0.19", size: 4096,
+  code: "ABC234", quest: "1189", kind: "mtr", version: "16.1.0.0", size: 4096,
   sequence: 2, step: 3, territory: 205, task: "MoveTo", error: "No route was found",
 };
 
 type Sent = { url: string; body: { embeds: { title: string; description?: string; fields: { name: string; value: string }[] }[]; allowed_mentions: unknown } };
 
 // Answers Discord and XIVAPI, and records what went to Discord.
-function mockFetch(): Sent[] {
+function mockFetch(quests: string[] = []): Sent[] {
   const sent: Sent[] = [];
   vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
     const url = input instanceof Request ? input.url : String(input);
     if (url.startsWith("https://v2.xivapi.com/")) {
       return Response.json({ rows: [{ row_id: 65536 + 1189, fields: { Name: "The Lotus Stand" } }] });
+    }
+    if (url.endsWith("/paths-latest/quests.json")) {
+      return Response.json(quests);
     }
     sent.push({ url, body: JSON.parse(String(init?.body)) });
     return new Response(null, { status: 204 });
@@ -111,12 +114,23 @@ describe("zip notices", () => {
     });
     const response = await postZip(
       new Request("https://reports.test/v2/logs", { method: "POST", body }), env,
-      new URL(`https://reports.test/v2/logs?quest=1189&character=${CHARACTER}&kind=mtr&version=16.0.0.19`),
+      new URL(`https://reports.test/v2/logs?quest=1189&character=${CHARACTER}&kind=mtr&version=16.1.0.0`),
       async character => character, zip => stored.push(zip));
 
     expect(response.status).toBe(200);
     const { code } = await response.json<{ code: string }>();
     expect(stored).toEqual([{ ...NOTICE, code, size: body.byteLength }]);
+  });
+
+  it("stays quiet about a zip that isn't kept", async () => {
+    const stored: ZipNotice[] = [];
+    const body = zip({ "report.txt": "QST", "report.json": JSON.stringify({ territory: 999, error: "No complete path" }) });
+    for (let i = 0; i <= ZIPS_PER_PROBLEM; i++) {
+      await postZip(new Request("https://reports.test/v2/logs", { method: "POST", body }), env,
+        new URL(`https://reports.test/v2/logs?quest=1189&character=${CHARACTER}&kind=mtr&version=16.1.0.0`),
+        async character => character, zip => stored.push(zip));
+    }
+    expect(stored).toHaveLength(ZIPS_PER_PROBLEM);
   });
 });
 
@@ -135,11 +149,11 @@ describe("daily summary", () => {
       "4": { old: status({ lastReportAt: NOW - 2 * DAY, lastProblemAt: NOW - 2 * DAY }), new: status({ lastReportAt: NOW }) },
       // Players stopping by hand at the same step outweigh a verification.
       "5": { a: status({ lastReportAt: NOW, verifiedAt: NOW, repeatStopAt: NOW }) },
-    }, NOW)).toEqual({ issues: 2, review: 2, verified: 1 });
+    }, NOW, ["1", "5", "6", "A7"])).toEqual({ issues: 2, review: 4, verified: 1 });
   });
 
   it("counts the last day's reports and zips", async () => {
-    const sent = mockFetch();
+    const sent = mockFetch(["1189", "1190", "1191"]);
     const insert = (character: string, worked: number, kind: string | null, at: number) =>
       env.DB.prepare(`INSERT INTO reports (character, quest_id, path_hash, worked, kind, created_at)
         VALUES (?, '1189', '1111111111111111', ?, ?, ?)`).bind(character, worked, kind, at);
@@ -162,7 +176,7 @@ describe("daily summary", () => {
     expect(sent).toHaveLength(1);
     const fields = Object.fromEntries(sent[0].body.embeds[0].fields.map(f => [f.name, f.value]));
     expect(fields["Last 24 hours"]).toBe("2 problem reports · 1 worked · 3 error zips");
-    expect(fields["Status page"]).toBe("1 with issues · 0 need verification · 0 verified");
+    expect(fields["Status page"]).toBe("1 with issues · 2 need verification · 0 verified");
     expect(fields["Most problems"]).toBe("The Lotus Stand (1189): 2");
     expect(fields["Repeated errors"]).toBe("2× ```\nNo route to T#\n```");
   });

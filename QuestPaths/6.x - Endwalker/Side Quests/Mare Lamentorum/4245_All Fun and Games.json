@@ -34,7 +34,18 @@
           "DataId": 2012595,
           "Position": [-499.38205, -154.95538, -608.69763],
           "InteractionType": "Snipe",
-          "Comment": "Shoot the targets in the scene",
+          "Comment": "Shoot the targets in the scene"
+        }
+      ]
+    },
+    {
+      "Sequence": 3,
+      "TerritoryId": 959,
+      "Steps": [
+        {
+          "DataId": 1041798,
+          "Position": [-500.41965, -154.95404, -610.3151],
+          "InteractionType": "Interact",
           "DialogueChoices": [
             {
               "Prompt": "TEXT_AKTKZE006_04245_Q1_000_000",

@@ -131,6 +131,8 @@ internal sealed class CombatController : IDisposable
         ICombatModule? combatModule = null;
         if (combatData.CombatItemUse != null)
             combatModule = _modules.OfType<ItemUseModule>().FirstOrDefault(x => x.CanHandleFight(combatData));
+        // Combat plugins only use job skills, and those don't work from the armor (2639).
+        combatModule ??= _modules.OfType<MagitekArmorModule>().FirstOrDefault(x => x.CanHandleFight(combatData));
         combatModule ??= _modules.FirstOrDefault(x => x.CanHandleFight(combatData));
         if (combatModule == null)
         {
@@ -599,8 +601,9 @@ internal sealed class CombatController : IDisposable
         if (ModuleWalks(movesPlayer, fate, actualDistance))
             return;
 
+        bool inArmor = _currentFight?.Module is MagitekArmorModule;
         float maxDistance = movesPlayer ? ModuleRange(fate) - 5f
-            : ((IPlayerCharacter)player).ClassJob.ValueNullable?.Role is 3 or 4 ? 20f : 2.9f;
+            : inArmor || ((IPlayerCharacter)player).ClassJob.ValueNullable?.Role is 3 or 4 ? 20f : 2.9f;
         bool outOfRange = actualDistance - hitboxOffset >= maxDistance;
         bool isInLineOfSight = IsInLineOfSight(gameObject);
         if (outOfRange || !isInLineOfSight)
@@ -614,13 +617,14 @@ internal sealed class CombatController : IDisposable
                 VerticalStopDistance = float.MaxValue,
                 MayRide = MayRide(_condition[ConditionFlag.InCombat], _condition[ConditionFlag.Mounted], _gameFunctions.IsMountOrSprintBlocked()),
                 MayLand = !_condition.Any(ConditionFlag.Swimming, ConditionFlag.Diving),
-                TargetId = gameObject.GameObjectId,
+                TargetId = inArmor ? null : gameObject.GameObjectId,
             };
             if (_currentFight != null)
                 _currentFight.Rode |= options.MayRide;
             _logger.LogInformation("Moving to {TargetName} ({DataId}) to attack", gameObject.Name,
                 GameFunctions.GetBaseId(gameObject));
-            _movementController.NavigateTo(EMovementType.Combat, dataId: null, gameObject.Position, options);
+            // A combat route gets off the armor.
+            _movementController.NavigateTo(inArmor ? EMovementType.Quest : EMovementType.Combat, dataId: null, gameObject.Position, options);
         }
     }
 

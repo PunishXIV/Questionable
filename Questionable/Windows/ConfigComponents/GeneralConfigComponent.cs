@@ -274,11 +274,7 @@ internal sealed class GeneralConfigComponent : ConfigComponent
                 Configuration.General.ChocoboName = chocoboName;
 
             if (ImGui.IsItemDeactivatedAfterEdit())
-            {
-                if (string.IsNullOrWhiteSpace(Configuration.General.ChocoboName))
-                    Configuration.General.ChocoboName = randomName;
                 Save();
-            }
         }, _L("The name to give your chocobo during the \"My Little Chocobo\" quest.") + "\n" +
            _L("Generates a random name if invalid or left blank."));
     }
