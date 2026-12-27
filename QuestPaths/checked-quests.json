@@ -317,6 +317,7 @@
     "725": "Spirited Away",
     "730": "Occupational Hazards",
     "731": "Potsherds for Posterity",
+    "732": "Stash Saboteur",
     "737": "Like Fine Wine",
     "738": "Sylphish Concerns",
     "739": "Enemy Mine",
@@ -446,7 +447,9 @@
     "1014": "Going for Gold",
     "1015": "A Kobold Initiative",
     "1017": "A Pirate's Life for Me",
+    "1019": "Operation Crucible Down",
     "1021": "What's It to U",
+    "1022": "Zombies Are People Too",
     "1023": "U! Ow! That Stings",
     "1024": "True U",
     "1025": "Into the Valley of the Skull",
@@ -522,8 +525,10 @@
     "1226": "Fighting Firesand with Fire",
     "1234": "Forged in Flame",
     "1236": "Singed Fur Their Own Good",
+    "1239": "Before They Are Tempered",
     "1244": "Raiding the Cache",
     "1246": "Demolition Drake",
+    "1249": "Fodder for the Flamefangs",
     "1252": "Seeking Solace",
     "1253": "Voyce of Concern",
     "1255": "Idle Hands",
@@ -1498,6 +1503,7 @@
     "3429": "By Way of Reparation",
     "3432": "Duplicity in the Depths",
     "3433": "Marks of the Monarch",
+    "3437": "Of Graveyards and Gremlins",
     "3440": "Barking Up the Right Tree",
     "3442": "Like Pulling Teeth",
     "3443": "Tea Time",
@@ -1676,6 +1682,7 @@
     "3773": "Fraying Threads",
     "3774": "Food for the Soul",
     "3776": "Etched in the Stars",
+    "3779": "Nothing Unsaid",
     "3780": "The Journey Continues",
     "3781": "Unto the Morrow",
     "3784": "Carnivals and Confrontations",
@@ -2028,6 +2035,7 @@
     "4399": "In Shadow's Wake",
     "4400": "Helping Hands",
     "4401": "A Harey Situation",
+    "4406": "Setting Things Straight",
     "4408": "Returning Home",
     "4412": "Beyond the Depths of Despair",
     "4415": "Warm Hearts, Rekindled Hopes",
@@ -3601,6 +3609,11 @@
     "3874": {
       "2": [
         1048
+      ]
+    },
+    "4374": {
+      "1": [
+        4203
       ]
     },
     "4394": {

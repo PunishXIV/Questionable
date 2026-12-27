@@ -36,33 +36,18 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "Position": [-169.3748, 13.709051, -610.729],
-          "InteractionType": "WalkTo"
-        }
-      ]
+      "Position": [-169.3748, 13.709051, -610.729],
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "Position": [-227.08566, 13.4605465, -670.02313],
-          "InteractionType": "WalkTo"
-        }
-      ]
+      "Position": [-227.08566, 13.4605465, -670.02313],
+      "Steps": []
     },
     {
       "Sequence": 7,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "Position": [-65.40249, 2.9154358, -634.5249],
-          "InteractionType": "WalkTo"
-        }
-      ]
+      "Position": [-65.40249, 2.9154358, -634.5249],
+      "Steps": []
     },
     {
       "Sequence": 8,

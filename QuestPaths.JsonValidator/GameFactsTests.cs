@@ -25,7 +25,7 @@ public sealed class GameFactsTests
 
     internal readonly record struct MarkerFact(uint Object, uint Territory, float[] Pos);
 
-    internal readonly record struct FilledFact(byte Seq, string? Type, uint? Item);
+    internal readonly record struct FilledFact(byte Seq, string? Type, uint? Item, bool? InArea = null);
 
     internal readonly record struct GameFacts(string Version, Dictionary<string, Facts> Quests);
 
@@ -77,7 +77,7 @@ public sealed class GameFactsTests
             JsonNode json = JsonNode.Parse(stream)!;
             Check(questId, json.Deserialize<QuestRoot>()!, quest, findings);
             findings.AddRange(json["QuestSequence"]!.AsArray()
-                .Where(x => x!["Steps"] is JsonArray { Count: 0 } && quest.Filled.All(y => y.Seq != (int)x["Sequence"]!))
+                .Where(x => x!["Steps"] is JsonArray { Count: 0 } && quest.Filled.All(y => y.Seq != (int)x["Sequence"]! || (y is { InArea: true, Type: nameof(EInteractionType.WalkTo) } && x["Position"] == null)))
                 .Select(x => new Finding(questId, "empty", (int)x!["Sequence"]!, "the game data can't fill this empty sequence; add its steps")));
         }
 

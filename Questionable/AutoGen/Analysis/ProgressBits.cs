@@ -10,18 +10,29 @@ internal sealed class ProgressBits(LuaProto? accept, LuaProto? announce, QuestSy
 
     private static readonly object Quest = new(), Unknown = new();
 
+    private readonly HashSet<Count> _counts = [];
     private int _steps;
 
     private sealed record Method(string Name);
+    private sealed record Counter(int Variable, bool High);
 
     // Mask is 0 for a target without a bit.
     internal readonly record struct Tick(int Variable, byte Mask);
+
+    internal readonly record struct Count(int Variable, bool High, byte Needed);
 
     internal static ProgressBits From(LuaProto script, QuestSymbols symbols) => new(Find(script, "IsAcceptEvent"), Find(script, "IsAnnounce"), symbols);
 
     // Some targets only have their bit in the icon function. Null: the script can't be read.
     internal Tick? Of(byte stage, uint target) =>
         Read(accept, stage, target) is { Mask: > 0 } own ? own : Read(announce, stage, target);
+
+    internal Count? KillsOf(byte stage, uint enemy)
+    {
+        _counts.Clear();
+        Read(accept, stage, enemy);
+        return _counts.Count == 1 ? _counts.Single() : null;
+    }
 
     private static LuaProto? Find(LuaProto proto, string name) =>
         string.Equals(proto.Name, name, StringComparison.Ordinal) ? proto : proto.Protos.Select(x => Find(x, name)).FirstOrDefault(x => x != null);
@@ -70,7 +81,12 @@ internal sealed class ProgressBits(LuaProto? accept, LuaProto? announce, QuestSy
                     if (values[a] is Method { Name: var called } && called.StartsWith("GetQuestBitFlag", StringComparison.Ordinal))
                         return values[a + 3] is double bit and >= 1 && int.TryParse(called["GetQuestBitFlag".Length..], CultureInfo.InvariantCulture, out int width) && bit <= width
                             ? new Tick(6 - (width / 8) + (((int)bit - 1) / 8), (byte)(128 >> (((int)bit - 1) % 8))) : null;
-                    values[a] = values[a] is Method { Name: "GetQuestSequence" } ? (double)stage : Unknown;
+                    values[a] = values[a] switch
+                    {
+                        Method { Name: "GetQuestSequence" } => (double)stage,
+                        Method { Name: [.. "GetQuestUI8", >= 'A' and <= 'F' and var variable, ('H' or 'L') and var half] } => new Counter(variable - 'A', half == 'H'),
+                        _ => Unknown,
+                    };
                     continue;
                 case LuaOp.Add or LuaOp.Sub or LuaOp.Mul:
                     values[a] = Unknown;
@@ -81,13 +97,15 @@ internal sealed class ProgressBits(LuaProto? accept, LuaProto? announce, QuestSy
                 case LuaOp.Return:
                     return default(Tick);
                 case LuaOp.Eq:
-                    holds = Get(b) == Unknown || Get(c) == Unknown ? null : Equals(Get(b), Get(c));
+                    holds = Get(b) == Unknown || Get(c) == Unknown || Get(b) is Counter || Get(c) is Counter ? null : Equals(Get(b), Get(c));
                     break;
                 case LuaOp.Lt:
                     holds = Get(b) is double less && Get(c) is double more ? less < more : null;
+                    Counted(Get(b), Get(c));
                     break;
                 case LuaOp.Le:
                     holds = Get(b) is double low && Get(c) is double high ? low <= high : null;
+                    Counted(Get(c), Get(b));
                     break;
                 case LuaOp.Test:
                     holds = values[a] == Unknown ? null : values[a] is not (null or false);
@@ -104,6 +122,12 @@ internal sealed class ProgressBits(LuaProto? accept, LuaProto? announce, QuestSy
         }
 
         return null;
+
+        void Counted(object? counter, object? needed)
+        {
+            if (counter is Counter { } read && needed is double and >= 1 and <= 15 and var count)
+                _counts.Add(new(read.Variable, read.High, (byte)count));
+        }
 
         object? Get(int rk) => LuaInstruction.IsConstant(rk) ? function.Constants[LuaInstruction.ConstantIndex(rk)] : values[rk];
     }

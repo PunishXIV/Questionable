@@ -14,70 +14,12 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "Position": [-126.59337, 11.159969, 276.25775],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 351,
-              "CompletionQuestVariablesFlags": [
-            {"Low": 3},
-          null,null,null,null,null],
-              "MinimumKillCount": 3
-            }
-          ],
-          "CompletionQuestVariablesFlags": [
-            {"Low": 3},
-          null,null,null,null,null],
-          "$": "0 0  0 0  0 0 -> 19 0  0 0  0 0"
-        },
-        {
-          "Position": [-126.59337, 11.159969, 276.25775],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 385,
-              "CompletionQuestVariablesFlags": [
-                null,
-            {"High": 3},
-          null,null,null,null
-              ],
-              "MinimumKillCount": 3
-            }
-          ],
-          "CompletionQuestVariablesFlags": [
-            null,
-            {"High": 3},
-          null,null,null,null
-          ],
-          "$": "19 0  0 0  0 0 -> 35 48  0 0  0 0"
-        },
-        {
-          "Position": [32.007893, 5.8527403, 299.76016],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 205,
-              "CompletionQuestVariablesFlags": [
-                null,
-            {"Low": 3},
-          null,null,null,null
-              ],
-              "MinimumKillCount": 3
-            }
-          ],
-          "CompletionQuestVariablesFlags": [
-            null,
-            {"Low": 3},
-          null,null,null,null
-          ]
-        }
-      ]
+      "EnemyPositions": {
+        "351": [-126.59337, 11.159969, 276.25775],
+        "385": [-126.59337, 11.159969, 276.25775],
+        "205": [32.007893, 5.8527403, 299.76016]
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,

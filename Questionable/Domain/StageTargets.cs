@@ -114,8 +114,19 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         if (stage is not (0 or 255) && items.Count == 0 && RandomOf(questId, quest)?.Covers(stage) != true &&
             Ambushes(stage, ListenersOf(quest), SpawnsOf(quest)) is [var first, ..] ambushes)
             return [.. Setup(quest, stage, first.TerritoryId), .. ambushes];
+        if (stage is not (0 or 255) && items.Count == 0 && RandomOf(questId, quest)?.Covers(stage) != true &&
+            Hunts(stage, ListenersOf(quest), todo => PlacesOf(quest, stage, todo), x => BitsOf(questId, quest)?.KillsOf(stage, x)) is [var hunt, ..] hunts)
+            return [.. Setup(quest, stage, hunt.TerritoryId), .. hunts];
 
         IReadOnlyList<StageTarget> found = Targets(questId, quest, stage, items);
+        if (AreaTodo(stage, ListenersOf(quest)) is { } todo)
+        {
+            if (found is [{ Type: EInteractionType.Interact } person])
+                found = [person with { InArea = true }];
+            else if (found.Count == 0 && PlacesOf(quest, stage, todo).Where(x => x.Id == 0).ToArray() is [var area])
+                return [new(EInteractionType.WalkTo, 0, area.TerritoryId, area.Position) { Todo = todo, InArea = true }];
+        }
+
         if (found.Count == 0)
             return found;
 
@@ -213,6 +224,9 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
             .OrderBy(x => x.Key.Length).ThenBy(x => x.Key, StringComparer.Ordinal)
             .Select(x => gameData.FindLevel(x.Value)).Where(x => x is { Type: 9 }).Select(x => ToMarker(0, x!.Value)),
     ];
+
+    internal static byte? AreaTodo(byte stage, IReadOnlyList<Listener> listeners) => stage != 255 &&
+        listeners.FirstOrDefault(x => x.Stage == stage && x.Id != 0 && x.Todo != Bystander) is { Id: FirstTrigger, Use: EnterArea } area ? area.Todo : null;
 
     private EInteractionType? SourceOf(StageItem item)
     {
@@ -688,6 +702,38 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         return found;
     }
 
+    private static Marker[] PlacesOf(ExcelQuest quest, byte stage, byte todo) =>
+        todo >= quest.TodoParams.Count || quest.TodoParams[todo].ToDoCompleteSeq != stage ? []
+            : [.. quest.TodoParams[todo].ToDoLocation.Select(x => x.ValueNullable).Where(x => x is { Territory.RowId: > 0 }).Select(x => ToMarker(stage, x!.Value)).Distinct()];
+
+    // Each kind of enemy has a to-do of its own, often in another place (533).
+    internal static IReadOnlyList<StageTarget> Hunts(byte stage, IReadOnlyList<Listener> listeners, Func<byte, IReadOnlyList<Marker>> placesOf,
+        Func<uint, ProgressBits.Count?> countOf)
+    {
+        Listener[] here = [.. listeners.Where(x => x.Stage == stage && x.Id != 0)];
+        Listener[] kills = [.. here.Where(x => x.Todo != Bystander)];
+        if (kills.DistinctBy(x => x.Todo).Count() < 2 || here.Except(kills).Any(x => IsEnemy(x.Id) || x.Id >= FirstTrigger))
+            return [];
+
+        List<(Listener Kill, Marker Place, ProgressBits.Count Count)> found = [];
+        foreach (Listener kill in kills)
+        {
+            if (kill is not { Id: < FirstNpc, Use: Kill or KillAny } || placesOf(kill.Todo) is not [{ Id: 0 } place] || countOf(kill.Id) is not { } count)
+                return [];
+            found.Add((kill, place, count));
+        }
+
+        StageTarget[] hunts =
+        [
+            .. found.Select(x => new StageTarget(EInteractionType.Combat, 0, x.Place.TerritoryId, x.Place.Position)
+            {
+                Todo = kills[0].Todo, Spawn = EEnemySpawnType.OverworldEnemies, Enemies = [x.Kill.Id], Counts = [x.Count],
+            }),
+        ];
+        return hunts.DistinctBy(x => (x.TerritoryId, x.Position)).Count() > 1 ? hunts
+            : [hunts[0] with { Enemies = [.. found.Select(x => x.Kill.Id)], Counts = [.. found.Select(x => x.Count)] }];
+    }
+
     // Enemies that jump out on the way to the stage's target aren't part of it; the interaction fights them off (939).
     private static bool IsAmbush(Listener[] here) =>
         here.Any(x => x.Id >= FirstTrigger) &&
@@ -752,8 +798,10 @@ internal readonly record struct StageTarget(EInteractionType Type, uint DataId, 
     public uint? Duty { get; init; }
     public bool Manual { get; init; }
     public bool EntersZone { get; init; }
+    public bool InArea { get; init; }
     public QuestStep? Setup { get; init; }
     public ProgressBits.Tick? Progress { get; init; }
+    public IReadOnlyList<ProgressBits.Count>? Counts { get; init; }
     public IList<IList<QuestWorkValue>?>? Rolls { get; init; }
 
     internal StageTarget With(Use use) => use.Kind switch
@@ -764,6 +812,13 @@ internal readonly record struct StageTarget(EInteractionType Type, uint DataId, 
         EUse.Say => this with { Type = Using(EInteractionType.Say), SayKey = use.SayKey },
         _ => this,
     };
+
+    private static QuestWorkValue?[] Flag(ProgressBits.Count count)
+    {
+        QuestWorkValue?[] flags = new QuestWorkValue?[6];
+        flags[count.Variable] = count.High ? new(count.Needed, null, EQuestWorkMode.Bitwise) : new(null, count.Needed, EQuestWorkMode.Bitwise);
+        return flags;
+    }
 
     private EInteractionType Using(EInteractionType type) => Type == EInteractionType.CompleteQuest ? Type : type;
 
@@ -788,7 +843,9 @@ internal readonly record struct StageTarget(EInteractionType Type, uint DataId, 
         Action = Action,
         ChatMessage = SayKey == null ? null : new ChatMessage { Key = SayKey },
         EnemySpawnType = Spawn,
-        KillEnemyDataIds = [.. Enemies ?? []],
+        KillEnemyDataIds = Counts is [_] ? [] : [.. Enemies ?? []],
+        ComplexCombatData = Counts is [var own] ? [new() { DataId = Enemies![0], CompletionQuestVariablesFlags = Flag(own) }] : [],
+        CompletionQuestVariablesFlags = Counts is [var all] ? Flag(all) : [],
         RequiredQuestVariables = Rolls ?? [],
         DutyOptions = Duty is { } duty ? new DutyOptions { ContentFinderConditionId = duty, Enabled = !Manual } : null,
     };

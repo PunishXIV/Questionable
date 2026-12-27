@@ -9,18 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1037670,
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 4203
-        },
-        {
-          "DataId": 1038642,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -40,13 +29,8 @@
     },
     {
       "Sequence": 6,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "Position": [-103.68971, 88.84356, -608.6588],
-          "InteractionType": "WalkTo"
-        }
-      ]
+      "Position": [-103.68971, 88.84356, -608.6588],
+      "Steps": []
     },
     {
       "Sequence": 255,

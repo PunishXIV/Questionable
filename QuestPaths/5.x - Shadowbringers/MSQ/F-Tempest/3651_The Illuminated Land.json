@@ -37,13 +37,8 @@
     },
     {
       "Sequence": 8,
-      "TerritoryId": 818,
-      "Steps": [
-        {
-          "Position": [-789.7743, 73.83459, -217.70619],
-          "InteractionType": "WalkTo"
-        }
-      ]
+      "Position": [-789.7743, 73.83459, -217.70619],
+      "Steps": []
     },
     {
       "Sequence": 255,

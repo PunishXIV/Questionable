@@ -27,7 +27,7 @@ public sealed class GameFactsTests(GameDataFixture fixture, ITestOutputHelper ou
 
     private sealed record FilledFact(byte Seq, byte Todo, EInteractionType Type, uint Object, uint Territory, float[] Pos,
         uint? Item, bool? Ground, EEmote? Emote, EAction? Action, string? Say, EEnemySpawnType? Spawn, IReadOnlyList<uint>? Enemies, uint? Duty,
-        int? Count, bool? HQ, EExtendedClassJob? Job, int[]? Progress, bool? Manual = null, bool? EntersZone = null, uint? Shop = null);
+        int? Count, bool? HQ, EExtendedClassJob? Job, int[]? Progress, bool? Manual = null, bool? EntersZone = null, uint? Shop = null, bool? InArea = null);
 
     private static readonly JsonSerializerOptions Options = new()
     {
@@ -105,7 +105,7 @@ public sealed class GameFactsTests(GameDataFixture fixture, ITestOutputHelper ou
                 x.ItemId ?? x.Setup?.ItemId ?? x.Setup?.ItemsToGather.FirstOrDefault()?.ItemId, x.Ground, x.Emote, x.Action, x.SayKey, x.Spawn, x.Enemies, x.Duty,
                 x.Setup?.ItemCount ?? x.Setup?.ItemsToGather.FirstOrDefault()?.ItemCount, x.Setup?.ItemQuality == EItemQuality.HQ ? true : null,
                 x.Setup?.RequiredQuestAcceptedJob.Select(y => (EExtendedClassJob?)y).FirstOrDefault(),
-                x.Progress is { } tick ? [tick.Variable, tick.Mask] : null, x.Manual ? true : null, x.EntersZone ? true : null, x.Setup?.PurchaseMenu?.Key?.AsRowId()))];
+                x.Progress is { } tick ? [tick.Variable, tick.Mask] : null, x.Manual ? true : null, x.EntersZone ? true : null, x.Setup?.PurchaseMenu?.Key?.AsRowId(), x.InArea ? true : null))];
     }
 
     private Domain.StageTargets? _stages;

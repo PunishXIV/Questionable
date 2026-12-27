@@ -10,54 +10,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "DataId": 2009100,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterItemUse",
-          "ItemId": 2002419,
-          "KillEnemyDataIds": [8242],
-          "RequiredQuestVariables": [null,null,null,null,[{"High": 3}, {"High": 5}, {"High": 7}, {"High": 8}],null],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 1}]
-        },
-        {
-          "DataId": 2009101,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterItemUse",
-          "ItemId": 2002419,
-          "KillEnemyDataIds": [8242],
-          "RequiredQuestVariables": [null,null,null,null,[{"High": 1}, {"High": 2}, {"High": 8}],null],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"Low": 8}]
-        },
-        {
-          "DataId": 2009142,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterItemUse",
-          "ItemId": 2002419,
-          "KillEnemyDataIds": [8242],
-          "RequiredQuestVariables": [null,null,null,null,[{"High": 1}, {"High": 4}, {"High": 5}, {"High": 6}],null],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 2}]
-        },
-        {
-          "DataId": 2009140,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterItemUse",
-          "ItemId": 2002419,
-          "KillEnemyDataIds": [8243, 8243],
-          "RequiredQuestVariables": [null, null, null, null, [{"High": 6}, {"High": 7}], null],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 8}]
-        },
-        {
-          "DataId": 2009141,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterItemUse",
-          "ItemId": 2002419,
-          "KillEnemyDataIds": [8243, 8243],
-          "RequiredQuestVariables": [null,null,null,null,[{"High": 2}, {"High": 3}, {"High": 4}],null],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 4}]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

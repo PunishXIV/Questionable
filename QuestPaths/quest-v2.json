@@ -77,6 +77,16 @@
             "$ref": "https://qstxiv.github.io/schema/common-vector3-v2.json",
             "description": "Where to go for a sequence with empty Steps, if the game's own marker isn't good enough"
           },
+          "EnemyPositions": {
+            "type": "object",
+            "description": "For a sequence with empty Steps where the game counts each kind of enemy: where to fight every kind, by enemy id",
+            "propertyNames": {
+              "pattern": "^[0-9]+$"
+            },
+            "additionalProperties": {
+              "$ref": "https://qstxiv.github.io/schema/common-vector3-v2.json"
+            }
+          },
           "DialogueChoices": {
             "$ref": "#/$defs/DialogueChoices",
             "description": "Answers for a sequence with empty Steps. Questionable picks the first answer, or Yes, by itself when the quest asks; only list other answers"

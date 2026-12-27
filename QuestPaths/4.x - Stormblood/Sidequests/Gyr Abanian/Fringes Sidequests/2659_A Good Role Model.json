@@ -14,36 +14,19 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 612,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1022754,
-          "Position": [-281.70657, 40.309155, 201.19339],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_STMBDZ109_02659_CHOICE1Q1_000_011",
-              "Answer": "TEXT_STMBDZ109_02659_CHOICE1A1_000_012",
-              "Type": "List"
-            }
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 8}],
-          "$": "auto: todo area 8y from lua ACTOR1 -> 1022754 (serpent recruit)"
+          "Prompt": "TEXT_STMBDZ109_02659_CHOICE1Q1_000_011",
+          "Answer": "TEXT_STMBDZ109_02659_CHOICE1A1_000_012",
+          "Type": "List"
         },
         {
-          "DataId": 1022755,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_STMBDZ109_02659_CHOICE1Q1_000_017",
-              "Answer": "TEXT_STMBDZ109_02659_CHOICE1A1_000_018",
-              "Type": "List"
-            }
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 4}],
-          "$": "auto: todo area 9y from lua ACTOR2 -> 1022755 (serpent recruit)"
+          "Prompt": "TEXT_STMBDZ109_02659_CHOICE1Q1_000_017",
+          "Answer": "TEXT_STMBDZ109_02659_CHOICE1A1_000_018",
+          "Type": "List"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,

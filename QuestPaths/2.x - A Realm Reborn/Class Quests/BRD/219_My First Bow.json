@@ -10,55 +10,12 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "Position": [117.47766, 17.661993, -247.24017],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 37,
-              "MinimumKillCount": 3,
-              "$": "Slay ground squirrels as an archer",
-              "CompletionQuestVariablesFlags": [
-            {"Low": 3},
-          null,null,null,null,null]
-            },
-            {
-              "DataId": 49,
-              "MinimumKillCount": 3,
-              "CompletionQuestVariablesFlags": [
-                null,
-            {"High": 3},
-          null,null,null,null
-              ],
-              "$": "Slay little ladybugs as an archer"
-            }
-          ],
-          "CompletionQuestVariablesFlags": [
-            {"Low": 3}, {"High": 3},
-          null,null,null,null
-          ]
-        },
-        {
-          "Position": [126.943115, 2.910592, -180.54787],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 47,
-              "MinimumKillCount": 3,
-              "$": "Slay forest funguars as an archer"
-            }
-          ],
-          "CompletionQuestVariablesFlags": [
-            null,
-            {"Low": 3},
-          null,null,null,null
-          ]
-        }
-      ]
+      "EnemyPositions": {
+        "37": [117.47766, 17.661993, -247.24017],
+        "49": [117.47766, 17.661993, -247.24017],
+        "47": [126.943115, 2.910592, -180.54787]
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,

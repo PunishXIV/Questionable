@@ -31,6 +31,8 @@ public sealed class QuestSequence : IJsonOnDeserialized
     [JsonConverter(typeof(VectorConverter))]
     public Vector3? Position { get; set; }
 
+    public IReadOnlyDictionary<uint, float[]>? EnemyPositions { get; set; }
+
     public IList<DialogueChoice> DialogueChoices { get; set; } = [];
 
     [JsonConverter(typeof(ElementIdConverter))]

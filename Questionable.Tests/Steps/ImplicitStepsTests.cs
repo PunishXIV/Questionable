@@ -364,6 +364,31 @@ public sealed class ImplicitStepsTests
     }
 
     [Theory]
+    [InlineData(true, true, EInteractionType.WalkTo)]
+    [InlineData(true, false, EInteractionType.Interact)]
+    [InlineData(false, true, EInteractionType.Interact)]
+    public void OwnSpotInArea_WalksThere(bool inArea, bool ownSpot, EInteractionType type)
+    {
+        QuestRoot root = Root($$"""{"Sequence":1,{{(ownSpot ? "\"Position\":[4,5,6]," : "")}}"Steps":[]}""");
+
+        Assert.True(ImplicitSteps.Fill(root, _ => [Near with { InArea = inArea }]));
+
+        QuestStep step = Assert.Single(root.QuestSequence[0].Steps);
+        Assert.Equal((type, type == EInteractionType.WalkTo, ownSpot), (step.InteractionType, step.DataId == null, step.Position == new Vector3(4, 5, 6)));
+    }
+
+    [Theory]
+    [InlineData("\"Position\":[4,5,6],", true)]
+    [InlineData("", false)]
+    public void AreaAlone_NeedsOwnSpot(string stage, bool filled)
+    {
+        QuestRoot root = Root("{\"Sequence\":1," + stage + "\"Steps\":[]}");
+
+        Assert.Equal(filled, ImplicitSteps.Fill(root, _ => [new(EInteractionType.WalkTo, 0, 140, Vector3.One) { InArea = true }]));
+        Assert.Equal(filled ? 1 : 0, root.QuestSequence[0].Steps.Count);
+    }
+
+    [Theory]
     [InlineData("Interact", true)]
     [InlineData("WaitForNpcAtPosition", false)]
     public void MissingPosition_FilledForNpcCalls(string type, bool filled)
@@ -449,6 +474,21 @@ public sealed class ImplicitStepsTests
 
         IEnumerable<(EInteractionType, uint)> Steps(EAetheryteLocation place, bool favored) =>
             stages.Attune((ushort)place, favored).Select(x => (x.Setup!.InteractionType, x.Setup.TerritoryId));
+    }
+
+    [Theory]
+    [InlineData("205", true)]
+    [InlineData("206", false)]
+    public void EnemyPositions_OneFightEach(string enemy, bool fills)
+    {
+        QuestRoot root = Root($$"""{"Sequence":2,"EnemyPositions":{"351":[1,2,3],"{{enemy}}":[9,2,3]},"Steps":[]}""");
+        StageTarget hunt = Near with { DataId = 0, Type = EInteractionType.Combat, Enemies = [351, 205], Counts = [new(0, false, 3), new(1, true, 3)] };
+
+        Assert.Equal(fills, ImplicitSteps.Fill(root, _ => [hunt]));
+
+        IList<QuestStep> steps = root.QuestSequence[0].Steps;
+        Assert.Equal(fills ? [(351u, new Vector3(1, 2, 3)), (205u, new Vector3(9, 2, 3))] : [], steps.Select(x => (x.ComplexCombatData.Single().DataId, x.Position!.Value)));
+        Assert.Equal(fills ? ["3L", "3H"] : [], steps.Select(x => x.CompletionQuestVariablesFlags.Single(y => y != null)!.ToString()));
     }
 
     [Fact]

@@ -1,4 +1,5 @@
 using System.Numerics;
+using Questionable.AutoGen.Analysis;
 using Questionable.Data;
 using Questionable.Domain;
 using Questionable.Model.Questing;
@@ -47,6 +48,17 @@ public sealed class StageTargetsTests
     [InlineData(5_000_001u)]
     public void EnemyOrArea_LeftOut(uint id) =>
         Assert.Empty(Find([new(2, 0, Npc, 1), new(2, 0, id, 1)], [new(2, Npc, 132, Here), new(2, id, 132, Here)]));
+
+    [Fact]
+    public void AreaBeforeNpc_FindsItsTodo()
+    {
+        Listener area = new(2, 3, FirstTrigger, 10), npc = new(2, 3, Npc, 1);
+
+        Assert.Equal((byte)3, AreaTodo(2, [new(1, 0, Npc, 1), area, npc]));
+        Assert.Null(AreaTodo(2, [npc, area]));
+        Assert.Null(AreaTodo(2, [area with { Todo = 255 }, npc]));
+        Assert.Null(AreaTodo(255, [area with { Stage = 255 }, npc with { Stage = 255 }]));
+    }
 
     [Fact]
     public void TalkWithEnemies_FightsAfterTalk()
@@ -305,6 +317,35 @@ public sealed class StageTargetsTests
         Assert.Equal([taker, other, later], StageTargets.Takers(1, [new(1, 100, 10, 1, false)], all));
         Assert.Equal(all, StageTargets.Takers(1, [], all));
         Assert.Equal(all, StageTargets.Takers(1, [new(1, 999, 10, 1, false)], all));
+    }
+
+    [Fact]
+    public void Hunts_CountEachKind()
+    {
+        Listener[] kills = [new(2, 1, 351, 5), new(2, 2, 385, 5), new(2, 3, 205, 9), new(2, 255, Npc, 1)];
+        Dictionary<byte, Marker[]> places = new() { [1] = [new(2, 0, 141, Here)], [2] = [new(2, 0, 141, Here)], [3] = [new(2, 0, 141, There)] };
+        Dictionary<uint, ProgressBits.Count?> counts = new() { [351] = new(0, false, 3), [385] = new(1, true, 3), [205] = new(1, false, 2) };
+
+        IReadOnlyList<StageTarget> found = Find(kills);
+
+        Assert.Equal([(351u, Here), (385u, Here), (205u, There)], found.Select(x => (x.Enemies!.Single(), x.Position)));
+        QuestStep[] steps = [.. found.Select(x => x.ToStep())];
+        Assert.All(steps, x => Assert.Empty(x.KillEnemyDataIds));
+        Assert.Equal(["3L", "3H", "2L"], steps.Select(x => x.CompletionQuestVariablesFlags.Single(y => y != null)!.ToString()));
+        Assert.Equal(["3L", "3H", "2L"], steps.Select(x => x.ComplexCombatData.Single().CompletionQuestVariablesFlags.Single(y => y != null)!.ToString()));
+
+        places[3] = places[1];
+        QuestStep together = Assert.Single(Find(kills)).ToStep();
+        Assert.Equal([351u, 385u, 205u], together.KillEnemyDataIds);
+        Assert.Empty(together.CompletionQuestVariablesFlags);
+
+        Assert.Empty(Find(kills[..1]));
+        Assert.Empty(Find([.. kills, new(2, 4, Npc, 1)]));
+        Assert.Empty(Find([.. kills, new(2, 255, FirstTrigger, 10)]));
+        counts[385] = null;
+        Assert.Empty(Find(kills));
+
+        IReadOnlyList<StageTarget> Find(Listener[] listeners) => Hunts(2, listeners, x => places.GetValueOrDefault(x) ?? [], x => counts[x]);
     }
 
     private static readonly Listener[] Spots =

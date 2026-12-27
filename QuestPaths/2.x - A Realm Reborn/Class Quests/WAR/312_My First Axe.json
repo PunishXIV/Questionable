@@ -10,68 +10,12 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 134,
-      "Steps": [
-        {
-          "Position": [31.662792, 44.020653, 146.94322],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 347,
-              "MinimumKillCount": 3,
-              "CompletionQuestVariablesFlags": [
-            {"Low": 3},
-          null,null,null,null,null]
-            }
-          ],
-          "CompletionQuestVariablesFlags": [
-            {"Low": 3},
-          null,null,null,null,null]
-        },
-        {
-          "Position": [74.15681, 45.953808, 169.73499],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 49,
-              "MinimumKillCount": 3,
-              "CompletionQuestVariablesFlags": [
-                null,
-            {"Low": 3},
-          null,null,null,null
-              ]
-            }
-          ],
-          "CompletionQuestVariablesFlags": [
-            null,
-            {"Low": 3},
-          null,null,null,null
-          ]
-        },
-        {
-          "Position": [74.15681, 45.953808, 169.73499],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 338,
-              "MinimumKillCount": 3,
-              "CompletionQuestVariablesFlags": [
-                null,
-            {"High": 3},
-          null,null,null,null
-              ]
-            }
-          ],
-          "CompletionQuestVariablesFlags": [
-            null,
-            {"High": 3},
-          null,null,null,null
-          ]
-        }
-      ]
+      "EnemyPositions": {
+        "347": [31.662792, 44.020653, 146.94322],
+        "49": [74.15681, 45.953808, 169.73499],
+        "338": [74.15681, 45.953808, 169.73499]
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,

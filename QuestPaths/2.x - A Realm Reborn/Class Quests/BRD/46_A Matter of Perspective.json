@@ -107,41 +107,11 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "Position": [303.89548, -21.916101, 210.33368],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 5,
-              "MinimumKillCount": 8,
-              "$": "Slay opo-opos."
-            }
-          ],
-          "CompletionQuestVariablesFlags": [
-            {"Low": 8},
-          null,null,null,null,null]
-        },
-        {
-          "Position": [250.70682, -11.9244995, 40.554157],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 32,
-              "MinimumKillCount": 8,
-              "$": "Slay microchus."
-            }
-          ],
-          "CompletionQuestVariablesFlags": [
-            null,
-            {"High": 8},
-          null,null,null,null
-          ]
-        }
-      ]
+      "EnemyPositions": {
+        "5": [303.89548, -21.916101, 210.33368],
+        "32": [250.70682, -11.9244995, 40.554157]
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,

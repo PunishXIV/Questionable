@@ -74,7 +74,7 @@ public sealed class EmbeddedQuest
     {
         StageTarget target = new(x.Type, x.Object, x.Territory, new(x.Pos[0], x.Pos[1], x.Pos[2]))
         {
-            Todo = x.Todo, ItemId = x.Item, Ground = x.Ground, Emote = x.Emote, Action = x.Action, SayKey = x.Say, Spawn = x.Spawn, Enemies = x.Enemies, Duty = x.Duty, Manual = x.Manual == true, EntersZone = x.EntersZone == true,
+            Todo = x.Todo, ItemId = x.Item, Ground = x.Ground, Emote = x.Emote, Action = x.Action, SayKey = x.Say, Spawn = x.Spawn, Enemies = x.Enemies, Duty = x.Duty, Manual = x.Manual == true, EntersZone = x.EntersZone == true, InArea = x.InArea == true,
             Progress = x.Progress is [var variable, var mask] ? new(variable, (byte)mask) : null,
         };
         return x.Job == null ? target : StageTargets.Supplier(target);
@@ -92,7 +92,7 @@ public sealed class EmbeddedQuest
 
     private readonly record struct Filled(byte Seq, byte Todo, EInteractionType Type, uint Object, uint Territory, float[] Pos,
         uint? Item, bool? Ground, EEmote? Emote, EAction? Action, string? Say, EEnemySpawnType? Spawn, IReadOnlyList<uint>? Enemies, uint? Duty,
-        int? Count, bool? HQ, EExtendedClassJob? Job, int[]? Progress, bool? Manual, bool? EntersZone, uint? Shop);
+        int? Count, bool? HQ, EExtendedClassJob? Job, int[]? Progress, bool? Manual, bool? EntersZone, uint? Shop, bool? InArea);
 
     public override string ToString() => ShortName;
 }

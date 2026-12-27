@@ -9,39 +9,19 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1188,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1052307,
-          "InteractionType": "Interact",
-          "RequiredQuestVariables": [null,[
-              1
-            ],null,null,null,null
-          ],
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANPEL107_05205_Q1_000_000",
-              "Answer": "TEXT_BANPEL107_05205_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_BANPEL107_05205_Q1_000_000",
+          "Answer": "TEXT_BANPEL107_05205_A1_000_002"
         },
         {
-          "DataId": 1052308,
-          "InteractionType": "Interact",
-          "RequiredQuestVariables": [null,[
-              2
-            ],null,null,null,null
-          ],
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANPEL107_05205_Q2_000_000",
-              "Answer": "TEXT_BANPEL107_05205_A2_000_003"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_BANPEL107_05205_Q2_000_000",
+          "Answer": "TEXT_BANPEL107_05205_A2_000_003"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,

@@ -13,23 +13,13 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 813,
-      "Steps": [
-        {
-          "Position": [-163.7502, 5.7616043, -84.08555],
-          "InteractionType": "WalkTo"
-        }
-      ]
+      "Position": [-163.7502, 5.7616043, -84.08555],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 813,
-      "Steps": [
-        {
-          "Position": [-621.27985, 56.75789, -151.14738],
-          "InteractionType": "WalkTo"
-        }
-      ]
+      "Position": [-621.27985, 56.75789, -151.14738],
+      "Steps": []
     },
     {
       "Sequence": 4,

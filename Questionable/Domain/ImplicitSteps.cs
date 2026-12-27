@@ -49,6 +49,21 @@ internal static class ImplicitSteps
     {
         QuestStep[] setup = [.. targets.Select(x => x.Setup).OfType<QuestStep>()];
         targets = [.. targets.Where(x => x.Setup == null)];
+        if (sequence.EnemyPositions is { } spots)
+        {
+            if (!targets.SelectMany(x => x.Enemies ?? []).ToHashSet().SetEquals(spots.Keys))
+                return false;
+            targets = [.. targets.SelectMany(x => x.Enemies!.Zip(x.Counts ?? [], (enemy, count) =>
+                x with { Enemies = [enemy], Counts = [count], Position = new(spots[enemy]) }))];
+        }
+
+        // Reaching the area is enough, but for some quests only the talk in it works (447).
+        if (sequence.Position != null && targets is [{ InArea: true } inside])
+            targets = [new(EInteractionType.WalkTo, 0, inside.TerritoryId, inside.Position)];
+        // The middle of the area is often below the ground (2709).
+        else if (targets is [{ InArea: true, Type: EInteractionType.WalkTo }])
+            return false;
+
         // A place, a battle or a setting can't say which of several targets it is for.
         if (targets.Count == 0 || (targets.Count > 1 && (sequence.Position != null || sequence.SinglePlayerDutyOptions != null || HasSettings(sequence))))
             return false;
@@ -80,7 +95,7 @@ internal static class ImplicitSteps
                 (last.TerritoryId, last.TargetTerritoryId, last.Position) = (zone, (ushort)next.TerritoryId, null);
             // Waiting for a bit the target never sets would never end (4395).
             var tick = next.Progress ?? new(5, (byte)(128 >> targets.IndexOf(next)));
-            if (targets.Count > 1 && tick.Mask > 0)
+            if (targets.Count > 1 && tick.Mask > 0 && next.Counts == null)
                 last.CompletionQuestVariablesFlags = [.. Enumerable.Range(0, 6).Select(x => x == tick.Variable ? new QuestWorkValue(tick.Mask) : null)];
             sequence.Steps.Add(last);
         }
@@ -95,6 +110,7 @@ internal static class ImplicitSteps
         MoveSettings(sequence, last!);
         last!.NextQuestId = sequence.NextQuestId;
         sequence.Position = null;
+        sequence.EnemyPositions = null;
         sequence.DialogueChoices = [];
         sequence.NextQuestId = null;
         sequence.FromGameData = true;

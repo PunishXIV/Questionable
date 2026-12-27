@@ -10,27 +10,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "Position": [-848.8846, 36.0507, 300.73306],
-          "InteractionType": "UseItem",
-          "ItemId": 2002422,
-          "GroundTarget": true
-        },
-        {
-          "Position": [-842.2923, 36.053864, 319.94763],
-          "InteractionType": "UseItem",
-          "ItemId": 2002422,
-          "GroundTarget": true
-        },
-        {
-          "Position": [-873.57074, 36.01944, 318.8049],
-          "InteractionType": "UseItem",
-          "ItemId": 2002422,
-          "GroundTarget": true
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

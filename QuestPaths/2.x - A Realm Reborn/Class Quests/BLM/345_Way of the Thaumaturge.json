@@ -15,55 +15,12 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "Position": [-71.92632, 9.839797, 283.98495],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 351,
-              "MinimumKillCount": 3,
-              "$": "Slay star marmots as a thaumaturge",
-              "CompletionQuestVariablesFlags": [
-            {"Low": 3},
-          null,null,null,null,null]
-            },
-            {
-              "DataId": 385,
-              "MinimumKillCount": 3,
-              "$": "Slay huge hornets as a thaumaturge",
-              "CompletionQuestVariablesFlags": [
-                null,
-            {"High": 3},
-          null,null,null,null
-              ]
-            }
-          ],
-          "CompletionQuestVariablesFlags": [
-            {"Low": 3}, {"High": 3},
-          null,null,null,null
-          ]
-        },
-        {
-          "Position": [39.449, 3.082914, 272.46896],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 205,
-              "MinimumKillCount": 3,
-              "$": "Slay snapping shrews as a thaumaturge"
-            }
-          ],
-          "CompletionQuestVariablesFlags": [
-            null,
-            {"Low": 3},
-          null,null,null,null
-          ]
-        }
-      ]
+      "EnemyPositions": {
+        "351": [-71.92632, 9.839797, 283.98495],
+        "385": [-71.92632, 9.839797, 283.98495],
+        "205": [39.449, 3.082914, 272.46896]
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,

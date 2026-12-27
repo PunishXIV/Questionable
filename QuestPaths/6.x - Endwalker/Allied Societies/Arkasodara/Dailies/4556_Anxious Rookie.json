@@ -9,51 +9,24 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 957,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1042368,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANARK106_04556_Q1_000_000",
-              "Answer": "TEXT_BANARK106_04556_A1_000_001"
-            }
-          ],
-          "RequiredQuestVariables": [null,null,[
-              48
-            ],null,null,null]
+          "Type": "List",
+          "Prompt": "TEXT_BANARK106_04556_Q1_000_000",
+          "Answer": "TEXT_BANARK106_04556_A1_000_001"
         },
         {
-          "DataId": 1042369,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANARK106_04556_Q2_000_000",
-              "Answer": "TEXT_BANARK106_04556_A2_000_001"
-            }
-          ],
-          "RequiredQuestVariables": [null,null,[
-              16
-            ],null,null,null]
+          "Type": "List",
+          "Prompt": "TEXT_BANARK106_04556_Q2_000_000",
+          "Answer": "TEXT_BANARK106_04556_A2_000_001"
         },
         {
-          "DataId": 1042370,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANARK106_04556_Q3_000_000",
-              "Answer": "TEXT_BANARK106_04556_A3_000_001"
-            }
-          ],
-          "RequiredQuestVariables": [null,null,[
-              32
-            ],null,null,null]
+          "Type": "List",
+          "Prompt": "TEXT_BANARK106_04556_Q3_000_000",
+          "Answer": "TEXT_BANARK106_04556_A3_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,
