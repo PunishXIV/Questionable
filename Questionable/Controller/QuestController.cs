@@ -169,7 +169,8 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
         bool hold = StartedQuest is { Step: > 0 } current &&
                     SelectionState.GetSequence(current.Quest.Id) == current.Sequence &&
-                    (_questFunctions.IsQuestAccepted(current.Quest.Id) || current.Sequence == 0);
+                    (_questFunctions.IsQuestAccepted(current.Quest.Id) || current.Sequence == 0) &&
+                    !_questFunctions.CanHandInLater(current.Quest, current.Sequence, current.Step);
         Quest? quest = _retryDaily || hold ? StartedQuest?.Quest : _dailies.Choose(StartedQuest);
         _retryDaily = false;
         if (quest == null)

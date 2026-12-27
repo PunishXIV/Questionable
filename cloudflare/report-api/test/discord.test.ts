@@ -5,7 +5,7 @@ import worker from "../src/index";
 import {
   type DailyCounts, isSummaryTime, notifyZip, postDailySummary, statusGroups, summaryMessage, type ZipNotice, zipMessage,
 } from "../src/discord";
-import { postZip } from "../src/logs";
+import { postZip, ZIPS_PER_PROBLEM } from "../src/logs";
 import { resetStatusCache, type PathStatus } from "../src/status";
 import { zip } from "./zip";
 
@@ -120,6 +120,17 @@ describe("zip notices", () => {
     expect(response.status).toBe(200);
     const { code } = await response.json<{ code: string }>();
     expect(stored).toEqual([{ ...NOTICE, code, size: body.byteLength }]);
+  });
+
+  it("stays quiet about a zip that isn't kept", async () => {
+    const stored: ZipNotice[] = [];
+    const body = zip({ "report.txt": "QST", "report.json": JSON.stringify({ territory: 999, error: "No complete path" }) });
+    for (let i = 0; i <= ZIPS_PER_PROBLEM; i++) {
+      await postZip(new Request("https://reports.test/v2/logs", { method: "POST", body }), env,
+        new URL(`https://reports.test/v2/logs?quest=1189&character=${CHARACTER}&kind=mtr&version=16.1.0.0`),
+        async character => character, zip => stored.push(zip));
+    }
+    expect(stored).toHaveLength(ZIPS_PER_PROBLEM);
   });
 });
 

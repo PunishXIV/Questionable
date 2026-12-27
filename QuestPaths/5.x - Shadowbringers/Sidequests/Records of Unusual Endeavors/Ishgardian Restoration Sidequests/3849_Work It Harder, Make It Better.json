@@ -22,8 +22,211 @@
         {
           "DataId": 1032900,
           "Position": [-160.3108, 17.04397, -55.254734],
-          "InteractionType": "Instruction",
-          "Comment": "Craft/gather required items to upgrade to Dragonsung tool (check Denys for which items you need)"
+          "InteractionType": "WaitForManualProgress",
+          "ItemId": 29634,
+          "ItemCount": 1,
+          "RequiredCurrentJob": [
+            "Carpenter"
+          ],
+          "Comment": "Craft/gather required items to upgrade to the Dragonsung Saw (check Denys for which items you need)"
+        },
+        {
+          "InteractionType": "EquipItem",
+          "ItemId": 29634,
+          "RequiredCurrentJob": [
+            "Carpenter"
+          ],
+          "Comment": "Nimie only accepts the tool while it is equipped"
+        },
+        {
+          "DataId": 1032900,
+          "Position": [-160.3108, 17.04397, -55.254734],
+          "InteractionType": "WaitForManualProgress",
+          "ItemId": 29635,
+          "ItemCount": 1,
+          "RequiredCurrentJob": [
+            "Blacksmith"
+          ],
+          "Comment": "Craft/gather required items to upgrade to the Dragonsung Cross-pein Hammer (check Denys for which items you need)"
+        },
+        {
+          "InteractionType": "EquipItem",
+          "ItemId": 29635,
+          "RequiredCurrentJob": [
+            "Blacksmith"
+          ],
+          "Comment": "Nimie only accepts the tool while it is equipped"
+        },
+        {
+          "DataId": 1032900,
+          "Position": [-160.3108, 17.04397, -55.254734],
+          "InteractionType": "WaitForManualProgress",
+          "ItemId": 29636,
+          "ItemCount": 1,
+          "RequiredCurrentJob": [
+            "Armorer"
+          ],
+          "Comment": "Craft/gather required items to upgrade to the Dragonsung Raising Hammer (check Denys for which items you need)"
+        },
+        {
+          "InteractionType": "EquipItem",
+          "ItemId": 29636,
+          "RequiredCurrentJob": [
+            "Armorer"
+          ],
+          "Comment": "Nimie only accepts the tool while it is equipped"
+        },
+        {
+          "DataId": 1032900,
+          "Position": [-160.3108, 17.04397, -55.254734],
+          "InteractionType": "WaitForManualProgress",
+          "ItemId": 29637,
+          "ItemCount": 1,
+          "RequiredCurrentJob": [
+            "Goldsmith"
+          ],
+          "Comment": "Craft/gather required items to upgrade to the Dragonsung Lapidary Hammer (check Denys for which items you need)"
+        },
+        {
+          "InteractionType": "EquipItem",
+          "ItemId": 29637,
+          "RequiredCurrentJob": [
+            "Goldsmith"
+          ],
+          "Comment": "Nimie only accepts the tool while it is equipped"
+        },
+        {
+          "DataId": 1032900,
+          "Position": [-160.3108, 17.04397, -55.254734],
+          "InteractionType": "WaitForManualProgress",
+          "ItemId": 29638,
+          "ItemCount": 1,
+          "RequiredCurrentJob": [
+            "Leatherworker"
+          ],
+          "Comment": "Craft/gather required items to upgrade to the Dragonsung Round Knife (check Denys for which items you need)"
+        },
+        {
+          "InteractionType": "EquipItem",
+          "ItemId": 29638,
+          "RequiredCurrentJob": [
+            "Leatherworker"
+          ],
+          "Comment": "Nimie only accepts the tool while it is equipped"
+        },
+        {
+          "DataId": 1032900,
+          "Position": [-160.3108, 17.04397, -55.254734],
+          "InteractionType": "WaitForManualProgress",
+          "ItemId": 29639,
+          "ItemCount": 1,
+          "RequiredCurrentJob": [
+            "Weaver"
+          ],
+          "Comment": "Craft/gather required items to upgrade to the Dragonsung Needle (check Denys for which items you need)"
+        },
+        {
+          "InteractionType": "EquipItem",
+          "ItemId": 29639,
+          "RequiredCurrentJob": [
+            "Weaver"
+          ],
+          "Comment": "Nimie only accepts the tool while it is equipped"
+        },
+        {
+          "DataId": 1032900,
+          "Position": [-160.3108, 17.04397, -55.254734],
+          "InteractionType": "WaitForManualProgress",
+          "ItemId": 29640,
+          "ItemCount": 1,
+          "RequiredCurrentJob": [
+            "Alchemist"
+          ],
+          "Comment": "Craft/gather required items to upgrade to the Dragonsung Alembic (check Denys for which items you need)"
+        },
+        {
+          "InteractionType": "EquipItem",
+          "ItemId": 29640,
+          "RequiredCurrentJob": [
+            "Alchemist"
+          ],
+          "Comment": "Nimie only accepts the tool while it is equipped"
+        },
+        {
+          "DataId": 1032900,
+          "Position": [-160.3108, 17.04397, -55.254734],
+          "InteractionType": "WaitForManualProgress",
+          "ItemId": 29641,
+          "ItemCount": 1,
+          "RequiredCurrentJob": [
+            "Culinarian"
+          ],
+          "Comment": "Craft/gather required items to upgrade to the Dragonsung Frypan (check Denys for which items you need)"
+        },
+        {
+          "InteractionType": "EquipItem",
+          "ItemId": 29641,
+          "RequiredCurrentJob": [
+            "Culinarian"
+          ],
+          "Comment": "Nimie only accepts the tool while it is equipped"
+        },
+        {
+          "DataId": 1032900,
+          "Position": [-160.3108, 17.04397, -55.254734],
+          "InteractionType": "WaitForManualProgress",
+          "ItemId": 29643,
+          "ItemCount": 1,
+          "RequiredCurrentJob": [
+            "Miner"
+          ],
+          "Comment": "Craft/gather required items to upgrade to the Dragonsung Pickaxe (check Denys for which items you need)"
+        },
+        {
+          "InteractionType": "EquipItem",
+          "ItemId": 29643,
+          "RequiredCurrentJob": [
+            "Miner"
+          ],
+          "Comment": "Nimie only accepts the tool while it is equipped"
+        },
+        {
+          "DataId": 1032900,
+          "Position": [-160.3108, 17.04397, -55.254734],
+          "InteractionType": "WaitForManualProgress",
+          "ItemId": 29642,
+          "ItemCount": 1,
+          "RequiredCurrentJob": [
+            "Botanist"
+          ],
+          "Comment": "Craft/gather required items to upgrade to the Dragonsung Hatchet (check Denys for which items you need)"
+        },
+        {
+          "InteractionType": "EquipItem",
+          "ItemId": 29642,
+          "RequiredCurrentJob": [
+            "Botanist"
+          ],
+          "Comment": "Nimie only accepts the tool while it is equipped"
+        },
+        {
+          "DataId": 1032900,
+          "Position": [-160.3108, 17.04397, -55.254734],
+          "InteractionType": "WaitForManualProgress",
+          "ItemId": 29644,
+          "ItemCount": 1,
+          "RequiredCurrentJob": [
+            "Fisher"
+          ],
+          "Comment": "Craft/gather required items to upgrade to the Dragonsung Fishing Rod (check Denys for which items you need)"
+        },
+        {
+          "InteractionType": "EquipItem",
+          "ItemId": 29644,
+          "RequiredCurrentJob": [
+            "Fisher"
+          ],
+          "Comment": "Nimie only accepts the tool while it is equipped"
         },
         {
           "DataId": 1032899,

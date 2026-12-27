@@ -4043,15 +4043,6 @@
     <Value lang="ko">게임에 이 퀘스트를 포기하도록 요청</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
-    <Key>This quest is accepted, but is hidden in your Journal.</Key>
-    <Value lang="en">This quest is accepted, but is hidden in your Journal.</Value>
-    <Value lang="ja-jp">このクエストは受注済みですが、ジャーナルには表示されていません。</Value>
-    <Value lang="zh-cn">此任务已接受,但在任务日志中被隐藏。</Value>
-    <Value lang="zh-tw">此任務已接受,但在任務日誌中被隱藏。</Value>
-    <Value lang="ko">이 퀘스트는 수락되었지만 저널에 숨겨져 있습니다.</Value>
-  </Entry>
-  <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
     <!-- Found in: ../Questionable/Windows/JournalComponents/JournalTable.cs -->
     <Key>Accept only: Questionable picks this quest up but doesn't do it. It's accepted before any other quest here is completed.</Key>
@@ -14540,6 +14531,15 @@
     <Value lang="zh-cn">第 {0} 步，共 {1} 步</Value>
     <Value lang="zh-tw">第 {0} 步，共 {1} 步</Value>
     <Value lang="ko">{1}단계 중 {0}단계</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>When to stop</Key>
+    <Value lang="en">When to stop</Value>
+    <Value lang="ja-jp">停止のタイミング</Value>
+    <Value lang="zh-cn">停止时机</Value>
+    <Value lang="zh-tw">停止時機</Value>
+    <Value lang="ko">멈출 시점</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->

@@ -14,6 +14,8 @@ Reports are deleted after 180 days, and once a path has been replaced: a newer p
 
 Players who also opt in to zip uploads send Questionable's troubleshooting zip when a quest errors. The zip is kept in R2 under a 6-character code for 30 days; D1 keeps the code, the same salted character hash, quest, problem kind, Questionable version, size and time. From clients that put a `report.json` in the zip, D1 also keeps the sequence, step, path fingerprint, step type, territory, failed task and error text, and the error with its numbers and positions taken out (`error_group`), so zips that failed the same way can be listed together.
 
+Of MappingTheRealm failures only 3 zips are kept per problem and zone the trip went to (`ZIPS_PER_PROBLEM`; `problem` is worked out from the error in `0005_zip_cap.sql`). Later ones keep their report and code (`stored = 0`) but not their file; downloading one gives a kept zip of the same problem, from the same quest if there is one. Deleting the last kept zip of a problem also deletes its other reports, so after a fix new zips are kept again.
+
 History records keep their own IDs. Resolving an old report therefore cannot accidentally resolve a later report from the same character. Admin verification records the admin, time and viewed report cutoff for one exact path fingerprint; it does not add successful player reports.
 
 ## Set up
@@ -32,7 +34,7 @@ npm run deploy
 
 With a `DISCORD_WEBHOOK_URL` secret, the Worker posts to that channel:
 
-- each uploaded error zip: its code, quest, problem, QST version, step, territory, task and error, after the upload has answered;
+- each error zip that is kept: its code, quest, problem, QST version, step, territory, task and error, after the upload has answered;
 - a daily summary at midnight Central European time (summer time included), right after the daily clean-up: the last 24 hours' problem reports, worked reports and zips, the status page's counts, the quests with the most problems and errors seen in more than one zip. Days with no reports and no zips are skipped.
 
 Make the webhook in the channel's settings (Integrations → Webhooks → New Webhook → Copy Webhook URL). Without the secret nothing is sent. A failed post is logged and never fails an upload or the clean-up. No character hashes are sent, and player text can't ping anyone.
@@ -73,7 +75,7 @@ PowerShell for a random salt: `$b = [byte[]]::new(32); [Security.Cryptography.Ra
 | `POST /v2/admin/resolve` | admins | `{ quest, id }`; resolves that report ID only, preserving history. |
 | `POST /v2/admin/verify` | admins | `{ quest, path, snapshot }`; records verification and atomically resolves that path's problems through the viewed snapshot. Newer reports stay open. |
 | `POST /v2/logs?character=&quest=&kind=&version=` | players | Body: the zip (must contain `report.txt`, at most 10 MB); `quest`, `kind` and `version` are optional; a `version` below 16.1.0.0 is refused with 400. Returns `{ code }`. 1 per minute per IP. |
-| `GET /v2/admin/logs` | admins, viewers | `{ zips, next, total }` (total = every zip the filters match): newest 100; `?quest=<quest>`, `?kind=path\|mtr\|death\|step\|other\|none` (none = no problem sent), `?from=<version>` for this QST version or newer (e.g. `16.0.0.4`), `?group=<error_group>` for one error group, `?before=<next>` for the next page; `?code=<code>` for one zip. Each zip also has `sequence`, `step`, `path`, `interaction`, `territory`, `task`, `error` and `error_group`, null for zips without a `report.json`. |
+| `GET /v2/admin/logs` | admins, viewers | `{ zips, next, total }` (total = every zip the filters match): newest 100; `?quest=<quest>`, `?kind=path\|mtr\|death\|step\|other\|none` (none = no problem sent), `?from=<version>` for this QST version or newer (e.g. `16.0.0.4`), `?group=<error_group>` for one error group, `?before=<next>` for the next page; `?code=<code>` for one zip. Reports whose zip wasn't kept (`stored: 0`) are only listed with `quest`, `group` or `code`. Each zip also has `sequence`, `step`, `path`, `interaction`, `territory`, `task`, `error` and `error_group`, null for zips without a `report.json`. |
 | `GET /v2/admin/logs/groups` | admins, viewers | `{ groups }`: up to 100 error groups, most zips first, each `{ group, zips, quests, players, kinds, first, latest, example }`; `players` counts distinct characters. Takes the same `quest`, `kind` and `from` filters. The status page shows them with "Group by error". |
 | `GET /v2/admin/logs/<code>` | admins, viewers | The zip as a download. |
 | `DELETE /v2/admin/logs/<code>` | admins | Deletes the zip and its row; 404 if it's already gone. |
@@ -91,6 +93,8 @@ Status aggregation reads each character/path's latest meaningful pointer, not th
 ## Upgrade an existing deployment
 
 A migration can also be pasted into the dashboard's D1 console. Leave out the `--` comments, and finish with `INSERT INTO d1_migrations (name) VALUES ('<file name>');` so `wrangler d1 migrations apply` doesn't run it again.
+
+For the cap on MappingTheRealm zips: apply `0005_zip_cap.sql`, then deploy. The old Worker keeps working in between, and zips already stored count towards the cap.
 
 For error groups: apply `0004_zip_summary.sql`, then deploy. It only adds nullable columns, so the old Worker keeps working until the new one is deployed, and zips uploaded before stay without an error.
 

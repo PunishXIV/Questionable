@@ -35,6 +35,7 @@ internal sealed class Configuration : IPluginConfiguration
     public WindowConfig DebugWindowConfig { get; } = new();
     public WindowConfig ConfigWindowConfig { get; } = new();
     public WindowConfig JournalWindowConfig { get; } = new();
+    public Dictionary<string, bool> OpenSections { get; set; } = [];
     public PriorityConfiguration Priority { get; } = new();
     public CharacterConfiguration Characters { get; } = new();
     public JobGearConfiguration JobGear { get; } = new();

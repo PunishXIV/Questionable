@@ -225,7 +225,7 @@ public sealed class DialogueChoiceHandlerTests
         var quests = data.GetExcelSheet<Lumina.Excel.Sheets.Quest>()!;
 
         foreach (ushort id in (ushort[])[4653, 4726, 4731, 4732, 4768, 4769, 4772, 4803, 4804, 4807])
-            Assert.StartsWith(quests.GetRow(id + 0x10000u).Name.ExtractText(), DialogueChoiceHandler.UpgradeOption(texts, new QuestId(id)));
+            Assert.StartsWith(quests.GetRow(id + 0x10000u).Name.ExtractText(), DialogueChoiceHandler.UpgradeOption(texts, new QuestId(id)), StringComparison.Ordinal);
         Assert.Null(DialogueChoiceHandler.UpgradeOption(texts, new QuestId(1127)));
     }
 

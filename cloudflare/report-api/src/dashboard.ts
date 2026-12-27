@@ -257,7 +257,8 @@ function renderZips() {
     const error = cell(tr, z.error ? (z.task ? z.task + ": " : "") + clip(z.error, 200) : "–", "error");
     if (z.error) error.title = (z.task ? z.task + " failed: " : "") + z.error;
     cell(tr, z.version || "–", "num");
-    cell(tr, Math.max(1, Math.round(z.size / 1024)) + " KB", "num");
+    const size = cell(tr, z.stored ? Math.max(1, Math.round(z.size / 1024)) + " KB" : "Shared", "num");
+    if (!z.stored) size.title = "Not kept: there are enough zips of this problem. Download gives one of those.";
     cell(tr, new Date(z.created_at).toLocaleString(undefined, { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }));
     const button = document.createElement("button");
     button.className = "chip";
