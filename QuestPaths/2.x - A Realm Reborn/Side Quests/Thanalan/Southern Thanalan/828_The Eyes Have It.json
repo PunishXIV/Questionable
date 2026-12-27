@@ -9,57 +9,8 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 146,
-      "Steps": [
-        {
-          "$": "Gauging Gent",
-          "DataId": 1006299,
-          "Mount": false,
-          "InteractionType": "Emote",
-          "Emote": "furious",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        },
-        {
-          "$": "Discerning Dandy",
-          "DataId": 1006298,
-          "Mount": false,
-          "InteractionType": "Emote",
-          "Emote": "furious",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "$": "Fatigued Fellow",
-          "DataId": 1006300,
-          "Mount": false,
-          "InteractionType": "Emote",
-          "Emote": "furious",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
-        },
-        {
-          "$": "Spineless Sap",
-          "DataId": 1006302,
-          "Mount": false,
-          "InteractionType": "Emote",
-          "Emote": "furious",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,4]
-        },
-        {
-          "$": "Laboring Lad",
-          "DataId": 1006301,
-          "Mount": false,
-          "InteractionType": "Emote",
-          "Emote": "furious",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,8]
-        },
-        {
-          "$": "Concentrating Carl",
-          "DataId": 1006297,
-          "Mount": false,
-          "InteractionType": "Emote",
-          "Emote": "furious",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        }
-      ]
+      "Mount": false,
+      "Steps": []
     },
     {
       "Sequence": 255,

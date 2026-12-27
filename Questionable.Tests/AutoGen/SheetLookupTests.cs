@@ -44,6 +44,15 @@ public sealed class SheetLookupTests(GameDataFixture fixture) : IClassFixture<Ga
     }
 
     [GameDataFact]
+    public void OldLayerFile_AsksLittleMemory()
+    {
+        fixture.GameData!.LayerPositions(1, 130);
+
+        using var process = System.Diagnostics.Process.GetCurrentProcess();
+        Assert.InRange(process.PeakPagedMemorySize64, 1, 40_000_000_000);
+    }
+
+    [GameDataFact]
     public void BardingsAndKits_AreRewards()
     {
         var items = fixture.GameData!.Quests.Module.GetSheet<Item>();

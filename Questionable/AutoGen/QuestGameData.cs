@@ -125,7 +125,12 @@ internal sealed class QuestGameData : IDisposable
             LgbFile? lgb;
             try
             {
-                lgb = _gameData.GetFile<LgbFile>($"bg/{bg[..lastSlash]}/{name}.lgb");
+                string path = $"bg/{bg[..lastSlash]}/{name}.lgb";
+                // Lumina misreads the 17 files with an older header and asks Windows for 87 GB of memory (w1t1).
+                if (_gameData.GetFile(path) is not { } raw || !raw.Data.AsSpan(12).StartsWith("LGP1"u8))
+                    continue;
+
+                lgb = _gameData.GetFile<LgbFile>(path);
             }
             catch (Exception)
             {

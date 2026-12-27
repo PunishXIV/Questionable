@@ -97,7 +97,7 @@
           },
           "Mount": {
             "$ref": "#/$defs/Step/properties/Mount",
-            "description": "For a sequence with empty Steps and one target: false: go there on foot"
+            "description": "For a sequence with empty Steps: false: go to its targets on foot"
           },
           "TargetTerritoryId": {
             "$ref": "#/$defs/Step/properties/TargetTerritoryId",
@@ -105,7 +105,7 @@
           },
           "DelaySecondsAtStart": {
             "$ref": "#/$defs/Step/properties/DelaySecondsAtStart",
-            "description": "For a sequence with empty Steps and one target: time to wait before starting"
+            "description": "For a sequence with empty Steps: time to wait before every target"
           },
           "ComplexCombatData": {
             "$ref": "#/$defs/ComplexCombatData",

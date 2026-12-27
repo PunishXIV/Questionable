@@ -13,31 +13,13 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 2009827,
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_LUCKMB109_03310_SYSTEM_000_060"
-          },
-          "DelaySecondsAtStart": 6
-        }
-      ]
+      "DelaySecondsAtStart": 6,
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 2009827,
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_LUCKMB109_03310_SYSTEM_000_070"
-          },
-          "DelaySecondsAtStart": 8
-        }
-      ]
+      "DelaySecondsAtStart": 8,
+      "Steps": []
     },
     {
       "Sequence": 4,

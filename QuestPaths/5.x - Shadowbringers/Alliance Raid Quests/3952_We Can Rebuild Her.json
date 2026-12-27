@@ -20,18 +20,8 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 895,
-      "Steps": [
-        {
-          "DataId": 2011156,
-          "TerritoryId": 896,
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_LUCKTA301_03952_SAYTODO_000_220"
-          },
-          "DelaySecondsAtStart": 5
-        }
-      ]
+      "DelaySecondsAtStart": 5,
+      "Steps": []
     },
     {
       "Sequence": 255,

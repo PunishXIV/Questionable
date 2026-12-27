@@ -9,54 +9,8 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 156,
-      "$": "'Invalid target' messages can just be bad positioning?",
-      "Steps": [
-        {
-          "DataId": 2002232,
-          "InteractionType": "Combat",
-          "DelaySecondsAtStart": 2,
-          "EnemySpawnType": "AfterItemUse",
-          "ItemId": 2000766,
-          "KillEnemyDataIds": [
-            46
-          ],
-          "$": "QW: 16 0 1 16 0 16",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
-        },
-        {
-          "DataId": 2002233,
-          "InteractionType": "UseItem",
-          "ItemId": 2000766,
-          "$": "QW: 32 16 1 16 0 80",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 2002234,
-          "InteractionType": "UseItem",
-          "ItemId": 2000766,
-          "$": "48 17 1 16 0 88",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,8]
-        },
-        {
-          "DataId": 2002230,
-          "InteractionType": "Combat",
-          "DelaySecondsAtStart": 2,
-          "EnemySpawnType": "AfterItemUse",
-          "ItemId": 2000766,
-          "KillEnemyDataIds": [
-            46
-          ],
-          "$": "64 17 49 16 0 120",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        },
-        {
-          "DataId": 2002231,
-          "InteractionType": "UseItem",
-          "ItemId": 2000766,
-          "DelaySecondsAtStart": 2
-        }
-      ]
+      "DelaySecondsAtStart": 2,
+      "Steps": []
     },
     {
       "Sequence": 255,

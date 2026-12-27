@@ -13,53 +13,8 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 2010260,
-          "Position": [-444.38855, 8.987488, 532.6771],
-          "InteractionType": "UseItem",
-          "ItemId": 2002688,
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128],
-          "DelaySecondsAtStart": 1
-        },
-        {
-          "DataId": 2010286,
-          "InteractionType": "UseItem",
-          "ItemId": 2002688,
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32],
-          "DelaySecondsAtStart": 1
-        },
-        {
-          "DataId": 2010287,
-          "InteractionType": "UseItem",
-          "ItemId": 2002688,
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,16],
-          "DelaySecondsAtStart": 1
-        },
-        {
-          "DataId": 2010288,
-          "InteractionType": "UseItem",
-          "ItemId": 2002688,
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,8],
-          "DelaySecondsAtStart": 1
-        },
-        {
-          "DataId": 2010261,
-          "Position": [-444.6327, 8.804443, 544.51807],
-          "InteractionType": "UseItem",
-          "ItemId": 2002688,
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64],
-          "DelaySecondsAtStart": 1
-        },
-        {
-          "DataId": 2010289,
-          "InteractionType": "UseItem",
-          "ItemId": 2002688,
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,4],
-          "DelaySecondsAtStart": 1
-        }
-      ]
+      "DelaySecondsAtStart": 1,
+      "Steps": []
     },
     {
       "Sequence": 3,

@@ -4,7 +4,7 @@ namespace Questionable.Data;
 
 internal sealed record CheckedQuests(Dictionary<ushort, string> Quests, HashSet<ushort> NotInterruptible, Dictionary<ushort, ushort> NextQuests,
     Dictionary<ushort, Dictionary<byte, ushort[]>>? PickUps = null, Dictionary<ushort, Dictionary<byte, ushort[]>>? Attunes = null,
-    HashSet<ushort>? Favored = null)
+    HashSet<ushort>? Favored = null, Dictionary<ushort, Dictionary<byte, uint[]>>? Targets = null)
 {
     internal const string FileName = "checked-quests.json";
 
@@ -30,15 +30,17 @@ internal sealed record CheckedQuests(Dictionary<ushort, string> Quests, HashSet<
         return root;
     }
 
-    internal IReadOnlyList<StageTarget> ExtrasOf(ushort questId, byte stage, StageTargets targets)
+    internal IReadOnlyList<StageTarget> TargetsOf(ushort questId, byte stage, StageTargets targets)
     {
+        IReadOnlyList<StageTarget> found = targets.For(questId, stage);
         return
         [
             .. Of(PickUps).Select(targets.PickUp).OfType<StageTarget>(),
             .. Of(Attunes).SelectMany(x => targets.Attune(x, Favored?.Contains(x) == true)),
+            .. Of(Targets) is [_, ..] ids ? StageTargets.Named(found, ids, targets.Person) : found,
         ];
 
-        ushort[] Of(Dictionary<ushort, Dictionary<byte, ushort[]>>? extras) =>
+        T[] Of<T>(Dictionary<ushort, Dictionary<byte, T[]>>? extras) =>
             extras?.GetValueOrDefault(questId)?.GetValueOrDefault(stage) ?? [];
     }
 }

@@ -9,18 +9,9 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DelaySecondsAtStart": 1,
-          "DataId": 1009649,
-          "Mount": false,
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_BANIXA607_01568_SYSTEM_100_062"
-          }
-        }
-      ]
+      "DelaySecondsAtStart": 1,
+      "Mount": false,
+      "Steps": []
     },
     {
       "Sequence": 2,

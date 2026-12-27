@@ -8,18 +8,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 961,
-      "Steps": [
-        {
-          "DataId": 1040870,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterItemUse",
-          "ItemId": 2003253,
-          "KillEnemyDataIds":[
-            14058
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

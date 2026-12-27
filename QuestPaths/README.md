@@ -7,6 +7,9 @@
 `NextQuests` the quest to carry on with afterwards. To write a path for a listed quest, add the file
 and take the quest off the list.
 
+`Targets` names who or what a stage uses, in order, when the game lists too much or leaves someone out:
+quest, stage, ids. It also works next to a path file.
+
 ## Folder Structure
 
 Generally, the folder name is derived from SE's classification of quests.

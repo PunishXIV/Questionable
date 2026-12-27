@@ -13,32 +13,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 2012093,
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 2012094,
-          "InteractionType": "Interact",
-          "Comment": "Map",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 2012095,
-          "InteractionType": "Interact",
-          "Comment": "Warmachine Wreckage",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        },
-        {
-          "DataId": 2012096,
-          "InteractionType": "Interact",
-          "Comment": "Children's Slide",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -46,23 +21,11 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 2012100,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 1039906,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

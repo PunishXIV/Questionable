@@ -74,6 +74,8 @@ internal static class ImplicitSteps
         if ((sequence.ComplexCombatData.Count > 0 || sequence.CombatItemUse != null) && targets[0].Type != EInteractionType.Combat)
             return false;
 
+        foreach (QuestStep step in setup)
+            step.Mount = sequence.Mount;
         sequence.Steps.AddRange(setup);
         List<StageTarget> left = [.. targets.Select(x => x with { Position = sequence.Position ?? x.Position })];
         targets = [.. left];
@@ -88,6 +90,9 @@ internal static class ImplicitSteps
             uint zone = last?.TargetTerritoryId ?? last?.TerritoryId ?? 0;
             last = next.ToStep();
             last.DialogueChoices = sequence.DialogueChoices;
+            last.Mount = sequence.Mount;
+            if (targets.Count > 1)
+                last.DelaySecondsAtStart = sequence.DelaySecondsAtStart;
             // The marker is inside the duty; the player queues from where the last step ended.
             if (next.Duty != null)
                 last.TerritoryId = zone;
@@ -118,14 +123,12 @@ internal static class ImplicitSteps
     }
 
     private static bool HasSettings(QuestSequence sequence) =>
-        sequence.Mount != null || sequence.TargetTerritoryId != null || sequence.DelaySecondsAtStart != null ||
-        sequence.ComplexCombatData.Count > 0 || sequence.CombatItemUse != null || sequence.DutyOptions != null ||
+        sequence.TargetTerritoryId != null || sequence.ComplexCombatData.Count > 0 || sequence.CombatItemUse != null || sequence.DutyOptions != null ||
         sequence.SkipConditions != null || sequence.PointMenuChoices.Count > 0;
 
     private static void MoveSettings(QuestSequence sequence, QuestStep step)
     {
         step.Comment = sequence.Comment;
-        step.Mount = sequence.Mount;
         step.TargetTerritoryId = sequence.TargetTerritoryId ?? step.TargetTerritoryId;
         sequence.Steps[0].DelaySecondsAtStart = sequence.DelaySecondsAtStart;
         step.CombatItemUse = sequence.CombatItemUse;

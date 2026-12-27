@@ -12,21 +12,9 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1040852,
-          "Mount": false,
-          "InteractionType": "Interact",
-          "DelaySecondsAtStart": 1
-        },
-        {
-          "DataId": 1040853,
-          "Mount": false,
-          "InteractionType": "Interact",
-          "DelaySecondsAtStart": 1
-        }
-      ]
+      "DelaySecondsAtStart": 1,
+      "Mount": false,
+      "Steps": []
     },
     {
       "Sequence": 255,

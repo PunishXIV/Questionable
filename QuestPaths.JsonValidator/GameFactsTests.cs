@@ -64,6 +64,7 @@ public sealed class GameFactsTests
     private static List<Finding> Find()
     {
         GameFacts facts = Load<GameFacts>("game-facts.json");
+        JsonNode named = Load<JsonNode>("checked-quests.json")["Targets"]!;
         List<Finding> findings = [];
         foreach (QuestWrapper wrapper in new TestQuestLoader().Select(x => (QuestWrapper)x[0]))
         {
@@ -77,7 +78,7 @@ public sealed class GameFactsTests
             JsonNode json = JsonNode.Parse(stream)!;
             Check(questId, json.Deserialize<QuestRoot>()!, quest, findings);
             findings.AddRange(json["QuestSequence"]!.AsArray()
-                .Where(x => x!["Steps"] is JsonArray { Count: 0 } && quest.Filled.All(y => y.Seq != (int)x["Sequence"]! || (y is { InArea: true, Type: nameof(EInteractionType.WalkTo) } && x["Position"] == null)))
+                .Where(x => x!["Steps"] is JsonArray { Count: 0 } && named[questId.ToString(CultureInfo.InvariantCulture)]?[x["Sequence"]!.ToString()] == null && quest.Filled.All(y => y.Seq != (int)x["Sequence"]! || (y is { InArea: true, Type: nameof(EInteractionType.WalkTo) } && x["Position"] == null)))
                 .Select(x => new Finding(questId, "empty", (int)x!["Sequence"]!, "the game data can't fill this empty sequence; add its steps")));
         }
 

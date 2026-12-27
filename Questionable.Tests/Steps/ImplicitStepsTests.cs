@@ -208,9 +208,41 @@ public sealed class ImplicitStepsTests
     [Theory]
     [InlineData("""{"Sequence":2,"Position":[7,8,9],"Steps":[]}""")]
     [InlineData("""{"Sequence":2,"SinglePlayerDutyOptions":{"Enabled":true},"Steps":[]}""")]
-    [InlineData("""{"Sequence":2,"Mount":false,"Steps":[]}""")]
+    [InlineData("""{"Sequence":2,"TargetTerritoryId":130,"Steps":[]}""")]
     public void ShortEntryWithSeveralTargets_Unfilled(string json) =>
         Assert.False(ImplicitSteps.Fill(Root(json), _ => [Near, Far]));
+
+    [Fact]
+    public void MountAndDelay_GoOnEveryTarget()
+    {
+        QuestRoot root = Root("""{"Sequence":2,"Mount":false,"DelaySecondsAtStart":3,"Steps":[]}""");
+
+        Assert.True(ImplicitSteps.Fill(root, _ => [Near, Far]));
+
+        Assert.Equal([(false, 3f), (false, 3f)], root.QuestSequence[0].Steps.Select(x => (x.Mount, x.DelaySecondsAtStart)));
+        Assert.Null(root.QuestSequence[0].Mount);
+    }
+
+    [Fact]
+    public void NamedTargets_TalkFirstWithoutWaiting()
+    {
+        StageTarget guide = new(EInteractionType.Interact, 1, 130, Vector3.One);
+        QuestRoot root = Root("""{"Sequence":2,"Mount":false,"Steps":[]}""");
+
+        Assert.True(ImplicitSteps.Fill(root, _ => StageTargets.Named([Near, Far], [guide.DataId, Far.DataId], x => x == guide.DataId ? guide : null)));
+
+        Assert.Equal([(1u, 130u), (Far.DataId, Far.TerritoryId)], root.QuestSequence[0].Steps.Select(x => (x.DataId!.Value, x.TerritoryId)));
+        Assert.All(root.QuestSequence[0].Steps, x => Assert.Empty(x.CompletionQuestVariablesFlags));
+        Assert.All(root.QuestSequence[0].Steps, x => Assert.False(x.Mount));
+    }
+
+    [Fact]
+    public void NamedTargets_KeepTheirOrder()
+    {
+        Assert.Equal([(Far.DataId, (byte)0), (Near.DataId, (byte)1)],
+            StageTargets.Named([Near, Far], [Far.DataId, Near.DataId], _ => null).Select(x => (x.DataId, x.Todo)));
+        Assert.Empty(StageTargets.Named([Near], [Near.DataId, 1], _ => null));
+    }
 
     [Fact]
     public void CheckedQuests_HaveNoFile()
@@ -223,7 +255,7 @@ public sealed class ImplicitStepsTests
         Assert.DoesNotContain(listed.Quests.Keys, x => files.Contains(x.ToString(CultureInfo.InvariantCulture)));
         Assert.All(listed.NotInterruptible, x => Assert.True(listed.Quests.ContainsKey(x)));
         Assert.All(listed.NextQuests.Keys, x => Assert.True(listed.Quests.ContainsKey(x)));
-        Assert.All([.. listed.PickUps!.Keys, .. listed.Attunes!.Keys],
+        Assert.All([.. listed.PickUps!.Keys, .. listed.Attunes!.Keys, .. listed.Targets!.Keys],
             x => Assert.True(listed.Quests.ContainsKey(x) || files.Contains(x.ToString(CultureInfo.InvariantCulture))));
     }
 
@@ -532,6 +564,7 @@ public sealed class ImplicitStepsTests
         using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
             Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
         StageTargets stages = GameStages.Create(gameData);
+        CheckedQuests listed = Listed();
         int checkedSequences = 0;
         foreach (string resource in typeof(EmbeddedQuest).Assembly.GetManifestResourceNames()
                      .Where(x => x.StartsWith("QuestPaths/", StringComparison.Ordinal) && x.EndsWith(".json", StringComparison.Ordinal)))
@@ -542,15 +575,14 @@ public sealed class ImplicitStepsTests
             using Stream stream = embedded.OpenStream();
             var root = JsonSerializer.Deserialize<QuestRoot>(stream)!;
             Assert.True(ImplicitSteps.Place(root, stages.SpotOf), $"{embedded.ShortName}: a step has no position and the game data doesn't know it either");
-            Assert.True(ImplicitSteps.Fill(root, x => stages.For(id, x)), $"{embedded.ShortName}: game data can't fill its empty sequence");
+            Assert.True(ImplicitSteps.Fill(root, x => listed.TargetsOf(id, x, stages)), $"{embedded.ShortName}: game data can't fill its empty sequence");
             checkedSequences += root.QuestSequence.Count(x => x.FromGameData);
         }
 
-        CheckedQuests listed = Listed();
         foreach (ushort id in listed.Quests.Keys)
         {
             QuestRoot root = listed.CreateRoot(id, stages.Stages(id));
-            Assert.True(root.QuestSequence.Count > 0 && ImplicitSteps.Fill(root, x => stages.For(id, x)), $"{id}: game data can't fill this checked quest");
+            Assert.True(root.QuestSequence.Count > 0 && ImplicitSteps.Fill(root, x => listed.TargetsOf(id, x, stages)), $"{id}: game data can't fill this checked quest");
             checkedSequences += root.QuestSequence.Count;
         }
 

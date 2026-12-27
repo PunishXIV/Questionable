@@ -300,6 +300,27 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         QuestStep At(EInteractionType type) => new(type, null, null, zone) { Aetheryte = place };
     }
 
+    internal StageTarget? Person(uint dataId) =>
+        gameData.LevelsForObject(dataId).Select(x => (Zone: x.Territory.RowId, Spot: new Vector3(x.X, x.Y, x.Z))).Distinct().Take(2).ToArray() is [var only]
+            ? new(EInteractionType.Interact, dataId, only.Zone, only.Spot) : null;
+
+    // Someone the game doesn't name never sets a bit of the quest, so waiting for one would never end (1650).
+    internal static IReadOnlyList<StageTarget> Named(IReadOnlyList<StageTarget> found, uint[] ids, Func<uint, StageTarget?> person)
+    {
+        List<StageTarget> named = [.. found.Where(x => x.Setup != null)];
+        for (int i = 0; i < ids.Length; i++)
+        {
+            if (found.FirstOrDefault(x => x.Setup == null && x.DataId == ids[i]) is { DataId: not 0 } target)
+                named.Add(target with { Todo = (byte)i });
+            else if (!named.Exists(x => x.Setup == null) && person(ids[i]) is { } extra)
+                named.Add(i == ids.Length - 1 ? extra : extra with { Setup = extra.ToStep() });
+            else
+                return [];
+        }
+
+        return named;
+    }
+
     internal static StageTarget Supplier(StageTarget target)
     {
         QuestStep step = target.ToStep();

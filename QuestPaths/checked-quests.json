@@ -164,6 +164,7 @@
     "365": "Best-laid Schemes",
     "370": "Mask of Grief",
     "371": "Defenders for Ishgard",
+    "372": "The Wyrm's Roar",
     "373": "Committed to the Cause",
     "377": "Don't Look Down",
     "379": "In the Grim Darkness of the Forest",
@@ -227,6 +228,7 @@
     "496": "Better Left Unfound",
     "503": "Give It to Me Raw",
     "509": "The Scions of the Seventh Dawn",
+    "510": "A Wild Rose by Any Other Name",
     "511": "A Hero in the Making",
     "513": "Sylph-management",
     "516": "Wrath of the Titan",
@@ -418,6 +420,7 @@
     "935": "Love's Hard Labor",
     "936": "The King Rat Must Die",
     "938": "Influencing Inquisitors",
+    "939": "By the Lights of Ishgard",
     "940": "Blood for Blood",
     "945": "The Bone Collector",
     "948": "When a Man Loves a Woman",
@@ -462,6 +465,7 @@
     "1041": "Jumping on a Grenade",
     "1044": "The Life of the Party",
     "1047": "A Recurring Problem",
+    "1051": "Curious Gorge Goes to Wineport",
     "1055": "Paladin's Pledge",
     "1056": "Honor Lost",
     "1057": "Power Struggles",
@@ -531,6 +535,7 @@
     "1249": "Fodder for the Flamefangs",
     "1252": "Seeking Solace",
     "1253": "Voyce of Concern",
+    "1254": "Pilfered Podlings",
     "1255": "Idle Hands",
     "1257": "Deck the Hut",
     "1259": "Gourd Grief",
@@ -540,6 +545,7 @@
     "1271": "Something to Sneeze At",
     "1272": "Shocking Developments",
     "1274": "In the Sylphlands, Treasure Hunts You",
+    "1283": "Podling Peril",
     "1285": "Moxia's Magnum Opus",
     "1290": "Man's Best Fiend",
     "1310": "Toss Fit Workout",
@@ -551,6 +557,7 @@
     "1322": "No-good Zo Ga's Ambition",
     "1324": "Revenge of the Furred",
     "1325": "Rubbish for Refuse",
+    "1326": "No Such Thing as a Free Lunch",
     "1329": "Mothers of All Bombs",
     "1331": "Misery Loves Company",
     "1332": "Ill-gotten Gains",
@@ -561,6 +568,7 @@
     "1352": "Why We Adventure",
     "1356": "The Sea Rises",
     "1360": "Into the Heart of the Whorl",
+    "1361": "Lord of the Whorl",
     "1362": "When Yugiri Met the Fraternity",
     "1363": "Through the Maelstrom",
     "1366": "Glutton for Punishment",
@@ -685,6 +693,7 @@
     "1646": "Black and the White",
     "1648": "A Difference of Opinion",
     "1649": "One Good Turn",
+    "1650": "An Engineering Enterprise",
     "1651": "Aetherial Trail",
     "1652": "Lost in the Lifestream",
     "1653": "Tataru's Surprise",
@@ -750,6 +759,7 @@
     "1785": "What Remaclon Saw",
     "1791": "Feat of Clay",
     "1792": "Natural Repellent",
+    "1793": "Yellow Stones",
     "1797": "The Hunter Becomes the Kweh",
     "1798": "Chocobo's Last Stand",
     "1828": "Hide Your Moogles",
@@ -778,6 +788,7 @@
     "1906": "Unfulfilled Dreams",
     "1909": "Sleepless in Ok' Zundu",
     "1910": "Flying the Nest",
+    "1912": "Returning What's Ours",
     "1920": "For Your Spies Only",
     "1921": "An Awkward Situation",
     "1925": "Garbage Duty",
@@ -800,6 +811,7 @@
     "1961": "Feltsmox Tackles the Morbols",
     "1965": "Over My Dead Gobbie",
     "1966": "Saro Roggo's Common Life",
+    "1967": "A Straightforward Fancy",
     "1973": "Classic Misdirection",
     "1974": "A Tale of Two Moogles",
     "1975": "Birds of a Feather",
@@ -1095,6 +1107,7 @@
     "2500": "The Search for Lord Hien",
     "2502": "An Impossible Dream",
     "2503": "Stars in the Dark",
+    "2504": "A Warrior's Welcome",
     "2505": "The Heart of Nations",
     "2506": "A Trial Before the Trial",
     "2508": "The Children of Azim",
@@ -1115,6 +1128,7 @@
     "2533": "The Silence of the Gods",
     "2535": "Strong and Unified",
     "2536": "Hells Open",
+    "2537": "Heavens Weep",
     "2538": "The Road Home",
     "2539": "For the Living and the Dead",
     "2540": "Above the Churning Waters",
@@ -1284,6 +1298,7 @@
     "3028": "A Guilty Conscience",
     "3030": "A Fortune in Salt",
     "3033": "An Unfinished Masterpiece",
+    "3034": "Won't Let You Pass",
     "3036": "Brooding Broodmother",
     "3038": "Chance of Gales",
     "3041": "Celebratory Smorgasbord",
@@ -1338,6 +1353,7 @@
     "3115": "Collision of Cultures",
     "3116": "A Stable's Condition",
     "3117": "Beat of the Drum",
+    "3118": "Cannot Say Neigh",
     "3119": "Ready the Confetti",
     "3120": "Surprise Offerings",
     "3122": "Roasting a New Dish",
@@ -1417,6 +1433,7 @@
     "3274": "Vengeance in Defeat",
     "3275": "Freedom from Privilege",
     "3277": "Fellowship Restored",
+    "3281": "Travelers of Norvrandt",
     "3285": "A Fickle Existence",
     "3289": "A Blessed Instrument",
     "3290": "Emergent Splendor",
@@ -1547,6 +1564,7 @@
     "3516": "My Heart Will (Not) Go On",
     "3519": "Scattered to the Winds",
     "3520": "One Good Meal",
+    "3521": "Little and Late",
     "3522": "Children of the Derelicts",
     "3523": "Rebuild, Reuse, Recycle",
     "3524": "Of Legacies Lost and Reclaimed",
@@ -1577,6 +1595,7 @@
     "3575": "Simple Treasures",
     "3576": "Ondo Dream of Oranges",
     "3578": "Beware the Benthos",
+    "3579": "Beyond the Reach of Koal",
     "3580": "Do the Chuckle",
     "3581": "Strange Stew",
     "3582": "Scales for the Scaled Ones",
@@ -1679,6 +1698,7 @@
     "3767": "Deep Designs",
     "3768": "A Whale's Tale",
     "3771": "In the Name of the Light",
+    "3772": "Heroic Dreams",
     "3773": "Fraying Threads",
     "3774": "Food for the Soul",
     "3776": "Etched in the Stars",
@@ -1884,6 +1904,9 @@
     "4122": "Home No Longer",
     "4123": "The Devoted Daughter",
     "4124": "A Singular Gift",
+    "4127": "No Forgiveness, No Deliverance",
+    "4128": "Only Justice, Only Vengeance",
+    "4129": "Wills Unending, Faith Unbending",
     "4132": "Professor Rurusha's New Friend",
     "4133": "The Dormant Dhyata",
     "4134": "Gears of Gold",
@@ -1960,6 +1983,7 @@
     "4237": "Ordnance Cleanup Committee",
     "4238": "A Place of Greater Safety",
     "4239": "In the Skies above Garlemald",
+    "4240": "True Carrot Crimes",
     "4241": "Carrots It's What's for Dinner",
     "4244": "Over the Rainbow Crystal",
     "4246": "Clothes Maketh the Man",
@@ -1992,8 +2016,10 @@
     "4301": "What's in a Name",
     "4304": "To Name a Tale",
     "4305": "Meaningful Measurements",
+    "4306": "Specializing in Sharks",
     "4307": "Woken by the Familiar",
     "4308": "The Abyss Stares Back",
+    "4311": "Flight of the Charybdis",
     "4314": "Taking the Minutes Ktisis Hyperboreia",
     "4315": "Terror on Two Legs",
     "4316": "For the Love of Pudding",
@@ -2018,6 +2044,7 @@
     "4364": "The Medial Circuit",
     "4366": "A Guide of Sorts",
     "4367": "Estate Visitor",
+    "4368": "For Thavnair Bound",
     "4369": "On Low Tide",
     "4373": "Shadowed Footsteps",
     "4375": "Tipping the Scale",
@@ -2047,8 +2074,10 @@
     "4427": "A Sentimental Gift",
     "4433": "A Flower upon Your Return",
     "4434": "Hunger in the Garden",
+    "4435": "Words without Sound",
     "4436": "Follow, Wander, Stumble, Listen",
     "4440": "Outside Help",
+    "4441": "Going Underground",
     "4442": "No Job Too Small",
     "4443": "Wise Guides",
     "4446": "Hither and Yarns",
@@ -2096,6 +2125,7 @@
     "4538": "A Divine Dilemma",
     "4539": "The Face of an Explorer",
     "4542": "The Sleeping Gentleman",
+    "4547": "Hippo Healing",
     "4548": "Defiant Ogul, Deified",
     "4549": "Leader to Leader",
     "4550": "The Hippo Riders",
@@ -2126,6 +2156,8 @@
     "4595": "Groping in the Dark",
     "4598": "Return from the Void",
     "4600": "Buried Memory",
+    "4601": "The Café at the End of the Universe",
+    "4602": "Longing So for All the Fish",
     "4603": "And Another Question",
     "4604": "The Restaurateur's Guide to the Dragonstar",
     "4605": "Mostly Heartless",
@@ -2224,6 +2256,7 @@
     "4746": "In Defiance of Fate",
     "4747": "Back to Action",
     "4749": "Reunited at Last",
+    "4750": "Growing Light",
     "4751": "When One Door Closes",
     "4753": "The Coming Dawn",
     "4755": "Not from Around Here",
@@ -2248,6 +2281,7 @@
     "4816": "The Pride of Labyrinthos",
     "4817": "Uncouth Customers",
     "4818": "The Narwhal Beckons",
+    "4821": "Beacon in the Darkness",
     "4824": "In the Sting of Things",
     "4827": "Taste of a Toxin Paradise",
     "4828": "Downed by the River",
@@ -2264,6 +2298,7 @@
     "4864": "The Rite of Succession",
     "4866": "A Festive People",
     "4867": "The Feat of Reeds",
+    "4868": "A Well-mannered Shipwright",
     "4869": "The Lifting of Wings",
     "4870": "Knowing the Hanuhanu",
     "4872": "Traders of Happiness",
@@ -2273,6 +2308,7 @@
     "4877": "Knowing the Pelupelu",
     "4878": "The Success of Others",
     "4880": "A Leaking Workpot",
+    "4881": "Lending a Helphand",
     "4882": "The Feat of Pots",
     "4887": "Feeding the River",
     "4888": "Sibling Rescue",
@@ -2430,6 +2466,7 @@
     "5086": "Movamuq's Treasure",
     "5089": "The Landsguard's New Clothes",
     "5091": "Getting to the Bottom of Things",
+    "5093": "Watching the Watchtowers",
     "5095": "Hunters with Bite",
     "5096": "Reminders of the Past",
     "5097": "Sick Day",
@@ -2664,6 +2701,7 @@
     "5486": "A Manager's Foresight",
     "5487": "A Manager's Fulfillment",
     "5490": "Strangers in the Wood",
+    "5502": "Under No Illusion",
     "5506": "All Too Fleeting",
     "5510": "The Symphony of Life",
     "5511": "Occult Reunion",
@@ -2704,6 +2742,7 @@
     554,
     962,
     963,
+    1051,
     1055,
     1056,
     1057,
@@ -2799,6 +2838,7 @@
     "1012": 433,
     "1038": 1041,
     "1041": 1044,
+    "1051": 1052,
     "1055": 1056,
     "1056": 1057,
     "1057": 1058,
@@ -3032,6 +3072,7 @@
     "3020": 3021,
     "3021": 3094,
     "3033": 3034,
+    "3034": 3035,
     "3087": 3141,
     "3090": 3190,
     "3094": 3095,
@@ -3153,6 +3194,9 @@
     "4122": 4123,
     "4123": 4124,
     "4124": 4125,
+    "4127": 4128,
+    "4128": 4129,
+    "4129": 4130,
     "4153": 4154,
     "4154": 4155,
     "4155": 4156,
@@ -3206,6 +3250,7 @@
     "4799": 4800,
     "4812": 4813,
     "4818": 4819,
+    "4821": 4822,
     "4824": 4825,
     "4827": 4828,
     "4828": 4829,
@@ -3825,5 +3870,388 @@
     3,
     9,
     52
-  ]
+  ],
+  "Targets": {
+    "372": {
+      "2": [
+        1007603,
+        1009974
+      ]
+    },
+    "414": {
+      "1": [
+        1002240
+      ]
+    },
+    "447": {
+      "1": [
+        1000423,
+        1003061
+      ],
+      "255": [
+        1000423,
+        1003061
+      ]
+    },
+    "510": {
+      "1": [
+        1005119
+      ]
+    },
+    "551": {
+      "1": [
+        1004005,
+        1004002
+      ],
+      "255": [
+        1004005,
+        1004003
+      ]
+    },
+    "939": {
+      "1": [
+        2002170
+      ]
+    },
+    "1051": {
+      "2": [
+        2002307
+      ]
+    },
+    "1254": {
+      "2": [
+        2003330,
+        2003331,
+        2003333,
+        1005571
+      ],
+      "4": [
+        2003334,
+        2003459,
+        2003461,
+        2003035
+      ]
+    },
+    "1283": {
+      "2": [
+        2003480,
+        2003489,
+        2003484,
+        2003390
+      ]
+    },
+    "1326": {
+      "1": [
+        2003774,
+        2004022,
+        2004020
+      ]
+    },
+    "1361": {
+      "255": [
+        1001029,
+        1002694
+      ]
+    },
+    "1650": {
+      "1": [
+        1011223,
+        1013183
+      ]
+    },
+    "1793": {
+      "1": [
+        2005636,
+        2005635,
+        2005633,
+        2005634
+      ]
+    },
+    "1912": {
+      "1": [
+        2005829,
+        2005827,
+        2005828
+      ]
+    },
+    "1967": {
+      "1": [
+        2006064
+      ]
+    },
+    "2238": {
+      "1": [
+        1011223,
+        1013183
+      ]
+    },
+    "2265": {
+      "1": [
+        2006897,
+        2006899,
+        2006898,
+        2006894,
+        2006892,
+        2006893
+      ]
+    },
+    "2268": {
+      "1": [
+        2006913,
+        2006914,
+        2006912
+      ]
+    },
+    "2504": {
+      "2": [
+        2008457,
+        2008456,
+        2008131
+      ]
+    },
+    "2537": {
+      "2": [
+        2008944,
+        1020610
+      ]
+    },
+    "3034": {
+      "1": [
+        1021947,
+        1024853
+      ]
+    },
+    "3118": {
+      "2": [
+        1025802
+      ]
+    },
+    "3156": {
+      "4": [
+        1021947,
+        1026456
+      ]
+    },
+    "3254": {
+      "3": [
+        1028787
+      ]
+    },
+    "3272": {
+      "4": [
+        1030038
+      ]
+    },
+    "3281": {
+      "255": [
+        1030533,
+        1028923
+      ]
+    },
+    "3521": {
+      "1": [
+        1030466
+      ]
+    },
+    "3579": {
+      "1": [
+        2010107
+      ]
+    },
+    "3772": {
+      "2": [
+        2011078,
+        2011076,
+        2011079
+      ]
+    },
+    "3782": {
+      "1": [
+        1030533,
+        1033888
+      ]
+    },
+    "4072": {
+      "2": [
+        1039288
+      ]
+    },
+    "4127": {
+      "255": [
+        1011223,
+        1037016
+      ]
+    },
+    "4128": {
+      "255": [
+        1011223,
+        1037015
+      ]
+    },
+    "4129": {
+      "255": [
+        1011223,
+        1037016
+      ]
+    },
+    "4131": {
+      "3": [
+        1011223,
+        1038486
+      ]
+    },
+    "4195": {
+      "1": [
+        2011821
+      ]
+    },
+    "4240": {
+      "1": [
+        1041132
+      ]
+    },
+    "4251": {
+      "2": [
+        2012597
+      ]
+    },
+    "4303": {
+      "1": [
+        1040870
+      ]
+    },
+    "4306": {
+      "1": [
+        1041080
+      ]
+    },
+    "4311": {
+      "1": [
+        1041840
+      ]
+    },
+    "4368": {
+      "3": [
+        1038599
+      ]
+    },
+    "4390": {
+      "4": [
+        2012100
+      ],
+      "5": [
+        1039906
+      ]
+    },
+    "4395": {
+      "3": [
+        1042016,
+        2012112
+      ]
+    },
+    "4435": {
+      "1": [
+        2012155
+      ],
+      "2": [
+        2012158
+      ],
+      "3": [
+        2012161
+      ],
+      "4": [
+        2012164
+      ]
+    },
+    "4441": {
+      "2": [
+        1039545,
+        1039711
+      ]
+    },
+    "4527": {
+      "3": [
+        1039574
+      ]
+    },
+    "4547": {
+      "2": [
+        2012921
+      ]
+    },
+    "4601": {
+      "2": [
+        2013076,
+        2013034
+      ],
+      "3": [
+        1043865,
+        1043586
+      ],
+      "5": [
+        1043864,
+        1043514
+      ]
+    },
+    "4602": {
+      "1": [
+        1043865,
+        1043586
+      ],
+      "255": [
+        1043864,
+        1043951
+      ]
+    },
+    "4750": {
+      "2": [
+        1045684
+      ]
+    },
+    "4821": {
+      "1": [
+        2013677,
+        2013676
+      ]
+    },
+    "4868": {
+      "6": [
+        2013627
+      ]
+    },
+    "4881": {
+      "4": [
+        2013599
+      ]
+    },
+    "5093": {
+      "1": [
+        1051072
+      ]
+    },
+    "5230": {
+      "2": [
+        1051866,
+        1051873
+      ],
+      "3": [
+        1051873,
+        1051874
+      ],
+      "4": [
+        1051874,
+        1051875
+      ]
+    },
+    "5454": {
+      "4": [
+        1039458
+      ]
+    },
+    "5502": {
+      "3": [
+        1059757
+      ]
+    }
+  }
 }
