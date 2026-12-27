@@ -77,6 +77,18 @@
       "TerritoryId": 1384,
       "Steps": [
         {
+          "DataId": 1058468,
+          "Position": [-53.97119, 5.798081, -100.93848],
+          "TerritoryId": 133,
+          "InteractionType": "Interact",
+          "TargetTerritoryId": 1384,
+          "SkipConditions": {
+            "StepIf": {
+              "InTerritory": [1384]
+            }
+          }
+        },
+        {
           "DataId": 1058433,
           "Position": [20.492798, 0.002740698, 15.0911255],
           "InteractionType": "CompleteQuest",

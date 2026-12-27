@@ -72,7 +72,7 @@ internal static class MoveTo
                     Travel.Follows(step) || escort && step.Mount == false,
                     step is { InteractionType: EInteractionType.WalkTo, Mount: false } ? step.DataId : null, OnFoot: Travel.OnFoot(step),
                     StopWithin: Travel.HoldBack(step), Redo: Travel.RedoAfterFight(step),
-                    StayInZone: stay)
+                    StayInZone: stay, StandWithin: Travel.StandRange(step))
                 : new Task(step, destination);
         }
     }
