@@ -5,89 +5,27 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 1010925,
-          "Position": [-1.4191895, 0.014982708, -0.07635498],
-          "TerritoryId": 395,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 395,
-      "Steps": [
-        {
-          "DataId": 1012308,
-          "Position": [-3.1281738, 0, 2.822876],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 395,
-      "$": "Starting point after ARR skip",
-      "Steps": [
-        {
-          "DataId": 1012309,
-          "Position": [-163.89722, 304.1538, -333.05872],
-          "TerritoryId": 155,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_HEAVNA101_01580_SCENE00005_EVENTAREA_WARP_YESNO_TITLE",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3
     },
     {
       "Sequence": 4,
-      "TerritoryId": 418,
-      "Steps": [
-        {
-          "DataId": 1012310,
-          "Position": [-10.269409, 1.2791281, 83.42102],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
       "TerritoryId": 419,
       "Steps": [
-        {
-          "TerritoryId": 418,
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Ishgard"
-        },
-        {
-          "TerritoryId": 418,
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Ishgard] Skysteel Manufactory"
-        },
-        {
-          "TerritoryId": 418,
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Ishgard] The Brume"
-        },
-        {
-          "TerritoryId": 418,
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Ishgard] The Forgotten Knight"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Ishgard] Athenaeum Astrologicum"
-        },
         {
           "InteractionType": "AttuneAethernetShard",
           "AethernetShard": "[Ishgard] The Tribunal"
@@ -97,16 +35,7 @@
           "AethernetShard": "[Ishgard] Saint Reymanaud's Cathedral"
         },
         {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Ishgard] The Jeweled Crozier"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Ishgard] The Last Vigil"
-        },
-        {
           "DataId": 1012313,
-          "Position": [15.609924, 16.009666, -6.515625],
           "InteractionType": "CompleteQuest"
         }
       ]

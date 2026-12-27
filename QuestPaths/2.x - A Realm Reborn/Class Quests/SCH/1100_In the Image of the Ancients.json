@@ -10,74 +10,27 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 2002715,
-          "Position": [-259.02197, -15.762573, -344.71655],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [
-            1949,
-            2285
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 2002716,
-          "Position": [-259.02197, -15.94574, -344.71655],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "DataId": 1003818,
-          "Position": [157.36621, 7.7920074, 98.924194],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "DataId": 1004093,
-          "Position": [-25.162231, 12.200003, 110.795654],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1000691,
-          "Position": [71.97681, 8, -166.52173],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1000357,
-          "Position": [68.314575, 8.199997, -170.51965],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
@@ -91,7 +44,6 @@
         },
         {
           "DataId": 1003818,
-          "Position": [157.36621, 7.7920074, 98.924194],
           "TerritoryId": 131,
           "InteractionType": "Interact",
           "ItemId": 3466,
@@ -106,7 +58,6 @@
         },
         {
           "DataId": 1004093,
-          "Position": [-25.162231, 12.200003, 110.795654],
           "TerritoryId": 131,
           "InteractionType": "Interact",
           "ItemId": 2905,
@@ -121,7 +72,6 @@
         },
         {
           "DataId": 1000691,
-          "Position": [71.97681, 8, -166.52173],
           "TerritoryId": 133,
           "InteractionType": "Interact",
           "ItemId": 3689,
@@ -136,7 +86,6 @@
         },
         {
           "DataId": 1000357,
-          "Position": [68.314575, 8.199997, -170.51965],
           "TerritoryId": 133,
           "InteractionType": "Interact",
           "ItemId": 3897,
@@ -168,7 +117,6 @@
         },
         {
           "DataId": 1006757,
-          "Position": [-4.4709473, 44.999886, -250.56848],
           "InteractionType": "CompleteQuest",
           "NextQuestId": 1101
         }

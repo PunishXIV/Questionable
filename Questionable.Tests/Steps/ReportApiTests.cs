@@ -7,18 +7,29 @@ using Xunit;
 
 namespace Questionable.Tests.Steps;
 
-public sealed class ReportApiTests
+public sealed class ReportApiTests : IDisposable
 {
+    private Handler? _handler;
+    private HttpClient? _client;
+
+    public void Dispose()
+    {
+        _client?.Dispose();
+        _handler?.Dispose();
+    }
+
     private sealed class Handler(Func<HttpRequestMessage, Task<HttpResponseMessage>> send) : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
             send(request);
     }
 
-#pragma warning disable CA2000
-    private static ReportApi Api(Func<HttpRequestMessage, Task<HttpResponseMessage>> send) =>
-        new(NullLogger<ReportApi>.Instance, new HttpClient(new Handler(send)) { BaseAddress = new Uri(ReportApi.BaseUrl) });
-#pragma warning restore CA2000
+    private ReportApi Api(Func<HttpRequestMessage, Task<HttpResponseMessage>> send)
+    {
+        _handler = new Handler(send);
+        _client = new HttpClient(_handler) { BaseAddress = new Uri(ReportApi.BaseUrl) };
+        return new(NullLogger<ReportApi>.Instance, _client);
+    }
 
     private static Task<HttpResponseMessage> Response(string body, HttpStatusCode code = HttpStatusCode.OK) =>
         Task.FromResult(new HttpResponseMessage(code) { Content = new StringContent(body, Encoding.UTF8, "application/json") });
@@ -31,8 +42,8 @@ public sealed class ReportApiTests
             Assert.Equal("/v2/logs", request.RequestUri!.AbsolutePath);
             Assert.Equal("?character=abc&version=16.0.0.3&quest=1130&kind=mtr", request.RequestUri.Query);
             Assert.Equal("application/zip", request.Content!.Headers.ContentType!.MediaType);
-            Assert.Equal([1, 2, 3], await request.Content.ReadAsByteArrayAsync());
-            return await Response("""{"code":"K7Q2M9"}""");
+            Assert.Equal([1, 2, 3], await request.Content.ReadAsByteArrayAsync().ConfigureAwait(true));
+            return await Response("""{"code":"K7Q2M9"}""").ConfigureAwait(true);
         });
         Assert.Equal("K7Q2M9", await api.UploadZipAsync([1, 2, 3], "abc", "1130", "mtr", "16.0.0.3"));
     }
@@ -107,7 +118,7 @@ public sealed class ReportApiTests
         long at = now.ToUnixTimeMilliseconds();
         var reply = new ReportApi.StatusReply(at, new()
         {
-            ["1190"] = new() { ["abcdef0123456789"] = new(0, 0, 0, 0, null, null, null, null, at + 300001) }
+            ["1190"] = new() { ["abcdef0123456789"] = new(0, 0, 0, 0, null, null, null, null, at + 300001) },
         });
         Assert.Empty(ReportApi.CleanStatus(reply, now)!.Quests);
     }
@@ -154,7 +165,7 @@ public sealed class ReportApiTests
             Assert.Equal(HttpMethod.Post, request.Method);
             Assert.Equal("/v2/admin/verify", request.RequestUri!.AbsolutePath);
             Assert.Equal("test-token", request.Headers.Authorization!.Parameter);
-            using JsonDocument body = JsonDocument.Parse(await request.Content!.ReadAsStringAsync());
+            using JsonDocument body = JsonDocument.Parse(await request.Content!.ReadAsStringAsync().ConfigureAwait(true));
             Assert.Equal("1190", body.RootElement.GetProperty("quest").GetString());
             Assert.Equal("abcdef0123456789", body.RootElement.GetProperty("path").GetString());
             Assert.Equal(42, body.RootElement.GetProperty("snapshot").GetInt64());
@@ -170,7 +181,7 @@ public sealed class ReportApiTests
         using ReportApi api = Api(async request =>
         {
             Assert.Equal("/v2/admin/resolve", request.RequestUri!.AbsolutePath);
-            using JsonDocument body = JsonDocument.Parse(await request.Content!.ReadAsStringAsync());
+            using JsonDocument body = JsonDocument.Parse(await request.Content!.ReadAsStringAsync().ConfigureAwait(true));
             Assert.Equal(12, body.RootElement.GetProperty("id").GetInt64());
             return new HttpResponseMessage(HttpStatusCode.Forbidden);
         });

@@ -4,61 +4,19 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1021947,
-          "Position": [476.73767, 69.83099, 526.604],
-          "InteractionType": "Interact",
-          "TargetTerritoryId": 807,
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_STMBDR303_03156_SYSTEM_000_006",
-              "Type": "YesNo",
-              "Yes": true
-            }
-          ]
-        },
-        {
-          "DataId": 1026450,
-          "Position": [-35.01947, -16.150002, 156.20654],
-          "TerritoryId": 807,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1021937,
-          "Position": [465.5984, 69.25287, 518.88293],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 635,
-      "Steps": [
-        {
-          "DataId": 2009608,
-          "Position": [103.07471, 0.62561035, 41.794434],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 635,
-      "Steps": [
-        {
-          "DataId": 1026472,
-          "Position": [116.50256, 0.6520418, 43.9917],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -66,19 +24,10 @@
       "Steps": [
         {
           "DataId": 1021947,
-          "Position": [476.73767, 69.83099, 526.604],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_STMBDR303_03156_SYSTEM_000_006",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         },
         {
           "DataId": 1026456,
-          "Position": [-19.638367, -16.65, 144.06042],
           "TerritoryId": 812,
           "InteractionType": "Interact"
         }
@@ -86,44 +35,19 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 812,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 589,
-            "Enabled": false
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6
     },
     {
       "Sequence": 7,
-      "TerritoryId": 812,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 590,
-            "Enabled": false
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1021937,
-          "Position": [465.5984, 69.25287, 518.88293],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 3157
-        }
-      ]
+      "NextQuestId": 3157,
+      "Steps": []
     }
   ]
 }

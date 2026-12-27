@@ -9,113 +9,50 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 1031578,
-          "Position": [737.48376, 285.0224, -84.97754],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_LUCKYA003_03671_Q1_000_000",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 814,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1031579,
-          "Position": [735.89685, 285.08194, -82.35297],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKYA003_03671_Q2_000_000",
-              "Answer": "TEXT_LUCKYA003_03671_A2_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKYA003_03671_Q2_000_000",
+          "Answer": "TEXT_LUCKYA003_03671_A2_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 1031580,
-          "Position": [665.21704, 297.47797, -159.77728],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 2010753,
-          "Position": [631.9523, 325.82593, -228.68695],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 814,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1031580,
-          "Position": [665.21704, 297.47797, -159.77728],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKYA003_03671_Q5_000_000",
-              "Answer": "TEXT_LUCKYA003_03671_A5_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKYA003_03671_Q5_000_000",
+          "Answer": "TEXT_LUCKYA003_03671_A5_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 2010754,
-          "Position": [542.9313, 296.19275, -217.02905],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 1031579,
-          "Position": [735.89685, 285.08194, -82.35297],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 1031577,
-          "Position": [-425.58942, 417.21378, -636.7438],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 3717
-        }
-      ]
+      "NextQuestId": 3717,
+      "Steps": []
     }
   ]
 }

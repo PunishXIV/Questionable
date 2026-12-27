@@ -8,7 +8,6 @@ using NSubstitute;
 using Questionable.Controller;
 using Questionable.Controller.GameUi;
 using Questionable.Data;
-using Questionable.Domain;
 using Questionable.Functions;
 using Questionable.Model.Questing;
 using Questionable.Tests.AutoGen;
@@ -62,9 +61,9 @@ public sealed class DialogueChoiceHandlerTests
             new()
             {
                 Type = EDialogChoiceType.List,
-                Answer = ExcelRef.FromSheetValue("Seek Passage to the Gold Saucer")
-            }
-        ]
+                Answer = ExcelRef.FromSheetValue("Seek Passage to the Gold Saucer"),
+            },
+        ],
     };
 
     private static void AssertMenu(QuestStep nextStep, bool checkAllSteps, bool nextReady, IDataManager? manager = null)
@@ -80,73 +79,39 @@ public sealed class DialogueChoiceHandlerTests
         var tracker = new QuestProgressTracker(functions, null!, null!, NullLogger<QuestProgressTracker>.Instance)
         {
             StartedQuest = new(started),
-            NextQuest = new(next)
+            NextQuest = new(next),
         };
         var controller = TestQuestController.Create(tracker: tracker);
         Assert.Same(nextReady ? tracker.NextQuest : tracker.StartedQuest, controller.CurrentQuest);
 
-        var handler = (DialogueChoiceHandler)RuntimeHelpers.GetUninitializedObject(typeof(DialogueChoiceHandler));
-        Set(handler, "_questController", controller);
-        var targets = Substitute.For<ITargetManager>();
-        targets.Target.Returns((Dalamud.Game.ClientState.Objects.Types.IGameObject?)null);
-        Set(handler, "_targetManager", targets);
-        Set(handler, "_clientState", Substitute.For<IClientState>());
-        var territory = (TerritoryData)RuntimeHelpers.GetUninitializedObject(typeof(TerritoryData));
-        Set(territory, "_dutyTerritories", System.Collections.Immutable.ImmutableDictionary<uint, uint>.Empty);
-        Set(handler, "_territoryData", territory);
-        Set(handler, "_travelDestinationResolver", new TravelDestinationResolver(manager!, NullLogger<TravelDestinationResolver>.Instance));
-        Set(handler, "_dialogueReferenceResolver", new DialogueReferenceResolver(null!));
-        Set(handler, "_configuration", new Configuration());
-        Set(handler, "_logger", NullLogger<DialogueChoiceHandler>.Instance);
         List<string?> answers = ["Purchase Passage to Gridania", "Purchase Passage to Limsa Lominsa",
             "Seek Passage to the Gold Saucer", "Nothing"];
 
-        object? result = typeof(DialogueChoiceHandler).GetMethod("HandleListChoice", BindingFlags.Instance | BindingFlags.NonPublic)!
-            .Invoke(handler, [null, answers, checkAllSteps]);
-
-        Assert.Equal(nextReady ? 2 : (int?)null, result);
-    }
-
-    [Fact]
-    public void JobAnswer_SkipsAnotherJob()
-    {
-        List<string?> answers = ["Undertake this quest as another job.", "Undertake this quest as a Paladin."];
-        ReadOnlySeString job = ReadOnlySeString.FromMacroString(
-            "Undertake this quest as <if([gnum68==10],an <sheet(ClassJob,gnum68,0)>,a <sheet(ClassJob,gnum68,0)>)>.",
-            new Lumina.Text.Parse.MacroStringParseOptions());
-        ReadOnlySeString other = ReadOnlySeString.FromMacroString("Undertake this quest as another job.",
-            new Lumina.Text.Parse.MacroStringParseOptions());
-
-        string jobText = ExcelFunctions.Render(job, _ => "Undertake this quest as a Paladin.");
-        string otherText = ExcelFunctions.Render(other, _ => throw new InvalidOperationException());
-
-        Assert.Equal(1, DialogueChoiceHandler.FindAnswer(answers, new StringOrRegex(jobText)));
-        Assert.Equal(0, DialogueChoiceHandler.FindAnswer(answers, new StringOrRegex(otherText)));
-        Assert.Equal(0, DialogueChoiceHandler.FindAnswer(answers, new StringOrRegex(job.ToRegex())));
+        Assert.Equal(nextReady ? 2 : (int?)null, Choose(controller, new DialogueReferenceResolver(null!), manager, null, answers, checkAllSteps));
     }
 
     [GameDataFact]
-    public void WeaponQuestJob_IsAGameMacro()
+    public void QuestMenu_FoundByQuest()
     {
         string? directory = GameDataFixture.ResolveSqPackDirectory(
             Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory);
         using var data = new Lumina.GameData(directory!, new Lumina.LuminaOptions { PanicOnSheetChecksumMismatch = false });
-        var rows = data.Excel.GetSheet<QuestDialogueText>(name: "quest/038/LucKsa051_03845")
-            .ToDictionary(x => x.Key.ExtractText(), x => x.Value);
+        var talks = data.GetExcelSheet<Lumina.Excel.Sheets.CustomTalk>()!;
 
-        Assert.True(ExcelFunctions.HasGameMacros(rows["TEXT_LUCKSA051_03845_A2_800_000"]));
-        Assert.False(ExcelFunctions.HasGameMacros(rows["TEXT_LUCKSA051_03845_A1_800_000"]));
+        Assert.Equal("Anima Weapon Recreation", DialogueChoiceHandler.QuestMenuOption(talks, new QuestId(2213)));
+        Assert.Equal("Resistance Weapon Forging", DialogueChoiceHandler.QuestMenuOption(talks, new QuestId(3970)));
+        Assert.Null(DialogueChoiceHandler.QuestMenuOption(talks, new QuestId(1127)));
     }
 
+    // 261 leaves its answer out because it is the first one; 465 needs the second.
     [GameDataFact]
     public void OwnQuestion_FirstUnlessPathSays()
     {
-        AssertOwnQuestion(261, 255, "TEXT_CLSGLA100_00261_", "Q1_000_160", "A1_000_161", ["A1_000_161", "A2_000_162"], pathAnswers: false);
-        AssertOwnQuestion(465, 1, "TEXT_SUBSEA053_00465_", "Q4_000_1", "A4_000_2", ["A4_000_1", "A4_000_2"], pathAnswers: true);
+        AssertOwnQuestion(261, 255, "TEXT_CLSGLA100_00261_", "Q1_000_160", "A1_000_161", ["A1_000_161", "A2_000_162"]);
+        AssertOwnQuestion(465, 1, "TEXT_SUBSEA053_00465_", "Q4_000_1", "A4_000_2", ["A4_000_1", "A4_000_2"]);
     }
 
-    private static void AssertOwnQuestion(ushort id, byte stage, string prefix, string prompt, string expected, string[] shown,
-        bool pathAnswers)
+    private static void AssertOwnQuestion(ushort id, byte stage, string prefix, string prompt, string expected, string[] shown)
     {
         NoPluginsInstalled.Ensure();
         string? directory = GameDataFixture.ResolveSqPackDirectory(
@@ -163,13 +128,7 @@ public sealed class DialogueChoiceHandlerTests
         var state = new FakeQuestGameState();
         var catalog = new FakeQuestCatalog();
         string path = typeof(EmbeddedQuest).Assembly.GetManifestResourceNames().Single(x => x.Contains($"/{id}_", StringComparison.Ordinal));
-        var quest = catalog.Add(TestQuestInfo.Create(id), [.. QuestTestData.LoadQuest(new QuestId(id), new EmbeddedQuest(path)).Root.QuestSequence]);
-        if (!pathAnswers)
-        {
-            foreach (QuestStep step in quest.AllSteps().Select(x => x.Step))
-                step.DialogueChoices.Clear();
-        }
-
+        var quest = catalog.Add(TestQuestInfo.Create(id), [.. new EmbeddedQuest(path).ReadFilled().QuestSequence]);
         var functions = new QuestFunctions(catalog, state, new AlliedSocietyData(), new Configuration(), Substitute.For<IChatGui>());
         var tracker = new QuestProgressTracker(functions, null!, null!, NullLogger<QuestProgressTracker>.Instance)
         {
@@ -202,17 +161,33 @@ public sealed class DialogueChoiceHandlerTests
             .Invoke(handler, [prompt, answers, checkAllSteps]);
     }
 
+    [Fact]
+    public void JobAnswer_SkipsAnotherJob()
+    {
+        List<string?> answers = ["Undertake this quest as another job.", "Undertake this quest as a Paladin."];
+        ReadOnlySeString job = ReadOnlySeString.FromMacroString(
+            "Undertake this quest as <if([gnum68==10],an <sheet(ClassJob,gnum68,0)>,a <sheet(ClassJob,gnum68,0)>)>.");
+        ReadOnlySeString other = ReadOnlySeString.FromMacroString("Undertake this quest as another job.");
+
+        string jobText = ExcelFunctions.Render(job, _ => "Undertake this quest as a Paladin.");
+        string otherText = ExcelFunctions.Render(other, _ => throw new InvalidOperationException());
+
+        Assert.Equal(1, DialogueChoiceHandler.FindAnswer(answers, new(jobText)));
+        Assert.Equal(0, DialogueChoiceHandler.FindAnswer(answers, new(otherText)));
+        Assert.Equal(0, DialogueChoiceHandler.FindAnswer(answers, new(job.ToRegex())));
+    }
+
     [GameDataFact]
-    public void QuestMenu_FoundByQuest()
+    public void WeaponQuestJob_IsAGameMacro()
     {
         string? directory = GameDataFixture.ResolveSqPackDirectory(
             Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory);
         using var data = new Lumina.GameData(directory!, new Lumina.LuminaOptions { PanicOnSheetChecksumMismatch = false });
-        var talks = data.GetExcelSheet<Lumina.Excel.Sheets.CustomTalk>()!;
+        var rows = data.Excel.GetSheet<QuestDialogueText>(name: "quest/038/LucKsa051_03845")
+            .ToDictionary(x => x.Key.ExtractText(), x => x.Value);
 
-        Assert.Equal("Anima Weapon Recreation", DialogueChoiceHandler.QuestMenuOption(talks, new QuestId(2213)));
-        Assert.Equal("Resistance Weapon Forging", DialogueChoiceHandler.QuestMenuOption(talks, new QuestId(3970)));
-        Assert.Null(DialogueChoiceHandler.QuestMenuOption(talks, new QuestId(1127)));
+        Assert.True(ExcelFunctions.HasGameMacros(rows["TEXT_LUCKSA051_03845_A2_800_000"]));
+        Assert.False(ExcelFunctions.HasGameMacros(rows["TEXT_LUCKSA051_03845_A1_800_000"]));
     }
 
     [GameDataFact]

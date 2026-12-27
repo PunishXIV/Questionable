@@ -76,7 +76,7 @@ internal sealed class JournalProgressWindow : LWindow, IDisposable
 
         SizeConstraints = new WindowSizeConstraints
         {
-            MinimumSize = new(880, 300)
+            MinimumSize = new(880, 300),
         };
     }
 
@@ -104,14 +104,14 @@ internal sealed class JournalProgressWindow : LWindow, IDisposable
         WindowConfig windowConfig = _configuration.JournalWindowConfig;
         string page = windowConfig.Page;
         _menu.Draw(_pages, ref page, QstWidgets.MenuTexts, _gameIcons.PluginIcon());
-        if (page != windowConfig.Page || _menu.Collapsed != windowConfig.MenuCollapsed)
+        if (!string.Equals(page, windowConfig.Page, StringComparison.Ordinal) || _menu.Collapsed != windowConfig.MenuCollapsed)
         {
             windowConfig.Page = page;
             windowConfig.MenuCollapsed = _menu.Collapsed;
             _pluginInterface.SavePluginConfig(_configuration);
         }
 
-        using Genesis.SideMenu.PageScope content = QstWidgets.MenuPage(_menu, _pages.First(x => x.Id == page).Label);
+        using Genesis.SideMenu.PageScope content = QstWidgets.MenuPage(_menu, _pages.First(x => string.Equals(x.Id, page, StringComparison.Ordinal)).Label);
         if (!content.Visible)
             return;
 

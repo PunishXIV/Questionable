@@ -9,55 +9,25 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 818,
-      "Steps": [
-        {
-          "DataId": 1030478,
-          "Position": [-654.35266, -250.89601, 475.76086],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 818,
-      "Steps": [
-        {
-          "DataId": 1027777,
-          "Position": [-355.2453, -260.17664, 278.6754],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 818,
-      "Steps": [
-        {
-          "Position": [-85.3181, -281.24854, 423.48425],
-          "InteractionType": "Combat",
-          "KillEnemyDataIds": [
-            10304
-          ],
-          "EnemySpawnType": "OverworldEnemies",
-          "CombatItemUse": {
-            "ItemId": 2002613,
-            "Condition": "Health%",
-            "Value": 30
-          }
-        }
-      ]
+      "Position": [-85.3181, -281.24854, 423.48425],
+      "CombatItemUse": {
+        "ItemId": 2002613,
+        "Condition": "Health%",
+        "Value": 30
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 818,
-      "Steps": [
-        {
-          "DataId": 1027777,
-          "Position": [-355.2453, -260.17664, 278.6754],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

@@ -205,8 +205,8 @@ public sealed class QuestReporterTests
             [quest.Id.ToString()] = new()
             {
                 [QuestReporter.Fingerprint(quest.Root)] = new(5, problem ? 6 : 5, 5, problem ? 1 : 0,
-                    at, at, at, problem ? at : null, null)
-            }
+                    at, at, at, problem ? at : null, null),
+            },
         });
     }
 
@@ -281,7 +281,7 @@ public sealed class QuestReporterTests
         Assert.Equal(EReportReason.Loading, status.Reason);
         Assert.False(status.NeedsAttention);
         pending.SetResult(new(Now.ToUnixTimeMilliseconds(), []));
-        await fetch;
+        await fetch.ConfigureAwait(true);
     }
 
     [Fact]
@@ -296,7 +296,7 @@ public sealed class QuestReporterTests
         Task refetch = reporter.RefreshStatusAsync();
         Assert.Equal(EReportState.Working, reporter.StatusFor(quest).State);
         pending.SetResult(null);
-        await refetch;
+        await refetch.ConfigureAwait(true);
         Assert.Equal(EReportReason.Unavailable, reporter.StatusFor(quest).Reason);
     }
 

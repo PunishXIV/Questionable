@@ -13,7 +13,7 @@ public sealed class QuestGeneratorTests
         {
             DataId = 47,
             IgnoreQuestMarker = true,
-            MinimumKillCount = 1
+            MinimumKillCount = 1,
         };
 
         List<SyntaxNodeOrToken> list =

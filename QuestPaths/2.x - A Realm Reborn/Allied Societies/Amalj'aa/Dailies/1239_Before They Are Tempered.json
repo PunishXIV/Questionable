@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 2003113,
-          "Position": [-86.59503, 43.411865, 154.65015],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "RequiredQuestVariables": [null,null,null,null,[
@@ -27,7 +26,6 @@
         },
         {
           "DataId": 2003114,
-          "Position": [-103.56299, 27.908691, 118.364136],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "RequiredQuestVariables": [null,null,null,null,[
@@ -41,7 +39,6 @@
         },
         {
           "DataId": 2003115,
-          "Position": [-145.58636, 14.541748, 108.4458],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "RequiredQuestVariables": [null,null,null,null,[
@@ -55,7 +52,6 @@
         },
         {
           "DataId": 2003112,
-          "Position": [-174.88367, 4.8065186, 83.7262],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "RequiredQuestVariables": [null,null,null,null,[
@@ -69,7 +65,6 @@
         },
         {
           "DataId": 2003111,
-          "Position": [-119.3103, -1.4801636, 49.851196],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "RequiredQuestVariables": [null,null,null,null,[
@@ -83,7 +78,6 @@
         },
         {
           "DataId": 2003118,
-          "Position": [-50.003845, 8.712891, 51.529663],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "RequiredQuestVariables": [null,null,null,null,[
@@ -97,7 +91,6 @@
         },
         {
           "DataId": 2003116,
-          "Position": [-84.397705, 12.466553, 94.590576],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "RequiredQuestVariables": [null,null,null,null,[
@@ -113,69 +106,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 146,
-      "Steps": [
-        {
-          "DataId": 2003121,
-          "Position": [-151.35431, 38.77307, 178.08801],
-          "InteractionType": "UseItem",
-          "ItemId": 2001171,
-          "RequiredQuestVariables": [null,null,null,null,[
-            {"High": 3},{"High": 4}
-            ],null],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 2}]
-        },
-        {
-          "DataId": 2003122,
-          "Position": [-123.49127, 37.827026, 191.48547],
-          "InteractionType": "UseItem",
-          "ItemId": 2001171,
-          "RequiredQuestVariables": [null,null,null,null,[
-            {"High": 1},{"High": 2},{"High": 4}
-            ],null],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 1}]
-        },
-        {
-          "DataId": 2003119,
-          "Position": [-104.08179, 45.609253, 197.13123],
-          "InteractionType": "UseItem",
-          "ItemId": 2001171,
-          "RequiredQuestVariables": [null,null,null,null,[
-            {"High": 3}
-            ],null],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 8}]
-        },
-        {
-          "DataId": 2003123,
-          "Position": [-97.032104, 45.700806, 221.69824],
-          "InteractionType": "UseItem",
-          "ItemId": 2001171,
-          "RequiredQuestVariables": [null,null,null,null,[
-            {"High": 1},{"High": 3},{"High": 5}
-            ],null],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"Low": 8}]
-        },
-        {
-          "DataId": 2003120,
-          "Position": [-71.519104, 45.76172, 185.59546],
-          "InteractionType": "UseItem",
-          "ItemId": 2001171,
-          "RequiredQuestVariables": [null,null,null,null,[
-            {"High": 2},{"High": 4},{"High": 5}
-            ],null],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 4}]
-        },
-        {
-          "DataId": 2003124,
-          "Position": [-234.6991, 7.2785034, 191.42432],
-          "InteractionType": "UseItem",
-          "ItemId": 2001171,
-          "RequiredQuestVariables": [null,null,null,null,[
-            {"High": 1},{"High": 2},{"High": 5}
-            ],null],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"Low": 4}]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

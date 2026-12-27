@@ -12,27 +12,19 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 956,
-      "Steps": [
+      "CombatItemUse": {
+        "ItemId": 2003270,
+        "Condition": "Health%",
+        "Value": 50
+      },
+      "ComplexCombatData": [
         {
-          "DataId": 2012778,
-          "Position": [195.036, -5.43588, 623.371],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "CombatItemUse": {
-            "ItemId": 2003270,
-            "Condition": "Health%",
-            "Value": 50
-          },
-          "ComplexCombatData": [
-            {
-              "DataId": 14122,
-              "RewardItemId": 2003271,
-              "RewardItemCount": 1
-            }
-          ]
+          "DataId": 14122,
+          "RewardItemId": 2003271,
+          "RewardItemCount": 1
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,

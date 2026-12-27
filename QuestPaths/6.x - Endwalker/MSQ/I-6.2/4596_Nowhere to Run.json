@@ -5,140 +5,59 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 1089,
-      "Steps": [
-        {
-          "DataId": 1043822,
-          "Position": [-30.045044, -0.50953794, 33.798706],
-          "TerritoryId": 1077,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1077,
-      "Steps": [
-        {
-          "DataId": 1043822,
-          "Position": [-30.045044, -0.50953794, 33.798706],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1077,
-      "Steps": [
-        {
-          "DataId": 1043829,
-          "Position": [-47.257202, -0.509538, -22.568176],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 8}]
-        },
-        {
-          "DataId": 1043831,
-          "Position": [-12.710815, -0.50953794, -49.45453],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 2}]
-        },
-        {
-          "DataId": 1043830,
-          "Position": [35.14148, -0.50953794, -38.651123],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1077,
-      "Steps": [
-        {
-          "DataId": 1043822,
-          "Position": [27.317875, -0.43000424, -13.701547],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Position": [27.317875, -0.43000424, -13.701547],
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 1077,
-      "Steps": [
-        {
-          "DataId": 1043822,
-          "Position": [28.591307, -0.43000418, -12.1619835],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Position": [28.591307, -0.43000418, -12.1619835],
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 1077,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1043832,
-          "Position": [104.234375, -0.50953794, -22.62915],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKMI105_04596_Q1_000_000",
-              "Answer": "TEXT_AKTKMI105_04596_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKMI105_04596_Q1_000_000",
+          "Answer": "TEXT_AKTKMI105_04596_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 1077,
-      "Steps": [
-        {
-          "DataId": 1043833,
-          "Position": [61.69214, -0.40188107, 46.463623],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,
-      "TerritoryId": 1077,
-      "Steps": [
-        {
-          "DataId": 1043834,
-          "Position": [56.198975, 16.517479, 82.20032],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 8,
-      "TerritoryId": 1077,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1043835,
-          "Position": [134.41675, 24.30001, 60.501953],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKMI105_04596_Q2_000_000",
-              "Answer": "TEXT_AKTKMI105_04596_A2_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKMI105_04596_Q2_000_000",
+          "Answer": "TEXT_AKTKMI105_04596_A2_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1077,
-      "Steps": [
-        {
-          "DataId": 1043836,
-          "Position": [1.0223389, -0.4, -68.223145],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

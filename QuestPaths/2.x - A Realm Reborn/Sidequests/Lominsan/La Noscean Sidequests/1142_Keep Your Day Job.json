@@ -5,41 +5,16 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 138,
-      "Steps": [
-        {
-          "DataId": 1003359,
-          "Position": [263.691, -4.19629, 202.167],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1003359 (S'nairoh)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 138,
-      "Steps": [
-        {
-          "DataId": 341,
-          "Position": [306.4469, -20.906496, 162.89001],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "KillEnemyDataIds": [341],
-          "$": "auto: lua overworld enemies -> 341"
-        }
-      ]
+      "Position": [306.4469, -20.906496, 162.89001],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 138,
-      "Steps": [
-        {
-          "DataId": 1003359,
-          "Position": [263.691, -4.19629, 202.167],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1003359 (S'nairoh)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

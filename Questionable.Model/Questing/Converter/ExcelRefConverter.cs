@@ -9,7 +9,7 @@ public sealed class ExcelRefConverter : JsonConverter<ExcelRef>
     {
         JsonTokenType.String => ExcelRef.FromKey(reader.GetString()!),
         JsonTokenType.Number => ExcelRef.FromRowId(reader.GetUInt32()),
-        var _ => null
+        var _ => null,
     };
 
     public override void Write(Utf8JsonWriter writer, ExcelRef? value, JsonSerializerOptions options)

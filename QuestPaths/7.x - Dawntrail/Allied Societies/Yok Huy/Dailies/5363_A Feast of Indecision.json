@@ -5,43 +5,16 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "DataId": 1054635,
-          "Position": [493.2173, 142.24991, 783.0471],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "DataId": 1055812,
-          "Position": [429.80078, -107.349785, -188.28113],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_BANYOK128_05363_Q1_000_000",
-              "Type": "List",
-              "Answer": "TEXT_BANYOK128_05363_A1_000_001"
-            }
-          ]
-        }
-      ]
+      "Position": [429.80078, -107.349785, -188.28113],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "DataId": 1054635,
-          "Position": [493.2173, 142.24991, 783.0471],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

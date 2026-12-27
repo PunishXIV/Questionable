@@ -4,6 +4,8 @@ using System.Text.Json;
 using Lumina.Excel.Sheets;
 using Questionable.AutoGen.Analysis;
 using Questionable.AutoGen.Lua;
+using Questionable.Model.Questing;
+using Questionable.Tests.TestData;
 using Xunit;
 using Xunit.Abstractions;
 
@@ -15,13 +17,17 @@ public sealed class GameFactsTests(GameDataFixture fixture, ITestOutputHelper ou
     internal const string WriteEnvVar = "QUESTIONABLE_GAME_FACTS";
 
     private sealed record Facts(
-        int[] Seq, uint[] Objects, TradeFact[] Trades, ActionFact[] Actions, MarkerFact[] Markers);
+        int[] Seq, uint[] Objects, TradeFact[] Trades, ActionFact[] Actions, MarkerFact[] Markers, FilledFact[] Filled);
 
     private sealed record TradeFact(uint Item, int Count, bool HQ, bool Materia);
 
     private sealed record ActionFact(byte Seq, uint? Object, uint Action);
 
     private sealed record MarkerFact(uint Object, uint Territory, float[] Pos);
+
+    private sealed record FilledFact(byte Seq, byte Todo, EInteractionType Type, uint Object, uint Territory, float[] Pos,
+        uint? Item, bool? Ground, EEmote? Emote, EAction? Action, string? Say, EEnemySpawnType? Spawn, IReadOnlyList<uint>? Enemies, uint? Duty,
+        int? Count, bool? HQ, EExtendedClassJob? Job, int[]? Progress, bool? Manual = null, bool? EntersZone = null, uint? Shop = null);
 
     private static readonly JsonSerializerOptions Options = new()
     {
@@ -71,9 +77,9 @@ public sealed class GameFactsTests(GameDataFixture fixture, ITestOutputHelper ou
             .. symbols.All.Keys.Select(symbols.DataId).OfType<uint>()];
         objects.Remove(0);
 
-        TradeFact[] trades = [.. QuestPathCheckTests.Trades(script)
+        TradeFact[] trades = [.. HandIn.Read(script)
             .Select(x => symbols.Value(x.Item) is { } item
-                ? new TradeFact(item, x.Count, x.HighQuality, x.AnyMateria || x.Materia.Count > 0)
+                ? new TradeFact(item, x.Count, x.HighQuality, x.NeedsMateria)
                 : null)
             .OfType<TradeFact>()
             .Distinct()];
@@ -86,8 +92,23 @@ public sealed class GameFactsTests(GameDataFixture fixture, ITestOutputHelper ou
             .Select(x => new MarkerFact(x.Object.RowId, x.Territory.RowId,
                 [MathF.Round(x.X, 2), MathF.Round(x.Y, 2), MathF.Round(x.Z, 2)]))
             .DistinctBy(x => (x.Object, x.Territory, x.Pos[0], x.Pos[1], x.Pos[2]))];
-        return new([.. sequences], [.. objects], trades, actions, markers);
+        return new([.. sequences], [.. objects], trades, actions, markers, Filled(quest));
     }
+
+    private FilledFact[] Filled(Quest quest)
+    {
+        _stages ??= GameStages.Create(fixture.GameData!);
+        ushort id = (ushort)(quest.RowId - 0x10000);
+        return [.. quest.QuestListenerParams.Select(x => x.ActorSpawnSeq).Append((byte)0).Append((byte)255).Distinct().Order()
+            .SelectMany(x => _stages.For(id, x), (stage, x) => new FilledFact(stage, x.Todo, x.Type, x.DataId, x.TerritoryId,
+                [MathF.Round(x.Position.X, 2), MathF.Round(x.Position.Y, 2), MathF.Round(x.Position.Z, 2)],
+                x.ItemId ?? x.Setup?.ItemId ?? x.Setup?.ItemsToGather.FirstOrDefault()?.ItemId, x.Ground, x.Emote, x.Action, x.SayKey, x.Spawn, x.Enemies, x.Duty,
+                x.Setup?.ItemCount ?? x.Setup?.ItemsToGather.FirstOrDefault()?.ItemCount, x.Setup?.ItemQuality == EItemQuality.HQ ? true : null,
+                x.Setup?.RequiredQuestAcceptedJob.Select(y => (EExtendedClassJob?)y).FirstOrDefault(),
+                x.Progress is { } tick ? [tick.Variable, tick.Mask] : null, x.Manual ? true : null, x.EntersZone ? true : null, x.Setup?.PurchaseMenu?.Key?.AsRowId()))];
+    }
+
+    private Domain.StageTargets? _stages;
 
     private static IEnumerable<string> Strings(LuaProto proto) =>
         proto.Constants.OfType<string>().Concat(proto.Protos.SelectMany(Strings));

@@ -7,5 +7,6 @@ internal enum EPathSupport
     Missing,
     LoadError,
     Issues,
+    Untested,
     Supported,
 }

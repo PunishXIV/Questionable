@@ -9,29 +9,11 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 1030214,
-          "Position": [-119.73761, 362.56046, -346.15094],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 2010094,
-          "Position": [-279.07227, 378.6831, -404.37933],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [
-            10862
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -39,7 +21,6 @@
       "Steps": [
         {
           "DataId": 2010095,
-          "Position": [-168.9021, 396.8108, -468.31464],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [
@@ -51,35 +32,11 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 1030215,
-          "Position": [-160.54016, 455.2343, -740.261],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Kholusia - Tomra"
-        },
-        {
-          "DataId": 1027470,
-          "Position": [-412.253, 417.13983, -599.4812],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179710
-        },
-        {
-          "DataId": 1030216,
-          "Position": [-445.48718, 334.0526, -55.40558],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

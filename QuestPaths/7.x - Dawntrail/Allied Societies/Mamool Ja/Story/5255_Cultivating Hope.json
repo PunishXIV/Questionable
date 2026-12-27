@@ -9,139 +9,44 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1189,
-      "Steps": [
-        {
-          "DataId": 1052566,
-          "Position": [535.3932, -150, 749.20264],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1189,
-      "Steps": [
-        {
-          "DataId": 1052568,
-          "Position": [562.46277, -137.17401, 565.1482],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1189,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1052569,
-          "Position": [561.94385, -137.17401, 561.9745],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANMAM001_05255_Q1_000_000",
-              "Answer": "TEXT_BANMAM001_05255_A1_000_001"
-            }
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
+          "Type": "List",
+          "Prompt": "TEXT_BANMAM001_05255_Q1_000_000",
+          "Answer": "TEXT_BANMAM001_05255_A1_000_001"
         },
         {
-          "DataId": 1053754,
-          "Position": [559.8688, -137.174, 563.9581],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANMAM001_05255_Q2_000_000",
-              "Answer": "TEXT_BANMAM001_05255_A2_000_002"
-            }
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
+          "Type": "List",
+          "Prompt": "TEXT_BANMAM001_05255_Q2_000_000",
+          "Answer": "TEXT_BANMAM001_05255_A2_000_002"
         },
         {
-          "DataId": 1053755,
-          "Position": [564.6599, -137.174, 563.8971],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANMAM001_05255_Q3_000_000",
-              "Answer": "TEXT_BANMAM001_05255_A3_000_001"
-            }
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
+          "Type": "List",
+          "Prompt": "TEXT_BANMAM001_05255_Q3_000_000",
+          "Answer": "TEXT_BANMAM001_05255_A3_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 1189,
-      "Steps": [
-        {
-          "DataId": 1053756,
-          "Position": [686.48804, -137.17401, 552.697],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 1189,
-      "Steps": [
-        {
-          "DataId": 1052566,
-          "Position": [535.3932, -150, 749.20264],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1189,
-      "Steps": [
-        {
-          "InteractionType": "Gather",
-          "RequiredQuestAcceptedJob": [
-            "Miner"
-          ],
-          "ItemsToGather": [
-            {
-              "ItemId": 48009,
-              "ItemCount": 3
-            }
-          ]
-        },
-        {
-          "InteractionType": "Gather",
-          "RequiredQuestAcceptedJob": [
-            "Botanist"
-          ],
-          "ItemsToGather": [
-            {
-              "ItemId": 48010,
-              "ItemCount": 3
-            }
-          ]
-        },
-        {
-          "InteractionType": "Fish",
-          "RequiredQuestAcceptedJob": [
-            "Fisher"
-          ],
-          "ItemsToGather": [
-            {
-              "ItemId": 48011,
-              "ItemCount": 1
-            }
-          ]
-        },
-        {
-          "DataId": 1052566,
-          "Position": [535.3932, -150, 749.20264],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

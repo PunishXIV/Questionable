@@ -6,5 +6,5 @@ public enum EItemQuality
 {
     Any,
     NQ,
-    HQ
+    HQ,
 }

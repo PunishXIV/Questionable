@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 2006305,
-          "Position": [-94.95697, 298.63428, -212.66504],
           "InteractionType": "Say",
           "ChatMessage": {
             "Key": "TEXT_JOBDRK500_02058_SAY_000_000"
@@ -23,64 +22,27 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 1015328,
-          "Position": [-313.5271, 244.50482, 33.310425],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 2006306,
-          "Position": [-405.53906, 274.70813, 79.087524],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [4678, 4679, 4696]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 1014906,
-          "Position": [-313.5271, 244.50482, 33.310425],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 1014907,
-          "Position": [-314.6258, 244.62024, 32.272827],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 1014908,
-          "Position": [-431.26575, 210.99998, -251.20929],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 2059
-        }
-      ]
+      "NextQuestId": 2059,
+      "Steps": []
     }
   ]
 }

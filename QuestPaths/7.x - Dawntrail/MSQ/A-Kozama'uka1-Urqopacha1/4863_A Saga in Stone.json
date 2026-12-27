@@ -9,93 +9,33 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 2013593,
-          "Position": [-195.75806, -4.928711, 129.80847],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGMA104_04863_Q3_000_000",
-              "Yes": true
-            },
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGMA104_04863_Q10_000_000",
-              "Yes": true
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_KINGMA104_04863_Q2_000_000",
-              "Answer": "TEXT_KINGMA104_04863_A2_000_001"
-            }
-          ],
-          "PointMenuChoices": [
-            0,
-            1,
-            2,
-            3,
-            0,
-            1,
-            2,
-            3
-          ]
-        }
-      ]
+      "PointMenuChoices": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Tuliyollal] The For'ard Cabins"
-        },
-        {
-          "DataId": 1046512,
-          "Position": [-46.433228, -6.080007, 161.08948],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1046521,
-          "Position": [-46.616333, -17.97287, 180.3158],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1046515,
-          "Position": [-44.90735, -10.000009, 138.71973],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Tuliyollal] Vollok Shoonsa"
-        },
-        {
-          "DataId": 1046517,
-          "Position": [-178.97314, 120.749985, -320.21063],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

@@ -5,66 +5,23 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 351,
-      "Steps": [
-        {
-          "DataId": 1018330,
-          "Position": [-4.196289, 0.018040119, -6.6377563],
-          "TargetTerritoryId": 351,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 351,
-      "Steps": [
-        {
-          "DataId": 1020284,
-          "Position": [-3.3112793, 0.018040119, -6.881897],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 152,
-      "Steps": [
-        {
-          "DataId": 1020300,
-          "Position": [24.795776, 6.1891203, 401.9989],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 152,
-      "Steps": [
-        {
-          "DataId": 1020303,
-          "Position": [26.962646, 6.1844764, 400.99182],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_STMBDA101_02446_WARP_YESNO_TITLE_001",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1020304,
-          "Position": [-606.7445, 130, -506.95053],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

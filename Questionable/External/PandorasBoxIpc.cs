@@ -25,7 +25,7 @@ internal sealed class PandorasBoxIpc : Ipc, IDisposable
 
         "Auto-interact with Gathering Nodes",
 
-        "Pandora Quick Gather"
+        "Pandora Quick Gather",
     }.ToImmutableHashSet();
     private readonly IClientState _clientState;
 

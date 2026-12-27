@@ -23,7 +23,7 @@ internal sealed class UniqueStartStopValidator : IQuestValidator
                     Step = stepId,
                     Type = EIssueType.UnexpectedAcceptQuestStep,
                     Severity = EIssueSeverity.Error,
-                    Description = _L("Unexpected AcceptQuest step")
+                    Description = _L("Unexpected AcceptQuest step"),
                 };
             }
         }
@@ -37,7 +37,7 @@ internal sealed class UniqueStartStopValidator : IQuestValidator
                 Step = null,
                 Type = EIssueType.MissingQuestAccept,
                 Severity = EIssueSeverity.Error,
-                Description = _L("No AcceptQuest step")
+                Description = _L("No AcceptQuest step"),
             };
         }
 
@@ -56,7 +56,7 @@ internal sealed class UniqueStartStopValidator : IQuestValidator
                     Step = stepId,
                     Type = EIssueType.UnexpectedCompleteQuestStep,
                     Severity = EIssueSeverity.Error,
-                    Description = _L("Unexpected CompleteQuest step")
+                    Description = _L("Unexpected CompleteQuest step"),
                 };
             }
         }
@@ -70,7 +70,7 @@ internal sealed class UniqueStartStopValidator : IQuestValidator
                 Step = null,
                 Type = EIssueType.MissingQuestComplete,
                 Severity = EIssueSeverity.Error,
-                Description = _L("No CompleteQuest step")
+                Description = _L("No CompleteQuest step"),
             };
         }
     }

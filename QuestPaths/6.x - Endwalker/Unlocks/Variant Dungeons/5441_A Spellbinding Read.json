@@ -12,14 +12,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1056461,
-          "Position": [176.77563, 4.58709, -5.7526855],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -33,21 +26,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1337,
-      "Steps": [
-        {
-          "DataId": 1056464,
-          "Position": [-5.8442383, -0.00009462237, -3.0060425],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGVA101_05441_Q4_000_096",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -61,15 +40,8 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1056467,
-          "Position": [176.77563, 4.58709, -5.7526855],
-          "InteractionType": "Interact",
-          "NextQuestId": 5459
-        }
-      ]
+      "NextQuestId": 5459,
+      "Steps": []
     },
     {
       "Sequence": 255,

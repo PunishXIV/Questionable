@@ -3,7 +3,7 @@ using Lumina.Text.Payloads;
 using Lumina.Text.ReadOnly;
 namespace Questionable.Data;
 
-public static class DataManagerExtensions
+internal static class DataManagerExtensions
 {
     public static string ItemName(this IDataManager dataManager, uint itemId)
     {
@@ -78,9 +78,9 @@ public static class DataManagerExtensions
                     MacroCode.NonBreakingSpace => " ",
                     MacroCode.Hyphen => "-",
                     MacroCode.SoftHyphen => "",
-                    var _ => payload.ToString()
+                    var _ => payload.ToString(),
                 },
-                var _ => payload.ToString()
+                var _ => payload.ToString(),
             };
         }));
     }

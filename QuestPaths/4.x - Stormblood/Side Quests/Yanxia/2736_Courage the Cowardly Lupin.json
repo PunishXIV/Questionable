@@ -9,70 +9,32 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 614,
-      "Steps": [
-        {
-          "DataId": 2008459,
-          "Position": [394.5525, 80.88806, -194.17108],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 614,
-      "Steps": [
-        {
-          "DataId": 1022399,
-          "Position": [392.69092, 80.90235, -194.9035],
-          "InteractionType": "Emote",
-          "Emote": "rally"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 614,
-      "Steps": [
-        {
-          "Position": [497.38757, 55.17306, 191.36812],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            7539
-          ]
-        }
-      ]
+      "Position": [497.38757, 55.17306, 191.36812],
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 614,
-      "Steps": [
-        {
-          "DataId": 1022400,
-          "Position": [499.9618, 55.28981, 191.18018],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 614,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1019312,
-          "Position": [473.80774, 58.448307, -182.78784],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_STMBDZ413_02736_Q1_000_000",
-              "Answer": "TEXT_STMBDZ413_02736_A1_000_002"
-            }
-          ],
-          "NextQuestId": 2737
+          "Type": "List",
+          "Prompt": "TEXT_STMBDZ413_02736_Q1_000_000",
+          "Answer": "TEXT_STMBDZ413_02736_A1_000_002"
         }
-      ]
+      ],
+      "NextQuestId": 2737,
+      "Steps": []
     }
   ]
 }

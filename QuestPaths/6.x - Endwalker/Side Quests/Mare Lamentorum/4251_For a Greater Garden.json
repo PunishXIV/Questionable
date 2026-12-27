@@ -16,7 +16,6 @@
       "Steps": [
         {
           "DataId": 1041821,
-          "Position": [225.946, 96.971, -59.4212],
           "Mount": false,
           "InteractionType": "Interact",
           "DelaySecondsAtStart": 2
@@ -29,15 +28,7 @@
       "Steps": [
         {
           "DataId": 2012597,
-          "Position": [228.522, 98.5295, -62.7299],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKZE012_04251_SYSTEM_100_022",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },

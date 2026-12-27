@@ -10,48 +10,12 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 129,
-      "Steps": [
-        {
-          "Comment": "Purchase bait",
-          "InteractionType": "PurchaseItem",
-          "ItemId": 2604,
-          "ItemCount": 99
-        },
-        {
-          "DataId": 1004962,
-          "Position": [-300.27448, 7.4016953, 409.55316],
-          "TerritoryId": 146,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 146,
-      "Steps": [
-        {
-          "Position": [176.34221, -1.1806471, 736.2771],
-          "InteractionType": "WalkTo"
-        },
-        {
-          "Comment": "Fish for 1x Desert Catfish",
-          "InteractionType": "Fish",
-          "ItemsToGather": [
-            {
-              "ItemId": 5033,
-              "ItemCount": 1
-            }
-          ]
-        },
-        {
-          "DataId": 1003628,
-          "Position": [-184.75, 4, 169.295],
-          "TerritoryId": 129,
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 1116
-        }
-      ]
+      "NextQuestId": 1116,
+      "Steps": []
     }
   ]
 }

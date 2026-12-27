@@ -48,7 +48,7 @@ internal static class EquipItem
             InventoryType.Inventory1,
             InventoryType.Inventory2,
             InventoryType.Inventory3,
-            InventoryType.Inventory4
+            InventoryType.Inventory4,
         ];
 
         protected override uint ItemId => Task.ItemId;

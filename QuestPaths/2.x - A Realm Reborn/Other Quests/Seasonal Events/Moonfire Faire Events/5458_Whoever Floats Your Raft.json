@@ -6,58 +6,19 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1058136,
-          "Position": [775.021, 39, 398.218],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1058136 (Haermaga)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1058132,
-          "Position": [508.537, 9.03786, 283.192],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1058132 (pleasure cruise chaperone)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1058132,
-          "Position": [508.537, 9.03786, 283.192],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-                "Prompt": "TEXT_FESSUX202_05458_SYSTEM_000_031",
-                "Yes": true,
-                "Type": "YesNo"
-            }
-          ],
-          "$": "auto: todo location -> 1058132 (pleasure cruise chaperone)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1058136,
-          "Position": [775.021, 39, 398.218],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1058136 (Haermaga)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

@@ -80,7 +80,7 @@ jobs:
           EOF
 
           # Bundle = the expansion folders of the quest path project + the manifest at the root.
-          zip -r -q -X out/paths.zip QuestPaths/?.x*
+          zip -r -q -X out/paths.zip QuestPaths/?.x* QuestPaths/checked-quests.json
           zip -q -X -j out/paths.zip manifest.json
 
           # Every quest with a path; the report status page lists the ones nobody has reported yet.

@@ -9,97 +9,39 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "DataId": 1026363,
-          "Position": [54.61206, 7.999999, 192.401],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 595,
-            "Enabled": true
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "DataId": 1026364,
-          "Position": [52.536743, 8.02, 192.49243],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "DataId": 1024351,
-          "Position": [-36.270752, 5.9819617, -152.36133],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "DataId": 1019063,
-          "Position": [3.3416748, -6.6541724E-11, -67.73486],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 1018994,
-          "Position": [49.240845, 4.0000005, 55.77173],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 628,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1026369,
-          "Position": [-35.080566, 5.983372, -152.23932],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_CHRHDB751_03167_Q1_000_000",
-              "Answer": "TEXT_CHRHDB751_03167_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_CHRHDB751_03167_Q1_000_000",
+          "Answer": "TEXT_CHRHDB751_03167_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "DataId": 1025885,
-          "Position": [26.443848, 6.024561, -118.57788],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 3168
-        }
-      ]
+      "NextQuestId": 3168,
+      "Steps": []
     }
   ]
 }

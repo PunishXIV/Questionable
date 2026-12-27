@@ -4,76 +4,30 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "DataId": 1053792,
-          "Position": [1.9683228, -2.3974921E-12, -11.12384],
-          "TerritoryId": 1224,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1224,
-      "Steps": [
-        {
-          "DataId": 1049790,
-          "Position": [494.7433, 59.55, 125.10864],
-          "TerritoryId": 1186,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "DataId": 1053748,
-          "Position": [392.44666, 61.38526, 325.82593],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGRA204_05292_SYSTEM_100_141",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3
     },
     {
       "Sequence": 4,
-      "TerritoryId": 1224,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "Enabled": false,
-            "ContentFinderConditionId": 1023
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1223,
-      "Steps": [
-        {
-          "DataId": 1053740,
-          "Position": [4.8675537, 0, -6.5462036],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 5293
-        }
-      ]
+      "NextQuestId": 5293,
+      "Steps": []
     }
   ]
 }

@@ -9,101 +9,33 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "DataId": 1002947,
-          "Position": [-95.71985, -11.35, -44.449524],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "DataId": 1002949,
-          "Position": [-82.71924, -11.350104, -36.66742],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null, null, null, null, null, 64]
-        },
-        {
-          "DataId": 1002948,
-          "Position": [-80.46088, -12.785964, -39.44464],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null, null, null, null, null, 128]
-        },
-        {
-          "DataId": 1002950,
-          "Position": [-80.76605, -12.819771, -34.439636],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null, null, null, null, null, 32]
-        },
-        {
-          "DataId": 1002951,
-          "Position": [-80.094604, -12.790767, -33.463074],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null, null, null, null, null, 16]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "DataId": 1002947,
-          "Position": [-95.71985, -11.35, -44.449524],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "DataId": 1002955,
-          "Position": [-228.47339, -30.853842, 117.29602],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 5
     },
     {
       "Sequence": 6,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "DataId": 1002947,
-          "Position": [-95.71985, -11.35, -44.449524],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "Comment": "Taking sidequest to ensure we have\nenough XP for lv10",
-          "DataId": 1003898,
-          "Position": [-109.91083, 4.500089, -73.80792],
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 163
-        },
-        {
-          "DataId": 1001353,
-          "Position": [21.072632, 7.45, -78.78235],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

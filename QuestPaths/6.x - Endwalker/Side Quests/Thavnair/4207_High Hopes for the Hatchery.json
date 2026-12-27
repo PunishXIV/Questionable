@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1039386,
-          "Position": [-431.7846, 72.61802, -555.3826],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -24,14 +17,12 @@
       "Steps": [
         {
           "DataId": 2011962,
-          "Position": [-477.16492, 74.75391, -544.5792],
           "InteractionType": "UseItem",
           "ItemId": 2003199,
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },
         {
           "DataId": 2011963,
-          "Position": [-479.2401, 74.784424, -541.619],
           "InteractionType": "UseItem",
           "ItemId": 2003199,
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64],
@@ -39,14 +30,12 @@
         },
         {
           "DataId": 2011964,
-          "Position": [-484.67236, 74.021484, -523.15564],
           "InteractionType": "UseItem",
           "ItemId": 2003199,
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         },
         {
           "DataId": 2011965,
-          "Position": [-483.6042, 74.35718, -519.7986],
           "InteractionType": "UseItem",
           "ItemId": 2003199,
           "CompletionQuestVariablesFlags": [null,null,null,null,null,16],
@@ -54,14 +43,12 @@
         },
         {
           "DataId": 2011967,
-          "Position": [-476.92078, 74.08252, -511.43665],
           "InteractionType": "UseItem",
           "ItemId": 2003199,
           "CompletionQuestVariablesFlags": [null,null,null,null,null,4]
         },
         {
           "DataId": 2011966,
-          "Position": [-473.0144, 74.32666, -512.3827],
           "InteractionType": "UseItem",
           "ItemId": 2003199,
           "CompletionQuestVariablesFlags": [null,null,null,null,null,8],
@@ -71,14 +58,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1039386,
-          "Position": [-431.7846, 72.61802, -555.3826],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

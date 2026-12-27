@@ -5,89 +5,30 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 1039974,
-          "Position": [2.5177002, 0, 26.840576],
-          "TerritoryId": 1024,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1024,
-      "Steps": [
-        {
-          "DataId": 2012116,
-          "Position": [5.585561E-05, 6.62077, -0.00103838],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKMB117_04396_Q1_000_060",
-              "Yes": true
-            },
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKMB117_04396_Q2_000_070",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2
     },
     {
       "Sequence": 3,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1039977,
-          "Position": [-627.49677, 128.67758, 632.41016],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [
-            14077
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1039977,
-          "Position": [-627.49677, 128.67758, 632.41016],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 2012118,
-          "Position": [-423.9109, 136.9497, 573.47986],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1042050,
-          "Position": [-383.04724, 169.00394, 547.5393],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

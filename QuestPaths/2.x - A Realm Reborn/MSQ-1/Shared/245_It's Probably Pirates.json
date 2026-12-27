@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 1005411,
-          "Position": [13.412659, 40.2, -13.260071],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 1431,
           "SkipConditions": {
@@ -26,7 +25,6 @@
         },
         {
           "DataId": 1003621,
-          "Position": [-192.0653, 0.9999907, 208.66711],
           "TerritoryId": 129,
           "InteractionType": "Interact"
         }
@@ -34,48 +32,15 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 138,
-      "Steps": [
-        {
-          "DataId": 1017075,
-          "Position": [356.5575, -15.97664, 136.73608],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 138,
-      "Steps": [
-        {
-          "DataId": 1004472,
-          "Position": [335.40857, 9.635179, 17.135864],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 138,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Western La Noscea - Swiftperch"
-        },
-        {
-          "DataId": 1002722,
-          "Position": [667.68884, 9.882242, 487.32727],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179671
-        },
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 4,
-            "Enabled": true
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

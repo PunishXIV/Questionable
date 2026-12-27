@@ -45,4 +45,10 @@
         <AdditionalFiles Include="6.x - Endwalker\**\*.json" />
         <AdditionalFiles Include="7.x - Dawntrail\**\*.json" />
     </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Update="Meziantou.Analyzer" Version="3.0.362" PrivateAssets="all">
+        <IncludeAssets>compile; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      </PackageReference>
+    </ItemGroup>
 </Project>

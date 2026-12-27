@@ -5,27 +5,11 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1047120,
-          "Position": [165.852, -13.98, 18.3505],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1047120 (Pameka)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1047130,
-          "Position": [-57.0852, -17.9729, 176.686],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1047130 (Zemoweni)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -38,13 +22,11 @@
         },
         {
           "DataId": 1047120,
-          "Position": [165.852, -13.98, 18.3505],
           "InteractionType": "Interact",
           "$": "auto: todo location -> 1047120 (Pameka); npc trade"
         },
         {
           "DataId": 1047122,
-          "Position": [164.08, -14, 16.113],
           "InteractionType": "Interact",
           "$": "auto: todo location -> 1047122 (Zemoweni); npc trade"
         }
@@ -52,39 +34,16 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 2013895,
-          "Position": [-50.4449, -6.08132, 177.148],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 2013895 (destination)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1047169,
-          "Position": [-52.0579, -6.08132, 176.094],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1047169 (Zemoweni)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1047120,
-          "Position": [165.852, -13.98, 18.3505],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 4967
-        }
-      ]
+      "NextQuestId": 4967,
+      "Steps": []
     }
   ]
 }

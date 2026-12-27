@@ -32,7 +32,7 @@ internal sealed class QuestGameData : IDisposable
         : this(new GameData(sqPackDirectory, new LuminaOptions
         {
             PanicOnSheetChecksumMismatch = false,
-            DefaultExcelLanguage = Language.English
+            DefaultExcelLanguage = Language.English,
         }), disposeGameData: true)
     {
     }
@@ -43,8 +43,6 @@ internal sealed class QuestGameData : IDisposable
     {
     }
 
-    internal GameData GameData => _gameData;
-
     private QuestGameData(GameData gameData, bool disposeGameData)
     {
         _gameData = gameData;
@@ -53,6 +51,8 @@ internal sealed class QuestGameData : IDisposable
         _levelsByObject = new Lazy<ILookup<uint, Level>>(BuildLevelIndex);
         _emotesByCommand = new Lazy<Dictionary<string, EEmote>>(BuildEmoteIndex);
     }
+
+    internal GameData GameData => _gameData;
 
     internal ExcelSheet<Quest> Quests => _gameData.GetExcelSheet<Quest>()
                                        ?? throw new InvalidOperationException("Quest sheet unavailable.");
@@ -104,6 +104,10 @@ internal sealed class QuestGameData : IDisposable
     internal IReadOnlyList<Vector3> LayerPositions(uint dataId, uint territoryId) =>
         LayerPlacements(territoryId).TryGetValue(dataId, out List<Vector3>? positions) ? positions : [];
 
+    internal Vector3? LevelSpot(uint dataId, uint territoryId) =>
+        LevelsForObject(dataId).Where(x => x.Territory.RowId == territoryId).Select(x => new Vector3(x.X, x.Y, x.Z)).Distinct().Take(2).ToArray()
+            is [var spot] ? spot : null;
+
     private Dictionary<uint, List<Vector3>> LayerPlacements(uint territoryId) => _layerPlacements.GetOrAdd(territoryId, ReadLayers);
 
     private Dictionary<uint, List<Vector3>> ReadLayers(uint territoryId)
@@ -140,7 +144,7 @@ internal sealed class QuestGameData : IDisposable
                     {
                         LayerCommon.ENPCInstanceObject enpc => enpc.ParentData.ParentData.BaseId,
                         LayerCommon.EventInstanceObject eobj => eobj.ParentData.BaseId,
-                        _ => 0u
+                        _ => 0u,
                     };
 
                     if (baseId == 0)

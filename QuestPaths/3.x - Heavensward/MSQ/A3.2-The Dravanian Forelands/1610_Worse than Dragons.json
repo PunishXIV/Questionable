@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 1012615,
-          "Position": [468.77234, -49.89133, 25.589355],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -24,7 +17,6 @@
       "Steps": [
         {
           "DataId": 1011916,
-          "Position": [470.02356, -49.89133, 20.370789],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 1771
         },
@@ -41,36 +33,19 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "Position": [234.626, -56.601433, -258.33804],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            4364,
-            4365
-          ]
-        }
-      ]
+      "Position": [234.626, -56.601433, -258.33804],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 398,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 2005489,
-          "Position": [169.604, -63.24872, -11.825806],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_HEAVNA309_01610_A1_000_000",
-              "Answer": "TEXT_HEAVNA309_01610_Q1_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_HEAVNA309_01610_A1_000_000",
+          "Answer": "TEXT_HEAVNA309_01610_Q1_000_001"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

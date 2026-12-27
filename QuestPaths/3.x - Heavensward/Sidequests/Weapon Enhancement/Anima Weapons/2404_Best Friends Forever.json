@@ -4,21 +4,14 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 402,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1016135,
-          "Position": [-754.696, -182.971, -550.744],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_JOBREL521_02404_TODO_23_Q1_000_000",
-              "Answer": "TEXT_JOBREL521_02404_TODO_23_A2_000_000"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_JOBREL521_02404_TODO_23_Q1_000_000",
+          "Answer": "TEXT_JOBREL521_02404_TODO_23_A2_000_000"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -142,32 +135,11 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 402,
-      "Steps": [
-        {
-          "DataId": 1016135,
-          "Position": [-754.696, -182.971, -550.744],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 402,
-      "Steps": [
-        {
-          "DataId": 1016135,
-          "Position": [-754.696, -182.971, -550.744],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_JOBREL521_02404_Q2_000_000",
-              "Answer": "TEXT_JOBREL521_02404_A2_000_001"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     }
   ]
 }

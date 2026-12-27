@@ -5,33 +5,19 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 182,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1003987,
-          "Position": [33.37146, 4.0999947, -151.99518],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "ExcelSheet": "opening/OpeningUldah",
-              "Prompt": "TEXT_OPENINGULDAH_FST_SYSTEM_Q_01",
-              "Answer": "TEXT_OPENINGULDAH_FST_SYSTEM_A_01"
-            }
-          ]
+          "Type": "List",
+          "ExcelSheet": "opening/OpeningUldah",
+          "Prompt": "TEXT_OPENINGULDAH_FST_SYSTEM_Q_01",
+          "Answer": "TEXT_OPENINGULDAH_FST_SYSTEM_A_01"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 182,
-      "Steps": [
-        {
-          "DataId": 1003988,
-          "Position": [21.072632, 7.45, -78.84338],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

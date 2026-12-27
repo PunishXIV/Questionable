@@ -136,7 +136,6 @@ internal sealed class FakeQuestCatalog : IQuestCatalog
 
     public bool TryGetQuest(ElementId questId, [NotNullWhen(true)] out Quest? quest) => _quests.TryGetValue(questId, out quest);
     public bool IsKnownQuest(ElementId questId) => _quests.ContainsKey(questId);
-    public IReadOnlyList<(uint CfcId, ElementId QuestId, int Sequence)> LowPriorityCfcQuests => [];
     public List<QuestInfo> ClassJobQuests { get; } = [];
     public IReadOnlyList<QuestInfo> GetKnownClassJobQuests(Job classJob) => ClassJobQuests;
     public IEnumerable<QuestInfo> GetKnownSocietyStories(EAlliedSociety society) => _quests.Values.Select(x => x.Info)

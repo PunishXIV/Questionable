@@ -1,4 +1,3 @@
-using System.Text.Json;
 using NSubstitute;
 using Questionable.Domain;
 using Questionable.Model.Questing;
@@ -9,9 +8,7 @@ internal static class QuestTestData
 {
     public static Quest LoadQuest(ElementId id, EmbeddedQuest embedded)
     {
-        using var stream = embedded.OpenStream();
-        var root = JsonSerializer.Deserialize<QuestRoot>(stream)!;
-        return CreateQuest(id, [.. root.QuestSequence]);
+        return CreateQuest(id, [.. embedded.ReadFilled().QuestSequence]);
     }
 
     public static Quest CreateQuest(ElementId id, params QuestSequence[] sequences) =>

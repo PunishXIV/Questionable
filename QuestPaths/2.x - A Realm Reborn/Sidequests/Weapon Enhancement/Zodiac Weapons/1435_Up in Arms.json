@@ -40,28 +40,13 @@
       "Steps": [
         {
           "DataId": 1008948,
-          "Position": [405.12, -4.49814, -89.1504],
           "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 255,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1008948,
-          "Position": [405.12, -4.49814, -89.1504],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_JOBREL001_01435_Q1_000_000",
-              "Yes": true,
-              "Type": "YesNo"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     }
   ]
 }

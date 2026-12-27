@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 2003208,
-          "Position": [315.90747, 7.9804688, -36.30127],
           "InteractionType": "UseItem",
           "ItemId": 2001194,
           "RequiredQuestVariables": [null,null,null,null,[
@@ -23,7 +22,6 @@
         },
         {
           "DataId": 2003210,
-          "Position": [357.19836, 10.055664, -36.392822],
           "InteractionType": "UseItem",
           "ItemId": 2001194,
           "RequiredQuestVariables": [null,null,null,null,[
@@ -33,7 +31,6 @@
         },
         {
           "DataId": 2003209,
-          "Position": [382.58936, 14.999573, -64.40839],
           "InteractionType": "UseItem",
           "ItemId": 2001194,
           "RequiredQuestVariables": [null,null,null,null,[
@@ -43,7 +40,6 @@
         },
         {
           "DataId": 2003205,
-          "Position": [493.85828, 7.583679, -147.57],
           "InteractionType": "UseItem",
           "ItemId": 2001194,
           "RequiredQuestVariables": [null,null,null,null,[
@@ -53,7 +49,6 @@
         },
         {
           "DataId": 2003206,
-          "Position": [531.36487, 7.583679, -119.70703],
           "InteractionType": "UseItem",
           "ItemId": 2001194,
           "RequiredQuestVariables": [null,null,null,null,[
@@ -63,7 +58,6 @@
         },
         {
           "DataId": 2003207,
-          "Position": [483.7871, 7.614197, -154.43658],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterItemUse",
           "ItemId": 2001194,

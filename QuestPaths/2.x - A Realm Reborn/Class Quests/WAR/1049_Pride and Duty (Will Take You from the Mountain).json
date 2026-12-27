@@ -6,66 +6,27 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 128,
-      "Steps": [
-        {
-          "InteractionType": "SwitchClass",
-          "TargetClass": "Marauder"
-        },
-        {
-          "DataId": 1000927,
-          "Position": [-1.2055054, 44.999886, -255.8786],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1006761,
-          "Position": [520.2562, 17.62488, 470.51184],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1006763,
-          "Position": [494.9568, 11.450662, 329.76257],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1006762,
-          "Position": [494.16345, 12.305895, 337.27014],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1006746,
-          "Position": [460.65454, 8.309061, 74.47925],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 1050
-        }
-      ]
+      "NextQuestId": 1050,
+      "Steps": []
     }
   ]
 }

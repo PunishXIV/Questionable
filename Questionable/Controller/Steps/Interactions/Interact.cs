@@ -6,7 +6,6 @@ using FFXIVClientStructs.FFXIV.Client.Game.Character;
 using FFXIVClientStructs.FFXIV.Client.Game.Control;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
-using Questionable.Controller.Steps.Movement;
 using Questionable.Controller.Steps.Shared;
 using static Questionable.Controller.Steps.ITaskExecutor;
 using ObjectKind = Dalamud.Game.ClientState.Objects.Enums.ObjectKind;
@@ -15,7 +14,7 @@ namespace Questionable.Controller.Steps.Interactions;
 
 internal static class Interact
 {
-    // Quest pick-ups here wait forever on the marker check.
+    // Quest pick-ups here wait forever on the marker check; every path had to turn it off.
     private static readonly HashSet<uint> NoOfferMarkerZones =
     [
         212, // The Waking Sands
@@ -95,6 +94,9 @@ internal static class Interact
     {
         public IEnumerable<ITask> CreateAllTasks(Quest quest, QuestSequence sequence, QuestStep step)
         {
+            if (FieldZone.IsEntrance(step))
+                yield break;
+
             if (step.InteractionType is EInteractionType.AcceptQuest or EInteractionType.CompleteQuest
                 or EInteractionType.SinglePlayerDuty)
             {
@@ -180,9 +182,9 @@ internal static class Interact
         uint? PickUpItemId = null,
         uint? TaxiStandId = null,
         SkipStepConditions? SkipConditions = null,
-        List<QuestWorkValue?>? CompletionFlags = null) : ITask
+        IList<QuestWorkValue?>? CompletionFlags = null) : ITask
     {
-        public List<QuestWorkValue?> CompletionFlags { get; } = CompletionFlags ?? [];
+        public IList<QuestWorkValue?> CompletionFlags { get; } = CompletionFlags ?? [];
 
         public bool HasCompletionFlags { get; } =
             Quest != null &&
@@ -429,7 +431,7 @@ internal static class Interact
                     .ThenByDescending(x => jobGearSets.Where(v => v.ClassJob.Equals(x)).Select(v => (int)v.Level).DefaultIfEmpty().Max())
                     .ThenByDescending(x => jobGearSets.Where(v => v.ClassJob.Equals(x)).Select(v => (int)v.ItemLevel).DefaultIfEmpty().Max())];
                 string acceptableJobsText = string.Join(',', acceptableJobs);
-                if (acceptableJobsText != _loggedAcceptableJobs)
+                if (!string.Equals(acceptableJobsText, _loggedAcceptableJobs, StringComparison.Ordinal))
                 {
                     _loggedAcceptableJobs = acceptableJobsText;
                     logger.LogInformation("{QuestId} acceptableJobs: {AcceptableJobs}", Task.Quest.Id, acceptableJobsText);
@@ -638,7 +640,7 @@ internal static class Interact
         {
             None,
             Triggered,
-            Confirmed
+            Confirmed,
         }
     }
 }

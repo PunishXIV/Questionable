@@ -162,7 +162,7 @@ internal sealed unsafe class GameQuestState(
     internal static bool HasAllIngredients(IEnumerable<(uint Item, int Amount)> ingredients, Func<uint, int> owned)
     {
         List<(uint Item, int Amount)> needed = [.. ingredients.Where(x => x.Item != 0 && x.Amount > 0)];
-        return needed.Count > 0 && needed.All(x => owned(x.Item) >= x.Amount);
+        return needed.Count > 0 && needed.TrueForAll(x => owned(x.Item) >= x.Amount);
     }
 
     public short CurrentLevel => PlayerState.Instance()->CurrentLevel;

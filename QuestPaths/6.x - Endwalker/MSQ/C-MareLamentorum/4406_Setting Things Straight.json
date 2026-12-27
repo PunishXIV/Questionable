@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1038936,
-          "Position": [191.48547, 93.90228, -54.306885],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -24,7 +17,6 @@
       "Steps": [
         {
           "DataId": 2012235,
-          "Position": [183.30652, 87.20532, -30.47229],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [
@@ -37,59 +29,23 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 2012433,
-          "Position": [183.30652, 87.17468, -30.380737],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1038936,
-          "Position": [191.48547, 93.90228, -54.306885],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1038937,
-          "Position": [381.7959, -168.00002, -594.62885],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 2012337,
-          "Position": [466.8496, -168.01715, -654.13904],
-          "InteractionType": "Snipe",
-          "Comment": "Find \"Runninway?\""
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1038944,
-          "Position": [361.65405, -168.00002, -628.19867],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

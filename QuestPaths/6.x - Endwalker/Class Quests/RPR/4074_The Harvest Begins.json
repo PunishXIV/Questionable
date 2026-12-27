@@ -5,84 +5,20 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 971,
-      "Steps": [
-        {
-          "InteractionType": "EquipItem",
-          "ItemId": 35760,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": true
-              }
-            }
-          }
-        },
-        {
-          "InteractionType": "CreateGearset",
-          "SkipConditions": {"StepIf": {"ExtraCondition": "NewGamePlus"}}
-        },
-        {
-          "Position": [0.13146536, 0.01480782, -0.7022889],
-          "InteractionType": "UseItem",
-          "ItemId": 35872,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": true
-              }
-            }
-          }
-        },
-        {
-          "InteractionType": "EquipRecommended",
-          "SkipConditions": {"StepIf": {"ExtraCondition": "NewGamePlus"}}
-        },
-        {
-          "InteractionType": "UpdateGearset",
-          "SkipConditions": {"StepIf": {"ExtraCondition": "NewGamePlus"}}
-        },
-        {
-          "DataId": 1037014,
-          "Position": [0.9002075, 0.014807776, -4.3793945],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "DataId": 1036636,
-          "Position": [-264.91187, -5.052193, -371.38934],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "DataId": 1036637,
-          "Position": [-263.84375, -4.9409676, -371.26727],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {"Enabled": true}
-        }
-      ]
+      "SinglePlayerDutyOptions": {"Enabled": true},
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "DataId": 1036629,
-          "Position": [0.77819824, 0.014807776, -1.9684448],
-          "TerritoryId": 971,
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

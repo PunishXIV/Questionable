@@ -5,41 +5,17 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1000629,
-          "Position": [345.51, -5.56958, 343.892],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1000629 (Bodwine)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "Position": [255.883, -1.1046009, 280.503],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "KillEnemyDataIds": [9],
-          "$": "auto: lua overworld enemies -> 9"
-        }
-      ]
+      "Position": [255.883, -1.1046009, 280.503],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1000629,
-          "Position": [345.51, -5.56958, 343.892],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 171,
-          "$": "auto: todo turn-in -> 1000629 (Bodwine)"
-        }
-      ]
+      "NextQuestId": 171,
+      "Steps": []
     }
   ]
 }

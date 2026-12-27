@@ -9,33 +9,18 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1032170,
-          "Position": [25.070557, 13.914338, 755.58093],
-          "InteractionType": "Snipe",
-          "Comment": "Throw Porxies at Beavers"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 816,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1031809,
-          "Position": [-454.3069, 71.43217, 575.1278],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANPIX119_03707_Q1_000_000",
-              "Answer": "TEXT_BANPIX119_03707_A1_000_003"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_BANPIX119_03707_Q1_000_000",
+          "Answer": "TEXT_BANPIX119_03707_A1_000_003"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

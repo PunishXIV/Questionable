@@ -8,21 +8,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 963,
-      "Steps": [
-        {
-          "DataId": 1041514,
-          "Position": [-133.59277, 30.999994, 0.07623291],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKZF020_04275_Q1_000_001",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -67,14 +53,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 963,
-      "Steps": [
-        {
-          "DataId": 1040885,
-          "Position": [-173.05261, 36, 25.589355],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

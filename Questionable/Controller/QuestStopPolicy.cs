@@ -314,7 +314,7 @@ internal sealed class QuestStopPolicy
     }
 
     public void ReportOnlySetAsideLeft(int count) =>
-        Print(_LF("Stopped: the {0} quest(s) left wait on a duty AutoDuty won't run. Run it yourself, then press Start.", count));
+        Print(_LF("Stopped: the {0} quest(s) left wait on something you have to do or get. Hover \"set aside\" in the main window to see what.", count));
 
     public void ReportMainScenarioLocked(IQuestInfo quest, int playerLevel)
     {

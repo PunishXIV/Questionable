@@ -5,56 +5,20 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1022954,
-          "Position": [-658.289, 130, -536.492],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1022954 (Maelstrom officer)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "Position": [-274.23923, 69.26243, -663.6735],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            7565,
-            7512,
-            7224
-          ],
-          "$": "auto: lua enemies spawn here -> 7565, 7512, 7224"
-        }
-      ]
+      "Position": [-274.23923, 69.26243, -663.6735],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1022955,
-          "Position": [-274.574, 69.2851, -663.741],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1022955 (Maelstrom officer)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1022954,
-          "Position": [-658.289, 130, -536.492],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1022954 (Maelstrom officer)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

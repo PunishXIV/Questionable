@@ -10,14 +10,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1001711,
-          "Position": [-241.62665, 18.8, 83.32947],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -25,19 +18,16 @@
       "Steps": [
         {
           "DataId": 1002301,
-          "Position": [-178.2102, 18, 61.41748],
           "InteractionType": "Emote",
           "Emote": "cry"
         },
         {
           "DataId": 1002300,
-          "Position": [-176.9284, 18, 62.363525],
           "InteractionType": "Emote",
           "Emote": "cry"
         },
         {
           "DataId": 1002302,
-          "Position": [-176.71478, 18, 64.34729],
           "InteractionType": "Emote",
           "Emote": "cry"
         }
@@ -45,47 +35,19 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1001711,
-          "Position": [-241.62665, 18.8, 83.32947],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 145,
-      "Steps": [
-        {
-          "DataId": 2001470,
-          "Position": [-24.887512, -25.345276, 321.94995],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1001711,
-          "Position": [-241.62665, 18.8, 83.32947],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_CLSTHM150_00350_Q1_000_1",
-              "Answer": "TEXT_CLSTHM150_00350_A1_000_1"
-            }
-          ],
-          "NextQuestId": 352
-        }
-      ]
+      "NextQuestId": 352,
+      "Steps": []
     }
   ]
 }

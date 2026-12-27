@@ -34,7 +34,7 @@ internal sealed class QuestPathAutoGenerator(QuestGameData gameData, string auth
 
         HashSet<string> attributed =
         [
-            .. analysis.Hints.Values.SelectMany(x => x.EnemyPairs).Select(x => x.Enemy)
+            .. analysis.Hints.Values.SelectMany(x => x.EnemyPairs).Select(x => x.Enemy),
         ];
         _unattributedEnemies.Clear();
         _unattributedEnemies.AddRange(symbols.All.Keys
@@ -54,7 +54,7 @@ internal sealed class QuestPathAutoGenerator(QuestGameData gameData, string auth
         QuestRoot root = new()
         {
             Author = [author],
-            QuestSequence = sequences
+            QuestSequence = sequences,
         };
 
         return new QuestPathResult(quest, root, notes, new Dictionary<QuestStep, string>(_provenance,
@@ -237,7 +237,7 @@ internal sealed class QuestPathAutoGenerator(QuestGameData gameData, string auth
 
             if (step.ComplexCombatData.Count > 0)
             {
-                foreach (uint enemy in enemies.Where(x => !step.ComplexCombatData.Exists(y => y.DataId == x)))
+                foreach (uint enemy in enemies.Where(x => !step.ComplexCombatData.Any(y => y.DataId == x)))
                     step.ComplexCombatData.Add(new ComplexCombatData { DataId = enemy });
             }
             else
@@ -364,7 +364,7 @@ internal sealed class QuestPathAutoGenerator(QuestGameData gameData, string auth
             [
                 .. analysis.Hints.Values
                     .Where(x => x.UsableItemSymbols.Contains(symbol, StringComparer.Ordinal))
-                    .OrderByDescending(x => x.Sequence)
+                    .OrderByDescending(x => x.Sequence),
             ];
 
             bool applied = false;
@@ -527,7 +527,7 @@ internal sealed class QuestPathAutoGenerator(QuestGameData gameData, string auth
             return;
 
         QuestStep? existing = anchorDataId != 0
-            ? sequence.Steps.Find(x => x.DataId == anchorDataId)
+            ? sequence.Steps.FirstOrDefault(x => x.DataId == anchorDataId)
             : null;
 
         QuestStep step = existing ?? new QuestStep(EInteractionType.Combat,
@@ -556,8 +556,8 @@ internal sealed class QuestPathAutoGenerator(QuestGameData gameData, string auth
                     DataId = x,
                     MinimumKillCount = (uint)needed,
                     RewardItemId = itemId,
-                    RewardItemCount = needed
-                })
+                    RewardItemCount = needed,
+                }),
             ];
 
             provenance += string.Create(CultureInfo.InvariantCulture, $"; until {needed}x item {itemId} drops");

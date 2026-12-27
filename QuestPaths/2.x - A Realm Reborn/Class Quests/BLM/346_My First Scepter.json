@@ -6,37 +6,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "InteractionType": "EquipItem",
-          "ItemId": 2055,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": true
-              }
-            }
-          }
-        },
-        {
-          "InteractionType": "CreateGearset",
-          "SkipConditions": {"StepIf": {"ExtraCondition": "NewGamePlus"}}
-        },
-        {
-          "InteractionType": "EquipRecommended",
-          "SkipConditions": {"StepIf": {"ExtraCondition": "NewGamePlus"}}
-        },
-        {
-          "InteractionType": "UpdateGearset",
-          "SkipConditions": {"StepIf": {"ExtraCondition": "NewGamePlus"}}
-        },
-        {
-          "DataId": 1001708,
-          "Position": [-250.3548, 18, 80.88806],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -92,15 +62,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1001708,
-          "Position": [-250.3548, 18, 80.88806],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 351
-        }
-      ]
+      "NextQuestId": 351,
+      "Steps": []
     }
   ]
 }

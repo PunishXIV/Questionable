@@ -1,3 +1,11 @@
-- Bug fix: If you're already close enough to use a skill on a quest target, Questionable now uses it right away. Before, it could stop with an error when the target hangs high up, such as in the archer quest "Violators Will Be Shot". -Kage
-- Change: Questionable now stands at a random free spot near a quest NPC, instead of the same place every time. -Kage
-- Bug fix: When Questionable buys gear, repairs, or returns after you are knocked out, it only says yes to that question. Before, it could also accept something else that was open, such as a party invite. -Kage
+- Feature: Questionable now melds the materia a quest asks for, such as in crafter class quests and the "A Relic Reborn" quests. It only melds when that can't fail, and unlocks melding first if you don't have it yet. -Kage
+- Feature: For quests in the Bozjan Southern Front and Zadnor, Questionable now enters the zone by itself. It also leaves Bozja, Zadnor and Eureka again when the next step is somewhere else. -Kage
+- Feature: New setting "Try quests without a path" (Questing page, off by default): Questionable also does quests nobody has made a path for, when the game itself says clearly what to do. Nobody has tested these, so stay at your keyboard; the journal marks them with a flask. -Kage
+- Feature: New setting "Pick up basic unlocks" (on by default): does the four short quests for dyes, glamour, the challenge log and materia. -Kage
+- Change: For more than half of all quests, Questionable now reads what to do from the game itself instead of a handmade path. If it can't tell what to do, it stops and tells you. -Kage
+- Change: Role quests have their own switch, separate from class and job quests. -Kage
+- Change: When something is missing for a quest, such as materia, Questionable sets it aside, goes on with other quests and comes back once you have it. Hover "set aside" in the main window to see what each quest waits for. -Kage
+- Change: Optional raids and dungeons no longer hold up your other quests. The setting for it is gone. -Kage
+- Change: Questionable no longer stops when you enter an area such as Bozja, Eureka, the Diadem or a deep dungeon. -Kage
+- Change: In the phantom weapon quests "Wrought by Hands Phantasmal", "A Phantom Reborn" and "A Phantom Unveiled", Questionable now buys the items to hand in with your tomestones (1,500 per quest). -Kage
+- Change: The society dailies tooltip now says that the number is per day. -Kage

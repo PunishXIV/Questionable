@@ -16,7 +16,6 @@
       "Steps": [
         {
           "DataId": 1028922,
-          "Position": [-320.685, 15.2436, 193.48],
           "InteractionType": "Say",
           "ChatMessage": {
             "Key": "TEXT_LUCKZE007_03441_SYSTEM_100_011"
@@ -30,7 +29,6 @@
       "Steps": [
         {
           "DataId": 1029141,
-          "Position": [-469.273, 4.36047, 260.421],
           "InteractionType": "Say",
           "ChatMessage": {
             "Key": "TEXT_LUCKZE007_03441_SYSTEM_100_021"
@@ -40,26 +38,19 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 817,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1027746,
-          "Position": [-94.6742, -19.5428, 334.733],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKZE007_03441_Q1_000_020",
-              "Answer": "TEXT_LUCKZE007_03441_A1_000_021"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKZE007_03441_Q1_000_020",
-              "Answer": "TEXT_LUCKZE007_03441_A1_000_022"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKZE007_03441_Q1_000_020",
+          "Answer": "TEXT_LUCKZE007_03441_A1_000_021"
+        },
+        {
+          "Type": "List",
+          "Prompt": "TEXT_LUCKZE007_03441_Q1_000_020",
+          "Answer": "TEXT_LUCKZE007_03441_A1_000_022"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

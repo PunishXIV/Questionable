@@ -9,95 +9,36 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1024896,
-          "Position": [-630.2129, 130.26343, -452.20117],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 635,
-      "Steps": [
-        {
-          "DataId": 1024897,
-          "Position": [-76.40198, -5.32758e-12, -48.233826],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1024952,
-          "Position": [12.008789, 55.97821, 237.96448],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1024900,
-          "Position": [-50.980408, 56.02146, 218.46338],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1024901,
-          "Position": [-80.52191, 56.021286, 231.40308],
-          "InteractionType": "Action",
-          "Action": "Buffet (Griffin)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1024901,
-          "Position": [-80.52191, 56.021286, 231.40308],
-          "InteractionType": "Action",
-          "Action": "Buffet (Griffin)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1024901,
-          "Position": [-80.52191, 56.021286, 231.40308],
-          "InteractionType": "Action",
-          "Action": "Buffet (Griffin)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1024901,
-          "Position": [-80.52191, 56.021286, 231.40308],
-          "Mount": false,
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Mount": false,
+      "Steps": []
     }
   ]
 }

@@ -15,6 +15,7 @@ internal sealed class DalamudInitializer : IDisposable
     private readonly PartyWatchDog _partyWatchDog;
     private readonly IDalamudPluginInterface _pluginInterface;
     private readonly QuestController _questController;
+    private readonly QuestRegistry _questRegistry;
     private readonly QuestWindow _questWindow;
     private readonly IChatGui _chatGui;
     private readonly IToastGui _toastGui;
@@ -27,6 +28,7 @@ internal sealed class DalamudInitializer : IDisposable
         IDalamudPluginInterface pluginInterface,
         IFramework framework,
         QuestController questController,
+        QuestRegistry questRegistry,
         MovementController movementController,
         WindowSystem windowSystem,
         OneTimeSetupWindow oneTimeSetupWindow,
@@ -49,6 +51,7 @@ internal sealed class DalamudInitializer : IDisposable
         _pluginInterface = pluginInterface;
         _framework = framework;
         _questController = questController;
+        _questRegistry = questRegistry;
         _movementController = movementController;
         _windowSystem = windowSystem;
         _oneTimeSetupWindow = oneTimeSetupWindow;
@@ -104,6 +107,7 @@ internal sealed class DalamudInitializer : IDisposable
 
     private void FrameworkUpdate(IFramework framework)
     {
+        _questRegistry.Update();
         _partyWatchDog.Update();
         _questController.Update();
 
@@ -156,7 +160,7 @@ internal sealed class DalamudInitializer : IDisposable
     }
 
     // Rotation plugins can raise the same toast many times a second.
-    internal static bool Repeats(string text, string? last, TimeSpan quiet) => text == last && quiet < TimeSpan.FromSeconds(5);
+    internal static bool Repeats(string text, string? last, TimeSpan quiet) => string.Equals(text, last, StringComparison.Ordinal) && quiet < TimeSpan.FromSeconds(5);
 
     private void ToggleQuestWindow()
     {

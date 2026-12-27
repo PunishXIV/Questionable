@@ -5,26 +5,11 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 1041122,
-          "Position": [134.844, -13.286316, 649.8054],
-          "InteractionType": "AcceptQuest",
-          "$": "this thing starts out in the boonies"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 1041119,
-          "Position": [135.85095, -17.135998, 567.8645],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -32,7 +17,6 @@
       "Steps": [
         {
           "DataId": 1041119,
-          "Position": [135.85095, -17.135998, 567.8645],
           "InteractionType": "Interact"
         },
         {
@@ -58,15 +42,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 1041119,
-          "Position": [135.85095, -17.135998, 567.8645],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 4218
-        }
-      ]
+      "NextQuestId": 4218,
+      "Steps": []
     }
   ]
 }

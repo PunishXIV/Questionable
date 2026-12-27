@@ -6,5 +6,5 @@ namespace Questionable.Model.Questing;
 public enum EJumpType
 {
     SingleJump,
-    RepeatedJumps
+    RepeatedJumps,
 }

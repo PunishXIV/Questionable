@@ -66,8 +66,8 @@ public sealed class QuestStep
     public byte? Battlehorn { get; set; }
 
     public EEnemySpawnType? EnemySpawnType { get; set; }
-    public List<uint> KillEnemyDataIds { get; set; } = [];
-    public List<ComplexCombatData> ComplexCombatData { get; set; } = [];
+    public IList<uint> KillEnemyDataIds { get; set; } = [];
+    public IList<ComplexCombatData> ComplexCombatData { get; set; } = [];
     public CombatItemUse? CombatItemUse { get; set; }
     public float? CombatDelaySecondsAtStart { get; set; }
 
@@ -77,14 +77,14 @@ public sealed class QuestStep
     public byte SinglePlayerDutyIndex => SinglePlayerDutyOptions?.Index ?? 0;
     public SkipConditions? SkipConditions { get; set; }
 
-    public List<List<QuestWorkValue>?> RequiredQuestVariables { get; set; } = new();
-    public List<EExtendedClassJob> RequiredCurrentJob { get; set; } = [];
-    public List<EExtendedClassJob> RequiredQuestAcceptedJob { get; set; } = [];
-    public List<GatheredItem> ItemsToGather { get; set; } = [];
+    public IList<IList<QuestWorkValue>?> RequiredQuestVariables { get; set; } = [];
+    public IList<EExtendedClassJob> RequiredCurrentJob { get; set; } = [];
+    public IList<EExtendedClassJob> RequiredQuestAcceptedJob { get; set; } = [];
+    public IList<GatheredItem> ItemsToGather { get; set; } = [];
     public ushort? GatheringPoint { get; set; }
-    public List<QuestWorkValue?> CompletionQuestVariablesFlags { get; set; } = [];
-    public List<DialogueChoice> DialogueChoices { get; set; } = [];
-    public List<uint> PointMenuChoices { get; set; } = [];
+    public IList<QuestWorkValue?> CompletionQuestVariablesFlags { get; set; } = [];
+    public IList<DialogueChoice> DialogueChoices { get; set; } = [];
+    public IList<uint> PointMenuChoices { get; set; } = [];
     public PurchaseMenu? PurchaseMenu { get; set; }
 
     [JsonConverter(typeof(ElementIdConverter))]
@@ -105,7 +105,7 @@ public sealed class QuestStep
         {
             EInteractionType.WalkTo => 0.25f,
             EInteractionType.AttuneAetheryte or EInteractionType.RegisterFreeOrFavoredAetheryte => 10f,
-            var _ => DefaultStopDistance
+            var _ => DefaultStopDistance,
         };
     }
 }

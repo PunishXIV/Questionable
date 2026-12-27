@@ -5,36 +5,21 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 351,
-      "Steps": [
-        {
-          "DataId": 1025549,
-          "Position": [1.4800415, -1.1041565E-05, -11.734253],
-          "TargetTerritoryId": 351,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 351,
-      "Steps": [
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "DialogueChoices": [
         {
-          "DataId": 2009467,
-          "Position": [-5.189492, 0.4746897, 0.3689831],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          },
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_STMBDD107_03076_Q1_100_012",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_STMBDD107_03076_Q1_100_012",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2

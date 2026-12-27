@@ -10,34 +10,8 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "InteractionType": "CreateGearset",
-          "SkipConditions": {"StepIf": {"ExtraCondition": "NewGamePlus"}}
-        },
-        {
-          "InteractionType": "EquipRecommended",
-          "SkipConditions": {"StepIf": {"ExtraCondition": "NewGamePlus"}}
-        },
-        {
-          "InteractionType": "UpdateGearset",
-          "SkipConditions": {"StepIf": {"ExtraCondition": "NewGamePlus"}}
-        },
-        {
-          "DataId": 1001709,
-          "Position": [-240.4975, 18.7, 85.58777],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_CLSTHM020_00345_Q1_001_1",
-              "Yes": true
-            }
-          ],
-          "NextQuestId": 351
-        }
-      ]
+      "NextQuestId": 351,
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -93,15 +67,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1001708,
-          "Position": [-250.3548, 18, 80.88806],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 351
-        }
-      ]
+      "NextQuestId": 351,
+      "Steps": []
     }
   ]
 }

@@ -13,29 +13,18 @@
       "Steps": [
         {
           "DataId": 1030838,
-          "Position": [-285.90833, 40.324036, 444.41882],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 3404
         },
         {
           "DataId": 2009828,
-          "Position": [133.40955, -0.015319824, 455.9242],
           "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 2,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 649,
-            "Enabled": true
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
@@ -43,7 +32,6 @@
       "Steps": [
         {
           "DataId": 1031669,
-          "Position": [-300.0077, 1.4994799, 182.8794],
           "Mount": false,
           "InteractionType": "CompleteQuest"
         }

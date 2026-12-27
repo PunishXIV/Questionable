@@ -49,7 +49,9 @@ public sealed class CraftingBatchTests
     [InlineData(4850u)]
     public void Culinarian268_FinalGroupFromAnyStep(uint itemId)
     {
-        var task = LoadTask(268, itemId);
+        QuestStep[] steps = [.. new uint[] { 5522, 4712, 4733, 4850, 4749 }.Select(x => CraftStep(x, 1))];
+        var quest = QuestTestData.CreateQuest(new QuestId(268), QuestTestData.Seq(255, steps));
+        var task = new Craft.Task(quest, 255, steps.Single(x => x.ItemId == itemId));
         var outputs = CraftingBatch.Resolve(task, Culinarian268Outputs);
 
         Assert.NotNull(outputs);
@@ -62,7 +64,7 @@ public sealed class CraftingBatchTests
         if (itemId == 4850)
         {
             var sequence = task.Quest.FindSequence(task.Sequence)!;
-            Assert.True(sequence.Steps.FindIndex(x => x.ItemId == 4712) < sequence.Steps.IndexOf(task.Step));
+            Assert.True(sequence.Steps.IndexOf(sequence.Steps.First(x => x.ItemId == 4712)) < sequence.Steps.IndexOf(task.Step));
             Assert.Equal(0, inventory.GetValueOrDefault(4850u));
         }
     }
@@ -91,7 +93,8 @@ public sealed class CraftingBatchTests
     public void MissingFinalOutputInBlock_RejectsList()
     {
         var task = LoadTask(538, 1937);
-        task.Quest.FindSequence(task.Sequence)!.Steps.RemoveAll(x => x.ItemId == 2039);
+        IList<QuestStep> steps = task.Quest.FindSequence(task.Sequence)!.Steps;
+        steps.Remove(steps.Single(x => x.ItemId == 2039));
 
         Assert.Null(CraftingBatch.Resolve(task, Carpenter538Outputs));
     }
@@ -267,9 +270,10 @@ public sealed class CraftingBatchTests
 
     private static Craft.Task LoadTask(ushort questId, uint? itemId)
     {
-        string resource = typeof(EmbeddedQuest).Assembly.GetManifestResourceNames()
-            .Single(x => x.Contains($"/{questId}_", StringComparison.Ordinal));
-        var quest = QuestTestData.LoadQuest(new QuestId(questId), new EmbeddedQuest(resource));
+        string? resource = typeof(EmbeddedQuest).Assembly.GetManifestResourceNames()
+            .SingleOrDefault(x => x.Contains($"/{questId}_", StringComparison.Ordinal));
+        QuestRoot root = resource != null ? new EmbeddedQuest(resource).ReadFilled() : EmbeddedQuest.ReadListed(questId);
+        var quest = QuestTestData.CreateQuest(new QuestId(questId), [.. root.QuestSequence]);
         var craft = quest.AllSteps().Single(x => x.Step.InteractionType == EInteractionType.Craft && x.Step.ItemId == itemId);
         return new Craft.Task(quest, craft.Sequence.Sequence, craft.Step);
     }

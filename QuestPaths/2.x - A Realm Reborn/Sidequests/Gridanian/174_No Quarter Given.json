@@ -5,44 +5,16 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1000612,
-          "Position": [357.983, 8.93414, 214.492],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1000612 (Guithrit)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "Position": [233.923, -1.0883999, 230.038],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "KillEnemyDataIds": [
-            743,
-            744,
-            745
-          ],
-          "$": "auto: lua overworld enemies -> 743, 744, 745"
-        }
-      ]
+      "Position": [233.923, -1.0883999, 230.038],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1000612,
-          "Position": [357.983, 8.93414, 214.492],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1000612 (Guithrit)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

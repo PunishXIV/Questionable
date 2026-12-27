@@ -1,7 +1,7 @@
 using System.Numerics;
-using Questionable.AutoGen;
 using Dalamud.Plugin.Services;
 using NSubstitute;
+using Questionable.AutoGen;
 using Questionable.Controller.Steps.Shared;
 using Questionable.Data;
 using Questionable.Domain;
@@ -77,5 +77,28 @@ public sealed class AetherCurrentZoneTests
         AetherCurrentData.Spot spot = currents.Spots(397).Single(x => x.Id == 2818057);
         Assert.Equal(2006189u, spot.DataId);
         Assert.True(Vector3.Distance(new(-332.9f, 126.8f, -30f), spot.Position) < 1);
+    }
+
+    [GameDataFact]
+    public void OpenedZone_HasQuestAfterIt()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+        StageTargets stages = GameStages.Create(gameData);
+        Dictionary<ushort, ushort[]> previous = gameData.Quests.Where(x => x.RowId > 0x10000 && !x.Name.IsEmpty)
+            .ToDictionary(x => (ushort)(x.RowId - 0x10000), x => x.PreviousQuest.Where(y => y.RowId > 0x10000).Select(y => (ushort)(y.RowId - 0x10000)).ToArray());
+        HashSet<ushort> Before(ushort quest)
+        {
+            HashSet<ushort> found = [];
+            Stack<ushort> open = new([quest]);
+            while (open.TryPop(out ushort next))
+                foreach (ushort earlier in previous.GetValueOrDefault(next, []).Where(found.Add))
+                    open.Push(earlier);
+            return found;
+        }
+
+        Assert.All(QuestData.AetherCurrentZoneQuests, zone => Assert.Contains(previous.Where(x => x.Value.Any(zone.Value.Contains)),
+            x => zone.Value.All(Before(x.Key).Contains) &&
+                 stages.For(x.Key, 0) is [{ Type: EInteractionType.AcceptQuest } accept] && accept.Position != Vector3.Zero));
     }
 }

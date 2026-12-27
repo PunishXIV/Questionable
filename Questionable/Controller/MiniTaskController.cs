@@ -360,12 +360,10 @@ internal abstract class MiniTaskController<T> : IDisposable
         if (_taskQueue.AllTasksComplete)
             return;
 
+        // A redo here would cancel MappingTheRealm's route while it retries the teleport itself.
         if (_taskQueue.CurrentTaskExecutor is QuestBattle.WaitForExitExecutor
-            or Duty.StartAutoDutyExecutor)
-            return;
-
-        // A redo would cancel the route while MappingTheRealm retries the teleport itself.
-        if (_taskQueue.CurrentTaskExecutor is Steps.Movement.Travel.Executor)
+            or Duty.StartAutoDutyExecutor
+            or Steps.Movement.Travel.Executor)
             return;
 
         if (!CanStartNextTask())

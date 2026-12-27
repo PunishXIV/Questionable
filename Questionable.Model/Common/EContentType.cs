@@ -42,5 +42,5 @@ public enum EContentType
     ChaoticRaid,
     OccultCrescent,
     Unknown4,
-    Unknown5
+    Unknown5,
 }

@@ -42,37 +42,15 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 153,
-      "Steps": [
-        {
-          "DataId": 2002258,
-          "Position": [42.923584, 4.2266846, 48.05066],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 153,
-      "Steps": [
-        {
-          "DataId": 2002258,
-          "Position": [42.923584, 4.2266846, 48.05066],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 153,
-      "Steps": [
-        {
-          "DataId": 2002258,
-          "Position": [42.923584, 4.2266846, 48.05066],
-          "InteractionType": "Emote",
-          "Emote": "kneel"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

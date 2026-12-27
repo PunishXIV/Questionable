@@ -9,47 +9,20 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 622,
-      "Steps": [
-        {
-          "DataId": 1019382,
-          "Position": [496.5437, 40.859642, -510.58215],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 622,
-      "Steps": [
-        {
-          "DataId": 1021634,
-          "Position": [547.0206, 38.87306, -484.2146],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 622,
-      "Steps": [
-        {
-          "Position": [545.6276, 38.841972, -482.91553],
-          "InteractionType": "Emote",
-          "Emote": "victorypose"
-        }
-      ]
+      "Position": [545.6276, 38.841972, -482.91553],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 622,
-      "Steps": [
-        {
-          "DataId": 1020539,
-          "Position": [498.2832, 40.836098, -508.20172],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

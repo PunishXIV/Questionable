@@ -8,21 +8,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1189,
-      "Steps": [
-        {
-          "DataId": 1051053,
-          "Position": [257.1908, -165.78062, 146.74597],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGZD105_05104_SYSTEM_100_004",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -51,14 +37,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1189,
-      "Steps": [
-        {
-          "DataId": 1051054,
-          "Position": [83.32947, -157.21858, -67.64331],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -66,7 +45,6 @@
       "Steps": [
         {
           "DataId": 2014259,
-          "Position": [65.049194, -184.1612, -70.237305],
           "Mount": false,
           "InteractionType": "Interact"
         }

@@ -2,9 +2,9 @@ namespace Questionable;
 
 internal sealed class PluginLifetime : IAsyncDisposable
 {
-#pragma warning disable CA2213 // Dispose can run more than once, so this is kept.
-    private readonly SemaphoreSlim _gate = new(1, 1);
-#pragma warning restore CA2213
+    private readonly Lock _lock = new();
+    private readonly TaskCompletionSource _initialized = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private Task? _disposal;
     private IAsyncDisposable? _services;
     private Func<ValueTask>? _stopEventSources;
     private Action? _releaseGlobals;
@@ -15,10 +15,10 @@ internal sealed class PluginLifetime : IAsyncDisposable
     internal async Task InitializeAsync(Func<Task> initialize, Func<ValueTask> stopEventSources,
         Action releaseGlobals, Action<Exception> logCleanupError, CancellationToken cancellationToken)
     {
-        await _gate.WaitAsync(cancellationToken).ConfigureAwait(false);
-        try
+        cancellationToken.ThrowIfCancellationRequested();
+        lock (_lock)
         {
-            ObjectDisposedException.ThrowIf(_disposed, this);
+            ObjectDisposedException.ThrowIf(_disposed || _disposal != null, this);
             if (_initializationStarted)
                 throw new InvalidOperationException("Plugin initialization has already started.");
 
@@ -26,20 +26,21 @@ internal sealed class PluginLifetime : IAsyncDisposable
             _stopEventSources = stopEventSources;
             _releaseGlobals = releaseGlobals;
             _logCleanupError = logCleanupError;
-            try
-            {
-                await initialize().ConfigureAwait(false);
-                cancellationToken.ThrowIfCancellationRequested();
-            }
-            catch
-            {
-                await DisposeCoreAsync().ConfigureAwait(false);
-                throw;
-            }
+        }
+
+        try
+        {
+            await initialize().ConfigureAwait(false);
+            cancellationToken.ThrowIfCancellationRequested();
+        }
+        catch
+        {
+            await DisposeCoreAsync().ConfigureAwait(false);
+            throw;
         }
         finally
         {
-            _gate.Release();
+            _initialized.SetResult();
         }
     }
 
@@ -51,17 +52,17 @@ internal sealed class PluginLifetime : IAsyncDisposable
         _services = services;
     }
 
-    public async ValueTask DisposeAsync()
+    public ValueTask DisposeAsync()
     {
-        await _gate.WaitAsync().ConfigureAwait(false);
-        try
-        {
-            await DisposeCoreAsync().ConfigureAwait(false);
-        }
-        finally
-        {
-            _gate.Release();
-        }
+        lock (_lock)
+            return new(_disposal ??= DisposeOnceAsync(_initializationStarted));
+    }
+
+    private async Task DisposeOnceAsync(bool initializationStarted)
+    {
+        if (initializationStarted)
+            await _initialized.Task.ConfigureAwait(false);
+        await DisposeCoreAsync().ConfigureAwait(false);
     }
 
     private async ValueTask DisposeCoreAsync()

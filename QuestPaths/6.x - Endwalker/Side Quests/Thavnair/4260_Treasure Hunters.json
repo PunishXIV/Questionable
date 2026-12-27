@@ -8,40 +8,26 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 957,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1040851,
-          "Position": [389.347, 3.11688, -278.657],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKZF005_04260_Q1_000_000",
-              "Answer": "TEXT_AKTKZF005_04260_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKZF005_04260_Q1_000_000",
+          "Answer": "TEXT_AKTKZF005_04260_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 957,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1040861,
-          "Position": [150.31, 11.2888, 94.6108],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKZF005_04260_Q1_001_000",
-              "Answer": "TEXT_AKTKZF005_04260_A1_001_001",
-              "AnswerIsRegularExpression": true
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKZF005_04260_Q1_001_000",
+          "Answer": "TEXT_AKTKZF005_04260_A1_001_001",
+          "AnswerIsRegularExpression": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -57,14 +43,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1040861,
-          "Position": [150.31, 11.2888, 94.6108],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

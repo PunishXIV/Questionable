@@ -14,79 +14,29 @@
         },
         {
           "DataId": 1009943,
-          "Position": [-153.36847, -129.4397, 265.88843],
           "InteractionType": "AcceptQuest"
         }
       ]
     },
     {
       "Sequence": 1,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1010602,
-          "Position": [-1.449646, 66.48521, 46.28064],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1010603,
-          "Position": [-67.36859, 70.39888, 11.032227],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_JOBNIN300_00212_Q1_000_000",
-              "Answer": "TEXT_JOBNIN300_00212_A1_000_001"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1010607,
-          "Position": [97.42883, 68.34448, -2.3651733],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 139,
-      "Steps": [
-        {
-          "DataId": 1010611,
-          "Position": [585.1987, -2.4988298, 221.85083],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1010615,
-          "Position": [-8.529846, 39.569904, 260.8529],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_JOBNIN300_00212_Q2_000_000",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
@@ -94,30 +44,15 @@
       "Steps": [
         {
           "DataId": 1010601,
-          "Position": [-14.755493, 41.39178, 258.13684],
           "TargetTerritoryId": 137,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_JOBNIN300_00212_Q3_000_000",
-              "Answer": "TEXT_JOBNIN300_00212_A3_000_001"
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 255,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1010139,
-          "Position": [-33.218933, -24.674446, 257.98413],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 213
-        }
-      ]
+      "NextQuestId": 213,
+      "Steps": []
     }
   ]
 }

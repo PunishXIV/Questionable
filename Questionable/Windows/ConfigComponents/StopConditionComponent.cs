@@ -39,7 +39,7 @@ internal sealed class StopConditionComponent : ConfigComponent
         _clientState = clientState;
 
         _completeQuestSelector = questSelector;
-        _completeQuestSelector.SuggestionPredicate = quest => configuration.Stop.QuestsToStopAfter.All(x => x != quest.Id);
+        _completeQuestSelector.SuggestionPredicate = quest => configuration.Stop.QuestsToStopAfter.TrueForAll(x => x != quest.Id);
         _completeQuestSelector.DefaultPredicate = quest =>
             quest.Info.IsMainScenarioQuest && !questFunctions.IsQuestComplete(quest.Id) &&
             !questFunctions.IsQuestUnobtainable(quest.Id);
@@ -51,7 +51,7 @@ internal sealed class StopConditionComponent : ConfigComponent
 
         _acceptQuestSelector = new QuestSelector(questRegistry)
         {
-            SuggestionPredicate = quest => configuration.Stop.QuestsToStopWhenAccepted.All(x => x != quest.Id),
+            SuggestionPredicate = quest => configuration.Stop.QuestsToStopWhenAccepted.TrueForAll(x => x != quest.Id),
             DefaultPredicate = quest =>
                     quest.Info.IsMainScenarioQuest && !questFunctions.IsQuestAcceptedOrComplete(quest.Id) &&
                     !questFunctions.IsQuestUnobtainable(quest.Id),
@@ -59,7 +59,7 @@ internal sealed class StopConditionComponent : ConfigComponent
                 {
                     configuration.Stop.QuestsToStopWhenAccepted.Add(quest.Id);
                     Save();
-                }
+                },
         };
     }
 
@@ -293,7 +293,7 @@ internal sealed class StopConditionComponent : ConfigComponent
             foreach (string name in Configuration.Priority.Presets.Keys)
             {
                 string id = PriorityPresets.CustomPrefix + name;
-                if (ImGui.Selectable(name, presetId == id))
+                if (ImGui.Selectable(name, string.Equals(presetId, id, StringComparison.Ordinal)))
                     picked = id;
             }
         }
@@ -307,14 +307,14 @@ internal sealed class StopConditionComponent : ConfigComponent
             foreach (PriorityPresets.Preset preset in group)
             {
                 string id = PriorityPresets.BuiltInPrefix + preset.Key;
-                if (ImGui.Selectable(preset.Short ?? preset.Name, presetId == id))
+                if (ImGui.Selectable(preset.Short ?? preset.Name, string.Equals(presetId, id, StringComparison.Ordinal)))
                     picked = id;
             }
         }
 
         ImGui.EndCombo();
 
-        if (picked != presetId)
+        if (!string.Equals(picked, presetId, StringComparison.Ordinal))
         {
             Configuration.Stop.SetPreset(questId, picked);
             Save();

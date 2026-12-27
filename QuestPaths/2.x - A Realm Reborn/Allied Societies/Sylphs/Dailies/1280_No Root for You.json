@@ -56,7 +56,6 @@
         {
           "Comment": "Shifty Conjurer",
           "DataId": 1008311,
-          "Position": [92.48486, -26.517061, -363.9124],
           "InteractionType": "Combat",
           "GroundTarget": true,
           "ItemId": 2001155,
@@ -99,7 +98,6 @@
         {
           "Comment": "Shifty Merchant",
           "DataId": 1008423,
-          "Position": [118.73035, -21.530518, -297.71887],
           "InteractionType": "Combat",
           "GroundTarget": true,
           "ItemId": 2001155,

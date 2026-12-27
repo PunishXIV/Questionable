@@ -36,17 +36,6 @@ internal sealed class ExcelFunctions(IDataManager dataManager, ISeStringEvaluato
         text.Any(x => x.Type == ReadOnlySePayloadType.Macro &&
                       x.MacroCode is not (MacroCode.NewLine or MacroCode.NonBreakingSpace or MacroCode.Hyphen or MacroCode.SoftHyphen));
 
-    private string? QuestSheetName(Quest quest) =>
-        _dataManager.GetExcelSheet<Lumina.Excel.Sheets.Quest>().GetRowOrDefault((uint)quest.Id.Value + 0x10000) is { } row
-            ? string.Create(CultureInfo.InvariantCulture, $"quest/{(quest.Id.Value / 100):000}/{row.Id}")
-            : null;
-
-    public IEnumerable<string> GetQuestTexts(Quest quest) =>
-        quest.Id is QuestId && QuestSheetName(quest) is { } name
-            ? _dataManager.GetExcelSheet<QuestDialogueText>(name: name).Select(x => x.Value).OrderBy(HasGameMacros)
-                .Select(x => Render(x, y => seStringEvaluator.Evaluate(y).ExtractText()))
-            : [];
-
     public ReadOnlySeString? GetRawDialogueText(Quest? currentQuest, string? excelSheetName, string key)
     {
         if (currentQuest != null && excelSheetName == null)
@@ -71,6 +60,17 @@ internal sealed class ExcelFunctions(IDataManager dataManager, ISeStringEvaluato
             throw new SheetNotFoundException($"Sheet '{excelSheetName}' not found", nameof(excelSheetName), e);
         }
     }
+
+    private string? QuestSheetName(Quest quest) =>
+        _dataManager.GetExcelSheet<Lumina.Excel.Sheets.Quest>().GetRowOrDefault((uint)quest.Id.Value + 0x10000) is { } row
+            ? string.Create(CultureInfo.InvariantCulture, $"quest/{(quest.Id.Value / 100):000}/{row.Id}")
+            : null;
+
+    public IEnumerable<string> GetQuestTexts(Quest quest) =>
+        quest.Id is QuestId && QuestSheetName(quest) is { } name
+            ? _dataManager.GetExcelSheet<QuestDialogueText>(name: name).Select(x => x.Value).OrderBy(HasGameMacros)
+                .Select(x => Render(x, y => seStringEvaluator.Evaluate(y).ExtractText()))
+            : [];
 
     public StringOrRegex GetDialogueTextByRowId(string? excelSheet, uint rowId, bool isRegex)
     {

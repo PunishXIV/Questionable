@@ -9,36 +9,15 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1022384,
-          "Position": [76.920654, 62.19928, -669.4591],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 620,
-      "Steps": [
-        {
-          "DataId": 1022387,
-          "Position": [49.94275, 118.155785, -746.0899],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 620,
-      "Steps": [
-        {
-          "DataId": 1022390,
-          "Position": [51.132935, 118.44431, -789.27295],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -63,7 +42,6 @@
       "Steps": [
         {
           "DataId": 2008451,
-          "Position": [46.555176, 117.997925, -784.2374],
           "InteractionType": "Action",
           "Action": "Dragon Kick"
         }
@@ -75,7 +53,6 @@
       "Steps": [
         {
           "DataId": 2008451,
-          "Position": [46.555176, 117.997925, -784.2374],
           "InteractionType": "Action",
           "Action": "Demolish"
         }
@@ -83,15 +60,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 620,
-      "Steps": [
-        {
-          "DataId": 1022390,
-          "Position": [51.132935, 118.44431, -789.27295],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 2428
-        }
-      ]
+      "NextQuestId": 2428,
+      "Steps": []
     }
   ]
 }

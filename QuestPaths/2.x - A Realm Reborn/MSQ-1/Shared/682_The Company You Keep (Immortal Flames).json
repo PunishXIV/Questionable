@@ -5,65 +5,29 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 212,
-      "Steps": [
-        {
-          "DataId": 1004883,
-          "Position": [37.88806, 1.2000012, 4.135132],
-          "TargetTerritoryId": 212,
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_MANWIL302_00682_Q1_000_1",
-              "Type": "YesNo",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 130,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1002391,
-          "Position": [-144.39618, 4.1, -107.22516],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_MANWIL302_00682_Q2_000_1",
-              "Answer": "TEXT_MANWIL302_00682_A2_000_2"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_MANWIL302_00682_Q2_000_1",
+          "Answer": "TEXT_MANWIL302_00682_A2_000_2"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 140,
-      "Steps": [
-        {
-          "DataId": 1004887,
-          "Position": [160.7843, 54.85158, -45.609253],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1002391,
-          "Position": [-144.39618, 4.1, -107.22516],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

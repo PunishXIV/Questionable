@@ -8,22 +8,9 @@
 		  "Steps": []
 		},
 		{
-			"Sequence": 1,
-			"TerritoryId": 402,
-			"Steps": [
-				{
-					"Position": [517.51276, -40.378292, -785.99677],
-					"InteractionType": "Combat",
-					"EnemySpawnType": "OverworldEnemies",
-					"ComplexCombatData": [
-						{
-							"DataId": 4141,
-							"MinimumKillCount": 2
-						}
-					],
-					"$": "FATE spawns on top of the suggested area, so we move a bit east."
-				}
-			]
+		  "Sequence": 1,
+		  "Position": [517.51276, -40.378292, -785.99677],
+		  "Steps": []
 		},
 		{
 		  "Sequence": 255,

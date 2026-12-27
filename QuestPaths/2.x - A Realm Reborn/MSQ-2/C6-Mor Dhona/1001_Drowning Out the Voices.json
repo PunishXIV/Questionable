@@ -14,7 +14,6 @@
       "Steps": [
         {
           "DataId": 2002232,
-          "Position": [-146.92914, 0.47296143, -616.0525],
           "InteractionType": "Combat",
           "DelaySecondsAtStart": 2,
           "EnemySpawnType": "AfterItemUse",
@@ -27,7 +26,6 @@
         },
         {
           "DataId": 2002233,
-          "Position": [-202.07526, 3.8909912, -625.90985],
           "InteractionType": "UseItem",
           "ItemId": 2000766,
           "$": "QW: 32 16 1 16 0 80",
@@ -35,7 +33,6 @@
         },
         {
           "DataId": 2002234,
-          "Position": [-216.81549, 5.6915283, -637.4762],
           "InteractionType": "UseItem",
           "ItemId": 2000766,
           "$": "48 17 1 16 0 88",
@@ -43,7 +40,6 @@
         },
         {
           "DataId": 2002230,
-          "Position": [-171.52673, 4.0131226, -655.787],
           "InteractionType": "Combat",
           "DelaySecondsAtStart": 2,
           "EnemySpawnType": "AfterItemUse",
@@ -56,7 +52,6 @@
         },
         {
           "DataId": 2002231,
-          "Position": [-174.91425, 10.757568, -603.8148],
           "InteractionType": "UseItem",
           "ItemId": 2000766,
           "DelaySecondsAtStart": 2

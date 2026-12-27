@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1002445,
-          "Position": [136.85, 58.9528, 937.438],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1002445 (Rostnzeh)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -29,15 +21,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1002237,
-          "Position": [167.559, 14.0959, 683.925],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1002237 (Ghimthota)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

@@ -9,25 +9,11 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 1040666,
-          "Position": [-294.20923, 21.732546, 485.67932],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 1040667,
-          "Position": [323.26233, -9.523699, 251.88062],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -35,7 +21,6 @@
       "Steps": [
         {
           "DataId": 2012053,
-          "Position": [313.6797, -11.978394, 279.74353],
           "InteractionType": "Interact"
         },
         {
@@ -53,15 +38,7 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 1040667,
-          "Position": [323.26233, -9.523699, 251.88062],
-          "InteractionType": "Interact",
-          "$": "got a bit wonky on a slope here"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

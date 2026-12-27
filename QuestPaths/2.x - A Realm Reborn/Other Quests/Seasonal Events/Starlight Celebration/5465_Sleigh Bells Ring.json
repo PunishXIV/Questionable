@@ -20,7 +20,6 @@
         },
         {
           "DataId": 1058433,
-          "Position": [20.492798, 0.002740698, 15.0911255],
           "InteractionType": "AcceptQuest",
           "Mount": false
         }
@@ -44,7 +43,6 @@
         },
         {
           "DataId": 1058440,
-          "Position": [11.48999, 0.0028544795, -12.64978],
           "InteractionType": "Interact",
           "Mount": false
         }
@@ -68,7 +66,6 @@
         },
         {
           "DataId": 1058438,
-          "Position": [-37.1557, -0.0009792764, -1.8158569],
           "InteractionType": "Interact",
           "Mount": false,
           "CompletionQuestVariablesFlags": [
@@ -84,7 +81,6 @@
         },
         {
           "DataId": 1058439,
-          "Position": [-45.548218, 8.781538, -47.898132],
           "InteractionType": "Interact",
           "Mount": false,
           "CompletionQuestVariablesFlags": [
@@ -100,16 +96,8 @@
         },
         {
           "DataId": 1058437,
-          "Position": [-72.0379, 13.735074, -20.340332],
           "InteractionType": "Interact",
-          "Mount": false,
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_FESXMX202_05465_Q1_000_000",
-              "Answer": "TEXT_FESXMX202_05465_A1_000_001"
-            }
-          ]
+          "Mount": false
         }
       ]
     },
@@ -131,7 +119,6 @@
         },
         {
           "DataId": 1058440,
-          "Position": [11.48999, 0.0028544795, -12.64978],
           "InteractionType": "Interact",
           "Mount": false
         }
@@ -139,14 +126,7 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1058442,
-          "Position": [2.5787354, -8.015554, 6.8512573],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
@@ -198,7 +178,6 @@
       "Steps": [
         {
           "DataId": 1058442,
-          "Position": [2.5787354, -8.015554, 6.8512573],
           "InteractionType": "Interact",
           "Mount": true
         }
@@ -206,14 +185,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1058430,
-          "Position": [-50.06488, 6.4999995, -89.58569],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

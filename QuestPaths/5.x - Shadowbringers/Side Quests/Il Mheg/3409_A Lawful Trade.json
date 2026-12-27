@@ -8,57 +8,18 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 816,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1028052,
-          "Position": [-381.09412, 58.71793, 554.2534],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKZD002_03409_Q1_000_000",
-              "Answer": "TEXT_LUCKZD002_03409_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKZD002_03409_Q1_000_000",
+          "Answer": "TEXT_LUCKZD002_03409_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 2010189,
-          "Position": [-426.7796, 36.484253, 331.80737],
-          "InteractionType": "Interact"
-        },
-        {
-          "DataId": 2010186,
-          "Position": [-411.00177, 18.600708, 209.18591],
-          "InteractionType": "Interact"
-        },
-        {
-          "DataId": 2010185,
-          "Position": [-428.4276, 21.164185, 207.20227],
-          "InteractionType": "Interact"
-        },
-        {
-          "DataId": 2010184,
-          "Position": [-450.6142, 12.924377, 27.725586],
-          "InteractionType": "Interact"
-        },
-        {
-          "DataId": 2010187,
-          "Position": [-468.46722, 15.6710205, 8.743347],
-          "InteractionType": "Interact"
-        },
-        {
-          "DataId": 2010188,
-          "Position": [-460.19684, 7.370056, -21.896729],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

@@ -270,6 +270,6 @@ public sealed class EmoteConverter() : EnumConverter<EEmote>(Values)
         { EEmote.GridanianGulp, "gridaniangulp" },
         { EEmote.UldahnGulp, "uldahngulp" },
         { EEmote.LominsanGulp, "lominsangulp" },
-        { EEmote.Pen, "pen" }
+        { EEmote.Pen, "pen" },
     };
 }

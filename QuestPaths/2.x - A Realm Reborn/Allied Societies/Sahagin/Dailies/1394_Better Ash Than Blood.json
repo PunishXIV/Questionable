@@ -13,28 +13,24 @@
       "Steps": [
         {
           "DataId": 2003815,
-          "Position": [-142.47351, -40.878906, -249.16461],
           "InteractionType": "UseItem",
           "ItemId": 2001263,
           "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 8}]
         },
         {
           "DataId": 2003816,
-          "Position": [-134.59985, -40.634766, -234.9737],
           "InteractionType": "UseItem",
           "ItemId": 2001263,
           "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 4}]
         },
         {
           "DataId": 2003817,
-          "Position": [-153.49054, -41.09259, -228.74805],
           "InteractionType": "UseItem",
           "ItemId": 2001263,
           "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 2}]
         },
         {
           "DataId": 2003818,
-          "Position": [-278.4314, -43.198303, -267.628],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterItemUse",
           "ItemId": 2001263,

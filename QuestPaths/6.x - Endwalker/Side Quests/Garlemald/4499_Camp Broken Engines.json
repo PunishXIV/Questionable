@@ -5,45 +5,23 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 958,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1041755,
-          "Position": [-340.35254, 22, 502.037],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKZC102_04499_Q1_000_000",
-              "Answer": "TEXT_AKTKZC102_04499_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKZC102_04499_Q1_000_000",
+          "Answer": "TEXT_AKTKZC102_04499_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 2012620,
-          "Position": [64.68298, -14.358765, 395.22388],
-          "InteractionType": "Interact",
-          "$": "multi option, this one is correct so we can skip the rest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 1041754,
-          "Position": [-340.84082, 22, 500.57214],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 4500
-        }
-      ]
+      "NextQuestId": 4500,
+      "Steps": []
     }
   ]
 }

@@ -9,89 +9,33 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 419,
-      "Steps": [
-        {
-          "DataId": 2007422,
-          "Position": [-225.84882, -20.035156, -81.22388],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 418,
-      "Steps": [
-        {
-          "DataId": 1017886,
-          "Position": [-6.1799316, 1.3070598, 93.095215],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 418,
-      "Steps": [
-        {
-          "DataId": 1017887,
-          "Position": [-147.87524, 290.3255, -155.99298],
-          "TerritoryId": 155,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 2007423,
-          "Position": [-191.21088, 285.17578, -154.22296],
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_CHREND204_02210_SYSTEM_000_030"
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "Position": [-191.21088, 285.17578, -154.22296],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            724,
-            725
-          ]
-        }
-      ]
+      "Position": [-191.21088, 285.17578, -154.22296],
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 1017892,
-          "Position": [-165.75879, 289.35385, -142.1684],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 419,
-      "Steps": [
-        {
-          "DataId": 1015976,
-          "Position": [-122.51471, 14.553129, -166.97955],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 2361
-        }
-      ]
+      "NextQuestId": 2361,
+      "Steps": []
     }
   ]
 }

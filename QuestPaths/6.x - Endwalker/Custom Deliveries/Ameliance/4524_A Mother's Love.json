@@ -8,61 +8,25 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1042429,
-          "Position": [-273.76215, 19.877302, -68.49774],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "$": "Optional TODO - add a step to re-accompany NPC if separated? [i.e. this can happen if a DC happens]",
-          "DataId": 1042429,
-          "Position": [-304.39255, 20.037498, -99.11489],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Position": [-304.39255, 20.037498, -99.11489],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "$": "Optional TODO - add a step to re-accompany NPC if separated? [i.e. this can happen if a DC happens]",
-          "DataId": 1042426,
-          "Position": [-297.29156, 21.648558, -152.05621],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "$": "Optional TODO - add a step to re-accompany NPC if separated? [i.e. this can happen if a DC happens]",
-          "DataId": 1042429,
-          "Position": [-272.96262, 19.003881, 21.079714],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Position": [-272.96262, 19.003881, 21.079714],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1042428,
-          "Position": [222.85791, 24.942732, -197.71118],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

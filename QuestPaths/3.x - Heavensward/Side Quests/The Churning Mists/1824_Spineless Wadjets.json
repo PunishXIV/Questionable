@@ -9,121 +9,43 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 400,
-      "Steps": [
-        {
-          "DataId": 1014431,
-          "Position": [-77.37854, -8.6555605, 166.36902],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 400,
-      "Steps": [
-        {
-          "DataId": 1014430,
-          "Position": [357.90027, -29.897694, -105.21106],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 400,
-      "Steps": [
-        {
-          "Position": [318.27338, -29.677633, -148.89816],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 4470,
-              "MinimumKillCount": 1
-            }
-          ]
-        }
-      ]
+      "Position": [318.27338, -29.677633, -148.89816],
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 400,
-      "Steps": [
-        {
-          "DataId": 1014430,
-          "Position": [357.90027, -29.897694, -105.21106],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 400,
-      "Steps": [
-        {
-          "Position": [293.52023, -30.697027, -167.88272],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 4470,
-              "MinimumKillCount": 1
-            }
-          ]
-        }
-      ]
+      "Position": [293.52023, -30.697027, -167.88272],
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 400,
-      "Steps": [
-        {
-          "DataId": 1014430,
-          "Position": [357.90027, -29.897694, -105.21106],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,
-      "TerritoryId": 400,
-      "Steps": [
-        {
-          "Position": [226.58783, -36.917496, -100.45467],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 4470,
-              "MinimumKillCount": 1
-            }
-          ]
-        }
-      ]
+      "Position": [226.58783, -36.917496, -100.45467],
+      "Steps": []
     },
     {
       "Sequence": 8,
-      "TerritoryId": 400,
-      "Steps": [
-        {
-          "DataId": 1014430,
-          "Position": [357.90027, -29.897694, -105.21106],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 400,
-      "Steps": [
-        {
-          "DataId": 1014431,
-          "Position": [-77.37854, -8.6555605, 166.36902],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 1831
-        }
-      ]
+      "NextQuestId": 1831,
+      "Steps": []
     }
   ]
 }

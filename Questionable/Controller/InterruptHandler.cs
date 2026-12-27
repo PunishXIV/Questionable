@@ -160,6 +160,6 @@ internal sealed unsafe class InterruptHandler : IDisposable, ITaskInterruptionSo
         SetModelState = 72,
         SetHP = 73,
         PartialInvulnerable = 74,
-        Interrupt = 75
+        Interrupt = 75,
     }
 }

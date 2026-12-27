@@ -9,57 +9,29 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 1042766,
-          "Position": [-416.25085, 21.684832, 408.1941],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 1042769,
-          "Position": [-336.99554, 10.799999, -602.1057],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": false,
-            "Notes": [
-              "(phase 1) AI doesn't move automatically",
-              "(phase 2) AI doesn't target enemy"
-            ]
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": false,
+        "Notes": [
+          "(phase 1) AI doesn't move automatically",
+          "(phase 2) AI doesn't target enemy"
+        ]
+      },
+      "Steps": []
     },
     {
       "Sequence": 3
     },
     {
       "Sequence": 4,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 1042770,
-          "Position": [-415.21326, 21.765957, 409.99463],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 963,
-      "Steps": [
-        {
-          "DataId": 1039543,
-          "Position": [-173.66296, 4.0499997, -91.38635],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

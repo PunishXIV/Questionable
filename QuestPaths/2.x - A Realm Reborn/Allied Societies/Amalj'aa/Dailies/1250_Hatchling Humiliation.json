@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 2003214,
-          "Position": [186.38892, 8.132996, 122.0874],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "ComplexCombatData": [
@@ -33,7 +32,6 @@
         },
         {
           "DataId": 2003213,
-          "Position": [211.10852, 8.010925, 92.454346],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "ComplexCombatData": [
@@ -53,7 +51,6 @@
         },
         {
           "DataId": 2003215,
-          "Position": [399.0692, 13.290527, -100.572266],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "ComplexCombatData": [
@@ -73,7 +70,6 @@
         },
         {
           "DataId": 2003216,
-          "Position": [446.95203, 18.57019, -83.81781],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "ComplexCombatData": [
@@ -95,7 +91,6 @@
         },
         {
           "DataId": 2003219,
-          "Position": [477.1953, 9.353699, -138.3841],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "ComplexCombatData": [
@@ -117,7 +112,6 @@
         },
         {
           "DataId": 2003217,
-          "Position": [610.3456, 5.4473877, -79.30121],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "ComplexCombatData": [
@@ -137,7 +131,6 @@
         },
         {
           "DataId": 2003218,
-          "Position": [654.4746, 7.1259155, -66.056335],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "ComplexCombatData": [

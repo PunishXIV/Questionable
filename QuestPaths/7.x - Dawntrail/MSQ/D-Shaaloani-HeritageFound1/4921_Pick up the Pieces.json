@@ -9,37 +9,15 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 2014033,
-          "Position": [65.659546, -14.023071, 25.680908],
-          "InteractionType": "Snipe",
-          "Comment": "Inspect Helm, Corpse, Weapon"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1047036,
-          "Position": [-180.07172, 120.795235, -346.2425],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1170,
-      "Steps": [
-        {
-          "DataId": 1047037,
-          "Position": [1.296936, 3.095488, -64.9577],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

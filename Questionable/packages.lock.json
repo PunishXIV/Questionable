@@ -151,7 +151,7 @@
       "questpaths": {
         "type": "Project",
         "dependencies": {
-          "Questionable.Model": "[16.0.1.2, )"
+          "Questionable.Model": "[16.1.0, )"
         }
       }
     }

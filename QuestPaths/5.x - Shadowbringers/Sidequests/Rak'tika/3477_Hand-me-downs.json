@@ -5,48 +5,16 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 1031395,
-          "Position": [333.148, 20.5108, -213.277],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1031395 (hasty hunter)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 1031395,
-          "Position": [160.557, -3.1234, -355.451],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 10276,
-              "MinimumKillCount": 1,
-              "RewardItemId": 2002893,
-              "RewardItemCount": 1
-            }
-          ],
-          "$": "auto: lua overworld enemies -> 10276; until 1x item 2002893 drops"
-        }
-      ]
+      "Position": [160.557, -3.1234, -355.451],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 1031395,
-          "Position": [333.148, 20.5108, -213.277],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1031395 (hasty hunter)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

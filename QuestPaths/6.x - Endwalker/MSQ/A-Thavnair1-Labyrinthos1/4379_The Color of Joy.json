@@ -9,51 +9,19 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 963,
-      "Steps": [
-        {
-          "DataId": 1040262,
-          "Position": [-237.01843, 36, 58.976074],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 963,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Radz-at-Han] Ruveydah Fibers"
-        },
-        {
-          "DataId": 1040264,
-          "Position": [-106.49274, 30.999998, -14.54187],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 963,
-      "Steps": [
-        {
-          "DataId": 1040266,
-          "Position": [3.982544, -2.9207662E-05, 0.99176025],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 963,
-      "Steps": [
-        {
-          "DataId": 1040268,
-          "Position": [87.5105, 1.8631812, -121.41614],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
@@ -65,7 +33,6 @@
         },
         {
           "DataId": 1040276,
-          "Position": [-99.076904, 3.9334679, 1.3884888],
           "TerritoryId": 962,
           "InteractionType": "Interact"
         }
@@ -73,21 +40,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1038588,
-          "Position": [-101.76245, 4.357494, 0.7476196],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKMA123_04379_Q1_000_163",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     }
   ]
 }

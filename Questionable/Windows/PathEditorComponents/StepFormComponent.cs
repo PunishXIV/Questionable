@@ -456,7 +456,7 @@ internal sealed class StepFormComponent(
                 continue;
 
             flags[i] = Flag(Nibble(high), Nibble(low), Modes[mode]);
-            step.CompletionQuestVariablesFlags = flags.All(x => x == null) ? [] : flags;
+            step.CompletionQuestVariablesFlags = flags.TrueForAll(x => x == null) ? [] : flags;
             session.Dirty = true;
         }
     }
@@ -656,7 +656,7 @@ internal sealed class StepFormComponent(
             problems.Add((QstTheme.Amber, _L("The aetheryte skip isn't needed: Questionable skips attuning when it's already attuned.")));
 
         if (step is { InteractionType: EInteractionType.PurchaseItem, ItemId: { } itemId } &&
-            step.PurchaseMenu?.ExcelSheet != "SpecialShop" && soldForGil?.Invoke(itemId) == true &&
+!string.Equals(step.PurchaseMenu?.ExcelSheet, "SpecialShop", StringComparison.Ordinal) && soldForGil?.Invoke(itemId) == true &&
             (step.DataId != null || step.Position != null || step.PurchaseMenu != null))
             problems.Add((QstTheme.Amber, _L("Data ID, Position and Shop aren't needed: Knightshopper buys gil items on its own.")));
         return problems;

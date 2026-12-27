@@ -33,11 +33,11 @@ internal sealed class EventInfoComponent
         x => questData.TryGetQuestInfo(x, out IQuestInfo? info) ? info : null, questFunctions.IsPreviousQuestMet,
         x => Details.GetValueOrDefault(x)));
 
-    public bool ShouldDraw => configuration.General.ShowIncompleteSeasonalEvents && Events.Any(x => x.QuestIds.Any(ShouldShowQuest));
+    public bool ShouldDraw => configuration.General.ShowIncompleteSeasonalEvents && Events.Exists(x => x.QuestIds.Exists(ShouldShowQuest));
 
     public void Draw()
     {
-        foreach (Event gameEvent in Events.Where(x => x.QuestIds.Any(ShouldShowQuest)))
+        foreach (Event gameEvent in Events.Where(x => x.QuestIds.Exists(ShouldShowQuest)))
             DrawEvent(gameEvent);
     }
 
@@ -120,7 +120,7 @@ internal sealed class EventInfoComponent
     }
 
     private static bool UnlockedBy(List<ElementId> before, List<ElementId> active, Func<ElementId, bool> isComplete) =>
-        before.Any(active.Contains) && before.All(x => isComplete(x) || active.Contains(x));
+        before.Exists(active.Contains) && before.TrueForAll(x => isComplete(x) || active.Contains(x));
 
     internal static List<Event> GetEvents(IEnumerable<QuestInfo> seasonal, IReadOnlyList<(ushort Id, ushort Phase)> festivals,
         Func<QuestId, IQuestInfo?> info, Func<PreviousQuestInfo, bool> met, Func<ushort, EventDetails?> details) =>
@@ -133,9 +133,9 @@ internal sealed class EventInfoComponent
                 [
                     .. x.SelectMany(y => QuestChain.Before((QuestId)y.QuestId, info, met).Chain)
                         .Distinct()
-                        .Cast<ElementId>()
+                        .Cast<ElementId>(),
                 ],
-                details(x.Key)?.EndsAtUtc))
+                details(x.Key)?.EndsAtUtc)),
     ];
 
     private bool ShouldShowQuest(ElementId questId) =>

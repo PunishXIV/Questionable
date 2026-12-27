@@ -226,7 +226,7 @@ internal sealed class QuestRewardComponent
         [
             .. questData.GetAll().OfType<QuestInfo>()
                 .Where(x => x.QuestId is QuestId && x.CfcUnlock is { MentorRoulette: true })
-                .OrderBy(x => x.QuestId.Value)
+                .OrderBy(x => x.QuestId.Value),
         ];
         if (DrawDutyRows(_mentorQuests.Where(x => !questFunctions.IsQuestUnobtainable(x.QuestId))) == 0)
             DrawNoResults();

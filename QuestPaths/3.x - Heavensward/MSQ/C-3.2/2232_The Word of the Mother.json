@@ -5,69 +5,30 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 351,
-      "Steps": [
-        {
-          "DataId": 1016534,
-          "Position": [-1.7243042, 0, -3.6469727],
-          "TargetTerritoryId": 351,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1016558,
-          "Position": [43.74756, 205.2239, 19.638367],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012138,
-          "Position": [19.272095, 38.43, 15.854065],
-          "TerritoryId": 463,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 463,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 141,
-            "Enabled": true
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 463,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1016560,
-          "Position": [21.133728, 38.4364, 8.041443],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_HEAVNC102_02232_Q1_000_121",
-              "Answer": "TEXT_HEAVNC102_02232_A1_000_124"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_HEAVNC102_02232_Q1_000_121",
+          "Answer": "TEXT_HEAVNC102_02232_A1_000_124"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

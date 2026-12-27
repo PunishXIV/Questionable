@@ -54,7 +54,7 @@ internal sealed class QuestReportsWindow : LWindow
     {
         if (view.Page == null || (reportId == null && view.Path == null))
             return;
-        if (reportId == null && CurrentPath(view.Quest) != view.Path)
+        if (reportId == null && !string.Equals(CurrentPath(view.Quest), view.Path, StringComparison.Ordinal))
         {
             Interlocked.CompareExchange(ref _view, view with
             {
@@ -153,7 +153,7 @@ internal sealed class QuestReportsWindow : LWindow
                 : "-");
             ImGui.TableNextColumn();
             ImGui.TextColored(QstTheme.TextMuted, report.Path);
-            if (report.Path == view.Path && ImGui.IsItemHovered())
+            if (string.Equals(report.Path, view.Path, StringComparison.Ordinal) && ImGui.IsItemHovered())
                 QstWidgets.Tooltip(_L("Currently installed path"));
             ImGui.TableNextColumn();
             if (report.ResolvedAt is { } resolved)
@@ -163,7 +163,7 @@ internal sealed class QuestReportsWindow : LWindow
                     QstWidgets.Tooltip(_LF("Resolved by {0} on {1}", report.ResolvedBy ?? "?",
                         DateTimeOffset.FromUnixTimeMilliseconds(resolved).LocalDateTime.ToString("g", CultureInfo.CurrentCulture)));
             }
-            else if (report.Kind == "playerStopped")
+            else if (string.Equals(report.Kind, "playerStopped", StringComparison.Ordinal))
                 ImGui.TextDisabled(_L("Manual stop"));
             else if (!report.Current)
                 ImGui.TextDisabled(_L("Previous report"));

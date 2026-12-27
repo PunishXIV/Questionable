@@ -5,45 +5,16 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012101,
-          "Position": [72.3735, 205.737, 33.5546],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1012101 (Holepix)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1012101,
-          "Position": [459.892, 102.684, 5.24306],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "KillEnemyDataIds": [
-            4019,
-            4030,
-            4031,
-            4032
-          ]
-        }
-      ]
+      "Position": [459.892, 102.684, 5.24306],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012101,
-          "Position": [72.3735, 205.737, 33.5546],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1012101 (Holepix)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

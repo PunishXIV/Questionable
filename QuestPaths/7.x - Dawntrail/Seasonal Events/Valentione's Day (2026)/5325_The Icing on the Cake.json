@@ -8,14 +8,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 2014714,
-          "Position": [-45.212524, 6.7596436, -127.42816],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -23,7 +16,6 @@
       "Steps": [
         {
           "DataId": 1054051,
-          "Position": [-41.12317, 6.8356857, -125.32239],
           "InteractionType": "SinglePlayerDuty",
           "SinglePlayerDutyOptions": {
             "Enabled": true
@@ -53,54 +45,26 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 133,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1054048,
-          "Position": [-47.196167, 6.7986083, -124.80359],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_FESVLX201_05325_Q3_000_000",
-              "Answer": "TEXT_FESVLX201_05325_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_FESVLX201_05325_Q3_000_000",
+          "Answer": "TEXT_FESVLX201_05325_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1054050,
-          "Position": [-45.15149, 6.8105283, -125.352905],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1054052,
-          "Position": [92.729004, 12.160356, -247.88281],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1054137,
-          "Position": [-52.811523, 6.5, -88.39557],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

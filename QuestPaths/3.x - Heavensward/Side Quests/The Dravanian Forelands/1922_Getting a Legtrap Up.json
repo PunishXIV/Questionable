@@ -6,87 +6,24 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "$": "Hervoix",
-          "DataId": 1014502,
-          "Position": [455.5581, -51.141403, 21.591492],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "$": "Southwest",
-          "Position": [847.1502, -4.925739, 275.1737],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            22
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        },
-        {
-          "$": "Northeast",
-          "Position": [868.00336, -3.5871706, 243.56834],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            22
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "$": "Northwest",
-          "Position": [838.4255, -6.478032, 237.16998],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            22
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "$": "Hervoix",
-          "DataId": 1014502,
-          "Position": [455.5581, -51.141403, 21.591492],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 1014504,
-          "Position": [460.53247, -53.537544, 132.24988],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 1014502,
-          "Position": [455.5581, -51.141403, 21.591492],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 1923,
-          "$": "Completing this quest unlocks 3 more quests; this will do them in index order (1923, 1924, 1925)"
-        }
-      ]
+      "NextQuestId": 1923,
+      "Steps": []
     }
   ]
 }

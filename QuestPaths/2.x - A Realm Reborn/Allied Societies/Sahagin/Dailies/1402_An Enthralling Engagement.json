@@ -14,7 +14,6 @@
         {
           "Comment": "1 thrall",
           "DataId": 1008810,
-          "Position": [-374.62427, -39.424538, -351.46106],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [
@@ -52,7 +51,6 @@
         {
           "Comment": "3 thrall",
           "DataId": 1008812,
-          "Position": [-363.42413, -39.34171, -362.75275],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [
@@ -90,7 +88,6 @@
         {
           "Comment": "5 thrall",
           "DataId": 1008811,
-          "Position": [-355.3979, -38.487797, -378.62213],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [

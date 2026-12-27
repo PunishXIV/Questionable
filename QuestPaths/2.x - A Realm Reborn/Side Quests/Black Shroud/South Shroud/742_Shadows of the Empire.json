@@ -12,14 +12,12 @@
       "Steps": [
         {
           "DataId": 2001955,
-          "Position": [-97.70355, 11.673096, -84.00098],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [63]
         },
         {
           "DataId": 2001956,
-          "Position": [-110.03284, 1.9989014, -57.053528],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [63]

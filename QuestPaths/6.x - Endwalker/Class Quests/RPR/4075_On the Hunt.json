@@ -5,88 +5,31 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "DataId": 1036629,
-          "Position": [0.77819824, 0.014807776, -1.9684448],
-          "TerritoryId": 971,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1036638,
-          "Position": [-9.384338, -3.0020049, 58.54883],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 2011694,
-          "Position": [-151.20166, 5.6915283, -143.69421],
-          "InteractionType": "UseItem",
-          "ItemId": 2003077,
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        },
-        {
-          "DataId": 2011693,
-          "Position": [-208.11786, 4.0131226, -22.110352],
-          "InteractionType": "UseItem",
-          "ItemId": 2003077,
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 2011546,
-          "Position": [-274.34198, 19.821411, 66.453],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterItemUse",
-          "KillEnemyDataIds": [
-            14028
-          ],
-          "ItemId": 2003077,
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1036638,
-          "Position": [-9.384338, -3.0020049, 58.54883],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 131,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1036629,
-          "Position": [0.77819824, 0.014807776, -1.9684448],
-          "TerritoryId": 971,
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKBB211_04075_Q1_000_000",
-              "Answer": "TEXT_AKTKBB211_04075_A1_000_002"
-            }
-          ],
-          "NextQuestId": 4076
+          "Type": "List",
+          "Prompt": "TEXT_AKTKBB211_04075_Q1_000_000",
+          "Answer": "TEXT_AKTKBB211_04075_A1_000_002"
         }
-      ]
+      ],
+      "NextQuestId": 4076,
+      "Steps": []
     }
   ]
 }

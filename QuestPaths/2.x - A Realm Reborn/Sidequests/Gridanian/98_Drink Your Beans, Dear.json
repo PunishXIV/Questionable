@@ -5,47 +5,16 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1000656,
-          "Position": [401.09537, -5.9241953, -103.80447],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1000656 (Dametta)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "Position": [277.168, 3.0592003, -32.6562],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 32,
-              "MinimumKillCount": 4,
-              "RewardItemId": 2000077,
-              "RewardItemCount": 4
-            }
-          ],
-          "$": "auto: lua overworld enemies -> 32; until 4x item 2000077 drops"
-        }
-      ]
+      "Position": [277.168, 3.0592003, -32.6562],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1000656,
-          "Position": [401.09537, -5.9241953, -103.80447],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1000656 (Dametta)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

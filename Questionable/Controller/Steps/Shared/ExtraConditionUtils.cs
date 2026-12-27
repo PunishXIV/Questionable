@@ -29,7 +29,7 @@ internal sealed class ExtraConditionUtils(IClientState clientState, IObjectTable
             EExtraSkipCondition.NewGamePlus => redoUtil.IsActive(),
             EExtraSkipCondition.NotNewGamePlus => !redoUtil.IsActive(),
             EExtraSkipCondition.Guise => gameFunctions.HasStatus(EStatus.Guise),
-            var _ => throw new ArgumentOutOfRangeException(nameof(skipCondition), skipCondition, message: null)
+            var _ => throw new ArgumentOutOfRangeException(nameof(skipCondition), skipCondition, message: null),
         };
     }
 }

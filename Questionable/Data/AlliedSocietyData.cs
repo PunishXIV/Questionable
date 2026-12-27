@@ -1,7 +1,6 @@
 ﻿using System.Collections.ObjectModel;
 namespace Questionable.Data;
 
-[SuppressMessage("Performance", "CA1822")]
 [RegisterSingleton]
 internal sealed class AlliedSocietyData
 {
@@ -31,13 +30,13 @@ internal sealed class AlliedSocietyData
     // Sylph 1257 has always been left out; Ixal 1569 Deliverance isn't a normal daily.
     private static readonly ushort[] NotBatched = [1257, 1569];
 
-    public EAlliedSociety GetCommonTurnIn(IQuestInfo? info) =>
+    public static EAlliedSociety GetCommonTurnIn(IQuestInfo? info) =>
         info is QuestInfo { IsRepeatable: true, AlliedSociety: not EAlliedSociety.None, QuestId: QuestId id } quest &&
         !NotBatched.Contains(id.Value)
             ? quest.AlliedSociety
             : EAlliedSociety.None;
 
-    public void GetCommonNpcs(EAlliedSociety alliedSociety, out uint[] normalNpcs, out uint[] mountNpcs)
+    public static void GetCommonNpcs(EAlliedSociety alliedSociety, out uint[] normalNpcs, out uint[] mountNpcs)
     {
         if (alliedSociety == EAlliedSociety.Ixal)
         {

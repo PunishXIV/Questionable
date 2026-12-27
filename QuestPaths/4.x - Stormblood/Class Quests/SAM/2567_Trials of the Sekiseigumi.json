@@ -9,58 +9,21 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "DataId": 1022190,
-          "Position": [128.61829, 15, -158.03778],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "Position": [568.7077, 0.73303545, 754.9407],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            7496
-          ]
-        }
-      ]
+      "Position": [568.7077, 0.73303545, 754.9407],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "DataId": 1022191,
-          "Position": [567.8645, 0.73303545, 755.1842],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "DataId": 1022190,
-          "Position": [128.61829, 15, -158.03778],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_JOBSAM630_02567_Q1_000_054",
-              "Yes": true
-            }
-          ],
-          "NextQuestId": 2568
-        }
-      ]
+      "NextQuestId": 2568,
+      "Steps": []
     }
   ]
 }

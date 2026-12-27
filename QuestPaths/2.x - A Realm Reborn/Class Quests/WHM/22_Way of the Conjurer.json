@@ -37,15 +37,7 @@
         },
         {
           "DataId": 1000692,
-          "Position": [-258.8083, -5.7735243, -27.267883],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_CLSCNJ000_00022_Q1_000_1",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },
@@ -105,15 +97,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1000692,
-          "Position": [-258.8083, -5.7735243, -27.267883],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 48
-        }
-      ]
+      "NextQuestId": 48,
+      "Steps": []
     }
   ]
 }

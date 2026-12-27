@@ -6,71 +6,21 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "InteractionType": "EquipItem",
-          "ItemId": 4544
-        },
-        {
-          "InteractionType": "UpdateGearset"
-        },
-        {
-          "DataId": 1006746,
-          "Position": [460.65454, 8.309061, 74.47925],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 146,
-      "Steps": [
-        {
-          "DataId": 1004962,
-          "Position": [-300.1908, 7.2785034, 410.94055],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 1006735,
-          "Position": [-316.1822, 8.844355, 433.82922],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        },
-        {
-          "DataId": 1006288,
-          "Position": [-361.40997, 8.46532, 426.13855],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 146,
-      "Steps": [
-        {
-          "Position": [156.89783, 4.3410587, 831.42926],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            1917
-          ]
-        }
-      ]
+      "Position": [156.89783, 4.3410587, 831.42926],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1006746,
-          "Position": [460.65454, 8.309061, 74.47925],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 1051
-        }
-      ]
+      "NextQuestId": 1051,
+      "Steps": []
     }
   ]
 }

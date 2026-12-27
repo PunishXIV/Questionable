@@ -14,35 +14,30 @@
       "Steps": [
         {
           "DataId": 2001718,
-          "Position": [-108.2017, 4.989685, -105.7603],
           "InteractionType": "Action",
           "Action": "Bootshine",
           "CompletionQuestVariablesFlags": [null,null,null,128,null,null]
         },
         {
           "DataId": 2001719,
-          "Position": [-105.9365, 4.9655, -107.8618],
           "InteractionType": "Action",
           "Action": "Bootshine",
           "CompletionQuestVariablesFlags": [null,null,null,64,null,null]
         },
         {
           "DataId": 2001720,
-          "Position": [-77.89734, 5.0201416, -129.19812],
           "InteractionType": "Action",
           "Action": "Bootshine",
           "CompletionQuestVariablesFlags": [null,null,null,32,null,null]
         },
         {
           "DataId": 2001721,
-          "Position": [-74.906555, 4.8981323, -130.99878],
           "InteractionType": "Action",
           "Action": "Bootshine",
           "CompletionQuestVariablesFlags": [null,null,null,16,null,null]
         },
         {
           "DataId": 2001722,
-          "Position": [-71.732666, 5.0201416, -132.64673],
           "InteractionType": "Action",
           "Action": "Bootshine",
           "CompletionQuestVariablesFlags": [null,null,null,8,null,null]
@@ -51,14 +46,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1003817,
-          "Position": [-74.57086, 1.9999951, -42.404846],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -78,16 +66,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "DataId": 1003817,
-          "Position": [-74.57086, 1.9999951, -42.404846],
-          "TerritoryId": 130,
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 558
-        }
-      ]
+      "NextQuestId": 558,
+      "Steps": []
     }
   ]
 }

@@ -208,7 +208,7 @@ internal sealed class YesNoChoiceHandler : IDisposable
         return prompt != null && (HandleExplicitQuestYesNo(addon, quest, prompt) || HandleOwnQuestion(addon, quest, prompt));
     }
 
-    // A quest battle step takes its own prompts.
+    // Paths only hold a yes/no answer when it is No; a quest battle step takes its own prompts.
     private unsafe bool HandleOwnQuestion(AddonSelectYesno* addon, QuestController.QuestProgress progress, string prompt) =>
         progress.FindStep() is not { InteractionType: EInteractionType.SinglePlayerDuty } &&
         _dialogueReferenceResolver.IsOwnQuestion(progress.Quest, prompt) &&
@@ -247,7 +247,7 @@ internal sealed class YesNoChoiceHandler : IDisposable
         choice.Type == EDialogChoiceType.YesNo && choice.Prompt != null;
 
     private unsafe bool HandleDefaultYesNo(AddonSelectYesno* addonSelectYesno, Quest quest,
-        QuestStep? step, List<DialogueChoice> dialogueChoices, string actualPrompt)
+        QuestStep? step, IList<DialogueChoice> dialogueChoices, string actualPrompt)
     {
         if (step is { InteractionType: EInteractionType.RegisterFreeOrFavoredAetheryte, Aetheryte: { } aetheryteLocation })
         {
@@ -262,8 +262,8 @@ internal sealed class YesNoChoiceHandler : IDisposable
                         Type = EDialogChoiceType.YesNo,
                         ExcelSheet = "Addon",
                         Prompt = ExcelRef.FromRowId(102334),
-                        Yes = true
-                    }
+                        Yes = true,
+                    },
                 ];
             }
             else if (registrationResult == AetheryteRegistrationResult.FavoredDestination)
@@ -276,8 +276,8 @@ internal sealed class YesNoChoiceHandler : IDisposable
                         Type = EDialogChoiceType.YesNo,
                         ExcelSheet = "Addon",
                         Prompt = ExcelRef.FromRowId(102306),
-                        Yes = true
-                    }
+                        Yes = true,
+                    },
                 ];
             }
         }
@@ -345,11 +345,11 @@ internal sealed class YesNoChoiceHandler : IDisposable
         QuestController.QuestProgress? currentQuest = _questController.StartedQuest;
         if (currentQuest == null || currentQuest.Quest.Id != quest.Id || currentQuest.FindStep() != step)
             return;
-        if (_questBattleConfirmation is { } pending && pending.IsCurrent(currentQuest) && pending.Prompt == actualPrompt)
+        if (_questBattleConfirmation is { } pending && pending.IsCurrent(currentQuest) && string.Equals(pending.Prompt, actualPrompt, StringComparison.Ordinal))
             return;
 
         _questBattleConfirmation = null;
-        byte difficulty = _configuration.SinglePlayerDuties.RetryDifficulty;
+        byte difficulty = Configuration.SinglePlayerDutyConfiguration.RetryDifficulty;
         _logger.LogInformation("Requesting solo quest battle at difficulty {Difficulty}", difficulty);
 
         if (!GameMain.ExecuteCommand((int)GameCommand.StartQuestBattle, difficulty))
@@ -420,7 +420,7 @@ internal sealed class YesNoChoiceHandler : IDisposable
         {
             Wait,
             Confirm,
-            Cancel
+            Cancel,
         }
 
         private readonly QuestController.StepProgress _step = quest.StepProgress;
@@ -537,11 +537,11 @@ internal sealed class YesNoChoiceHandler : IDisposable
 
         if (autoConfirm)
         {
-            _logger.LogInformation("Confirming difficulty ({Difficulty}) for quest battle", _configuration.SinglePlayerDuties.RetryDifficulty);
+            _logger.LogInformation("Confirming difficulty ({Difficulty}) for quest battle", Configuration.SinglePlayerDutyConfiguration.RetryDifficulty);
             AtkValue* selectChoice = stackalloc AtkValue[]
             {
                 new() { Type = AtkValueType.Int, Int = 0 },
-                new() { Type = AtkValueType.Int, Int = _configuration.SinglePlayerDuties.RetryDifficulty }
+                new() { Type = AtkValueType.Int, Int = Configuration.SinglePlayerDutyConfiguration.RetryDifficulty },
             };
             difficultyAddon->FireCallback(2, selectChoice);
         }

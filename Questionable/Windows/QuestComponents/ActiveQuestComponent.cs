@@ -328,10 +328,10 @@ internal sealed partial class ActiveQuestComponent
             return;
 
         ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
-        IEnumerable<string> names = SetAsideQuests.All.Keys
-            .Select(x => questRegistry.TryGetQuest(x, out Quest? quest) ? quest.Info.Name : x.ToString());
+        IEnumerable<string> names = SetAsideQuests.All
+            .Select(x => $"{(questRegistry.TryGetQuest(x.Key, out Quest? quest) ? quest.Info.Name : x.Key.ToString())}: {x.Value.WaitsFor}");
         QstWidgets.Tooltip(string.Join("\n", names) + "\n\n" +
-                         _L("These wait on a dungeon, trial or raid AutoDuty won't run. Run it yourself, or click to bring them back."));
+                         _L("These wait on a duty AutoDuty won't run, or on something you have to get first. Click to bring them back."));
         if (ImGui.IsItemClicked())
             SetAsideQuests.Clear();
     }
@@ -388,7 +388,7 @@ internal sealed partial class ActiveQuestComponent
     private void DrawNoQuestReason(float width)
     {
         using ImRaii.TextWrapDisposable wrap = ImRaii.TextWrapPos(ImGui.GetCursorPosX() + width);
-        if (pathDataUpdater.Status != _L("Idle") && (DateTime.Now - pathDataUpdater.StatusLastChanged).TotalSeconds < 30)
+        if (!string.Equals(pathDataUpdater.Status, _L("Idle"), StringComparison.Ordinal) && (DateTime.Now - pathDataUpdater.StatusLastChanged).TotalSeconds < 30)
         {
             ImGui.TextColored(QstTheme.TextMuted, pathDataUpdater.Status);
             if (ImGui.IsItemHovered())
@@ -479,11 +479,11 @@ internal sealed partial class ActiveQuestComponent
     {
         bool hasLevelCondition = configuration.Stop.Enabled && configuration.Stop.LevelToStopAfter;
         bool hasCompleteConditions = configuration.Stop.Enabled &&
-                                          configuration.Stop.QuestsToStopAfter.Any(x =>
+                                          configuration.Stop.QuestsToStopAfter.Exists(x =>
                                               !questFunctions.IsQuestComplete(x) &&
                                               !questFunctions.IsQuestUnobtainable(x));
         bool hasAcceptConditions = configuration.Stop.Enabled &&
-                                        configuration.Stop.QuestsToStopWhenAccepted.Any(x =>
+                                        configuration.Stop.QuestsToStopWhenAccepted.Exists(x =>
                                             !questFunctions.IsQuestAcceptedOrComplete(x) &&
                                             !questFunctions.IsQuestUnobtainable(x));
         bool preventQuestCompletion = configuration.Advanced.PreventQuestCompletion;

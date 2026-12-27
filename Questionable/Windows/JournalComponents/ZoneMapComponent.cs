@@ -55,7 +55,7 @@ internal sealed class ZoneMapComponent(
         if (zones.Count == 0)
             return;
 
-        _territoryId ??= zones.Any(x => x.TerritoryId == clientState.TerritoryType)
+        _territoryId ??= zones.Exists(x => x.TerritoryId == clientState.TerritoryType)
             ? clientState.TerritoryType
             : zones[0].TerritoryId;
         Zone zone = zones.FirstOrDefault(x => x.TerritoryId == _territoryId) ?? zones[0];
@@ -67,7 +67,7 @@ internal sealed class ZoneMapComponent(
 
         ImGui.SameLine();
         if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.LocationArrow, _L("My zone")))
-            _territoryId = zones.Any(x => x.TerritoryId == clientState.TerritoryType) ? clientState.TerritoryType : _territoryId;
+            _territoryId = zones.Exists(x => x.TerritoryId == clientState.TerritoryType) ? clientState.TerritoryType : _territoryId;
 
         DrawMap(zone);
     }

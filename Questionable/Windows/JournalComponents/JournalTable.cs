@@ -17,7 +17,8 @@ internal sealed class JournalTable(
     private bool _repColumn;
     private bool _owned;
 
-    public static EPathSupport GetSupport(bool removed, QuestRoot? root, IReadOnlyCollection<EIssueSeverity> issues)
+    public static EPathSupport GetSupport(bool removed, QuestRoot? root, IReadOnlyCollection<EIssueSeverity> issues,
+        bool untested = false)
     {
         if (removed)
             return EPathSupport.Removed;
@@ -27,6 +28,8 @@ internal sealed class JournalTable(
             return EPathSupport.Missing;
         if (issues.Contains(EIssueSeverity.Error))
             return EPathSupport.LoadError;
+        if (untested)
+            return EPathSupport.Untested;
         return issues.Count > 0 ? EPathSupport.Issues : EPathSupport.Supported;
     }
 
@@ -224,7 +227,7 @@ internal sealed class JournalTable(
         List<EIssueSeverity> issues = quest is { Root.Disabled: false }
             ? [.. questValidator.GetIssues(quest.Id).Select(x => x.Severity)]
             : [];
-        switch (GetSupport(QuestFunctions.IsQuestRemoved(questInfo.QuestId), quest?.Root, issues))
+        switch (GetSupport(QuestFunctions.IsQuestRemoved(questInfo.QuestId), quest?.Root, issues, quest?.Source == Quest.ESource.GameData))
         {
             case EPathSupport.Removed:
                 if (uiUtils.ChecklistItem("", QstTheme.TextMuted, FontAwesomeIcon.Minus))
@@ -241,6 +244,10 @@ internal sealed class JournalTable(
             case EPathSupport.Issues:
                 if (uiUtils.ChecklistItem("", QstTheme.Info, FontAwesomeIcon.InfoCircle))
                     QstWidgets.Tooltip(_L("This quest had validation issues.") + addendum);
+                break;
+            case EPathSupport.Untested:
+                if (uiUtils.ChecklistItem("", QstTheme.Amber, FontAwesomeIcon.Flask))
+                    QstWidgets.Tooltip(_L("This quest has no path. Questionable reads its steps from the game, which nobody has tested yet.") + addendum);
                 break;
             case EPathSupport.Supported:
                 if (uiUtils.ChecklistItem("", complete: true))

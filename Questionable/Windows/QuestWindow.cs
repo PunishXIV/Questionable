@@ -52,7 +52,7 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
         JournalProgressWindow journalProgressWindow,
         QueueComponent queueComponent,
         PluginConfigComponent pluginConfigComponent)
-        : base((configuration.Advanced.Debug ? "(!) " : "") + $"QST v{PluginVersion.ToString(4)}###Questionable",
+        : base(GetTitle(configuration),
             ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoFocusOnAppearing)
     {
         _pluginInterface = pluginInterface;
@@ -75,7 +75,7 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
         SizeConstraints = new WindowSizeConstraints
         {
             MinimumSize = new(320, 30),
-            MaximumSize = default
+            MaximumSize = default,
         };
         RespectCloseHotkey = false;
         ShowCloseButton = true;
@@ -91,7 +91,7 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
                 IsOpenAndUncollapsed = true;
                 IsMinimized = !IsMinimized;
             },
-            AvailableClickthrough = true
+            AvailableClickthrough = true,
         };
         TitleBarButtons.Add(_minimizeButton);
 
@@ -101,7 +101,7 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
             IconOffset = TitleBarIconOffset,
             Click = _ => journalProgressWindow.ToggleOrUncollapse(),
             Priority = TitleBarButtonPriority,
-            ShowTooltip = () => QstWidgets.Tooltip(_L("Journal Progress") + "\n" + _L("Quests, unlocks, allied societies and custom deliveries"))
+            ShowTooltip = () => QstWidgets.Tooltip(_L("Journal Progress") + "\n" + _L("Quests, unlocks, allied societies and custom deliveries")),
         });
 
         TitleBarButtons.Add(new()
@@ -110,7 +110,7 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
             IconOffset = TitleBarIconOffset,
             Click = _ => configWindow.IsOpenAndUncollapsed = true,
             Priority = TitleBarButtonPriority,
-            ShowTooltip = () => QstWidgets.Tooltip(_L("Open settings"))
+            ShowTooltip = () => QstWidgets.Tooltip(_L("Open settings")),
         });
 
         AddSponsorButton();
@@ -140,8 +140,12 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
         ImGui.SetNextWindowContentSize(new Vector2((IsMinimized ? MinimizedWidth : ContentWidth) * ImGuiHelpers.GlobalScale, 0f));
     }
 
+    private static string GetTitle(Configuration configuration) =>
+        (configuration.Advanced.Debug ? "(!) " : "") + $"QST v{PluginVersion.ToString(4)}###Questionable";
+
     public override void PreOpenCheck()
     {
+        WindowName = GetTitle(_configuration);
         bool isRunning = _questController.IsRunning;
 
         if (isRunning && !_wasRunning)

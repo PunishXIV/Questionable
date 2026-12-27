@@ -25,7 +25,7 @@ internal static class ElementIdExtensions
                     {
                         Argument(LiteralValue(alliedSocietyDailyId.AlliedSociety)),
                         Token(SyntaxKind.CommaToken),
-                        Argument(LiteralValue(alliedSocietyDailyId.Rank))
+                        Argument(LiteralValue(alliedSocietyDailyId.Rank)),
                     })));
 
     public static ExpressionSyntax ToExpressionSyntax(this UnlockLinkId unlockLinkId) => ObjectCreationExpression(

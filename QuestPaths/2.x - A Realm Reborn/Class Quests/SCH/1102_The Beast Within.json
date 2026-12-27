@@ -10,74 +10,19 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 139,
-      "Steps": [
-        {
-          "DataId": 1007838,
-          "Position": [256.36682, -3.2069032, 58.091064],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 139,
-      "Steps": [
-        {
-          "DataId": 1007838,
-          "Position": [256.36682, -3.2069032, 58.091064],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            128
-          ]
-        },
-        {
-          "DataId": 1007846,
-          "Position": [262.80603, -2.852741, 63.1875],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            64
-          ]
-        },
-        {
-          "DataId": 1007847,
-          "Position": [257.98413, -3.4, 49.05774],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            32
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 139,
-      "Steps": [
-        {
-          "DataId": 1007849,
-          "Position": [231.79968, 5.18473, 61.142822],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 1671
-        }
-      ]
+      "NextQuestId": 1671,
+      "Steps": []
     }
   ]
 }

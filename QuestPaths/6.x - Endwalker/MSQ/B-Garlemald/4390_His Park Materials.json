@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 1039901,
-          "Position": [408.65186, 15.5581665, -496.14713],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -24,27 +17,23 @@
       "Steps": [
         {
           "DataId": 2012093,
-          "Position": [381.73486, 15.548889, -503.2578],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },
         {
           "DataId": 2012094,
-          "Position": [381.64343, 25.986084, -503.19678],
           "InteractionType": "Interact",
           "Comment": "Map",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         },
         {
           "DataId": 2012095,
-          "Position": [423.1173, 16.311829, -570.3365],
           "InteractionType": "Interact",
           "Comment": "Warmachine Wreckage",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         },
         {
           "DataId": 2012096,
-          "Position": [381.9486, 16.617004, -635.33997],
           "InteractionType": "Interact",
           "Comment": "Children's Slide",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
@@ -53,14 +42,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 1039906,
-          "Position": [432.2423, 15.558166, -611.90204],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -68,7 +50,6 @@
       "Steps": [
         {
           "DataId": 2012100,
-          "Position": [445.76172, 15.487854, -648.61523],
           "InteractionType": "Interact"
         }
       ]
@@ -79,21 +60,13 @@
       "Steps": [
         {
           "DataId": 1039906,
-          "Position": [432.2423, 15.558166, -611.90204],
           "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 255,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 1039906,
-          "Position": [432.2423, 15.558166, -611.90204],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

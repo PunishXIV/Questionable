@@ -5,43 +5,15 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1009199,
-          "Position": [149.43152, -18.140299, 99.22937],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANIXA002_01487_Q1_000_000",
-              "Answer": "TEXT_BANIXA002_01487_A1_000_001"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1009594,
-          "Position": [-22.568176, -48.098206, 289.66187],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1009218,
-          "Position": [-4.264094, -40.94998, 178.43575],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -68,46 +40,17 @@
         },
         {
           "DataId": 1009595,
-          "Position": [-2.8534546, -40.94998, 178.72888],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANIXA002_01487_Q2_000_000",
-              "Answer": "TEXT_BANIXA002_01487_A2_000_001"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "Sequence": 4,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1009199,
-          "Position": [149.43152, -18.140299, 99.22937],
           "InteractionType": "Interact"
         }
       ]
     },
     {
+      "Sequence": 4,
+      "Steps": []
+    },
+    {
       "Sequence": 255,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1009199,
-          "Position": [149.43152, -18.140299, 99.22937],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANIXA002_01487_Q3_000_000",
-              "Answer": "TEXT_BANIXA002_01487_A3_000_001"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     }
   ]
 }

@@ -75,7 +75,7 @@ public sealed class DialogueChoiceValidatorTests
     {
         var step = new QuestStep
         {
-            DialogueChoices = [new DialogueChoice { ExcelSheet = "quest/000/test", Prompt = ExcelRef.FromRowId(5) }]
+            DialogueChoices = [new DialogueChoice { ExcelSheet = "quest/000/test", Prompt = ExcelRef.FromRowId(5) }],
         };
         var quest = CreateQuest(new QuestId(123), Seq(0, step));
 

@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 2012155,
-          "Position": [16.54684, 128.4602, -549.886],
           "InteractionType": "Interact"
         }
       ]
@@ -24,7 +23,6 @@
       "Steps": [
         {
           "DataId": 2012158,
-          "Position": [197.31433, 91.569336, -656.91614],
           "InteractionType": "Interact"
         }
       ]
@@ -35,7 +33,6 @@
       "Steps": [
         {
           "DataId": 2012161,
-          "Position": [306.84363, 138.47559, -749.4774],
           "InteractionType": "Interact"
         }
       ]
@@ -46,21 +43,13 @@
       "Steps": [
         {
           "DataId": 2012164,
-          "Position": [413.5653, 148.63806, -418.69232],
           "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 255,
-      "TerritoryId": 961,
-      "Steps": [
-        {
-          "DataId": 1040147,
-          "Position": [412.28345, 148.76953, -417.34955],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

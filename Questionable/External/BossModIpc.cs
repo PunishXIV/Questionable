@@ -16,7 +16,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
     {
         Overworld,
         QuestBattle,
-        Passive
+        Passive,
     }
 
     private const string PluginName = "BossMod";
@@ -26,7 +26,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
     {
         { EPreset.Overworld, new("Questionable", "Overworld") },
         { EPreset.QuestBattle, new("Questionable - Quest Battles", "QuestBattle") },
-        { EPreset.Passive, new("Questionable - Passive", "Passive") }
+        { EPreset.Passive, new("Questionable - Passive", "Passive") },
     }.AsReadOnly();
 
     private readonly Configuration _configuration;
@@ -72,7 +72,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
             try
             {
                 return _session is { } session &&
-                    (session.ProviderLost || (session.ControlLost && session.Settings.All(x => !x.Pending))) &&
+                    (session.ProviderLost || (session.ControlLost && session.Settings.TrueForAll(x => !x.Pending))) &&
                     ProviderAvailable() && ActivePresetCount() == 0;
             }
             catch (Exception)
@@ -424,7 +424,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
 
     private void OverrideSetting(Session session, string type, string field, bool value)
     {
-        if (session.Settings.Any(x => x.Type == type && x.Field == field))
+        if (session.Settings.Exists(x => string.Equals(x.Type, type, StringComparison.Ordinal) && string.Equals(x.Field, field, StringComparison.Ordinal)))
             return;
         EnsureProvider(session);
         bool previous = ReadSetting(type, field);
@@ -455,7 +455,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
                     break;
             }
         }
-        return session.Settings.All(x => !x.Pending);
+        return session.Settings.TrueForAll(x => !x.Pending);
     }
 
     private bool ReadSetting(string type, string field)
@@ -464,7 +464,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
         IReadOnlyList<string> result = _configurationCommand([type, field], false);
         if (result.Count != 1 || !bool.TryParse(result[0], out bool value))
         {
-            if (Svc.PluginInterface.InstalledPlugins.Any(x => x.InternalName == "BossModReborn"))
+            if (Svc.PluginInterface.InstalledPlugins.Any(x => string.Equals(x.InternalName, "BossModReborn", StringComparison.Ordinal)))
                 throw new NeedsPlayerException(_LE("Boss Mod Reborn didn't unload cleanly and still answers Boss Mod's calls. Restart the game, then restart Questionable."));
             throw new TaskException(_LE("Unable to read BossMod setting {0}.{1}.", type, field));
         }

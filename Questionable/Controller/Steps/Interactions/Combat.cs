@@ -148,7 +148,7 @@ internal static class Combat
                 SpawnType = enemySpawnType,
                 KillEnemyDataIds = killEnemyDataIds.ToList(),
                 ComplexCombatDatas = complexCombatData.ToList(),
-                CombatItemUse = combatItemUse
+                CombatItemUse = combatItemUse,
             }, completionFlags, isLastStep);
         }
     }

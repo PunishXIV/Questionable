@@ -3,5 +3,5 @@
 public enum EIssueSeverity
 {
     None,
-    Error
+    Error,
 }

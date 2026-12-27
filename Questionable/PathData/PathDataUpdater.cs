@@ -90,7 +90,9 @@ internal sealed class PathDataUpdater : IDisposable, IAsyncDisposable
         }
     }
 
-    public void Dispose()
+    public void Dispose() => Stop();
+
+    internal void Stop()
     {
         lock (_lifetimeLock)
         {
@@ -105,7 +107,7 @@ internal sealed class PathDataUpdater : IDisposable, IAsyncDisposable
     {
         lock (_lifetimeLock)
         {
-            Dispose();
+            Stop();
             return new(_disposeTask ??= DrainAsync());
         }
     }
@@ -163,7 +165,7 @@ internal sealed class PathDataUpdater : IDisposable, IAsyncDisposable
 
     private void DiscardStaleBundle()
     {
-        if (_configuration.PathData.BundlePluginVersion == _pluginVersion)
+        if (string.Equals(_configuration.PathData.BundlePluginVersion, _pluginVersion, StringComparison.Ordinal))
             return;
 
         string bundlePath = PathDataBundle.GetFilePath(_pluginInterface);
@@ -174,7 +176,11 @@ internal sealed class PathDataUpdater : IDisposable, IAsyncDisposable
                 File.Delete(bundlePath);
                 _logger.LogInformation("Discarded path bundle from a previous plugin version");
             }
-            catch (Exception e)
+            catch (IOException e)
+            {
+                _logger.LogWarning(e, "Could not delete the stale path bundle");
+            }
+            catch (UnauthorizedAccessException e)
             {
                 _logger.LogWarning(e, "Could not delete the stale path bundle");
             }
@@ -276,7 +282,7 @@ internal sealed class PathDataUpdater : IDisposable, IAsyncDisposable
         }
 
         if (!Uri.TryCreate(manifest.BundleUrl, UriKind.Absolute, out var bundleUri) ||
-                bundleUri.Scheme != Uri.UriSchemeHttps ||
+!string.Equals(bundleUri.Scheme, Uri.UriSchemeHttps, StringComparison.Ordinal) ||
                 !AllowedHosts.Contains(bundleUri.Host))
         {
             Status = _L("Update check failed: bundle download URL is invalid");
@@ -335,7 +341,8 @@ internal sealed class PathDataUpdater : IDisposable, IAsyncDisposable
         finally
         {
             try { File.Delete(tempPath); }
-            catch (Exception e) { _logger.LogWarning(e, "Could not remove temporary path data bundle"); }
+            catch (IOException e) { _logger.LogWarning(e, "Could not remove temporary path data bundle"); }
+            catch (UnauthorizedAccessException e) { _logger.LogWarning(e, "Could not remove temporary path data bundle"); }
         }
 
         _logger.LogInformation("Installed path data bundle (data version {DataVersion})", manifest.DataVersion);

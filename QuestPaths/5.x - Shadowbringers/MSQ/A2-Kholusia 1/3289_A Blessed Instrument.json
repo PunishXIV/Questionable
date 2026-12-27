@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 820,
-      "Steps": [
-        {
-          "DataId": 1029838,
-          "Position": [-18.387146, 23.1, -8.712891],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -24,40 +17,21 @@
       "Steps": [
         {
           "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Eulmore] The Mainstay"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
           "AethernetShard": "[Eulmore] Southeast Derelicts"
         },
         {
           "DataId": 1027588,
-          "Position": [-50.247986, -0.10068311, 61.32605],
           "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 3,
-      "TerritoryId": 820,
-      "Steps": [
-        {
-          "DataId": 1029838,
-          "Position": [-18.387146, 23.1, -8.712891],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 820,
-      "Steps": [
-        {
-          "DataId": 1028990,
-          "Position": [26.810059, 82.78224, 23.819275],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

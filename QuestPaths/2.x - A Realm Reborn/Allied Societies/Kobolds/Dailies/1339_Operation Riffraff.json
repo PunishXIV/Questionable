@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 180,
-      "Steps": [
-        {
-          "DataId": 1005960,
-          "Position": [97.3678, 56.809326, -502.06763],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -24,34 +17,17 @@
       "Steps": [
         {
           "DataId": 1005960,
-          "Position": [97.3678, 56.809326, -502.06763],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_BANKOB205_01339_SCENE00008_EVENTAREA_WARP_YESNO_TITLE",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         },
         {
           "DataId": 2003743,
-          "Position": [227.00842, 22.75116, -582.81836],
           "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 3,
-      "TerritoryId": 180,
-      "Steps": [
-        {
-          "DataId": 2003744,
-          "Position": [224.78064, 23.941406, -580.9568],
-          "InteractionType": "UseItem",
-          "ItemId": 2001244
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -59,7 +35,6 @@
       "Steps": [
         {
           "DataId": 2003746,
-          "Position": [239.30713, 22.323914, -577.29456],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [
@@ -71,7 +46,6 @@
         },
         {
           "DataId": 2003745,
-          "Position": [242.8778, 22.507019, -584.37476],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [
@@ -83,7 +57,6 @@
         },
         {
           "DataId": 2003746,
-          "Position": [239.30713, 22.323914, -577.29456],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [
@@ -95,7 +68,6 @@
         },
         {
           "DataId": 2003745,
-          "Position": [242.8778, 22.507019, -584.37476],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [
@@ -113,7 +85,6 @@
       "Steps": [
         {
           "DataId": 2003746,
-          "Position": [239.30713, 22.323914, -577.29456],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [
@@ -124,14 +95,7 @@
     },
     {
       "Sequence": 6,
-      "TerritoryId": 180,
-      "Steps": [
-        {
-          "DataId": 1005932,
-          "Position": [-1.236023, 33.38838, -244.19019],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

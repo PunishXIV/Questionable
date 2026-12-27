@@ -5,90 +5,27 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1047109,
-          "Position": [155.056, -13.98, 2.99969],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1047109 (Xeerol Ja)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "DataId": 1047112,
-          "Position": [380.072, -156.005, -378.68],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1047112 (Halnaruk)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "DataId": 1048629,
-          "Position": [353.374, -158.053, -423.725],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 8}],
-          "$": "auto: todo area 28y from lua ACTOR3 -> 1048629 (Qobli)"
-        },
-        {
-          "DataId": 1046595,
-          "Position": [343.028, -160.235, -461.925],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 4}],
-          "$": "auto: todo area 18y from lua ACTOR4 -> 1046595 (Tsuvli)"
-        },
-        {
-          "DataId": 1048630,
-          "Position": [259.754, -168.27, -472.77],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 2}],
-          "$": "auto: todo area 8y from lua ACTOR5 -> 1048630 (Wavlu)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "DataId": 1047131,
-          "Position": [394.489, -156.05, -385.751],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1047131 (Xeerol Ja)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "DataId": 1047113,
-          "Position": [316.213, -164.172, -465.293],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1047113 (Halnaruk)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "DataId": 1047167,
-          "Position": [354.793, -155.876, -370.9],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1047167 (Halnaruk)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
@@ -101,13 +38,11 @@
         },
         {
           "DataId": 1047115,
-          "Position": [335.91, -154.137, -372.702],
           "InteractionType": "Interact",
           "$": "auto: todo location -> 1047115 (Xeerol Ja); npc trade"
         },
         {
           "DataId": 1047167,
-          "Position": [354.793, -155.876, -370.9],
           "InteractionType": "Interact",
           "$": "auto: todo location -> 1047167 (Halnaruk); npc trade"
         }
@@ -115,15 +50,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1047109,
-          "Position": [155.056, -13.98, 2.99969],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 4987
-        }
-      ]
+      "NextQuestId": 4987,
+      "Steps": []
     }
   ]
 }

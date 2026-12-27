@@ -9,16 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 72,
-            "Enabled": true
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
@@ -26,19 +17,10 @@
       "Steps": [
         {
           "DataId": 1001029,
-          "Position": [9.170593, 20.999403, -15.213318],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_GAIUSE217_01361_Q1_000_1",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         },
         {
           "DataId": 1002694,
-          "Position": [-0.045776367, 1.6001425, -7.0039062],
           "TerritoryId": 198,
           "InteractionType": "CompleteQuest"
         }

@@ -14,5 +14,5 @@ public enum EEnemySpawnType
     OverworldEnemies,
     FateEnemies,
     FinishCombatIfAny,
-    QuestInterruption
+    QuestInterruption,
 }

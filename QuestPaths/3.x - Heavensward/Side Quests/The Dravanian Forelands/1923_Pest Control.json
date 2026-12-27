@@ -6,56 +6,23 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "$": "Hervoix",
-          "DataId": 1014502,
-          "Position": [455.5581, -51.141403, 21.591492],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 1011924,
-          "Position": [849.0576, -37.669926, -39.56665],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "$": "Combat",
-          "Position": [839.72797, -31.559177, -319.8049],
-          "Mount": false,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            4783,
-            4784
-          ]
-        }
-      ]
+      "$": "Combat",
+      "Position": [839.72797, -31.559177, -319.8049],
+      "Mount": false,
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 1014502,
-          "Position": [455.5581, -51.141403, 21.591492],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 1924,
-          "$": "This is one of three quests unlocked by 1922; will do other quests in index order (1924, 1925)"
-        }
-      ]
+      "NextQuestId": 1924,
+      "Steps": []
     }
   ]
 }

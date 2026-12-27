@@ -5,70 +5,23 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 1187,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1051195,
-          "Position": [383.29138, -154.50243, -420.49292],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_KINGZB203_05053_Q1_000_000",
-              "Answer": "TEXT_KINGZB203_05053_A1_000_003"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_KINGZB203_05053_Q1_000_000",
+          "Answer": "TEXT_KINGZB203_05053_A1_000_003"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "DataId": 1048629,
-          "Position": [353.35315, -158.06824, -423.72784],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        },
-        {
-          "DataId": 1051202,
-          "Position": [338.55188, -160.20284, -450.9804],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 1051203,
-          "Position": [283.22266, -168.30641, -452.26215],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 1048660,
-          "Position": [246.3263, -168.27, -487.20532],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "DataId": 1051195,
-          "Position": [383.29138, -154.50243, -420.49292],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 5054,
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGZB203_05053_Q2_000_000",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "NextQuestId": 5054,
+      "Steps": []
     }
   ]
 }

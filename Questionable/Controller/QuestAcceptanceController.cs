@@ -68,7 +68,7 @@ internal sealed class QuestAcceptanceController(Configuration configuration)
             return false;
 
         configStop = configuration.Stop.Enabled &&
-                     configuration.Stop.QuestsToStopWhenAccepted.Any(x => x == questId);
+                     configuration.Stop.QuestsToStopWhenAccepted.Exists(x => x == questId);
         return configStop || StopAfterNextAccept;
     }
 

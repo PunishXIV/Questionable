@@ -13,13 +13,11 @@
       "Steps": [
         {
           "DataId": 1041129,
-          "Position": [-23.575256, -31.53021, 1.8463135],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 4329
         },
         {
           "DataId": 1041683,
-          "Position": [-29.984009, -31.53043, -23.758362],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 4484,
           "DialogueChoices": [
@@ -33,7 +31,6 @@
         },
         {
           "DataId": 1041313,
-          "Position": [89.28052, -17.530382, -74.906555],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 4320,
           "DialogueChoices": [
@@ -47,69 +44,29 @@
         },
         {
           "DataId": 1040444,
-          "Position": [-424.24664, -31.831255, -38.895264],
           "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 2,
-      "TerritoryId": 956,
-      "Steps": [
-        {
-          "DataId": 2012223,
-          "Position": [-427.2984, -31.418396, -38.19336],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 956,
-      "Steps": [
-        {
-          "DataId": 1040446,
-          "Position": [-697.4136, -31.621387, 164.11072],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 956,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Labyrinthos - Aporia"
-        },
-        {
-          "DataId": 1040447,
-          "Position": [-710.0176, -31.53043, 322.59094],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 956,
-      "Steps": [
-        {
-          "DataId": 1040450,
-          "Position": [-754.4213, -29.529999, 389.70007],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 956,
-      "Steps": [
-        {
-          "DataId": 1040447,
-          "Position": [-710.0176, -31.53043, 322.59094],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

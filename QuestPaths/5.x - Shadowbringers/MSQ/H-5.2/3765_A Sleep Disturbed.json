@@ -5,79 +5,49 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 819,
-      "Steps": [
-        {
-          "DataId": 1032121,
-          "Position": [0.045776367, -5.996435E-14, -5.5390625],
-          "TerritoryId": 844,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 1032506,
-          "Position": [453.05554, 33.66181, -156.9696],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 817,
-      "Steps": [
+      "SinglePlayerDutyOptions": {"Enabled": true},
+      "DialogueChoices": [
         {
-          "DataId": 1032509,
-          "Position": [843.25916, -65.313614, -387.10614],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {"Enabled": true},
-          "$": "The dialogue choices and data ids here are recycled",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "DataId": 2011009,
-              "ExcelSheet": "GimmickYesNo",
-              "Prompt": 138,
-              "Yes": true
-            },
-            {
-              "Type": "YesNo",
-              "DataId": 2011006,
-              "ExcelSheet": "GimmickYesNo",
-              "Prompt": 139,
-              "Yes": true
-            },
-            {
-              "Type": "YesNo",
-              "DataId": 2011007,
-              "ExcelSheet": "GimmickYesNo",
-              "Prompt": 142,
-              "Yes": true
-            },
-            {
-              "Type": "YesNo",
-              "ExcelSheet": "GimmickYesNo",
-              "Prompt": 137,
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "DataId": 2011009,
+          "ExcelSheet": "GimmickYesNo",
+          "Prompt": 138,
+          "Yes": true
+        },
+        {
+          "Type": "YesNo",
+          "DataId": 2011006,
+          "ExcelSheet": "GimmickYesNo",
+          "Prompt": 139,
+          "Yes": true
+        },
+        {
+          "Type": "YesNo",
+          "DataId": 2011007,
+          "ExcelSheet": "GimmickYesNo",
+          "Prompt": 142,
+          "Yes": true
+        },
+        {
+          "Type": "YesNo",
+          "ExcelSheet": "GimmickYesNo",
+          "Prompt": 137,
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 1032506,
-          "Position": [453.05554, 33.66181, -156.9696],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

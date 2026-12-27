@@ -1,9 +1,8 @@
 using Lumina.Text.ReadOnly;
 namespace Questionable.Data;
 
-[SuppressMessage("Performance", "CA1815:Override equals and operator equals on value types", Justification = "Unused operations")]
 [Sheet("QuestDialogueText")]
-public readonly struct QuestDialogueText(ExcelPage page, uint offset, uint row) : IExcelRow<QuestDialogueText>
+internal readonly struct QuestDialogueText(ExcelPage page, uint offset, uint row) : IExcelRow<QuestDialogueText>
 {
     public uint RowId => row;
 

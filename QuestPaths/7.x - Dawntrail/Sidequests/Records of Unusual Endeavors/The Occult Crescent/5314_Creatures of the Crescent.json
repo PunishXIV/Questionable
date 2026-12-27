@@ -4,16 +4,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 1278,
-      "Steps": [
-        {
-          "DataId": 1053801,
-          "Position": [826.794, 72.6634, -678.176],
-          "TerritoryId": 1252,
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1053801 (Ketenramm)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -40,15 +31,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1252,
-      "Steps": [
-        {
-          "DataId": 1053802,
-          "Position": [825.445, 72.6786, -676.53],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1053802 (Archive)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

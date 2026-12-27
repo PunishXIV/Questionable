@@ -12,28 +12,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 189,
-            "Enabled": true
-          },
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_HEAVNR304_02338_Q1_000_940",
-              "Yes": true
-            },
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_HEAVNR304_02338_Q1_000_950",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3
@@ -52,15 +31,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1017944,
-          "Position": [-233.90558, 148.49608, -7.8584595],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 2339
-        }
-      ]
+      "NextQuestId": 2339,
+      "Steps": []
     }
   ]
 }

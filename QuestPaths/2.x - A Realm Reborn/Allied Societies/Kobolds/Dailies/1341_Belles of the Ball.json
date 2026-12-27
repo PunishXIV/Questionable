@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 180,
-      "Steps": [
-        {
-          "DataId": 1005932,
-          "Position": [-1.236023, 33.38838, -244.19019],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -24,15 +17,7 @@
       "Steps": [
         {
           "DataId": 1005960,
-          "Position": [97.3678, 56.809326, -502.06763],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_BANKOB207_01341_SCENE00018_EVENTAREA_WARP_YESNO_TITLE",
-              "Yes": true
-            }
-          ],
           "SkipConditions": {
             "StepIf": {
               "NearPosition": {
@@ -45,7 +30,6 @@
         },
         {
           "DataId": 2003885,
-          "Position": [167.68127, 21.438904, -564.66016],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterItemUse",
           "ItemId": 2001274,
@@ -54,7 +38,6 @@
         },
         {
           "DataId": 2003886,
-          "Position": [170.8247, 21.499878, -565.17896],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterItemUse",
           "ItemId": 2001274,
@@ -63,7 +46,6 @@
         },
         {
           "DataId": 2003887,
-          "Position": [174.05957, 21.438904, -565.301],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterItemUse",
           "ItemId": 2001274,
@@ -84,7 +66,6 @@
         },
         {
           "DataId": 2003888,
-          "Position": [172.74731, 21.377869, -549.0654],
           "InteractionType": "UseItem",
           "ItemId": 2001275
         }
@@ -103,7 +84,6 @@
         },
         {
           "DataId": 2003892,
-          "Position": [163.07312, 21.499878, -571.2215],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "ComplexCombatData": [{"DataId": 2845,"NameId": 2702}]
@@ -112,14 +92,7 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 180,
-      "Steps": [
-        {
-          "DataId": 1005932,
-          "Position": [-1.236023, 33.38838, -244.19019],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

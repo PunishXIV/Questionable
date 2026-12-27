@@ -14,7 +14,6 @@
         {
           "Comment": "Shifty Crone",
           "DataId": 1008303,
-          "Position": [201.67847, 3.594169, 127.092285],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterItemUse",
           "ItemId": 2001153,
@@ -29,7 +28,6 @@
         {
           "Comment": "Shifty Brute",
           "DataId": 1008305,
-          "Position": [189.92896, -1.1231554, 86.13721],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterItemUse",
           "ItemId": 2001153,
@@ -44,7 +42,6 @@
         {
           "Comment": "Shifty Codger",
           "DataId": 1008302,
-          "Position": [218.70752, -2.6175609, 86.533936],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterItemUse",
           "ItemId": 2001153,
@@ -59,7 +56,6 @@
         {
           "Comment": "Suspicious Object",
           "DataId": 2003039,
-          "Position": [244.92249, -1.2664795, 100.51111],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterItemUse",
           "ItemId": 2001153,
@@ -71,7 +67,6 @@
         {
           "Comment": "Suspicious Object",
           "DataId": 2003038,
-          "Position": [290.6616, -4.996854, 51.885204],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterItemUse",
           "ItemId": 2001153,
@@ -86,7 +81,6 @@
         {
           "Comment": "Suspicious Object",
           "DataId": 2003037,
-          "Position": [287.32123, -5.6284122, 29.403198],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterItemUse",
           "ItemId": 2001153,

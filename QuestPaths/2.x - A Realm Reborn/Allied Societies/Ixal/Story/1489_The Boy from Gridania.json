@@ -9,54 +9,19 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 132,
-      "Steps": [
-        {
-          "DataId": 1000107,
-          "Position": [27.145752, -19.000002, 106.67578],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 132,
-      "Steps": [
-        {
-          "DataId": 1000195,
-          "Position": [197.4364, 0.0026046988, 57.114502],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 132,
-      "Steps": [
-        {
-          "DataId": 1009607,
-          "Position": [191.05823, -3.1634123E-15, 46.341675],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANIXA004_01489_Q1_000_001",
-              "Answer": "TEXT_BANIXA004_01489_A1_000_001"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1009218,
-          "Position": [-4.264094, -40.94998, 178.43575],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
@@ -76,7 +41,6 @@
         },
         {
           "DataId": 1009204,
-          "Position": [151.93408, -18.41936, 100.72473],
           "InteractionType": "CompleteQuest"
         }
       ]

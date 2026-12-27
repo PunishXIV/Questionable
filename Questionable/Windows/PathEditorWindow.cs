@@ -35,7 +35,7 @@ internal sealed class PathEditorWindow : LWindow
         SizeCondition = ImGuiCond.Once;
         SizeConstraints = new WindowSizeConstraints
         {
-            MinimumSize = new Vector2(640, 360)
+            MinimumSize = new Vector2(640, 360),
         };
 
         _questSelector.OnSelect = quest => Request(quest.Id);
@@ -290,11 +290,9 @@ internal sealed class PathEditorWindow : LWindow
             QuestSequence newSequence = new()
             {
                 Sequence = (byte)Math.Min(nextSequence + 1, 254),
-                Steps = []
+                Steps = [],
             };
-            int insertIndex = root.QuestSequence.FindIndex(x => x.Sequence == 255);
-            if (insertIndex < 0)
-                insertIndex = root.QuestSequence.Count;
+            int insertIndex = root.QuestSequence.TakeWhile(x => x.Sequence != 255).Count();
             root.QuestSequence.Insert(insertIndex, newSequence);
             _session.Dirty = true;
         }

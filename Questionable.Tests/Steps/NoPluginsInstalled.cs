@@ -34,10 +34,11 @@ public class NoPluginsInterface : DispatchProxy
 {
     protected override object? Invoke(MethodInfo? targetMethod, object?[]? args)
     {
-        Type returnType = targetMethod!.ReturnType;
-        if (targetMethod.Name == nameof(IDalamudPluginInterface.GetIpcSubscriber))
-            return MissingEndpoint.Create(returnType, (string)args![0]!);
-        if (targetMethod.Name == "get_InternalName")
+        ArgumentNullException.ThrowIfNull(targetMethod);
+        Type returnType = targetMethod.ReturnType;
+        if (string.Equals(targetMethod.Name, nameof(IDalamudPluginInterface.GetIpcSubscriber), StringComparison.Ordinal))
+            return MissingEndpoint.Create(returnType, (string)args?[0]!);
+        if (string.Equals(targetMethod.Name, "get_InternalName", StringComparison.Ordinal))
             return "Questionable";
         if (returnType.IsGenericType && returnType.GetGenericTypeDefinition() == typeof(IEnumerable<>))
             return Array.CreateInstance(returnType.GetGenericArguments()[0], 0);
@@ -56,7 +57,7 @@ public class MissingEndpoint : DispatchProxy
         return proxy;
     }
 
-    protected override object? Invoke(MethodInfo? targetMethod, object?[]? args) => targetMethod!.Name switch
+    protected override object? Invoke(MethodInfo? targetMethod, object?[]? args) => targetMethod?.Name switch
     {
         "get_HasAction" or "get_HasFunction" => false,
         "Subscribe" or "Unsubscribe" => null,

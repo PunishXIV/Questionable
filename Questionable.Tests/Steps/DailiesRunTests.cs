@@ -1,4 +1,5 @@
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using Dalamud.Plugin.Services;
 using Microsoft.Extensions.Logging.Abstractions;
 using NSubstitute;
@@ -216,6 +217,18 @@ public sealed class DailiesRunTests
     }
 
     [Fact]
+    public void LoadingPaths_BlocksStart()
+    {
+        using var context = new Context();
+        var registry = (QuestRegistry)RuntimeHelpers.GetUninitializedObject(typeof(QuestRegistry));
+        using var load = new CancellationTokenSource();
+        typeof(QuestRegistry).GetField("_projectLoad", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(registry, load);
+        TestQuestController.Set(context.Controller, "_questRegistry", registry);
+
+        Assert.False(context.Controller.BeginDailies(context.Run));
+    }
+
+    [Fact]
     public void Shutdown_DetachesWithoutSummary()
     {
         using var context = new Context();
@@ -330,6 +343,7 @@ public sealed class DailiesRunTests
             Controller = TestQuestController.Create(Queue, Operations, _highlight, _tracker);
             TestQuestController.Set(Controller, "_clientState", Operations.Client);
             TestQuestController.Set(Controller, "_priorityManager", Priority);
+            TestQuestController.Set(Controller, "_questRegistry", RuntimeHelpers.GetUninitializedObject(typeof(QuestRegistry)));
             Functions = new QuestFunctions(catalog, State, new AlliedSocietyData(), new(), Substitute.For<IChatGui>());
             TestQuestController.Set(Controller, "_questFunctions", Functions);
             var selection = Substitute.For<IQuestSelectionState>();

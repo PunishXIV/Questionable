@@ -10,119 +10,38 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 153,
-      "Steps": [
-        {
-          "DataId": 1000590,
-          "Position": [-165.9419, 9.869227, -81.34589],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 153,
-      "Steps": [
-        {
-          "DataId": 2000949,
-          "Position": [-258.9914, 10.330261, -46.00598],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            32
-          ]
-        },
-        {
-          "DataId": 2000948,
-          "Position": [-270.00848, 15.487854, -91.17267],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            64
-          ]
-        },
-        {
-          "DataId": 2000947,
-          "Position": [-318.07434, 18.936401, -165.11792],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            128
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 153,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 2001105,
-          "Position": [-173.02203, 9.872559, -78.690796],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_CLSARC004_00070_Q1_000_1",
-              "Answer": "TEXT_CLSARC004_00070_A1_000_1"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_CLSARC004_00070_Q2_000_1",
-              "Answer": "TEXT_CLSARC004_00070_A2_000_3"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_CLSARC004_00070_Q2_000_1",
+          "Answer": "TEXT_CLSARC004_00070_A2_000_3"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 153,
-      "Steps": [
-        {
-          "DataId": 2000136,
-          "Position": [-295.85718, 23.575134, -192.34003],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 153,
-      "Steps": [
-        {
-          "DataId": 1000590,
-          "Position": [-165.9419, 9.869227, -81.34589],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 132,
-      "Steps": [
-        {
-          "DataId": 1000200,
-          "Position": [209.55212, 0.9999819, 35.01941],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 71
-        }
-      ]
+      "NextQuestId": 71,
+      "Steps": []
     }
   ]
 }

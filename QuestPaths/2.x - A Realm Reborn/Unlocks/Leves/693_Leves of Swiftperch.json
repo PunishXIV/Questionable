@@ -15,7 +15,6 @@
         },
         {
           "DataId": 1000970,
-          "Position": [-12.3446, 39.9939, -12.131],
           "InteractionType": "AcceptQuest"
         }
       ]
@@ -28,7 +27,6 @@
           "Comment": "Accept Trial Leve",
           "$": "Leve: Grabbing Crabs",
           "DataId": 1001788,
-          "Position": [669.201, 9.15361, 513.02],
           "InteractionType": "Interact"
         }
       ]
@@ -46,14 +44,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 138,
-      "Steps": [
-        {
-          "DataId": 1001788,
-          "Position": [669.201, 9.15361, 513.02],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

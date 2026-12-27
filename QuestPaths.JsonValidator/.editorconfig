@@ -1,0 +1,4 @@
+[*.cs]
+
+# Test names are Subject_Result.
+dotnet_diagnostic.CA1707.severity = none

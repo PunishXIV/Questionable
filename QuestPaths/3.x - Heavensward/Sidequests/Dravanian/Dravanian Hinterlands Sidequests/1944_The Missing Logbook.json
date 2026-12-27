@@ -9,66 +9,21 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1014332,
-          "Position": [209.09567, 74.99277, -16.503252],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 4033,
-              "MinimumKillCount": 1,
-              "RewardItemId": 2001770,
-              "RewardItemCount": 1
-            }
-          ]
-        }
-      ]
+      "Position": [209.09567, 74.99277, -16.503252],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1014332,
-          "Position": [209.09567, 74.99277, -16.503252],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 4033,
-              "MinimumKillCount": 1,
-              "RewardItemId": 2001770,
-              "RewardItemCount": 1
-            }
-          ]
-        }
-      ]
+      "Position": [209.09567, 74.99277, -16.503252],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1014332,
-          "Position": [302.478, 68.2588, -151.692],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1014335,
-          "Position": [72.3259, 205.988, 22.3532],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1014335 (Dripwix)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

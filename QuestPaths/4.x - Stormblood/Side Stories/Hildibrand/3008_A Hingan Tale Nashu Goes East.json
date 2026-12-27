@@ -9,97 +9,42 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "DataId": 1024350,
-          "Position": [-36.02661, 14.001708, -45.39563],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 628,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1024350,
-          "Position": [-36.02661, 14.001708, -45.39563],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_CHRHDB711_03008_Q1_000_000",
-              "Answer": "TEXT_CHRHDB711_03008_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_CHRHDB711_03008_Q1_000_000",
+          "Answer": "TEXT_CHRHDB711_03008_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "DataId": 1019000,
-          "Position": [39.414062, 4.49998, -43.47296],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 1019034,
-          "Position": [-95.84198, 11.8, -147.29541],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        },
-        {
-          "DataId": 1024409,
-          "Position": [-20.920166, 6.019962, -133.31812],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 628,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1024351,
-          "Position": [-36.270752, 5.9819617, -152.36133],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_CHRHDB711_03008_Q2_000_000",
-              "Answer": "TEXT_CHRHDB711_03008_A2_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_CHRHDB711_03008_Q2_000_000",
+          "Answer": "TEXT_CHRHDB711_03008_A2_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "DataId": 1024352,
-          "Position": [24.093994, 6.025086, -134.02002],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "DataId": 1024355,
-          "Position": [25.375732, 6.0313134, -119.432434],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 3020
-        }
-      ]
+      "NextQuestId": 3020,
+      "Steps": []
     }
   ]
 }

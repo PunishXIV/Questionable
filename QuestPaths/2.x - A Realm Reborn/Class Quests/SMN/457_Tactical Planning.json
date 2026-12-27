@@ -40,67 +40,25 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 129,
-      "Steps": [
-        {
-          "DataId": 1000909,
-          "Position": [-326.37524, 12.899658, 9.994568],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 129,
-      "Steps": [
-        {
-          "DataId": 1005199,
-          "Position": [-348.3177, -2.3744698, 11.917236],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 134,
-      "Steps": [
-        {
-          "DataId": 1005200,
-          "Position": [-106.79791, 45.688404, -252.33844],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {"Enabled": true}
-        }
-      ]
+      "SinglePlayerDutyOptions": {"Enabled": true},
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 134,
-      "Steps": [
-        {
-          "DataId": 1005201,
-          "Position": [-98.49707, 47.27536, -262.31793],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_CLSACN101_00457_Q1_000_000",
-              "Answer": "TEXT_CLSACN101_00457_A1_000_001"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 129,
-      "Steps": [
-        {
-          "DataId": 1000909,
-          "Position": [-326.37524, 12.899658, 9.994568],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 1103
-        }
-      ]
+      "NextQuestId": 1103,
+      "Steps": []
     }
   ]
 }

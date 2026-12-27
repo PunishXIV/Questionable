@@ -4,32 +4,18 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 402,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1016135,
-          "Position": [-754.696, -182.971, -550.744],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_JOBREL300_02328_Q1_000_000",
-              "Answer": "TEXT_JOBREL300_02328_A2_000_000"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_JOBREL300_02328_Q1_000_000",
+          "Answer": "TEXT_JOBREL300_02328_A2_000_000"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1017108,
-          "Position": [14.2366, 213.001, -70.6121],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -37,7 +23,6 @@
       "Steps": [
         {
           "DataId": 1017108,
-          "Position": [14.2366, 213.001, -70.6121],
           "InteractionType": "WaitForManualProgress",
           "Comment": "Talk to Ulan and choose \"Foster the anima's growth\" until the quest moves on"
         }
@@ -45,14 +30,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 402,
-      "Steps": [
-        {
-          "DataId": 1016135,
-          "Position": [-754.696, -182.971, -550.744],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

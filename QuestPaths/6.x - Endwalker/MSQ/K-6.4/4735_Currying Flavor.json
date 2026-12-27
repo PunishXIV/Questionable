@@ -9,77 +9,31 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 963,
-      "Steps": [
-        {
-          "DataId": 1045392,
-          "Position": [-52.75049, -1.5635975E-05, -138.96393],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 963,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 2013349,
-          "Position": [-53.87964, 0.59503174, -141.71057],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKMK101_04735_Q1_000_000",
-              "Answer": "TEXT_AKTKMK101_04735_A1_000_003"
-            },
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKMK101_04735_Q1_000_065",
-              "Yes": true
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKMK101_04735_Q1_000_000",
+          "Answer": "TEXT_AKTKMK101_04735_A1_000_003"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 963,
-      "Steps": [
-        {
-          "Position": [-52.03956, -5.209446E-05, -140.01839],
-          "InteractionType": "UseItem",
-          "ItemId": 2003461
-        }
-      ]
+      "Position": [-52.03956, -5.209446e-05, -140.01839],
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 963,
-      "Steps": [
-        {
-          "DataId": 1045395,
-          "Position": [-21.713623, 1.7999926, -181.81128],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 963,
-      "Steps": [
-        {
-          "DataId": 1043847,
-          "Position": [-350.24036, 55, -81.28485],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKMK101_04735_Q2_000_182",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     }
   ]
 }

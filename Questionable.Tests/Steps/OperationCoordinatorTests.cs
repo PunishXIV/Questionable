@@ -134,7 +134,7 @@ public sealed class OperationCoordinatorTests
         if (optional)
         {
             Assert.False(buy.Start(task));
-            Assert.Single(chat.ReceivedCalls(), call => call.GetMethodInfo().Name == nameof(IChatGui.Print));
+            Assert.Single(chat.ReceivedCalls(), call => string.Equals(call.GetMethodInfo().Name, nameof(IChatGui.Print), StringComparison.Ordinal));
         }
         else
             Assert.ThrowsAny<TaskException>(() => buy.Start(task));

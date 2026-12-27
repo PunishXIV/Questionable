@@ -5,68 +5,31 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 1041770,
-          "Position": [157.30518, 23.164677, -415.36584],
-          "InteractionType": "AcceptQuest",
-          "$": "you should be right next to it, but if you aren't..."
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 1041771,
-          "Position": [-157.67151, 10.8, -530.6325],
-          "InteractionType": "Interact",
-          "$": "there's an underpass flypathing that /looks/ like it should get stuck, but doesn't. not sure if WoL size and/or mount would make it stuck; YMMV"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 1041773,
-          "Position": [-78.446655, 10.5, -590.08167],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 1041774,
-          "Position": [-44.815796, 10.8, -614.40454],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 958,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1041767,
-          "Position": [541.03906, -36.65, -132.46362],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKZD104_04505_Q1_000_000",
-              "Answer": "TEXT_AKTKZD104_04505_A1_000_002"
-            }
-          ],
-          "NextQuestId": 4506
+          "Type": "List",
+          "Prompt": "TEXT_AKTKZD104_04505_Q1_000_000",
+          "Answer": "TEXT_AKTKZD104_04505_A1_000_002"
         }
-      ]
+      ],
+      "NextQuestId": 4506,
+      "Steps": []
     }
   ]
 }

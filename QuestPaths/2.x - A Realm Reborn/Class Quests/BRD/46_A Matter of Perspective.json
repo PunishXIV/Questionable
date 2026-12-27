@@ -14,7 +14,6 @@
       "Steps": [
         {
           "DataId": 2000925,
-          "Position": [187.18237, -2.7314453, 79.087524],
           "StopDistance": 15,
           "InteractionType": "Action",
           "Action": "Heavy Shot",
@@ -31,7 +30,6 @@
         },
         {
           "DataId": 2000926,
-          "Position": [113.42029, 4.6539917, 54.306763],
           "StopDistance": 20,
           "InteractionType": "Action",
           "Action": "Heavy Shot",
@@ -48,7 +46,6 @@
         },
         {
           "DataId": 2000931,
-          "Position": [36.453735, 7.248047, 10.879639],
           "StopDistance": 20,
           "InteractionType": "Action",
           "Action": "Heavy Shot",
@@ -65,7 +62,6 @@
         },
         {
           "DataId": 2000929,
-          "Position": [-5.7526855, 2.0598755, 30.655273],
           "StopDistance": 20,
           "InteractionType": "Action",
           "Action": "Heavy Shot",
@@ -82,7 +78,6 @@
         },
         {
           "DataId": 2000928,
-          "Position": [33.24939, 5.4473877, 70.63391],
           "StopDistance": 20,
           "InteractionType": "Action",
           "Action": "Heavy Shot",
@@ -99,7 +94,6 @@
         },
         {
           "DataId": 2000930,
-          "Position": [56.595703, -3.7385254, 96.97107],
           "StopDistance": 20,
           "InteractionType": "Action",
           "Action": "Heavy Shot",
@@ -109,14 +103,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 132,
-      "Steps": [
-        {
-          "DataId": 1000200,
-          "Position": [209.55212, 0.9999819, 35.01941],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -158,15 +145,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 132,
-      "Steps": [
-        {
-          "DataId": 1000200,
-          "Position": [209.55212, 0.9999819, 35.01941],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 134
-        }
-      ]
+      "NextQuestId": 134,
+      "Steps": []
     }
   ]
 }

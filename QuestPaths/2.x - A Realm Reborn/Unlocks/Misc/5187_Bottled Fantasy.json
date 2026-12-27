@@ -5,32 +5,18 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 131,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1051600,
-          "Position": [111.16199, 4, -98.92432],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_KINGYR301_05187_Q1_000_000",
-              "Answer": "TEXT_KINGYR301_05187_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_KINGYR301_05187_Q1_000_000",
+          "Answer": "TEXT_KINGYR301_05187_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1051601,
-          "Position": [-45.5177, 7.9999995, -100.72485],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

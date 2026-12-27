@@ -26,7 +26,7 @@ internal sealed class TerritoryData
                 new
                 {
                     x.RowId,
-                    Name = x.PlaceName.ValueNullable?.Name.ToString(null, CultureInfo.InvariantCulture) ?? x.PlaceNameZone.ValueNullable?.Name.ToString(null, CultureInfo.InvariantCulture)
+                    Name = x.PlaceName.ValueNullable?.Name.ToString(null, CultureInfo.InvariantCulture) ?? x.PlaceNameZone.ValueNullable?.Name.ToString(null, CultureInfo.InvariantCulture),
                 })
             .Where(x => !string.IsNullOrEmpty(x.Name))
             .ToImmutableDictionary(x => x.RowId, x => x.Name!);

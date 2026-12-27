@@ -18,5 +18,5 @@ public enum EIssueType
     InvalidExcelRef,
     DuplicateSinglePlayerInstance,
     UnusedSinglePlayerInstance,
-    InvalidChatMessage
+    InvalidChatMessage,
 }

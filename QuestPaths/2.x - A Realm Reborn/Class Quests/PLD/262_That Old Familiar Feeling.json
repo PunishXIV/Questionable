@@ -10,83 +10,25 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "$": "Unlock Central Thanalan Taxi Stand",
-          "DataId": 1001607,
-          "Position": [-2.7314453, -2.055717, -158.52606],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179662,
-          "SkipConditions": {
-            "StepIf": {
-              "AetheryteUnlocked": "Central Thanalan - Black Brush Station"
-            }
-          }
-        },
-        {
-          "$": "Attune to Central Thanalan Aetheryte",
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Central Thanalan - Black Brush Station"
-        },
-        {
-          "$": "All preceding steps should be skipped if you have Black Brush and Camp Drybone aetherytes unlocked",
-          "DataId": 1004224,
-          "Position": [-220.93542, -38.407475, 63.91992],
-          "TerritoryId": 145,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [
-            1244
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 145,
-      "Steps": [
-        {
-          "DataId": 1004224,
-          "Position": [-220.93542, -38.407475, 63.91992],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "DataId": 1001739,
-          "Position": [-94.529724, 6.4999976, 39.81079],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1004091,
-          "Position": [24.12439, 7.1999984, -102.76953],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {"Enabled": true}
-        }
-      ]
+      "SinglePlayerDutyOptions": {"Enabled": true},
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "DataId": 1001739,
-          "Position": [-94.529724, 6.4999976, 39.81079],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 263
-        }
-      ]
+      "NextQuestId": 263,
+      "Steps": []
     }
   ]
 }

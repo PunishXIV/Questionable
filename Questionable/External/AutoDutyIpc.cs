@@ -128,7 +128,7 @@ internal sealed class AutoDutyProvider : PluginOperationProvider, IDisposable
     {
         var data = FindContent(cfcId);
         return data != null && IpcInvoke.SafeFunc(() => _ipc.ContentHasPath(data.TerritoryId), false,
-            _logger, "Unable to query AutoDuty for path in territory {TerritoryType}", data.TerritoryId);
+            _logger, string.Create(CultureInfo.InvariantCulture, $"Unable to query AutoDuty for path in territory {data.TerritoryId}"));
     }
 
     private TerritoryData.CfcData? FindContent(uint cfcId) =>
@@ -236,9 +236,11 @@ internal sealed class AutoDutyProvider : PluginOperationProvider, IDisposable
         try
         {
             var state = GameState();
-            return _mappingTheRealm.GetPathing() is { } pathing && _mappingTheRealm.GetMoving() is { } moving && _mappingTheRealm.GetPathfinding() is { } planning
-                ? state with { Idle = state.Idle && !pathing && !moving && !planning }
-                : default;
+            if (_mappingTheRealm.GetPathing() is not { } pathing ||
+                _mappingTheRealm.GetMoving() is not { } moving ||
+                _mappingTheRealm.GetPathfinding() is not { } pathfinding)
+                return default;
+            return state with { Idle = state.Idle && !pathing && !moving && !pathfinding };
         }
         catch (Exception)
         {
@@ -422,12 +424,12 @@ internal sealed class AutoDutyState(TimeProvider? timeProvider = null)
     private LocalText _text = new("", "");
 
     // A cleared or newer Message means _text belongs to an earlier status.
-    public LocalText Text => _text.Shown == Message ? _text : new(Message, Message);
+    public LocalText Text => string.Equals(_text.Shown, Message, StringComparison.Ordinal) ? _text : new(Message, Message);
 
     private void SetStatus(ExternalOperationStatus status, LocalText message)
     {
         // Repeating a status would reset the idle streak.
-        if (Id is { } id && (Status != status || Message != message.Shown))
+        if (Id is { } id && (Status != status || !string.Equals(Message, message.Shown, StringComparison.Ordinal)))
         {
             _text = message;
             ObserveStatus(id, status, message.Shown);

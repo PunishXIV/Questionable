@@ -9,98 +9,45 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 963,
-      "Steps": [
-        {
-          "DataId": 1040373,
-          "Position": [-0.3204956, -2.514571E-07, -2.1210327],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 963,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Radz-at-Han] Hall of the Radiant Host"
-        },
-        {
-          "DataId": 1040374,
-          "Position": [-145.80005, 3.9999294, -83.9704],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 963,
-      "Steps": [
-        {
-          "DataId": 1040375,
-          "Position": [-172.1676, 4.061, -87.90729],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 963,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1040375,
-          "Position": [-172.1676, 4.061, -87.90729],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKMD110_04418_Q2_000_172",
-              "Answer": "TEXT_AKTKMD110_04418_A2_000_173"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKMD110_04418_Q2_000_172",
+          "Answer": "TEXT_AKTKMD110_04418_A2_000_173"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 963,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1037318,
-          "Position": [-4.1047363, 2.9999943, -203.8758],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKMD110_04418_Q3_000_223",
-              "Answer": "TEXT_AKTKMD110_04418_A3_000_225"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKMD110_04418_Q3_000_223",
+          "Answer": "TEXT_AKTKMD110_04418_A3_000_225"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 963,
-      "Steps": [
-        {
-          "DataId": 1040379,
-          "Position": [8.010925, 3.02, -198.19946],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 963,
-      "Steps": [
-        {
-          "DataId": 1040382,
-          "Position": [2.9450073, -1.9999962, 87.44946],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

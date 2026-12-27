@@ -13,27 +13,18 @@
       "Steps": [
         {
           "DataId": 1041667,
-          "Position": [443.96118, 65.162, -105.4552],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 4480
         },
         {
           "DataId": 1039687,
-          "Position": [-18.875488, -31.53043, -76.98181],
           "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 2,
-      "TerritoryId": 956,
-      "Steps": [
-        {
-          "DataId": 1040409,
-          "Position": [-99.076904, -28.516306, -60.013794],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -41,7 +32,6 @@
       "Steps": [
         {
           "DataId": 1040422,
-          "Position": [-37.125244, -29.530075, -169.14624],
           "InteractionType": "Interact",
           "Comment": "Distracted Researcher",
           "CompletionQuestVariablesFlags": [null,null,null,null,2,null],
@@ -50,7 +40,6 @@
         },
         {
           "DataId": 1040416,
-          "Position": [3.0670166, -29.530357, -126.17688],
           "InteractionType": "Interact",
           "Comment": "Hyperventilating Engineer",
           "CompletionQuestVariablesFlags": [null,null,null,null,128,null],
@@ -59,7 +48,6 @@
         },
         {
           "DataId": 1040420,
-          "Position": [40.634766, -17.53038, -69.62695],
           "InteractionType": "Interact",
           "Comment": "Harried Aetherologist",
           "CompletionQuestVariablesFlags": [null,null,null,null,8,null],
@@ -68,7 +56,6 @@
         },
         {
           "DataId": 1040421,
-          "Position": [48.142212, -31.53043, -48.111755],
           "InteractionType": "Interact",
           "Comment": "Grimacing Naturalist",
           "CompletionQuestVariablesFlags": [null,null,null,null,4,null],
@@ -77,7 +64,6 @@
         },
         {
           "DataId": 1040417,
-          "Position": [59.311768, -29.530416, -24.429688],
           "InteractionType": "Interact",
           "Comment": "Ponderous Mathematician",
           "CompletionQuestVariablesFlags": [null,null,null,null,64,null],
@@ -86,7 +72,6 @@
         },
         {
           "DataId": 1040418,
-          "Position": [-19.394226, -29.530432, 10.299805],
           "InteractionType": "Interact",
           "Comment": "Despondent Engineer",
           "CompletionQuestVariablesFlags": [null,null,null,null,32,null],
@@ -95,7 +80,6 @@
         },
         {
           "DataId": 1040423,
-          "Position": [-22.232422, -31.530355, 38.071167],
           "InteractionType": "Interact",
           "Comment": "Skeptical Researcher",
           "CompletionQuestVariablesFlags": [null,null,null,null,1,null],
@@ -104,7 +88,6 @@
         },
         {
           "DataId": 1040419,
-          "Position": [-15.762573, -31.530432, -51.59082],
           "InteractionType": "Interact",
           "Comment": "Anxious Engineer",
           "CompletionQuestVariablesFlags": [null,null,null,null,16,null],
@@ -115,36 +98,15 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 956,
-      "Steps": [
-        {
-          "DataId": 1040436,
-          "Position": [-78.26355, -29.53, -58.854065],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 956,
-      "Steps": [
-        {
-          "DataId": 2012220,
-          "Position": [-74.418274, -29.58728, -53.23877],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 956,
-      "Steps": [
-        {
-          "DataId": 1040436,
-          "Position": [-78.26355, -29.53, -58.854065],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

@@ -13,15 +13,7 @@
       "Steps": [
         {
           "DataId": 1005960,
-          "Position": [97.3678, 56.809326, -502.06763],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_BANKOB209_01343_SCENE00009_EVENTAREA_WARP_YESNO_TITLE",
-              "Yes": true
-            }
-          ],
           "SkipConditions": {
             "StepIf": {
               "NearPosition": {
@@ -34,7 +26,6 @@
         },
         {
           "DataId": 1008786,
-          "Position": [229.29724, 21.671387, -592.4315],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [
@@ -44,7 +35,6 @@
         },
         {
           "DataId": 1008784,
-          "Position": [233.875, 21.66776, -605.2186],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [
@@ -54,7 +44,6 @@
         },
         {
           "DataId": 1008782,
-          "Position": [215.96094, 21.603994, -613.3364],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [
@@ -64,7 +53,6 @@
         },
         {
           "DataId": 1008781,
-          "Position": [228.29016, 22.010138, -616.083],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [
@@ -74,7 +62,6 @@
         },
         {
           "DataId": 1008785,
-          "Position": [239.52087, 25.649525, -614.2825],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [
@@ -84,7 +71,6 @@
         },
         {
           "DataId": 1008783,
-          "Position": [240.80249, 26.19751, -598.50464],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [

@@ -27,7 +27,7 @@ internal sealed class PriorityPresets(
         Experimental,
     }
 
-    internal sealed record Preset(string Key, string Name, List<ElementId> Quests, EGroup Group = EGroup.Story,
+    internal sealed record Preset(string Key, string Name, IReadOnlyList<ElementId> Quests, EGroup Group = EGroup.Story,
         string? Short = null, string? Hint = null);
 
     private List<Preset>? _builtIn;
@@ -51,7 +51,7 @@ internal sealed class PriorityPresets(
 
     public bool TryGetByName(string name, [NotNullWhen(true)] out List<ElementId>? quests)
     {
-        if (BuiltIn.FirstOrDefault(x => x.Name == name) is { } preset)
+        if (BuiltIn.FirstOrDefault(x => string.Equals(x.Name, name, StringComparison.Ordinal)) is { } preset)
         {
             quests = GetQuests(preset);
             return true;
@@ -71,7 +71,7 @@ internal sealed class PriorityPresets(
         if (id.StartsWith(CustomPrefix, StringComparison.Ordinal))
             return TryGetCustom(name, out quests);
 
-        quests = GetQuests(BuiltIn.First(x => BuiltInPrefix + x.Key == id));
+        quests = GetQuests(BuiltIn.First(x => string.Equals(BuiltInPrefix + x.Key, id, StringComparison.Ordinal)));
         return true;
     }
 
@@ -83,7 +83,7 @@ internal sealed class PriorityPresets(
             return configuration.Priority.Presets.ContainsKey(name) ? name : null;
         }
 
-        return BuiltIn.FirstOrDefault(x => BuiltInPrefix + x.Key == id)?.Name;
+        return BuiltIn.FirstOrDefault(x => string.Equals(BuiltInPrefix + x.Key, id, StringComparison.Ordinal))?.Name;
     }
 
     private bool TryGetCustom(string name, [NotNullWhen(true)] out List<ElementId>? quests)
@@ -102,7 +102,7 @@ internal sealed class PriorityPresets(
         return true;
     }
 
-    private List<ElementId> GetQuests(Preset preset) => preset.Key == JobQuestsKey
+    private List<ElementId> GetQuests(Preset preset) => string.Equals(preset.Key, JobQuestsKey, StringComparison.Ordinal)
         ? GetCurrentJobQuests()
         : preset.Quests.Where(q => !questFunctions.IsQuestUnobtainable(q) && !questFunctions.IsQuestComplete(q)).ToList();
 
@@ -121,9 +121,9 @@ internal sealed class PriorityPresets(
 
     private List<Preset> Create()
     {
-        List<ElementId> gilQuests = ((ushort[])[
+        ElementId[] gilQuests = ((ushort[])[
             835, 903, 916, 918, 919, 920, 929, 928, 930, 931, 932, 945, 1010, 1011, 1015, 1017, 1019, 1553, 1021, 1023,
-            1024, 1025, 1026, 1027, 1028, 1029, 1030, 1031, 1032, 1033, 1034, 1035
+            1024, 1025, 1026, 1027, 1028, 1029, 1030, 1031, 1032, 1033, 1034, 1035,
         ]).FromNumericListOfQuests();
         ushort[] craftersGatherers =
         [
@@ -139,7 +139,7 @@ internal sealed class PriorityPresets(
             190,575,577, // Alchemist
             192,597,599, // Miner
         ];
-        List<ElementId> dohDolUnlocks = ((ushort[])[
+        ElementId[] dohDolUnlocks = ((ushort[])[
             .. craftersGatherers,
             152,  // desynth
             639,  // melding
@@ -150,7 +150,7 @@ internal sealed class PriorityPresets(
             2098, // collectables lv60
             1551, // zhloe custom delivery
         ]).FromNumericListOfQuests();
-        List<ElementId> postArrUnlocks = ((ushort[])[
+        ElementId[] postArrUnlocks = ((ushort[])[
             // don't add DoH/DoL unlocks to this
             434, 435, 488, 3081, 3201, 437, 489, 436,  // gold saucer
             1212, 565, // unlock LB, then second part of 436 ^, then unlock rest of housing districts
@@ -189,7 +189,7 @@ internal sealed class PriorityPresets(
             1048,1157,1158,1194,1195,1196,1197,1198,1412,1413,1530,90, // primal EX
             1008, 1009, 1012, 433, // urth's fount chain
         ]).FromNumericListOfQuests();
-        List<ElementId> postHwUnlocks = ((ushort[])[
+        ElementId[] postHwUnlocks = ((ushort[])[
             2248, // hullbreaker hard
             2201, // sirius hard
             2282, // lost city amdapor hard
@@ -203,7 +203,7 @@ internal sealed class PriorityPresets(
             2386, // gubal hard
             2402, // sohm al hard
         ]).FromNumericListOfQuests();
-        List<ElementId> jobUnlocks = ((ushort[])[
+        ElementId[] jobUnlocks = ((ushort[])[
             4854,4855, // Pictomancer (80)
             4848,4849, // Viper (80)
             4067,4068, // Sage (70)
@@ -228,7 +228,7 @@ internal sealed class PriorityPresets(
             178,532,553, // Pugilist
             .. craftersGatherers,
         ]).FromNumericListOfQuests();
-        List<ElementId> unlockCustomDeliveries = ((ushort[])[
+        ElementId[] unlockCustomDeliveries = ((ushort[])[
             2095,2097,2098,1551,                                // zhloe aliapoh
             2941,3005,                                          // m'naago
             2632,2704,2705,2706,2707,3139,                      // kurenai
@@ -242,7 +242,7 @@ internal sealed class PriorityPresets(
             5008,5239,                                          // nitowikwe
             5460,                                               // tiisol ja
         ]).FromNumericListOfQuests();
-        List<ElementId> unlockLeves = ((ushort[])[
+        ElementId[] unlockLeves = ((ushort[])[
             693,220,687,    // Initial unlock
             58,59,60,       // hest
             694,695,696,14, // la noscea
@@ -271,11 +271,12 @@ internal sealed class PriorityPresets(
             new("Primals", _T<JournalCategory>(16), QuestData.HardModePrimals.Cast<ElementId>().ToList()),
             new("CrystalTower", _T<JournalCategory>(18), QuestData.CrystalTowerQuests.Cast<ElementId>().ToList()),
             new("CustomDeliveries", _T<Addon>(5700), unlockCustomDeliveries),
-            Currents(1, GetAetherCurrentQuests(397, 398, 399, 400, 401)),
-            Currents(2, GetAetherCurrentQuests(612, 613, 614, 620, 621, 622)),
-            Currents(3, GetAetherCurrentQuests(813, 814, 815, 816, 817, 818)),
-            Currents(4, GetAetherCurrentQuests(956, 957, 958, 959, 960, 961)),
-            Currents(5, GetAetherCurrentQuests(1187, 1188, 1189, 1190, 1191, 1192)),
+            .. questData.GetAll().OfType<AetherCurrentZoneInfo>().OrderBy(x => x.SortKey).GroupBy(x => (uint)x.Expansion).OrderBy(x => x.Key)
+                .Select(x => Currents(x.Key,
+                [
+                    .. x.SelectMany(zone => (ElementId[])
+                        [zone.QuestId, .. questData.AetherCurrentQuestsByTerritory.GetValueOrDefault(zone.QuestId.Value, [])]),
+                ])),
             Role("RoleQuestsTank", 1082, Job.PLD),
             Role("RoleQuestsHealer", 1083, Job.WHM),
             Role("RoleQuestsMelee", 1084, Job.MNK),
@@ -299,13 +300,4 @@ internal sealed class PriorityPresets(
         }
     }
 
-    private List<ElementId> GetAetherCurrentQuests(params uint[] territories)
-    {
-        return territories
-            .SelectMany(t => GetZoneEntry(t).Concat(questData.AetherCurrentQuestsByTerritory.GetValueOrDefault(t, [])))
-            .ToList();
-
-        static IEnumerable<ElementId> GetZoneEntry(uint territory) =>
-            QuestData.AetherCurrentZoneQuests.ContainsKey((ushort)territory) ? [new AetherCurrentId((ushort)territory)] : [];
-    }
 }

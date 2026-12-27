@@ -4,9 +4,9 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 namespace Questionable.Model.Common.Converter;
 
-public sealed class StringListOrValueConverter : JsonConverter<List<string>>
+public sealed class StringListOrValueConverter : JsonConverter<IList<string>>
 {
-    public override List<string> Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    public override IList<string> Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         if (reader.TokenType == JsonTokenType.String)
             return [reader.GetString()!];
@@ -25,7 +25,7 @@ public sealed class StringListOrValueConverter : JsonConverter<List<string>>
         return value;
     }
 
-    public override void Write(Utf8JsonWriter writer, List<string>? value, JsonSerializerOptions options)
+    public override void Write(Utf8JsonWriter writer, IList<string>? value, JsonSerializerOptions options)
     {
         if (value == null)
             writer.WriteNullValue();

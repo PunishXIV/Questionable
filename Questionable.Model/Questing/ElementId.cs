@@ -124,6 +124,6 @@ public sealed class AlliedSocietyDailyId(byte alliedSociety, byte rank = 0) : El
 
 public static class ElementIdExtensions
 {
-    public static List<ElementId> FromNumericListOfQuests(this IEnumerable<ushort> ids) =>
-        ids.Select(id => (ElementId)new QuestId(id)).ToList();
+    public static ElementId[] FromNumericListOfQuests(this IEnumerable<ushort> ids) =>
+        ids.Select(id => (ElementId)new QuestId(id)).ToArray();
 }

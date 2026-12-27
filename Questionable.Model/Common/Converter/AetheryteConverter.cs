@@ -3,7 +3,7 @@ namespace Questionable.Model.Common.Converter;
 
 public sealed class AetheryteConverter() : EnumConverter<EAetheryteLocation>(Values, shard: false)
 {
-    public static readonly Dictionary<EAetheryteLocation, string> Values = new()
+    public static readonly IReadOnlyDictionary<EAetheryteLocation, string> Values = new Dictionary<EAetheryteLocation, string>
     {
         { EAetheryteLocation.Gridania, "Gridania" },
         { EAetheryteLocation.CentralShroudBentbranchMeadows, "Central Shroud - Bentbranch Meadows" },
@@ -120,7 +120,7 @@ public sealed class AetheryteConverter() : EnumConverter<EAetheryteLocation>(Val
         { EAetheryteLocation.HeritageFoundElectropeStrike, "Heritage Found - Electrope Strike" },
         { EAetheryteLocation.LivingMemoryLeynodeMnemo, "Living Memory - Leynode Mnemo" },
         { EAetheryteLocation.LivingMemoryLeynodePyro, "Living Memory - Leynode Pyro" },
-        { EAetheryteLocation.LivingMemoryLeynodeAero, "Living Memory - Leynode Aero" }
+        { EAetheryteLocation.LivingMemoryLeynodeAero, "Living Memory - Leynode Aero" },
     };
 
     public static bool IsLargeAetheryte(EAetheryteLocation aetheryte) => Values.ContainsKey(aetheryte);

@@ -5,63 +5,20 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1006273,
-          "Position": [619.7284, 23.936245, 456.43982],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1006273 (Gegeruju)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "Position": [510.406, 53.3862, 549.375],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 133,
-              "MinimumKillCount": 3,
-              "RewardItemId": 2000660,
-              "RewardItemCount": 3
-            }
-          ],
-          "$": "auto: lua overworld enemies -> 133; until 3x item 2000660 drops"
-        }
-      ]
+      "Position": [510.406, 53.3862, 549.375],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 2002063,
-          "Position": [558.114, 43.7939, 553.655],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [
-            1891
-          ],
-          "$": "auto: todo location -> 2002063 (destination); spawns enemies 1891; hands over ITEM0=2000660"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1006273,
-          "Position": [619.7284, 23.936245, 456.43982],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1006273 (Gegeruju)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

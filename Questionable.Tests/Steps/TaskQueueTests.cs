@@ -128,7 +128,7 @@ public sealed class TaskQueueTests
         Executor executor = new()
         {
             OnStart = () => throw startupFailure,
-            OnStop = () => throw new InvalidOperationException("Provider disappeared during rollback")
+            OnStop = () => throw new InvalidOperationException("Provider disappeared during rollback"),
         };
 
         Assert.Same(startupFailure,

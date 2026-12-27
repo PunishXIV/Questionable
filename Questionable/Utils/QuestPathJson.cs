@@ -19,7 +19,7 @@ internal static partial class QuestPathJson
         JsonObject file = new() { ["$schema"] = SchemaUrl };
         foreach ((string key, JsonNode? value) in root)
         {
-            if (key != "$schema")
+            if (!string.Equals(key, "$schema", StringComparison.Ordinal))
                 file[key] = value?.DeepClone();
         }
 
@@ -60,10 +60,10 @@ internal static partial class QuestPathJson
         JsonObject result = [];
         foreach ((string key, JsonNode? value) in sequence)
         {
-            if (key == "TerritoryId")
+            if (string.Equals(key, "TerritoryId", StringComparison.Ordinal))
                 continue;
             result[key] = value?.DeepClone();
-            if (key == "Sequence")
+            if (string.Equals(key, "Sequence", StringComparison.Ordinal))
                 result["TerritoryId"] = zone;
         }
 

@@ -8,7 +8,6 @@
       "Steps": [
         {
           "DataId": 1039457,
-          "Position": [25.802979, 0, 13.38208],
           "InteractionType": "AcceptQuest"
         }
       ]
@@ -19,7 +18,6 @@
       "Steps": [
         {
           "DataId": 1053908,
-          "Position": [28.854736, 0, 13.351624],
           "$": "Default value on start is 0 16 0 0 0 0. Setting required to 32 so it doesn't try to complete immediately",
           "RequiredQuestVariables": [null,[{"High": 2}],null,null,null,null],
           "InteractionType": "CompleteQuest"

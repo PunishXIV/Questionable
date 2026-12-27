@@ -5,59 +5,27 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "DataId": 1024217,
-          "Position": [391.94043, -119.58932, -235.04329],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Position": [391.94043, -119.58932, -235.04329],
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "DataId": 1024294,
-          "Position": [-24.765442, -190.38937, -137.10236],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "Position": [367.17773, -119.94679, -292.3781],
-          "InteractionType": "UseItem",
-          "ItemId": 2002400
-        }
-      ]
+      "Position": [367.17773, -119.94679, -292.3781],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "DataId": 2009085,
-          "Position": [367.18176, -119.93892, -291.77762],
-          "InteractionType": "Emote",
-          "Emote": "pray"
-        }
-      ]
+      "Position": [367.18176, -119.93892, -291.77762],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "DataId": 1024217,
-          "Position": [391.94043, -119.58932, -235.04329],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Position": [391.94043, -119.58932, -235.04329],
+      "Steps": []
     }
   ]
 }

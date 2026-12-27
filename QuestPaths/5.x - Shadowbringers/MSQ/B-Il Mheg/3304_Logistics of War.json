@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 813,
-      "Steps": [
-        {
-          "DataId": 1028945,
-          "Position": [588.55554, 9.151089, 342.7328],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -40,29 +33,11 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 813,
-      "Steps": [
-        {
-          "DataId": 1027395,
-          "Position": [-618.06665, 56.75789, -148.24146],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 813,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Lakeland - Ostall Imperative"
-        },
-        {
-          "DataId": 1028947,
-          "Position": [-648.9509, 64.32663, -271.65643],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

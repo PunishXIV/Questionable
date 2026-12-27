@@ -5,111 +5,36 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012134,
-          "Position": [6.14935, 206.073, 98.5583],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1012134 (Notched Bone)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1012134,
-          "Position": [-587.975, 162.156, -211.823],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "KillEnemyDataIds": [
-            4024
-          ]
-        }
-      ]
+      "Position": [-587.975, 162.156, -211.823],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 2006104,
-          "Position": [-408.898, 150.862, -174.006],
-          "InteractionType": "UseItem",
-          "ItemId": 2001773
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012134,
-          "Position": [6.14935, 206.073, 98.5583],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1012134 (Notched Bone); hands over ITEM1=2001774"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1014351,
-          "Position": [-407.578, 150.501, -173.805],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012134,
-          "Position": [6.14935, 206.073, 98.5583],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1012134 (Notched Bone)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012134,
-          "Position": [6.14935, 206.073, 98.5583],
-          "InteractionType": "UseItem",
-          "ItemId": 2001776,
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 8}],
-          "$": "auto: todo location -> 1012134 (Notched Bone); use item ITEM3=2001776 on it"
-        },
-        {
-          "DataId": 1012136,
-          "Position": [6.30194, 206.165, 97.2155],
-          "InteractionType": "UseItem",
-          "ItemId": 2001776,
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 4}],
-          "$": "auto: todo location -> 1012136 (Dedean); use item ITEM3=2001776 on it"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012134,
-          "Position": [6.14935, 206.073, 98.5583],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1012134 (Notched Bone)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

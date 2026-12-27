@@ -13,15 +13,7 @@
       "Steps": [
         {
           "DataId": 1005946,
-          "Position": [-239.27673, -42.130188, 15.213196],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_BANSAH109_01387_Q1_000_000",
-              "Yes": true
-            }
-          ],
           "SkipConditions": {
             "StepIf": {
               "NearPosition": {
@@ -33,42 +25,15 @@
           }
         },
         {
-          "Position": [-847.4226, -25.652754, 886.75653],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            2839
-          ]
-        },
-        {
           "DataId": 2004006,
-          "Position": [-845.79236, -25.650513, 887.6019],
           "InteractionType": "Interact"
-        },
-        {
-          "Position": [-834.959, -25.652752, 881.4168],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            2839
-          ]
         },
         {
           "DataId": 2004005,
-          "Position": [-833.2799, -25.68097, 880.70483],
           "InteractionType": "Interact"
         },
         {
-          "Position": [-830.6505, -25.647753, 896.4246],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            2839
-          ]
-        },
-        {
           "DataId": 2004004,
-          "Position": [-830.1366, -25.68097, 897.48975],
           "InteractionType": "Interact"
         }
       ]

@@ -6,67 +6,27 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-            "InteractionType": "SwitchClass",
-            "TargetClass": "Pugilist"
-        },
-        {
-          "DataId": 1001286,
-          "Position": [-88.9754, 2.55, -51.163513],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "DataId": 1006749,
-          "Position": [-30.47229, 13.599918, 95.26196],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "DataId": 2002439,
-          "Position": [-232.80695, -28.793823, 125.29175],
-          "InteractionType": "SinglePlayerDuty",
-          "ItemId": 2000951,
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "DataId": 2002440,
-          "Position": [-232.80695, -28.946411, 125.29175],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "DataId": 1006749,
-          "Position": [-30.47229, 13.599918, 95.26196],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 1062
-        }
-      ]
+      "NextQuestId": 1062,
+      "Steps": []
     }
   ]
 }

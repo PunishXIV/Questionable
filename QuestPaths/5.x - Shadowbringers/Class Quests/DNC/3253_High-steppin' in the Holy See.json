@@ -9,81 +9,29 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 418,
-      "Steps": [
-        {
-          "DataId": 1028773,
-          "Position": [-6.7597656, 5.4756656, 47.53174],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKBB231_03253_Q1_000_000",
-              "Answer": "TEXT_LUCKBB231_03253_A1_000_000"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 418,
-      "Steps": [
-        {
-          "DataId": 1012163,
-          "Position": [128.25195, 24.458832, -0.6867676],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 1028774,
-          "Position": [-53.055664, 298.9, -229.51093],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 10852,
-          "Position": [-48.600037, 298.9, -235.24835],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            10852
-          ]
-        }
-      ]
+      "Position": [-48.600037, 298.9, -235.24835],
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 1028774,
-          "Position": [-53.055664, 298.9, -229.51093],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 132,
-      "Steps": [
-        {
-          "DataId": 1028757,
-          "Position": [-58.213196, -2.8447464, 28.915894],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 3254
-        }
-      ]
+      "NextQuestId": 3254,
+      "Steps": []
     }
   ]
 }

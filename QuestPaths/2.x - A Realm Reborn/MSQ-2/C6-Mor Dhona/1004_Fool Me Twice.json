@@ -9,53 +9,18 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 1006709,
-          "Position": [-428.79382, -6.623729, -528.6183],
-          "InteractionType": "Emote",
-          "Emote": "imperialsalute"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 2002329,
-          "Position": [-169.8482, 14.114502, -609.4606],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          },
-          "ItemId": 2000771
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 1006530,
-          "Position": [21.927185, 20.746975, -682.06305],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_GAIUSC604_01004_EVENTAREA_WARP_YESNO_TITLE",
-              "Yes": true
-            }
-          ]
-        },
-        {
-          "DataId": 1006555,
-          "Position": [-2.7619019, -158.5813, -1.6327515],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

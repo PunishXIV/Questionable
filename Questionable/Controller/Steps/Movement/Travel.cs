@@ -1,4 +1,6 @@
 using FFXIVClientStructs.FFXIV.Client.Game;
+using FFXIVClientStructs.FFXIV.Client.Game.Event;
+using Questionable.Controller.Steps.Interactions;
 using static Questionable.Controller.Steps.ITaskExecutor;
 using Route = System.Threading.Tasks.Task;
 
@@ -246,7 +248,15 @@ internal static class Travel
                 return;
             // There is no route out of a duty (261, 1640).
             if (WaitsInDuty(condition[ConditionFlag.BoundByDuty], clientState.TerritoryType == Task.TerritoryId))
+            {
+                if (FieldZone.CanLeave(clientState.TerritoryType, condition[ConditionFlag.InCombat]))
+                {
+                    logger.LogInformation("Leaving {Zone}, the next step is in {Target}", clientState.TerritoryType, Task.TerritoryId);
+                    EventFramework.LeaveCurrentContent(forced: false);
+                    _readyAfter = DateTime.Now.AddSeconds(5);
+                }
                 return;
+            }
 
             _waiting = false;
             if (Task.AnyOf is { } targets)
@@ -485,7 +495,7 @@ internal static class Travel
 
             // Some targets have no known location; only the step's position works for them (1516).
             if (_route is { IsFaulted: true } byId && UseId && Task.Position != null &&
-                MappingTheRealmIpc.FailureCode(byId.Exception) == MappingTheRealmIpc.UnknownLocation)
+                string.Equals(MappingTheRealmIpc.FailureCode(byId.Exception), MappingTheRealmIpc.UnknownLocation, StringComparison.Ordinal))
             {
                 logger.LogInformation("MappingTheRealm couldn't route to {DataId} ({Reason}), trying the step's position",
                     Task.DataId, byId.Exception!.GetBaseException().Message);

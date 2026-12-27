@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1042302,
-          "Position": [-102.43384, 40.00001, 331.89893],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -32,7 +25,6 @@
         },
         {
           "DataId": 1042371,
-          "Position": [376.98718, 3, -226.0746],
           "InteractionType": "Action",
           "Action": "Blue Gulal",
           "GroundTarget": true,

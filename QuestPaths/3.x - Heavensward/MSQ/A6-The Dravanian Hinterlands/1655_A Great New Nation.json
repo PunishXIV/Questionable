@@ -9,42 +9,19 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "Position": [-802.08453, -122.82994, 577.8909],
-          "InteractionType": "WalkTo",
-          "TargetTerritoryId": 399
-        }
-      ]
+      "Position": [-802.08453, -122.82994, 577.8909],
+      "TargetTerritoryId": 399,
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 2005697,
-          "Position": [-50.21753, 100.694214, -203.02136],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179689
-        },
-        {
-          "Position": [-229.85187, 107.00484, -632.70197],
-          "InteractionType": "WalkTo",
-          "TargetTerritoryId": 478
-        }
-      ]
+      "Position": [-229.85187, 107.00484, -632.70197],
+      "TargetTerritoryId": 478,
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012097,
-          "Position": [73.3501, 205.88956, 23.483582],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

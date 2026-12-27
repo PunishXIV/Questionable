@@ -65,7 +65,7 @@ internal sealed class QuestSelectionWindow : LWindow
         SizeCondition = ImGuiCond.Once;
         SizeConstraints = new WindowSizeConstraints
         {
-            MinimumSize = new(500, 200)
+            MinimumSize = new(500, 200),
         };
     }
 
@@ -83,7 +83,7 @@ internal sealed class QuestSelectionWindow : LWindow
             {
                 List<string?> answers = DialogueChoiceHandler.GetChoices(addon);
                 _offeredQuests = _quests
-                    .Where(x => answers.Any(y => GameFunctions.GameStringEquals(x.Name, y)))
+                    .Where(x => answers.Exists(y => GameFunctions.GameStringEquals(x.Name, y)))
                     .ToList();
             }
             else
@@ -115,7 +115,7 @@ internal sealed class QuestSelectionWindow : LWindow
         foreach (MarkerInfo unacceptedQuest in Map.Instance()->UnacceptedQuestMarkers)
         {
             QuestId questId = QuestId.FromRowId(unacceptedQuest.ObjectiveId);
-            if (_quests.All(q => q.QuestId != questId) && !_questFunctions.IsDailyAlliedSocietyQuest(questId))
+            if (_quests.TrueForAll(q => q.QuestId != questId) && !_questFunctions.IsDailyAlliedSocietyQuest(questId))
                 _quests.Add(_questData.GetQuestInfo(questId));
         }
 

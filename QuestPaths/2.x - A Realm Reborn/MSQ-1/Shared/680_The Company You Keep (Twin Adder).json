@@ -5,69 +5,29 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 212,
-      "Steps": [
-        {
-          "DataId": 1004884,
-          "Position": [38.895264, 1.2000012, 3.463745],
-          "TargetTerritoryId": 212,
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANFST302_00680_Q1_000_1",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 132,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1002394,
-          "Position": [-69.5354, -0.50095016, -9.99469],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_MANFST302_00680_Q2_000_1",
-              "Answer": "TEXT_MANFST302_00680_A2_000_2"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_MANFST302_00680_Q2_000_1",
+          "Answer": "TEXT_MANFST302_00680_A2_000_2"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 152,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "East Shroud - Hawthorne Hut"
-        },
-        {
-          "DataId": 1004886,
-          "Position": [30.319702, 8.422709, 475.30322],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 132,
-      "Steps": [
-        {
-          "DataId": 1002394,
-          "Position": [-69.5354, -0.50095016, -9.99469],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

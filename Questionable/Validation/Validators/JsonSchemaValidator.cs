@@ -38,7 +38,7 @@ internal sealed class JsonSchemaValidator : IQuestValidator
             EvaluationResults evaluationResult = _questSchema.Value.Evaluate(questNode, new()
             {
                 Culture = CultureInfo.InvariantCulture,
-                OutputFormat = OutputFormat.List
+                OutputFormat = OutputFormat.List,
             });
             if (!evaluationResult.IsValid)
             {
@@ -49,7 +49,7 @@ internal sealed class JsonSchemaValidator : IQuestValidator
                     Step = null,
                     Type = EIssueType.InvalidJsonSchema,
                     Severity = EIssueSeverity.Error,
-                    Description = _L("JSON Validation failed")
+                    Description = _L("JSON Validation failed"),
                 };
             }
         }
@@ -66,7 +66,7 @@ internal sealed class JsonSchemaValidator : IQuestValidator
         EvaluationResults result = _questSchema.Value.Evaluate(quest, new()
         {
             Culture = CultureInfo.InvariantCulture,
-            OutputFormat = OutputFormat.List
+            OutputFormat = OutputFormat.List,
         });
         if (result.IsValid)
             return [];

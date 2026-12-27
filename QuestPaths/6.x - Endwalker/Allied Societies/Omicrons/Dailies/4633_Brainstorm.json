@@ -5,54 +5,26 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 960,
-      "Steps": [
-        {
-          "DataId": 1043417,
-          "Position": [314.9004, 481.99442, 148.11926],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 960,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1044078,
-          "Position": [97.154175, 269.09738, -498.3139],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANOMI127_04633_Q1_000_000",
-              "Answer": "TEXT_BANOMI127_04633_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_BANOMI127_04633_Q1_000_000",
+          "Answer": "TEXT_BANOMI127_04633_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 960,
-      "Steps": [
-        {
-          "DataId": 1044079,
-          "Position": [99.412476, 269.09763, -497.1237],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 960,
-      "Steps": [
-        {
-          "DataId": 1043417,
-          "Position": [314.9004, 481.99442, 148.11926],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

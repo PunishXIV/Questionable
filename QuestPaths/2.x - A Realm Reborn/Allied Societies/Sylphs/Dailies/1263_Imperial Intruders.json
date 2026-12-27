@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 1005818,
-          "Position": [294.11755, -1.0690334, 150.71338],
           "InteractionType": "UseItem",
           "ItemId": 2001179,
           "GroundTarget": true,
@@ -24,7 +23,6 @@
         },
         {
           "DataId": 1005821,
-          "Position": [242.14539, 0.2755583, 117.997925],
           "InteractionType": "UseItem",
           "ItemId": 2001179,
           "GroundTarget": true,
@@ -35,7 +33,6 @@
         },
         {
           "DataId": 1005805,
-          "Position": [189.6543, -0.91523975, 97.0625],
           "InteractionType": "UseItem",
           "ItemId": 2001179,
           "GroundTarget": true,
@@ -46,7 +43,6 @@
         },
         {
           "DataId": 1005819,
-          "Position": [290.97424, -5.0578775, 48.935547],
           "InteractionType": "UseItem",
           "ItemId": 2001179,
           "GroundTarget": true,
@@ -57,7 +53,6 @@
         },
         {
           "DataId": 1005820,
-          "Position": [209.0028, -2.711787, -18.173523],
           "InteractionType": "UseItem",
           "ItemId": 2001179,
           "GroundTarget": true,
@@ -68,7 +63,6 @@
         },
         {
           "DataId": 1005822,
-          "Position": [106.004395, 6.354765, -8.712891],
           "InteractionType": "UseItem",
           "ItemId": 2001179,
           "GroundTarget": true,
@@ -79,7 +73,6 @@
         },
         {
           "DataId": 1005823,
-          "Position": [0.6560669, 20.066597, 12.313965],
           "InteractionType": "Combat",
           "ItemId": 2001179,
           "GroundTarget": true,
@@ -94,7 +87,6 @@
         },
         {
           "DataId": 1005820,
-          "Position": [209.0028, -2.711787, -18.173523],
           "InteractionType": "Combat",
           "ItemId": 2001179,
           "GroundTarget": true,

@@ -89,7 +89,7 @@ internal sealed class AlliedSocietyQuestFunctions
         List<QuestId> result = [];
         foreach (NpcData npcData in _npcsBySociety[alliedSociety])
         {
-            bool outranksAll = npcData.AllQuests.All(x => currentRank > (byte)x.AlliedSocietyRank);
+            bool outranksAll = npcData.AllQuests.TrueForAll(x => currentRank > (byte)x.AlliedSocietyRank);
             (uint NpcDataId, byte seed, bool outranksAll, bool rankedUp) key = (NpcDataId: npcData.IssuerDataId, seed, outranksAll, rankedUp);
             bool rankChanged = _lastSeenRank.ContainsKey(alliedSociety) && _lastSeenRank[alliedSociety] != currentRank;
             if (rankChanged)

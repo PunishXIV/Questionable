@@ -12,39 +12,23 @@
       "Steps": [
         {
           "DataId": 1002390,
-          "Position": [-143.45007, 4.5499268, -108.537415],
           "InteractionType": "PurchaseItem",
           "ItemId": 6019,
           "ItemCount": 1
         },
         {
           "DataId": 1001978,
-          "Position": [55.344482, 4.124078, -143.9079],
           "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 2,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1006003,
-          "Position": [51.621216, 4, -142.22937],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1001978,
-          "Position": [55.344482, 4.124078, -143.9079],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

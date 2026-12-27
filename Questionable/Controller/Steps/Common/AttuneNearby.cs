@@ -12,7 +12,7 @@ internal static class AttuneNearby
     private const int PorterLevel = 10;
     private static readonly TimeSpan SkipAfterFailure = TimeSpan.FromMinutes(30);
     private static readonly Dictionary<uint, DateTime> Failed = [];
-
+    
     internal enum EKind : byte
     {
         Aetheryte = 0,

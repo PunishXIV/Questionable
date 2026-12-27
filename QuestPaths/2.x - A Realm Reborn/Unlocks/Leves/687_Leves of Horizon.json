@@ -15,7 +15,6 @@
         },
         {
           "DataId": 1001794,
-          "Position": [42.0224, 8.00998, -107.562],
           "InteractionType": "AcceptQuest"
         }
       ]
@@ -28,7 +27,6 @@
           "Comment": "Accept Trial Leve",
           "$": "Leve: What Peistes Crave",
           "DataId": 1001796,
-          "Position": [85.1833, 46.0034, -245.824],
           "InteractionType": "Interact"
         }
       ]
@@ -46,14 +44,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 140,
-      "Steps": [
-        {
-          "DataId": 1001796,
-          "Position": [85.1833, 46.0034, -245.824],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

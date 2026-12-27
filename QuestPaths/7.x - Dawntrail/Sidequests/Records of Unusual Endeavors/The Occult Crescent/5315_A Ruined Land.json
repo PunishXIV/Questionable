@@ -4,16 +4,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 1278,
-      "Steps": [
-        {
-          "DataId": 1053802,
-          "Position": [825.445, 72.6786, -676.53],
-          "TerritoryId": 1252,
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1053802 (Archive)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -26,7 +17,6 @@
         },
         {
           "DataId": 2014648,
-          "Position": [888.13, 108.103, -150.551],
           "InteractionType": "Interact",
           "$": "auto: lua EOBJECT0 -> 2014648 (aether-imbued stone)"
         }
@@ -34,15 +24,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1252,
-      "Steps": [
-        {
-          "DataId": 1053802,
-          "Position": [825.445, 72.6786, -676.53],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1053802 (Archive)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

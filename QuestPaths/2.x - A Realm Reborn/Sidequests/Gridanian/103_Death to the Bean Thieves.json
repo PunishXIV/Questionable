@@ -5,48 +5,17 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1000627,
-          "Position": [301.167, -5.57012, 321.126],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1000627 (Q'djawana)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "Position": [318.39, -1.0028992, 168.311],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 5,
-              "MinimumKillCount": 6,
-              "RewardItemId": 2000075,
-              "RewardItemCount": 6
-            }
-          ],
-          "$": "auto: lua overworld enemies -> 5; until 6x item 2000075 drops"
-        }
-      ]
+      "Position": [318.39, -1.0028992, 168.311],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1000656,
-          "Position": [401.09537, -5.9241953, -103.80447],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 98,
-          "$": "auto: todo turn-in -> 1000656 (Dametta)"
-        }
-      ]
+      "NextQuestId": 98,
+      "Steps": []
     }
   ]
 }

@@ -20,6 +20,6 @@ internal static class QuestWorkValueExtensions
                         Token(SyntaxKind.CommaToken),
                         Argument(LiteralValue(qwv.Low)),
                         Token(SyntaxKind.CommaToken),
-                        Argument(LiteralValue(qwv.Mode))
+                        Argument(LiteralValue(qwv.Mode)),
                     })));
 }

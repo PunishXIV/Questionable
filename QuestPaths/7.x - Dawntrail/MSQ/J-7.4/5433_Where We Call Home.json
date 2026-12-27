@@ -5,77 +5,31 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 1192,
-      "Steps": [
-        {
-          "DataId": 1056172,
-          "Position": [292.1034, -98, -283.25323],
-          "TerritoryId": 1332,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1332,
-      "Steps": [
-        {
-          "DataId": 1056173,
-          "Position": [293.96497, -98, -281.6358],
-          "InteractionType": "Interact",
-          "TargetTerritoryId": 1338,
-		  "DialogueChoices":
-			[
-			{
-				"Prompt": "TEXT_KINGMJ108_05433_SYSTEM_000_032",
-				"Type": "YesNo",
-				"Yes": true
-			}
-			]
-        }
-      ]
+      "TargetTerritoryId": 1338,
+      "Steps": []
     },
     {
       "Sequence": 2
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1338,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 1076,
-            "Enabled": false
-          }
-        }
-      ]
+      "Steps": []
     },
 	{
       "Sequence": 4
     },
 	{
-      "Sequence": 5,
-      "TerritoryId": 1332,
-      "Steps": [
-        {
-          "DataId": 1056268,
-          "Position": [264.7898, -115, -630.7317],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {"Enabled": true}
-        }
-      ]
-    },
+	  "Sequence": 5,
+	  "SinglePlayerDutyOptions": {"Enabled": true},
+	  "Steps": []
+	},
     {
       "Sequence": 255,
-      "TerritoryId": 1332,
-      "Steps": [
-        {
-          "DataId": 1056175,
-          "Position": [280.59814, -115.97899, -422.78174],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

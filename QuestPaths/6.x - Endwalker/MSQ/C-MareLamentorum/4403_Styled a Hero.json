@@ -9,32 +9,18 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1038919,
-          "Position": [-518.36426, -161.84549, -281.94098],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 959,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1038923,
-          "Position": [-376.27222, -151.67168, -267.90265],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKMC105_04403_Q1_000_073",
-              "Answer": "TEXT_AKTKMC105_04403_A1_000_075"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKMC105_04403_Q1_000_073",
+          "Answer": "TEXT_AKTKMC105_04403_A1_000_075"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -42,7 +28,6 @@
       "Steps": [
         {
           "DataId": 1038923,
-          "Position": [-376.27222, -151.67168, -267.90265],
           "InteractionType": "Interact",
           "Comment": "Fetches the outfit again when it's gone",
           "SkipConditions": {
@@ -53,7 +38,6 @@
         },
         {
           "DataId": 1038924,
-          "Position": [-329.97632, -151.67169, -333.76062],
           "InteractionType": "Interact",
           "DialogueChoices": [
             {
@@ -71,7 +55,6 @@
       "Steps": [
         {
           "DataId": 1038924,
-          "Position": [-329.97632, -151.67169, -333.76062],
           "InteractionType": "Interact",
           "Comment": "Fetches the outfit again when it's gone",
           "SkipConditions": {
@@ -82,50 +65,21 @@
         },
         {
           "DataId": 1038919,
-          "Position": [-518.36426, -161.84549, -281.94098],
           "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 5,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1038925,
-          "Position": [-506.52325, -161.84383, -258.68628],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1038926,
-          "Position": [-28.244446, -131.29884, -585.7481],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKMC105_04403_SYSTEM_000_215",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1038927,
-          "Position": [2.090454, -49.589596, -699.733],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

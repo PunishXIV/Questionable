@@ -5,106 +5,30 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 620,
-      "Steps": [
-        {
-          "DataId": 1022390,
-          "Position": [51.132935, 118.44431, -789.27295],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_JOBMNK700_02430_Q1_000_000",
-              "Type": "List",
-              "Answer": "TEXT_JOBMNK700_02430_A1_000_001"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 620,
-      "Steps": [
-        {
-          "DataId": 1022532,
-          "Position": [617.6089, 271.0004, -463.1266],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1022548,
-          "Position": [75.638916, 62.111427, -665.3696],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 3
     },
     {
       "Sequence": 4,
-      "TerritoryId": 620,
-      "Steps": [
-        {
-          "DataId": 1022539,
-          "Position": [54.36792, 118.22339, -785.12244],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            128
-          ]
-        },
-        {
-          "DataId": 1022538,
-          "Position": [51.31604, 118.32745, -786.9841],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            32
-          ]
-        },
-        {
-          "DataId": 1022392,
-          "Position": [53.147095, 118.4737, -788.4489],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            64
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 620,
-      "Steps": [
-        {
-          "DataId": 1022390,
-          "Position": [51.132935, 118.44431, -789.27295],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 3211
-        }
-      ]
+      "NextQuestId": 3211,
+      "Steps": []
     }
   ]
 }

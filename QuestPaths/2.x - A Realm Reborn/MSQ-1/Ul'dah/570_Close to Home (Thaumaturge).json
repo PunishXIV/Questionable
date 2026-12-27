@@ -12,50 +12,14 @@
       "TerritoryId": 131,
       "Steps": [
         {
-          "TerritoryId": 130,
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Ul'dah] Adventurers' Guild"
-        },
-        {
           "$": "Speak with Seseroga",
           "DataId": 1003908,
-          "Position": [137.95679, 4.041112, -41.09259],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         },
         {
-          "$": "Activate all aethernet shards",
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Ul'dah] Sapphire Avenue Exchange"
-        },
-        {
           "InteractionType": "AttuneAethernetShard",
           "AethernetShard": "[Ul'dah] Weavers' Guild"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Ul'dah] Miners' Guild"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Ul'dah] Goldsmiths' Guild"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Ul'dah] Gladiators' Guild"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Ul'dah] The Chamber of Rule"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Ul'dah] Alchemists' Guild"
-        },
-        {
-          "TerritoryId": 130,
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Ul'dah] Thaumaturges' Guild"
         },
         {
           "TerritoryId": 130,
@@ -71,7 +35,6 @@
         {
           "$": "Class guild",
           "DataId": 1002279,
-          "Position": [-196.8872, 18.459997, 59.952637],
           "TerritoryId": 130,
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
@@ -85,13 +48,11 @@
         {
           "$": "Collect class quest; diverts to complete that quest",
           "DataId": 1002279,
-          "Position": [-196.8872, 18.459997, 59.952637],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 345
         },
         {
           "DataId": 1001353,
-          "Position": [21.072632, 7.45, -78.78235],
           "InteractionType": "CompleteQuest"
         }
       ]

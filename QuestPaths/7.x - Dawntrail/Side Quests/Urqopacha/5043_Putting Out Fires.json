@@ -13,20 +13,17 @@
       "Steps": [
         {
           "DataId": 2014126,
-          "Position": [-182.69635, 51.68225, 164.56848],
           "InteractionType": "UseItem",
           "ItemId": 2003612,
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },
         {
           "DataId": 2014125,
-          "Position": [-161.57782, 39.902344, 252.39941],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         },
         {
           "DataId": 2014127,
-          "Position": [-239.36829, 49.79016, 343.52625],
           "InteractionType": "UseItem",
           "ItemId": 2003612,
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]

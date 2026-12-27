@@ -5,105 +5,32 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1006746,
-          "Position": [460.65454, 8.309061, 74.47925],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_LUCKBC003_03212_Q1_000_000",
-              "Type": "List",
-              "Answer": "TEXT_LUCKBC003_03212_A1_000_001"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1023885,
-          "Position": [217.30359, 7.999984, 686.427],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1030042,
-          "Position": [425.10107, 61.22168, -42.404846],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 2010149,
-          "Position": [345.3573, 58.457275, -63.523376],
-          "InteractionType": "Action",
-          "Action": "Heavy Swing",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 2010150,
-          "Position": [369.43604, 64.59143, -88.85327],
-          "InteractionType": "Action",
-          "Action": "Heavy Swing",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 2010151,
-          "Position": [360.95215, 69.90149, -119.06616],
-          "InteractionType": "Action",
-          "Action": "Heavy Swing",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1030042,
-          "Position": [425.10107, 61.22168, -42.404846],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1030044,
-          "Position": [435.8739, 66.317635, -276.56976],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1030046,
-          "Position": [433.9818, 66.317635, -277.48535],
-          "InteractionType": "Action",
-          "Action": "Heavy Swing",
-          "DelaySecondsAtStart": 2
-        }
-      ]
+      "DelaySecondsAtStart": 2,
+      "Steps": []
     },
     {
       "Sequence": 255,

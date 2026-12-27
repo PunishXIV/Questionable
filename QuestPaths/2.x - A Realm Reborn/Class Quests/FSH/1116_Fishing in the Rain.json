@@ -10,49 +10,12 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 129,
-      "Steps": [
-        {
-          "Comment": "Speak with Sybell",
-          "DataId": 1003629,
-          "Position": [-171.89, 4, 175.33],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 132,
-      "Steps": [
-        {
-          "TerritoryId": 133,
-          "InteractionType": "PurchaseItem",
-          "ItemId": 2601,
-          "ItemCount": 99
-        },
-        {
-          "Position": [82.39691, -8.09201, 125.62314],
-          "InteractionType": "WalkTo"
-        },
-        {
-          "Comment": "Fish for 5x Raincaller\nThis fish is only available during Rain or Snow weather.",
-          "InteractionType": "Fish",
-          "ItemsToGather": [
-            {
-              "ItemId": 4905,
-              "ItemCount": 5
-            }
-          ]
-        },
-        {
-          "Comment": "Deliver Raincallers to Sybell",
-          "DataId": 1003629,
-          "Position": [-171.89, 4, 175.33],
-          "TerritoryId": 129,
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 1117
-        }
-      ]
+      "NextQuestId": 1117,
+      "Steps": []
     }
   ]
 }

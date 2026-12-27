@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 152,
-      "Steps": [
-        {
-          "DataId": 1005885,
-          "Position": [244.40369, -5.6428905, -55.161438],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -29,7 +22,6 @@
         },
         {
           "DataId": 2003280,
-          "Position": [364.43127, -16.769714, -238.48328],
           "InteractionType": "UseItem",
           "ItemId": 2001183,
           "RequiredQuestVariables": [null,null,null,[
@@ -39,7 +31,6 @@
         },
         {
           "DataId": 2003281,
-          "Position": [218.4939, -19.668945, -404.77612],
           "InteractionType": "UseItem",
           "ItemId": 2001183,
           "RequiredQuestVariables": [null,null,null,[
@@ -49,7 +40,6 @@
         },
         {
           "DataId": 2003283,
-          "Position": [144.8844, -28.305542, -224.93329],
           "InteractionType": "UseItem",
           "ItemId": 2001183,
           "RequiredQuestVariables": [null,null,null,[
@@ -59,7 +49,6 @@
         },
         {
           "DataId": 2003282,
-          "Position": [121.29382, -25.28424, -348.37878],
           "InteractionType": "UseItem",
           "ItemId": 2001183,
           "RequiredQuestVariables": [null,null,null,[

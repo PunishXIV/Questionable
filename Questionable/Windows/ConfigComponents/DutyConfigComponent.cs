@@ -41,7 +41,7 @@ internal sealed class DutyConfigComponent : ConfigComponent
                 TerritoryId = x.TerritoryType.RowId,
                 ContentType = (EContentType)x.ContentType.RowId,
                 Level = x.ClassJobLevelRequired,
-                x.SortKey
+                x.SortKey,
             })
             .GroupBy(x => x.Expansion)
             .ToDictionary(x => x.Key,

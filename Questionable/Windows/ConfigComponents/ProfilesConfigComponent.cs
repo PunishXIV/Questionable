@@ -87,7 +87,7 @@ internal sealed class ProfilesConfigComponent
             () => Configuration.ActiveProfileName ?? DefaultLabel,
             name =>
             {
-                if (name == DefaultLabel)
+                if (string.Equals(name, DefaultLabel, StringComparison.Ordinal))
                     Configuration.ClearActiveProfile();
                 else
                     Configuration.ActivateProfile(name);
@@ -239,13 +239,13 @@ internal sealed class ProfilesConfigComponent
                 }
 
                 ImGui.TableNextColumn();
-                if (contentId != ProfileController.CurrentContentId)
+                if (!string.Equals(contentId, ProfileController.CurrentContentId, StringComparison.Ordinal))
                     DrawLogIn(numericId, canLogIn);
             }
 
             ImGui.TableNextColumn();
             ImGui.AlignTextToFramePadding();
-            if (contentId == ProfileController.CurrentContentId)
+            if (string.Equals(contentId, ProfileController.CurrentContentId, StringComparison.Ordinal))
                 ImGui.TextColored(QstTheme.Accent, name);
             else
                 ImGui.TextUnformatted(name);
@@ -258,7 +258,7 @@ internal sealed class ProfilesConfigComponent
             if (ImGui.Combo("##Profile", ref index, profiles, profiles.Length))
             {
                 Configuration.AssignProfile(contentId, index == 0 ? null : profiles[index]);
-                if (contentId == ProfileController.CurrentContentId)
+                if (string.Equals(contentId, ProfileController.CurrentContentId, StringComparison.Ordinal))
                     Configuration.ActivateForCharacter(contentId);
                 Save();
             }
@@ -306,7 +306,7 @@ internal sealed class ProfilesConfigComponent
 
         ImGui.TableNextColumn();
         List<ulong> ids = [.. characters.Select(x => ulong.Parse(x.ContentId, CultureInfo.InvariantCulture))];
-        bool all = ids.All(Configuration.Characters.EnabledIds.Contains);
+        bool all = ids.TrueForAll(Configuration.Characters.EnabledIds.Contains);
         if (QstWidgets.TickBox("Ticked", ref all))
         {
             Configuration.Characters.EnabledIds.RemoveAll(ids.Contains);
@@ -329,12 +329,12 @@ internal sealed class ProfilesConfigComponent
 
         foreach (string profile in profiles)
         {
-            if (!ImGui.Selectable(profile, picked.Length == 1 && picked[0] == profile))
+            if (!ImGui.Selectable(profile, picked.Length == 1 && string.Equals(picked[0], profile, StringComparison.Ordinal)))
                 continue;
 
             foreach ((string contentId, _) in characters)
-                Configuration.AssignProfile(contentId, profile == DefaultLabel ? null : profile);
-            if (ProfileController.CurrentContentId is { } current && characters.Any(x => x.ContentId == current))
+                Configuration.AssignProfile(contentId, string.Equals(profile, DefaultLabel, StringComparison.Ordinal) ? null : profile);
+            if (ProfileController.CurrentContentId is { } current && characters.Exists(x => string.Equals(x.ContentId, current, StringComparison.Ordinal)))
                 Configuration.ActivateForCharacter(current);
             Save();
         }
@@ -345,6 +345,6 @@ internal sealed class ProfilesConfigComponent
     private bool IsAvailableName(string name)
     {
         string trimmed = name.Trim();
-        return trimmed.Length > 0 && trimmed != DefaultLabel && !Configuration.Profiles.ContainsKey(trimmed);
+        return trimmed.Length > 0 && !string.Equals(trimmed, DefaultLabel, StringComparison.Ordinal) && !Configuration.Profiles.ContainsKey(trimmed);
     }
 }

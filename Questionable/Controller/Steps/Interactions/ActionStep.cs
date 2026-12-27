@@ -24,7 +24,7 @@ internal static class ActionStep
             return [new MountStep.UnmountTask(), task];
         }
 
-        public static ITask OnObject(uint? dataId, Quest quest, EAction action, List<QuestWorkValue?>? completionFlags)
+        public static ITask OnObject(uint? dataId, Quest quest, EAction action, IList<QuestWorkValue?>? completionFlags)
         {
             if (action is EAction.FumaShuriken or EAction.Katon or EAction.Raiton)
             {
@@ -43,7 +43,7 @@ internal static class ActionStep
         uint? DataId,
         Quest? Quest,
         EAction Action,
-        List<QuestWorkValue?>? CompletionFlags,
+        IList<QuestWorkValue?>? CompletionFlags,
         bool IgnoreResult = false,
         float Timeout = 0.5f,
         bool MovedCloser = false) : ITask
@@ -148,7 +148,7 @@ internal static class ActionStep
             if (Task.IgnoreResult)
                 return ETaskResult.TaskComplete;
 
-            _confirmed |= _requests.Any(request => interruptHandler.Confirmations.Contains(request.Request, request.AfterVersion));
+            _confirmed |= _requests.Exists(request => interruptHandler.Confirmations.Contains(request.Request, request.AfterVersion));
             if (_confirmed)
                 return checkCompletionFlags();
 
@@ -291,7 +291,7 @@ internal static class ActionStep
             slots.Contains(actionId) ? null : slots.ToList().IndexOf(0);
 
         // A queued skill is accepted without a range check.
-        internal bool WasStarted => _requests.Any(x => x.Request.SourceSequence != null);
+        internal bool WasStarted => _requests.Exists(x => x.Request.SourceSequence != null);
 
         private void TryUseAction(IGameObject? gameObject)
         {
@@ -366,7 +366,7 @@ internal static class ActionStep
             {
                 { EAction.FumaShuriken, new() { { EAction.Ninjutsu, EAction.Ten } } },
                 { EAction.Raiton, new() { { EAction.Ninjutsu, EAction.Ten }, { EAction.FumaShuriken, EAction.Chi } } },
-                { EAction.Katon, new() { { EAction.Ninjutsu, EAction.Chi }, { EAction.FumaShuriken, EAction.Ten } } }
+                { EAction.Katon, new() { { EAction.Ninjutsu, EAction.Chi }, { EAction.FumaShuriken, EAction.Ten } } },
             }.AsReadOnly();
 
         private DateTime _continueAt = DateTime.MinValue;

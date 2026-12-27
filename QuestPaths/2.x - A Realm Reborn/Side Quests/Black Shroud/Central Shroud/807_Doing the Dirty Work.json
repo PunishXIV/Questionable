@@ -9,37 +9,24 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 148,
-      "Steps": [
+      "Position": [-327.70383, 57.159073, -13.640016],
+      "ComplexCombatData": [
         {
-          "Position": [-327.70383, 57.159073, -13.640016],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 2193,
-              "NameId": 2057
-            }
-          ],
-          "CombatItemUse": {
-            "ItemId": 2000958,
-            "Condition": "MissingStatus",
-            "Value": 22
-          }
+          "DataId": 2193,
+          "NameId": 2057
         }
-      ]
+      ],
+      "CombatItemUse": {
+        "ItemId": 2000958,
+        "Condition": "MissingStatus",
+        "Value": 22
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1006261,
-          "Position": [-244.73944, 58.69352, -140.06262],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 1485
-        }
-      ]
+      "NextQuestId": 1485,
+      "Steps": []
     }
   ]
 }

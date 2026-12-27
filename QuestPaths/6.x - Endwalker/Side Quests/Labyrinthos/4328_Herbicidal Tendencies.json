@@ -16,7 +16,6 @@
       "Steps": [
         {
           "DataId": 2012254,
-          "Position": [-618.86, -4.26108, -121.019],
           "Mount": false,
           "InteractionType": "Interact",
           "DelaySecondsAtStart": 1
@@ -36,21 +35,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 956,
-      "Steps": [
-        {
-          "DataId": 1037567,
-          "Position": [42.4048, -28.5492, 44.2664],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKZI013_04328_Q1_000_000",
-              "Answer": "TEXT_AKTKZI013_04328_A1_000_001"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     }
   ]
 }

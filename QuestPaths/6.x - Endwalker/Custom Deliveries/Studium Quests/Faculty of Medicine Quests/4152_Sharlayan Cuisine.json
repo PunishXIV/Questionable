@@ -5,87 +5,34 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1039220,
-          "Position": [-287.15, 21.846, -150.752],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1039220 (Debroye)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1039235,
-          "Position": [-9.31428, 41.5301, -162.843],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1039235 (Debroye)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 962,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1039235,
-          "Position": [-9.31428, 41.5301, -162.843],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_AKTKLA307_04152_Q1_000_000",
-              "Answer": "TEXT_AKTKLA307_04152_A1_000_002",
-              "Type": "List"
-            }
-          ],
-          "$": "auto: todo location -> 1039235 (Debroye)"
+          "Prompt": "TEXT_AKTKLA307_04152_Q1_000_000",
+          "Answer": "TEXT_AKTKLA307_04152_A1_000_002",
+          "Type": "List"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1039236,
-          "Position": [-39.6885, -14.1757, 107.896],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1039236 (Debroye)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "InteractionType": "Craft",
-          "ItemId": 35846,
-          "ItemCount": 1
-        },
-        {
-          "DataId": 1039236,
-          "Position": [-39.6885, -14.1757, 107.896],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1039236 (Debroye); npc trade"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1039220,
-          "Position": [-287.15, 21.846, -150.752],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1039220 (Debroye)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

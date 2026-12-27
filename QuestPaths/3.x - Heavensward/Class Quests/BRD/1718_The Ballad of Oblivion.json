@@ -5,105 +5,35 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 400,
-      "Steps": [
-        {
-          "DataId": 1014265,
-          "Position": [377.37073, -69.42938, 695.6129],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_JOBBRD600_01718_Q1_000_000",
-              "Answer": "TEXT_JOBBRD600_01718_A1_000_000"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 400,
-      "Steps": [
-        {
-          "DataId": 1014277,
-          "Position": [485.00793, -9.204832, 742.6719],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 132,
-      "Steps": [
-        {
-          "DataId": 1014273,
-          "Position": [28.976807, -18.800003, 96.69641],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_JOBBRD600_01718_Q2_000_000",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 401,
-      "Steps": [
-        {
-          "DataId": 1014274,
-          "Position": [-449.9428, -4.031367, -716.4264],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 401,
-      "Steps": [
-        {
-          "DataId": 1014275,
-          "Position": [-181.42244, 19.449415, -855.1448],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 401,
-      "Steps": [
-        {
-          "DataId": 1014276,
-          "Position": [-451.89594, -4.8975077, -713.80176],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_JOBBRD600_01718_Q3_000_000",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 153,
-      "Steps": [
-        {
-          "DataId": 1006750,
-          "Position": [16.464417, 6.750492, -7.3396606],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 2890
-        }
-      ]
+      "NextQuestId": 2890,
+      "Steps": []
     }
   ]
 }

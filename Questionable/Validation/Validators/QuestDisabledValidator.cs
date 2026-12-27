@@ -16,7 +16,7 @@ internal sealed class QuestDisabledValidator : IQuestValidator
                 Step = null,
                 Type = EIssueType.QuestDisabled,
                 Severity = EIssueSeverity.None,
-                Description = _L("Quest is disabled")
+                Description = _L("Quest is disabled"),
             };
         }
     }

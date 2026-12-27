@@ -32,7 +32,7 @@ internal sealed class QuestValidationWindow : LWindow
         SizeCondition = ImGuiCond.Once;
         SizeConstraints = new WindowSizeConstraints
         {
-            MinimumSize = new Vector2(600, 200)
+            MinimumSize = new Vector2(600, 200),
         };
     }
 

@@ -12,21 +12,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 960,
-      "Steps": [
-        {
-          "DataId": 1042068,
-          "Position": [-609.1554, 71.0035, 57.175537],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_AKTKZJ013_04349_Q1_000_100",
-              "Type": "List",
-              "Answer": "TEXT_AKTKZJ013_04349_A1_000_100"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -35,7 +21,6 @@
         {
           "$": "4349 → 2 - QW: 0 0    0 0    0 0",
           "DataId": 1042068,
-          "Position": [-609.1554, 71.0035, 57.175537],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -53,7 +38,6 @@
         {
           "$": "4349 → 2 - QW: 0 0    0 0    0 0",
           "DataId": 2012686,
-          "Position": [-560.3876, 71.94617, 242.5116],
           "InteractionType": "Action",
           "Action": "Roar"
         }
@@ -66,7 +50,6 @@
         {
           "$": "4349 → 2 - QW: 0 0    0 0    0 0",
           "DataId": 1042068,
-          "Position": [-609.1554, 71.0035, 57.175537],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -84,7 +67,6 @@
         {
           "$": "4349 → 3 - QW: 0 0    0 0    0 0",
           "DataId": 2012687,
-          "Position": [-524.0406, 71.854614, 288.38025],
           "InteractionType": "Action",
           "Action": "Roar"
         }

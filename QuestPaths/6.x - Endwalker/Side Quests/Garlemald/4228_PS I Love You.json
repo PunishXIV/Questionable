@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 1040659,
-          "Position": [514.5189, -36.65, -156.9696],
           "InteractionType": "Interact",
           "DialogueChoices": [
             {
@@ -28,14 +27,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 1037771,
-          "Position": [524.28467, -19.820217, -298.81744],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

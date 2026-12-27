@@ -9,55 +9,27 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 145,
-      "Steps": [
-        {
-          "DataId": 1006753,
-          "Position": [325.063, 11.236564, -6.2105103],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 145,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1013044,
-          "Position": [191.72961, -1.9153122, 32.944214],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_JOBBLM520_01679_Q1_000_000",
-              "Answer": "TEXT_JOBBLM520_01679_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_JOBBLM520_01679_Q1_000_000",
+          "Answer": "TEXT_JOBBLM520_01679_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 145,
-      "Steps": [
-        {
-          "DataId": 1006753,
-          "Position": [325.063, 11.236564, -6.2105103],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "DataId": 1006752,
-          "Position": [87.5105, 18, 113.725464],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 1680
-        }
-      ]
+      "NextQuestId": 1680,
+      "Steps": []
     }
   ]
 }

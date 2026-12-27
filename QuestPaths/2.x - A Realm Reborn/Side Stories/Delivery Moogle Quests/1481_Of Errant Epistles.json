@@ -9,23 +9,16 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 129,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1003596,
-          "Position": [-41.428284, 20, -5.661133],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_SUBPST000_01481_Q1_000_000",
-              "Yes": true,
-              "PromptIsRegularExpression": true
-            }
-          ],
-          "NextQuestId": 1483
+          "Type": "YesNo",
+          "Prompt": "TEXT_SUBPST000_01481_Q1_000_000",
+          "Yes": true,
+          "PromptIsRegularExpression": true
         }
-      ]
+      ],
+      "NextQuestId": 1483,
+      "Steps": []
     }
   ]
 }

@@ -5,76 +5,28 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 132,
-      "Steps": [
-        {
-          "DataId": 1026870,
-          "Position": [11.4485, 0.00455916, 4.49697],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1026870 (Noctis)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1026868,
-          "Position": [-40.4673, 0.131915, -231.668],
-          "InteractionType": "Interact",
-          "$": "auto: lua ACTOR2 -> 1026868 (Noctis)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1026867,
-          "Position": [-36.4468, 7.23699, -121.006],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1026867 (Kipih Jakkya)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 132,
-      "Steps": [
-        {
-          "DataId": 1026869,
-          "Position": [67.3685, -8.06071, 110.918],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {"Enabled": true},
-          "$": "auto: todo location -> 1026869 (Kipih Jakkya)"
-        }
-      ]
+      "SinglePlayerDutyOptions": {"Enabled": true},
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 132,
-      "Steps": [
-        {
-          "DataId": 1026869,
-          "Position": [67.3685, -8.06071, 110.918],
-          "InteractionType": "Interact",
-          "$": "auto: lua ACTOR3 -> 1026869 (Kipih Jakkya)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 132,
-      "Steps": [
-        {
-          "DataId": 1026869,
-          "Position": [67.3685, -8.06071, 110.918],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1026869 (Kipih Jakkya)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

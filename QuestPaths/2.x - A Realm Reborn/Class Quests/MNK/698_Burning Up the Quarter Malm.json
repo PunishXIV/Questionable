@@ -15,31 +15,26 @@
       "Steps": [
         {
           "DataId": 2001798,
-          "Position": [-107.9017, 4.989685, -105.4603],
           "InteractionType": "Action",
           "Action": "Bootshine"
         },
         {
           "DataId": 2001799,
-          "Position": [-105.6365, 4.9655, -107.5618],
           "InteractionType": "Action",
           "Action": "Bootshine"
         },
         {
           "DataId": 2001800,
-          "Position": [-77.62268, 5.0201416, -128.893],
           "InteractionType": "Action",
           "Action": "Bootshine"
         },
         {
           "DataId": 2001801,
-          "Position": [-74.60144, 4.8981323, -130.69354],
           "InteractionType": "Action",
           "Action": "Bootshine"
         },
         {
           "DataId": 2001802,
-          "Position": [-71.42755, 5.0201416, -132.34149],
           "InteractionType": "Action",
           "Action": "Bootshine"
         }
@@ -47,14 +42,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1003817,
-          "Position": [-74.57086, 1.9999951, -42.404846],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -74,16 +62,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "DataId": 1003817,
-          "Position": [-74.57086, 1.9999951, -42.404846],
-          "TerritoryId": 130,
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 558
-        }
-      ]
+      "NextQuestId": 558,
+      "Steps": []
     }
   ]
 }

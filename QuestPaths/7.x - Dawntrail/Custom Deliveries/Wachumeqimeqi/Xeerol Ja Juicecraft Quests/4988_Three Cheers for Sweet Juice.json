@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1047109,
-          "Position": [155.056, -13.98, 2.99969],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1047109 (Xeerol Ja)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -26,13 +18,11 @@
         },
         {
           "DataId": 1047109,
-          "Position": [155.056, -13.98, 2.99969],
           "InteractionType": "Interact",
           "$": "auto: todo location -> 1047109 (Xeerol Ja); npc trade"
         },
         {
           "DataId": 1047129,
-          "Position": [156.523, -13.1, 4.52775],
           "InteractionType": "Interact",
           "$": "auto: todo location -> 1047129 (supply crate); npc trade"
         }
@@ -40,15 +30,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1047109,
-          "Position": [155.056, -13.98, 2.99969],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 4967
-        }
-      ]
+      "NextQuestId": 4967,
+      "Steps": []
     }
   ]
 }

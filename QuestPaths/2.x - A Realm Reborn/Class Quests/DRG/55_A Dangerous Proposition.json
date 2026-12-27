@@ -10,76 +10,27 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1001194,
-          "Position": [-416.37292, 0.10675049, 60.990234],
-          "TerritoryId": 152,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_CLSLNC003_00055_Q1_000_1",
-              "Answer": "TEXT_CLSLNC003_00055_A1_000_1"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 152,
-      "Steps": [
-        {
-          "DataId": 2000919,
-          "Position": [-418.60077, 0.289917, 127.06189],
-          "InteractionType": "Combat",
-          "ItemId": 2000235,
-          "EnemySpawnType": "AfterItemUse",
-          "KillEnemyDataIds": [
-            24
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 152,
-      "Steps": [
-        {
-          "DataId": 1001194,
-          "Position": [-416.37292, 0.10675049, 60.990234],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 152,
-      "Steps": [
-        {
-          "DataId": 2000920,
-          "Position": [267.5669, -0.5951538, -253.83386],
-          "TerritoryId": 148,
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1000254,
-          "Position": [157.7019, 15.900381, -270.34418],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 56
-        }
-      ]
+      "NextQuestId": 56,
+      "Steps": []
     }
   ]
 }

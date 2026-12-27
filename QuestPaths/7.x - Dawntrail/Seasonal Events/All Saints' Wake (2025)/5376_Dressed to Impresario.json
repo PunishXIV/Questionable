@@ -12,16 +12,8 @@
       "Steps": [
         {
           "DataId": 1054484,
-          "Position": [-55.680176, 6.2813034, -106.004456],
           "InteractionType": "Interact",
           "TargetTerritoryId": 1305,
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESHLX102_05376_EVENTAREA_WARP_110_005",
-              "Yes": true,
-              "Type": "YesNo"
-            }
-          ],
           "SkipConditions": {
             "StepIf": {
               "InTerritory": [
@@ -32,7 +24,6 @@
         },
         {
           "DataId": 1054485,
-          "Position": [68.436646, 0, -0.045776367],
           "TerritoryId": 1305,
           "InteractionType": "Interact"
         }
@@ -44,16 +35,8 @@
       "Steps": [
         {
           "DataId": 1054484,
-          "Position": [-55.680176, 6.2813034, -106.004456],
           "InteractionType": "Interact",
           "TargetTerritoryId": 1305,
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESHLX102_05376_EVENTAREA_WARP_110_005",
-              "Yes": true,
-              "Type": "YesNo"
-            }
-          ],
           "SkipConditions": {
             "StepIf": {
               "InTerritory": [
@@ -64,7 +47,6 @@
         },
         {
           "DataId": 1054485,
-          "Position": [68.436646, 0, -0.045776367],
           "TerritoryId": 1305,
           "InteractionType": "Interact"
         }
@@ -76,17 +58,9 @@
       "Steps": [
         {
           "DataId": 1054484,
-          "Position": [-55.680176, 6.2813034, -106.004456],
           "TerritoryId": 133,
           "InteractionType": "Interact",
           "TargetTerritoryId": 1305,
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESHLX102_05376_EVENTAREA_WARP_110_005",
-              "Yes": true,
-              "Type": "YesNo"
-            }
-          ],
           "SkipConditions": {
             "StepIf": {
               "InTerritory": [
@@ -97,7 +71,6 @@
         },
         {
           "DataId": 1054485,
-          "Position": [68.436646, 0, -0.045776367],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -109,7 +82,6 @@
         },
         {
           "DataId": 1054489,
-          "Position": [14.785889, 17, 105.85181],
           "InteractionType": "Action",
           "Action": "Trickster's Treat",
           "CompletionQuestVariablesFlags": [null,null,null,null,
@@ -119,7 +91,6 @@
         },
         {
           "DataId": 1054486,
-          "Position": [4.2266846, 17, 11.947815],
           "InteractionType": "Action",
           "Action": "Treater's Trick",
           "CompletionQuestVariablesFlags": [null,null,null,null,
@@ -135,17 +106,9 @@
       "Steps": [
         {
           "DataId": 1054484,
-          "Position": [-55.680176, 6.2813034, -106.004456],
           "TerritoryId": 133,
           "InteractionType": "Interact",
           "TargetTerritoryId": 1305,
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESHLX102_05376_EVENTAREA_WARP_110_005",
-              "Yes": true,
-              "Type": "YesNo"
-            }
-          ],
           "SkipConditions": {
             "StepIf": {
               "InTerritory": [
@@ -156,7 +119,6 @@
         },
         {
           "DataId": 1054485,
-          "Position": [68.436646, 0, -0.045776367],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -168,7 +130,6 @@
         },
         {
           "DataId": 1054488,
-          "Position": [9.109558, 0, 100.02283],
           "InteractionType": "Action",
           "Action": "Treater's Trick",
           "CompletionQuestVariablesFlags": [null,null,null,null,
@@ -178,7 +139,6 @@
         },
         {
           "DataId": 1054487,
-          "Position": [-43.86969, 0, -5.8442383],
           "InteractionType": "Action",
           "Action": "Treater's Trick",
           "CompletionQuestVariablesFlags": [null,null,null,null,
@@ -188,7 +148,6 @@
         },
         {
           "DataId": 1054490,
-          "Position": [-54.795166, 0, -29.58728],
           "InteractionType": "Action",
           "Action": "Trickster's Treat",
           "CompletionQuestVariablesFlags": [null,null,null,null,
@@ -204,16 +163,8 @@
       "Steps": [
         {
           "DataId": 1054484,
-          "Position": [-55.680176, 6.2813034, -106.004456],
           "InteractionType": "Interact",
           "TargetTerritoryId": 1305,
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESHLX102_05376_EVENTAREA_WARP_110_005",
-              "Yes": true,
-              "Type": "YesNo"
-            }
-          ],
           "SkipConditions": {
             "StepIf": {
               "InTerritory": [
@@ -224,38 +175,15 @@
         },
         {
           "DataId": 1054794,
-          "Position": [72.129395, 0, -0.5340576],
           "Mount": false,
           "TerritoryId": 1305,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESHLX102_05376_Q1_000_000",
-              "Type": "List",
-              "Answer": "TEXT_FESHLX102_05376_A1_000_001"
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1305,
-      "Steps": [
-        {
-          "DataId": 1054496,
-          "Position": [-49.485046, 6.4999943, -90.836975],
-          "TerritoryId": 133,
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESHLX102_05376_Q2_000_000",
-              "Type": "List",
-              "Answer": "TEXT_FESHLX102_05376_A2_000_001"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     }
   ]
 }

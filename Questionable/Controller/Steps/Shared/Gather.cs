@@ -55,7 +55,7 @@ internal static class Gather
             return gatheringController.Update(_operationId) switch
             {
                 GatheringController.EStatus.Complete => ETaskResult.TaskComplete,
-                var _ => ETaskResult.StillRunning
+                var _ => ETaskResult.StillRunning,
             };
         }
 

@@ -14,15 +14,7 @@
       "Steps": [
         {
           "DataId": 1005946,
-          "Position": [-239.27673, -42.130188, 15.213196],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_BANSAH107_01385_Q1_000_000",
-              "Yes": true
-            }
-          ],
           "SkipConditions": {
             "StepIf": {
               "NearPosition": {
@@ -35,7 +27,6 @@
         },
         {
           "DataId": 2003845,
-          "Position": [-813.22955, -41.763977, 670.3745],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,[
             {"Low": 1}, {"Low": 2}, {"Low": 3}
@@ -46,7 +37,6 @@
         },
         {
           "DataId": 2003853,
-          "Position": [-810.23883, -41.763977, 662.16516],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,[
             {"Low": 1}
@@ -57,7 +47,6 @@
         },
         {
           "DataId": 2003847,
-          "Position": [-803.9826, -41.21466, 675.2268],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,[
             {"Low": 1}, {"Low": 2}, {"Low": 3}
@@ -68,7 +57,6 @@
         },
         {
           "DataId": 2003854,
-          "Position": [-789.5781, -41.36731, 676.3561],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,[
             {"Low": 2}
@@ -79,7 +67,6 @@
         },
         {
           "DataId": 2003846,
-          "Position": [-800.7782, -41.672424, 690.7606],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,[
             {"Low": 1}, {"Low": 2}, {"Low": 3}
@@ -90,7 +77,6 @@
         },
         {
           "DataId": 2003848,
-          "Position": [-797.72644, -41.703003, 704.219],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,[
             {"Low": 1}, {"Low": 2}, {"Low": 3}
@@ -101,7 +87,6 @@
         },
         {
           "DataId": 2003855,
-          "Position": [-790.12744, -41.794495, 708.5831],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,[
             {"Low": 3}
@@ -126,7 +111,6 @@
         },
         {
           "DataId": 1005938,
-          "Position": [-220.7218, -40.720844, 37.247192],
           "InteractionType": "CompleteQuest"
         }
       ]

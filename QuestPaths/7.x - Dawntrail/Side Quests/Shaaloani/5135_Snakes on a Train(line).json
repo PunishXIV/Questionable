@@ -8,32 +8,8 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1190,
-      "Steps": [
-        {
-          "Position": [-335.70532, 18.652002, -543.8954],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 17274,
-              "MinimumKillCount": 2,
-              "CompletionQuestVariablesFlags": [
-                null,
-                2,
-                null,
-                null,
-                null,
-                null
-              ]
-            },
-            {
-              "DataId": 17738,
-              "MinimumKillCount": 1
-            }
-          ]
-        }
-      ]
+      "Position": [-335.70532, 18.652002, -543.8954],
+      "Steps": []
     },
     {
       "Sequence": 255,

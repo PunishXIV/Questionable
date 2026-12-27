@@ -22,6 +22,7 @@ public sealed class QuestPathSaveStabilityTests
     [ClassData(typeof(EmbeddedQuestLoader))]
     public void SavedQuestPath_IsIdenticalJson(EmbeddedQuest embedded)
     {
+        ArgumentNullException.ThrowIfNull(embedded);
         QuestRoot original;
         using (var stream = embedded.OpenStream())
         {
@@ -43,6 +44,7 @@ public sealed class QuestPathSaveStabilityTests
     [ClassData(typeof(EmbeddedQuestLoader))]
     public void SavedFile_LoadsBackTheSame(EmbeddedQuest embedded)
     {
+        ArgumentNullException.ThrowIfNull(embedded);
         QuestRoot original;
         using (var stream = embedded.OpenStream())
             original = JsonSerializer.Deserialize<QuestRoot>(stream)!;
@@ -80,8 +82,8 @@ public sealed class QuestPathSaveStabilityTests
                 QuestTestData.Seq(1,
                     new QuestStep(EInteractionType.WalkTo, null, new Vector3(1, 2, 3), 7),
                     new QuestStep(EInteractionType.WalkTo, null, new Vector3(1, 2, 3), 5),
-                    new QuestStep(EInteractionType.WalkTo, null, new Vector3(1, 2, 3), 5))
-            ]
+                    new QuestStep(EInteractionType.WalkTo, null, new Vector3(1, 2, 3), 5)),
+            ],
         };
 
         JsonObject file = JsonNode.Parse(QuestPathJson.Write(

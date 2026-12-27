@@ -10,61 +10,27 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 146,
-      "Steps": [
-        {
-          "DataId": 1003830,
-          "Position": [-301.5335, 5.0000005, 471.3053],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 146,
-      "Steps": [
-        {
-          "Position": [-262.6409, 14.190942, 594.23486],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "CombatDelaySecondsAtStart": 0,
-          "ComplexCombatData": [
-            {
-              "DataId": 357,
-              "MinimumKillCount": 5
-            }
-          ]
-        }
-      ]
+      "Position": [-262.6409, 14.190942, 594.23486],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 146,
-      "Steps": [
-        {
-          "DataId": 1003830,
-          "Position": [-301.5335, 5.0000005, 471.3053],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1003890,
-          "Position": [-21.805176, 3.9999993, -145.18964],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Index": 1,
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Index": 1,
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,

@@ -140,9 +140,8 @@ internal sealed class CharacterRun : IDisposable
     internal static bool SameQuests(IEnumerable<ushort> before, IEnumerable<ushort> now) =>
         before.ToHashSet().SetEquals(now);
 
-    internal static EResult GetResult(string stopKind, string reason, bool setAside) =>
-        stopKind != QuestController.FinishedReason ? EResult.Problem
-        : reason == QuestController.GroupDutyReason || (setAside && reason == QuestController.NoQuestReason) ? EResult.Duty
+    internal static EResult GetResult(string stopKind, string reason, bool setAside) => !string.Equals(stopKind, QuestController.FinishedReason, StringComparison.Ordinal) ? EResult.Problem
+        : string.Equals(reason, QuestController.GroupDutyReason, StringComparison.Ordinal) || (setAside && string.Equals(reason, QuestController.NoQuestReason, StringComparison.Ordinal)) ? EResult.Duty
         : reason is QuestController.NoQuestReason or QuestController.LevelTooHighReason ? EResult.NothingLeft
         : EResult.Condition;
 
@@ -378,14 +377,14 @@ internal sealed class CharacterRun : IDisposable
         return false;
     }
 
+    private bool IsQuesting() => State == EState.Questing;
+
     private void BeginQuesting()
     {
         // Set first: Start can stop and move on before it returns.
         State = EState.Questing;
         _questStarter.Start("Character list");
-#pragma warning disable CA1508 // Start's callbacks can change State.
-        if (State == EState.Questing && _questController.AutomationType == EAutomationType.Manual)
-#pragma warning restore CA1508
+        if (IsQuesting() && _questController.AutomationType == EAutomationType.Manual)
             Fail(_LF("Character list stopped: questing would not start on {0}.", _queue[_index].Name));
     }
 

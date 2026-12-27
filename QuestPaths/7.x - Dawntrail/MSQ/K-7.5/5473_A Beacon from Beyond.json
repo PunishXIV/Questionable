@@ -5,112 +5,37 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1058818,
-          "Position": [28.122314, 56.632263, 481.4984],
-          "TerritoryId": 1162,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1058821,
-          "Position": [7.9804688, 57.865685, 429.22095],
-          "TerritoryId": 1162,
-          "InteractionType": "Interact",
-          "TargetTerritoryId": 1077,
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGMK104_05473_SYSTEM_000_105",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "TargetTerritoryId": 1077,
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1058824,
-          "Position": [-1.3275757, -0.40000772, -59.494934],
-          "TerritoryId": 1077,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1058827,
-          "Position": [-35.996094, -0.21963452, 52.353638],
-          "TerritoryId": 1077,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 1077,
-      "Steps": [
-        {
-          "DataId": 2015319,
-          "Position": [-35.29428, 0.2805768, 53.37022],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 1077,
-      "Steps": [
-        {
-          "DataId": 2015321,
-          "Position": [128.8068, 24.30001, 60.58372],
-          "InteractionType": "UseItem",
-          "ItemId": 2003823
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 1077,
-      "Steps": [
-        {
-          "DataId": 1058830,
-          "Position": [132.06677, 24.30001, 59.830566],
-          "InteractionType": "Interact",
-          "TargetTerritoryId": 959,
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGMK104_05473_SYSTEM_000_502",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "TargetTerritoryId": 959,
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1059789,
-          "Position": [-21.164307, -47.543007, -490.95905],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

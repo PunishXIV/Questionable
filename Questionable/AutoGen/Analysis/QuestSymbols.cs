@@ -9,7 +9,7 @@ internal sealed class QuestSymbols
 {
     private readonly Dictionary<string, uint> _values;
 
-    private QuestSymbols(Dictionary<string, uint> values) => _values = values;
+    internal QuestSymbols(Dictionary<string, uint> values) => _values = values;
 
     internal static QuestSymbols From(Quest quest)
     {
@@ -80,7 +80,7 @@ internal sealed class QuestSymbols
         {
             _ when actorSymbol.StartsWith("ACTOR", StringComparison.Ordinal) => actorSymbol["ACTOR".Length..],
             _ when actorSymbol.StartsWith("EOBJECT", StringComparison.Ordinal) => actorSymbol["EOBJECT".Length..],
-            _ => string.Empty
+            _ => string.Empty,
         };
 
         if (suffix.Length == 0)

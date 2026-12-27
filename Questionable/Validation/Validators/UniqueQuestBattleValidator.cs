@@ -20,7 +20,7 @@ internal sealed class UniqueQuestBattleValidator : IQuestValidator
                     Step = stepId,
                     Type = EIssueType.DuplicateSinglePlayerInstance,
                     Severity = EIssueSeverity.Error,
-                    Description = _LF("Duplicate singleplayer duty index: {0}", battleIndex)
+                    Description = _LF("Duplicate singleplayer duty index: {0}", battleIndex),
                 };
             }
         }

@@ -90,9 +90,9 @@ internal sealed class QuestPriorityManager(
         return (experience, gil);
     }
 
-    public bool Contains(Quest quest) => _quests.Any(q => q.Id == quest.Id);
+    public bool Contains(Quest quest) => _quests.Exists(q => q.Id == quest.Id);
 
-    public bool Contains(ElementId elementId) => _quests.Any(q => q.Id == elementId);
+    public bool Contains(ElementId elementId) => _quests.Exists(q => q.Id == elementId);
 
     public bool Add(Quest quest)
     {
@@ -174,8 +174,8 @@ internal sealed class QuestPriorityManager(
     {
         _quests.RemoveAll(q => isComplete(q.Id) && TimesLeft(q.Id) == 1);
         _quests.RemoveAll(q => _acceptOnly.Contains(q.Id) && isAccepted(q.Id));
-        _acceptOnly.RemoveWhere(id => _quests.All(q => q.Id != id));
-        foreach (ElementId id in _times.Keys.Where(id => _quests.All(q => q.Id != id)).ToList())
+        _acceptOnly.RemoveWhere(id => _quests.TrueForAll(q => q.Id != id));
+        foreach (ElementId id in _times.Keys.Where(id => _quests.TrueForAll(q => q.Id != id)).ToList())
             _times.Remove(id);
     }
 

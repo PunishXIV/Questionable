@@ -135,10 +135,10 @@ public sealed class QuestPathGenerationTests(GameDataFixture fixture)
         [
             new(574.77f, 87.50f, -34.42f),
             new(565.46f, 84.45f, -115.97f),
-            new(478.68f, 81.16f, -38.10f)
+            new(478.68f, 81.16f, -38.10f),
         ];
 
-        List<QuestStep> steps = SequenceOf(root, 2).Steps;
+        IList<QuestStep> steps = SequenceOf(root, 2).Steps;
         Assert.Equal(3, steps.Count);
         Assert.Equal([1002661u, 1002687u, 1002688u], steps.Select(x => x.DataId ?? 0));
         Assert.All(steps.Zip(dodos), pair =>
@@ -159,7 +159,7 @@ public sealed class QuestPathGenerationTests(GameDataFixture fixture)
         [
             .. root.QuestSequence
                 .SelectMany(x => x.Steps)
-                .SelectMany(x => x.KillEnemyDataIds.Concat(x.ComplexCombatData.Select(y => y.DataId)))
+                .SelectMany(x => x.KillEnemyDataIds.Concat(x.ComplexCombatData.Select(y => y.DataId))),
         ];
 
         Assert.Superset(new HashSet<uint> { 9487u, 9488u, 9489u, 9490u }, enemies);

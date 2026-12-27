@@ -5,16 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1012139,
-          "Position": [15.7866, 38.4297, 18.1888],
-          "TerritoryId": 463,
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1012139 (straightforward broom)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -22,7 +13,6 @@
       "Steps": [
         {
           "DataId": 2006064,
-          "Position": [-599.6948, 192.37048, 496.87952],
           "TerritoryId": 399,
           "InteractionType": "Interact"
         }
@@ -30,16 +20,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1012139,
-          "Position": [15.7866, 38.4297, 18.1888],
-          "TerritoryId": 463,
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1012139 (straightforward broom)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

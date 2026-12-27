@@ -5,61 +5,15 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 1089,
-      "Steps": [
-        {
-          "DataId": 1042064,
-          "Position": [-83.72626, 376.38647, -158.0072],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1089,
-      "Steps": [
-        {
-          "DataId": 1042066,
-          "Position": [-48.69159, 367.85046, -109.33093],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null, null, null, null, null, 128],
-          "$.0": "[1]",
-          "$.1": "QuestVariables if done first: 1 0 0 0 0 128"
-        },
-        {
-          "DataId": 1043790,
-          "Position": [-10.360962, 359.19916, -106.70636],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null, null, null, null, null, 64],
-          "$.0": "[2]",
-          "$.1": "QuestVariables if done after [1]: 2 0 0 0 0 192"
-        },
-        {
-          "DataId": 1043791,
-          "Position": [-9.87262, 350.62988, -61.539734],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null, null, null, null, null, 32],
-          "$.0": "[3]",
-          "$.1": "QuestVariables if done after [1, 2]: 3 0 0 0 0 224"
-        },
-        {
-          "DataId": 1043792,
-          "Position": [4.043579, 350.57257, -49.45453],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null, null, null, null, null, 16]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1089,
-      "Steps": [
-        {
-          "DataId": 2013042,
-          "Position": [38.071167, 348.04297, 4.3792725],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -73,14 +27,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1089,
-      "Steps": [
-        {
-          "DataId": 1043800,
-          "Position": [100.11438, -718.4441, 206.77502],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

@@ -5,66 +5,26 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 819,
-      "Steps": [
-        {
-          "DataId": 1028923,
-          "Position": [-0.015319824, -1.0530548E-13, -6.0273438],
-          "TerritoryId": 844,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 819,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Crystarium] Temenos Rookery",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_LUCKMA201_03282_Q3_000_050",
-              "Yes": true
-            }
-          ]
-        },
-        {
-          "DataId": 1027246,
-          "Position": [-136.98022, 0, -73.777466],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKMA201_03282_Q1_000_013",
-              "Answer": "TEXT_LUCKMA201_03282_A1_000_015"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKMA201_03282_Q1_000_013",
+          "Answer": "TEXT_LUCKMA201_03282_A1_000_015"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 819,
-      "Steps": [
-        {
-          "DataId": 1029806,
-          "Position": [62.394165, 36.247692, -169.39038],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 1029807,
-          "Position": [802.2124, 1.2725923, 253.00977],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

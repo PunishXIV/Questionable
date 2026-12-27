@@ -81,10 +81,10 @@ internal sealed class ContextMenuController : IDisposable
                     {
                         FileName = path,
                         UseShellExecute = true,
-                        Verb = "open"
+                        Verb = "open",
                     });
                 }
-            }
+            },
         };
     }
 }

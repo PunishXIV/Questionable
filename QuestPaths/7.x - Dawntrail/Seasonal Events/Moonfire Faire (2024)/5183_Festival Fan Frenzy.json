@@ -8,52 +8,22 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1050824,
-          "Position": [507.68274, 9.541115, 428.54944],
-          "InteractionType": "Emote",
-          "Emote": "uchiwasshoi",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 1050825,
-          "Position": [641.44336, 11.697773, 526.604],
-          "InteractionType": "Emote",
-          "Emote": "uchiwasshoi",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1050829,
-          "Position": [694.2092, 9.619679, 294.81946],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 137,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1050817,
-          "Position": [735.25586, 11.306824, 261.8601],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_FESSUX002_05183_Q1_000_000",
-              "Answer": "TEXT_FESSUX002_05183_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_FESSUX002_05183_Q1_000_000",
+          "Answer": "TEXT_FESSUX002_05183_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

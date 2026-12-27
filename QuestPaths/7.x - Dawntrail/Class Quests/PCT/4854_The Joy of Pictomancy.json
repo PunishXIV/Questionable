@@ -4,55 +4,27 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 133,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1049794,
-          "Position": [-158.98376, 4.51273, -45.63977],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_KINGBB201_04854_Q1_000_000",
-              "Answer": "TEXT_KINGBB201_04854_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_KINGBB201_04854_Q1_000_000",
+          "Answer": "TEXT_KINGBB201_04854_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 132,
-      "Steps": [
-        {
-          "DataId": 2013738,
-          "Position": [-6.9123535, -1.4191895, 5.508484],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 132,
-      "Steps": [
-        {
-          "DataId": 1049795,
-          "Position": [54.306763, -8.321841, 94.13281],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 132,
-      "Steps": [
-        {
-          "DataId": 1049795,
-          "Position": [54.306763, -8.321841, 94.13281],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 4855
-        }
-      ]
+      "NextQuestId": 4855,
+      "Steps": []
     }
   ]
 }

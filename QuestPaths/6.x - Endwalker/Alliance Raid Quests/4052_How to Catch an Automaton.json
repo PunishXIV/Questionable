@@ -4,40 +4,17 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 1036044,
-          "Position": [652.7046, 297.47797, -171.03839],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKTA523_04052_Q1_000_000",
-              "Answer": "TEXT_LUCKTA523_04052_A1_000_001"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "Position": [552.4747, 294.7846, -137.54712],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "KillEnemyDataIds": [
-            10391
-          ],
-          "CombatItemUse": {
-            "ItemId": 2003071,
-            "Condition": "Health%",
-            "Value": 30
-          }
-        }
-      ]
+      "Position": [552.4747, 294.7846, -137.54712],
+      "CombatItemUse": {
+        "ItemId": 2003071,
+        "Condition": "Health%",
+        "Value": 30
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,

@@ -91,7 +91,7 @@ internal sealed class PointMenuHandler : IDisposable
         AtkValue* selectChoice = stackalloc AtkValue[]
         {
             new() { Type = AtkValueType.Int, Int = 13 },
-            new() { Type = AtkValueType.UInt, UInt = choice }
+            new() { Type = AtkValueType.UInt, UInt = choice },
         };
         addonPointMenu->FireCallback(2, selectChoice);
 

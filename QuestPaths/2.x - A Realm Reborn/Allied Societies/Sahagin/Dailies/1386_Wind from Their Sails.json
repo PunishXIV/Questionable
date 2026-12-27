@@ -13,15 +13,7 @@
       "Steps": [
         {
           "DataId": 1005946,
-          "Position": [-239.27673, -42.130188, 15.213196],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_BANSAH108_01386_01376_Q1_000_000",
-              "Yes": true
-            }
-          ],
           "SkipConditions": {
             "StepIf": {
               "NearPosition": {
@@ -49,14 +41,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 138,
-      "Steps": [
-        {
-          "DataId": 1005938,
-          "Position": [-220.7218, -40.720844, 37.247192],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

@@ -6,15 +6,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1059323,
-          "Position": [119.923, -7.00342, -87.4736],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1059323 (J'yhuh Tia)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -66,15 +58,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1059323,
-          "Position": [119.923, -7.00342, -87.4736],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1059323 (J'yhuh Tia)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -86,7 +70,6 @@
         },
         {
           "DataId": 1059325,
-          "Position": [72.2791, -6.47596, -117.274],
           "InteractionType": "Interact",
           "$": "auto: todo location -> 1059325 (J'yhuh Tia)"
         }
@@ -94,15 +77,7 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1059327,
-          "Position": [-38.8953, -32.2804, 326.131],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1059327 (J'yhuh Tia)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
@@ -126,22 +101,13 @@
         },
         {
           "DataId": 1059327,
-          "Position": [-38.8953, -32.2804, 326.131],
           "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 6,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1059323,
-          "Position": [119.923, -7.00342, -87.4736],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1059323 (J'yhuh Tia)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,
@@ -415,7 +381,6 @@
         {
           "Comment": "You might get stuck in HandleCombat with the target dummy; interact manually with the guy to finish the quest",
           "DataId": 1059323,
-          "Position": [119.923, -7.00342, -87.4736],
           "InteractionType": "CompleteQuest",
           "$": "auto: todo turn-in -> 1059323 (J'yhuh Tia)"
         }

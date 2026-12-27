@@ -4,32 +4,11 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1043624,
-          "Position": [41.031494, -15.646993, 107.80493],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_AKTKVA101_04646_Q1_000_000",
-              "Type": "List",
-              "Answer": "TEXT_AKTKVA101_04646_A1_000_001"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1043777,
-          "Position": [66.20886, 4.0999947, -143.14496],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -38,7 +17,6 @@
         {
           "Comment": "Annoying pop up you have to click thru",
           "DataId": 1043626,
-          "Position": [-230.94531, -32, 110.185425],
           "InteractionType": "Interact"
         }
       ]
@@ -59,25 +37,11 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "DataId": 1043626,
-          "Position": [-230.94531, -32, 110.185425],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1044158,
-          "Position": [66.20886, 4.0999947, -143.14496],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

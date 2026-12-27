@@ -8,36 +8,15 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "DataId": 1001425,
-          "Position": [115.12927, 31.876099, -392.2027],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "DataId": 1009151,
-          "Position": [105.363, 30.9041, -385.135],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 1001304,
-          "Position": [25.589355, 29, -825.37573],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
@@ -45,7 +24,6 @@
       "Steps": [
         {
           "DataId": 1009151,
-          "Position": [105.363, 30.9041, -385.135],
           "InteractionType": "Instruction",
           "Comment": "Get three bottles of superior enchanted ink, then start Questionable again",
           "ItemId": 7885,
@@ -60,7 +38,6 @@
         },
         {
           "DataId": 1009151,
-          "Position": [105.363, 30.9041, -385.135],
           "InteractionType": "CompleteQuest"
         }
       ]

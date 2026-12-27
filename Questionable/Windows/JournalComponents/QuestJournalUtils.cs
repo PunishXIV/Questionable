@@ -41,7 +41,7 @@ internal sealed class QuestJournalUtils
         }));
 
         bool inPriority = quest != null && questController.PriorityManager.Contains(quest);
-        if (source != QueueComponent.Source || inPriority)
+        if (!string.Equals(source, QueueComponent.Source, StringComparison.Ordinal) || inPriority)
         {
             using (ImRaii.Disabled(disabled: true))
             {
@@ -50,7 +50,7 @@ internal sealed class QuestJournalUtils
 
             using (ImRaii.PushIndent())
             {
-                if (source != QueueComponent.Source)
+                if (!string.Equals(source, QueueComponent.Source, StringComparison.Ordinal))
                 {
                     using (ImRaii.Disabled(quest == null))
                     {

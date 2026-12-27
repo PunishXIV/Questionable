@@ -8,80 +8,28 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "DataId": 1053740,
-          "Position": [4.8675537, 0, -6.5462036],
-          "TerritoryId": 1223,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1223,
-      "Steps": [
-        {
-          "DataId": 2014718,
-          "Position": [3.0975342, -0.015319824, -6.3325195],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "DataId": 1053743,
-          "Position": [-231.61676, 2.1997917, 302.60156],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "DataId": 1053740,
-          "Position": [4.8675537, 0, -6.5462036],
-          "TerritoryId": 1223,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 1223,
-      "Steps": [
-        {
-          "DataId": 1049787,
-          "Position": [364.3396, 60.125, 357.1068],
-          "TerritoryId": 1186,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGRA201_05289_SYSTEM_100_171",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1224,
-      "Steps": [
-        {
-          "DataId": 1053745,
-          "Position": [1.6326294, -2.9191749E-12, -12.466675],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 5290
-        }
-      ]
+      "NextQuestId": 5290,
+      "Steps": []
     }
   ]
 }

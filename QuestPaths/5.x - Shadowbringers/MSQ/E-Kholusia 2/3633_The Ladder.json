@@ -9,83 +9,35 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 1030197,
-          "Position": [-456.68726, 65.77815, 79.9115],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 1027288,
-          "Position": [-457.3587, 8.987028, 537.04126],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 2010088,
-          "Position": [-448.2033, 8.316162, 546.25757],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 1027441,
-          "Position": [-465.32385, 8.987028, 555.4131],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 2010089,
-          "Position": [-458.2437, 20.004517, 481.58997],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 814,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1027288,
-          "Position": [-457.3587, 8.987028, 537.04126],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKME104_03633_Q1_000_000",
-              "Answer": "TEXT_LUCKME104_03633_A1_000_006"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKME104_03633_Q2_000_000",
-              "Answer": "TEXT_LUCKME104_03633_A2_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKME104_03633_Q1_000_000",
+          "Answer": "TEXT_LUCKME104_03633_A1_000_006"
+        },
+        {
+          "Type": "List",
+          "Prompt": "TEXT_LUCKME104_03633_Q2_000_000",
+          "Answer": "TEXT_LUCKME104_03633_A2_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 1030197,
-          "Position": [-456.68726, 65.77815, 79.9115],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

@@ -9,26 +9,11 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 2013747,
-          "Position": [-57.63336, 3.9520264, -142.22937],
-          "InteractionType": "UseItem",
-          "ItemId": 2003503
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1049805,
-          "Position": [-152.14777, 14.005, 45.303955],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -54,33 +39,19 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1049806,
-          "Position": [-152.60547, 14.004998, 46.73828],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 130,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1049805,
-          "Position": [-152.14777, 14.005, 45.303955],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_KINGBB231_04858_Q3_000_000",
-              "Answer": "TEXT_KINGBB231_04858_A3_000_002"
-            }
-          ],
-          "NextQuestId": 4859
+          "Type": "List",
+          "Prompt": "TEXT_KINGBB231_04858_Q3_000_000",
+          "Answer": "TEXT_KINGBB231_04858_A3_000_002"
         }
-      ]
+      ],
+      "NextQuestId": 4859,
+      "Steps": []
     }
   ]
 }

@@ -133,7 +133,7 @@ internal sealed unsafe class RewardPickHandler : IDisposable
         bool collectible = ItemReward.Create(item, new QuestId(0)) is
         {
             Type: EItemRewardType.Mount or EItemRewardType.Minion or EItemRewardType.OrchestrionRoll or
-            EItemRewardType.TripleTriadCard or EItemRewardType.FashionAccessory
+            EItemRewardType.TripleTriadCard or EItemRewardType.FashionAccessory,
         } reward && !reward.IsUnlocked();
         return new(itemId, collectible, forJob ? UpgradeGain(item) : 0, forJob && ItemReward.IsValidCoffer(item),
             AllaganPieces().Contains(itemId), item.PriceLow * Math.Max(amount, 1));

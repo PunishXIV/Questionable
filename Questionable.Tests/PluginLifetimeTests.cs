@@ -18,7 +18,7 @@ public sealed class PluginLifetimeTests
         ServiceCollection registrations = [];
         registrations.AddSingleton(_ => new EventSource(events));
         registrations.AddSingleton(_ => new AsyncService(events));
-        registrations.AddSingleton<FailedInitializer>(_ =>
+        registrations.AddSingleton<IFailedInitializer>(_ =>
         {
             failedConstructions++;
             throw failure;
@@ -30,7 +30,7 @@ public sealed class PluginLifetimeTests
             lifetime.SetServices(services);
             eventSource = services.GetRequiredService<EventSource>();
             updater = services.GetRequiredService<AsyncService>();
-            services.GetRequiredService<FailedInitializer>();
+            services.GetRequiredService<IFailedInitializer>();
             return Task.CompletedTask;
         }, () =>
         {
@@ -70,7 +70,7 @@ public sealed class PluginLifetimeTests
             lifetime.SetServices(services);
             services.GetRequiredService<AsyncService>();
             initializationStarted.SetResult();
-            await finishInitialization.Task.WaitAsync(TimeSpan.FromSeconds(5));
+            await finishInitialization.Task.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
         }, () =>
         {
             events.Add("stop-events");
@@ -102,7 +102,7 @@ public sealed class PluginLifetimeTests
             lifetime.SetServices(services);
             services.GetRequiredService<AsyncService>();
             initializationStarted.SetResult();
-            await finishInitialization.Task.WaitAsync(TimeSpan.FromSeconds(5));
+            await finishInitialization.Task.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
             events.Add("built");
         }, () =>
         {
@@ -121,7 +121,7 @@ public sealed class PluginLifetimeTests
         Assert.Equal(["built", "stop-events", "dispose-async", "globals"], events);
     }
 
-    private sealed class FailedInitializer { }
+    private interface IFailedInitializer;
 
     private sealed class EventSource(List<string> events) : IDisposable
     {
@@ -150,7 +150,7 @@ public sealed class PluginLifetimeTests
         {
             DisposeCount++;
             if (wait != null)
-                await wait();
+                await wait().ConfigureAwait(true);
             events.Add("dispose-async");
         }
     }

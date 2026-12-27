@@ -9,33 +9,17 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 401,
       "Comment": "Requires flight",
-      "Steps": [
-        {
-          "DataId": 1013745,
-          "Position": [879.45374, -97.81962, -740.01685],
-          "InteractionType": "Interact",
-          "SkipConditions": {
-            "StepIf": {
-              "Flying": "Locked"
-            }
-          }
+      "SkipConditions": {
+        "StepIf": {
+          "Flying": "Locked"
         }
-      ]
+      },
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 401,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 33,
-            "Enabled": true
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

@@ -5,133 +5,33 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1026849,
-          "Position": [-132.445, 3.98254, -75.0313],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1026849 (Kipih Jakkya)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1006694,
-          "Position": [-115.346, -7.35198, 91.2336],
-          "TerritoryId": 132,
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            { "High": 2 }
-          ],
-          "$": "auto: todo location -> 1006694 (Roustebant)"
-        },
-        {
-          "DataId": 1000227,
-          "Position": [168.642, 15.671, -65.6771],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            { "High": 8 }
-          ],
-          "$": "auto: todo location -> 1000227 (Hadrefort)"
-        },
-        {
-          "DataId": 1000257,
-          "Position": [150.164, 10.8529, -230.457],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            { "High": 4 }
-          ],
-          "$": "auto: todo location -> 1000257 (Mitainie)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1026867,
-          "Position": [-36.4468, 7.23699, -121.006],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESBKC002_03159_Q1_000_000",
-              "Answer": "TEXT_FESBKC002_03159_A1_000_001",
-              "Type": "List"
-            }
-          ],
-          "$": "auto: todo location -> 1026867 (Kipih Jakkya)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 152,
-      "Steps": [
-        {
-          "DataId": 2009664,
-          "Position": [-237.671, 12, 18.2585],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": { "Enabled": true },
-          "$": "auto: lua EOBJECT0 -> 2009664 (destination)"
-        }
-      ]
+      "SinglePlayerDutyOptions": { "Enabled": true },
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 152,
-      "Steps": [
-        {
-          "DataId": 1026871,
-          "Position": [-305.702, 11.0568, -12.1918],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1026871 (Noctis)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1026867,
-          "Position": [-36.4468, 7.23699, -121.006],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1026867 (Kipih Jakkya)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 132,
-      "Steps": [
-        {
-          "DataId": 1026870,
-          "Position": [11.4485, 0.00455916, 4.49697],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 3160,
-          "$": "auto: todo turn-in -> 1026870 (Noctis)"
-        }
-      ]
+      "NextQuestId": 3160,
+      "Steps": []
     }
   ]
 }

@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 1006384,
-          "Position": [263.5996, 303.1, -199.96954],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -24,19 +17,10 @@
       "Steps": [
         {
           "DataId": 1007603,
-          "Position": [264.91187, 302.26236, -223.71259],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_GAIUSE603_00372_FORTEMPSGUARD00054_Q1_000_1",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         },
         {
           "DataId": 1009974,
-          "Position": [3.8604736, 0.014982708, -0.015319824],
           "TerritoryId": 395,
           "InteractionType": "Interact"
         }
@@ -44,14 +28,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 395,
-      "Steps": [
-        {
-          "DataId": 1010953,
-          "Position": [-2.7924194, 0.014982709, -0.7477417],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

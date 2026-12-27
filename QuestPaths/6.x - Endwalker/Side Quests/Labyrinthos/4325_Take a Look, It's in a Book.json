@@ -8,44 +8,23 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 956,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1041320,
-          "Position": [211.462, -17.5326, -42.1759],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKZI010_04325_Q1_000_000",
-              "Answer": "TEXT_AKTKZI010_04325_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKZI010_04325_Q1_000_000",
+          "Answer": "TEXT_AKTKZI010_04325_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 956,
-      "Steps": [
-        {
-          "DataId": 2012499,
-          "Position": [211.289, -16.5245, -40.5866],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 956,
-      "Steps": [
-        {
-          "DataId": 1041374,
-          "Position": [203.301, -23.5753, 313.235],
-          "Mount": false,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Mount": false,
+      "Steps": []
     },
     {
       "Sequence": 255,

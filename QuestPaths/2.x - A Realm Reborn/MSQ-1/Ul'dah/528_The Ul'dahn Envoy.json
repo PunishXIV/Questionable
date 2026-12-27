@@ -9,50 +9,15 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1001353,
-          "Position": [21.072632, 7.45, -78.78235],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1004433,
-          "Position": [-23.605713, 83.19999, -2.3041382],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANWIL200_00528_Q1_000_1",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 2001667,
-          "Position": [-45.365112, 84.09241, -0.80877686],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANWIL200_00528_Q2_000_1",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -60,34 +25,17 @@
       "Steps": [
         {
           "DataId": 1002703,
-          "Position": [-12.375122, 91.499985, -0.5340576],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANWIL200_00528_Q7_000_1",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         },
         {
           "DataId": 1002693,
-          "Position": [-6.515625, 91.49996, -13.656921],
           "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 5,
-      "TerritoryId": 128,
-      "Steps": [
-        {
-          "DataId": 1001029,
-          "Position": [9.170593, 20.999403, -15.213318],
-          "TerritoryId": 129,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
@@ -102,26 +50,9 @@
           "Aetheryte": "Limsa Lominsa"
         },
         {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Limsa Lominsa] Hawkers' Alley"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Limsa Lominsa] Arcanists' Guild"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Limsa Lominsa] Fishermen's Guild"
-        },
-        {
           "TerritoryId": 128,
           "InteractionType": "AttuneAethernetShard",
           "AethernetShard": "[Limsa Lominsa] Culinarians' Guild"
-        },
-        {
-          "TerritoryId": 128,
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Limsa Lominsa] Marauders' Guild"
         },
         {
           "TerritoryId": 128,
@@ -130,36 +61,14 @@
         },
         {
           "DataId": 1002695,
-          "Position": [-25.92511, 91.999954, -3.6774292],
           "TerritoryId": 128,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANWIL200_00528_Q3_000_1",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 7,
-      "TerritoryId": 128,
-      "Steps": [
-        {
-          "DataId": 2001670,
-          "Position": [-11.12384, 92.0271, 17.166382],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANWIL200_00528_Q4_000_1",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 8,
@@ -169,18 +78,10 @@
           "DataId": 1000109,
           "Position": [29.770264, -19.000002, 114.12219],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANWIL200_00528_Q10_000_1",
-              "Yes": true
-            }
-          ],
           "Comment": "Gridania Arrivals Attendant"
         },
         {
           "DataId": 1002830,
-          "Position": [36.63684, -18.800003, 89.64673],
           "InteractionType": "Interact"
         }
       ]
@@ -210,23 +111,10 @@
         },
         {
           "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Gridania] Lancers' Guild"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Gridania] Mih Khetto's Amphitheatre"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
           "AethernetShard": "[Gridania] Botanists' Guild"
         },
         {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Gridania] Conjurers' Guild"
-        },
-        {
           "DataId": 1000460,
-          "Position": [-159.41101, 4.054107, -4.1047363],
           "InteractionType": "CompleteQuest"
         }
       ]

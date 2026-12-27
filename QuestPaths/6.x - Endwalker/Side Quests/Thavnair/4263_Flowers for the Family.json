@@ -12,66 +12,26 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1041513,
-          "Position": [533.745, 12.259, -91.8746],
-          "InteractionType": "Interact",
-          "SkipConditions": {
-            "StepIf": {
-              "Never": true
-            }
-          },
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKZF008_04263_Q1_000_000",
-              "Answer": "TEXT_AKTKZF008_04263_A1_000_001"
-            }
-          ]
+      "SkipConditions": {
+        "StepIf": {
+          "Never": true
         }
-      ]
+      },
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 2012257,
-          "Position": [586.11414, 22.2323, 0.99176025],
-          "InteractionType": "Interact"
-        },
-        {
-          "DataId": 2012258,
-          "Position": [437.30823, 6.790222, 108.506836],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1040859,
-          "Position": [580.835, 15.152, 240.436],
-          "InteractionType": "Interact",
-          "DelaySecondsAtStart": 2
-        }
-      ]
+      "DelaySecondsAtStart": 2,
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 2012612,
-          "Position": [583.21497, 15.42688, 239.30713],
-          "Mount": false,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Mount": false,
+      "Steps": []
     },
     {
       "Sequence": 255,

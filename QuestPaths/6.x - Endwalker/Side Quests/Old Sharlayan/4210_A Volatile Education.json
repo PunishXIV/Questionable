@@ -8,44 +8,22 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1039346,
-          "Position": [-188.922, 23.49104, -181.90283],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 2011801,
-          "Position": [-191.02777, 24.215942, -179.15619],
-          "InteractionType": "UseItem",
-          "ItemId": 2003114
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 962,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1039346,
-          "Position": [-188.922, 23.49104, -181.90283],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKZC001_04210_Q1_000_000",
-              "Answer": "TEXT_AKTKZC001_04210_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKZC001_04210_Q1_000_000",
+          "Answer": "TEXT_AKTKZC001_04210_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,

@@ -56,7 +56,6 @@
         },
         {
           "DataId": 2002984,
-          "Position": [-189.83752, 9.231689, 17.959839],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,4],
           "RequiredQuestVariables": [null,[
@@ -66,7 +65,6 @@
         },
         {
           "DataId": 2002986,
-          "Position": [-79.28923, -1.7573476, 44.50935],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,1],
           "RequiredQuestVariables": [null,[

@@ -4,56 +4,15 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 1278,
-      "Steps": [
-        {
-          "DataId": 1039457,
-          "Position": [25.802979, 0, 13.38208],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1278,
-      "Steps": [
-        {
-          "DataId": 1039456,
-          "Position": [28.854736, 0, 13.351624],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_KINGKW301_05502_Q1_000_000",
-              "Answer": "TEXT_KINGKW301_05502_A1_000_001"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1278,
-      "Steps": [
-        {
-          "DataId": 1053908,
-          "Position": [28.854736, 0, 13.351624],
-          "InteractionType": "Emote",
-          "Emote": "congratulate",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_KINGKW301_05502_Q2_000_000",
-              "Answer": "TEXT_KINGKW301_05502_A2_000_001"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_KINGKW301_05502_Q3_000_000",
-              "Answer": "TEXT_KINGKW301_05502_A3_000_001"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -61,21 +20,13 @@
       "Steps": [
         {
           "DataId": 1059757,
-          "Position": [29.7955, 0, 13.4147],
           "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1278,
-      "Steps": [
-        {
-          "DataId": 1059757,
-          "Position": [29.7955, 0, 13.4147],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

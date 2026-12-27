@@ -12,129 +12,37 @@
       "Steps": [
         {
           "DataId": 1043865,
-          "Position": [301.8081, 482.13644, 165.02625],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_BANOMI002_04602_Q5_000_000",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         },
         {
           "DataId": 1043586,
-          "Position": [205.3711, 567.4998, 246.72314],
           "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 2,
-      "TerritoryId": 960,
-      "Steps": [
-        {
-          "DataId": 1043527,
-          "Position": [463.5537, 417.06747, 407.12585],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 960,
-      "Steps": [
-        {
-          "DataId": 1043529,
-          "Position": [504.90576, 436.9996, 341.5122],
-          "InteractionType": "Interact"
-        },
-        {
-          "DataId": 1043530,
-          "Position": [475.0896, 437.00183, 319.53918],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 960,
-      "Steps": [
-        {
-          "DataId": 1043531,
-          "Position": [502.49475, 436.99988, 324.84924],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 960,
-      "Steps": [
-        {
-          "DataId": 1043533,
-          "Position": [77.3479, 269.00006, -607.72107],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 960,
-      "Steps": [
-        {
-          "DataId": 1043537,
-          "Position": [-321.24823, 263.2611, -523.7049],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,
-      "TerritoryId": 960,
-      "Steps": [
-        {
-          "InteractionType": "Gather",
-          "RequiredQuestAcceptedJob": [
-            "Miner"
-          ],
-          "ItemsToGather": [
-            {
-              "ItemId": 38277,
-              "ItemCount": 3
-            }
-          ]
-        },
-        {
-          "InteractionType": "Gather",
-          "RequiredQuestAcceptedJob": [
-            "Botanist"
-          ],
-          "ItemsToGather": [
-            {
-              "ItemId": 38301,
-              "ItemCount": 3
-            }
-          ]
-        },
-        {
-          "InteractionType": "Fish",
-          "RequiredQuestAcceptedJob": [
-            "Fisher"
-          ],
-          "ItemsToGather": [
-            {
-              "ItemId": 38325,
-              "ItemCount": 1
-            }
-          ]
-        },
-        {
-          "DataId": 1043585,
-          "Position": [203.84521, 567.4998, 246.87573],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
@@ -142,19 +50,10 @@
       "Steps": [
         {
           "DataId": 1043864,
-          "Position": [244.83093, 564.8203, 261.76843],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_BANOMI002_04602_Q2_000_000",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         },
         {
           "DataId": 1043951,
-          "Position": [303.8529, 481.99442, 154.83325],
           "InteractionType": "CompleteQuest"
         }
       ]

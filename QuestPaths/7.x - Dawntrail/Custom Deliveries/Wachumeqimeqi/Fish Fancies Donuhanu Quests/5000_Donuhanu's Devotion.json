@@ -9,59 +9,16 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1188,
-      "Steps": [
-        {
-          "DataId": 2013826,
-          "Position": [-405.38, 1.07849, -772.43],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1189,
-      "Steps": [
-        {
-          "InteractionType": "PurchaseItem",
-          "ItemId": 43852,
-          "ItemCount": 99
-        },
-        {
-          "DataId": 1047103,
-          "Position": [310.32275, -150.25104, 845.0293],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1189,
-      "Steps": [
-        {
-          "InteractionType": "PurchaseItem",
-          "ItemId": 43852,
-          "ItemCount": 99
-        },{
-          "Position": [276.18347, -151.82602, 868.16864],
-          "InteractionType": "WalkTo"
-        },
-        {
-          "InteractionType": "Fish",
-          "ItemsToGather": [
-            {
-              "ItemId": 43915,
-              "ItemCount": 1
-            }
-          ]
-        },
-        {
-          "DataId": 1047103,
-          "Position": [310.32275, -150.25104, 845.0293],
-          "InteractionType": "Interact",
-          "NextQuestId": 5001
-        }
-      ]
+      "NextQuestId": 5001,
+      "Steps": []
     },
     {
       "Sequence": 255,

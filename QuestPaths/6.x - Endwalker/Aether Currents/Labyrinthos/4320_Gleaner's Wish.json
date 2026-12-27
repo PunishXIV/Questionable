@@ -5,44 +5,22 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 956,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1041313,
-          "Position": [89.28052, -17.530382, -74.906555],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKZI005_04320_Q1_000_000",
-              "Answer": "TEXT_AKTKZI005_04320_A1_000_003"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKZI005_04320_Q1_000_000",
+          "Answer": "TEXT_AKTKZI005_04320_A1_000_003"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 956,
-      "Steps": [
-        {
-          "DataId": 1041314,
-          "Position": [78.3855, -29.79994, 159.5636],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 956,
-      "Steps": [
-        {
-          "DataId": 2012494,
-          "Position": [78.96533, -29.098999, 161.02844],
-          "InteractionType": "Emote",
-          "Emote": "pray"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

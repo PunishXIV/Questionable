@@ -4,25 +4,11 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 2010652,
-          "Position": [261.229, 2.853, -277.738],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 1030511,
-          "Position": [335.695, 1.46858, -211.33],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -30,7 +16,6 @@
       "Steps": [
         {
           "DataId": 1030512,
-          "Position": [303.70032, -12.183666, -86.686584],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [
@@ -41,14 +26,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 1030512,
-          "Position": [303.70032, -12.183666, -86.686584],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
@@ -56,7 +34,6 @@
       "Steps": [
         {
           "DataId": 1030511,
-          "Position": [335.695, 1.46858, -211.33],
           "InteractionType": "CompleteQuest",
           "Emote": "doubt"
         }

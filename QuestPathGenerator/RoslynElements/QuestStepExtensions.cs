@@ -25,7 +25,7 @@ internal static class QuestStepExtensions
                             Token(SyntaxKind.CommaToken),
                             Argument(LiteralValue(step.Position)),
                             Token(SyntaxKind.CommaToken),
-                            Argument(LiteralValue(step.TerritoryId))
+                            Argument(LiteralValue(step.TerritoryId)),
                         })))
             .WithInitializer(
                 InitializerExpression(

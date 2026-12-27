@@ -7,7 +7,7 @@ namespace Questionable.Model.Common;
 public enum EGearsetUpdateSource
 {
     Vanilla,
-    Stylist
+    Stylist,
 }
 
 public sealed class GearsetUpdateSourceConverter() : EnumConverter<EGearsetUpdateSource>();

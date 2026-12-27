@@ -5,42 +5,16 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012100,
-          "Position": [106.737, 207.263, 85.4047],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1012100 (Woolnix)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012100,
-          "Position": [-187.03804, 101.59906, -525.0579],
-          "TerritoryId": 399,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "KillEnemyDataIds": [4018],
-          "CompletionQuestVariablesFlags": [{"Low": 3},null,null,null,null,null]
-        }
-      ]
+      "Position": [-187.03804, 101.59906, -525.0579],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012100,
-          "Position": [106.737, 207.263, 85.4047],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1012100 (Woolnix)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

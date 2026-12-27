@@ -8,45 +8,16 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 146,
-      "Steps": [
-        {
-          "DataId": 2002493,
-          "Position": [553.699, 7.59962, -172.166],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1003075,
-          "Position": [440.60822, -0.9374456, -63.35452],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
       "TerritoryId": 154,
       "Steps": [
-        {
-          "DataId": 1003075,
-          "Position": [440.60822, -0.9374456, -63.35452],
-          "InteractionType": "Instruction",
-          "Comment": "Get a pair of Wildling's Cesti melded with two Grade III Savage Aim Materia, then start Questionable again",
-          "ItemId": 1740,
-          "ItemCount": 1,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
-        },
         {
           "DataId": 1003075,
           "Position": [440.60822, -0.9374456, -63.35452],
@@ -60,7 +31,6 @@
       "Steps": [
         {
           "DataId": 2003993,
-          "Position": [532.5856, 350.60657, -710.99414],
           "InteractionType": "Interact",
           "SkipConditions": { "StepIf": { "DutiesUnlocked": [74] } }
         },
@@ -77,25 +47,11 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1003075,
-          "Position": [440.60822, -0.9374456, -63.35452],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 1001304,
-          "Position": [25.589355, 29, -825.37573],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,
@@ -104,7 +60,6 @@
       "Steps": [
         {
           "DataId": 1005021,
-          "Position": [-472.49567, 23.008797, -355.00116],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 1014,
           "SkipConditions": { "StepIf": { "QuestsCompleted": [1014], "DutiesUnlocked": [5] } }
@@ -121,7 +76,6 @@
         },
         {
           "DataId": 1005021,
-          "Position": [-472.49567, 23.008797, -355.00116],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 1135,
           "SkipConditions": { "StepIf": { "QuestsCompleted": [1135], "DutiesUnlocked": [14] } }
@@ -139,25 +93,11 @@
     },
     {
       "Sequence": 8,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 1001304,
-          "Position": [25.589355, 29, -825.37573],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 9,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1003075,
-          "Position": [440.60822, -0.9374456, -63.35452],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 10,
@@ -217,14 +157,7 @@
     },
     {
       "Sequence": 11,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1003075,
-          "Position": [440.60822, -0.9374456, -63.35452],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 12,
@@ -236,7 +169,6 @@
         },
         {
           "DataId": 2003994,
-          "Position": [-336.8429, -22.38501, 435.59924],
           "TerritoryId": 145,
           "InteractionType": "Interact",
           "SkipConditions": { "StepIf": { "DutiesUnlocked": [75] } }
@@ -254,14 +186,7 @@
     },
     {
       "Sequence": 13,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1003075,
-          "Position": [440.60822, -0.9374456, -63.35452],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 14,
@@ -279,53 +204,19 @@
     },
     {
       "Sequence": 15,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 59,
-            "Enabled": true
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 16,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 61,
-            "Enabled": true
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 17,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 60,
-            "Enabled": true
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 18,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1003075,
-          "Position": [440.60822, -0.9374456, -63.35452],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
@@ -334,7 +225,6 @@
         {
           "TerritoryId": 156,
           "DataId": 1008119,
-          "Position": [63.164406, 31.28805, -737.32965],
           "InteractionType": "PurchaseItem",
           "PurchaseMenu": {
             "ExcelSheet": "SpecialShop",

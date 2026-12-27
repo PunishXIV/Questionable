@@ -8,26 +8,11 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1053219,
-          "Position": [287.49524, 52.00211, -382.9862],
-          "TerritoryId": 1291,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1291,
-      "Steps": [
-        {
-          "DataId": 1053329,
-          "Position": [288.74634, 52.002327, -381.64343],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -68,7 +53,6 @@
       "Steps": [
         {
           "DataId": 2014920,
-          "Position": [-46.72509, 22.42642, 417.836],
           "InteractionType": "Interact",
           "PointMenuChoices": [
             0,
@@ -76,18 +60,6 @@
             2,
             3,
             4
-          ],
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_KINGWK202_05410_Q2_000_000",
-              "Type": "YesNo",
-              "Yes": true
-            },
-            {
-              "Prompt": "TEXT_KINGWK202_05410_Q3_000_000",
-              "Type": "List",
-              "Answer": "TEXT_KINGWK202_05410_A3_000_001"
-            }
           ]
         }
       ]
@@ -103,7 +75,6 @@
         },
         {
           "DataId": 1053328,
-          "Position": [287.49524, 52.00211, -382.9862],
           "InteractionType": "CompleteQuest",
           "NextQuestId": 5448
         }

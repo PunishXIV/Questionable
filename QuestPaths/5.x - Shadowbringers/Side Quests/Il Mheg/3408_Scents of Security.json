@@ -24,7 +24,6 @@
         },
         {
           "DataId": 1030272,
-          "Position": [-247.33356, 54.021065, -508.9342],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,[
             {"High": 0}
@@ -35,14 +34,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1030272,
-          "Position": [-247.33356, 54.021065, -508.9342],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

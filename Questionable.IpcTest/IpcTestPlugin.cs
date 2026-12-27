@@ -21,6 +21,8 @@ public sealed class IpcTestPlugin : IDalamudPlugin
         ICommandManager commandManager,
         IChatGui chatGui)
     {
+        System.ArgumentNullException.ThrowIfNull(pluginInterface);
+        System.ArgumentNullException.ThrowIfNull(commandManager);
         _pluginInterface = pluginInterface;
         _commandManager = commandManager;
         _chatGui = chatGui;
@@ -55,7 +57,7 @@ public sealed class IpcTestPlugin : IDalamudPlugin
 
     private void ProcessCommand(string command, string arguments)
     {
-        if (arguments == "stepdata")
+        if (string.Equals(arguments, "stepdata", System.StringComparison.Ordinal))
         {
             IpcStepData? stepData = _pluginInterface.GetIpcSubscriber<IpcStepData?>("Questionable.GetCurrentStepData").InvokeFunc();
             _chatGui.Print(new SeStringBuilder()
@@ -68,7 +70,7 @@ public sealed class IpcTestPlugin : IDalamudPlugin
                 .AddUiForeground(stepData?.TerritoryId.ToString(CultureInfo.InvariantCulture) ?? "?", 61)
                 .Build());
         }
-        else if (arguments == "events")
+        else if (string.Equals(arguments, "events", System.StringComparison.Ordinal))
         {
             List<string> eventQuests = _pluginInterface.GetIpcSubscriber<List<string>>("Questionable.GetCurrentlyActiveEventQuests").InvokeFunc();
             _chatGui.Print(new SeStringBuilder()
@@ -77,7 +79,7 @@ public sealed class IpcTestPlugin : IDalamudPlugin
                 .AddUiForeground(string.Join(", ", eventQuests), 61)
                 .Build());
         }
-        else if (arguments == "status")
+        else if (string.Equals(arguments, "status", System.StringComparison.Ordinal))
         {
             string kind = _pluginInterface.GetIpcSubscriber<string>("Questionable.GetStopKind").InvokeFunc();
             bool waiting = _pluginInterface.GetIpcSubscriber<bool>("Questionable.IsWaitingOnPlayer").InvokeFunc();
@@ -90,7 +92,7 @@ public sealed class IpcTestPlugin : IDalamudPlugin
             _chatGui.PrintError("Unknown subcommand");
     }
 
-    private sealed class IpcStepData
+    private struct IpcStepData
     {
         public required string InteractionType { get; set; }
         public required Vector3? Position { get; set; }

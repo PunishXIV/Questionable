@@ -6,69 +6,26 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "InteractionType": "EquipItem",
-          "ItemId": 7886
-        },
-        {
-          "InteractionType": "UpdateGearset"
-        },
-        {
-          "DataId": 1010139,
-          "Position": [-33.218933, -24.674446, 257.98413],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 2004927,
-          "Position": [-10.605103, 41.397705, 267.87207],
-          "InteractionType": "Action",
-          "Action": "Fuma Shuriken"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1010616,
-          "Position": [-4.348877, 39.531937, 247.63867],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1010616,
-          "Position": [-4.348877, 39.531937, 247.63867],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {"Enabled": true}
-        }
-      ]
+      "SinglePlayerDutyOptions": {"Enabled": true},
+      "Steps": []
     },
     { "Sequence": 4 },
     {
       "Sequence": 255,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1010616,
-          "Position": [-4.348877, 39.531937, 247.63867],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 214
-        }
-      ]
+      "NextQuestId": 214,
+      "Steps": []
     }
   ]
 }

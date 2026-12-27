@@ -51,7 +51,7 @@ internal sealed class TaskCreator
             newTasks = [new WaitAtEnd.StepOrSequence()];
         }
         else if (step == null)
-            newTasks = [new WaitAtEnd.StepOrSequence()];
+            newTasks = [sequence.Unfilled ? new WaitAtEnd.Unfilled(quest.Info.Name, sequence.Sequence) : new WaitAtEnd.StepOrSequence()];
         else
         {
             using IServiceScope scope = _serviceProvider.CreateScope();
@@ -122,8 +122,9 @@ internal sealed class TaskCreator
             _logger.LogInformation("Nothing to execute for step?");
         else
         {
-            _logger.LogInformation("Tasks for {QuestId}, {Sequence}, {Step}: {Tasks}",
+            _logger.LogInformation("Tasks for {QuestId}, {Sequence}, {Step} (from {Source}): {Tasks}",
                 quest.Id, sequenceNumber, step != null ? sequence?.Steps.IndexOf(step) : null,
+                sequence?.FromGameData == true ? "game data" : "path file",
                 string.Join(", ", newTasks.Select(x => x.ToString())));
         }
 

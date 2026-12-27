@@ -9,32 +9,18 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 155,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1006383,
-          "Position": [138.87231, 285.06497, 175.21924],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_GAIUSB608_00890_Q1_000_020",
-              "Answer": "TEXT_GAIUSB608_00890_A3_000_023"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_GAIUSB608_00890_Q1_000_020",
+          "Answer": "TEXT_GAIUSB608_00890_A3_000_023"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 1006384,
-          "Position": [263.5996, 303.1, -199.96954],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

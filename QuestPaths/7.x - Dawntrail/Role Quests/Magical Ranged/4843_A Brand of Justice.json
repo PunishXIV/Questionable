@@ -9,84 +9,33 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 963,
-      "Steps": [
-        {
-          "DataId": 1048332,
-          "Position": [52.506226, -5.20688E-07, -54.154297],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 963,
-      "Steps": [
-        {
-          "DataId": 1048340,
-          "Position": [-186.69415, 4.0499983, -108.11017],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 963,
-      "Steps": [
-        {
-          "DataId": 1048332,
-          "Position": [52.506226, -5.20688E-07, -54.154297],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1048343,
-          "Position": [-336.53772, 52.243706, -165.05688],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "Position": [-427.5108, -0.015813708, -710.37146],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            17625
-          ]
-        }
-      ]
+      "Position": [-427.5108, -0.015813708, -710.37146],
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1048344,
-          "Position": [-419.028, 0.06509568, -710.9331],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1048331,
-          "Position": [214.03821, 5.2600574, 628.3817],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 4844
-        }
-      ]
+      "NextQuestId": 4844,
+      "Steps": []
     }
   ]
 }

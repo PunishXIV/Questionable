@@ -4,104 +4,24 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 920,
-      "Steps": [
-        {
-          "InteractionType": "Instruction",
-          "Comment": "Enter the Bozjan Southern Front, then start Questionable again",
-          "SkipConditions": {
-            "StepIf": {
-              "InTerritory": [920]
-            }
-          }
-        },
-        {
-          "DataId": 1034462,
-          "Position": [-211.069, 5, 816.343],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 920,
-      "Steps": [
-        {
-          "InteractionType": "Instruction",
-          "Comment": "Enter the Bozjan Southern Front, then start Questionable again",
-          "SkipConditions": {
-            "StepIf": {
-              "InTerritory": [920]
-            }
-          }
-        },
-        {
-          "Position": [0.503471, 12.8328, 242.145],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [12160, 12161]
-        }
-      ]
+      "Position": [0.503471, 12.8328, 242.145],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 920,
-      "Steps": [
-        {
-          "InteractionType": "Instruction",
-          "Comment": "Enter the Bozjan Southern Front, then start Questionable again",
-          "SkipConditions": {
-            "StepIf": {
-              "InTerritory": [920]
-            }
-          }
-        },
-        {
-          "DataId": 1034010,
-          "Position": [1.78527, 12.8328, 239.429],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 920,
-      "Steps": [
-        {
-          "InteractionType": "Instruction",
-          "Comment": "Enter the Bozjan Southern Front, then start Questionable again",
-          "SkipConditions": {
-            "StepIf": {
-              "InTerritory": [920]
-            }
-          }
-        },
-        {
-          "DataId": 1034001,
-          "Position": [-216.449, 4.98969, 830.869],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 920,
-      "Steps": [
-        {
-          "InteractionType": "Instruction",
-          "Comment": "Enter the Bozjan Southern Front, then start Questionable again",
-          "SkipConditions": {
-            "StepIf": {
-              "InTerritory": [920]
-            }
-          }
-        },
-        {
-          "DataId": 1034001,
-          "Position": [-216.449, 4.98969, 830.869],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

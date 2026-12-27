@@ -15,6 +15,7 @@ public sealed class ServiceRegistrationTests
     [InlineData(typeof(IQuestCatalog), typeof(QuestCatalog))]
     public void Adapters_HaveNoUnresolvedConsumers(Type contract, Type implementation)
     {
+        ArgumentNullException.ThrowIfNull(implementation);
         IServiceCollection services = new ServiceCollection().AddQuestionable();
         Assert.Contains(services, s => !s.IsKeyedService && s.ServiceType == contract &&
             s.ImplementationType == implementation);

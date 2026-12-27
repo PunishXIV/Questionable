@@ -5,78 +5,26 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 1191,
-      "Steps": [
-        {
-          "DataId": 1047776,
-          "Position": [-0.869812, -2.9624603E-06, -0.6256714],
-          "TerritoryId": 1171,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1191,
-      "Steps": [
-        {
-          "DataId": 1049443,
-          "Position": [-177.56934, 29.999998, -601.15967],
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 5153
-        },
-        {
-          "DataId": 1050805,
-          "Position": [-153.09375, 34.946026, -581.0178],
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 5160
-        },
-        {
-          "DataId": 1048053,
-          "Position": [-296.52863, 45.88422, -828.58014],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "DataId": 1048059,
-          "Position": [0.6560669, -6.050003, 218.24976],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Solution Nine] Information Center"
-        },
-        {
-          "DataId": 1048060,
-          "Position": [5.935669, 7.786434, 27.450928],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "DataId": 1048061,
-          "Position": [-97.94769, 0.00054359436, -0.10687256],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

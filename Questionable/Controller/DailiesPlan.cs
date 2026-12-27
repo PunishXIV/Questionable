@@ -76,7 +76,7 @@ internal sealed class DailiesPlan(IReadOnlyList<EAlliedSociety> societies,
         if (craft != null)
             return Pick(craft);
 
-        if (_society == null || !work.Any(x => x.Society == _society))
+        if (_society == null || !work.Exists(x => x.Society == _society))
             _society = Travel(work, territory, position).First().Society;
         List<Entry> batch = [.. work.Where(x => x.Society == _society)];
         Entry? accept = Travel(batch.Where(x => !x.Accepted && !x.Later), territory, position).FirstOrDefault() ??
@@ -86,7 +86,7 @@ internal sealed class DailiesPlan(IReadOnlyList<EAlliedSociety> societies,
 
         List<Entry> unfinished = [.. batch.Where(x => x.Sequence != 255 || x.WorkLeft)];
         List<Entry> stages = unfinished.Count > 0 ? unfinished : batch;
-        uint zone = stages.Any(x => x.Territory == territory)
+        uint zone = stages.Exists(x => x.Territory == territory)
             ? territory
             : stages.GroupBy(x => x.Territory).OrderByDescending(x => x.Count()).First().Key;
         return Pick(Travel(stages.Where(x => x.Territory == zone), territory, position).First());

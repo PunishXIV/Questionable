@@ -9,36 +9,15 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 1039864,
-          "Position": [-334.12683, 23.803606, 405.2644],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 1039870,
-          "Position": [-358.14453, 22.554066, 430.01453],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 1039878,
-          "Position": [-362.1729, 22.071072, 434.01233],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -46,16 +25,8 @@
       "Steps": [
         {
           "DataId": 1039880,
-          "Position": [-308.36963, 22.468344, 365.7129],
           "InteractionType": "Interact",
-          "Comment": "Follow Alphinaud and Alisaie",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKMB108_04387_Q1_000_161",
-              "Yes": true
-            }
-          ]
+          "Comment": "Follow Alphinaud and Alisaie"
         }
       ]
     },
@@ -86,14 +57,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 1039883,
-          "Position": [64.65234, 0.21427588, 147.8446],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

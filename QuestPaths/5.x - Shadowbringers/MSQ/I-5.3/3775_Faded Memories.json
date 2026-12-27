@@ -9,67 +9,39 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 1033827,
-          "Position": [-495.079, 8.986954, 604.27246],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_LUCKMI105_03775_Q2_000_052",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2
     },
     {
       "Sequence": 3,
-      "TerritoryId": 918,
-      "Steps": [
+      "SinglePlayerDutyOptions": {"Enabled": true},
+      "DialogueChoices": [
         {
-          "DataId": 2011085,
-          "Position": [1.822433, -200.0001, -448.3325],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {"Enabled": true},
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "ExcelSheet": "ContentTalk",
-              "Prompt": 209,
-              "Answer": 211
-            },
-            {
-              "Type": "List",
-              "ExcelSheet": "ContentTalk",
-              "Prompt": 209,
-              "Answer": 216
-            },
-            {
-              "Type": "List",
-              "ExcelSheet": "ContentTalk",
-              "Prompt": 241,
-              "Answer": 222
-            }
-          ]
+          "Type": "List",
+          "ExcelSheet": "ContentTalk",
+          "Prompt": 209,
+          "Answer": 211
+        },
+        {
+          "Type": "List",
+          "ExcelSheet": "ContentTalk",
+          "Prompt": 209,
+          "Answer": 216
+        },
+        {
+          "Type": "List",
+          "ExcelSheet": "ContentTalk",
+          "Prompt": 241,
+          "Answer": 222
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 818,
-      "Steps": [
-        {
-          "DataId": 1033828,
-          "Position": [-396.2005, -229.06482, 782.9861],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

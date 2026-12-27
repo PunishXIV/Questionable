@@ -5,39 +5,23 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 960,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1038043,
-          "Position": [470.4203, 437.00183, 315.81592],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKZK001_04354_Q1_000_100",
-              "Answer": "TEXT_AKTKZK001_04354_A2_000_100"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKZK001_04354_Q1_000_100",
+          "Answer": "TEXT_AKTKZK001_04354_A2_000_100"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 960,
-      "Steps": [
-        {
-          "Position": [656.94653, 437.98502, 302.6322],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            14044
-          ],
-          "CombatItemUse": {
-            "ItemId": 2003273,
-            "Condition": "Incapacitated"
-          }
-        }
-      ]
+      "Position": [656.94653, 437.98502, 302.6322],
+      "CombatItemUse": {
+        "ItemId": 2003273,
+        "Condition": "Incapacitated"
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,

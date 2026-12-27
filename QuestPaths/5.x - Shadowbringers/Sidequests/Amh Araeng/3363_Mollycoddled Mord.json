@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 1027879,
-          "Position": [321.474, 1.48004, -277.762],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1027879 (Ghin Gin)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -43,15 +35,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 1027865,
-          "Position": [669.9928, -41.975555, -666.3531],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1027865 (Thaymoth)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

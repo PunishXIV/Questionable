@@ -26,21 +26,13 @@
         },
         {
           "DataId": 2004457,
-          "Position": [217.15112, -27.420471, 209.88782],
           "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 2,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1009217,
-          "Position": [363.72925, -5.616498, 347.219],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
@@ -57,7 +49,6 @@
         },
         {
           "DataId": 1009211,
-          "Position": [153.8872, -9.001622, 77.50049],
           "InteractionType": "CompleteQuest"
         }
       ]

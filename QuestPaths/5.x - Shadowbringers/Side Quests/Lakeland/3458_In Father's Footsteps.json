@@ -12,38 +12,17 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 813,
-      "Steps": [
-        {
-          "DataId": 1030713,
-          "Position": [324.5747, 15.679742, -47.348755],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 813,
-      "Steps": [
-        {
-          "Position": [316.6554, 9.71209, -7.782411],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "KillEnemyDataIds": [10367]
-        }
-      ]
+      "Position": [316.6554, 9.71209, -7.782411],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 813,
-      "Steps": [
-        {
-          "DataId": 1030713,
-          "Position": [324.5747, 15.679742, -47.348755],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 3459
-        }
-      ]
+      "NextQuestId": 3459,
+      "Steps": []
     }
   ]
 }

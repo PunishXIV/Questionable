@@ -9,64 +9,17 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 886,
-      "Steps": [
-        {
-          "DataId": 1032803,
-          "Position": [195.48328, -50.000004, 66.300415],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            { "High": 8 }
-          ]
-        },
-        {
-          "DataId": 1032806,
-          "Position": [191.97375, -40.000004, 3.982544],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            { "High": 2 }
-          ]
-        },
-        {
-          "DataId": 1032805,
-          "Position": [37.857544, -16, 146.89856],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 886,
-      "Steps": [
-        {
-          "DataId": 1032807,
-          "Position": [150.1029, -38.5, 136.43079],
-          "InteractionType": "Interact",
-          "DialogueChoices": [{"Prompt": "TEXT_LUCKHZ101_03839_Q1_000_000","Answer": "TEXT_LUCKHZ101_03839_A1_000_002","Type": "List"}]
-        }
-      ]
+      "DialogueChoices": [{"Prompt": "TEXT_LUCKHZ101_03839_Q1_000_000","Answer": "TEXT_LUCKHZ101_03839_A1_000_002","Type": "List"}],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 886,
-      "Steps": [
-        {
-          "DataId": 1032802,
-          "Position": [139.473, -50, 108.118],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 3840
-        }
-      ]
+      "NextQuestId": 3840,
+      "Steps": []
     }
   ]
 }

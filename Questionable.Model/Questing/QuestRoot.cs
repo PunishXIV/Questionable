@@ -8,7 +8,7 @@ namespace Questionable.Model.Questing;
 public sealed class QuestRoot
 {
     [JsonConverter(typeof(StringListOrValueConverter))]
-    public List<string> Author { get; set; } = new();
+    public IList<string> Author { get; set; } = [];
 
     public bool Disabled { get; set; }
 
@@ -17,7 +17,7 @@ public sealed class QuestRoot
     public string? Comment { get; set; }
     public bool? IsSeasonalQuest { get; set; }
     public DateTime? SeasonalQuestExpiry { get; set; }
-    public List<QuestSequence> QuestSequence { get; set; } = new();
+    public IList<QuestSequence> QuestSequence { get; set; } = [];
     [IgnoreWhenDefaultInstance]
     public LastChecked LastChecked { get; set; } = new();
 }

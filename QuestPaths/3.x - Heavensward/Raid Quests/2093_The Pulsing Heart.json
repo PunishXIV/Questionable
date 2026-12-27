@@ -9,29 +9,12 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 115,
-            "Enabled": true
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 505,
-      "Steps": [
-        {
-          "DataId": 1014405,
-          "Position": [69.62683, 53.404236, 201.5564],
-          "TerritoryId": 399,
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 2094
-        }
-      ]
+      "NextQuestId": 2094,
+      "Steps": []
     }
   ]
 }

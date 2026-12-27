@@ -5,47 +5,15 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1056866,
-          "Position": [303.303, 205.771, 327.169],
-          "TerritoryId": 1319,
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1056866 (Theorizingway)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1319,
-      "Steps": [
-        {
-          "DataId": 1056868,
-          "Position": [-784.839, 115.7, 625.424],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_KINGWZ404_05489_Q1_000_000",
-              "Answer": "TEXT_KINGWZ404_05489_A1_000_001",
-              "Type": "List"
-            }
-          ],
-          "$": "auto: todo location -> 1056868 (Jude)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1319,
-      "Steps": [
-        {
-          "DataId": 1056872,
-          "Position": [-129.369, 164.714, 610.571],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1056872 (Hinageshi)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
@@ -58,7 +26,6 @@
         },
         {
           "DataId": 1056866,
-          "Position": [303.303, 205.771, 327.169],
           "InteractionType": "CompleteQuest",
           "$": "auto: todo turn-in -> 1056866 (Theorizingway)"
         }

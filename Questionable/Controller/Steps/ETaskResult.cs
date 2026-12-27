@@ -14,5 +14,5 @@ internal enum ETaskResult
     RetryStep,
 
     NextStep,
-    End
+    End,
 }

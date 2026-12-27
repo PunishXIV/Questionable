@@ -5,78 +5,29 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 1016803,
-          "Position": [58.42009, -48.000004, -171.76868],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Position": [58.42009, -48.000004, -171.76868],
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 1017031,
-          "Position": [74.20459, -48.533592, -171.12994],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 2006887,
-          "Position": [523.4302, -50.370117, 90.86743],
-          "InteractionType": "Action",
-          "Action": "Fumigate"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 2006970,
-          "Position": [517.4791, -50.644714, 89.00586],
-          "InteractionType": "Action",
-          "Action": "Fumigate"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 2006889,
-          "Position": [689.7229, -52.262207, 62.088867],
-          "InteractionType": "Action",
-          "Action": "Fumigate"
-        },
-        {
-          "DataId": 2006888,
-          "Position": [586.1753, -37.979797, 257.3739],
-          "InteractionType": "Action",
-          "Action": "Fumigate"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 1016803,
-          "Position": [58.42009, -48.000004, -171.76868],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Position": [58.42009, -48.000004, -171.76868],
+      "Steps": []
     }
   ]
 }

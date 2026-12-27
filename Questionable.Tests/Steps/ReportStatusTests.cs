@@ -97,7 +97,7 @@ public sealed class ReportStatusTests
             LastReportAt = At(31),
             LastWorkedAt = At(31),
             FifthWorkedAt = At(31),
-            RecentWorked = 0
+            RecentWorked = 0,
         });
         Assert.Equal(EReportReason.OldReports, status.Reason);
         Assert.True(status.NeedsAttention);

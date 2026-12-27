@@ -317,7 +317,7 @@ internal sealed class QuestJournalComponent
     private bool IsQuestMatch(FilterOptions filter, IQuestInfo questInfo)
     {
         if (!string.IsNullOrEmpty(filter.SearchText) &&
-            !(questInfo.Name.Contains(filter.SearchText, StringComparison.CurrentCultureIgnoreCase) || questInfo.QuestId.ToString() == filter.SearchText))
+            !(questInfo.Name.Contains(filter.SearchText, StringComparison.CurrentCultureIgnoreCase) || string.Equals(questInfo.QuestId.ToString(), filter.SearchText, StringComparison.Ordinal)))
         {
             return false;
         }
@@ -397,7 +397,7 @@ internal sealed class QuestJournalComponent
                 HideNoPaths = HideNoPaths,
                 HideCompleted = HideCompleted,
                 HideUnobtainable = HideUnobtainable,
-                HideRepeatable = HideRepeatable
+                HideRepeatable = HideRepeatable,
             };
         }
     }

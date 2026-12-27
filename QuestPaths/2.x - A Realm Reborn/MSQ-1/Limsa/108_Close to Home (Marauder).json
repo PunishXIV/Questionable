@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 1002698,
-          "Position": [8.499207, 39.505493, 3.5552979],
           "TerritoryId": 181,
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 111
@@ -29,21 +28,8 @@
         },
         {
           "DataId": 1001217,
-          "Position": [-140.85602, 18.199999, 17.013733],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Limsa Lominsa] Hawkers' Alley"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Limsa Lominsa] Arcanists' Guild"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Limsa Lominsa] Fishermen's Guild"
         },
         {
           "TerritoryId": 128,
@@ -57,7 +43,6 @@
         },
         {
           "DataId": 1000926,
-          "Position": [-10.055725, 44.999794, -245.80762],
           "TerritoryId": 128,
           "InteractionType": "Interact",
           "Comment": "MRD Receptionist",
@@ -71,7 +56,6 @@
       "Steps": [
         {
           "DataId": 1000926,
-          "Position": [-10.055725, 44.999794, -245.80762],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 311,
           "SkipConditions": {
@@ -84,7 +68,6 @@
         },
         {
           "DataId": 1000972,
-          "Position": [20.279175, 40.19993, -6.1189575],
           "InteractionType": "CompleteQuest"
         }
       ]

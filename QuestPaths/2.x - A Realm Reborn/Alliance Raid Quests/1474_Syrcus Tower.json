@@ -12,66 +12,33 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 1009372,
-          "Position": [640.1312, -1.08248, -137.59064],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 1009374,
-          "Position": [734.15735, 15.330521, -55.832825],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 1009376,
-          "Position": [730.73914, 15.428448, -56.168518],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "Comment": "The ARR Alliance Raids must be completed to progress to Heavensward.\nSyrcus Tower can be completed by one max level player or a light party, but they must form an Alliance Raid with three parties of at least one person each to enter.",
-          "DutyOptions": {
-            "ContentFinderConditionId": 102,
-            "Enabled": true,
-            "LowPriority": true
-          }
-        }
-      ]
+      "Comment": "The ARR Alliance Raids must be completed to progress to Heavensward.\nSyrcus Tower can be completed by one max level player or a light party, but they must form an Alliance Raid with three parties of at least one person each to enter.",
+      "DutyOptions": {
+        "ContentFinderConditionId": 102,
+        "Enabled": true,
+        "LowPriority": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 5
     },
     {
       "Sequence": 255,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 1006725,
-          "Position": [446.82983, -5.306207, -465.72064],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 494
-        }
-      ]
+      "NextQuestId": 494,
+      "Steps": []
     }
   ]
 }

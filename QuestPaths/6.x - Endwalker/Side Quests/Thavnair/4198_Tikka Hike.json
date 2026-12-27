@@ -9,58 +9,26 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1039376,
-          "Position": [-15.640564, 35.742054, 392.20264],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 2011900,
-          "Position": [-17.135986, 35.62976, 394.39978],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [
-            14121
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1039376,
-          "Position": [-15.640564, 35.742054, 392.20264],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 957,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1039377,
-          "Position": [147.60046, 5.186336, 610.62024],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKZA019_04198_Q1_000_000",
-              "Answer": "TEXT_AKTKZA019_04198_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKZA019_04198_Q1_000_000",
+          "Answer": "TEXT_AKTKZA019_04198_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

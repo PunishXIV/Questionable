@@ -5,55 +5,20 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 145,
-      "Steps": [
-        {
-          "DataId": 1006209,
-          "Position": [-67.08886, -20.296291, -3.9321687],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1006209 (Helmhart)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 145,
-      "Steps": [
-        {
-          "Position": [98.545, 7.6303005, 31.9263],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "KillEnemyDataIds": [
-            203
-          ],
-          "$": "auto: lua overworld enemies -> 203"
-        }
-      ]
+      "Position": [98.545, 7.6303005, 31.9263],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 145,
-      "Steps": [
-        {
-          "DataId": 1006209,
-          "Position": [-67.08886, -20.296291, -3.9321687],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1006209 (Helmhart); hands over ITEM0=2000600"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 145,
-      "Steps": [
-        {
-          "DataId": 1006209,
-          "Position": [-67.08886, -20.296291, -3.9321687],
-          "InteractionType": "CompleteQuest",
-          "ItemId": 2000975,
-          "$": "auto: todo turn-in -> 1006209 (Helmhart)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

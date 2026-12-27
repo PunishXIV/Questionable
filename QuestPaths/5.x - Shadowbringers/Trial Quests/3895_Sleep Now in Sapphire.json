@@ -8,123 +8,52 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 621,
-      "Steps": [
-        {
-          "DataId": 1026804,
-          "Position": [-524.55945, 8.698304, -15.487976],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_LUCKYW201_03895_Q1_000_011",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 829,
-      "Steps": [
-        {
-          "DataId": 1033626,
-          "Position": [-484.42816, 107.63, 136.5835],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 829,
-      "Steps": [
-        {
-          "DataId": 1032851,
-          "Position": [-481.3764, 107.63, 122.78931],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 829,
-      "Steps": [
-        {
-          "DataId": 1032851,
-          "Position": [-481.3764, 107.63, 122.78931],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {"Enabled": true}
-        }
-      ]
+      "SinglePlayerDutyOptions": {"Enabled": true},
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 829,
-      "Steps": [
+      "SinglePlayerDutyOptions": {"Enabled": true, "Index": 1},
+      "DialogueChoices": [
         {
-          "DataId": 1032851,
-          "Position": [-481.3764, 107.63, 122.78931],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {"Enabled": true, "Index": 1},
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKYW201_03895_Q6_000_000",
-              "Answer": "TEXT_LUCKYW201_03895_A6_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKYW201_03895_Q6_000_000",
+          "Answer": "TEXT_LUCKYW201_03895_A6_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 6
     },
     {
       "Sequence": 7,
-      "TerritoryId": 919,
-      "Steps": [
-        {
-          "DataId": 1033629,
-          "Position": [-0.3204956, 41, 17.56311],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 8,
-      "TerritoryId": 919,
-      "Steps": [
-        {
-          "DataId": 1033632,
-          "Position": [50.94983, 35, 60.440918],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 9,
-      "TerritoryId": 919,
-      "Steps": [
-        {
-          "DataId": 1033635,
-          "Position": [5.2643433, 41, 9.811523],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 919,
-      "Steps": [
-        {
-          "DataId": 1032586,
-          "Position": [-505.42462, 7.68313, 51.621216],
-          "TerritoryId": 621,
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 3980
-        }
-      ]
+      "NextQuestId": 3980,
+      "Steps": []
     }
   ]
 }

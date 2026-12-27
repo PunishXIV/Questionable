@@ -5,43 +5,17 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1000640,
-          "Position": [320.543, -5.8932, -79.8655],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1000640 (Eadbert)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "Position": [303.949, 4.0571995, -3.41309],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "KillEnemyDataIds": [
-            136
-          ],
-          "$": "auto: lua overworld enemies -> 136"
-        }
-      ]
+      "Position": [303.949, 4.0571995, -3.41309],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1000640,
-          "Position": [320.543, -5.8932, -79.8655],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 97,
-          "$": "auto: todo turn-in -> 1000640 (Eadbert)"
-        }
-      ]
+      "NextQuestId": 97,
+      "Steps": []
     }
   ]
 }

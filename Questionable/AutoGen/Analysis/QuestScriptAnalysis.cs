@@ -16,7 +16,7 @@ internal sealed class QuestScriptAnalysis
         "getNpcTradeItemInfo",
         "GetTodoArgs",
         "GetEventItems",
-        "IsEventItemUsable"
+        "IsEventItemUsable",
     ];
 
     private static readonly string[] TradeFunctions = ["GetNpcTradeItems", "getNpcTradeItemInfo"];

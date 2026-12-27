@@ -29,21 +29,13 @@
         },
         {
           "DataId": 1006385,
-          "Position": [241.50452, 222.25885, 325.45972],
           "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 2,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 1009219,
-          "Position": [251.11768, 222, 366.2317],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

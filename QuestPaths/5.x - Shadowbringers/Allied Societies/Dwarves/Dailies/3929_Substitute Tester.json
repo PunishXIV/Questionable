@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 813,
-      "Steps": [
-        {
-          "DataId": 1033715,
-          "Position": [-614.4961, 65.60227, -405.56958],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -30,7 +23,6 @@
         },
         {
           "DataId": 2011130,
-          "Position": [-245.7771, 101.426636, -433.98187],
           "InteractionType": "Action",
           "Action": "Cannonfire",
           "RequiredQuestVariables": [null,[ 16, 32, 48, 64, 128 ],null,null,null,null],
@@ -44,7 +36,6 @@
         },
         {
           "DataId": 2011131,
-          "Position": [-199.42017, 100.38904, -450.7973],
           "InteractionType": "Action",
           "Action": "Cannonfire",
           "RequiredQuestVariables": [null,[ 16, 32, 80, 96, 112, 128 ],null,null,null,null],
@@ -58,7 +49,6 @@
         },
         {
           "DataId": 2011133,
-          "Position": [-193.13348, 86.045654, -502.76953],
           "InteractionType": "Action",
           "Action": "Cannonfire",
           "RequiredQuestVariables": [null,[ 16, 48, 64, 96, 112, 144 ],null,null,null,null],
@@ -72,7 +62,6 @@
         },
         {
           "DataId": 2011132,
-          "Position": [-145.61688, 85.34363, -494.86536],
           "InteractionType": "Action",
           "Action": "Cannonfire",
           "RequiredQuestVariables": [null,[ 32, 48, 80, 112, 144 ],null,null,null,null],
@@ -86,7 +75,6 @@
         },
         {
           "DataId": 2011129,
-          "Position": [-126.878784, 103.196655, -442.649],
           "InteractionType": "Action",
           "Action": "Cannonfire",
           "RequiredQuestVariables": [null,[ 64, 80, 96, 128, 144 ],null,null,null,null],

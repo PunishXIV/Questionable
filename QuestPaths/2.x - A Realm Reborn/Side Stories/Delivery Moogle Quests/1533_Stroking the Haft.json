@@ -9,68 +9,28 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "DataId": 1009271,
-          "Position": [149.9198, 7.492006, 109.391846],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 131,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1009272,
-          "Position": [-39.16992, 13.499999, 104.99719],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_SUBPST007_01533_Q1_000_000",
-              "Answer": "TEXT_SUBPST007_01533_A1_000_002"
-            }
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 1009273,
-          "Position": [-120.74469, 41.50016, 134.5083],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_SUBPST007_01533_Q2_000_000",
-              "Answer": "TEXT_SUBPST007_01533_A2_000_001"
-            }
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
+          "Type": "List",
+          "Prompt": "TEXT_SUBPST007_01533_Q1_000_000",
+          "Answer": "TEXT_SUBPST007_01533_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "Position": [112.655914, 8.361085, 73.20917],
-          "InteractionType": "WalkTo"
-        }
-      ]
+      "Position": [112.655914, 8.361085, 73.20917],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "DataId": 1009369,
-          "Position": [151.26257, 7.492006, 109.84961],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 1571
-        }
-      ]
+      "NextQuestId": 1571,
+      "Steps": []
     }
   ]
 }

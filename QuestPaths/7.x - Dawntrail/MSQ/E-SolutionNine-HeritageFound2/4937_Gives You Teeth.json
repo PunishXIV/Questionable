@@ -9,44 +9,15 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1207,
-      "Steps": [
-        {
-          "DataId": 1048084,
-          "Position": [12.802246, -1.6391277E-07, 6.42395],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Solution Nine] Neon Stein"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Solution Nine] True Vue"
-        },
-        {
-          "DataId": 1048090,
-          "Position": [362.87476, 50.75, 223.46838],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "DataId": 1048090,
-          "Position": [362.87476, 50.75, 223.46838],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -69,7 +40,6 @@
         },
         {
           "DataId": 1048189,
-          "Position": [13.290527, -1.7329884E-07, 6.088318],
           "TerritoryId": 1207,
           "InteractionType": "Interact"
         }
@@ -77,14 +47,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1207,
-      "Steps": [
-        {
-          "DataId": 1048094,
-          "Position": [4.5318604, 0.046479464, 5.5999756],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

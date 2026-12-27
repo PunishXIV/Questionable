@@ -13,14 +13,8 @@
       "Steps": [
         {
           "DataId": 1048233,
-          "Position": [-163.86664, 0.9219522, -51.529785],
           "InteractionType": "Interact",
           "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGME103_04934_SYSTEM_000_057",
-              "Yes": true
-            },
             {
               "Type": "List",
               "Prompt": "TEXT_KINGME103_04934_Q1_000_000",
@@ -35,25 +29,11 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "DataId": 1048066,
-          "Position": [-162.55438, 0.92195225, -52.384216],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "DataId": 1048065,
-          "Position": [-163.83618, 0.9219523, -51.499268],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -98,10 +78,6 @@
       "TerritoryId": 1186,
       "Steps": [
         {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Solution Nine] Residential Sector"
-        },
-        {
           "Position": [-401.3925, 13.999998, 273.74304],
           "InteractionType": "WalkTo",
           "Comment": "Sphene only talks at this spot, once she has caught up"
@@ -116,14 +92,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "DataId": 1048067,
-          "Position": [-403.9826, 13.999998, 275.8678],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

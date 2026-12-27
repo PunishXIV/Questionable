@@ -9,84 +9,27 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 759,
-      "Steps": [
-        {
-          "DataId": 1032869,
-          "Position": [127.27539, -4.1787133, 98.68005],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_LUCKSA002_03835_Q1_000_031",
-              "Yes": true
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKSA002_03835_Q2_000_100",
-              "Answer": "TEXT_LUCKSA002_03835_A1_000_100"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKSA002_03835_Q3_000_200",
-              "Answer": "TEXT_LUCKSA002_03835_A1_000_200"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKSA002_03835_Q4_000_300",
-              "Answer": "TEXT_LUCKSA002_03835_A1_000_300"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2
     },
     {
       "Sequence": 3,
-      "TerritoryId": 915,
-      "Steps": [
-        {
-          "DataId": 1032874,
-          "Position": [13.168518, -0.23751694, 8.377136],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 915,
-      "Steps": [
-        {
-          "DataId": 1032871,
-          "Position": [22.323914, 0.09971012, -14.694458],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 635,
-      "Steps": [
-        {
-          "DataId": 1032877,
-          "Position": [29.43457, 0, 30.350098],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 635,
-      "Steps": [
-        {
-          "DataId": 1032877,
-          "Position": [29.43457, 0, 30.350098],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 3836
-        }
-      ]
+      "NextQuestId": 3836,
+      "Steps": []
     }
   ]
 }

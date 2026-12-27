@@ -9,93 +9,34 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1207,
-      "Steps": [
-        {
-          "DataId": 1054535,
-          "Position": [0.503479, -4.5634806E-08, 6.7596436],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1207,
-      "Steps": [
-        {
-          "DataId": 1054536,
-          "Position": [-5.1728516, -4.656613E-08, 7.1869507],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1191,
-      "Steps": [
-        {
-          "DataId": 1054543,
-          "Position": [-284.596, 45.884224, -812.55817],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 1191,
-      "Steps": [
-        {
-          "DataId": 1054543,
-          "Position": [-284.596, 45.884224, -812.55817],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGMI103_05366_SYSTEM_000_081",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 1191,
-      "Steps": [
-        {
-          "Position": [219.38443, 57.060833, -661.6021],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            18915
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 1191,
-      "Steps": [
-        {
-          "DataId": 1054544,
-          "Position": [210.40662, 57.66854, -651.3619],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1171,
-      "Steps": [
-        {
-          "DataId": 1054545,
-          "Position": [6.6071167, 0.37129992, -18.570251],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

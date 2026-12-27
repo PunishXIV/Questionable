@@ -9,33 +9,12 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 614,
-      "Steps": [
-        {
-          "Position": [151.29321, -0.2997286, 229.44983],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 6682,
-              "MinimumKillCount": 3,
-              "RewardItemId": 2002239,
-              "RewardItemCount": 3
-            }
-          ]
-        }
-      ]
+      "Position": [151.29321, -0.2997286, 229.44983],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 614,
-      "Steps": [
-        {
-          "DataId": 1019295,
-          "Position": [756.3439, 98.04659, -229.93823],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

@@ -9,57 +9,20 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 759,
-      "Steps": [
-        {
-          "DataId": 1024974,
-          "Position": [-10.330383, 0.19997318, 12.893799],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_STMBDE103_03145_EVENTAREA_WARP_100_004",
-              "Yes": true
-            }
-          ],
-          "TargetTerritoryId": 744
-        }
-      ]
+      "TargetTerritoryId": 744,
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 744,
-      "Steps": [
-        {
-          "DataId": 1025597,
-          "Position": [0.19836426, 0.021091362, -3.0060425],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 744,
-      "Steps": [
-        {
-          "DataId": 1026276,
-          "Position": [119.035645, -4.1787133, 65.384766],
-          "TerritoryId": 759,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 759,
-      "Steps": [
-        {
-          "DataId": 1025597,
-          "Position": [0.19836426, 0.021091362, -3.0060425],
-          "TerritoryId": 744,
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

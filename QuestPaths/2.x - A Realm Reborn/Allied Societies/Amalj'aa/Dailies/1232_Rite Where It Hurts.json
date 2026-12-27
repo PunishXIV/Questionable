@@ -9,27 +9,9 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 146,
       "Comment": "QST really struggles with enemies spread out so far\nPlease use reload data/skip if you get stuck",
-      "Steps": [
-        {
-          "Position": [-88.30924, 45.811226, 175.01448],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 742,
-              "NameId": 1879,
-              "MinimumKillCount": 2
-            },
-            {
-              "DataId": 740,
-              "NameId": 1880,
-              "MinimumKillCount": 2
-            }
-          ]
-        }
-      ]
+      "Position": [-88.30924, 45.811226, 175.01448],
+      "Steps": []
     },
     {
       "Sequence": 255,

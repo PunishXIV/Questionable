@@ -13,107 +13,42 @@
       "Steps": [
         {
           "DataId": 1027736,
-          "Position": [396.38354, 20.422523, -179.12573],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 3467
         },
         {
           "DataId": 1029238,
-          "Position": [206.56128, -6.300962, -352.4682],
           "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 2,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 1030944,
-          "Position": [169.604, -19.98162, -455.5276],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 817,
       "Comment": "These stairs have very annoying collision. We haven't yet found a 100% reliable approach.",
-      "Steps": [
-        {
-          "DataId": 2009890,
-          "Position": [218.46338, 10.574402, -425.25372],
-          "InteractionType": "UseItem",
-          "ItemId": 2002552,
-          "CompletionQuestVariablesFlags": [null, null, null, null, null, 16]
-        },
-        {
-          "DataId": 2009887,
-          "Position": [124.37622, 10.879639, -429.43463],
-          "InteractionType": "UseItem",
-          "ItemId": 2002552,
-          "CompletionQuestVariablesFlags": [null, null, null, null, null, 128]
-        },
-        {
-          "DataId": 2009888,
-          "Position": [119.920654, 10.696533, -510.52112],
-          "InteractionType": "UseItem",
-          "ItemId": 2002552,
-          "CompletionQuestVariablesFlags": [null, null, null, null, null, 64]
-        },
-        {
-          "DataId": 2009889,
-          "Position": [218.92114, 8.957031, -514.45795],
-          "InteractionType": "UseItem",
-          "ItemId": 2002552,
-          "CompletionQuestVariablesFlags": [null, null, null, null, null, 32]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 1029241,
-          "Position": [177.203, -19.544508, -533.53174],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 817,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1030946,
-          "Position": [175.37183, -19.521969, -536.0647],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_LUCKMC114_03335_Q1_000_000",
-              "Yes": true
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKMC114_03335_Q2_000_000",
-              "Answer": "TEXT_LUCKMC114_03335_A2_000_004"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKMC114_03335_Q2_000_000",
+          "Answer": "TEXT_LUCKMC114_03335_A2_000_004"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 1029240,
-          "Position": [173.2356, -19.585392, -536.82764],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

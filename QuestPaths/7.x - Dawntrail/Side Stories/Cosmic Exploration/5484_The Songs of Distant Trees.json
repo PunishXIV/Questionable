@@ -5,37 +5,15 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1056831,
-          "Position": [363.332, 204.139, 397.851],
-          "TerritoryId": 1319,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1319,
-      "Steps": [
-        {
-          "DataId": 1056833,
-          "Position": [250.904, 483.055, -378.974],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1319,
-      "Steps": [
-        {
-          "DataId": 1056834,
-          "Position": [250.957, 483.081, -381.185],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -81,35 +59,15 @@
       "Steps": [
         {
           "DataId": 2015406,
-          "Position": [-324.0713, 164.5286, -160.31],
           "InteractionType": "Interact",
-          "PointMenuChoices": [0, 1, 2, 3, 4, 5, 7],
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_KINGWK402_05484_Q3_000_000",
-              "Type": "YesNo",
-              "Yes": true
-            },
-            {
-              "Prompt": "TEXT_KINGWK402_05484_Q4_000_000",
-              "Type": "List",
-              "Answer": "TEXT_KINGWK402_05484_A4_000_001"
-            }
-          ]
+          "PointMenuChoices": [0, 1, 2, 3, 4, 5, 7]
         }
       ]
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1319,
-      "Steps": [
-        {
-          "DataId": 1055138,
-          "Position": [250.554, 483.081, -379.293],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 5485
-        }
-      ]
+      "NextQuestId": 5485,
+      "Steps": []
     }
   ]
 }

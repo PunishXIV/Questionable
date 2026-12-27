@@ -11,7 +11,7 @@ internal sealed class TomestoneShopData(IDataManager dataManager)
 
     private readonly Lazy<HashSet<uint>> _tomestoneRows = new(() =>
     [
-        .. dataManager.GetExcelSheet<TomestonesItem>().Select(x => x.Tomestones.RowId).Where(x => x != 0)
+        .. dataManager.GetExcelSheet<TomestonesItem>().Select(x => x.Tomestones.RowId).Where(x => x != 0),
     ]);
 
     private readonly Lazy<IReadOnlyList<uint>> _items = new(() =>
@@ -22,7 +22,7 @@ internal sealed class TomestoneShopData(IDataManager dataManager)
             .Where(entry => entry.ItemCosts.Any(x => x.ItemCost.RowId != 0))
             .SelectMany(entry => entry.ReceiveItems.Select(x => x.Item.RowId))
             .Where(x => x != 0)
-            .Distinct()
+            .Distinct(),
     ]);
 
     public IReadOnlyList<uint> Items => _items.Value;

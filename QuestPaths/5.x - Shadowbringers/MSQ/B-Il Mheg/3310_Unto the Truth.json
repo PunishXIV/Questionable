@@ -9,17 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 2009827,
-          "Position": [-408.6214, 57.99951, 408.1941],
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_LUCKMB109_03310_SYSTEM_000_050"
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -27,7 +17,6 @@
       "Steps": [
         {
           "DataId": 2009827,
-          "Position": [-408.6214, 57.99951, 408.1941],
           "InteractionType": "Say",
           "ChatMessage": {
             "Key": "TEXT_LUCKMB109_03310_SYSTEM_000_060"
@@ -42,7 +31,6 @@
       "Steps": [
         {
           "DataId": 2009827,
-          "Position": [-408.6214, 57.99951, 408.1941],
           "InteractionType": "Say",
           "ChatMessage": {
             "Key": "TEXT_LUCKMB109_03310_SYSTEM_000_070"
@@ -53,25 +41,11 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1028995,
-          "Position": [-360.70807, 45.90706, 470.72546],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1028999,
-          "Position": [-603.1434, 36.117786, -230.0603],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

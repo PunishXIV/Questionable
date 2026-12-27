@@ -14,7 +14,6 @@
       "Steps": [
         {
           "DataId": 2002365,
-          "Position": [272.05298, 18.875366, -164.53809],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [
@@ -25,15 +24,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 153,
-      "Steps": [
-        {
-          "DataId": 1006750,
-          "Position": [16.464417, 6.750492, -7.3396606],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 1088
-        }
-      ]
+      "NextQuestId": 1088,
+      "Steps": []
     }
   ]
 }

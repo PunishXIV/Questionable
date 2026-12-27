@@ -9,47 +9,22 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1032204,
-          "Position": [-81.864685, 88.12085, -175.06683],
-          "InteractionType": "UseItem",
-          "ItemId": 2002945,
-          "$": "QW 0 32 0 0 0 0"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1032205,
-          "Position": [-114.21387, 112.903015, -350.57605],
-          "InteractionType": "UseItem",
-          "ItemId": 2002945,
-          "$": "QW 0 17 0 0 0 0"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 816,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1031809,
-          "Position": [-454.3069, 71.43217, 575.1278],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANPIX122_03710_Q1_000_000",
-              "Answer": "TEXT_BANPIX122_03710_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_BANPIX122_03710_Q1_000_000",
+          "Answer": "TEXT_BANPIX122_03710_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

@@ -4,21 +4,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 961,
-      "Steps": [
-        {
-          "DataId": 1037959,
-          "Position": [135.14917, 8.025631, 189.53223],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKZG004_04279_Q1_000_000",
-              "Answer": "TEXT_AKTKZG004_04279_A1_000_001"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -26,7 +12,6 @@
       "Steps": [
         {
           "DataId": 1041521,
-          "Position": [345.11328, -9.357962, -41.21466],
           "InteractionType": "Interact"
         },
         {
@@ -39,27 +24,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 961,
-      "Steps": [
-        {
-          "DataId": 2011718,
-          "Position": [380.9414, -9.414856, -39.44464],
-          "InteractionType": "Action",
-          "Action": "Big Sneeze"
-        },
-        {
-          "DataId": 2012635,
-          "Position": [382.10107, -8.255188, -26.81018],
-          "InteractionType": "Action",
-          "Action": "Big Sneeze"
-        },
-        {
-          "DataId": 2012634,
-          "Position": [406.42407, -10.269409, -14.908142],
-          "InteractionType": "Action",
-          "Action": "Big Sneeze"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -67,7 +32,6 @@
       "Steps": [
         {
           "DataId": 1041521,
-          "Position": [345.11328, -9.357962, -41.21466],
           "DelaySecondsAtStart": 1,
           "InteractionType": "Interact"
         }

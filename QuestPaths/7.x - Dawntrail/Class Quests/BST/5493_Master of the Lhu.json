@@ -4,15 +4,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1059323,
-          "Position": [119.923, -7.00342, -87.4736],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1059323 (J'yhuh Tia)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -33,55 +25,20 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1059323,
-          "Position": [119.923, -7.00342, -87.4736],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1059323 (J'yhuh Tia)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1059323,
-          "Position": [119.923, -7.00342, -87.4736],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1059323 (J'yhuh Tia)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1059323,
-          "Position": [107.636, 20.557869, -75.573],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "KillEnemyDataIds": [
-            19456
-          ],
-          "$": "auto: lua overworld enemies -> 19456"
-        }
-      ]
+      "Position": [107.636, 20.557869, -75.573],
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1059323,
-          "Position": [119.923, -7.00342, -87.4736],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1059323 (J'yhuh Tia)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
@@ -106,51 +63,19 @@
     },
     {
       "Sequence": 7,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1059329,
-          "Position": [-161.059, 0.901358, -29.1296],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1059329 (Lauda)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 8,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1059333,
-          "Position": [-160.874, 0.922115, -29.4097],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1059333 (Lauda)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 9,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1059325,
-          "Position": [72.2791, -6.47596, -117.274],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1059325 (J'yhuh Tia)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1059325,
-          "Position": [72.2791, -6.47596, -117.274],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1059325 (J'yhuh Tia)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

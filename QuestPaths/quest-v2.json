@@ -73,12 +73,63 @@
             "type": "integer",
             "description": "Zone for every step in this sequence that doesn't set its own TerritoryId"
           },
+          "Position": {
+            "$ref": "https://qstxiv.github.io/schema/common-vector3-v2.json",
+            "description": "Where to go for a sequence with empty Steps, if the game's own marker isn't good enough"
+          },
+          "DialogueChoices": {
+            "$ref": "#/$defs/DialogueChoices",
+            "description": "Answers for a sequence with empty Steps. Questionable picks the first answer, or Yes, by itself when the quest asks; only list other answers"
+          },
+          "SinglePlayerDutyOptions": {
+            "$ref": "#/$defs/SinglePlayerDutyOptions",
+            "description": "For a sequence with empty Steps: its target starts a quest battle"
+          },
+          "Mount": {
+            "$ref": "#/$defs/Step/properties/Mount",
+            "description": "For a sequence with empty Steps and one target: false: go there on foot"
+          },
+          "TargetTerritoryId": {
+            "$ref": "#/$defs/Step/properties/TargetTerritoryId",
+            "description": "For a sequence with empty Steps and one target: the zone its target leads to"
+          },
+          "DelaySecondsAtStart": {
+            "$ref": "#/$defs/Step/properties/DelaySecondsAtStart",
+            "description": "For a sequence with empty Steps and one target: time to wait before starting"
+          },
+          "ComplexCombatData": {
+            "$ref": "#/$defs/ComplexCombatData",
+            "description": "For a sequence with empty Steps and one target: replaces the enemies from the game data"
+          },
+          "CombatItemUse": {
+            "$ref": "#/$defs/CombatItemUse",
+            "description": "For a sequence with empty Steps and one target: the item to use during the fight"
+          },
+          "DutyOptions": {
+            "$ref": "#/$defs/DutyOptions",
+            "description": "For a sequence with empty Steps and one target: how to run the duty from the game data"
+          },
+          "SkipConditions": {
+            "$ref": "#/$defs/Step/properties/SkipConditions",
+            "description": "For a sequence with empty Steps and one target: when to skip it"
+          },
+          "PointMenuChoices": {
+            "$ref": "#/$defs/PointMenuChoices",
+            "description": "For a sequence with empty Steps and one target: what to pick in its point menu"
+          },
+          "NextQuestId": {
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Which quest to do next, for a turn-in with empty Steps"
+          },
           "Steps": {
             "type": "array",
             "items": {
               "$ref": "#/$defs/Step"
             },
-            "description": "All steps necessary to complete the quest sequence. If a sequence has no steps (e.g. if it is cutscene-only), this element should not be used. Sequence 0 and 255 may be empty: Questionable then accepts or turns in at the quest giver from game data."
+            "description": "All steps necessary to complete the quest sequence. Leave it out if the sequence has nothing to do (e.g. if it is cutscene-only). Leave it empty if everything the sequence needs is in the game data (accept, turn-in, talking to or using something on the targets the game lists, fighting the listed enemies, walking into an area, clearing the quest's only duty): Questionable then takes the steps from there."
           },
           "Comment": {
             "type": "string"
@@ -92,20 +143,6 @@
           "Sequence"
         ],
         "additionalProperties": false,
-        "if": {
-          "properties": {
-            "Sequence": {
-              "enum": [0, 255]
-            }
-          }
-        },
-        "else": {
-          "properties": {
-            "Steps": {
-              "minItems": 1
-            }
-          }
-        },
         "anyOf": [
           {
             "required": [
@@ -134,6 +171,230 @@
   ],
   "additionalProperties": false,
   "$defs": {
+    "SinglePlayerDutyOptions": {
+      "type": "object",
+      "properties": {
+        "Enabled": {
+          "type": "boolean"
+        },
+        "Notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "Index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "If a quest has multiple solo instances (which affects 5 quests total), indicates which one this is"
+        },
+        "$": {
+          "type": "string"
+        }
+      },
+      "TODO_required": [
+        "Enabled"
+      ],
+      "additionalProperties": false
+    },
+    "ComplexCombatData": {
+      "description": "If multiple different enemies are supposed to be killed in a single quest step, this typically is handled via items",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "DataId": {
+            "description": "The enemy data id which is supposed to be killed",
+            "type": "integer"
+          },
+          "NameId": {
+            "description": "Name id of the enemy which is supposed to be killed, helpful if multiple nearby enemies share the same DataId",
+            "type": "integer"
+          },
+          "MinimumKillCount": {
+            "description": "Only used together with IgnoreQuestMarker: after killing this many of this enemy, it no longer counts as a target. Otherwise the quest marker on the enemy decides when enough have been killed.",
+            "type": "integer"
+          },
+          "RewardItemId": {
+            "type": "integer"
+          },
+          "RewardItemCount": {
+            "type": "integer"
+          },
+          "CompletionQuestVariablesFlags": {
+            "$ref": "https://qstxiv.github.io/schema/common-completionflags.json"
+          },
+          "IgnoreQuestMarker": {
+            "type": "boolean"
+          },
+          "$": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "DataId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "CombatItemUse": {
+      "description": "Unlike the 'AfterItemUse' condition that is used for spawning an enemy in the first place, interacting with an item at a certain stage of combat is required",
+      "type": "object",
+      "properties": {
+        "ItemId": {
+          "type": "integer",
+          "maximum": 2010000
+        },
+        "Condition": {
+          "type": "string",
+          "enum": [
+            "Incapacitated",
+            "Health%",
+            "MissingStatus"
+          ]
+        },
+        "Value": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "ItemId",
+        "Condition"
+      ],
+      "additionalProperties": false
+    },
+    "PointMenuChoices": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "DutyOptions": {
+      "type": "object",
+      "properties": {
+        "ContentFinderConditionId": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 3000
+        },
+        "Enabled": {
+          "type": "boolean"
+        },
+        "Notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "LowPriority": {
+          "type": "boolean",
+          "description": "Indicates that this dungeon is included in the 'Skip certain optional dungeons and raids' option"
+        },
+        "CanUnsync": {
+          "type": "boolean",
+          "default": true,
+          "description": "When false, Questionable will not run this duty unsynced even if 'Run content unsynced where safe' is enabled"
+        },
+        "$": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ContentFinderConditionId",
+        "Enabled"
+      ]
+    },
+    "DialogueChoices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "Type": {
+            "type": "string",
+            "enum": [
+              "YesNo",
+              "List"
+            ]
+          },
+          "ExcelSheet": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "Type"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "Type": {
+                  "const": "YesNo"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "Prompt": {
+                  "type": [
+                    "string",
+                    "integer"
+                  ]
+                },
+                "PromptIsRegularExpression": {
+                  "type": "boolean"
+                },
+                "Yes": {
+                  "type": "boolean",
+                  "default": true
+                }
+              },
+              "required": [
+                "Prompt",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "Type": {
+                  "const": "List"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "Prompt": {
+                  "type": [
+                    "string",
+                    "integer",
+                    "null"
+                  ]
+                },
+                "PromptIsRegularExpression": {
+                  "type": "boolean"
+                },
+                "Answer": {
+                  "type": [
+                    "string",
+                    "integer"
+                  ]
+                },
+                "AnswerIsRegularExpression": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "Prompt",
+                "Answer"
+              ]
+            }
+          }
+        ]
+      }
+    },
     "Step": {
       "type": "object",
       "properties": {
@@ -656,77 +917,20 @@
                 }
               },
               "ComplexCombatData": {
-                "description": "If multiple different enemies are supposed to be killed in a single quest step, this typically is handled via items",
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "DataId": {
-                      "description": "The enemy data id which is supposed to be killed",
-                      "type": "integer"
-                    },
-                    "NameId": {
-                      "description": "Name id of the enemy which is supposed to be killed, helpful if multiple nearby enemies share the same DataId",
-                      "type": "integer"
-                    },
-                    "MinimumKillCount": {
-                      "description": "Only used together with IgnoreQuestMarker: after killing this many of this enemy, it no longer counts as a target. Otherwise the quest marker on the enemy decides when enough have been killed.",
-                      "type": "integer"
-                    },
-                    "RewardItemId": {
-                      "type": "integer"
-                    },
-                    "RewardItemCount": {
-                      "type": "integer"
-                    },
-                    "CompletionQuestVariablesFlags": {
-                      "$ref": "https://qstxiv.github.io/schema/common-completionflags.json"
-                    },
-                    "IgnoreQuestMarker": {
-                      "type": "boolean"
-                    },
-                    "$": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "DataId"
-                  ],
-                  "additionalProperties": false
-                }
+                "$ref": "#/$defs/ComplexCombatData"
               },
               "CombatItemUse": {
-                "description": "Unlike the 'AfterItemUse' condition that is used for spawning an enemy in the first place, interacting with an item at a certain stage of combat is required",
-                "type": "object",
-                "properties": {
-                  "ItemId": {
-                    "type": "integer",
-                    "maximum": 2010000
-                  },
-                  "Condition": {
-                    "type": "string",
-                    "enum": [
-                      "Incapacitated",
-                      "Health%",
-                      "MissingStatus"
-                    ]
-                  },
-                  "Value": {
-                    "type": "integer"
-                  }
-                },
-                "required": [
-                  "ItemId",
-                  "Condition"
-                ],
-                "additionalProperties": false
+                "$ref": "#/$defs/CombatItemUse"
               },
               "CombatDelaySecondsAtStart": {
                 "type": "number"
               }
             },
+            "anyOf": [
+              {"required": ["Position"]},
+              {"required": ["DataId"]}
+            ],
             "required": [
-              "Position",
               "EnemySpawnType"
             ],
             "oneOf": [
@@ -755,8 +959,9 @@
             }
           },
           "then": {
-            "required": [
-              "Position"
+            "anyOf": [
+              {"required": ["Position"]},
+              {"required": ["DataId"]}
             ]
           }
         },
@@ -1182,8 +1387,11 @@
             }
           },
           "then": {
+            "anyOf": [
+              {"required": ["Position"]},
+              {"required": ["DataId"]}
+            ],
             "required": [
-              "Position",
               "Emote"
             ]
           }
@@ -1442,100 +1650,10 @@
           "then": {
             "properties": {
               "DialogueChoices": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "Type": {
-                      "type": "string",
-                      "enum": [
-                        "YesNo",
-                        "List"
-                      ]
-                    },
-                    "ExcelSheet": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "Type"
-                  ],
-                  "allOf": [
-                    {
-                      "if": {
-                        "properties": {
-                          "Type": {
-                            "const": "YesNo"
-                          }
-                        }
-                      },
-                      "then": {
-                        "properties": {
-                          "Prompt": {
-                            "type": [
-                              "string",
-                              "integer"
-                            ]
-                          },
-                          "PromptIsRegularExpression": {
-                            "type": "boolean"
-                          },
-                          "Yes": {
-                            "type": "boolean",
-                            "default": true
-                          }
-                        },
-                        "required": [
-                          "Prompt",
-                          "Yes"
-                        ]
-                      }
-                    },
-                    {
-                      "if": {
-                        "properties": {
-                          "Type": {
-                            "const": "List"
-                          }
-                        }
-                      },
-                      "then": {
-                        "properties": {
-                          "Prompt": {
-                            "type": [
-                              "string",
-                              "integer",
-                              "null"
-                            ]
-                          },
-                          "PromptIsRegularExpression": {
-                            "type": "boolean"
-                          },
-                          "Answer": {
-                            "type": [
-                              "string",
-                              "integer"
-                            ]
-                          },
-                          "AnswerIsRegularExpression": {
-                            "type": "boolean"
-                          }
-                        },
-                        "required": [
-                          "Prompt",
-                          "Answer"
-                        ]
-                      }
-                    }
-                  ]
-                }
+                "$ref": "#/$defs/DialogueChoices"
               },
               "PointMenuChoices": {
-                "type": "array",
-                "items": {
-                  "type": "integer",
-                  "minimum": 0
-                }
+                "$ref": "#/$defs/PointMenuChoices"
               }
             }
           }
@@ -1551,39 +1669,7 @@
           "then": {
             "properties": {
               "DutyOptions": {
-                "type": "object",
-                "properties": {
-                  "ContentFinderConditionId": {
-                    "type": "integer",
-                    "exclusiveMinimum": 0,
-                    "exclusiveMaximum": 3000
-                  },
-                  "Enabled": {
-                    "type": "boolean"
-                  },
-                  "Notes": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    }
-                  },
-                  "LowPriority": {
-                    "type": "boolean",
-                    "description": "Indicates that this dungeon is included in the 'Skip certain optional dungeons and raids' option"
-                  },
-                  "CanUnsync": {
-                    "type": "boolean",
-                    "default": true,
-                    "description": "When false, Questionable will not run this duty unsynced even if 'Run content unsynced where safe' is enabled"
-                  },
-                  "$": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "ContentFinderConditionId",
-                  "Enabled"
-                ]
+                "$ref": "#/$defs/DutyOptions"
               },
               "DataId": {
                 "type": "null"
@@ -1608,31 +1694,7 @@
           "then": {
             "properties": {
               "SinglePlayerDutyOptions": {
-                "type": "object",
-                "properties": {
-                  "Enabled": {
-                    "type": "boolean"
-                  },
-                  "Notes": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    }
-                  },
-                  "Index": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 1,
-                    "description": "If a quest has multiple solo instances (which affects 5 quests total), indicates which one this is"
-                  },
-                  "$": {
-                    "type": "string"
-                  }
-                },
-                "TODO_required": [
-                  "Enabled"
-                ],
-                "additionalProperties": false
+                "$ref": "#/$defs/SinglePlayerDutyOptions"
               }
             }
           }
@@ -1735,7 +1797,6 @@
             },
             "required": [
               "DataId",
-              "Position",
               "TaxiStandId"
             ]
           }

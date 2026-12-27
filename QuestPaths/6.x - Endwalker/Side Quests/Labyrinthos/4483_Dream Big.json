@@ -12,73 +12,33 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 956,
-      "Steps": [
-        {
-          "DataId": 1041679,
-          "Position": [297.493, 72.0351, -32.7492],
-          "InteractionType": "Emote",
-          "Emote": "pet"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 956,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1041679,
-          "Position": [297.493, 72.0351, -32.7492],
-          "InteractionType": "Emote",
-          "Emote": "pet",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKZA104_04483_Q1_000_000",
-              "Answer": "TEXT_AKTKZA104_04483_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKZA104_04483_Q1_000_000",
+          "Answer": "TEXT_AKTKZA104_04483_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 956,
-      "Steps": [
-        {
-          "DataId": 2012571,
-          "Position": [724.117, 113.327, 8.59076],
-          "InteractionType": "Interact"
-        },
-        {
-          "DataId": 2012570,
-          "Position": [821.5575, 161.03755, 101.16489],
-          "InteractionType": "Interact"
-        },
-        {
-          "DataId": 2012569,
-          "Position": [870.114, 163.849, 167.273],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 956,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1041680,
-          "Position": [437.113, 166.186, -431.217],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKZA104_04483_Q2_000_000",
-              "Answer": "TEXT_AKTKZA104_04483_A2_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKZA104_04483_Q2_000_000",
+          "Answer": "TEXT_AKTKZA104_04483_A2_000_002"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

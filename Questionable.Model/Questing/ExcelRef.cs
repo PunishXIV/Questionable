@@ -9,7 +9,7 @@ public class ExcelRef
         None,
         Key,
         RowId,
-        RawString
+        RawString,
     }
 
     private readonly uint? _rowIdValue;

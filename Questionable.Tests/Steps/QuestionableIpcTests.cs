@@ -60,7 +60,7 @@ public sealed class QuestionableIpcTests
         SetField(ipc, "_logger", NullLogger<QuestionableIpc>.Instance);
         SetField(ipc, "_questRegistry", registry);
 
-        object?[] args = method == "InsertQuestPriority" ? [0, questId] : [questId];
+        object?[] args = string.Equals(method, "InsertQuestPriority", StringComparison.Ordinal) ? [0, questId] : [questId];
         object? result = typeof(QuestionableIpc).GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic)!
             .Invoke(ipc, args);
 

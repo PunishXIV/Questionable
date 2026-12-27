@@ -5,64 +5,23 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1012141,
-          "Position": [35.7081, 38.4297, 13.0011],
-          "TerritoryId": 463,
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1012141 (Saro Roggo)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 463,
-      "Steps": [
-        {
-          "DataId": 1012139,
-          "Position": [15.7866, 38.4297, 18.1888],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1012139 (straightforward broom)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 463,
-      "Steps": [
-        {
-          "DataId": 1012140,
-          "Position": [-3.43521, 37.4297, -6.60358],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1012140 (statuesque broom)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 463,
-      "Steps": [
-        {
-          "DataId": 1013711,
-          "Position": [-3.07311, 38.4289, 9.24209],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1013711 (self-possessed broom)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 463,
-      "Steps": [
-        {
-          "DataId": 1012141,
-          "Position": [35.7081, 38.4297, 13.0011],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1012141 (Saro Roggo)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
@@ -70,7 +29,6 @@
       "Steps": [
         {
           "DataId": 2006080,
-          "Position": [-81.7397, 152.541, 747.877],
           "TerritoryId": 399,
           "InteractionType": "Say",
           "ChatMessage": { "Key": "TEXT_HEAVNZ905_01970_SAY_000_000" }
@@ -79,27 +37,11 @@
     },
     {
       "Sequence": 6,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1014289,
-          "Position": [-73.7929, 152.727, 747.916],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1012141,
-          "Position": [35.7081, 38.4297, 13.0011],
-          "TerritoryId": 463,
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1012141 (Saro Roggo)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

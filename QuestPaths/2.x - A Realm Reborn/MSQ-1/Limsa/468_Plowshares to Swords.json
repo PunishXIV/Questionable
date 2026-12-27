@@ -9,42 +9,16 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 134,
-      "Steps": [
-        {
-          "Position": [-42.099247, 54.599857, -262.0961],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "KillEnemyDataIds": [
-            348,
-            349
-          ],
-          "$": "These flags don't exist, just want this step to not-finish",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        }
-      ]
+      "Position": [-42.099247, 54.599857, -262.0961],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 134,
-      "Steps": [
-        {
-          "DataId": 1002631,
-          "Position": [0.045776367, 57.85028, -308.76636],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 134,
-      "Steps": [
-        {
-          "DataId": 1002626,
-          "Position": [207.2633, 112.860374, -222.43079],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

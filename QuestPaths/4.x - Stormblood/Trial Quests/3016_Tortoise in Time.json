@@ -9,89 +9,36 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "DataId": 1025559,
-          "Position": [61.753174, -90.00002, -478.11096],
-          "TerritoryId": 764,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 614,
-      "Steps": [
-        {
-          "DataId": 1025563,
-          "Position": [-485.19116, 68.82959, 273.2738],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 614,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 536,
-            "Enabled": true
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "DataId": 1025138,
-          "Position": [61.997314, -90.00002, -478.14148],
-          "TerritoryId": 764,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 764,
-      "Steps": [
-        {
-          "DataId": 1025138,
-          "Position": [61.997314, -90.00002, -478.14148],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {"Enabled": true}
-        }
-      ]
+      "SinglePlayerDutyOptions": {"Enabled": true},
+      "Steps": []
     },
     {
       "Sequence": 6
     },
     {
       "Sequence": 7,
-      "TerritoryId": 764,
-      "Steps": [
-        {
-          "DataId": 1025138,
-          "Position": [61.997314, -90.00002, -478.14148],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "DataId": 1019178,
-          "Position": [319.69165, -120.03494, -250.90417],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 3152
-        }
-      ]
+      "NextQuestId": 3152,
+      "Steps": []
     }
   ]
 }

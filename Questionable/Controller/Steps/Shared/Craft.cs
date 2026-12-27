@@ -29,7 +29,7 @@ internal static class Craft
             [
                 new MountStep.UnmountTask(),
                 new WaitTask(),
-                new Task(quest, sequence.Sequence, step)
+                new Task(quest, sequence.Sequence, step),
             ];
         }
     }
@@ -673,7 +673,7 @@ internal static class Craft
                 .Where(x => x.ItemId is >= 2 and <= 19 && x.Amount > 0)
                 .GroupBy(x => x.ItemId)
                 .Select(x => (x.Key, x.Sum(y => y.Amount) * crafts - owned(x.Key)))
-                .Where(x => x.Item2 > 0)
+                .Where(x => x.Item2 > 0),
         ];
 
         private void CheckCrystals(Recipe recipe, int crafts)
@@ -696,7 +696,7 @@ internal static class Craft
             .. ingredients
                 .Where(x => x.ItemId > 19 && x.Amount > 0 && owned(x.ItemId) > carried(x.ItemId))
                 .Select(x => (x.ItemId, x.Amount * crafts - carried(x.ItemId)))
-                .Where(x => x.Item2 > 0)
+                .Where(x => x.Item2 > 0),
         ];
 
         private void CheckArmoury(Recipe recipe, int crafts, uint itemId)

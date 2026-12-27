@@ -9,116 +9,51 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 399,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1046382,
-          "Position": [-183.18463, 100.88573, -541.4359],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_KINGBB131_04852_Q1_000_000",
-              "Answer": "TEXT_KINGBB131_04852_A1_000_001"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_KINGBB131_04852_Q3_000_300",
-              "Answer": "TEXT_KINGBB131_04852_A1_000_300"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_KINGBB131_04852_Q1_000_000",
+          "Answer": "TEXT_KINGBB131_04852_A1_000_001"
+        },
+        {
+          "Type": "List",
+          "Prompt": "TEXT_KINGBB131_04852_Q3_000_300",
+          "Answer": "TEXT_KINGBB131_04852_A1_000_300"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 2013576,
-          "Position": [-173.87659, 110.27698, -343.64844],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 2013578,
-          "Position": [-139.97101, 111.039795, -270.58832],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        },
-        {
-          "DataId": 2013577,
-          "Position": [-69.29126, 100.938354, -336.47675],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 399,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1046383,
-          "Position": [1.8463135, 103.4929, -280.14038],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_KINGBB131_04852_Q2_000_200",
-              "Answer": "TEXT_KINGBB131_04852_A1_000_200"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_KINGBB131_04852_Q2_000_200",
+          "Answer": "TEXT_KINGBB131_04852_A1_000_200"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 397,
-      "Steps": [
-        {
-          "DataId": 1046384,
-          "Position": [289.08203, 163.68987, 288.19702],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 397,
-      "Steps": [
-        {
-          "Position": [258.81232, 179.55281, -45.167038],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            17642
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 397,
-      "Steps": [
-        {
-          "DataId": 1046385,
-          "Position": [246.20422, 180.63304, -41.61145],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 153,
-      "Steps": [
-        {
-          "DataId": 1046371,
-          "Position": [205.06592, 8.660461, -71.70221],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 4853
-        }
-      ]
+      "NextQuestId": 4853,
+      "Steps": []
     }
   ]
 }

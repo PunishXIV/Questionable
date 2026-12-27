@@ -8,7 +8,7 @@ internal static class MoreInfoUtils
         {
             ("search", term),
             ("title", "Special:Search"),
-            ("go", "Go")
+            ("go", "Go"),
         }.Select(p => $"{Uri.EscapeDataString(p.Item1)}={Uri.EscapeDataString(p.Item2)}"));
         var uri = new UriBuilder("https", "ffxiv.consolegameswiki.com", 443, "mediawiki/index.php", $"?{query}");
         Process.Start(new ProcessStartInfo { FileName = uri.ToString(), UseShellExecute = true });

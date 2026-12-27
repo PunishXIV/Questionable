@@ -6,70 +6,20 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "$": "Hervoix",
-          "DataId": 1014502,
-          "Position": [455.5581, -51.141403, 21.591492],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 1013364,
-          "Position": [344.93018, -30.12832, -419.21112],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "$": "Northwest",
-          "DataId": 2006151,
-          "Position": [439.44446, -34.989014, -444.11383],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [
-            81
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        },
-        {
-          "$": "East",
-          "DataId": 2006150,
-          "Position": [465.5984, -34.77533, -417.71576],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "$": "Southwest",
-          "DataId": 2006149,
-          "Position": [431.26562, -39.35309, -413.65686],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 1014502,
-          "Position": [455.5581, -51.141403, 21.591492],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 1925,
-          "$": "This is one of three quests unlocked by 1922; will do other quests in index order (1925)"
-        }
-      ]
+      "NextQuestId": 1925,
+      "Steps": []
     }
   ]
 }

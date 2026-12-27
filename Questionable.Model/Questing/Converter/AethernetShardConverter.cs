@@ -5,7 +5,7 @@ namespace Questionable.Model.Questing.Converter;
 
 public sealed class AethernetShardConverter() : EnumConverter<EAetheryteLocation>(Values, shard: true)
 {
-    public static readonly Dictionary<EAetheryteLocation, string> Values = new()
+    public static readonly IReadOnlyDictionary<EAetheryteLocation, string> Values = new Dictionary<EAetheryteLocation, string>
     {
         { EAetheryteLocation.Gridania, "[Gridania] Aetheryte Plaza" },
         { EAetheryteLocation.GridaniaArcher, "[Gridania] Archers' Guild" },
@@ -166,6 +166,6 @@ public sealed class AethernetShardConverter() : EnumConverter<EAetheryteLocation
         { EAetheryteLocation.SolutionNineResolution, "[Solution Nine] Resolution" },
         { EAetheryteLocation.SolutionNineNexusArcade, "[Solution Nine] Nexus Arcade" },
         { EAetheryteLocation.SolutionNineResidentialSector, "[Solution Nine] Residential Sector" },
-        { EAetheryteLocation.SolutionNineScanningPortNine, "[Solution Nine] Scanning Port Nine (Heritage Found)" }
+        { EAetheryteLocation.SolutionNineScanningPortNine, "[Solution Nine] Scanning Port Nine (Heritage Found)" },
     };
 }

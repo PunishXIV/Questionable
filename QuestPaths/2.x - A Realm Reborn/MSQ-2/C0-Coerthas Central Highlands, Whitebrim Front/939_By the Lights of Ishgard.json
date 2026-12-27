@@ -13,30 +13,13 @@
       "Steps": [
         {
           "DataId": 2002170,
-          "Position": [-488.6702, 150.1029, -318.71527],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            46
-          ]
-        },
-        {
-          "DataId": 2002170,
-          "Position": [-488.6702, 150.1029, -318.71527],
           "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 2,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 2002590,
-          "Position": [-488.6702, 150.65222, -317.79968],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

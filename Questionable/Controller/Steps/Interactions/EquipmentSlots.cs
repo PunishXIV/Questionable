@@ -13,7 +13,7 @@ internal static class EquipmentSlots
             12 => [11, 12], // rings
             13 => [0],
             17 => [13], // soul crystal
-            _ => null
+            _ => null,
         };
 
     // Category 6 is waist, which has no armory chest.
@@ -32,7 +32,7 @@ internal static class EquipmentSlots
             11 => InventoryType.ArmoryWrist,
             12 => InventoryType.ArmoryRings,
             17 => InventoryType.ArmorySoulCrystal,
-            _ => null
+            _ => null,
         };
 
     public static unsafe bool IsEquipped(InventoryManager* inventoryManager, List<ushort> slots, uint itemId)

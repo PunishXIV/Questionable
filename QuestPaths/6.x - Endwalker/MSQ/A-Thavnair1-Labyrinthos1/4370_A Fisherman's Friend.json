@@ -9,120 +9,79 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1038608,
-          "Position": [197.55847, 1.769943, 737.97205],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 957,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1037625,
-          "Position": [176.47058, 1.8742183, 799.2217],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKMA114_04370_Q2_000_086",
-              "Answer": "TEXT_AKTKMA114_04370_A2_000_088"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKMA114_04370_Q3_000_096",
-              "Answer": "TEXT_AKTKMA114_04370_A3_000_098"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKMA114_04370_Q5_000_106",
-              "Answer": "TEXT_AKTKMA114_04370_A5_000_107"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKMA114_04370_Q2_000_086",
+          "Answer": "TEXT_AKTKMA114_04370_A2_000_088"
+        },
+        {
+          "Type": "List",
+          "Prompt": "TEXT_AKTKMA114_04370_Q3_000_096",
+          "Answer": "TEXT_AKTKMA114_04370_A3_000_098"
+        },
+        {
+          "Type": "List",
+          "Prompt": "TEXT_AKTKMA114_04370_Q5_000_106",
+          "Answer": "TEXT_AKTKMA114_04370_A5_000_107"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 957,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1037626,
-          "Position": [166.61316, 4.763736, 681.7273],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKMA114_04370_Q6_000_147",
-              "Answer": "TEXT_AKTKMA114_04370_A6_000_149"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKMA114_04370_Q7_000_157",
-              "Answer": "TEXT_AKTKMA114_04370_A7_000_158"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKMA114_04370_Q8_000_162",
-              "Answer": "TEXT_AKTKMA114_04370_A8_000_164"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKMA114_04370_Q6_000_147",
+          "Answer": "TEXT_AKTKMA114_04370_A6_000_149"
+        },
+        {
+          "Type": "List",
+          "Prompt": "TEXT_AKTKMA114_04370_Q7_000_157",
+          "Answer": "TEXT_AKTKMA114_04370_A7_000_158"
+        },
+        {
+          "Type": "List",
+          "Prompt": "TEXT_AKTKMA114_04370_Q8_000_162",
+          "Answer": "TEXT_AKTKMA114_04370_A8_000_164"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 957,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1037624,
-          "Position": [213.91614, 15.136713, 517.72327],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKMA114_04370_Q9_000_198",
-              "Answer": "TEXT_AKTKMA114_04370_A9_000_200"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKMA114_04370_Q10_000_207",
-              "Answer": "TEXT_AKTKMA114_04370_A10_000_209"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKMA114_04370_Q11_000_216",
-              "Answer": "TEXT_AKTKMA114_04370_A11_000_218"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKMA114_04370_Q9_000_198",
+          "Answer": "TEXT_AKTKMA114_04370_A9_000_200"
+        },
+        {
+          "Type": "List",
+          "Prompt": "TEXT_AKTKMA114_04370_Q10_000_207",
+          "Answer": "TEXT_AKTKMA114_04370_A10_000_209"
+        },
+        {
+          "Type": "List",
+          "Prompt": "TEXT_AKTKMA114_04370_Q11_000_216",
+          "Answer": "TEXT_AKTKMA114_04370_A11_000_218"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1038608,
-          "Position": [199.48804, 1.769943, 738.9843],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Position": [199.48804, 1.769943, 738.9843],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1038609,
-          "Position": [199.35901, 5.873753, 612.787],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

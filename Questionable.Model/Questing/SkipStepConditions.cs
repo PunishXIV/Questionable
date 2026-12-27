@@ -13,17 +13,17 @@ public sealed class SkipStepConditions
     public ELockedSkipCondition? Chocobo { get; set; }
     public bool? Diving { get; set; }
     public bool NotTargetable { get; set; }
-    public List<uint> InTerritory { get; set; } = [];
-    public List<uint> NotInTerritory { get; set; } = [];
+    public IList<uint> InTerritory { get; set; } = [];
+    public IList<uint> NotInTerritory { get; set; } = [];
     public SkipItemConditions? Item { get; set; }
 
     [JsonConverter(typeof(ElementIdListConverter))]
-    public List<ElementId> QuestsAccepted { get; set; } = [];
+    public IList<ElementId> QuestsAccepted { get; set; } = [];
 
     [JsonConverter(typeof(ElementIdListConverter))]
-    public List<ElementId> QuestsCompleted { get; set; } = [];
+    public IList<ElementId> QuestsCompleted { get; set; } = [];
 
-    public List<uint> NotNamePlateIconId { get; set; } = [];
+    public IList<uint> NotNamePlateIconId { get; set; } = [];
 
     public EAetheryteLocation? AetheryteLocked { get; set; }
     public EAetheryteLocation? AetheryteUnlocked { get; set; }
@@ -32,8 +32,8 @@ public sealed class SkipStepConditions
     public NearPositionCondition? NearPosition { get; set; }
     public NearPositionCondition? NotNearPosition { get; set; }
     public EExtraSkipCondition? ExtraCondition { get; set; }
-    public List<uint> DutiesUnlocked { get; set; } = [];
-    public List<uint> DutiesCompleted { get; set; } = [];
+    public IList<uint> DutiesUnlocked { get; set; } = [];
+    public IList<uint> DutiesCompleted { get; set; } = [];
 
     public bool HasSkipConditions()
     {

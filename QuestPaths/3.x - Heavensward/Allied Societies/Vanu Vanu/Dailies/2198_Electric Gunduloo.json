@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 401,
-      "Steps": [
-        {
-          "DataId": 1016088,
-          "Position": [-818.143, -129.93259, -414.02307],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -37,13 +30,11 @@
         },
         {
           "DataId": 1016239,
-          "Position": [-64.683044, 212.9267, 101.33508],
           "InteractionType": "Emote",
           "Emote": "sundropdance"
         },
         {
           "DataId": 1016240,
-          "Position": [233.23413, 240.42369, 118.30322],
           "InteractionType": "Emote",
           "Emote": "sundropdance"
         }
@@ -51,14 +42,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 401,
-      "Steps": [
-        {
-          "DataId": 1016088,
-          "Position": [-818.143, -129.93259, -414.02307],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

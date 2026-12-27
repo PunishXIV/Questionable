@@ -4,5 +4,5 @@ public enum AetheryteRegistrationResult
 {
     NotPossible,
     FreeDestination,
-    FavoredDestination
+    FavoredDestination,
 }

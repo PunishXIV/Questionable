@@ -5,109 +5,38 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 418,
-      "Steps": [
-        {
-          "DataId": 1048255,
-          "Position": [39.475098, 23.979128, -48.05072],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_KINGBA121_04820_Q1_000_000",
-              "Answer": "TEXT_KINGBA121_04820_A1_000_001"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 397,
-      "Steps": [
-        {
-          "DataId": 1011231,
-          "Position": [503.1051, 217.95148, 790.2189],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 397,
-      "Steps": [
-        {
-          "DataId": 1048270,
-          "Position": [459.76953, 161.99915, -493.33948],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 397,
-      "Steps": [
-        {
-          "Position": [455.58475, 157.40831, -558.01215],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            17606,
-            17607
-          ]
-        }
-      ]
+      "Position": [455.58475, 157.40831, -558.01215],
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 397,
-      "Steps": [
-        {
-          "DataId": 1048278,
-          "Position": [452.84204, 157.40831, -556.87805],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 397,
-      "Steps": [
-        {
-          "Position": [466.1211, 161.96898, -488.2508],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            17608,
-            17609,
-            17610
-          ],
-          "Comment": "You automatically spawn triggering combat"
-        }
-      ]
+      "Position": [466.1211, 161.96898, -488.2508],
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 397,
-      "Steps": [
-        {
-          "DataId": 1048271,
-          "Position": [464.3778, 161.94708, -488.45657],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 418,
-      "Steps": [
-        {
-          "DataId": 1050461,
-          "Position": [87.20532, 23.979128, -1.7243042],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 4821
-        }
-      ]
+      "NextQuestId": 4821,
+      "Steps": []
     }
   ]
 }

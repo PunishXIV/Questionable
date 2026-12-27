@@ -22,7 +22,7 @@ internal static class SendNotification
                         : step.Comment),
                 EInteractionType.SinglePlayerDuty when !bossModIpc.CanRunQuestBattle(quest.Id, step.SinglePlayerDutyOptions) =>
                     new Task(step.InteractionType, quest.Info.Name),
-                var _ => null
+                var _ => null,
             };
         }
     }
@@ -50,7 +50,7 @@ internal static class SendNotification
                 EInteractionType.Instruction or EInteractionType.WaitForManualProgress or EInteractionType.Snipe
                     or EInteractionType.Fish =>
                     "Manual interaction required",
-                var _ => $"{Task.InteractionType}"
+                var _ => $"{Task.InteractionType}",
             };
 
             if (!string.IsNullOrEmpty(Task.Comment))
@@ -73,7 +73,7 @@ internal static class SendNotification
                     Type = chatType,
                     Name = new SeStringBuilder()
                         .AddUiForeground(CommandHandler.MessageTag, CommandHandler.TagColor)
-                        .Build()
+                        .Build(),
                 };
             }
 
@@ -83,7 +83,7 @@ internal static class SendNotification
                     .AddUiForeground($"[{CommandHandler.MessageTag}] ", CommandHandler.TagColor)
                     .Append(text)
                     .Build(),
-                Type = chatType
+                Type = chatType,
             };
         }
 

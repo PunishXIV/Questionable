@@ -9,83 +9,34 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1011565,
-          "Position": [-78.8739, 4, -110.429565],
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 434
-        },
-        {
-          "DataId": 1001821,
-          "Position": [-24.124573, 38.000004, 85.31323],
-          "TerritoryId": 131,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1024122,
-          "Position": [57.968994, 4, -121.53815],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 141,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1024123,
-          "Position": [-132.9519, 4.590753, 238.7273],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_STMBDB106_02967_Q1_000_000",
-              "Answer": "TEXT_STMBDB106_02967_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_STMBDB106_02967_Q1_000_000",
+          "Answer": "TEXT_STMBDB106_02967_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "DataId": 1024124,
-          "Position": [254.35254, -6.26633, -152.36133],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "DataId": 1024102,
-          "Position": [-105.7298, 6.9839897, -4.135254],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "DataId": 1024102,
-          "Position": [-105.7298, 6.9839897, -4.135254],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

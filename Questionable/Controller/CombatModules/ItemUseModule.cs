@@ -71,7 +71,7 @@ internal sealed class ItemUseModule(IServiceProvider serviceProvider, ICondition
 
     private static bool IsQuestEnemy(CombatController.CombatData data, IGameObject enemy) =>
         data.KillEnemyDataIds.Contains(GameFunctions.GetBaseId(enemy)) ||
-        data.ComplexCombatDatas.Any(x => x.DataId == GameFunctions.GetBaseId(enemy) &&
+        data.ComplexCombatDatas.Exists(x => x.DataId == GameFunctions.GetBaseId(enemy) &&
                                          (x.NameId == null || (enemy is ICharacter character && x.NameId == character.NameId)));
 
     private void CheckEarlyKill(CombatController.CombatData data)

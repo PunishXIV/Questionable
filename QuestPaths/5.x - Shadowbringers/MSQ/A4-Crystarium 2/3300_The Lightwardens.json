@@ -5,86 +5,35 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 819,
-      "Steps": [
-        {
-          "DataId": 1028923,
-          "Position": [-0.015319824, -1.0530548E-13, -6.0273438],
-          "TerritoryId": 844,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 844,
-      "Steps": [
-        {
-          "DataId": 1028923,
-          "Position": [-0.015319824, -1.0530548E-13, -6.0273438],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 813,
-      "Steps": [
-        {
-          "DataId": 1028928,
-          "Position": [347.98206, 3.5166266, 167.89502],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 813,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Lakeland - Fort Jobb"
-        },
-        {
-          "DataId": 1028314,
-          "Position": [663.5995, 45.4141, -60.44104],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179723
-        },
-        {
-          "DataId": 1029846,
-          "Position": [682.33765, 101.7017, -710.3533],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 813,
-      "Steps": [
-        {
-          "Comment": "Gear upgrades to ilvl 385 can be purchased from the Merchant at Fort Jobb",
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 676,
-            "Enabled": true
-          }
-        }
-      ]
+      "Comment": "Gear upgrades to ilvl 385 can be purchased from the Merchant at Fort Jobb",
+      "DutyOptions": {
+        "ContentFinderConditionId": 676,
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 5
     },
     {
       "Sequence": 255,
-      "TerritoryId": 813,
-      "Steps": [
-        {
-          "DataId": 1029846,
-          "Position": [682.33765, 101.7017, -710.3533],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

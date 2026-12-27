@@ -28,6 +28,9 @@
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
+        <PackageReference Update="Meziantou.Analyzer" Version="3.0.362" PrivateAssets="all">
+          <IncludeAssets>compile; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
     </ItemGroup>
 
     <ItemGroup>
@@ -93,9 +96,9 @@
             <LogicalName>$([System.String]::new('%(RelativeDir)').Substring(3).Replace('\','/'))%(FileName)%(Extension)</LogicalName>
         </EmbeddedResource>
         <EmbeddedResource Include="..\QuestPaths\game-facts.json" LogicalName="game-facts.json" />
+        <EmbeddedResource Include="..\QuestPaths\checked-quests.json" LogicalName="checked-quests.json" />
     </ItemGroup>
 
     <PropertyGroup>
-        <NoWarn>$(NoWarn);CA1707</NoWarn>
     </PropertyGroup>
 </Project>

@@ -15,8 +15,8 @@ internal static class Purchase
         if (step is not { InteractionType: EInteractionType.PurchaseItem, ItemId: { } itemId })
             return null;
 
-        if (step.PurchaseMenu?.ExcelSheet == "SpecialShop")
-            return step.PurchaseMenu.Key is { Type: ExcelRef.EType.RowId } shop &&
+        if (step.PurchaseMenu is { ExcelSheet: "SpecialShop" } menu)
+            return menu.Key is { Type: ExcelRef.EType.RowId } shop &&
                    tomestoneShopData.IsSoldForTomestones(shop.AsRowId(), itemId)
                 ? Tomestone
                 : null;
@@ -203,7 +203,7 @@ internal static class Purchase
                     _LE("Knightshopper blocked the purchase. Enable its IPC permissions and add Questionable to its allowed plugins.")),
                 KnightshopperIpc.EStartResult.InvalidCurrency when Task.Currency == CompanySeals => throw new TaskException(
                     _LE("This Knightshopper version can't buy with company seals. Update Knightshopper, then restart Questionable.")),
-                var _ => throw new TaskException(_LE("Knightshopper didn't buy {0}x {1} ({2}): {3}", Task.ItemCount, Task.ItemId, result, message))
+                var _ => throw new TaskException(_LE("Knightshopper didn't buy {0}x {1} ({2}): {3}", Task.ItemCount, Task.ItemId, result, message)),
             };
         }
 

@@ -93,7 +93,7 @@ internal sealed unsafe class ConfigShare : IDisposable
 
     internal static bool IsDue(Configuration.CharacterConfiguration settings, ulong contentId, bool tried) =>
         settings.ApplyShare && IsValid(settings.ShareCode, settings.ShareCategories) && !tried &&
-        !(settings.ShareApplied.TryGetValue(contentId, out string? applied) && applied == settings.ShareCode);
+        !(settings.ShareApplied.TryGetValue(contentId, out string? applied) && string.Equals(applied, settings.ShareCode, StringComparison.Ordinal));
 
     public bool Due(ulong contentId) => IsDue(_configuration.Characters, contentId, _tried.Contains(contentId));
 

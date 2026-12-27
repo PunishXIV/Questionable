@@ -410,7 +410,7 @@ public sealed class QuestStopPolicyTests
         public List<string> Errors => Calls(nameof(IChatGui.PrintError));
 
         private List<string> Calls(string method) => _chat.ReceivedCalls()
-            .Where(call => call.GetMethodInfo().Name == method)
+            .Where(call => string.Equals(call.GetMethodInfo().Name, method, StringComparison.Ordinal))
             .Select(call => (string)call.GetArguments()[0]!)
             .ToList();
     }

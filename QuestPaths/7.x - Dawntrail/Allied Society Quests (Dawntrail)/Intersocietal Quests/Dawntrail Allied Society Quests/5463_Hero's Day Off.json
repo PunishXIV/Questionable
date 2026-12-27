@@ -5,132 +5,40 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 1188,
-      "Steps": [
-        {
-          "DataId": 1051710,
-          "Position": [822.629, 17.1026, -263.203],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_BANALL420_05463_Q1_000_001",
-              "Answer": "TEXT_BANALL420_05463_A1_000_001",
-              "Type": "List"
-            }
-          ],
-          "$": "auto: issuer 1051710 (Liplu)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1188,
-      "Steps": [
-        {
-          "DataId": 1058503,
-          "Position": [833.939, 13.4497, -213.192],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1058503 (Genuhanu)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1188,
-      "Steps": [
-        {
-          "DataId": 1051741,
-          "Position": [746.6151, 15.431517, -201.82928],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1051741 (Wawkesa)"
-        }
-      ]
+      "Position": [746.6151, 15.431517, -201.82928],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "DataId": 1058504,
-          "Position": [582.611, -54.4927, 8.24307],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1058504 (Liplu); hands over ITEM0=2003817"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "DataId": 1058508,
-          "Position": [586.797, -54.6228, 10.0136],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_BANALL420_05463_Q5_000_107",
-              "Type": "YesNo",
-              "Yes": true
-            }
-          ],
-          "$": "auto: todo location -> 1058508 (Ruvoll Ja)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "DataId": 1058510,
-          "Position": [575.261, -54.3527, 13.0362],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_BANALL420_05463_Q6_000_001",
-              "Answer": "TEXT_BANALL420_05463_A6_000_001",
-              "Type": "List"
-            }
-          ],
-          "$": "auto: todo location -> 1058510 (Liplu)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "DataId": 1058515,
-          "Position": [552.492, -54.4577, 33.3884],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1058515 (Ruvoll Ja)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "DataId": 1058511,
-          "Position": [562.886, -54.4577, 32.1492],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1058511 (Fahrafahr)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "DataId": 1058510,
-          "Position": [575.261, -54.3527, 13.0362],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1058510 (Liplu)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

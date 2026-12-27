@@ -9,16 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 960,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 792,
-            "Enabled": true
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2
@@ -45,20 +36,11 @@
       "Steps": [
         {
           "DataId": 1041180,
-          "Position": [-0.80877686, 637.10297, -3.5858765],
           "InteractionType": "Interact",
-          "TargetTerritoryId": 1026,
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_AKTKMG115_04464_Q4_000_090",
-              "Type": "YesNo",
-              "Yes": true
-            }
-          ]
+          "TargetTerritoryId": 1026
         },
         {
           "DataId": 1041179,
-          "Position": [99.99231, 0, 89.98242],
           "TerritoryId": 1026,
           "InteractionType": "SinglePlayerDuty",
           "SinglePlayerDutyOptions": {
@@ -76,50 +58,42 @@
       "Steps": [
         {
           "DataId": 1041188,
-          "Position": [-0.16790771, 0, 0.8086548],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,1],
           "DelaySecondsAtStart": 3
         },
         {
           "DataId": 1041181,
-          "Position": [-1.236023, 0, 0.6560669],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },
         {
           "DataId": 1041182,
-          "Position": [-6.4240723, 0.009977884, -4.7455444],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         },
         {
           "DataId": 1041184,
-          "Position": [-7.034485, 0, -5.8442383],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
         },
         {
           "DataId": 1041183,
-          "Position": [6.6376343, 0, -6.790344],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         },
         {
           "DataId": 1041187,
-          "Position": [10.482849, 0, -8.255188],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,2]
         },
         {
           "DataId": 1041185,
-          "Position": [25.864014, -1, -5.7526855],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,8]
         },
         {
           "DataId": 1041186,
-          "Position": [29.984009, -1, 0.1373291],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,4]
         }
@@ -127,21 +101,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 351,
-      "Steps": [
-        {
-          "DataId": 1041189,
-          "Position": [-0.015319824, 0, -7.1870728],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKMG115_04464_Q13_000_391",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     }
   ]
 }

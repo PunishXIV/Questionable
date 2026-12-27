@@ -17,7 +17,7 @@ internal static class Duty
         Trial = 1 << 4,
         Raid = 1 << 5,
         Variant = 1 << 6,
-        NoviceHall = 1 << 7
+        NoviceHall = 1 << 7,
     }
 
     // AutoDuty would wait forever on a Duty Support queue the duty doesn't have.
@@ -54,7 +54,9 @@ internal static class Duty
             if (!variant && StopsInList(stopPolicy.IsListRun, configuration.Characters.StopAtGroupDuties,
                     territoryData.HasDutySupport(step.DutyOptions.ContentFinderConditionId)))
             {
-                yield return new GroupStopTask(step.DutyOptions.ContentFinderConditionId);
+                yield return step.DutyOptions.LowPriority
+                    ? new SetAsideTask(quest.Id, sequence.Sequence, step.DutyOptions.ContentFinderConditionId)
+                    : new GroupStopTask(step.DutyOptions.ContentFinderConditionId);
                 yield break;
             }
 
@@ -64,7 +66,7 @@ internal static class Duty
                     yield return new OpenVariantDFTask(step.DutyOptions.ContentFinderConditionId);
                 else if (!step.DutyOptions.LowPriority)
                     yield return new OpenDutyFinderTask(step.DutyOptions.ContentFinderConditionId);
-                if (configuration.Duties.SetAsideManualDuties)
+                if (configuration.Duties.SetAsideManualDuties || step.DutyOptions.LowPriority)
                     yield return new SetAsideTask(quest.Id, sequence.Sequence, step.DutyOptions.ContentFinderConditionId);
                 yield break;
             }
@@ -329,8 +331,8 @@ internal static class Duty
             if (questController.AutomationType is QuestController.EAutomationType.SingleQuestA or QuestController.EAutomationType.SingleQuestB)
                 throw new NeedsPlayerException(_LE("AutoDuty is disabled or this duty is excluded or unsupported."));
 
-            SetAsideQuests.Add(Task.QuestId, Task.Sequence);
             string duty = territoryData.GetCfc(Task.CfcId)?.Name ?? Task.CfcId.ToString(CultureInfo.InvariantCulture);
+            SetAsideQuests.Add(Task.QuestId, Task.Sequence, duty);
             logger.LogInformation("Setting {QuestId} aside, it waits on {Duty}", Task.QuestId, duty);
             chatGui.Print(_LF("Setting this quest aside: run '{0}' yourself. Questionable carries on with other quests and comes back once it's done.", duty),
                 CommandHandler.MessageTag, CommandHandler.TagColor);

@@ -3,7 +3,6 @@
         <OutputPath>dist</OutputPath>
         <PathMap Condition="$(SolutionDir) != ''">$(SolutionDir)=X:\</PathMap>
         <Platforms>x64</Platforms>
-        <NoWarn>NU1510</NoWarn>
     </PropertyGroup>
 
     <Target Name="PopulateI18N">
@@ -75,7 +74,7 @@
 
     <ItemGroup>
       <PackageReference Update="DotNet.ReproducibleBuilds" Version="2.0.5" />
-      <PackageReference Update="Meziantou.Analyzer" Version="3.0.362">
+      <PackageReference Update="Meziantou.Analyzer" Version="3.0.362" PrivateAssets="all">
         <IncludeAssets>compile; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       </PackageReference>
     </ItemGroup>

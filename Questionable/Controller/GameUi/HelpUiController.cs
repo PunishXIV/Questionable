@@ -99,7 +99,7 @@ internal sealed class HelpUiController : IDisposable
             return;
 
         AgentInterface* agent = AgentModule.Instance()->GetAgentByInternalId(
-            addonName == "HowToNotice" ? AgentId.HowToNotice : AgentId.HowTo);
+string.Equals(addonName, "HowToNotice", StringComparison.Ordinal) ? AgentId.HowToNotice : AgentId.HowTo);
         if (agent == null || !agent->IsAgentActive())
             return;
 

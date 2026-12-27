@@ -8,28 +8,9 @@
 		  "Steps": []
 		},
 		{
-			"Sequence": 1,
-			"TerritoryId": 402,
-			"Steps": [
-				{
-					"Position": [-189.43037, -160.1837, -499.3027],
-					"InteractionType": "Combat",
-					"EnemySpawnType": "OverworldEnemies",
-					"ComplexCombatData": [
-						{
-							"DataId": 4091,
-							"MinimumKillCount": 3,
-							"$": "Slay clockwork paladins."
-						},
-						{
-							"DataId": 4090,
-							"MinimumKillCount": 3,
-							"$": "Slay clockwork engineers."
-						}
-					],
-					"$": "they're all around so we can just start here. possible issue with a FATE spawning here, YMMV."
-				}
-			]
+		  "Sequence": 1,
+		  "Position": [-189.43037, -160.1837, -499.3027],
+		  "Steps": []
 		},
 		{
 		  "Sequence": 255,

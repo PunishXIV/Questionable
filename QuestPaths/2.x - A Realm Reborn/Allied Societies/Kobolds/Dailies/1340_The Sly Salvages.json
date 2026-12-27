@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 180,
-      "Steps": [
-        {
-          "DataId": 1005960,
-          "Position": [97.3678, 56.809326, -502.06763],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -24,15 +17,7 @@
       "Steps": [
         {
           "DataId": 1005960,
-          "Position": [97.3678, 56.809326, -502.06763],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_BANKOB206_01340_SCENE00023_EVENTAREA_WARP_YESNO_TITLE",
-              "Yes": true
-            }
-          ],
           "SkipConditions": {
             "StepIf": {
               "NearPosition": {
@@ -82,15 +67,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 180,
-      "Steps": [
-        {
-          "DataId": 2003647,
-          "Position": [223.43774, 21.469421, -612.32935],
-          "InteractionType": "UseItem",
-          "ItemId": 2001222
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

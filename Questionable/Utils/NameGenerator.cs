@@ -1,14 +1,12 @@
 ﻿using System.Reflection;
+using System.Security.Cryptography;
 using Lumina.Excel.Sheets;
 using Lumina.Text.ReadOnly;
 
 namespace Questionable.Utils;
 
-[SuppressMessage("Security", "CA5394:Do not use insecure randomness")]
 internal static class NameGenerator
 {
-    private static readonly Random Rand = new();
-
     private static readonly List<PropertyInfo> FemaleFirstNames = (from p in typeof(CharaMakeName).GetProperties(BindingFlags.Instance | BindingFlags.Public)
                                                                    where p.Name.EndsWith("Female", StringComparison.Ordinal) && !p.Name.Contains("MiqoteSun", StringComparison.Ordinal) && !p.Name.Contains("Lalafell", StringComparison.Ordinal) && !p.Name.Contains("SeaWolf", StringComparison.Ordinal) && !p.Name.Contains("Viera", StringComparison.Ordinal)
                                                                    select p).ToList();
@@ -23,7 +21,7 @@ internal static class NameGenerator
     {
         if (_firstName == null || (DateTime.Now - _firstNameUpdated).TotalMilliseconds > (fast ? 50 : 500))
         {
-            _firstName = Rand.NextBool() ? GetMasculineName() : GetFeminineName();
+            _firstName = RandomNumberGenerator.GetInt32(2) == 0 ? GetMasculineName() : GetFeminineName();
             _firstNameUpdated = DateTime.Now;
         }
         return _firstName;
@@ -33,14 +31,14 @@ internal static class NameGenerator
     {
         ExcelSheet<CharaMakeName> nameSheet = Svc.Data.GetExcelSheet<CharaMakeName>();
         int rowCount = nameSheet.Count;
-        PropertyInfo nameColumn = FemaleFirstNames[Rand.Next(FemaleFirstNames.Count)];
+        PropertyInfo nameColumn = FemaleFirstNames[RandomNumberGenerator.GetInt32(FemaleFirstNames.Count)];
         string firstName = "";
         do
         {
-            if (nameColumn.GetValue(nameSheet.GetRow((uint)Rand.Next(rowCount))) is ReadOnlySeString value)
+            if (nameColumn.GetValue(nameSheet.GetRow((uint)RandomNumberGenerator.GetInt32(rowCount))) is ReadOnlySeString value)
                 firstName = value.ExtractText();
         }
-        while (string.IsNullOrEmpty(firstName) || firstName == "Ilcum");
+        while (string.IsNullOrEmpty(firstName) || string.Equals(firstName, "Ilcum", StringComparison.Ordinal));
         return firstName;
     }
 
@@ -48,11 +46,11 @@ internal static class NameGenerator
     {
         ExcelSheet<CharaMakeName> nameSheet = Svc.Data.GetExcelSheet<CharaMakeName>();
         int rowCount = nameSheet.Count;
-        PropertyInfo nameColumn = MaleFirstNames[Rand.Next(MaleFirstNames.Count)];
+        PropertyInfo nameColumn = MaleFirstNames[RandomNumberGenerator.GetInt32(MaleFirstNames.Count)];
         string firstName = "";
         do
         {
-            if (nameColumn.GetValue(nameSheet.GetRow((uint)Rand.Next(rowCount))) is ReadOnlySeString value)
+            if (nameColumn.GetValue(nameSheet.GetRow((uint)RandomNumberGenerator.GetInt32(rowCount))) is ReadOnlySeString value)
                 firstName = value.ExtractText();
         }
         while (string.IsNullOrEmpty(firstName));

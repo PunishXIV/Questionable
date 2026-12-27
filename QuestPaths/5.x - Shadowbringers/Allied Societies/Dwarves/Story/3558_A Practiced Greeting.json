@@ -5,76 +5,25 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 1030800,
-          "Position": [-396.68878, 417.51825, -657.9232],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKZI103_03558_Q1_000_000",
-              "Answer": "TEXT_LUCKZI103_03558_A1_000_001"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKZI103_03558_Q2_000_000",
-              "Answer": "TEXT_LUCKZI103_03558_A2_000_001"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 1030782,
-          "Position": [-191.18036, 362.9854, -292.83594],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 1030784,
-          "Position": [-407.8584, 362.59058, -289.5705],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            11142
-          ]
-        }
-      ]
+      "Position": [-407.8584, 362.59058, -289.5705],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 1030784,
-          "Position": [-407.8584, 362.59058, -289.5705],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 1030786,
-          "Position": [-519.646, 392.919, -482.71918],
-          "InteractionType": "CompleteQuest",
-          "Emote": "rally",
-          "NextQuestId": 3559
-        }
-      ]
+      "NextQuestId": 3559,
+      "Steps": []
     }
   ]
 }

@@ -14,45 +14,21 @@
         },
         {
           "DataId": 1027236,
-          "Position": [-3.1586914, 20.186, -148.91284],
           "InteractionType": "AcceptQuest"
         }
       ]
     },
     {
       "Sequence": 1,
-      "TerritoryId": 819,
-      "Steps": [
-        {
-          "DataId": 1028494,
-          "Position": [49.362915, 36.19769, -162.24927],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 819,
-      "Steps": [
-        {
-          "DataId": 1027834,
-          "Position": [-139.29962, -47.649208, -201.49542],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 819,
-      "Comment": "Gathering turn-ins will need to be done manually",
-      "Steps": [
-        {
-          "DataId": 1027236,
-          "Position": [-3.1586914, 20.186, -148.91284],
-          "InteractionType": "CompleteQuest",
-          "$": "No next quest, since that requires turn-ins before being available"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

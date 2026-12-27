@@ -10,63 +10,23 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 128,
-      "Steps": [
-        {
-          "DataId": 1013925,
-          "Position": [-23.27002, 40.000355, 4.7455444],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "DataId": 1013790,
-          "Position": [-93.614136, 6.500004, 31.418213],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "DataId": 1012527,
-          "Position": [1.1443481, 7.599999, 153.09375],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 128,
-      "Steps": [
-        {
-          "InteractionType": "Craft",
-          "ItemId": 10682,
-          "ItemCount": 1
-        },
-        {
-          "DataId": 1001001,
-          "Position": [-56.443176, 39.974316, 178.72888],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 129,
-      "Steps": [
-        {
-          "DataId": 1013791,
-          "Position": [6.4850464, 20.333344, 1.0527954],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

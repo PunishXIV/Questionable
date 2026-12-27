@@ -9,56 +9,22 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 2014238,
-          "Position": [75.12012, -17.990417, 154.52808],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 2014239,
-          "Position": [64.530396, -17.990417, 189.56274],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 2014240,
-          "Position": [131.91418, -17.990417, 112.2301],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1051046,
-          "Position": [69.38269, -14, 91.081055],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1185,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1051048,
-          "Position": [-227.95453, 40.04104, -42.648987],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_KINGZA012_05028_Q1_000_000",
-              "Answer": "TEXT_KINGZA012_05028_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_KINGZA012_05028_Q1_000_000",
+          "Answer": "TEXT_KINGZA012_05028_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,

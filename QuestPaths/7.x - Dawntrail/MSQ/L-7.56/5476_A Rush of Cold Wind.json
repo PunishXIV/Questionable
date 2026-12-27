@@ -5,91 +5,30 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 351,
-      "Steps": [
-        {
-          "DataId": 1058863,
-          "Position": [4.71497, -11.9617, 37.7965],
-          "TerritoryId": 1364,
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1058863 (Estinien)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1364,
-      "Steps": [
-        {
-          "DataId": 2015323,
-          "Position": [18.5669, -10.725, 26.9266],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 2015323 (icebound tree)"
-        },
-        {
-          "DataId": 2015324,
-          "Position": [-18.1308, 0, 0.866608],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 2015324 (icy surface)"
-        },
-        {
-          "DataId": 2015325,
-          "Position": [26.8734, -0.0695292, -6.15354],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 2015325 (vantage point)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1364,
-      "Steps": [
-        {
-          "DataId": 1058865,
-          "Position": [0.560856, 0.2, -24.7786],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1058865 (Estinien)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1364,
-      "Steps": [
-        {
-          "DataId": 1058865,
-          "Position": [0.560856, 0.2, -24.7786],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          },
-          "$": "auto: todo location -> 1058865 (Estinien)"
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 351,
-      "Steps": [
-        {
-          "DataId": 2015512,
-          "Position": [-52.6455, 3.855, 6.4392],
-          "InteractionType": "Interact",
-          "$": "auto: lua EOBJECT4 -> 2015512 (path to the unmoored isle)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1364,
-      "Steps": [
-        {
-          "DataId": 1058866,
-          "Position": [-1.03104, 0, -5.89275],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1058866 (Alphinaud)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

@@ -15,7 +15,6 @@
         {
           "Comment": "Speak with Sybell",
           "DataId": 1003629,
-          "Position": [-171.89, 4, 175.33],
           "InteractionType": "Interact"
         }
       ]
@@ -33,7 +32,6 @@
         {
           "Comment": "Speak with Firminnant at Whitebrim Front",
           "DataId": 1006804,
-          "Position": [-387.618, 208.528, -257.508],
           "TerritoryId": 155,
           "InteractionType": "Interact"
         }
@@ -41,31 +39,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "Position": [-378.0664, 197.74948, -324.8373],
-          "InteractionType": "WalkTo"
-        },
-        {
-          "Comment": "Fish for 5x Cloud Cutter\nThis fish prefers Blizzard or Snow weather.\nBest chances between 08:00-14:00 ET",
-          "InteractionType": "Fish",
-          "ItemsToGather": [
-            {
-              "ItemId": 5040,
-              "ItemCount": 5
-            }
-          ]
-        },
-        {
-          "Comment": "Deliver Cloud Cutters to Sisipu",
-          "DataId": 1000857,
-          "Position": [-165.27, 5.23383, 164.294],
-          "TerritoryId": 129,
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 1118
-        }
-      ]
+      "NextQuestId": 1118,
+      "Steps": []
     }
   ]
 }

@@ -5,47 +5,16 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1002454,
-          "Position": [284.779, 6.33921, 615.198],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1002454 (Hezzkhezl)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "Position": [-57.538162, 41.046314, 571.29395],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 135,
-              "MinimumKillCount": 3,
-              "RewardItemId": 2000219,
-              "RewardItemCount": 3
-            }
-          ],
-          "$": "auto: lua overworld enemies -> 135; until 3x item 2000219 drops"
-        }
-      ]
+      "Position": [-57.538162, 41.046314, 571.29395],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1002454,
-          "Position": [284.779, 6.33921, 615.198],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1002454 (Hezzkhezl)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

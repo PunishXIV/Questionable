@@ -42,5 +42,5 @@ internal enum LuaOp
     SetList = 34,
     Close = 35,
     Closure = 36,
-    Vararg = 37
+    Vararg = 37,
 }

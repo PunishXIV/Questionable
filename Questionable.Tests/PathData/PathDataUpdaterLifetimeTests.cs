@@ -14,7 +14,8 @@ public sealed class PathDataUpdaterLifetimeTests
     [Fact]
     public async Task SuccessfulUpdate_InstallsSavesReloads()
     {
-        await using var context = new Context((request, _) => Task.FromResult(Response(request)));
+        var context = new Context((request, _) => Task.FromResult(Response(request)));
+        await using var _ = context.ConfigureAwait(true);
         context.Updater.CheckForUpdatesManually();
         await context.Updater.UpdateTask.WaitAsync(TimeSpan.FromSeconds(5));
 
@@ -29,13 +30,14 @@ public sealed class PathDataUpdaterLifetimeTests
     public async Task DisposeInDownload_KeepsInstalledBundle()
     {
         var downloading = Signal();
-        await using var context = new Context(async (request, token) =>
+        var context = new Context(async (request, token) =>
         {
             if (IsManifest(request)) return Response(request);
             downloading.TrySetResult();
-            await Task.Delay(Timeout.Infinite, token);
+            await Task.Delay(Timeout.Infinite, token).ConfigureAwait(true);
             return Response(request);
         });
+        await using var _ = context.ConfigureAwait(true);
         Directory.CreateDirectory(Path.GetDirectoryName(context.BundlePath)!);
         byte[] previous = [8, 9, 10];
         await File.WriteAllBytesAsync(context.BundlePath, previous);
@@ -53,11 +55,12 @@ public sealed class PathDataUpdaterLifetimeTests
     public async Task OfflineRetries_KeepSavedVersion()
     {
         int requests = 0;
-        await using var context = new Context((_, _) =>
+        var context = new Context((_, _) =>
         {
             Interlocked.Increment(ref requests);
             throw new HttpRequestException("offline");
         }, delay: (_, _) => Task.CompletedTask);
+        await using var _ = context.ConfigureAwait(true);
         context.Updater.CheckForUpdatesManually();
         await context.Updater.UpdateTask.WaitAsync(TimeSpan.FromSeconds(5));
 
@@ -71,7 +74,7 @@ public sealed class PathDataUpdaterLifetimeTests
     {
         int requests = 0;
         var waitingLonger = Signal();
-        await using var context = new Context((_, _) =>
+        var context = new Context((_, _) =>
         {
             Interlocked.Increment(ref requests);
             throw new HttpRequestException("offline");
@@ -82,6 +85,7 @@ public sealed class PathDataUpdaterLifetimeTests
             waitingLonger.TrySetResult();
             return Task.Delay(Timeout.Infinite, token);
         });
+        await using var _ = context.ConfigureAwait(true);
         context.Config.PathData.InstalledDataVersion = 0;
         context.Updater.CheckForUpdatesManually();
         await waitingLonger.Task.WaitAsync(TimeSpan.FromSeconds(5));
@@ -95,7 +99,7 @@ public sealed class PathDataUpdaterLifetimeTests
         var queued = new TaskCompletionSource<Action>(TaskCreationOptions.RunContinuationsAsynchronously);
         var frameworkCompletion = Signal();
         int dispatches = 0;
-        await using var context = new Context((request, _) => Task.FromResult(Response(request)), dispatch: action =>
+        var context = new Context((request, _) => Task.FromResult(Response(request)), dispatch: action =>
         {
             if (Interlocked.Increment(ref dispatches) < 3)
             {
@@ -106,6 +110,7 @@ public sealed class PathDataUpdaterLifetimeTests
             queued.TrySetResult(action);
             return frameworkCompletion.Task;
         });
+        await using var _ = context.ConfigureAwait(true);
         context.Updater.CheckForUpdatesManually();
         Action reload = await queued.Task.WaitAsync(TimeSpan.FromSeconds(5));
         Assert.Equal(1, context.Saves);
@@ -124,16 +129,17 @@ public sealed class PathDataUpdaterLifetimeTests
         var started = Signal();
         var release = Signal();
         int requests = 0;
-        await using var context = new Context(async (request, token) =>
+        var context = new Context(async (request, token) =>
         {
             Interlocked.Increment(ref requests);
             if (IsManifest(request))
             {
                 started.TrySetResult();
-                await release.Task.WaitAsync(token);
+                await release.Task.WaitAsync(token).ConfigureAwait(true);
             }
             return Response(request);
         });
+        await using var _ = context.ConfigureAwait(true);
         context.Updater.CheckForUpdatesManually();
         await started.Task.WaitAsync(TimeSpan.FromSeconds(5));
         context.Updater.CheckForUpdatesManually();
@@ -149,11 +155,12 @@ public sealed class PathDataUpdaterLifetimeTests
     public async Task UpToDate_SavesWithoutDownloading()
     {
         int requests = 0;
-        await using var context = new Context((_, _) =>
+        var context = new Context((_, _) =>
         {
             requests++;
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(Manifest(1)) });
         });
+        await using var _ = context.ConfigureAwait(true);
         context.Updater.CheckForUpdatesManually();
         await context.Updater.UpdateTask.WaitAsync(TimeSpan.FromSeconds(5));
 
@@ -202,7 +209,7 @@ public sealed class PathDataUpdaterLifetimeTests
 
         public async ValueTask DisposeAsync()
         {
-            await Updater.DisposeAsync();
+            await Updater.DisposeAsync().ConfigureAwait(true);
             if (Directory.Exists(_directory)) Directory.Delete(_directory, recursive: true);
         }
     }

@@ -20,6 +20,6 @@ internal static class Vector3Extensions
                         Token(SyntaxKind.CommaToken),
                         Argument(LiteralValue(vector.Y)),
                         Token(SyntaxKind.CommaToken),
-                        Argument(LiteralValue(vector.Z))
+                        Argument(LiteralValue(vector.Z)),
                     })));
 }

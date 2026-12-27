@@ -5,64 +5,20 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1021947,
-          "Position": [476.73767, 69.83099, 526.604],
-          "InteractionType": "Interact",
-          "TargetTerritoryId": 756,
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_STMBDR202_03032_SYSTEM_000_011",
-              "Type": "YesNo",
-              "Yes": true
-            }
-          ]
-        },
-        {
-          "DataId": 1024788,
-          "Position": [-86.07617, -72.25, 181.47546],
-          "TerritoryId": 756,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 756,
-      "Steps": [
-        {
-          "DataId": 1024747,
-          "Position": [-88.304016, -72.25, 169.17664],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 756,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 286,
-            "Enabled": true
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 756,
-      "Steps": [
-        {
-          "DataId": 1024788,
-          "Position": [-86.07617, -72.25, 181.47546],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 3033
-        }
-      ]
+      "NextQuestId": 3033,
+      "Steps": []
     }
   ]
 }

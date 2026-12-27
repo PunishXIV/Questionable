@@ -12,6 +12,6 @@ internal sealed class ExtendedClassJobConverter() : EnumConverter<EExtendedClass
         { EExtendedClassJob.BlackMage, "Black Mage" },
         { EExtendedClassJob.DarkKnight, "Dark Knight" },
         { EExtendedClassJob.RedMage, "Red Mage" },
-        { EExtendedClassJob.BlueMage, "Blue Mage" }
+        { EExtendedClassJob.BlueMage, "Blue Mage" },
     };
 }

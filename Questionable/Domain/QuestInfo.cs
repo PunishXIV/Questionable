@@ -35,13 +35,13 @@ internal sealed class QuestInfo : IQuestInfo
             1432 => " (Gridania)",
             1433 => " (Limsa)",
             1434 => " (Ul'dah)",
-            var _ => ""
+            var _ => "",
         };
 
         Name = string.Create(CultureInfo.CurrentCulture, $"{quest.Name}{suffix}");
         BaseName = Name;
         Dictionary<ushort, ushort> levelOverrides = new() {
-            { 5492, 16 } // BST Hearts Aligned
+            { 5492, 16 }, // BST Hearts Aligned
         };
         Level = levelOverrides.TryGetValue(QuestId.Value, out ushort requiredLevel) ? requiredLevel : quest.ClassJobLevel[0];
         IssuerDataId = quest.IssuerStart.RowId;
@@ -54,7 +54,7 @@ internal sealed class QuestInfo : IQuestInfo
                 {
                     new(ReplaceOldQuestId(QQuestId.FromRowId(quest.PreviousQuest[0].RowId)), quest.Unknown7),
                     new(ReplaceOldQuestId(QQuestId.FromRowId(quest.PreviousQuest[1].RowId))),
-                    new(ReplaceOldQuestId(QQuestId.FromRowId(quest.PreviousQuest[2].RowId)))
+                    new(ReplaceOldQuestId(QQuestId.FromRowId(quest.PreviousQuest[2].RowId))),
                 }
                 .Where(x => x.QuestId.Value != 0)
                 .ToImmutableList();
@@ -70,7 +70,7 @@ internal sealed class QuestInfo : IQuestInfo
             >= 1119 and <= 1127 or 1579 => (journalGenreOverrides.ARelicRebornQuests, 0),
             >= 4196 and <= 4209 => (journalGenreOverrides.ThavnairSideQuests, null),
             4173 => (journalGenreOverrides.RadzAtHanSideQuests, null),
-            var _ => (quest.JournalGenre.ValueNullable?.RowId, null)
+            var _ => (quest.JournalGenre.ValueNullable?.RowId, null),
         };
         JournalGenre = genreAndSortKey.Item1;
         SortKey = genreAndSortKey.Item2 ?? quest.SortKey;
@@ -204,7 +204,7 @@ internal sealed class QuestInfo : IQuestInfo
         return questId.Value switch
         {
             524 => new(4522),
-            var _ => questId
+            var _ => questId,
         };
     }
 

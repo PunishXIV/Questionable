@@ -42,6 +42,7 @@ public sealed class JournalTableTests
         Assert.Equal(EPathSupport.LoadError, Support(Root(), false, EIssueSeverity.None, EIssueSeverity.Error));
         Assert.Equal(EPathSupport.Issues, Support(Root(), false, EIssueSeverity.None));
         Assert.Equal(EPathSupport.Supported, Support(Root()));
+        Assert.Equal(EPathSupport.Untested, JournalTable.GetSupport(removed: false, Root(), [], untested: true));
     }
 
 }

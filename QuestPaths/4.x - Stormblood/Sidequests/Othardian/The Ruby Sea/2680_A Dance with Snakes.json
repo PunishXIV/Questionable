@@ -9,7 +9,6 @@
       "Steps": [
         {
           "DataId": 1021519,
-          "Position": [45.8696, 20.9811, -641.475],
           "Comment": "Quest requires capturing low health enemies, lower level/lowered dps melee class needed",
           "InteractionType": "AcceptQuest"
         }

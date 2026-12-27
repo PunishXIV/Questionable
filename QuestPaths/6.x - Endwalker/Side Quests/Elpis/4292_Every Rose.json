@@ -4,47 +4,16 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 961,
-      "Steps": [
-        {
-          "DataId": 1037975,
-          "Position": [-616.84595, -22.394817, 562.89],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKZG017_04292_Q1_000_000",
-              "Answer": "TEXT_AKTKZG017_04292_A1_000_001"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 961,
-      "Steps": [
-        {
-          "Position": [-552.0973, -33.758274, 387.48834],
-          "InteractionType": "UseItem",
-          "ItemId": 2003347
-        }
-      ]
+      "Position": [-552.0973, -33.758274, 387.48834],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 961,
-      "Steps": [
-        {
-          "DataId": 2012255,
-          "Position": [-551.812, -33.798767, 385.4276],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [
-            14063
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

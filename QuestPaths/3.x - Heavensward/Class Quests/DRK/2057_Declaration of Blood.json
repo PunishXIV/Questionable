@@ -9,88 +9,45 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 135,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1014897,
-          "Position": [168.74951, 8.973653, 583.85596],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_JOBDRK450_02057_Q1_000_025",
-              "Answer": "TEXT_JOBDRK450_02057_A1_000_027"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_JOBDRK450_02057_Q1_000_025",
+          "Answer": "TEXT_JOBDRK450_02057_A1_000_027"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1014899,
-          "Position": [-97.76465, 2.9821281, 713.06934],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1014900,
-          "Position": [-110.88739, 9.73618, 672.7245],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1014898,
-          "Position": [162.005, 8.973654, 583.82544],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 135,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1014901,
-          "Position": [235.67554, 8, 698.20703],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_JOBDRK450_02057_Q2_000_111",
-              "Answer": "TEXT_JOBDRK450_02057_A2_000_114"
-            }
-          ],
-          "$": "Position is raised slightly, because Y(7.9999986) < 8 is under the floor"
+          "Type": "List",
+          "Prompt": "TEXT_JOBDRK450_02057_Q2_000_111",
+          "Answer": "TEXT_JOBDRK450_02057_A2_000_114"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1014901,
-          "Position": [235.67554, 8, 698.20703],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 2058
-        }
-      ]
+      "NextQuestId": 2058,
+      "Steps": []
     }
   ]
 }

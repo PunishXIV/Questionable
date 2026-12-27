@@ -13,36 +13,25 @@
       "Steps": [
         {
           "DataId": 1043108,
-          "Position": [336.41565, 0.9428888, 624.10913],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
               "Flying": "Unlocked"
             }
-          },
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_BANARK105_04555_Q1_000_000",
-              "Yes": true
-            }
-          ]
+          }
         },
         {
           "DataId": 2012853,
-          "Position": [392.66028, 57.602783, 630.64],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         },
         {
           "DataId": 2012854,
-          "Position": [422.99524, 62.91284, 584.161],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         },
         {
           "DataId": 2012852,
-          "Position": [445.27344, 68.46716, 588.03687],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         }
@@ -54,15 +43,7 @@
       "Steps": [
         {
           "DataId": 1043107,
-          "Position": [376.51636, 55.220497, 601.0985],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_BANARK105_04555_Q2_000_000",
-              "Yes": true
-            }
-          ],
           "SkipConditions": {
             "StepIf": {
               "Flying": "Unlocked"
@@ -71,7 +52,6 @@
         },
         {
           "DataId": 1042301,
-          "Position": [-66.02582, 39.994705, 321.06494],
           "InteractionType": "CompleteQuest"
         }
       ]

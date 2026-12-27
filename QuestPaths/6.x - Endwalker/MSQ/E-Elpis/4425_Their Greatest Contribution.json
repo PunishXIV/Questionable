@@ -5,104 +5,36 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 961,
-      "Steps": [
-        {
-          "DataId": 1040050,
-          "Position": [560.32654, 9.796983, 63.70642],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKME107_04425_Q1_000_024",
-              "Answer": "TEXT_AKTKME107_04425_A1_000_025"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 961,
-      "Steps": [
-        {
-          "DataId": 1040043,
-          "Position": [558.64795, 9.127456, 48.264282],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 961,
-      "Steps": [
-        {
-          "DataId": 1040052,
-          "Position": [349.14172, -14.766006, -111.61981],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 961,
-      "Steps": [
-        {
-          "DataId": 1040055,
-          "Position": [349.5078, -14.757837, -115.15985],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 961,
-      "Steps": [
-        {
-          "DataId": 1040061,
-          "Position": [-2.1210327, -15.847441, -104.631165],
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_AKTKME107_04425_SAYTODO_000_190"
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 961,
-      "Steps": [
-        {
-          "DataId": 1040061,
-          "Position": [-2.1210327, -15.847441, -104.631165],
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_AKTKME107_04425_SAYTODO_000_210"
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 961,
-      "Steps": [
-        {
-          "Position": [-64.19198, -15.332472, -84.65695],
-          "InteractionType": "Emote",
-          "Emote": "wave"
-        }
-      ]
+      "Position": [-64.19198, -15.332472, -84.65695],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 961,
-      "Steps": [
-        {
-          "DataId": 1040069,
-          "Position": [134.90503, 10.385856, 88.91431],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

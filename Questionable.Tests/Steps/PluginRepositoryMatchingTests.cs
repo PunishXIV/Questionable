@@ -25,7 +25,7 @@ public sealed class PluginRepositoryMatchingTests
         string[] configured =
         [
             "https://love.puni.sh/ment.json",
-            "https://puni.sh/api/repository/knightmore?authKey=abc"
+            "https://puni.sh/api/repository/knightmore?authKey=abc",
         ];
 
         Assert.Equal("https://puni.sh/api/repository/knightmore?authKey=abc",

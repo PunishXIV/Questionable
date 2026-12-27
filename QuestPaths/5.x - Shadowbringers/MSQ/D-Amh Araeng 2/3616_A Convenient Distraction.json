@@ -13,38 +13,22 @@
       "Steps": [
         {
           "DataId": 1027927,
-          "Position": [-476.95123, 47.78906, -200.61041],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 3511
         },
         {
           "DataId": 1029756,
-          "Position": [-344.96075, 18.147886, 40.66516],
           "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 2,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 1029757,
-          "Position": [-595.72754, 5.317615, 38.16284],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 1029758,
-          "Position": [-594.81195, 5.3112187, 41.45874],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -52,45 +36,29 @@
       "Steps": [
         {
           "DataId": 1029758,
-          "Position": [-594.81195, 5.3112187, 41.45874],
           "InteractionType": "Interact",
           "$": "Refresh status"
         },
         {
           "DataId": 2009913,
-          "Position": [-641.4435, -1.4191895, 147.29529],
           "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 5,
-      "TerritoryId": 815,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1029758,
-          "Position": [-594.81195, 5.3112187, 41.45874],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKMD111_03616_Q1_000_001",
-              "Answer": "TEXT_LUCKMD111_03616_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKMD111_03616_Q1_000_001",
+          "Answer": "TEXT_LUCKMD111_03616_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 1029757,
-          "Position": [-595.72754, 5.317615, 38.16284],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

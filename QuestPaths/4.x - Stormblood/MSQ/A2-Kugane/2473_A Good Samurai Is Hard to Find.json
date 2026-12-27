@@ -5,26 +5,11 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "DataId": 1020465,
-          "Position": [1.5411377, 0, -0.96136475],
-          "TerritoryId": 639,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "DataId": 1022086,
-          "Position": [142.47339, 14.7757225, 90.4707],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -46,52 +31,18 @@
           "AethernetShard": "[Kugane] Rakuza District"
         },
         {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Kugane] Bokairo Inn"
-        },
-        {
           "DataId": 1018982,
-          "Position": [-83.08539, 18.05, -191.14978],
           "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 4,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "DataId": 1019002,
-          "Position": [-48.05072, -2.9, -50.247986],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "DataId": 1020471,
-          "Position": [-81.83417, -3, 34.50061],
-          "InteractionType": "Interact",
-          "$": "? ? ? ? ? ? -> 16 16 16 0 0 32",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        },
-        {
-          "DataId": 1020469,
-          "Position": [-108.50696, -5.999997, 72.098755],
-          "InteractionType": "Interact",
-          "$": "16 16 16 0 0 32 -> 32 17 16 0 0 160",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 1020470,
-          "Position": [-158.64807, 4.000002, 86.96118],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
@@ -107,7 +58,6 @@
         },
         {
           "DataId": 1020472,
-          "Position": [-32.39496, 0.029811792, -68.3147],
           "InteractionType": "CompleteQuest"
         }
       ]

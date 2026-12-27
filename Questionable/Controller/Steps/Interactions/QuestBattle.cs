@@ -38,7 +38,7 @@ internal static class QuestBattle
             if (_lastKey is not { } key)
                 return;
 
-            if (key.ContentId != contentId || getSequence(key.QuestId) != key.Sequence)
+            if (!string.Equals(key.ContentId, contentId, StringComparison.Ordinal) || getSequence(key.QuestId) != key.Sequence)
                 Clear();
         }
 

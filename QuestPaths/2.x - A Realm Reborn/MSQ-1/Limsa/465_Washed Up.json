@@ -29,39 +29,18 @@
           "DataId": 1002638,
           "Position": [169.35986, 93.96625, -191.36346],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_SUBSEA053_00465_Q3_000_1",
-              "Answer": "TEXT_SUBSEA053_00465_A3_000_1"
-            }
-          ],
           "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
         },
         {
           "DataId": 1002637,
           "Position": [94.46863, 66.13388, -257.52655],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_SUBSEA053_00465_Q2_000_1",
-              "Answer": "TEXT_SUBSEA053_00465_A2_000_1"
-            }
-          ],
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         },
         {
           "DataId": 1002636,
           "Position": [17.746216, 60.791252, -269.91687],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_SUBSEA053_00465_Q1_000_1",
-              "Answer": "TEXT_SUBSEA053_00465_A1_000_1"
-            }
-          ],
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         },
         {

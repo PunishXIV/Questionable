@@ -13,26 +13,16 @@
       "Steps": [
         {
           "DataId": 1027452,
-          "Position": [-310.62793, 19.405178, 405.2948],
           "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 3360,
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_LUCKMA205_03286_Q0_000_048",
-              "Yes": true
-            }
-          ]
+          "PickUpQuestId": 3360
         },
         {
           "DataId": 1030763,
-          "Position": [-306.2334, 20.956566, 358.41907],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 3371
         },
         {
           "DataId": 2009964,
-          "Position": [168.96313, 41.000854, 677.3021],
           "InteractionType": "Interact"
         }
       ]
@@ -42,40 +32,15 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 820,
-      "Steps": [
-        {
-          "DataId": 1029824,
-          "Position": [0.6866455, -5.0951424, -104.112366],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 820,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Eulmore] The Glory Gate"
-        },
-        {
-          "DataId": 1027524,
-          "Position": [17.410522, 6, -0.16790771],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 820,
-      "Steps": [
-        {
-          "DataId": 1027526,
-          "Position": [17.410522, 6, 16.983276],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
@@ -83,7 +48,6 @@
       "Steps": [
         {
           "DataId": 2009967,
-          "Position": [18.20398, 7.522644, 38.223755],
           "InteractionType": "Interact"
         }
       ]
@@ -102,43 +66,15 @@
     },
     {
       "Sequence": 8,
-      "TerritoryId": 820,
-      "Steps": [
-        {
-          "DataId": 1029827,
-          "Position": [4.1046753, 5.9999995, 29.770264],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKMA205_03286_Q1_000_152",
-              "Answer": "TEXT_LUCKMA205_03286_A1_000_153"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 9,
-      "TerritoryId": 820,
-      "Steps": [
-        {
-          "DataId": 1029990,
-          "Position": [11.36792, 5.999995, -38.651123],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 820,
-      "Steps": [
-        {
-          "DataId": 1029830,
-          "Position": [28.396973, 82.78207, 26.5354],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

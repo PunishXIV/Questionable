@@ -35,12 +35,13 @@ public sealed partial class ValidJsonFilesTest
     [ClassData(typeof(TestQuestLoader))]
     public void QuestShouldValidateAsJson(QuestWrapper quest)
     {
+        ArgumentNullException.ThrowIfNull(quest);
         JsonNode questNode = JsonNode.Parse(quest.AsStream()) ?? throw new InvalidDataException("no quest stream");
 
         EvaluationResults evaluationResult = QuestSchema.Evaluate(questNode, new EvaluationOptions
         {
             Culture = CultureInfo.InvariantCulture,
-            OutputFormat = OutputFormat.List
+            OutputFormat = OutputFormat.List,
         });
 
         if (!evaluationResult.IsValid)

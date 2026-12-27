@@ -17,7 +17,6 @@
       "Steps": [
         {
           "DataId": 1040655,
-          "Position": [386.237, 5.53589, -132.074],
           "Mount": false,
           "InteractionType": "Interact"
         },
@@ -48,7 +47,6 @@
       "Steps": [
         {
           "DataId": 1040657,
-          "Position": [478.386, 6.39349, 29.8925],
           "Mount": false,
           "InteractionType": "Interact"
         }
@@ -56,14 +54,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1040658,
-          "Position": [383.531, 13.0274, -199.96],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

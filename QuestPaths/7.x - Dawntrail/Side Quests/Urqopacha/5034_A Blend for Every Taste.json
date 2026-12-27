@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "DataId": 1050674,
-          "Position": [-388.4795, -46.297935, -498.10028],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -46,21 +39,14 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1187,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1048694,
-          "Position": [-401.7243, -46.3959, -449.5766],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_KINGZB005_05034_Q1_000_000",
-              "Answer": "TEXT_KINGZB005_05034_A1_000_003"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_KINGZB005_05034_Q1_000_000",
+          "Answer": "TEXT_KINGZB005_05034_A1_000_003"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

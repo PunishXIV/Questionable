@@ -5,61 +5,27 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1000478,
-          "Position": [11.642578, -1.0223389, 21.072632],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1002980,
-          "Position": [22.934265, -8, 84.97742],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179657
-        },
-        {
-          "DataId": 1005530,
-          "Position": [186.57202, -32.23455, 327.8706],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 148,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "Position": [200.3357, -32.043697, 323.7506],
-          "InteractionType": "WalkTo",
-          "TargetTerritoryId": 340,
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "ExcelSheet": "Addon",
-              "Prompt": 6347,
-              "Answer": 6403
-            }
-          ]
+          "Type": "List",
+          "ExcelSheet": "Addon",
+          "Prompt": 6347,
+          "Answer": 6403
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 340,
-      "Steps": [
-        {
-          "DataId": 1005879,
-          "Position": [0.8086548, 2.8884888, 181.99426],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

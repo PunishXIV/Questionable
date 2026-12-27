@@ -14,7 +14,6 @@
         {
           "Comment": "Speak with Ansaulme at Falcon's Nest",
           "DataId": 1013252,
-          "Position": [459.637, 200.238, 665.892],
           "InteractionType": "Interact",
           "DialogueChoices": [
             {
@@ -48,7 +47,6 @@
         },
         {
           "DataId": 1013252,
-          "Position": [459.637, 200.238, 665.892],
           "InteractionType": "CompleteQuest",
           "NextQuestId": 2087
         }

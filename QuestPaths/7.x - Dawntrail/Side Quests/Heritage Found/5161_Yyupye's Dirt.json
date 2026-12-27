@@ -8,68 +8,27 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1191,
-      "Steps": [
-        {
-          "DataId": 1050802,
-          "Position": [-153.09375, 34.946026, -581.0178],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1191,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1050807,
-          "Position": [-165.97241, 25.979595, -502.80005],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_KINGZF202_05161_Q1_000_001",
-              "Answer": "TEXT_KINGZF202_05161_A1_000_003"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_KINGZF202_05161_Q1_000_001",
+          "Answer": "TEXT_KINGZF202_05161_A1_000_003"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1191,
-      "Steps": [
-        {
-          "DataId": 2014035,
-          "Position": [-61.478638, 35.355103, -294.75854],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 2014036,
-          "Position": [-99.53461, 36.9115, -233.47827],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 2014037,
-          "Position": [-38.31543, 37.979614, -221.5763],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1191,
-      "Steps": [
-        {
-          "DataId": 1050802,
-          "Position": [-153.09375, 34.946026, -581.0178],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 5162
-        }
-      ]
+      "NextQuestId": 5162,
+      "Steps": []
     }
   ]
 }

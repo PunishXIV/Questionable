@@ -35,7 +35,7 @@ internal sealed class ContentProgressComponent(TerritoryData territoryData, Game
     {
         ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
         ImGui.InputTextWithHint("##ContentFilter", _L("Search duties"), ref _filter, 100);
-        if (_filter != _countedFilter)
+        if (!string.Equals(_filter, _countedFilter, StringComparison.Ordinal))
             Recount();
         else
             _refresh.Tick(DateTime.Now, Recount);

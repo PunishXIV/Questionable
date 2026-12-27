@@ -5,32 +5,11 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1001285,
-          "Position": [-68.77246, 4.0411124, -126.51257],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_CHRHDB101_01204_Q1_000_1",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 145,
-      "Steps": [
-        {
-          "DataId": 1005709,
-          "Position": [-464.16425, -26.945036, 85.40466],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -46,33 +25,19 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 145,
-      "Steps": [
-        {
-          "DataId": 1005709,
-          "Position": [-464.16425, -26.945036, 85.40466],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 146,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1005710,
-          "Position": [4.4403076, 7.2767544, 885.55725],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_CHRHDB101_01204_Q2_000_1",
-              "Answer": "TEXT_CHRHDB101_01204_Q2A2_000_2"
-            }
-          ],
-          "NextQuestId": 1205
+          "Type": "List",
+          "Prompt": "TEXT_CHRHDB101_01204_Q2_000_1",
+          "Answer": "TEXT_CHRHDB101_01204_Q2A2_000_2"
         }
-      ]
+      ],
+      "NextQuestId": 1205,
+      "Steps": []
     }
   ]
 }

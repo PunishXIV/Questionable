@@ -5,52 +5,19 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1021654,
-          "Position": [-620.124, 130.205, -480.908],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1021654 (Resistance fighter)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1021655,
-          "Position": [-256.825, 44.6326, -303.7],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1021655 (Resistance fighter)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 2008260,
-          "Position": [-272.328, 43.5339, -292.042],
-          "InteractionType": "UseItem",
-          "ItemId": 2002184,
-          "$": "auto: todo location -> 2008260 (destination); use item ITEM0=2002184 on it"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1021655,
-          "Position": [-256.825, 44.6326, -303.7],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1021655 (Resistance fighter)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -67,27 +34,11 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1021655,
-          "Position": [-256.825, 44.6326, -303.7],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1021655 (Resistance fighter)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1021654,
-          "Position": [-620.124, 130.205, -480.908],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1021654 (Resistance fighter)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

@@ -197,8 +197,8 @@ internal sealed class TextAdvanceIpc : Ipc, IDisposable
     internal static string[] OutsidePausers(IEnumerable<string> names, IReadOnlyList<(string InternalName, string Name)> installed) =>
     [
         .. names.Where(name => !QuestReporter.TrackedPlugins.Contains(
-            installed.FirstOrDefault(x => x.Name == name || x.InternalName == name).InternalName ?? name,
-            StringComparer.OrdinalIgnoreCase))
+            installed.FirstOrDefault(x => string.Equals(x.Name, name, StringComparison.Ordinal) || string.Equals(x.InternalName, name, StringComparison.Ordinal)).InternalName ?? name,
+            StringComparer.OrdinalIgnoreCase)),
     ];
 
     // A middle step's talk would otherwise turn in another finished quest.
@@ -226,7 +226,7 @@ internal sealed class TextAdvanceIpc : Ipc, IDisposable
         EnableCutsceneSkipConfirm = !dontSkipCutscenes,
         EnableTalkSkip = !dontSkipCutscenes,
         EnableRequestFill = true,
-        EnableAutoInteract = false
+        EnableAutoInteract = false,
     };
 
     internal sealed class ExternalTerritoryConfig

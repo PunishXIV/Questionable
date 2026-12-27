@@ -9,29 +9,15 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 1014199,
-          "Position": [531.33435, 348.49677, -737.4227],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 139,
-      "Steps": [
-        {
-          "DataId": 1013279,
-          "Position": [441.70276, 8.670496, 18.814331],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 588
-        }
-      ]
+      "NextQuestId": 588,
+      "Steps": []
     }
   ]
 }

@@ -9,88 +9,34 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1000815,
-          "Position": [-233.9361, 6.668152, -171.03839],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 2008181,
-          "Position": [-46.31122, 209.49109, -86.35089],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 2008181,
-          "Position": [-46.31122, 209.49109, -86.35089],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 478,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1021349,
-          "Position": [-43.930786, 209.23637, -90.77594],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_CLSHRV680_02623_Q1_000_000",
-              "Answer": "TEXT_CLSHRV680_02623_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_CLSHRV680_02623_Q1_000_000",
+          "Answer": "TEXT_CLSHRV680_02623_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1017106,
-          "Position": [73.99097, 214.12, -92.57648],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "InteractionType": "EquipRecommended"
-        },
-        {
-          "InteractionType": "Gather",
-          "ItemsToGather": [
-            {
-              "ItemId": 17947,
-              "ItemCount": 20
-            }
-          ]
-        },
-        {
-          "DataId": 1017106,
-          "Position": [73.99097, 214.12, -92.57648],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

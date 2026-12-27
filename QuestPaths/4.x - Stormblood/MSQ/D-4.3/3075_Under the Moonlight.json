@@ -5,61 +5,20 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 759,
-      "Steps": [
-        {
-          "DataId": 1025354,
-          "Position": [-10.330383, 0.19997318, 12.893799],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_STMBDD106_03075_EVENTAREA_WARP_100_003",
-              "Yes": true
-            }
-          ],
-          "TargetTerritoryId": 744
-        },
-        {
-          "DataId": 1025009,
-          "Position": [1.3274536, 0.021091362, 0.59503174],
-          "TerritoryId": 744,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 635,
-      "Steps": [
-        {
-          "DataId": 1019468,
-          "Position": [165.61469, 13.02367, -90.53424],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Position": [165.61469, 13.02367, -90.53424],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 621,
-      "Steps": [
-        {
-          "DataId": 1025546,
-          "Position": [70.87805, 26.199663, -609.43005],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 351,
-      "Steps": [
-        {
-          "DataId": 1025549,
-          "Position": [1.4800415, -1.1041565E-05, -11.734253],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

@@ -15,7 +15,6 @@
         },
         {
           "DataId": 1005561,
-          "Position": [47.01306, 6.0734644, 254.01685],
           "InteractionType": "AcceptQuest"
         }
       ]
@@ -25,14 +24,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 152,
-      "Steps": [
-        {
-          "DataId": 1005561,
-          "Position": [47.01306, 6.0734644, 254.01685],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

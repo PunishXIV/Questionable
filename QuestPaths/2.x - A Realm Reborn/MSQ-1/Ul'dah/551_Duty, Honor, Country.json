@@ -13,19 +13,10 @@
       "Steps": [
         {
           "DataId": 1004005,
-          "Position": [-123.88806, 40, 95.384155],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANWIL007_00551_Q1_000_1",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         },
         {
           "DataId": 1004002,
-          "Position": [1.0527954, 0.014807776, -1.6633301],
           "TerritoryId": 210,
           "InteractionType": "Interact"
         }
@@ -33,17 +24,10 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "DataId": 2001427,
-          "Position": [246.93665, -17.105408, -131.48706],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 3
@@ -54,19 +38,10 @@
       "Steps": [
         {
           "DataId": 1004005,
-          "Position": [-123.88806, 40, 95.384155],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANWIL007_00551_Q1_000_1",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         },
         {
           "DataId": 1004003,
-          "Position": [0.015197754, 0.014807776, -1.6937866],
           "TerritoryId": 210,
           "InteractionType": "CompleteQuest"
         }

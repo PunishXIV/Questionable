@@ -4,54 +4,26 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 402,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1016135,
-          "Position": [-754.696, -182.971, -550.744],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_JOBREL101_02212_Q1_000_000",
-              "Answer": "TEXT_JOBREL101_02212_A2_000_000"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_JOBREL101_02212_Q1_000_000",
+          "Answer": "TEXT_JOBREL101_02212_A2_000_000"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 1001304,
-          "Position": [25.5894, 28.9768, -825.376],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 1016289,
-          "Position": [57.9995, 49.9733, -779.904],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 402,
-      "Steps": [
-        {
-          "DataId": 1016135,
-          "Position": [-754.696, -182.971, -550.744],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

@@ -9,92 +9,47 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 613,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1023287,
-          "Position": [422.11023, -98.96063, -223.22424],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_STMBDZ310_02706_Q1_000_100",
-              "Answer": "TEXT_STMBDZ310_02706_A1_000_102"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_STMBDZ310_02706_Q1_000_100",
+          "Answer": "TEXT_STMBDZ310_02706_A1_000_102"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 613,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1023288,
-          "Position": [350.515, -120.581055, -316.76202],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_STMBDZ310_02706_Q2_000_160",
-              "Answer": "TEXT_STMBDZ310_02706_A2_000_161"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_STMBDZ310_02706_Q3_000_200",
-              "Answer": "TEXT_STMBDZ310_02706_A3_000_201"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_STMBDZ310_02706_Q2_000_160",
+          "Answer": "TEXT_STMBDZ310_02706_A2_000_161"
+        },
+        {
+          "Type": "List",
+          "Prompt": "TEXT_STMBDZ310_02706_Q3_000_200",
+          "Answer": "TEXT_STMBDZ310_02706_A3_000_201"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "DataId": 1023290,
-          "Position": [222.33911, -165.19557, 137.89575],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "DataId": 2008809,
-          "Position": [163.43933, -172.01501, 262.0736],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterItemUse",
-          "ItemId": 2002332,
-          "KillEnemyDataIds": [7824]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "DataId": 1023290,
-          "Position": [222.33911, -165.19557, 137.89575],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "DataId": 1023280,
-          "Position": [-62.790894, -198.96509, -64.34735],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 2707
-        }
-      ]
+      "NextQuestId": 2707,
+      "Steps": []
     }
   ]
 }

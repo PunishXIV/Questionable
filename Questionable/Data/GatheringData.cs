@@ -35,5 +35,5 @@ internal sealed class GatheringData(IDataManager dataManager)
     });
 
     public bool CanReach(uint itemId, Func<Job, int> level) =>
-        _nodes.Value.TryGetValue(itemId, out var nodes) && nodes.Any(x => level(x.Job) >= x.Level);
+        _nodes.Value.TryGetValue(itemId, out var nodes) && nodes.Exists(x => level(x.Job) >= x.Level);
 }

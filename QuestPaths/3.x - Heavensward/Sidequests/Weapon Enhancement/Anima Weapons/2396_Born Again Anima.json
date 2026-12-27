@@ -4,21 +4,14 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 402,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1016135,
-          "Position": [-754.696, -182.971, -550.744],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_JOBREL500_02396_Q1_000_000",
-              "Answer": "TEXT_JOBREL500_02396_A2_000_000"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_JOBREL500_02396_Q1_000_000",
+          "Answer": "TEXT_JOBREL500_02396_A2_000_000"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -52,25 +45,11 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 402,
-      "Steps": [
-        {
-          "DataId": 1016136,
-          "Position": [-755.99, -182.971, -550.098],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 402,
-      "Steps": [
-        {
-          "DataId": 1018340,
-          "Position": [-775.875, -183.673, -556.664],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -91,7 +70,6 @@
         },
         {
           "DataId": 1018445,
-          "Position": [-776.115, -183.775, -553.408],
           "InteractionType": "Interact"
         }
       ]
@@ -102,12 +80,10 @@
       "Steps": [
         {
           "DataId": 1018445,
-          "Position": [-776.115, -183.775, -553.408],
           "InteractionType": "Interact"
         },
         {
           "DataId": 1018445,
-          "Position": [-776.115, -183.775, -553.408],
           "InteractionType": "WaitForManualProgress",
           "Comment": "Raise the anima weapon's aetheric density with it equipped, then use the verification node"
         }
@@ -115,14 +91,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 402,
-      "Steps": [
-        {
-          "DataId": 1016136,
-          "Position": [-755.99, -182.971, -550.098],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

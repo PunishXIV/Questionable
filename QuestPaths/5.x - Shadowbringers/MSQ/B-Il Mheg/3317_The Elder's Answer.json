@@ -9,79 +9,34 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1027666,
-          "Position": [13.839905, 100.161, -886.3508],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 816,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1029580,
-          "Position": [453.05554, 87.4745, -691.9509],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKMB116_03317_Q1_000_000",
-              "Answer": "TEXT_LUCKMB116_03317_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKMB116_03317_Q1_000_000",
+          "Answer": "TEXT_LUCKMB116_03317_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1027691,
-          "Position": [416.80017, 87.947784, -751.09485],
-          "InteractionType": "Emote",
-          "Emote": "pet"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1027692,
-          "Position": [382.1317, 86.5506, -617.0901],
-          "InteractionType": "Emote",
-          "Emote": "pet"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1027693,
-          "Position": [364.27856, 87.00109, -715.41925],
-          "InteractionType": "Emote",
-          "Emote": "pet"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1029577,
-          "Position": [456.83984, 86.13955, -710.0176],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

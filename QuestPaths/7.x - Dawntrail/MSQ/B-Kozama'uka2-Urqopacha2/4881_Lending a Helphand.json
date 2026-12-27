@@ -9,37 +9,15 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1188,
-      "Steps": [
-        {
-          "DataId": 1046614,
-          "Position": [-473.5943, 121.63345, 343.7704],
-          "InteractionType": "Snipe",
-          "Comment": "Click (from left to right) worn tools, Kaahe, crafting materials, untouched meal"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1188,
-      "Steps": [
-        {
-          "DataId": 1046613,
-          "Position": [-471.5191, 121.63345, 344.89966],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1188,
-      "Steps": [
-        {
-          "DataId": 2013598,
-          "Position": [-560.5707, 121.5686, 368.52063],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -47,32 +25,17 @@
       "Steps": [
         {
           "DataId": 2013599,
-          "Position": [-293.20215, 109.57495, 691.432],
           "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 5,
-      "TerritoryId": 1188,
-      "Steps": [
-        {
-          "DataId": 1046615,
-          "Position": [-463.6759, 121.632996, 332.23462],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1188,
-      "Steps": [
-        {
-          "DataId": 1051455,
-          "Position": [-447.8676, 122.89019, 348.47034],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

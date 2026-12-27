@@ -6,5 +6,5 @@ namespace Questionable.Model.Questing;
 public enum EQuestWorkMode
 {
     Bitwise,
-    Exact
+    Exact,
 }

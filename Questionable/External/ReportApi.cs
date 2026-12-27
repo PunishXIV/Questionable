@@ -106,7 +106,7 @@ internal sealed class ReportApi : IDisposable
 
             AdminPage? page = await response.Content.ReadFromJsonAsync<AdminPage>(Json).ConfigureAwait(false);
             long latest = DateTimeOffset.UtcNow.AddMinutes(5).ToUnixTimeMilliseconds();
-            return page is { Snapshot: >= 0, Reports: not null } && page.Reports.All(x =>
+            return page is { Snapshot: >= 0, Reports: not null } && page.Reports.TrueForAll(x =>
                 x is { Id: > 0 } && ValidTime(x.At, latest) && ValidTime(x.ResolvedAt, latest)) ? page : null;
         }
         catch (Exception e) when (e is HttpRequestException or TaskCanceledException or JsonException)

@@ -9,76 +9,34 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 419,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1014769,
-          "Position": [-245.4414, -20.03492, -63.645386],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_JOBMCH451_01702_Q1_000_000",
-              "Answer": "TEXT_JOBMCH451_01702_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_JOBMCH451_01702_Q1_000_000",
+          "Answer": "TEXT_JOBMCH451_01702_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 419,
-      "Steps": [
-        {
-          "DataId": 2006262,
-          "Position": [-246.357, -20.035156, -64.683044],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 419,
-      "Steps": [
-        {
-          "DataId": 1014770,
-          "Position": [-16.281433, 16.009666, -6.668213],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_JOBMCH451_01702_Q2_000_000",
-              "Answer": "TEXT_JOBMCH451_01702_A2_000_001"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1014772,
-          "Position": [427.0542, 15.170297, 706.72156],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 418,
-      "Steps": [
-        {
-          "DataId": 1014577,
-          "Position": [-154.31458, 16.999992, -53.3609],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 1703
-        }
-      ]
+      "NextQuestId": 1703,
+      "Steps": []
     }
   ]
 }

@@ -5,57 +5,25 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 1191,
-      "Steps": [
-        {
-          "DataId": 1058957,
-          "Position": [-252.342, 37, -495.573],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1058957 (Hardiboiled)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1191,
-      "Steps": [
-        {
-          "DataId": 2015340,
-          "Position": [218.085, 88.3212, 633.312],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": false
-          },
-          "$": "auto: todo location -> 2015340 (destination)"
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": false
+      },
+      "Steps": []
     },
     {
       "Sequence": 2
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1254,
-      "Steps": [
-        {
-          "DataId": 1058959,
-          "Position": [95.6384, 12.04, 147.112],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1058959 (Hardiboiled)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "DataId": 1058961,
-          "Position": [233.506, 50.7499, 210.164],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1058961 (Noirshu)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

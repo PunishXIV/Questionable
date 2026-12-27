@@ -9,82 +9,25 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 622,
-      "Steps": [
-        {
-          "DataId": 1019355,
-          "Position": [556.8779, -19.505642, 397.14648],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 1019347,
-          "Position": [575.2803, -19.505632, 343.74],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 1019354,
-          "Position": [573.6323, -19.505655, 311.6654],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 622,
-      "Steps": [
-        {
-          "Position": [-186.52919, 2.935472, 369.28806],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            6641
-          ]
-        }
-      ]
+      "Position": [-186.52919, 2.935472, 369.28806],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 622,
-      "Steps": [
-        {
-          "DataId": 1022832,
-          "Position": [-183.76447, 2.8128173, 370.3822],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 622,
-      "Steps": [
-        {
-          "DataId": 1022834,
-          "Position": [-339.25385, 21.774029, 268.6045],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 622,
-      "Steps": [
-        {
-          "DataId": 1022836,
-          "Position": [525.10876, -19.50681, 403.3722],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_JOBWAR680_02903_Q1_000_075",
-              "Answer": "TEXT_JOBWAR680_02903_A1_000_076"
-            }
-          ],
-          "NextQuestId": 2904
-        }
-      ]
+      "NextQuestId": 2904,
+      "Steps": []
     }
   ]
 }

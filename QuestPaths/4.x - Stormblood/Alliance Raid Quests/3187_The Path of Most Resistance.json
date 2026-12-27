@@ -9,77 +9,27 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "DataId": 1024157,
-          "Position": [-59.098206, 79.05602, 45.303955],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_STMBDI301_03187_Q1_000_000",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2
     },
     {
       "Sequence": 3,
-      "TerritoryId": 735,
-      "Steps": [
-        {
-          "DataId": 1026968,
-          "Position": [-10.635559, 0.026214104, 12.924377],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 735,
-      "Steps": [
-        {
-          "DataId": 1026969,
-          "Position": [-55.985413, 79.05602, 43.656006],
-          "TerritoryId": 628,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "DataId": 1026969,
-          "Position": [-55.985413, 79.05602, 43.656006],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_STMBDI301_03187_Q5_000_000",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "DataId": 1026970,
-          "Position": [-58.457336, 79.05602, 43.686523],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 3188
-        }
-      ]
+      "NextQuestId": 3188,
+      "Steps": []
     }
   ]
 }

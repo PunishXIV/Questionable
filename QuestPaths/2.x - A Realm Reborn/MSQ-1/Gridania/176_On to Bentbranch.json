@@ -20,14 +20,7 @@
           "Aetheryte": "Central Shroud - Bentbranch Meadows"
         },
         {
-          "DataId": 1002980,
-          "Position": [22.934265, -8, 84.97742],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179657
-        },
-        {
           "DataId": 1000470,
-          "Position": [-59.006653, -0.010835781, 26.41333],
           "InteractionType": "CompleteQuest"
         }
       ]

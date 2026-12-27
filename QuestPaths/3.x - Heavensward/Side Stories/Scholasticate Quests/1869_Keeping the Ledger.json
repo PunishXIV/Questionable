@@ -9,65 +9,19 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 427,
-      "Steps": [
-        {
-          "DataId": 1012263,
-          "Position": [-129.4118, 14.803129, -127.91644],
-          "TerritoryId": 419,
-          "InteractionType": "Interact"
-        },
-        {
-          "DataId": 1012262,
-          "Position": [-10.330383, 0, 8.194031],
-          "InteractionType": "Interact"
-        },
-        {
-          "DataId": 1012264,
-          "Position": [-6.790344, 0.024999565, 3.829956],
-          "InteractionType": "Interact"
-        },
-        {
-          "DataId": 2006245,
-          "Position": [-7.675354, 0.83917236, -2.9145508],
-          "InteractionType": "Interact"
-        },
-        {
-          "DataId": 1012265,
-          "Position": [-2.1820679, 0.289917, -5.508545],
-          "InteractionType": "Interact"
-        },
-        {
-          "DataId": 2006244,
-          "Position": [11.093262, 1.3884888, -7.8584595],
-          "InteractionType": "Interact"
-        },
-        {
-          "DataId": 2006243,
-          "Position": [7.2174683, 1.4190674, 1.083313],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 427,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1012181,
-          "Position": [-248.55426, -20.034918, -90.98956],
-          "TerritoryId": 419,
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_HEAVNZ601_01869_Q1_000_000",
-              "Answer": "TEXT_HEAVNZ601_01869_A1_000_005"
-            }
-          ],
-          "NextQuestId": 2152
+          "Type": "List",
+          "Prompt": "TEXT_HEAVNZ601_01869_Q1_000_000",
+          "Answer": "TEXT_HEAVNZ601_01869_A1_000_005"
         }
-      ]
+      ],
+      "NextQuestId": 2152,
+      "Steps": []
     }
   ]
 }

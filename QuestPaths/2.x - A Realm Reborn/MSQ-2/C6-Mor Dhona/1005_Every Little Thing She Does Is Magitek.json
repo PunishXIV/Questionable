@@ -9,25 +9,11 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 1006557,
-          "Position": [1.4190674, -158.5813, 1.3274536],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "DataId": 1004093,
-          "Position": [-25.162231, 12.200003, 110.795654],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -35,34 +21,18 @@
       "Steps": [
         {
           "DataId": 1006530,
-          "Position": [21.927185, 20.746975, -682.06305],
           "InteractionType": "Interact",
-          "TargetTerritoryId": 156,
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_GAIUSC605_01005_Q1_000_000",
-              "Yes": true
-            }
-          ]
+          "TargetTerritoryId": 156
         },
         {
           "DataId": 1006557,
-          "Position": [1.4190674, -158.5813, 1.3274536],
           "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 4,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 1006559,
-          "Position": [-57.724915, 3.7940114, -636.68274],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
@@ -96,40 +66,18 @@
     },
     {
       "Sequence": 8,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 1006559,
-          "Position": [-57.724915, 3.7940114, -636.68274],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 9,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 1006561,
-          "Position": [-59.31189, 3.32667, -637.7814],
-          "InteractionType": "Emote",
-          "Emote": "welcome"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 10,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 1006560,
-          "Position": [-60.135864, 3.1014364, -641.3519],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,

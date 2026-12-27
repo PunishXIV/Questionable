@@ -14,8 +14,6 @@ internal sealed class GeneralConfigComponent : ConfigComponent
     private readonly string[] _grandCompanyNames =
         [_L("Auto"), _L("Maelstrom"), _L("Twin Adder"), _L("Immortal Flames")];
 
-    private readonly QuestRegistry _questRegistry;
-    private readonly TerritoryData _territoryData;
     private readonly PathDataUpdater _pathDataUpdater;
     private readonly IDataManager _dataManager;
     private readonly ItemBlacklistSelector _itemBlacklistSelector;
@@ -37,8 +35,6 @@ internal sealed class GeneralConfigComponent : ConfigComponent
         Configuration configuration,
         IDataManager dataManager,
         ClassJobUtils classJobUtils,
-        QuestRegistry questRegistry,
-        TerritoryData territoryData,
         PathDataUpdater pathDataUpdater,
         PluginConfigComponent plugins,
         AutoRetainerIpc autoRetainer)
@@ -46,8 +42,6 @@ internal sealed class GeneralConfigComponent : ConfigComponent
     {
         _plugins = plugins;
         _autoRetainer = autoRetainer;
-        _questRegistry = questRegistry;
-        _territoryData = territoryData;
         _pathDataUpdater = pathDataUpdater;
         _dataManager = dataManager;
         _itemBlacklistSelector = new(dataManager);
@@ -135,8 +129,9 @@ internal sealed class GeneralConfigComponent : ConfigComponent
     {
         using var _ = ImRaii.TextWrapPos(ImGui.GetWindowContentRegionMax().X);
         DrawQuesting();
+        DrawStoryQuests();
+        DrawExtraQuests();
         DrawRecovery();
-        DrawOptionalQuests();
     }
 
     public void DrawRewardsPage()
@@ -189,11 +184,11 @@ internal sealed class GeneralConfigComponent : ConfigComponent
             { "ja-jp", _L("Japanese") },
             { "zh-cn", _L("Chinese (Simplified)") },
             { "zh-tw", _L("Chinese (Traditional)") },
-            { "ko",    _L("Korean") }
+            { "ko",    _L("Korean") },
         };
         string language = Configuration.General.Language;
         // Dalamud only loads Korean / Chinese glyphs when Dalamud itself uses that language; without them the window is boxes.
-        string[] codes = languages.Keys.Where(x => x == language || CanDraw(LanguageSamples.Value.GetValueOrDefault(x, ""))).ToArray();
+        string[] codes = languages.Keys.Where(x => string.Equals(x, language, StringComparison.Ordinal) || CanDraw(LanguageSamples.Value.GetValueOrDefault(x, ""))).ToArray();
         string[] names = codes.Select(x => CanDraw(languages[x]) ? languages[x] : EnglishNames[x]).ToArray();
         Widgets.SettingRow(_L("Language"), size, () =>
         {
@@ -357,6 +352,11 @@ internal sealed class GeneralConfigComponent : ConfigComponent
             () => Configuration.General.ClearTimeManeuvers,
             value => Configuration.General.ClearTimeManeuvers = value,
             _L("Presses the buttons for you when a prompt appears in a duty or quest battle while Questionable runs. Off: you press them yourself."));
+
+        DrawSwitch(_L("Try quests without a path"),
+            () => Configuration.General.TryQuestsWithoutPath,
+            value => Configuration.General.TryQuestsWithoutPath = value,
+            _L("Also does quests nobody has made a path for, when the game's own data says clearly what to do. Nobody has tested these, so stay at your keyboard; the journal marks them with a flask. Quests with duties, quest battles or items to bring stay out."));
     }
 
     private void DrawBetweenQuests()
@@ -439,44 +439,60 @@ internal sealed class GeneralConfigComponent : ConfigComponent
             _L("After each quest Questionable runs, it sends whether the path worked. If it stopped, also the step, what went wrong, plugin versions and its last ten actions. When a quest errors, it also uploads the troubleshooting zip (Questionable's logs and settings, with your character names removed), kept for 30 days. Never your account or IP address. Reports are kept for 180 days."));
     }
 
-    private void DrawOptionalQuests()
+    private void DrawStoryQuests()
     {
-        using (QstWidgets.Section(_L("Optional quests")))
+        using IDisposable section = QstWidgets.Section(_L("Needed for the main story"));
+        DrawPickUp(_L("Pick up ARR hard mode primal quests"),
+            () => Configuration.Advanced.SkipARealmRebornHardModePrimals,
+            value => Configuration.Advanced.SkipARealmRebornHardModePrimals = value,
+            _L("Hard mode Ifrit/Garuda/Titan are required for the Patch 2.5 quest 'Good Intentions' and to start Heavensward."));
+
+        DrawPickUp(_L("Pick up Crystal Tower quests"),
+            () => Configuration.Advanced.SkipCrystalTowerRaids,
+            value => Configuration.Advanced.SkipCrystalTowerRaids = value,
+            _L("Crystal Tower raids are required for the Patch 2.55 quest 'A Time to Every Purpose' and to start Heavensward."));
+
+        if (Configuration.Advanced.SkipARealmRebornHardModePrimals || Configuration.Advanced.SkipCrystalTowerRaids)
         {
-            DrawPickUp(_L("Pick up aether currents and aether current quests"),
-                () => Configuration.Advanced.SkipAetherCurrents,
-                value => Configuration.Advanced.SkipAetherCurrents = value,
-                _L("When off, you pick up aether currents yourself, or later with an aether current preset in Priority Quests."));
-
-            DrawPickUp(_L("Pick up class/job/role quests"),
-                () => Configuration.Advanced.SkipClassJobQuests,
-                value => Configuration.Advanced.SkipClassJobQuests = value,
-                _L("ARR, Heavensward and Stormblood (level 70) skills come from these quests. Not recommended if you queue with the Duty Finder or Party Finder."));
-
-            DrawPickUp(_L("Pick up ARR hard mode primal quests"),
-                () => Configuration.Advanced.SkipARealmRebornHardModePrimals,
-                value => Configuration.Advanced.SkipARealmRebornHardModePrimals = value,
-                _L("Hard mode Ifrit/Garuda/Titan are required for the Patch 2.5 quest 'Good Intentions' and to start Heavensward."));
-
-            DrawPickUp(_L("Pick up Crystal Tower quests"),
-                () => Configuration.Advanced.SkipCrystalTowerRaids,
-                value => Configuration.Advanced.SkipCrystalTowerRaids = value,
-                _L("Crystal Tower raids are required for the Patch 2.55 quest 'A Time to Every Purpose' and to start Heavensward."));
-
-            DrawPickUp(_L("Pick up \"My Feisty Little Chocobo\""),
-                () => Configuration.Advanced.SkipFeistyLittleChocobo,
-                value => Configuration.Advanced.SkipFeistyLittleChocobo = value,
-                _L("'My Feisty Little Chocobo' lets your chocobo companion fight with you in the field. When on, it is done automatically after 'My Little Chocobo'."));
-
-            IEnumerable<string> duties = _questRegistry.LowPriorityCfcQuests
-                .Select(x => _territoryData.TryGetCfc(x.CfcId, out TerritoryData.CfcData? cfc) ? cfc.Name : null)
-                .OfType<string>();
-            DrawCheck(_L("Don't wait on optional dungeons and raids"),
-                () => Configuration.General.SkipLowPriorityDuties,
-                value => Configuration.General.SkipLowPriorityDuties = value,
-                _L("Some optional quests (aether currents, ARR alliance raids) end in a duty. When on, Questionable moves on to other quests instead of waiting for you to run it.") +
-                "\n\n" + _L("This affects the following dungeons and raids:") + "\n- " + string.Join("\n- ", duties));
+            using (ImRaii.PushColor(ImGuiCol.Text, QstTheme.Amber))
+                ImGui.TextWrapped(_L("With one of these off, you have to do those quests yourself before Heavensward."));
         }
+    }
+
+    private void DrawExtraQuests()
+    {
+        using IDisposable section = QstWidgets.Section(_L("Extras along the way"));
+        DrawPickUp(_L("Pick up aether currents and aether current quests"),
+            () => Configuration.Advanced.SkipAetherCurrents,
+            value => Configuration.Advanced.SkipAetherCurrents = value,
+            _L("When off, you pick up aether currents yourself, or later with an aether current preset in Priority Quests."));
+
+        DrawPickUp(_L("Pick up class and job quests"),
+            () => Configuration.Advanced.SkipClassJobQuests,
+            value =>
+            {
+                Configuration.Advanced.SkipRoleQuests ??= Configuration.Advanced.SkipClassJobQuests;
+                Configuration.Advanced.SkipClassJobQuests = value;
+            },
+            _L("Turning this off isn't recommended if you queue with the Duty Finder or Party Finder: ARR, Heavensward and Stormblood (level 70) skills come from these quests."));
+
+        DrawPickUp(_L("Pick up role quests"),
+            () => Configuration.Advanced.SkipRoleQuests ?? Configuration.Advanced.SkipClassJobQuests,
+            value => Configuration.Advanced.SkipRoleQuests = value,
+            _L("The Shadowbringers role quests for your current job, until you finish one role's story."));
+
+        DrawPickUp(_L("Pick up \"My Feisty Little Chocobo\""),
+            () => Configuration.Advanced.SkipFeistyLittleChocobo,
+            value => Configuration.Advanced.SkipFeistyLittleChocobo = value,
+            _L("'My Feisty Little Chocobo' lets your chocobo companion fight with you in the field. When on, it is done automatically after 'My Little Chocobo'."));
+
+        DrawCheck(_L("Pick up basic unlocks"),
+            () => Configuration.Advanced.BasicUnlocks,
+            value => Configuration.Advanced.BasicUnlocks = value,
+            _L("Four short quests at level 15-19: 'Color Your World' (dyes), 'If I Had a Glamour' (glamour), 'Rising to the Challenge' (challenge log) and 'Marvelously Mutable Materia' (materia)."));
+
+        using (ImRaii.PushColor(ImGuiCol.Text, QstTheme.TextMuted))
+            ImGui.TextWrapped(_L("Custom deliveries, delivery moogles, levequests, job unlocks and more are presets in Priority Quests."));
     }
 
     private void DrawRewardRules()

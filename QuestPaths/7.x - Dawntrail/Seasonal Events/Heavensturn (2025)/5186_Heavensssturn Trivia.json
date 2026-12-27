@@ -8,57 +8,22 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 128,
-      "Steps": [
-        {
-          "DataId": 1050357,
-          "Position": [-4.6845703, 40.000004, 73.3501],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESNYX101_05186_Q1_000_000",
-              "Answer": "TEXT_FESNYX101_05186_A1_000_000",
-              "Type": "List"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 128,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1050358,
-          "Position": [-18.143005, 44, -33.49359],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESNYX101_05186_Q2_000_000",
-              "Answer": "TEXT_FESNYX101_05186_A2_000_001",
-              "Type": "List"
-            }
-          ]
+          "Prompt": "TEXT_FESNYX101_05186_Q2_000_000",
+          "Answer": "TEXT_FESNYX101_05186_A2_000_001",
+          "Type": "List"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 128,
-      "Steps": [
-        {
-          "DataId": 1050359,
-          "Position": [-44.235962, 39.473606, -163.77509],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESNYX101_05186_Q3_000_000",
-              "Answer": "TEXT_FESNYX101_05186_A3_000_000",
-              "Type": "List"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

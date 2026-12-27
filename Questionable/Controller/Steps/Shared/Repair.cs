@@ -92,7 +92,7 @@ internal static class Repair
             if (worn.Count == 0)
                 return [];
 
-            if (worn.All(x => CanSelfRepair(dataManager, x)))
+            if (worn.TrueForAll(x => CanSelfRepair(dataManager, x)))
             {
                 logger.LogInformation("Repairing {Count} worn items with Dark Matter", worn.Count);
                 return [new Take([], belowPercent), new Done()];

@@ -12,44 +12,13 @@
       "Steps": [
         {
           "DataId": 2012065,
-          "Position": [241.01, 8.0644, 316.494],
           "InteractionType": "Interact",
-          "PickUpItemId": 2003218,
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKZF011_04266_Q1_000_000",
-              "Yes": true
-            },
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKZF011_04266_Q2_000_000",
-              "Yes": true
-            },
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKZF011_04266_Q3_000_000",
-              "Yes": true
-            }
-          ]
+          "PickUpItemId": 2003218
         },
         {
           "DataId": 2012066,
-          "Position": [246.449, 7.79675, 296.929],
           "InteractionType": "Interact",
-          "PickUpItemId": 2003219,
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKZF011_04266_Q1_000_000",
-              "Yes": true
-            },
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKZF011_04266_Q2_000_000",
-              "Yes": true
-            }
-          ]
+          "PickUpItemId": 2003219
         }
       ]
     },

@@ -12,62 +12,23 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 639,
-      "Steps": [
-        {
-          "DataId": 1020464,
-          "Position": [0.045776367, 0, -2.3041382],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Kugane] Sekiseigumi Barracks"
-        },
-        {
-          "DataId": 1020481,
-          "Position": [125.596924, 14.804411, -102.861084],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "DataId": 2007910,
-          "Position": [125.322266, 14.358704, -100.48071],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "DataId": 2008333,
-          "Position": [125.41394, 14.358704, -100.51117],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "DataId": 1020483,
-          "Position": [127.79431, 14.650923, -101.701416],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

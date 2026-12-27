@@ -5,27 +5,11 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1026849,
-          "Position": [-132.445, 3.98254, -75.0313],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1026849 (Kipih Jakkya)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "DataId": 2009661,
-          "Position": [-68.8889, -5.56609, 30.4511],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 2009661 (destination)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -47,40 +31,16 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "DataId": 2009662,
-          "Position": [115.827, 0.811487, -143.108],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 2009662 (destination)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "DataId": 1026850,
-          "Position": [-5.16432, -2.08258, -183.364],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1026850 (Cid)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1026849,
-          "Position": [-132.445, 3.98254, -75.0313],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 3159,
-          "$": "auto: todo turn-in -> 1026849 (Kipih Jakkya)"
-        }
-      ]
+      "NextQuestId": 3159,
+      "Steps": []
     }
   ]
 }

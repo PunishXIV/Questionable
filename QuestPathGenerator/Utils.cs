@@ -18,15 +18,15 @@ public static class Utils
     public static IReadOnlyList<AdditionalText> RegisterSchemas(GeneratorExecutionContext context)
     {
         AdditionalText commonAethernetShardFile =
-            context.AdditionalFiles.Single(x => Path.GetFileName(x.Path) == "common-aethernetshard.json");
+            context.AdditionalFiles.Single(x => string.Equals(Path.GetFileName(x.Path), "common-aethernetshard.json", StringComparison.Ordinal));
         AdditionalText commonAetheryteFile =
-            context.AdditionalFiles.Single(x => Path.GetFileName(x.Path) == "common-aetheryte.json");
+            context.AdditionalFiles.Single(x => string.Equals(Path.GetFileName(x.Path), "common-aetheryte.json", StringComparison.Ordinal));
         AdditionalText commonClassJobFile =
-            context.AdditionalFiles.Single(x => Path.GetFileName(x.Path) == "common-classjob.json");
+            context.AdditionalFiles.Single(x => string.Equals(Path.GetFileName(x.Path), "common-classjob.json", StringComparison.Ordinal));
         AdditionalText commonCompletionFlagsFile =
-            context.AdditionalFiles.Single(x => Path.GetFileName(x.Path) == "common-completionflags.json");
-        AdditionalText commonVector3File = context.AdditionalFiles.Single(x => Path.GetFileName(x.Path) == "common-vector3.json");
-        AdditionalText? questSchemaFile = context.AdditionalFiles.SingleOrDefault(x => Path.GetFileName(x.Path) == "quest-v2.json");
+            context.AdditionalFiles.Single(x => string.Equals(Path.GetFileName(x.Path), "common-completionflags.json", StringComparison.Ordinal));
+        AdditionalText commonVector3File = context.AdditionalFiles.Single(x => string.Equals(Path.GetFileName(x.Path), "common-vector3.json", StringComparison.Ordinal));
+        AdditionalText? questSchemaFile = context.AdditionalFiles.SingleOrDefault(x => string.Equals(Path.GetFileName(x.Path), "quest-v2.json", StringComparison.Ordinal));
 
         SchemaRegistry.Global.Register(
             new(
@@ -62,7 +62,7 @@ public static class Utils
             commonClassJobFile,
             commonCompletionFlagsFile,
             commonVector3File,
-            questSchemaFile
+            questSchemaFile,
         ];
         return jsonSchemaFiles.Where(x => x != null).Cast<AdditionalText>().ToList();
     }
@@ -76,7 +76,7 @@ public static class Utils
             if (additionalFile == null || jsonSchemaFiles.Contains(additionalFile))
                 continue;
 
-            if (Path.GetExtension(additionalFile.Path) != ".json")
+            if (!string.Equals(Path.GetExtension(additionalFile.Path), ".json", StringComparison.Ordinal))
                 continue;
 
             string name = Path.GetFileName(additionalFile.Path);
@@ -100,7 +100,7 @@ public static class Utils
             EvaluationResults evaluationResult = jsonSchema.Evaluate(node, new()
             {
                 Culture = CultureInfo.InvariantCulture,
-                OutputFormat = OutputFormat.List
+                OutputFormat = OutputFormat.List,
             });
             if (evaluationResult.HasErrors)
             {
@@ -133,7 +133,7 @@ public static class Utils
                             .Select(x =>
                                 ExpressionStatement(
                                     InvocationExpression(
-                                        IdentifierName(x.Key))))))
+                                        IdentifierName(x.Key)))))),
         ];
 
         foreach (IGrouping<string, (TId, TQuest)>? partition in partitions)

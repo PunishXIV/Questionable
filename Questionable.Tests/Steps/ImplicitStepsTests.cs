@@ -1,7 +1,13 @@
 using System.Globalization;
 using System.Numerics;
-using Lumina.Excel.Sheets;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Text.Json;
+using Questionable.AutoGen;
+using Questionable.Controller;
+using Questionable.Data;
 using Questionable.Domain;
+using Questionable.Model;
 using Questionable.Model.Questing;
 using Questionable.Tests.AutoGen;
 using Questionable.Tests.TestData;
@@ -11,57 +17,452 @@ namespace Questionable.Tests.Steps;
 
 public sealed class ImplicitStepsTests
 {
-    private static readonly Vector3 Here = new(1, 2, 3);
+    private static readonly StageTarget Near = new(EInteractionType.Interact, 300, 140, new(10, 0, 0));
+    private static readonly StageTarget Far = new(EInteractionType.Interact, 400, 140, new(50, 0, 0));
 
     [Fact]
-    public void EmptyAccept_UsesQuestGiver()
+    public void EmptyStage_TakesTarget()
     {
-        QuestRoot root = Root(0);
+        QuestRoot root = Root("""{"Sequence":2,"Steps":[]}""");
 
-        Assert.True(ImplicitSteps.Fill(root, 100, 200, Here, 132));
+        Assert.True(ImplicitSteps.Fill(root, _ => [Near]));
 
         QuestStep step = Assert.Single(root.QuestSequence[0].Steps);
-        Assert.Equal((EInteractionType.AcceptQuest, 100u, Here, 132u),
+        Assert.Equal((EInteractionType.Interact, 300u, Near.Position, 140u),
             (step.InteractionType, step.DataId!.Value, step.Position!.Value, step.TerritoryId));
+        Assert.Empty(step.CompletionQuestVariablesFlags);
+        Assert.True(root.QuestSequence[0].FromGameData);
     }
 
     [Fact]
-    public void EmptyTurnIn_OnlyBackToGiver()
+    public void SetupSteps_ComeFirstWithoutFlags()
     {
-        QuestRoot back = Root(255);
-        QuestRoot elsewhere = Root(255);
+        QuestRoot root = Root("""{"Sequence":1,"Steps":[]}""");
+        StageTarget setup = new(EInteractionType.CreateGearset, 0, 140, default) { Setup = new QuestStep(EInteractionType.CreateGearset, null, null, 140) };
 
-        Assert.True(ImplicitSteps.Fill(back, 100, 100, Here, 132));
-        Assert.False(ImplicitSteps.Fill(elsewhere, 100, 200, Here, 132));
+        Assert.True(ImplicitSteps.Fill(root, _ => [setup, Near]));
 
-        Assert.Equal(EInteractionType.CompleteQuest, Assert.Single(back.QuestSequence[0].Steps).InteractionType);
-        Assert.Empty(elsewhere.QuestSequence[0].Steps);
+        Assert.Equal([EInteractionType.CreateGearset, EInteractionType.Interact], root.QuestSequence[0].Steps.Select(x => x.InteractionType));
+        Assert.All(root.QuestSequence[0].Steps, x => Assert.Empty(x.CompletionQuestVariablesFlags));
     }
 
     [Fact]
-    public void MissingOrFilledSequences_Untouched()
+    public void SetupAlone_DoesNotFill() =>
+        Assert.False(ImplicitSteps.Fill(Root("""{"Sequence":1,"Steps":[]}"""),
+            _ => [new StageTarget(EInteractionType.CreateGearset, 0, 140, default) { Setup = new QuestStep(EInteractionType.CreateGearset, null, null, 140) }]));
+
+    [Theory]
+    [InlineData("""{"Sequence":2}""", 0)]
+    [InlineData("""{"Sequence":255}""", 1)]
+    [InlineData("""{"Sequence":1,"Steps":[{"InteractionType":"None"}]}""", 1)]
+    public void MissingOrWrittenSteps_Untouched(string json, int steps)
     {
-        QuestRoot root = new() { QuestSequence = [new() { Sequence = 1, Steps = [new QuestStep()] }] };
+        QuestRoot root = Root(json);
 
-        Assert.True(ImplicitSteps.Fill(root, 100, 100, Here, 132));
+        Assert.True(ImplicitSteps.Fill(root, _ => [Near]));
 
-        Assert.Single(root.QuestSequence);
-        Assert.Single(root.QuestSequence[0].Steps);
+        Assert.Equal(steps, root.QuestSequence[0].Steps.Count);
     }
 
     [Fact]
-    public void NoQuestGiver_ReportsUnfilled()
+    public void NoTarget_ReportsUnfilled()
     {
-        Assert.False(ImplicitSteps.Fill(Root(0), 0, 0, Here, 132));
+        QuestRoot root = Root("""{"Sequence":2,"Steps":[]}""");
+
+        Assert.False(ImplicitSteps.Fill(root, _ => []));
+        Assert.Empty(root.QuestSequence[0].Steps);
+    }
+
+    [Fact]
+    public void SeveralTargets_NearestFirst()
+    {
+        QuestRoot root = Root("""{"Sequence":1,"TerritoryId":140,"Steps":[{"InteractionType":"WalkTo","Position":[60,0,0]}]}""",
+            """{"Sequence":2,"Steps":[]}""");
+
+        Assert.True(ImplicitSteps.Fill(root, _ => [Near, Far]));
+
+        Assert.Equal([(400u, 4), (300u, 8)], Flags(root));
+    }
+
+    [Fact]
+    public void SeveralTargets_TodoBeforeDistance()
+    {
+        QuestRoot root = Root("""{"Sequence":1,"TerritoryId":140,"Steps":[{"InteractionType":"WalkTo","Position":[60,0,0]}]}""",
+            """{"Sequence":2,"Steps":[]}""");
+
+        Assert.True(ImplicitSteps.Fill(root, _ => [Near, Far with { Todo = 1 }]));
+
+        Assert.Equal([(300u, 8), (400u, 4)], Flags(root));
+    }
+
+    [Fact]
+    public void ShortEntry_MovesToStep()
+    {
+        QuestRoot root = Root("""{"Sequence":255,"DialogueChoices":[{"Type":"YesNo","Prompt":"TEXT_Q1"}],"NextQuestId":7,"Steps":[]}""");
+
+        Assert.True(ImplicitSteps.Fill(root, _ => [Near]));
+
+        QuestStep step = Assert.Single(root.QuestSequence[0].Steps);
+        Assert.Single(step.DialogueChoices);
+        Assert.Equal(new QuestId(7), step.NextQuestId);
+        Assert.Empty(root.QuestSequence[0].DialogueChoices);
+        Assert.Null(root.QuestSequence[0].NextQuestId);
+    }
+
+    [Fact]
+    public void StageAnswers_OnEveryTarget()
+    {
+        QuestRoot root = Root("""{"Sequence":2,"DialogueChoices":[{"Type":"List"},{"Type":"YesNo"}],"Steps":[]}""");
+
+        Assert.True(ImplicitSteps.Fill(root, _ => [Near, Far]));
+
+        Assert.Equal([2, 2], root.QuestSequence[0].Steps.Select(x => x.DialogueChoices.Count));
+    }
+
+    [Fact]
+    public void ShortPlace_ReplacesMarker()
+    {
+        QuestRoot root = Root("""{"Sequence":2,"Position":[7,8,9],"Steps":[]}""");
+
+        Assert.True(ImplicitSteps.Fill(root, _ => [Near]));
+
+        Assert.Equal(new Vector3(7, 8, 9), Assert.Single(root.QuestSequence[0].Steps).Position);
+        Assert.Null(root.QuestSequence[0].Position);
+    }
+
+    [Theory]
+    [InlineData(EInteractionType.Interact, true)]
+    [InlineData(EInteractionType.WalkTo, true)]
+    [InlineData(EInteractionType.Combat, false)]
+    public void ShortBattle_StartsAtTalk(EInteractionType type, bool expected)
+    {
+        QuestRoot root = Root("""{"Sequence":2,"SinglePlayerDutyOptions":{"Enabled":true,"Index":1},"Steps":[]}""");
+
+        Assert.Equal(expected, ImplicitSteps.Fill(root, _ => [Near with { Type = type }]));
+
+        Assert.Equal(expected ? 1 : 0, root.QuestSequence[0].Steps
+            .Count(x => x is { InteractionType: EInteractionType.SinglePlayerDuty, DataId: 300, SinglePlayerDutyIndex: 1 }));
+    }
+
+    [Fact]
+    public void StageSettings_MoveToStep()
+    {
+        QuestRoot root = Root("""
+            {"Sequence":2,"Comment":"Tip","Mount":false,"TargetTerritoryId":198,"DelaySecondsAtStart":2,"PointMenuChoices":[0,1],
+             "SkipConditions":{"StepIf":{"Flying":"Locked"}},"Steps":[]}
+            """);
+
+        Assert.True(ImplicitSteps.Fill(root, _ => [Near]));
+
+        QuestSequence stage = root.QuestSequence[0];
+        QuestStep step = Assert.Single(stage.Steps);
+        Assert.Equal((300u, false, (ushort)198, 2f), (step.DataId!.Value, step.Mount!.Value, step.TargetTerritoryId!.Value, step.DelaySecondsAtStart!.Value));
+        Assert.Equal("Tip", step.Comment);
+        Assert.Equal([0u, 1u], step.PointMenuChoices);
+        Assert.NotNull(step.SkipConditions);
+        Assert.Equal((null, null, null, null, 0),
+            (stage.Mount, stage.TargetTerritoryId, stage.DelaySecondsAtStart, stage.SkipConditions, stage.PointMenuChoices.Count));
+    }
+
+    [Theory]
+    [InlineData(EInteractionType.Combat, true)]
+    [InlineData(EInteractionType.Interact, false)]
+    public void StageFight_ReplacesEnemies(EInteractionType type, bool expected)
+    {
+        QuestRoot root = Root("""
+            {"Sequence":2,"ComplexCombatData":[{"DataId":7}],"CombatItemUse":{"ItemId":9,"Condition":"Health%","Value":50},"Steps":[]}
+            """);
+
+        Assert.Equal(expected, ImplicitSteps.Fill(root, _ => [Near with { Type = type, Enemies = [5] }]));
+
+        Assert.Equal(expected ? 1 : 0, root.QuestSequence[0].Steps
+            .Count(x => x is { KillEnemyDataIds.Count: 0, CombatItemUse.ItemId: 9 } && x.ComplexCombatData.Single().DataId == 7));
+    }
+
+    [Theory]
+    [InlineData(92, true)]
+    [InlineData(93, false)]
+    public void StageDuty_MustMatchGame(uint duty, bool expected)
+    {
+        QuestRoot root = Root("""{"Sequence":2,"DutyOptions":{"ContentFinderConditionId":92,"Enabled":true,"LowPriority":true},"Steps":[]}""");
+
+        Assert.Equal(expected, ImplicitSteps.Fill(root, _ => [new StageTarget(EInteractionType.Duty, 0, 0, default) { Duty = duty }]));
+
+        Assert.Equal(expected ? 1 : 0, root.QuestSequence[0].Steps.Count(x => x.DutyOptions is { LowPriority: true }));
+    }
+
+    [Fact]
+    public void DutyTarget_StaysInLastZone()
+    {
+        QuestRoot root = Root("""{"Sequence":1,"TerritoryId":140,"Steps":[{"InteractionType":"WalkTo","Position":[60,0,0]}]}""",
+            """{"Sequence":2,"Steps":[]}""");
+
+        Assert.True(ImplicitSteps.Fill(root, _ => [new StageTarget(EInteractionType.Duty, 0, 0, default) { Duty = 92 }]));
+
+        QuestStep step = Assert.Single(root.QuestSequence[1].Steps);
+        Assert.Equal((null, null, 140u, 92u, true),
+            (step.DataId, step.Position, step.TerritoryId, step.DutyOptions!.ContentFinderConditionId, step.DutyOptions.Enabled));
+    }
+
+    [Theory]
+    [InlineData("""{"Sequence":2,"Position":[7,8,9],"Steps":[]}""")]
+    [InlineData("""{"Sequence":2,"SinglePlayerDutyOptions":{"Enabled":true},"Steps":[]}""")]
+    [InlineData("""{"Sequence":2,"Mount":false,"Steps":[]}""")]
+    public void ShortEntryWithSeveralTargets_Unfilled(string json) =>
+        Assert.False(ImplicitSteps.Fill(Root(json), _ => [Near, Far]));
+
+    [Fact]
+    public void CheckedQuests_HaveNoFile()
+    {
+        CheckedQuests listed = Listed();
+        HashSet<string> files = [.. typeof(EmbeddedQuest).Assembly.GetManifestResourceNames()
+            .Where(x => x.StartsWith("QuestPaths/", StringComparison.Ordinal)).Select(x => new EmbeddedQuest(x).ShortName.Split('_', 2)[0])];
+
+        Assert.NotEmpty(listed.Quests);
+        Assert.DoesNotContain(listed.Quests.Keys, x => files.Contains(x.ToString(CultureInfo.InvariantCulture)));
+        Assert.All(listed.NotInterruptible, x => Assert.True(listed.Quests.ContainsKey(x)));
+        Assert.All(listed.NextQuests.Keys, x => Assert.True(listed.Quests.ContainsKey(x)));
+        Assert.All(listed.PickUps ?? [], x => Assert.True(listed.Quests.ContainsKey(x.Key) || files.Contains(x.Key.ToString(CultureInfo.InvariantCulture))));
+    }
+
+    [Fact]
+    public void UnclearStage_IsUnfilled()
+    {
+        QuestRoot root = ImplicitSteps.EmptyRoot([0, 1]);
+
+        Assert.False(ImplicitSteps.Fill(root, x => x == 0 ? [Near] : []));
+
+        Assert.Equal([false, true], root.QuestSequence.Select(x => x.Unfilled));
+    }
+
+    private static CheckedQuests Listed()
+    {
+        using Stream stream = typeof(EmbeddedQuest).Assembly.GetManifestResourceStream(CheckedQuests.FileName)!;
+        return CheckedQuests.Read(stream);
+    }
+
+    [GameDataFact]
+    public void Delivery_GetsSheetItem()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+        StageTargets stages = GameStages.Create(gameData);
+
+        Check(4133, EInteractionType.Craft, 35588, 0);
+        Check(4158, EInteractionType.Gather, 35603, 600);
+        Check(4165, EInteractionType.Fish, 35607, 503);
+        Check(4980, EInteractionType.Craft, 43894, 0);
+        Check(4991, EInteractionType.Gather, 43900, 600);
+        Check(4997, EInteractionType.Fish, 43903, 47);
+
+        void Check(ushort id, EInteractionType type, uint itemId, int collectability)
+        {
+            IReadOnlyList<StageTarget> targets = stages.For(id, 255);
+            QuestStep step = targets[0].Setup!;
+            GatheredItem? gathered = step.ItemsToGather.SingleOrDefault();
+
+            Assert.Equal((type, itemId, 6, collectability),
+                (step.InteractionType, step.ItemId ?? gathered!.ItemId, step.ItemCount ?? gathered!.ItemCount, gathered?.Collectability ?? 0));
+            Assert.Equal(EExtraSkipCondition.NewGamePlus, step.SkipConditions!.StepIf!.ExtraCondition);
+            Assert.Equal(EInteractionType.CompleteQuest, Assert.Single(targets.Skip(1)).Type);
+            Assert.False(stages.NeedsPath(id));
+        }
+    }
+
+    [GameDataFact]
+    public void DeliveryNpcStory_KeepsItsItem()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+
+        QuestStep step = Assert.Single(GameStages.Create(gameData).For(4136, 255).Select(x => x.Setup).OfType<QuestStep>());
+
+        Assert.Equal((35836u, 1, null), (step.ItemId!.Value, step.ItemCount!.Value, step.SkipConditions));
+    }
+
+    [GameDataFact]
+    public void HandIns_ReadFromGame()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+        StageTargets stages = GameStages.Create(gameData);
+        string[] Steps(ushort id, byte stage) => [.. stages.For(id, stage).Select(x => x.Setup ?? x.ToStep())
+            .Select(x => $"{x.InteractionType} {x.DataId ?? x.ItemId ?? x.ItemsToGather.FirstOrDefault()?.ItemId}{string.Concat(x.RequiredQuestAcceptedJob.Select(y => $" {y}"))}")];
+
+        Assert.Equal(["Gather 29517 Miner", "Gather 29543 Botanist", "Fish 29569 Fisher", "CompleteQuest 1032643"], Steps(3806, 255));
+        Assert.Equal(["Interact 1025770 DoH", "Craft 22725 DoH", "Gather 22621 Miner", "Gather 22647 Botanist", "Fish 22673 Fisher", "Interact 1025769"], Steps(3103, 2));
+        Assert.Equal(["Interact 1025642 DoH", "Craft 22726 DoH", "Gather 22622 Miner", "Gather 22648 Botanist", "Fish 22674 Fisher", "CompleteQuest 1025602"], Steps(3105, 255));
+        Assert.Equal("Interact 1044042", Steps(4607, 1)[^1]);
+        Assert.Equal(["EquipRecommended ", "Gather 5124", "CompleteQuest 1002298"], Steps(602, 255));
+        Assert.True(stages.NeedsPath(232));
+        Assert.Equal(["Craft 2670", "Craft 3322", "CompleteQuest 1003818"], Steps(590, 255));
+        Assert.Equal((5276u, 12, EItemQuality.Any), Craft(135));
+        Assert.Equal((3823u, 1, EItemQuality.HQ), Craft(593));
+
+        (uint, int, EItemQuality) Craft(ushort id)
+        {
+            QuestStep step = stages.For(id, 255)[0].Setup!;
+            return (step.ItemId!.Value, step.ItemCount!.Value, step.ItemQuality);
+        }
+    }
+
+    [GameDataFact]
+    public void RandomTargets_ReadFromGame()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+        StageTargets stages = GameStages.Create(gameData);
+        QuestRoot root = Root("""{"Sequence":1,"Steps":[]}""");
+        Assert.True(ImplicitSteps.Fill(root, x => stages.For(1234, x)));
+
+        QuestStep step = root.QuestSequence[0].Steps.Single(x => x.DataId == 2003022);
+        Assert.Equal(6, step.RequiredQuestVariables.Count);
+        Assert.Equal([(null, (byte?)2), (null, (byte?)3), (null, (byte?)5)], step.RequiredQuestVariables[1]!.Select(x => (x.High, x.Low)));
+    }
+
+    [GameDataFact]
+    public void Companions_LeftOutInGame()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+        StageTargets stages = GameStages.Create(gameData);
+        IReadOnlyList<QuestStep> Steps(ushort id, byte stage)
+        {
+            QuestRoot root = Root($"{{\"Sequence\":{stage},\"Steps\":[]}}");
+            Assert.True(ImplicitSteps.Fill(root, x => stages.For(id, x)));
+            return [.. root.QuestSequence[0].Steps];
+        }
+
+        Assert.Equal([1037078u, 1037079u], Steps(4360, 2).Select(x => x.DataId!.Value).Order());
+        Assert.Equal([1023570u], Steps(2951, 6).Select(x => x.DataId!.Value));
+        // A quest with more than eight bits keeps the first ones in another byte.
+        Assert.Equal([(4, 128), (4, 64), (4, 32), (5, 16)], Steps(852, 2).OrderBy(x => x.DataId)
+            .Select(x => x.CompletionQuestVariablesFlags).Select(x => (Byte: x.ToList().FindIndex(y => y != null), x))
+            .Select(x => (x.Byte, (x.x[x.Byte]!.High!.Value << 4) + x.x[x.Byte]!.Low!.Value)));
+        Assert.Empty(Steps(1004, 255)[0].CompletionQuestVariablesFlags);
+    }
+
+    [Theory]
+    [InlineData(140u, 140u, 212)]
+    [InlineData(212u, 212u, null)]
+    public void ZoneEntry_LeavesFromLastZone(uint from, uint zone, int? target)
+    {
+        QuestRoot root = Root("""{"Sequence":1,"Steps":[]}""", """{"Sequence":2,"Steps":[]}""", """{"Sequence":3,"Steps":[]}""");
+
+        Assert.True(ImplicitSteps.Fill(root, x => x switch
+        {
+            1 => [Near with { TerritoryId = from }],
+            2 => [new StageTarget(EInteractionType.WalkTo, 0, 212, Vector3.One) { EntersZone = true }],
+            _ => [new StageTarget(EInteractionType.Duty, 0, 0, default) { Duty = 92 }],
+        }));
+
+        QuestStep step = root.QuestSequence[1].Steps[0];
+        Assert.Equal((zone, target, target == null), (step.TerritoryId, (int?)step.TargetTerritoryId, step.Position != null));
+        Assert.Equal(212u, root.QuestSequence[2].Steps[0].TerritoryId);
+    }
+
+    [Theory]
+    [InlineData("Interact", true)]
+    [InlineData("WaitForNpcAtPosition", false)]
+    public void MissingPosition_FilledForNpcCalls(string type, bool filled)
+    {
+        QuestRoot root = Root($"{{\"Sequence\":1,\"TerritoryId\":128,\"Steps\":[{{\"DataId\":1000972,\"InteractionType\":\"{type}\"}}]}}");
+
+        Assert.True(ImplicitSteps.Place(root, (_, _) => Vector3.One));
+        Assert.Equal(filled ? Vector3.One : null, root.QuestSequence[0].Steps[0].Position);
+        root.QuestSequence[0].Steps[0].Position = null;
+        Assert.Equal(!filled, ImplicitSteps.Place(root, (_, _) => null));
+    }
+
+    [GameDataFact]
+    public void Duties_RunOnlyWhereSolo()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+        StageTargets stages = GameStages.Create(gameData);
+
+        Assert.Equal([true, true, false, false],
+        [
+            stages.Automatic(4), // Sastasha
+            stages.Automatic(92), // the Labyrinth of the Ancients
+            stages.Automatic(220), // Dun Scaith
+            stages.Automatic(886), // Mount Ordeals
+        ]);
+    }
+
+    [GameDataFact]
+    public void FirstGear_OnlyForNewClasses()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+        StageTargets stages = GameStages.Create(gameData);
+        string[] Steps(ushort id) => [.. stages.For(id, 0).Select(x => x.Setup ?? x.ToStep()).Select(x => $"{x.InteractionType} {x.ItemId}".Trim())];
+
+        Assert.Equal(["EquipItem 2314", "CreateGearset", "EquipRecommended", "UpdateGearset", "AcceptQuest"], Steps(205));
+        Assert.Equal(["EquipItem 4544", "UpdateGearset", "AcceptQuest"], Steps(1050));
+        Assert.Equal(["EquipItem 4550", "CreateGearset", "EquipRecommended", "UpdateGearset", "AcceptQuest"], Steps(1098));
+        Assert.Equal(["EquipItem 20388", "CreateGearset", "UseItem 20620", "EquipRecommended", "UpdateGearset", "AcceptQuest"], Steps(2560));
+        Assert.Equal(["AcceptQuest"], Steps(3019));
+        Assert.Equal(["AcceptQuest"], Steps(1055));
+    }
+
+    [GameDataFact]
+    public void FieldZone_EntersFirst()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+        StageTargets stages = GameStages.Create(gameData);
+        string[] Steps(ushort id, byte stage) => [.. stages.For(id, stage).Select(x => x.Setup ?? x.ToStep())
+            .Select(x => $"{x.InteractionType} {x.DataId} {x.SkipConditions?.StepIf?.InTerritory.FirstOrDefault()}".Trim())];
+
+        Assert.Equal(["Interact 1032080 920", "AcceptQuest 1032428"], Steps(3942, 0));
+        Assert.Equal(["Interact 1032080 975", "CompleteQuest 1036752"], Steps(4084, 255));
+        Assert.Equal(["AcceptQuest 1000254"], Steps(1067, 0));
+    }
+
+    [GameDataFact]
+    public void PickUp_AcceptsAtQuestGiver()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+
+        QuestStep step = GameStages.Create(gameData).PickUp(1431)!.Value.Setup!;
+
+        Assert.Equal((EInteractionType.AcceptQuest, 1005411u, 128u), (step.InteractionType, step.DataId!.Value, step.TerritoryId));
+        Assert.Equal(new QuestId(1431), step.PickUpQuestId);
+        Assert.Null(GameStages.Create(gameData).PickUp(65000));
+    }
+
+    [GameDataFact]
+    public void PickUps_AlsoForQuestWithFile()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+        var registry = (QuestRegistry)RuntimeHelpers.GetUninitializedObject(typeof(QuestRegistry));
+        Set("_stageTargets", GameStages.Create(gameData));
+        Set("_quests", new Dictionary<ElementId, Quest>());
+        Set("_listed", new CheckedQuests([], [], [], new() { [801] = new() { [1] = [802] } }));
+        QuestInfo info = TestQuestInfo.Create(801);
+
+        typeof(QuestRegistry).GetMethod("AddQuest", BindingFlags.Instance | BindingFlags.NonPublic,
+                [typeof(ElementId), typeof(QuestRoot), typeof(IQuestInfo), typeof(Quest.ESource), typeof(bool)])!
+            .Invoke(registry, [info.QuestId, ImplicitSteps.EmptyRoot([1]), info, Quest.ESource.ProjectDirectory, false]);
+
+        Assert.True(registry.TryGetQuest(info.QuestId, out Quest? quest));
+        IList<QuestStep> steps = quest.Root.QuestSequence[0].Steps;
+        Assert.Equal(new QuestId(802), steps[0].PickUpQuestId);
+        Assert.True(steps.Count > 1);
+
+        void Set(string field, object value) =>
+            typeof(QuestRegistry).GetField(field, BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(registry, value);
     }
 
     [GameDataFact]
     public void ShippedEmptySequences_AreFillable()
     {
-        using var gameData = new Lumina.GameData(GameDataFixture.FindInstalledSqPackDirectory()
-                                                 ?? Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar)!);
-        var quests = gameData.GetExcelSheet<Lumina.Excel.Sheets.Quest>()!;
-        var levels = gameData.GetExcelSheet<Level>()!;
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+        StageTargets stages = GameStages.Create(gameData);
         int checkedSequences = 0;
         foreach (string resource in typeof(EmbeddedQuest).Assembly.GetManifestResourceNames()
                      .Where(x => x.StartsWith("QuestPaths/", StringComparison.Ordinal) && x.EndsWith(".json", StringComparison.Ordinal)))
@@ -69,21 +470,27 @@ public sealed class ImplicitStepsTests
             var embedded = new EmbeddedQuest(resource);
             if (!ushort.TryParse(embedded.ShortName.Split('_', 2)[0], NumberStyles.None, CultureInfo.InvariantCulture, out ushort id))
                 continue;
-            var root = QuestTestData.LoadQuest(new QuestId(id), embedded).Root;
-            if (!root.QuestSequence.Any(x => x.Steps.Count == 0))
-                continue;
-
-            var quest = quests.GetRow(65536u + id);
-            var level = levels.GetRowOrDefault(quest.IssuerLocation.RowId);
-            Assert.True(level != null, $"{embedded.ShortName}: no issuer location");
-            Assert.True(ImplicitSteps.Fill(root, quest.IssuerStart.RowId, quest.TargetEnd.RowId,
-                    new(level.Value.X, level.Value.Y, level.Value.Z), level.Value.Territory.RowId),
-                $"{embedded.ShortName}: game data can't fill its empty sequence");
-            checkedSequences++;
+            using Stream stream = embedded.OpenStream();
+            var root = JsonSerializer.Deserialize<QuestRoot>(stream)!;
+            Assert.True(ImplicitSteps.Place(root, stages.SpotOf), $"{embedded.ShortName}: a step has no position and the game data doesn't know it either");
+            Assert.True(ImplicitSteps.Fill(root, x => stages.For(id, x)), $"{embedded.ShortName}: game data can't fill its empty sequence");
+            checkedSequences += root.QuestSequence.Count(x => x.FromGameData);
         }
 
-        Assert.True(checkedSequences > 3000, string.Create(CultureInfo.InvariantCulture, $"Only {checkedSequences} paths with empty sequences were checked"));
+        CheckedQuests listed = Listed();
+        foreach (ushort id in listed.Quests.Keys)
+        {
+            QuestRoot root = listed.CreateRoot(id, stages.Stages(id));
+            Assert.True(root.QuestSequence.Count > 0 && ImplicitSteps.Fill(root, x => stages.For(id, x)), $"{id}: game data can't fill this checked quest");
+            checkedSequences += root.QuestSequence.Count;
+        }
+
+        Assert.True(checkedSequences > 15000, string.Create(CultureInfo.InvariantCulture, $"Only {checkedSequences} empty sequences were checked"));
     }
 
-    private static QuestRoot Root(byte sequence) => new() { QuestSequence = [new() { Sequence = sequence }] };
+    private static IEnumerable<(uint, int)> Flags(QuestRoot root) =>
+        root.QuestSequence[1].Steps.Select(x => (x.DataId!.Value, (int)x.CompletionQuestVariablesFlags[5]!.High!.Value));
+
+    private static QuestRoot Root(params string[] sequences) =>
+        new() { QuestSequence = [.. sequences.Select(x => JsonSerializer.Deserialize<QuestSequence>(x)!)] };
 }

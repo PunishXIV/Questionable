@@ -26,7 +26,15 @@ internal static class QuestClipboard
             string decoded = Encoding.UTF8.GetString(Convert.FromBase64String(text[prefix.Length..]));
             return [.. decoded.Split(Separator).Select(ElementId.FromString)];
         }
-        catch (Exception)
+        catch (FormatException)
+        {
+            return [];
+        }
+        catch (OverflowException)
+        {
+            return [];
+        }
+        catch (ArgumentException)
         {
             return [];
         }

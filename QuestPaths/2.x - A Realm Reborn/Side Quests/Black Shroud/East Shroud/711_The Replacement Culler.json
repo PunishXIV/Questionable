@@ -8,42 +8,16 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 152,
-      "Steps": [
-        {
-          "DataId": 1000619,
-          "Position": [-209.0639, 22.813372, 245.34973],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 152,
-      "Steps": [
-        {
-          "Position": [-171.7635, 0.59028566, 153.80334],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 38,
-              "MinimumKillCount": 6
-            }
-          ]
-        }
-      ]
+      "Position": [-171.7635, 0.59028566, 153.80334],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 152,
-      "Steps": [
-        {
-          "DataId": 1000619,
-          "Position": [-209.0639, 22.813372, 245.34973],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

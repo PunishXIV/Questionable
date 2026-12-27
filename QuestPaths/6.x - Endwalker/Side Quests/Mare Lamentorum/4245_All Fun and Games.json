@@ -6,55 +6,26 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1041797,
-          "Position": [-39.68878, -132.94643, -543.23645],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1041798,
-          "Position": [-500.41965, -154.95404, -610.3151],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 2012595,
-          "Position": [-499.38205, -154.95538, -608.69763],
-          "InteractionType": "Snipe",
-          "Comment": "Shoot the targets in the scene"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 959,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1041798,
-          "Position": [-500.41965, -154.95404, -610.3151],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_AKTKZE006_04245_Q1_000_000",
-              "Answer": "TEXT_AKTKZE006_04245_A1_000_003",
-              "Type": "List"
-            }
-          ]
+          "Prompt": "TEXT_AKTKZE006_04245_Q1_000_000",
+          "Answer": "TEXT_AKTKZE006_04245_A1_000_003",
+          "Type": "List"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,

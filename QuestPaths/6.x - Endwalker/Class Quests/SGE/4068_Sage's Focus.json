@@ -5,143 +5,43 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 134,
-      "Steps": [
-        {
-          "InteractionType": "UseItem",
-          "ItemId": 35873,
-          "Position": [-25.441345, 42.597717, 162.65016],
-          "Comment": "Try to use the coffer Bookwyrm's Attire Coffer (IL 385)",
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": true
-              }
-            }
-          }
-        },
-        {
-          "InteractionType": "EquipItem",
-          "ItemId": 35778,
-          "Comment": "Try to Equip Stonegold Milpreves",
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": true
-              }
-            }
-          }
-        },
-        {
-          "InteractionType": "CreateGearset",
-          "SkipConditions": {"StepIf": {"ExtraCondition": "NewGamePlus"}}
-        },
-        {
-          "InteractionType": "EquipRecommended",
-          "SkipConditions": {"StepIf": {"ExtraCondition": "NewGamePlus"}}
-        },
-        {
-          "InteractionType": "UpdateGearset",
-          "SkipConditions": {"StepIf": {"ExtraCondition": "NewGamePlus"}}
-        },
-        {
-          "DataId": 1039265,
-          "Position": [-27.542603, 42.597717, 163.7445],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1039244,
-          "Position": [62.05847, 207, 49.332397],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 2011759,
-          "Position": [20.065613, 215.44214, -108.171265],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1039246,
-          "Position": [71.64111, 213.03185, -110.7348],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1039247,
-          "Position": [68.7113, 212.84532, -109.9718],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1039248,
-          "Position": [-612.2988, 146.86842, 42.435303],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1039248,
-          "Position": [-612.2988, 146.86842, 42.435303],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {"Enabled": true}
-        }
-      ]
+      "SinglePlayerDutyOptions": {"Enabled": true},
+      "Steps": []
     },
     {
       "Sequence": 7
     },
     {
       "Sequence": 8,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1039248,
-          "Position": [-612.2988, 146.86842, 42.435303],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1039249,
-          "Position": [0.3508911, 210.99998, -17.746277],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

@@ -12,49 +12,27 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 1030826,
-          "Position": [-235.70612, 15.298737, -34.28705],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 817,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1031190,
-          "Position": [-234.394, 15.6813, -35.3247],
-          "InteractionType": "Emote",
-          "Emote": "doubt",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKZE014_03448_Q1_000_000",
-              "Answer": "TEXT_LUCKZE014_03448_A1_000_001"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKZE014_03448_Q1_000_000",
-              "Answer": "TEXT_LUCKZE014_03448_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKZE014_03448_Q1_000_000",
+          "Answer": "TEXT_LUCKZE014_03448_A1_000_001"
+        },
+        {
+          "Type": "List",
+          "Prompt": "TEXT_LUCKZE014_03448_Q1_000_000",
+          "Answer": "TEXT_LUCKZE014_03448_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 1031191,
-          "Position": [-124.193, -19.0535, 282.856],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

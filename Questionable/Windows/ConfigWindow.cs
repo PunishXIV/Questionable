@@ -71,7 +71,7 @@ internal sealed class ConfigWindow
         SizeConstraints = new WindowSizeConstraints
         {
             MinimumSize = new(400, 400),
-            MaximumSize = default
+            MaximumSize = default,
         };
 
         AddSponsorButton();
@@ -98,15 +98,15 @@ internal sealed class ConfigWindow
 
         _menu.Draw(_pages, ref page, QstWidgets.MenuTexts, _gameIcons.PluginIcon(), search: true,
             _matches?.ToDictionary(x => x.Key, x => x.Value.Hits, StringComparer.Ordinal));
-        if (page != WindowConfig.Page || _menu.Collapsed != WindowConfig.MenuCollapsed)
+        if (!string.Equals(page, WindowConfig.Page, StringComparison.Ordinal) || _menu.Collapsed != WindowConfig.MenuCollapsed)
         {
-            QstWidgets.ScrollToMark |= page != WindowConfig.Page && _matches != null;
+            QstWidgets.ScrollToMark |= !string.Equals(page, WindowConfig.Page, StringComparison.Ordinal) && _matches != null;
             WindowConfig.Page = page;
             WindowConfig.MenuCollapsed = _menu.Collapsed;
             SaveWindowConfig();
         }
 
-        using Genesis.SideMenu.PageScope content = QstWidgets.MenuPage(_menu, _pages.First(x => x.Id == page).Label, SaveTheme);
+        using Genesis.SideMenu.PageScope content = QstWidgets.MenuPage(_menu, _pages.First(x => string.Equals(x.Id, page, StringComparison.Ordinal)).Label, SaveTheme);
         if (!content.Visible)
             return;
 
@@ -148,7 +148,7 @@ internal sealed class ConfigWindow
 
         if (_matches == null)
             BuildIndex();
-        if (_matches != null && query == _matchedFor)
+        if (_matches != null && string.Equals(query, _matchedFor, StringComparison.Ordinal))
             return false;
 
         _matches = Match(_index, query);
@@ -167,7 +167,7 @@ internal sealed class ConfigWindow
         {
             if (child)
             {
-                foreach (Genesis.MenuPage page in _pages.Where(x => x.Id != "About"))
+                foreach (Genesis.MenuPage page in _pages.Where(x => !string.Equals(x.Id, "About", StringComparison.Ordinal)))
                 {
                     string? card = null;
                     int start = _index.Count;
@@ -175,7 +175,7 @@ internal sealed class ConfigWindow
                     LocalizeShortcut.Recorder = text => _index.Add((page.Id, card, text));
                     QstWidgets.CardStarted = title =>
                     {
-                        if (_index.Count > start && _index[^1].Text == title)
+                        if (_index.Count > start && string.Equals(_index[^1].Text, title, StringComparison.Ordinal))
                             _index[^1] = (page.Id, title, title);
                         card = title;
                     };

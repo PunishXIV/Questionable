@@ -10,16 +10,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "$": "May need possible consideration for non-flying route to avoid a possible A-rank?",
-          "DataId": 1009295,
-          "Position": [97.09314, 27.238445, -352.55975],
-          "InteractionType": "CompleteQuest"
-        }
-      ],
-      "$": "Possible consideration to have other quests at the Bonfire (Waking the Spirit, Melding Materia Muchly, Marvelously Mutable Materia) as NextQuestIds?"
+      "Steps": []
     }
   ]
 }

@@ -34,7 +34,7 @@ internal sealed class CustomDeliveryComponent(
         using (QstWidgets.Section(_L("This week")))
             DrawWeek(order, rows);
 
-        ImGui.TextDisabled(_L("Deliver: what Satisfy does for that NPC (craft, gather or fish). Amber items are this week's bonus."));
+        ImGui.TextDisabled(_L("Deliver: what Satisfy does for that NPC (craft, gather or fish). Amber items are this week's bonus. Satisfy picks the job from its own settings."));
 
         using ImRaii.TableDisposable table = ImRaii.Table("CustomDeliveries", 9,
             ImGuiTableFlags.RowBg | ImGuiTableFlags.BordersInnerH | ImGuiTableFlags.SizingFixedFit |

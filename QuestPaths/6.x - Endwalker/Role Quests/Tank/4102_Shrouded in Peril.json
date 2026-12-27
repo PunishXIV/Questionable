@@ -5,113 +5,41 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 963,
-      "Steps": [
-        {
-          "DataId": 1038397,
-          "Position": [-178.97314, 4.05, -74.69299],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKBA101_04102_Q1_000_000",
-              "Answer": "TEXT_AKTKBA101_04102_A1_000_001"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 132,
-      "Steps": [
-        {
-          "DataId": 1038398,
-          "Position": [-69.41333, -0.5033642, 5.0201416],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1002780,
-          "Position": [-89.79938, -45.331417, 195.88],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1038405,
-          "Position": [-42.46588, -40.94998, 171.06885],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1038408,
-          "Position": [55.039307, -39.472065, 234.72949],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "Position": [201.86879, -27.880434, 171.45041],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            14016
-          ]
-        }
-      ]
+      "Position": [201.86879, -27.880434, 171.45041],
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1038410,
-          "Position": [201.49536, -27.91251, 171.61816],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1038403,
-          "Position": [-43.442444, -40.94998, 172.22852],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 132,
-      "Steps": [
-        {
-          "DataId": 1038411,
-          "Position": [-69.41333, -0.5033642, 5.0201416],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 4103
-        }
-      ]
+      "NextQuestId": 4103,
+      "Steps": []
     }
   ]
 }

@@ -15,7 +15,6 @@
         },
         {
           "DataId": 1000101,
-          "Position": [25.04, -8.01103, 108.11],
           "InteractionType": "AcceptQuest"
         }
       ]
@@ -28,7 +27,6 @@
           "Comment": "Accept Trial Leve",
           "$": "Leve: Too Close to Home",
           "DataId": 1000105,
-          "Position": [55.005, -6.00002, 40.8088],
           "InteractionType": "Interact"
         }
       ]
@@ -46,14 +44,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1000105,
-          "Position": [55.005, -6.00002, 40.8088],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

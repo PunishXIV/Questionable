@@ -13,14 +13,12 @@
       "Steps": [
         {
           "DataId": 2003060,
-          "Position": [-112.962585, -0.16790771, -125.93274],
           "InteractionType": "UseItem",
           "ItemId": 2001164,
           "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 4}]
         },
         {
           "DataId": 2003062,
-          "Position": [-69.65747, -1.3886108, -89.52472],
           "InteractionType": "UseItem",
           "ItemId": 2001164,
           "RequiredQuestVariables": [null,null,null,null,[
@@ -30,7 +28,6 @@
         },
         {
           "DataId": 2003061,
-          "Position": [-152.42242, 5.4473877, -99.443054],
           "InteractionType": "UseItem",
           "ItemId": 2001164,
           "RequiredQuestVariables": [null,null,null,null,[
@@ -40,7 +37,6 @@
         },
         {
           "DataId": 2003065,
-          "Position": [-158.46503, 6.454529, -3.830017],
           "InteractionType": "UseItem",
           "ItemId": 2001164,
           "RequiredQuestVariables": [null,null,null,null,[
@@ -50,7 +46,6 @@
         },
         {
           "DataId": 2003064,
-          "Position": [-179.21729, 7.1869507, 98.22229],
           "InteractionType": "UseItem",
           "ItemId": 2001164,
           "RequiredQuestVariables": [null,null,null,null,[

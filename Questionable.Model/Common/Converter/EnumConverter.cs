@@ -21,7 +21,7 @@ where T : Enum
         }
         else
         {
-            var missing = Enum.GetValues(typeof(T)).Cast<T>().Where(v => !values.ContainsKey(v) && v.ToString() != "None").ToList();
+            var missing = Enum.GetValues(typeof(T)).Cast<T>().Where(v => !values.ContainsKey(v) && !string.Equals(v.ToString(), "None", StringComparison.Ordinal)).ToList();
             if (shard != null && typeof(T) == typeof(EAetheryteLocation))
             {
                 bool wantShard = shard.Value;

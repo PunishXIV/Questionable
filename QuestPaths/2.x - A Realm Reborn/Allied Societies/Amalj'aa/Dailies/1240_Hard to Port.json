@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 146,
-      "Steps": [
-        {
-          "DataId": 1005745,
-          "Position": [22.720581, 4.240738, -443.07623],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -24,77 +17,55 @@
       "Steps": [
         {
           "DataId": 2003048,
-          "Position": [-136.85822, 18.753235, 116.50256],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null, null, [{"Low": 1}, {"Low": 2}], null, null, null]
         },
         {
           "DataId": 2003049,
-          "Position": [-121.78229, 28.732666, 140.33716],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null, null, [{"Low": 3}], null, null, null]
         },
         {
           "DataId": 2003050,
-          "Position": [-91.96619, 43.07617, 156.84741],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null, null, [{"Low": 4}, {"Low": 5}], null, null, null],
           "CompletionQuestVariablesFlags": [null,null,null,null,{"High": 2},null]
         },
         {
           "DataId": 2003051,
-          "Position": [-55.40558, 42.526855, 192.18738],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null, null, [{"Low": 1}, {"Low": 3}, {"Low": 4}], null, null, null]
         },
         {
           "DataId": 2003052,
-          "Position": [6.668152, 36.9115, 207.01917],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null, null, [{"Low": 2}, {"Low": 5}], null, null, null],
           "CompletionQuestVariablesFlags": [null,null,null,null,{"Low": 8},null]
         },
         {
           "DataId": 2003053,
-          "Position": [73.31958, 31.784546, 153.76514],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null, null, [{"Low": 1}], null, null, null]
         },
         {
           "DataId": 2003054,
-          "Position": [79.42322, 25.802979, 208.66711],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null, null, [{"Low": 2}, {"Low": 4}], null, null, null]
         },
         {
           "DataId": 2003055,
-          "Position": [106.889404, 14.602844, 147.53943],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null, null, [{"Low": 3}, {"Low": 5}], null, null, null]
         },
         {
-          "Position": [135.42383, 8.102478, 178.36267],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [2456]
-        },
-        {
           "DataId": 2003056,
-          "Position": [135.42383, 8.102478, 178.36267],
           "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 3,
-      "TerritoryId": 146,
-      "Steps": [
-        {
-          "DataId": 1005745,
-          "Position": [22.720581, 4.240738, -443.07623],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

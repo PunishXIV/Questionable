@@ -10,72 +10,20 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 129,
-      "Steps": [
-        {
-          "Comment": "Speak with Tocktix",
-          "DataId": 1003628,
-          "Position": [-184.75, 4, 169.295],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 129,
-      "Steps": [
-        {
-          "Comment": "Speak with Wawalago",
-          "DataId": 1000856,
-          "Position": [-154.26854, 3.9999998, 200.34163],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 129,
-      "Steps": [
-        {
-          "InteractionType": "PurchaseItem",
-          "ItemId": 2596,
-          "ItemCount": 99
-        },
-        {
-          "Position": [567.9441, 17.553452, 409.69577],
-          "TerritoryId": 137,
-          "InteractionType": "WalkTo"
-        },
-        {
-          "Comment": "Fish for 10x Fullmoon Sardine\nTimed fish: Only available 18:00-06:00 ET",
-          "TerritoryId": 137,
-          "InteractionType": "Fish",
-          "ItemsToGather": [
-            {
-              "ItemId": 4898,
-              "ItemCount": 10
-            }
-          ]
-        },
-        {
-          "Comment": "Deliver Fullmoon Sardines to Tocktix",
-          "DataId": 1003628,
-          "Position": [-184.75, 4, 169.295],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 129,
-      "Steps": [
-        {
-          "DataId": 1000857,
-          "Position": [-165.27, 5.23383, 164.294],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 1115
-        }
-      ]
+      "NextQuestId": 1115,
+      "Steps": []
     }
   ]
 }

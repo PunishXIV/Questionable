@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 1016844,
-          "Position": [-743.0991, -117.75057, 574.85315],
           "InteractionType": "Interact"
         },
         {
@@ -30,96 +29,35 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 1016844,
-          "Position": [-743.0991, -117.75057, 574.85315],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 1016845,
-          "Position": [508.72046, 77.65831, 119.21863],
-          "TerritoryId": 399,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012097,
-          "Position": [73.3501, 205.88956, 23.483582],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012132,
-          "Position": [43.015137, 206.04718, 56.50415],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1016996,
-          "Position": [-85.80151, 100.87653, -325.185],
-          "TerritoryId": 399,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 1011928,
-          "Position": [73.19751, -49.19563, -139.05548],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 8,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 1016848,
-          "Position": [286.7627, -112.2676, 424.55164],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 9,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 1016848,
-          "Position": [286.7627, -112.2676, 424.55164],
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_BANGNA003_02257_SYSTEM_100_096"
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

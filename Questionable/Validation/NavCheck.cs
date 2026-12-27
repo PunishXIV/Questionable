@@ -68,7 +68,7 @@ internal sealed class NavCheck(
                 {
                     token.ThrowIfCancellationRequested();
                     string result = await Check(step.TerritoryId, step.Position!.Value, token).ConfigureAwait(false);
-                    if (result != "ok")
+                    if (!string.Equals(result, "ok", StringComparison.Ordinal))
                         unreachable++;
                     rows.Add(string.Join('\t', result, quest.Id, sequence.Sequence, stepId, step.InteractionType,
                         TerritoryData.GetNameAndId(step.TerritoryId),

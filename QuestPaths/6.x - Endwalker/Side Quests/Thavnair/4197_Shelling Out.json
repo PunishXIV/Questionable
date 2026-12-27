@@ -9,17 +9,8 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "Position": [13.657948, 1.6567476, 631.81714],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "KillEnemyDataIds": [
-            13527
-          ]
-        }
-      ]
+      "Position": [13.657948, 1.6567476, 631.81714],
+      "Steps": []
     },
     {
       "Sequence": 255,

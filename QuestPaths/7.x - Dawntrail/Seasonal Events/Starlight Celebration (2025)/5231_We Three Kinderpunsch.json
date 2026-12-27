@@ -8,187 +8,54 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1054363,
-          "Position": [-53.97119, 5.798081, -100.93848],
-          "TargetTerritoryId": 1309,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1309,
-      "Steps": [
-        {
-          "DataId": 1054362,
-          "Position": [15.182739, 0.0017376093, -24.643372],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1054367,
-          "Position": [86.045654, 5.995377, -91.844055],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            {
-              "High": 2
-            }
-          ]
-        },
-        {
-          "DataId": 1054366,
-          "Position": [159.2279, 15.699927, -117.93707],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            {
-              "High": 4
-            }
-          ]
-        },
-        {
-          "DataId": 1054365,
-          "Position": [161.6388, 15.499999, -61.997437],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            {
-              "High": 8
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1054361,
-          "Position": [-50.06488, 6.4999995, -89.58569],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 1309,
-      "Steps": [
-        {
-          "DataId": 1054370,
-          "Position": [-13.01593, 0.0015269257, 24.429688],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            {
-              "High": 4
-            }
-          ]
-        },
-        {
-          "DataId": 1054369,
-          "Position": [7.7973022, 0.0028544795, -15.701599],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            {
-              "High": 8
-            }
-          ]
-        },
-        {
-          "DataId": 1054371,
-          "Position": [18.661804, 2.0028546, -93.0343],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            {
-              "High": 2
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 1309,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1054374,
-          "Position": [11.48999, 0.0028544795, -12.64978],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESXMX101_05231_Q2_000_000",
-              "Answer": "TEXT_FESXMX101_05231_A2_000_001",
-              "Type": "List"
-            },
-            {
-              "Prompt": "TEXT_FESXMX101_05231_SYSTEM_000_124",
-              "Type": "YesNo",
-              "Yes": true
-            },
-            {
-              "Prompt": "TEXT_FESXMX101_05231_Q3_000_000",
-              "Answer": "TEXT_FESXMX101_05231_A3_000_003",
-              "Type": "List"
-            },
-            {
-              "Prompt": "TEXT_FESXMX101_05231_Q4_000_000",
-              "Answer": "TEXT_FESXMX101_05231_A4_000_002",
-              "Type": "List"
-            },
-            {
-              "Prompt": "TEXT_FESXMX101_05231_Q5_000_000",
-              "Answer": "TEXT_FESXMX101_05231_A5_000_003",
-              "Type": "List"
-            },
-            {
-              "Prompt": "TEXT_FESXMX101_05231_Q6_000_000",
-              "Answer": "TEXT_FESXMX101_05231_A6_000_001",
-              "Type": "List"
-            },
-            {
-              "Prompt": "TEXT_FESXMX101_05231_Q7_000_000",
-              "Answer": "TEXT_FESXMX101_05231_A7_000_002",
-              "Type": "List"
-            }
-          ]
+          "Prompt": "TEXT_FESXMX101_05231_Q3_000_000",
+          "Answer": "TEXT_FESXMX101_05231_A3_000_003",
+          "Type": "List"
+        },
+        {
+          "Prompt": "TEXT_FESXMX101_05231_Q4_000_000",
+          "Answer": "TEXT_FESXMX101_05231_A4_000_002",
+          "Type": "List"
+        },
+        {
+          "Prompt": "TEXT_FESXMX101_05231_Q5_000_000",
+          "Answer": "TEXT_FESXMX101_05231_A5_000_003",
+          "Type": "List"
+        },
+        {
+          "Prompt": "TEXT_FESXMX101_05231_Q6_000_000",
+          "Answer": "TEXT_FESXMX101_05231_A6_000_001",
+          "Type": "List"
+        },
+        {
+          "Prompt": "TEXT_FESXMX101_05231_Q7_000_000",
+          "Answer": "TEXT_FESXMX101_05231_A7_000_002",
+          "Type": "List"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,

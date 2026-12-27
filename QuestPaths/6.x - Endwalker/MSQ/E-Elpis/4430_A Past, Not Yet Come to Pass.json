@@ -9,125 +9,65 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 961,
-      "Steps": [
-        {
-          "DataId": 1040112,
-          "Position": [-586.5721, 167.99568, -265.49176],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 961,
-      "Steps": [
-        {
-          "DataId": 1040112,
-          "Position": [-586.5721, 167.99568, -265.49176],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 961,
-      "Steps": [
-        {
-          "DataId": 1040115,
-          "Position": [-595.0561, 159.70364, -175.24994],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 961,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1040116,
-          "Position": [-578.4542, 159.66537, -173.75458],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKME112_04430_Q1_000_072",
-              "Yes": true
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKME112_04430_Q2_000_076",
-              "Answer": "TEXT_AKTKME112_04430_A2_000_077"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKME112_04430_Q3_000_089",
-              "Answer": "TEXT_AKTKME112_04430_A3_000_091"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKME112_04430_Q4_000_098",
-              "Answer": "TEXT_AKTKME112_04430_A4_000_099"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKME112_04430_Q2_000_076",
+          "Answer": "TEXT_AKTKME112_04430_A2_000_077"
+        },
+        {
+          "Type": "List",
+          "Prompt": "TEXT_AKTKME112_04430_Q3_000_089",
+          "Answer": "TEXT_AKTKME112_04430_A3_000_091"
+        },
+        {
+          "Type": "List",
+          "Prompt": "TEXT_AKTKME112_04430_Q4_000_098",
+          "Answer": "TEXT_AKTKME112_04430_A4_000_099"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 961,
-      "Steps": [
-        {
-          "DataId": 1040115,
-          "Position": [-595.0561, 159.70364, -175.24994],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 961,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1040117,
-          "Position": [-442.43536, 140.56909, -155.5047],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKME112_04430_Q5_000_152",
-              "Yes": true
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKME112_04430_Q6_000_154",
-              "Answer": "TEXT_AKTKME112_04430_A6_000_156"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKME112_04430_Q7_000_168",
-              "Answer": "TEXT_AKTKME112_04430_A7_000_170"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKME112_04430_Q8_000_181",
-              "Answer": "TEXT_AKTKME112_04430_A8_000_182"
-            }
-          ],
-          "Comment": "Talk (2, 2, 1)"
+          "Type": "List",
+          "Prompt": "TEXT_AKTKME112_04430_Q6_000_154",
+          "Answer": "TEXT_AKTKME112_04430_A6_000_156"
+        },
+        {
+          "Type": "List",
+          "Prompt": "TEXT_AKTKME112_04430_Q7_000_168",
+          "Answer": "TEXT_AKTKME112_04430_A7_000_170"
+        },
+        {
+          "Type": "List",
+          "Prompt": "TEXT_AKTKME112_04430_Q8_000_181",
+          "Answer": "TEXT_AKTKME112_04430_A8_000_182"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 961,
-      "Steps": [
-        {
-          "DataId": 1040115,
-          "Position": [-595.0561, 159.70364, -175.24994],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

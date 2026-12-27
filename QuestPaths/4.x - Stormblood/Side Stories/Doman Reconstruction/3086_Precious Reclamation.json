@@ -9,64 +9,38 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 1006530,
-          "Position": [21.927185, 20.746975, -682.06305],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 1025287,
-          "Position": [64.34729, 31.199963, -754.0246],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 156,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 2009436,
-          "Position": [70.05408, 30.746826, -722.86566],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_STMBDY501_03086_Q1_000_091",
-              "Yes": true
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_STMBDY501_03086_Q2_000_097",
-              "Answer": "TEXT_STMBDY501_03086_A2_000_100"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_STMBDY501_03086_Q3_000_118",
-              "Answer": "TEXT_STMBDY501_03086_A3_000_119"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_STMBDY501_03086_Q4_000_134",
-              "Answer": "TEXT_STMBDY501_03086_A4_000_136"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_STMBDY501_03086_Q5_000_156",
-              "Answer": "TEXT_STMBDY501_03086_A5_000_158"
-            }
-          ],
-          "NextQuestId": 3087
+          "Type": "List",
+          "Prompt": "TEXT_STMBDY501_03086_Q2_000_097",
+          "Answer": "TEXT_STMBDY501_03086_A2_000_100"
+        },
+        {
+          "Type": "List",
+          "Prompt": "TEXT_STMBDY501_03086_Q3_000_118",
+          "Answer": "TEXT_STMBDY501_03086_A3_000_119"
+        },
+        {
+          "Type": "List",
+          "Prompt": "TEXT_STMBDY501_03086_Q4_000_134",
+          "Answer": "TEXT_STMBDY501_03086_A4_000_136"
+        },
+        {
+          "Type": "List",
+          "Prompt": "TEXT_STMBDY501_03086_Q5_000_156",
+          "Answer": "TEXT_STMBDY501_03086_A5_000_158"
         }
-      ]
+      ],
+      "NextQuestId": 3087,
+      "Steps": []
     }
   ]
 }

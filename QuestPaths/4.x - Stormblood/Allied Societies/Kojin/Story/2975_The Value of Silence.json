@@ -8,112 +8,53 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 622,
-      "Steps": [
-        {
-          "DataId": 1024248,
-          "Position": [539.48267, -19.505934, 416.09827],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 622,
-      "Steps": [
-        {
-          "DataId": 1024250,
-          "Position": [561.21155, -19.505632, 365.28564],
-          "InteractionType": "Interact"
-        },
-        {
-          "DataId": 1024251,
-          "Position": [553.6124, -19.505638, 314.7478],
-          "InteractionType": "Interact"
-        },
-        {
-          "DataId": 1024252,
-          "Position": [571.2213, -19.505638, 296.46753],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 622,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1024248,
-          "Position": [539.48267, -19.505934, 416.09827],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANKJN003_02975_Q1_000_000",
-              "Answer": "TEXT_BANKJN003_02975_A1_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_BANKJN003_02975_Q1_000_000",
+          "Answer": "TEXT_BANKJN003_02975_A1_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 622,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1024253,
-          "Position": [355.30627, -13.019889, 471.1222],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANKJN003_02975_Q2_000_000",
-              "Answer": "TEXT_BANKJN003_02975_A2_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_BANKJN003_02975_Q2_000_000",
+          "Answer": "TEXT_BANKJN003_02975_A2_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 622,
-      "Steps": [
-        {
-          "Position": [474.09186, -25.232485, 550.5908],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [8251, 8252, 8253]
-        }
-      ]
+      "Position": [474.09186, -25.232485, 550.5908],
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 622,
-      "Steps": [
-        {
-          "DataId": 1024256,
-          "Position": [355.79456, -12.957703, 470.29822],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 613,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1024215,
-          "Position": [400.07617, -119.589325, -247.54712],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANKJN003_02975_Q3_000_000",
-              "Answer": "TEXT_BANKJN003_02975_A3_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_BANKJN003_02975_Q3_000_000",
+          "Answer": "TEXT_BANKJN003_02975_A3_000_002"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

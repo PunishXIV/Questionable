@@ -9,57 +9,19 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 614,
-      "Steps": [
-        {
-          "DataId": 2007839,
-          "Position": [358.69373, 22.659607, 573.69336],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 614,
-      "Steps": [
-        {
-          "DataId": 1020042,
-          "Position": [435.2329, 14.64187, 619.8672],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 614,
-      "Steps": [
-        {
-          "DataId": 1020045,
-          "Position": [439.01733, 14.6418705, 624.0481],
-          "InteractionType": "Interact"
-        },
-        {
-          "DataId": 1020044,
-          "Position": [438.40686, 14.6418705, 622.21704],
-          "InteractionType": "Interact"
-        },
-        {
-          "DataId": 1020043,
-          "Position": [438.4375, 14.6418705, 620.35547],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 614,
-      "Steps": [
-        {
-          "DataId": 1020042,
-          "Position": [435.2329, 14.64187, 619.8672],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
@@ -87,7 +49,6 @@
         },
         {
           "DataId": 1020041,
-          "Position": [446.73828, 14.626371, 705.0431],
           "InteractionType": "Emote",
           "Emote": "imperialsalute",
           "$": "0 0 0 0 0 0 -> 17 0 0 0 0 64",
@@ -95,7 +56,6 @@
         },
         {
           "DataId": 1020040,
-          "Position": [436.14856, 14.6418705, 706.1721],
           "InteractionType": "Emote",
           "Emote": "imperialsalute",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
@@ -111,21 +71,13 @@
         },
         {
           "DataId": 1020042,
-          "Position": [435.2329, 14.64187, 619.8672],
           "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 255,
-      "TerritoryId": 614,
-      "Steps": [
-        {
-          "DataId": 1020029,
-          "Position": [457.69434, 30.001902, 764.187],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

@@ -5,48 +5,23 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 144,
-      "Steps": [
-        {
-          "DataId": 1058756,
-          "Position": [-33.7745, 0, 45.1991],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1058756 (catlike mammet)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 144,
-      "Steps": [
-        {
-          "DataId": 1058754,
-          "Position": [0.804425, 3.98254, 61.2062],
-          "InteractionType": "Interact",
-          "TargetTerritoryId": 1360,
-          "$": "auto: todo location -> 1058754 (W'zazanh)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1360,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1058752,
-          "Position": [-13.6017, 0.332853, -28.1275],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_SUBGSC801_05466_YESNOCHECK_000_029",
-              "Type": "YesNo",
-              "Yes": true,
-              "PromptIsRegularExpression": true
-            }
-          ],
-          "$": "auto: todo turn-in -> 1058752 (magitype master)"
+          "Prompt": "TEXT_SUBGSC801_05466_YESNOCHECK_000_029",
+          "Type": "YesNo",
+          "Yes": true,
+          "PromptIsRegularExpression": true
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

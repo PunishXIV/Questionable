@@ -30,7 +30,7 @@ internal sealed class QuestSimWindow : LWindow
         SizeCondition = ImGuiCond.Once;
         SizeConstraints = new WindowSizeConstraints
         {
-            MinimumSize = new Vector2(450, 200)
+            MinimumSize = new Vector2(450, 200),
         };
     }
 

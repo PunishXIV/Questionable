@@ -9,66 +9,28 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 814,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1028504,
-          "Position": [119.035645, 361.51562, -463.88953],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKLA403_03238_Q1_000_000",
-              "Answer": "TEXT_LUCKLA403_03238_Q1_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKLA403_03238_Q1_000_000",
+          "Answer": "TEXT_LUCKLA403_03238_Q1_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "InteractionType": "Gather",
-          "ItemsToGather": [
-            {
-              "ItemId": 26757,
-              "ItemCount": 1
-            }
-          ]
-        },
-        {
-          "DataId": 1028504,
-          "Position": [119.035645, 361.51562, -463.88953],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 2009806,
-          "Position": [125.596924, 361.16577, -471.30542],
-          "Mount": false,
-          "InteractionType": "UseItem",
-          "ItemId": 2002566
-        }
-      ]
+      "Mount": false,
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 819,
-      "Steps": [
-        {
-          "DataId": 1031128,
-          "Position": [-3.1586914, 20.186, -148.91284],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 3242
-        }
-      ]
+      "NextQuestId": 3242,
+      "Steps": []
     }
   ]
 }

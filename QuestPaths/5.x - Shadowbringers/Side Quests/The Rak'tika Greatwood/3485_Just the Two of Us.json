@@ -9,50 +9,29 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 1031405,
-          "Position": [456.9314, 18.978712, -73.10602],
-          "Mount": false,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Mount": false,
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 1031406,
-          "Position": [39.2919, 8.4, 365.316],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 817,
-      "Steps": [
+      "Mount": false,
+      "DialogueChoices": [
         {
-          "DataId": 1031405,
-          "Position": [456.9314, 18.978712, -73.10602],
-          "Mount": false,
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKZF204_03485_Q1_000_000",
-              "Answer": "TEXT_LUCKZF204_03485_A1_000_001"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKZF204_03485_Q1_000_000",
-              "Answer": "TEXT_LUCKZF204_03485_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKZF204_03485_Q1_000_000",
+          "Answer": "TEXT_LUCKZF204_03485_A1_000_001"
+        },
+        {
+          "Type": "List",
+          "Prompt": "TEXT_LUCKZF204_03485_Q1_000_000",
+          "Answer": "TEXT_LUCKZF204_03485_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

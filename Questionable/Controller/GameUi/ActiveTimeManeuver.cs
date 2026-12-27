@@ -75,7 +75,7 @@ internal sealed class ActiveTimeManeuver : IDisposable
     {
         foreach (var unit in AtkStage.Instance()->RaptureAtkUnitManager->FocusedUnitsList.Entries)
         {
-            if (unit.Value != null && unit.Value->NameString == "ChatLog")
+            if (unit.Value != null && string.Equals(unit.Value->NameString, "ChatLog", StringComparison.Ordinal))
                 return true;
         }
 

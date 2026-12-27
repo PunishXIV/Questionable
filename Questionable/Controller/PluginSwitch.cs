@@ -81,7 +81,7 @@ internal sealed class PluginSwitch : IDisposable
         bossModLoaded && ipcGone && !reloading && sinceRepair >= RepairEvery;
 
     private bool IsLoaded(string internalName) =>
-        _pluginInterface.InstalledPlugins.Any(x => x.InternalName == internalName && x.IsLoaded);
+        _pluginInterface.InstalledPlugins.Any(x => string.Equals(x.InternalName, internalName, StringComparison.Ordinal) && x.IsLoaded);
 
     private void SwitchOff()
     {
@@ -97,7 +97,7 @@ internal sealed class PluginSwitch : IDisposable
 
     private void SwitchBackOn()
     {
-        if (!IsLoaded(WigglyQuest) && _pluginInterface.InstalledPlugins.Any(x => x.InternalName == WigglyQuest))
+        if (!IsLoaded(WigglyQuest) && _pluginInterface.InstalledPlugins.Any(x => string.Equals(x.InternalName, WigglyQuest, StringComparison.Ordinal)))
         {
             _commandManager.ProcessCommand($"/xlenableplugintemp \"{WigglyQuest}\"");
             _logger.LogInformation("Switched {Plugin} back on", WigglyQuest);

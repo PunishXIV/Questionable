@@ -9,64 +9,24 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "DataId": 1011714,
-          "Position": [-223.19379, -3.7199955, 52.32312],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "DataId": 2005188,
-          "Position": [-314.07648, -1.083435, 43.9917],
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_CHRHDB505_00502_SAYTODO_000_000"
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 153,
-      "Steps": [
-        {
-          "DataId": 1011722,
-          "Position": [159.68555, 37.432796, 177.69128],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 153,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 85,
-            "Enabled": true
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 153,
-      "Steps": [
-        {
-          "DataId": 1011723,
-          "Position": [141.06958, 29.64365, 173.72388],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 2226
-        }
-      ]
+      "NextQuestId": 2226,
+      "Steps": []
     }
   ]
 }

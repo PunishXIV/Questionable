@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 960,
-      "Steps": [
-        {
-          "DataId": 1043518,
-          "Position": [456.32092, 437.00073, 315.69385],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -24,19 +17,10 @@
       "Steps": [
         {
           "DataId": 2013076,
-          "Position": [456.65674, 438.04077, 310.2616],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_BANOMI001_04601_Q5_000_000",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         },
         {
           "DataId": 2013034,
-          "Position": [304.37158, 483.48206, 143.14478],
           "InteractionType": "Interact"
         }
       ]
@@ -47,82 +31,17 @@
       "Steps": [
         {
           "DataId": 1043865,
-          "Position": [301.8081, 482.13644, 165.02625],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_BANOMI001_04601_Q6_000_000",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         },
         {
           "DataId": 1043586,
-          "Position": [205.3711, 567.50006, 246.72314],
           "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 4,
-      "TerritoryId": 960,
-      "Steps": [
-        {
-          "InteractionType": "Gather",
-          "RequiredQuestAcceptedJob": [
-            "Miner"
-          ],
-          "ItemsToGather": [
-            {
-              "ItemId": 38276,
-              "ItemCount": 3
-            }
-          ]
-        },
-        {
-          "InteractionType": "Gather",
-          "RequiredQuestAcceptedJob": [
-            "Botanist"
-          ],
-          "ItemsToGather": [
-            {
-              "ItemId": 38300,
-              "ItemCount": 3
-            }
-          ]
-        },
-        {
-          "InteractionType": "Fish",
-          "RequiredQuestAcceptedJob": [
-            "Fisher"
-          ],
-          "ItemsToGather": [
-            {
-              "ItemId": 38324,
-              "ItemCount": 1
-            }
-          ]
-        },
-        {
-          "DataId": 1043865,
-          "Position": [301.8081, 482.13644, 165.02625],
-          "InteractionType": "Interact",
-          "TargetTerritoryId": 960,
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_BANOMI001_04601_Q6_000_000",
-              "Yes": true
-            }
-          ]
-        },
-        {
-          "DataId": 1044190,
-          "Position": [203.84521, 567.50006, 246.87573],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
@@ -130,45 +49,21 @@
       "Steps": [
         {
           "DataId": 1043864,
-          "Position": [244.83093, 564.8203, 261.76843],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_BANOMI001_04601_Q5_000_000",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         },
         {
           "DataId": 1043514,
-          "Position": [303.82227, 481.99442, 154.83325],
           "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 6,
-      "TerritoryId": 1073,
-      "Steps": [
-        {
-          "DataId": 1043521,
-          "Position": [3.3721924, 499.6105, 34.195435],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1073,
-      "Steps": [
-        {
-          "DataId": 1043514,
-          "Position": [303.82227, 481.99442, 154.83325],
-          "TerritoryId": 960,
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

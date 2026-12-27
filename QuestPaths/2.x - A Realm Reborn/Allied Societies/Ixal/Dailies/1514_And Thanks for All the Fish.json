@@ -54,7 +54,6 @@
         {
           "Comment": "Give materials to quest NPC",
           "DataId": 1009219,
-          "Position": [251.11768, 222, 366.2317],
           "InteractionType": "Interact"
         }
       ]

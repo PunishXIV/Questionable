@@ -9,25 +9,11 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 1030947,
-          "Position": [-461.9364, -1.2183915, -372.06073],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 1029620,
-          "Position": [-2.0905762, 45.61908, -583.48975],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -39,26 +25,17 @@
           "Aetheryte": "Amh Araeng - Twine"
         },
         {
-          "DataId": 1027902,
-          "Position": [-492.69858, 45.12982, -284.96228],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179719
-        },
-        {
           "DataId": 2009906,
-          "Position": [-0.7172241, 48.722046, -529.80853],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         },
         {
           "DataId": 2009904,
-          "Position": [19.821411, 46.189087, -575.0973],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },
         {
           "DataId": 2009905,
-          "Position": [13.443176, 47.89807, -618.12775],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         }
@@ -66,40 +43,15 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 1029622,
-          "Position": [80.338745, 45.622585, -641.5351],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 1029623,
-          "Position": [-62.760437, 45.619083, -606.3783],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [
-            10882
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 1029624,
-          "Position": [90.196045, 45.72853, -598.90137],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

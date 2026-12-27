@@ -9,67 +9,25 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 2007711,
-          "Position": [-488.0293, 50.94983, 86.96118],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 2007712,
-          "Position": [-461.63123, 57.14502, 186.08374],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 2007713,
-          "Position": [-529.9306, 36.88098, 451.16345],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1019090,
-          "Position": [-638.3002, 38.30705, 374.92932],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {"Enabled": true}
-        }
-      ]
+      "SinglePlayerDutyOptions": {"Enabled": true},
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1018753,
-          "Position": [-623.621, 130.24214, -474.72345],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_JOBWHM650_02416_Q1_000_000",
-              "Answer": "TEXT_JOBWHM650_02416_A1_000_001"
-            }
-          ],
-          "NextQuestId": 2417
-        }
-      ]
+      "NextQuestId": 2417,
+      "Steps": []
     }
   ]
 }

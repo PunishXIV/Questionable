@@ -9,73 +9,30 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 819,
-      "Steps": [
-        {
-          "DataId": 1029607,
-          "Position": [-32.791687, -0.6250627, -44.663208],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 819,
-      "Steps": [
-        {
-          "DataId": 1029608,
-          "Position": [-120.83624, -47.55994, -166.15558],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 819,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1029608,
-          "Position": [-120.83624, -47.55994, -166.15558],
-          "InteractionType": "Emote",
-          "Emote": "poke",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKMD103_03608_Q1_000_000",
-              "Answer": "TEXT_LUCKMD103_03608_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKMD103_03608_Q1_000_000",
+          "Answer": "TEXT_LUCKMD103_03608_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 819,
-      "Steps": [
-        {
-          "DataId": 2009900,
-          "Position": [-136.64453, -46.00598, -183.67291],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 2009899,
-          "Position": [-140.97815, -44.75476, -156.66437],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 819,
-      "Steps": [
-        {
-          "DataId": 1027248,
-          "Position": [-30.807983, -0.64999914, -51.438232],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

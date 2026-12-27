@@ -12,23 +12,12 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 960,
-      "Steps": [
-        {
-          "DataId": 2012333,
-          "Position": [-27.5487, 272.379, -437.276],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [
-            14045
-          ],
-          "CombatItemUse": {
-            "ItemId": 2003386,
-            "Condition": "Health%",
-            "Value": 50
-          }
-        }
-      ]
+      "CombatItemUse": {
+        "ItemId": 2003386,
+        "Condition": "Health%",
+        "Value": 50
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,

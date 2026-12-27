@@ -26,7 +26,7 @@ internal sealed class AlliedSocietyDailyInfo(BeastTribe beastTribe, byte rank, C
             EAlliedSociety.Pelupelu =>
             [
                 ..classJobUtils.AsIndividualJobs(EExtendedClassJob.DoW, referenceQuest: null),
-                ..classJobUtils.AsIndividualJobs(EExtendedClassJob.DoM, referenceQuest: null)
+                ..classJobUtils.AsIndividualJobs(EExtendedClassJob.DoM, referenceQuest: null),
             ],
         EAlliedSociety.Ixal or
             EAlliedSociety.Moogles or
@@ -43,10 +43,10 @@ internal sealed class AlliedSocietyDailyInfo(BeastTribe beastTribe, byte rank, C
         EAlliedSociety.Namazu =>
         [
             ..classJobUtils.AsIndividualJobs(EExtendedClassJob.DoH, referenceQuest: null),
-            ..classJobUtils.AsIndividualJobs(EExtendedClassJob.DoL, referenceQuest: null)
+            ..classJobUtils.AsIndividualJobs(EExtendedClassJob.DoL, referenceQuest: null),
         ],
 
-        var _ => throw new ArgumentOutOfRangeException(nameof(beastTribe))
+        var _ => throw new ArgumentOutOfRangeException(nameof(beastTribe)),
     };
     public EExpansionVersion Expansion { get; } = (EExpansionVersion)beastTribe.Expansion.RowId;
 }

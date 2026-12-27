@@ -5,78 +5,28 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1019519,
-          "Position": [-613.092, 129.992, -529.839],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1019519 (Serpent Marshal Brookstone)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1022059,
-          "Position": [-266.838, 60.4484, -457.523],
-          "InteractionType": "Interact",
-          "$": "auto: lua ACTOR1 -> 1022059 (flame recruit)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1022060,
-          "Position": [-234.823, 42.3231, -235.552],
-          "InteractionType": "Interact",
-          "$": "auto: lua ACTOR2 -> 1022060 (serpent recruit)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 2008814,
-          "Position": [199.632, 54.1052, -529.507],
-          "InteractionType": "Interact",
-          "$": "auto: lua EOBJECT0 -> 2008814 (destination)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "Position": [196.033, 61.2987, -612.299],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            7506
-          ],
-          "$": "auto: lua enemies spawn here -> 7506"
-        }
-      ]
+      "Position": [196.033, 61.2987, -612.299],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1019519,
-          "Position": [-613.092, 129.992, -529.839],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1019519 (Serpent Marshal Brookstone)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

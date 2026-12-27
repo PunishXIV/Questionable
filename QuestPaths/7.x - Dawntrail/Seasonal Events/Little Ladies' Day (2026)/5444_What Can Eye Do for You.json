@@ -8,100 +8,23 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1057901,
-          "Position": [-33.951355, 5.0000005, -130.87665],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1057909,
-          "Position": [29.984009, 4.0999947, -152.63605],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            64
-          ]
-        },
-        {
-          "DataId": 1057906,
-          "Position": [33.6156, 3.9999995, -140.91711],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            128
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1057911,
-          "Position": [10.36084, 7.9999804, -109.26984],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            128
-          ]
-        },
-        {
-          "DataId": 1057912,
-          "Position": [15.396301, 6.999997, -82.993835],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            64
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1058069,
-          "Position": [-15.121765, 7.999998, -112.81],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1057902,
-          "Position": [-12.100403, 7.999999, -110.76526],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
@@ -113,7 +36,6 @@
         },
         {
           "DataId": 1056476,
-          "Position": [-35.1416, 5.000001, -130.38837],
           "InteractionType": "Interact"
         }
       ]
@@ -125,22 +47,14 @@
         {
           "Comment": "Fate required here.\nTalk to the handmaiden to get costume.\n Shoot the performers with the actions.",
           "DataId": 1055771,
-          "Position": [-37.369385, 5.0000005, -130.14423],
           "InteractionType": "WaitForManualProgress"
         }
       ]
     },
     {
       "Sequence": 255,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1056476,
-          "Position": [-35.1416, 5.000001, -130.38837],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 5238
-        }
-      ]
+      "NextQuestId": 5238,
+      "Steps": []
     }
   ]
 }

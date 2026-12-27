@@ -2,21 +2,8 @@
 
 namespace Questionable.Utils;
 
-[SuppressMessage("Style", "IDE1006:Naming Styles")]
-internal static class LocalizeShortcut
+internal static partial class LocalizeShortcut
 {
-    private static bool _debug;
-    private static IDataManager _dataManager = null!;
-    private static IClientState _clientState = null!;
-    internal static Action<string>? Recorder;
-
-    internal static void Initialize(Configuration configuration, IDataManager dataManager, IClientState clientState)
-    {
-        _debug = configuration.Advanced.Debug && configuration.Advanced.DebugLocalisation;
-        _dataManager = dataManager;
-        _clientState = clientState;
-    }
-
     internal static string _L(I18N.DotNet.PlainString input)
     {
         var output = I18N.DotNet.GlobalLocalizer.Localize(input);
@@ -60,7 +47,7 @@ internal static class LocalizeShortcut
             HowTo howTo => howTo.Name.ToMacroString(),
             Achievement achievement => achievement.Name.ToMacroString(),
             Mount mount => mount.Singular.ToMacroString(),
-            _ => throw new InvalidOperationException($"No known Name/Text mapping for {typeof(T).Name}")
+            _ => throw new InvalidOperationException($"No known Name/Text mapping for {typeof(T).Name}"),
         };
         _translatedStrings[(typeof(T), rowId)] = value;
         return value;

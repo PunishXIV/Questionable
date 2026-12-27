@@ -5,63 +5,19 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1003027,
-          "Position": [4.8981323, -1.92944, -0.19836426],
-          "TerritoryId": 205,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 205,
-      "Steps": [
-        {
-          "DataId": 1000100,
-          "Position": [25.872286, -8.000001, 115.7687],
-          "TerritoryId": 132,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 132,
-      "Steps": [
-        {
-          "DataId": 1000106,
-          "Position": [29.007324, -19.000002, 105.485596],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANFST200_00507_Q1_000_1",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 132,
-      "Steps": [
-        {
-          "DataId": 2001666,
-          "Position": [7.179191, -21.93796, 124.1005],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANFST200_00507_Q2_000_1",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -69,35 +25,18 @@
       "Steps": [
         {
           "DataId": 1002703,
-          "Position": [-12.375122, 91.499985, -0.5340576],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANFST200_00507_Q5_000_1",
-              "Yes": true
-            }
-          ],
           "Comment": "Limsa Arrivals Attendant"
         },
         {
           "DataId": 1002693,
-          "Position": [-6.515625, 91.49996, -13.656921],
           "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 5,
-      "TerritoryId": 128,
-      "Steps": [
-        {
-          "DataId": 1001029,
-          "Position": [9.170593, 20.999403, -15.213318],
-          "TerritoryId": 129,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
@@ -112,26 +51,9 @@
           "Aetheryte": "Limsa Lominsa"
         },
         {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Limsa Lominsa] Hawkers' Alley"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Limsa Lominsa] Arcanists' Guild"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Limsa Lominsa] Fishermen's Guild"
-        },
-        {
           "TerritoryId": 128,
           "InteractionType": "AttuneAethernetShard",
           "AethernetShard": "[Limsa Lominsa] Culinarians' Guild"
-        },
-        {
-          "TerritoryId": 128,
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Limsa Lominsa] Marauders' Guild"
         },
         {
           "TerritoryId": 128,
@@ -140,36 +62,14 @@
         },
         {
           "DataId": 1002695,
-          "Position": [-25.92511, 91.999954, -3.6774292],
           "TerritoryId": 128,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANFST200_00507_Q6_000_1",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 7,
-      "TerritoryId": 128,
-      "Steps": [
-        {
-          "DataId": 2001669,
-          "Position": [-11.12384, 92.0271, 17.166382],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANFST200_00507_Q4_000_1",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 8,
@@ -177,38 +77,18 @@
       "Steps": [
         {
           "DataId": 1004434,
-          "Position": [-27.17633, 83.19998, 2.304016],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANFST200_00507_Q7_000_1",
-              "Yes": true
-            }
-          ],
           "Comment": "Ul'dah Arrivals Attendant"
         },
         {
           "DataId": 1004336,
-          "Position": [-12.619263, 82.99987, 4.562378],
           "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 255,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Ul'dah] The Chamber of Rule"
-        },
-        {
-          "DataId": 1001821,
-          "Position": [-24.124573, 38.000004, 85.31323],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

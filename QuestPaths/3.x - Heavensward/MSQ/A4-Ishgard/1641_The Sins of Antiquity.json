@@ -13,35 +13,18 @@
       "Steps": [
         {
           "DataId": 1014720,
-          "Position": [13.809326, 15.96505, -13.870483],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 1874
         },
         {
           "DataId": 1011223,
-          "Position": [114.579956, 24.412834, -11.062805],
           "TerritoryId": 418,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_HEAVNA405_01641_SCENE00020_EVENTAREA_WARP_YESNO_TITLE",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         },
         {
           "DataId": 1013183,
-          "Position": [-0.015319824, 0.019999694, -6.302063],
           "TerritoryId": 428,
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_HEAVNA405_01641_Q1_000_000",
-              "Answer": "TEXT_HEAVNA405_01641_A1_000_001"
-            }
-          ]
+          "InteractionType": "CompleteQuest"
         }
       ]
     }

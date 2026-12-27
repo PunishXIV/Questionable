@@ -18,7 +18,7 @@ internal sealed class CombatController : IDisposable
         NotStarted,
         InCombat,
         Moving,
-        Complete
+        Complete,
     }
 
     private const float MaxTargetRange = 55f;
@@ -104,7 +104,7 @@ internal sealed class CombatController : IDisposable
         if (!CombatPlugins.TryGetValue(picked, out var plugin))
             return;
 
-        IExposedPlugin? installed = _pluginInterface.InstalledPlugins.FirstOrDefault(x => x.InternalName == plugin.InternalName);
+        IExposedPlugin? installed = _pluginInterface.InstalledPlugins.FirstOrDefault(x => string.Equals(x.InternalName, plugin.InternalName, StringComparison.Ordinal));
         _logger.LogWarning("Combat plugin {Plugin} didn't take the fight: installed {Installed}, loaded {Loaded}, version {Version}",
             plugin.Name, installed != null, installed?.IsLoaded == true, installed?.Version);
     }
@@ -153,7 +153,7 @@ internal sealed class CombatController : IDisposable
                 Module = combatModule,
                 Data = combatData,
                 StartedAt = DateTime.Now,
-                LastDistanceCheck = DateTime.Now
+                LastDistanceCheck = DateTime.Now,
             };
             _wasInCombat =
                 combatData.SpawnType is EEnemySpawnType.QuestInterruption or EEnemySpawnType.FinishCombatIfAny;
@@ -382,7 +382,7 @@ internal sealed class CombatController : IDisposable
         {
             GameObject = x,
             GetKillPriority(x).Priority,
-            Distance = Vector3.Distance(x.Position, playerPosition.Value)
+            Distance = Vector3.Distance(x.Position, playerPosition.Value),
         })
             .Where(x => x.Priority > 0)
             .OrderBy(x => x.Distance)
@@ -550,10 +550,7 @@ internal sealed class CombatController : IDisposable
 
         float distance = Vector3.Distance(playerPosition.Value, target.Position);
         if (distance > MaxTargetRange)
-        {
-            _logger.LogInformation("Moving to target, distance: {Distance:N2}", distance);
             MoveToTarget(target);
-        }
         else
         {
             _logger.LogInformation("Setting target to {TargetName} ({TargetId:X8})", target.Name.ToString(),

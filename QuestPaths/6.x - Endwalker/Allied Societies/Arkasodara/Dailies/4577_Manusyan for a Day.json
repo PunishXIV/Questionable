@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1042459,
-          "Position": [353.99402, 12.724952, -220.5387],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -24,7 +17,6 @@
       "Steps": [
         {
           "DataId": 1042472,
-          "Position": [352.5597, 20.552443, 6.362976],
           "InteractionType": "Say",
           "ChatMessage": {
             "Key": "TEXT_BANARK127_04577_SAYTODO_000_016"
@@ -43,7 +35,6 @@
         },
         {
           "DataId": 1042473,
-          "Position": [374.41064, 21.282011, 46.67737],
           "InteractionType": "Say",
           "ChatMessage": {
             "Key": "TEXT_BANARK127_04577_SAYTODO_000_016"
@@ -62,7 +53,6 @@
         },
         {
           "DataId": 1042387,
-          "Position": [398.94702, 6.591665, 50.492065],
           "InteractionType": "Say",
           "ChatMessage": {
             "Key": "TEXT_BANARK127_04577_SAYTODO_000_016"
@@ -81,7 +71,6 @@
         },
         {
           "DataId": 1042388,
-          "Position": [408.95703, 7.8583245, 5.0201416],
           "InteractionType": "Say",
           "ChatMessage": {
             "Key": "TEXT_BANARK127_04577_SAYTODO_000_016"
@@ -102,14 +91,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1042459,
-          "Position": [353.99402, 12.724952, -220.5387],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

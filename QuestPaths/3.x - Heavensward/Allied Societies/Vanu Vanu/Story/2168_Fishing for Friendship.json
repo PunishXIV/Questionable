@@ -9,50 +9,21 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 401,
-      "Steps": [
-        {
-          "DataId": 2006633,
-          "Position": [-13.002365, 172.73012, -103.776634],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Position": [-13.002365, 172.73012, -103.776634],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 401,
-      "Steps": [
-        {
-          "DataId": 1016088,
-          "Position": [-818.143, -129.93259, -414.02307],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 401,
-      "Steps": [
-        {
-          "Position": [207.00311, -118.345215, 420.25885],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            5234
-          ]
-        }
-      ]
+      "Position": [207.00311, -118.345215, 420.25885],
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 401,
-      "Steps": [
-        {
-          "DataId": 1016173,
-          "Position": [205.31006, -118.345215, 422.20178],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

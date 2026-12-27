@@ -8,21 +8,14 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 819,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1031060,
-          "Position": [-148.36353, 1.4901161E-08, 200.42712],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKZJ004_03567_Q1_000_000",
-              "Answer": "TEXT_LUCKZJ004_03567_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKZJ004_03567_Q1_000_000",
+          "Answer": "TEXT_LUCKZJ004_03567_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,

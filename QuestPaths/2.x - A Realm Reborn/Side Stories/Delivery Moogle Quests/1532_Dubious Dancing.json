@@ -9,110 +9,44 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1006273,
-          "Position": [619.0126, 23.936245, 455.10022],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 180,
-      "Steps": [
-        {
-          "DataId": 1009267,
-          "Position": [194.20154, 59.531815, -144.54877],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 180,
-      "Steps": [
-        {
-          "DataId": 1009268,
-          "Position": [-319.9054, 4.416262, -571.40466],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 180,
-      "Steps": [
-        {
-          "DataId": 1009268,
-          "Position": [-319.9054, 4.416262, -571.40466],
-          "InteractionType": "UseItem",
-          "ItemId": 2001334
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 180,
-      "Steps": [
-        {
-          "DataId": 1009268,
-          "Position": [-319.9054, 4.416262, -571.40466],
-          "InteractionType": "UseItem",
-          "ItemId": 2001334,
-          "$": "Delay is needed; without it the step seems to have trouble using items consecutively",
-          "DelaySecondsAtStart": 1
-        }
-      ]
+      "$": "Delay is needed; without it the step seems to have trouble using items consecutively",
+      "DelaySecondsAtStart": 1,
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 180,
-      "Steps": [
-        {
-          "DataId": 1009268,
-          "Position": [-319.9054, 4.416262, -571.40466],
-          "InteractionType": "UseItem",
-          "ItemId": 2001334,
-          "$": "Delay is needed; without it the step seems to have trouble using items consecutively",
-          "DelaySecondsAtStart": 1
-        }
-      ]
+      "$": "Delay is needed; without it the step seems to have trouble using items consecutively",
+      "DelaySecondsAtStart": 1,
+      "Steps": []
     },
     {
       "Sequence": 7,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1006273,
-          "Position": [619.0126, 23.936245, 455.10022],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 8,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 2004284,
-          "Position": [517.32654, 12.558105, 78.93494],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1006273,
-          "Position": [619.0126, 23.936245, 455.10022],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 1533
-        }
-      ]
+      "NextQuestId": 1533,
+      "Steps": []
     }
   ]
 }

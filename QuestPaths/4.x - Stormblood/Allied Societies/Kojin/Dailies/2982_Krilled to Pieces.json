@@ -5,25 +5,12 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "DataId": 1024217,
-          "Position": [391.94043, -119.58932, -235.04329],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Position": [391.94043, -119.58932, -235.04329],
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "DataId": 1024218,
-          "Position": [387.56384, -119.795334, -257.64862],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -31,7 +18,6 @@
       "Steps": [
         {
           "DataId": 2009233,
-          "Position": [81.19324, -197.77222, -266.8651],
           "InteractionType": "Action",
           "Action": "Inhale",
           "RequiredQuestVariables": [null, null, null, [
@@ -40,7 +26,6 @@
         },
         {
           "DataId": 2009234,
-          "Position": [195.05603, -183.30664, -346.6087],
           "InteractionType": "Action",
           "Action": "Inhale",
           "RequiredQuestVariables": [null,null,null,[
@@ -49,7 +34,6 @@
         },
         {
           "DataId": 2009235,
-          "Position": [50.980347, -139.42175, -280.96442],
           "InteractionType": "Action",
           "Action": "Inhale",
           "RequiredQuestVariables": [null, null, null, [
@@ -58,7 +42,6 @@
         },
         {
           "DataId": 2009236,
-          "Position": [192.0653, -172.80847, -247.63867],
           "InteractionType": "Action",
           "Action": "Inhale",
           "RequiredQuestVariables": [null,null,null,[
@@ -67,7 +50,6 @@
         },
         {
           "DataId": 2009237,
-          "Position": [173.99854, -161.85254, -190.29535],
           "InteractionType": "Action",
           "Action": "Inhale",
           "RequiredQuestVariables": [null,null,null,[
@@ -78,14 +60,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "DataId": 1024217,
-          "Position": [391.94043, -119.58932, -235.04329],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Position": [391.94043, -119.58932, -235.04329],
+      "Steps": []
     }
   ]
 }

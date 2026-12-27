@@ -10,5 +10,5 @@ public enum EAlliedSocietyRank : byte
     Respected = 5,
     Honored = 6,
     Sworn = 7,
-    Allied = 8
+    Allied = 8,
 }

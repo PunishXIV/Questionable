@@ -1,21 +1,13 @@
 using ECommons.ExcelServices;
 using Questionable.Controller;
-using Questionable.Model.Questing;
 using Questionable.Model.Common;
+using Questionable.Model.Questing;
 using Xunit;
 
 namespace Questionable.Tests.Steps;
 
 public sealed class CombatControllerTests
 {
-    [Theory]
-    [InlineData(EEnemySpawnType.AutoOnEnterArea, false, 15, true)]
-    [InlineData(EEnemySpawnType.AutoOnEnterArea, false, 14, false)]
-    [InlineData(EEnemySpawnType.AutoOnEnterArea, true, 60, false)]
-    [InlineData(EEnemySpawnType.AfterInteraction, false, 60, false)]
-    public void Ambush_OverWhenNobodyComes(EEnemySpawnType type, bool hasTarget, int seconds, bool expected) =>
-        Assert.Equal(expected, CombatController.AmbushIsOver(type, hasTarget, TimeSpan.FromSeconds(seconds)));
-
     [Theory]
     [InlineData(ECombatModule.BossMod, "Boss Mod is the combat plugin")]
     [InlineData(ECombatModule.WrathCombo, "Wrath Combo is the combat plugin")]
@@ -31,6 +23,14 @@ public sealed class CombatControllerTests
     [InlineData(false, false, 30f, false)]
     public void FarEnemy_QuestionableWalks(bool movesPlayer, bool fate, float distance, bool moduleWalks) =>
         Assert.Equal(moduleWalks, CombatController.ModuleWalks(movesPlayer, fate, distance));
+
+    [Theory]
+    [InlineData(EEnemySpawnType.AutoOnEnterArea, false, 15, true)]
+    [InlineData(EEnemySpawnType.AutoOnEnterArea, false, 14, false)]
+    [InlineData(EEnemySpawnType.AutoOnEnterArea, true, 60, false)]
+    [InlineData(EEnemySpawnType.AfterInteraction, false, 60, false)]
+    public void Ambush_OverWhenNobodyComes(EEnemySpawnType type, bool hasTarget, int seconds, bool expected) =>
+        Assert.Equal(expected, CombatController.AmbushIsOver(type, hasTarget, TimeSpan.FromSeconds(seconds)));
 
     [Theory]
     [InlineData(Job.MIN, true)]

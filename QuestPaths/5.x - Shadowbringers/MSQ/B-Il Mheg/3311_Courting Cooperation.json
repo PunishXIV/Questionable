@@ -5,21 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1029017,
-          "Position": [-645.01416, 35.86156, -223.10223],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKMB110_03311_Q1_000_000",
-              "Answer": "TEXT_LUCKMB110_03311_A1_000_001"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -27,7 +13,6 @@
       "Steps": [
         {
           "DataId": 1030618,
-          "Position": [-613.39746, 36.54754, -215.41168],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 3398
         },
@@ -48,25 +33,11 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1029017,
-          "Position": [-645.01416, 35.86156, -223.10223],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1030535,
-          "Position": [-355.30634, 46.684208, 482.0172],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

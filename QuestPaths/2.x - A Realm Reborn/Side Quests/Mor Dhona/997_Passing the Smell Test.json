@@ -5,70 +5,24 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 1006542,
-          "Position": [30.6399, 21.2527, -643.549],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1006542 (Aganbold)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "Position": [-386.57956, -17.148407, -452.4295],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "KillEnemyDataIds": [
-            140
-          ],
-          "$": "auto: lua overworld enemies -> 140"
-        }
-      ]
+      "Position": [-386.57956, -17.148407, -452.4295],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 1006542,
-          "Position": [30.6399, 21.2527, -643.549],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1006542 (Aganbold)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 2002213,
-          "Position": [-286.979, -16.8982, -361.23],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [
-            1915
-          ],
-          "$": "auto: todo location -> 2002213 (destination); spawns enemies 1915"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 1006542,
-          "Position": [30.6399, 21.2527, -643.549],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1006542 (Aganbold)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

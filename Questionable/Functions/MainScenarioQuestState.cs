@@ -5,5 +5,5 @@ public enum MainScenarioQuestState
     Unavailable,
     Available,
     Complete,
-    LoadingScreen
+    LoadingScreen,
 }

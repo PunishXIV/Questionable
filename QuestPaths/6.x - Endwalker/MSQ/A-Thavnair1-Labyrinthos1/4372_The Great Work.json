@@ -9,36 +9,15 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1038620,
-          "Position": [-477.68372, 5.0817194, 19.21106],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1038631,
-          "Position": [-510.7958, 11.975282, 117.69275],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1038635,
-          "Position": [-487.1443, 49.161343, 153.42944],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -46,7 +25,6 @@
       "Steps": [
         {
           "DataId": 1038636,
-          "Position": [-485.70996, 49.103825, 152.91064],
           "InteractionType": "Interact"
         },
         {
@@ -62,7 +40,6 @@
         },
         {
           "DataId": 1041219,
-          "Position": [-425.414, 38.415024, 160.1206],
           "InteractionType": "Interact",
           "DelaySecondsAtStart": 2
         }
@@ -74,7 +51,6 @@
       "Steps": [
         {
           "DataId": 1041219,
-          "Position": [-425.43683, 38.413155, 160.11292],
           "InteractionType": "Interact"
         },
         {
@@ -90,7 +66,6 @@
         },
         {
           "DataId": 1041220,
-          "Position": [-419.60785, 43.9499, 87.296875],
           "InteractionType": "Interact",
           "DelaySecondsAtStart": 2
         }
@@ -102,7 +77,6 @@
       "Steps": [
         {
           "DataId": 1041220,
-          "Position": [-419.60785, 43.9499, 87.296875],
           "InteractionType": "Interact"
         },
         {
@@ -118,7 +92,6 @@
         },
         {
           "DataId": 1041221,
-          "Position": [-444.72424, 49.55681, 97.18469],
           "InteractionType": "Interact",
           "DelaySecondsAtStart": 2
         }
@@ -130,7 +103,6 @@
       "Steps": [
         {
           "DataId": 1041221,
-          "Position": [-444.72424, 49.55681, 97.18469],
           "InteractionType": "Interact"
         },
         {
@@ -146,7 +118,6 @@
         },
         {
           "DataId": 1038637,
-          "Position": [-484.61133, 54.187614, 128.34363],
           "InteractionType": "Interact",
           "DelaySecondsAtStart": 2
         }
@@ -154,25 +125,11 @@
     },
     {
       "Sequence": 8,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1038637,
-          "Position": [-484.61133, 54.187614, 128.34363],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1038635,
-          "Position": [-487.1443, 49.161343, 153.42944],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

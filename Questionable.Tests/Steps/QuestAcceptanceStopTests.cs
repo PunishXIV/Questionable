@@ -104,9 +104,6 @@ public sealed class QuestAcceptanceWiringTests : IDisposable
     private readonly Configuration _configuration = new();
     private readonly QuestAcceptanceController _acceptance;
 
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2213:Disposable fields should be disposed",
-        Justification = "Built without its constructor, so it holds no game subscriptions to release.")]
-    private readonly QuestController _controller;
     private readonly TaskQueue _queue = new(NullLogger.Instance);
     private readonly HighlightObject _highlight;
 
@@ -114,21 +111,21 @@ public sealed class QuestAcceptanceWiringTests : IDisposable
     {
         _acceptance = new(_configuration);
         _highlight = new(_operations.Framework, new(), _operations.Condition, _operations.Objects);
-        _controller = TestQuestController.Create(_queue, _operations, _highlight, configuration: _configuration,
-            acceptance: _acceptance);
-        _controller.AutomationType = QuestController.EAutomationType.Automatic;
     }
 
     [Fact]
     public void Stop_EndsExpectationsAndToggle()
     {
+        QuestController controller = TestQuestController.Create(_queue, _operations, _highlight, configuration: _configuration,
+            acceptance: _acceptance);
+        controller.AutomationType = QuestController.EAutomationType.Automatic;
         var quest = QuestTestData.CreateQuest(new QuestId(2881));
-        _controller.SelectNextQuest(quest, isAccepted: false);
-        var selected = _controller.NextQuest!;
-        _controller.EnqueueTask(new WaitAtEnd.QuestAccepted(quest.Id), _ => false);
-        _controller.StopAfterNextAccept = true;
+        controller.SelectNextQuest(quest, isAccepted: false);
+        var selected = controller.NextQuest!;
+        controller.EnqueueTask(new WaitAtEnd.QuestAccepted(quest.Id), _ => false);
+        controller.StopAfterNextAccept = true;
 
-        _controller.Stop("test");
+        controller.Stop("test");
 
         List<ElementId> accepted = [];
         _acceptance.ObserveQueued(_queue, _ => true, accepted.Add);
@@ -136,8 +133,8 @@ public sealed class QuestAcceptanceWiringTests : IDisposable
         Assert.False(_acceptance.TryConsumeQueued(quest.Id));
         Assert.True(_acceptance.TryResolve(selected, isAccepted: true, isComplete: false, out bool newlyAccepted));
         Assert.False(newlyAccepted);
-        Assert.False(_controller.StopAfterNextAccept);
-        Assert.Null(_controller.NextQuest);
+        Assert.False(controller.StopAfterNextAccept);
+        Assert.Null(controller.NextQuest);
     }
 
     public void Dispose()

@@ -15,8 +15,8 @@ internal static class JsonOptions
         WriteIndented = true,
         TypeInfoResolver = new DefaultJsonTypeInfoResolver
         {
-            Modifiers = { NoEmptyCollectionModifier, AlwaysSerializeModifier, DefaultTrueModifier, SkipDefaultObjectModifier }
-        }
+            Modifiers = { NoEmptyCollectionModifier, AlwaysSerializeModifier, DefaultTrueModifier, SkipDefaultObjectModifier },
+        },
     };
     internal static void NoEmptyCollectionModifier(JsonTypeInfo typeInfo)
     {
@@ -63,12 +63,11 @@ internal static class JsonOptions
 
             object? defaultInstance = null;
             try { defaultInstance = Activator.CreateInstance(property.PropertyType); }
-            catch { continue; }
+            catch (MissingMethodException) { continue; }
 
             string defaultJson = JsonSerializer.Serialize(defaultInstance, Default);
 
-            property.ShouldSerialize = (_, value) =>
-                JsonSerializer.Serialize(value, Default) != defaultJson;
+            property.ShouldSerialize = (_, value) => !string.Equals(JsonSerializer.Serialize(value, Default), defaultJson, StringComparison.Ordinal);
         }
     }
 }

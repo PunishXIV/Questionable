@@ -5,59 +5,31 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 419,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1017926,
-          "Position": [-33.157898, 15.965062, -67.826416],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_CHREND304_02364_Q1_100_000",
-              "Answer": "TEXT_CHREND304_02364_A1_100_001"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_CHREND304_02364_Q1_000_000",
-              "Answer": "TEXT_CHREND304_02364_A1_000_003"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_CHREND304_02364_Q1_100_000",
+          "Answer": "TEXT_CHREND304_02364_A1_100_001"
+        },
+        {
+          "Type": "List",
+          "Prompt": "TEXT_CHREND304_02364_Q1_000_000",
+          "Answer": "TEXT_CHREND304_02364_A1_000_003"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 419,
-      "Steps": [
-        {
-          "DataId": 1017927,
-          "Position": [171.92334, -1.4414048, -92.729065],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 419,
-      "Steps": [
-        {
-          "DataId": 1015977,
-          "Position": [-177.35565, 15.06314, -174.36487],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 419,
-      "Steps": [
-        {
-          "DataId": 1017929,
-          "Position": [-172.22864, 15.063141, -170.55011],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

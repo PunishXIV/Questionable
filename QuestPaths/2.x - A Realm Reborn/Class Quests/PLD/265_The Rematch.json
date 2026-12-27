@@ -10,21 +10,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1001285,
-          "Position": [-68.77246, 4.0411124, -126.51257],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_CLSGLA300_00265_Q1_000_40",
-              "Answer": "TEXT_CLSGLA300_00265_A1_000_50"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -32,15 +18,10 @@
       "Comment": "if Bump and Grind fate is up, probably going to end up dying here\nConsider buying better gear or waiting for fate to end",
       "Steps": [
         {
-          "Aetheryte": "Southern Thanalan - Little Ala Mhigo",
-          "InteractionType": "AttuneAetheryte"
-        },
-        {
           "InteractionType": "EquipRecommended"
         },
         {
           "DataId": 2001455,
-          "Position": [28.091797, 6.9733276, -611.2917],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [
             null,
@@ -53,7 +34,6 @@
         },
         {
           "DataId": 2001435,
-          "Position": [101.823364, 7.248047, -534.56934],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [
             null,
@@ -68,41 +48,19 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 146,
-      "Steps": [
-        {
-          "DataId": 1001739,
-          "Position": [-94.529724, 6.4999976, 39.81079],
-          "TerritoryId": 131,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 145,
-      "Steps": [
-        {
-          "DataId": 1004142,
-          "Position": [-19.97406, -30.999985, -33.951355],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "DataId": 1001739,
-          "Position": [-94.529724, 6.4999976, 39.81079],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 1055
-        }
-      ]
+      "NextQuestId": 1055,
+      "Steps": []
     }
   ]
 }

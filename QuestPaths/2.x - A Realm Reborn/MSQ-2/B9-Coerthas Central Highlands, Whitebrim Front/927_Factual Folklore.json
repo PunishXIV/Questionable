@@ -9,82 +9,33 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 155,
-      "Steps": [
+      "CombatItemUse": {
+        "ItemId": 2000961,
+        "Condition": "MissingStatus",
+        "Value": 22
+      },
+      "ComplexCombatData": [
         {
-          "DataId": 2002158,
-          "Position": [-424.24664, 279.0111, 89.58569],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "CombatItemUse": {
-            "ItemId": 2000961,
-            "Condition": "MissingStatus",
-            "Value": 22
-          },
-          "ComplexCombatData": [
-            {
-              "DataId": 2196
-            }
-          ]
+          "DataId": 2196
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 1006448,
-          "Position": [-428.97693, 211, -194.23212],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 1006450,
-          "Position": [-429.22107, 211, -201.7091],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 1006449,
-          "Position": [-436.51483, 211.01697, -204.18103],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 1006451,
-          "Position": [-432.2118, 224.39995, -197.83319],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 1006448,
-          "Position": [-428.97693, 211, -194.23212],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 1007567,
-          "Position": [-411.64264, 225.02267, -304.036],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

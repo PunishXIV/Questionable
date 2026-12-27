@@ -9,22 +9,8 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 402,
-      "Steps": [
-        {
-          "Position": [-441.42657, -167.25401, -432.4462],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 4093,
-              "MinimumKillCount": 5
-            }
-          ],
-          "$": "5 in close range here, so if any dead it might be a little slower.",
-          "$.1": "this is the area the quest suggests; there /are/ spinner-rooks sooner, and walking there at level w/o flying might cause interruption, but they're more spread out everywhere else - YMMV."
-        }
-      ]
+      "Position": [-441.42657, -167.25401, -432.4462],
+      "Steps": []
     },
     {
       "Sequence": 255,

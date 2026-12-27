@@ -17,7 +17,6 @@ using static Questionable.QuestPathGenerator.RoslynShortcuts;
 namespace Questionable.QuestPathGenerator;
 
 [Generator]
-[SuppressMessage("MicrosoftCodeAnalysisReleaseTracking", "RS2008")]
 public class QuestSourceGenerator : ISourceGenerator
 {
     private static readonly DiagnosticDescriptor InvalidJson = new("QSG0001",
@@ -34,7 +33,7 @@ public class QuestSourceGenerator : ISourceGenerator
     public void Execute(GeneratorExecutionContext context)
     {
         AdditionalText? questSchema =
-            context.AdditionalFiles.SingleOrDefault(x => Path.GetFileName(x.Path) == "quest-v2.json");
+            context.AdditionalFiles.SingleOrDefault(x => string.Equals(Path.GetFileName(x.Path), "quest-v2.json", StringComparison.Ordinal));
         if (questSchema != null)
             GenerateQuestSource(context, questSchema);
     }
@@ -101,7 +100,7 @@ public class QuestSourceGenerator : ISourceGenerator
                                     QualifiedName(
                                         IdentifierName("Questionable"),
                                         IdentifierName("Model")),
-                                    IdentifierName("Common")))
+                                    IdentifierName("Common"))),
                         }))
                 .WithMembers(
                     SingletonList<MemberDeclarationSyntax>(
@@ -137,7 +136,7 @@ public class QuestSourceGenerator : ISourceGenerator
                                     {
                                         Argument(LiteralValue(quest.QuestId)),
                                         Token(SyntaxKind.CommaToken),
-                                        Argument(CreateQuestRootExpression(quest.QuestId, quest.Root))
+                                        Argument(CreateQuestRootExpression(quest.QuestId, quest.Root)),
                                     })))));
         }
 
@@ -188,7 +187,7 @@ public class QuestSourceGenerator : ISourceGenerator
                             .AsSyntaxNodeOrToken()
                     ))));
 
-    private static ExpressionSyntax CreateQuestSequence(List<QuestSequence> sequences) => CollectionExpression(
+    private static ExpressionSyntax CreateQuestSequence(IList<QuestSequence> sequences) => CollectionExpression(
         SeparatedList<CollectionElementSyntax>(
             sequences.SelectMany(sequence => new SyntaxNodeOrToken[]
             {
@@ -206,6 +205,6 @@ public class QuestSourceGenerator : ISourceGenerator
                                             .AsSyntaxNodeOrToken(),
                                         AssignmentList(nameof(QuestSequence.Steps), sequence.Steps)
                                             .AsSyntaxNodeOrToken()))))),
-                Token(SyntaxKind.CommaToken)
+                Token(SyntaxKind.CommaToken),
             })));
 }

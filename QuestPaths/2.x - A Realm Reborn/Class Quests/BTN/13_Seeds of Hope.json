@@ -9,73 +9,25 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1000774,
-          "Position": [-299.7025, 7.3063827, -168.84113],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 1000776,
-          "Position": [116.16462, 286.4557, 140.45575],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 155,
       "Comment": "Buy 3x Spruce Log from marketboard, or wait for 9am ET",
-      "Steps": [
-        {
-          "InteractionType": "EquipRecommended"
-        },
-        {
-          "InteractionType": "Gather",
-          "ItemsToGather": [
-            {
-              "ItemId": 5395,
-              "ItemCount": 3
-            }
-          ],
-          "GatheringPoint": 211
-        },
-        {
-          "DataId": 1000776,
-          "Position": [116.16462, 286.4557, 140.45575],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 1000777,
-          "Position": [5.630554, 207.18745, 435.3551],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1000815,
-          "Position": [-233.9361, 6.668152, -171.03839],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 2048
-        }
-      ]
+      "NextQuestId": 2048,
+      "Steps": []
     }
   ]
 }

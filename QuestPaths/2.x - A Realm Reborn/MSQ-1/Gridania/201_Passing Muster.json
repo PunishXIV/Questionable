@@ -32,7 +32,6 @@
         },
         {
           "DataId": 1000421,
-          "Position": [98.25281, -8, -78.446655],
           "InteractionType": "CompleteQuest",
           "Comment": "All starting gear (except the hat) is ilvl 5 already"
         }

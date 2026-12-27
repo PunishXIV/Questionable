@@ -48,7 +48,7 @@ internal static class QuestWorkUtils
         return true;
     }
 
-    public static bool MatchesRequired(List<List<QuestWorkValue>?> requiredQuestVariables,
+    public static bool MatchesRequired(IList<IList<QuestWorkValue>?> requiredQuestVariables,
         QuestProgressInfo questWork, ILogger logger)
     {
         if (requiredQuestVariables.Count != 6 || requiredQuestVariables.All(x => x == null || x.Count == 0))

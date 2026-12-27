@@ -10,14 +10,14 @@ internal abstract class ConfigComponent(IDalamudPluginInterface pluginInterface,
     [
         $"{SeIconChar.Circle.ToIconChar()} " + _L("Enabled (default)"),
         $"{SeIconChar.Circle.ToIconChar()} " + _L("Enabled"),
-        $"{SeIconChar.Cross.ToIconChar()} " + _L("Disabled")
+        $"{SeIconChar.Cross.ToIconChar()} " + _L("Disabled"),
     ];
 
     protected readonly string[] UnsupportedCfcOptions =
     [
         $"{SeIconChar.Cross.ToIconChar()} " + _L("Disabled (default)"),
         $"{SeIconChar.Circle.ToIconChar()} " + _L("Enabled"),
-        $"{SeIconChar.Cross.ToIconChar()} " + _L("Disabled")
+        $"{SeIconChar.Cross.ToIconChar()} " + _L("Disabled"),
     ];
 
     protected Configuration Configuration { get; } = configuration;

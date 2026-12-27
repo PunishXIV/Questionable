@@ -69,7 +69,7 @@ public static class RoslynShortcuts
                 System.Collections.IEnumerable items => CollectionLiteral(items.Cast<object?>()),
                 not null when value.GetType().IsEnum => MemberAccessExpression(SyntaxKind.SimpleMemberAccessExpression,
                     IdentifierName(value.GetType().Name), IdentifierName(value.GetType().GetEnumName(value)!)),
-                var _ => throw new($"Unsupported data type {value.GetType()} = {value}")
+                var _ => throw new($"Unsupported data type {value.GetType()} = {value}"),
             };
         }
         catch (Exception e)

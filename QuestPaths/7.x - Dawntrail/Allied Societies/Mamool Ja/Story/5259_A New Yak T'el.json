@@ -9,36 +9,15 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1189,
-      "Steps": [
-        {
-          "DataId": 1053776,
-          "Position": [-333.0282, 18.46631, -407.8584],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1189,
-      "Steps": [
-        {
-          "DataId": 1053778,
-          "Position": [-424.30762, 23.535458, -496.2997],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1189,
-      "Steps": [
-        {
-          "DataId": 1053780,
-          "Position": [576.1653, -145.13588, 751.09485],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -46,7 +25,6 @@
       "Steps": [
         {
           "DataId": 1053782,
-          "Position": [705.3176, -133.17163, 515.3734],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [[
               0
@@ -54,7 +32,6 @@
         },
         {
           "DataId": 1053783,
-          "Position": [636.89624, -137.174, 570.5499],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [[
               1
@@ -62,7 +39,6 @@
         },
         {
           "DataId": 1053784,
-          "Position": [664.33203, -137.17398, 546.2882],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [[
               2
@@ -72,72 +48,15 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 1189,
-      "Steps": [
-        {
-          "DataId": 1053780,
-          "Position": [576.1653, -145.13588, 751.09485],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 1189,
-      "Steps": [
-        {
-          "InteractionType": "Gather",
-          "RequiredQuestAcceptedJob": [
-            "Miner"
-          ],
-          "ItemsToGather": [
-            {
-              "ItemId": 48021,
-              "ItemCount": 3
-            }
-          ]
-        },
-        {
-          "InteractionType": "Gather",
-          "RequiredQuestAcceptedJob": [
-            "Botanist"
-          ],
-          "ItemsToGather": [
-            {
-              "ItemId": 48022,
-              "ItemCount": 3
-            }
-          ]
-        },
-        {
-          "InteractionType": "Fish",
-          "RequiredQuestAcceptedJob": [
-            "Fisher"
-          ],
-          "ItemsToGather": [
-            {
-              "ItemId": 48023,
-              "ItemCount": 1
-            }
-          ]
-        },
-        {
-          "DataId": 1053780,
-          "Position": [576.1653, -145.13588, 751.09485],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1189,
-      "Steps": [
-        {
-          "DataId": 1053790,
-          "Position": [578.33215, -144.9379, 723.81165],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

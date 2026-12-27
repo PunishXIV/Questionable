@@ -57,10 +57,10 @@ public sealed class StartupDialogueRecoveryTests
                     [
                         supper,
                         new DialogueChoice { Type = EDialogChoiceType.YesNo, Yes = true },
-                        new DialogueChoice { Type = EDialogChoiceType.List, Prompt = ExcelRef.FromRowId(254) }
-                    ]
-                }
-            ]
+                        new DialogueChoice { Type = EDialogChoiceType.List, Prompt = ExcelRef.FromRowId(254) },
+                    ],
+                },
+            ],
         };
 
         Assert.Same(supper, Assert.Single(YesNoChoiceHandler.ExplicitYesNoChoices(sequence, [sequence])));

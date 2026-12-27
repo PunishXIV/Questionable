@@ -14,7 +14,6 @@
         },
         {
           "DataId": 1000705,
-          "Position": [-243.15253, -4.000101, -7.950012],
           "InteractionType": "AcceptQuest"
         }
       ]
@@ -25,13 +24,11 @@
       "Steps": [
         {
           "DataId": 1008174,
-            "Position": [-248.67633, -79.661125, 475.02856],
-          "InteractionType": "Interact"
+            "InteractionType": "Interact"
         },
         {
           "DataId": 1008174,
-            "Position": [-248.67633, -79.661125, 475.02856],
-          "InteractionType": "Action",
+            "InteractionType": "Action",
           "Action":"Cure"
         }
 

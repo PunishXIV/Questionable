@@ -12,64 +12,36 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 1031343,
-          "Position": [-50.5532, 19.9921, -60.4105],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 1031344,
-          "Position": [-696.254, -0.320496, 114.183],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 1031345,
-          "Position": [-705.296, 2.8089, 292.443],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 817,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1031341,
-          "Position": [-131.456, -17.5416, 253.834],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKZE019_03453_Q1_000_000",
-              "Answer": "TEXT_LUCKZE019_03453_A1_000_001"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKZE019_03453_Q1_000_000",
-              "Answer": "TEXT_LUCKZE019_03453_A1_000_002"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKZE019_03453_Q1_000_000",
-              "Answer": "TEXT_LUCKZE019_03453_A1_000_003"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKZE019_03453_Q1_000_000",
+          "Answer": "TEXT_LUCKZE019_03453_A1_000_001"
+        },
+        {
+          "Type": "List",
+          "Prompt": "TEXT_LUCKZE019_03453_Q1_000_000",
+          "Answer": "TEXT_LUCKZE019_03453_A1_000_002"
+        },
+        {
+          "Type": "List",
+          "Prompt": "TEXT_LUCKZE019_03453_Q1_000_000",
+          "Answer": "TEXT_LUCKZE019_03453_A1_000_003"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

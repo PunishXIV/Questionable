@@ -10,83 +10,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 146,
-      "Steps": [
-        {
-          "Position": [-97.65164, 14.866778, -189.99821],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            1923,
-            1924
-          ],
-          "SkipConditions": {
-            "StepIf": {
-              "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-            }
-          }
-        },
-        {
-          "DataId": 2002349,
-          "Position": [-97.39838, 14.846985, -188.2201],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "Position": [-98.86582, -14.397484, -172.42706],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            1923,
-            1924
-          ],
-          "SkipConditions": {
-            "StepIf": {
-              "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-            }
-          }
-        },
-        {
-          "DataId": 2002348,
-          "Position": [-99.4126, -14.4198, -179.46143],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "Position": [137.78966, 10.371678, -427.8172],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            1923,
-            1924
-          ],
-          "SkipConditions": {
-            "StepIf": {
-              "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
-            }
-          }
-        },
-        {
-          "DataId": 2002351,
-          "Position": [137.74304, 10.60498, -420.5539],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
-        },
-        {
-          "Position": [116.208305, 11.091853, -475.35126],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            1923,
-            1924
-          ]
-        },
-        {
-          "DataId": 2002350,
-          "Position": [115.983765, 11.184814, -482.7802],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
@@ -100,7 +24,6 @@
         },
         {
           "DataId": 1006747,
-          "Position": [-20.828613, 29.999964, -2.4262085],
           "TerritoryId": 131,
           "InteractionType": "CompleteQuest",
           "NextQuestId": 1059

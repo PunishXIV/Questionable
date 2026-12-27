@@ -4,118 +4,40 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1027695,
-          "Position": [441.64185, 89.80711, -653.43713],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKZD201_03431_Q1_000_000",
-              "Answer": "TEXT_LUCKZD201_03431_A1_000_000"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1031287,
-          "Position": [378.71362, 87.640625, -643.4272],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1031288,
-          "Position": [-242.02338, 22.781544, 401.87683],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1031290,
-          "Position": [-508.17123, 69.79544, 520.2562],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1031290,
-          "Position": [-508.17123, 69.79544, 520.2562],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 2010639,
-          "Position": [-625.57416, 49.362915, 345.3269],
-          "InteractionType": "Interact"
-        },
-        {
-          "DataId": 2010640,
-          "Position": [-427.02374, 21.530457, 216.6322],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "$": "Ideally, we could remove the transparent effect to fly in this step. I'm not sure if that's currently possible",
-          "DataId": 1031290,
-          "Position": [-508.17123, 69.79544, 520.2562],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "Position": [-777.891, 47.54754, 163.27303],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            11161
-          ]
-        }
-      ]
+      "Position": [-777.891, 47.54754, 163.27303],
+      "Steps": []
     },
     {
       "Sequence": 8,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1031297,
-          "Position": [-777.4319, 47.349903, 165.78918],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

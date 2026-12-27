@@ -88,7 +88,7 @@ internal sealed class TaskQueue(ILogger logger)
             ..interruptionTasks,
             .._completedTasks.Where(x => !ReferenceEquals(x, CurrentTaskExecutor?.CurrentTask)),
             CurrentTaskExecutor?.CurrentTask,
-            .._tasks
+            .._tasks,
         ];
         if (!Reset())
             return false;

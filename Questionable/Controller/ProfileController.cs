@@ -59,8 +59,8 @@ internal sealed unsafe class ProfileController : IDisposable
     }
 
     internal static bool IsValidName(string profileName) =>
-        profileName.Length > 0 && profileName == profileName.Trim() &&
-        !string.Equals(profileName, "Default", StringComparison.OrdinalIgnoreCase) && profileName != _L("Default");
+        profileName.Length > 0 && string.Equals(profileName, profileName.Trim(), StringComparison.Ordinal) &&
+        !string.Equals(profileName, "Default", StringComparison.OrdinalIgnoreCase) && !string.Equals(profileName, _L("Default"), StringComparison.Ordinal);
 
     public bool SetProfile(string profileName, string patchesJson)
     {
@@ -76,7 +76,7 @@ internal sealed unsafe class ProfileController : IDisposable
         if (!_configuration.Profiles.ContainsKey(profileName))
             return false;
 
-        bool active = _configuration.ActiveProfileName == profileName;
+        bool active = string.Equals(_configuration.ActiveProfileName, profileName, StringComparison.Ordinal);
         _configuration.DeleteProfile(profileName);
         if (active)
             ActivateCharacterProfile();
@@ -95,7 +95,7 @@ internal sealed unsafe class ProfileController : IDisposable
             _configuration.ActivateForCharacter(contentId);
 
         string profile = _configuration.ActiveProfileName ?? "default";
-        if (profile != _loggedProfile)
+        if (!string.Equals(profile, _loggedProfile, StringComparison.Ordinal))
             _logger.LogInformation("Using settings profile: {Profile}", profile);
         _loggedProfile = profile;
     }

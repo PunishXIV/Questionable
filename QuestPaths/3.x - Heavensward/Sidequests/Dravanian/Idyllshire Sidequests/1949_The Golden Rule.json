@@ -5,116 +5,32 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012097,
-          "Position": [73.368, 205.873, 23.4836],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1012097 (Slowfix)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012099,
-          "Position": [50.278442, 206.04715, 57.75537],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 2}]
-        },
-        {
-          "DataId": 1012132,
-          "Position": [43.015137, 206.04718, 56.50415],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 4}]
-        },
-        {
-          "DataId": 1012133,
-          "Position": [-26.840637, 206.49944, 28.67163],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 1}]
-        },
-        {
-          "DataId": 1012287,
-          "Position": [-28.3962, 100.969, -186.404],
-          "TerritoryId": 399,
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 8}]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012097,
-          "Position": [73.368, 205.873, 23.4836],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1012097 (Slowfix)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1012097,
-          "Position": [300.668, 68.4309, -149.941],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            4779
-          ]
-        }
-      ]
+      "Position": [300.668, 68.4309, -149.941],
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1012097,
-          "Position": [300.668, 68.4309, -149.941],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "FinishCombatIfAny",
-          "KillEnemyDataIds": [
-            4779
-          ]
-        },
-        {
-          "DataId": 1014336,
-          "Position": [302.478, 68.2588, -151.692],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1014337,
-          "Position": [-182.331, 100.789, -385.158],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012097,
-          "Position": [73.368, 205.873, 23.4836],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1012097 (Slowfix)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 2012451,
-          "Position": [215.53369, 9.903015, 597.4059],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -24,20 +17,12 @@
       "Steps": [
         {
           "DataId": 2012451,
-          "Position": [215.53369, 9.903015, 597.4059],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
               "NotTargetable": true
             }
-          },
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKZA204_04492_Q1_000_054",
-              "Yes": true
-            }
-          ]
+          }
         },
         {
           "DataId": 1041390,
@@ -68,25 +53,11 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1041394,
-          "Position": [-30.289246, 29.867386, 458.15198],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1041332,
-          "Position": [194.68982, 14.118598, 485.9845],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

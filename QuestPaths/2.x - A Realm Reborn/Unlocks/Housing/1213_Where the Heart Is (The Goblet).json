@@ -9,57 +9,28 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 140,
-      "Steps": [
-        {
-          "DataId": 1005531,
-          "Position": [320.88184, 67.27533, 232.47119],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 140,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "Position": [316.94064, 67.1549, 237],
-          "InteractionType": "WalkTo",
-          "TargetTerritoryId": 341,
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "ExcelSheet": "Addon",
-              "Prompt": 6347,
-              "Answer": 6349
-            }
-          ]
+          "Type": "List",
+          "ExcelSheet": "Addon",
+          "Prompt": 6347,
+          "Answer": 6349
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 341,
-      "Steps": [
-        {
-          "DataId": 1005880,
-          "Position": [5.416931, -11.076667, -187.94543],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 341,
-      "Steps": [
-        {
-          "DataId": 1002001,
-          "Position": [228.47327, 52.038116, 133.1654],
-          "TerritoryId": 140,
-          "InteractionType": "CompleteQuest",
-          "DelaySecondsAtStart": 3
-        }
-      ]
+      "DelaySecondsAtStart": 3,
+      "Steps": []
     }
   ]
 }

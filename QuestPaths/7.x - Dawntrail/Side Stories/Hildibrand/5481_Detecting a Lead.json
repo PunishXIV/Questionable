@@ -5,119 +5,46 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "DataId": 1053655,
-          "Position": [231.675, 50.7362, 210.254],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1053655 (Hardiboiled)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "DataId": 1054748,
-          "Position": [441.55, 59.9832, 88.9143],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1054748 (Mymond)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1191,
-      "Steps": [
-        {
-          "DataId": 1058941,
-          "Position": [-246.869, 39.0238, -482.382],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1058941 (Circine)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1191,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1058957,
-          "Position": [-252.342, 37, -495.573],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1058957 (Hardiboiled)",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_CHRHDB951_05481_Q2_000_000",
-              "Answer": "TEXT_CHRHDB951_05481_A2_000_002",
-              "Type": "List"
-            }
-          ]
+          "Prompt": "TEXT_CHRHDB951_05481_Q2_000_000",
+          "Answer": "TEXT_CHRHDB951_05481_A2_000_002",
+          "Type": "List"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "DataId": 1049153,
-          "Position": [246.654, 51.4681, 158.062],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1049153 (Saralla)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "DataId": 1058952,
-          "Position": [-323.236, 4.58961, -47.1466],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1058952 (Hardiboiled)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "DataId": 2015339,
-          "Position": [-327.098, 5.82137, -45.9825],
-          "InteractionType": "Say",
-          "ChatMessage": {"Key": "TEXT_CHRHDB951_05481_SAYTODO_000_135"},
-          "$": "auto: todo location -> 2015339 (data terminal)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "DataId": 1058952,
-          "Position": [-323.236, 4.58961, -47.1466],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1058952 (Hardiboiled)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1191,
-      "Steps": [
-        {
-          "DataId": 1058957,
-          "Position": [-252.342, 37, -495.573],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1058957 (Hardiboiled)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

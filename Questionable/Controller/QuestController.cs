@@ -20,14 +20,14 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         Manual,
         Automatic,
         SingleQuestA,
-        SingleQuestB
+        SingleQuestB,
     }
 
     public enum ECurrentQuestType
     {
         Normal,
         Next,
-        Simulated
+        Simulated,
     }
 
     private const int CompletedStep = QuestStepPlanner.CompletedStep;
@@ -1278,7 +1278,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         _logger.LogInformation("Stopping automatic questing: {Label}", label);
         AutomationType = EAutomationType.Manual;
         StopReason = policyReason ?? label;
-        StopKind = StopKindName(problem, finished, label == QuestStopPolicy.CommandStopReason);
+        StopKind = StopKindName(problem, finished, string.Equals(label, QuestStopPolicy.CommandStopReason, StringComparison.Ordinal));
         if (clearQuest)
         {
             StartedQuest = null;
@@ -1430,6 +1430,13 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
     internal bool CanPrepareQuestTasks()
     {
+        // A start before the paths are in finds no quest and stops the character list.
+        if (_questRegistry.IsLoading)
+        {
+            DebugState = _L("Quest paths are still loading.");
+            return false;
+        }
+
         bool ready = _externalOperations.CanPrepareQuestTasks(out string? reason);
         if (reason != null)
             DebugState = reason;
@@ -1468,6 +1475,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         if (_gameFunctions.IsOccupied() && provider?.CanUpdateWhileOccupied != true &&
             // Outcome polling resets its grace timer while occupied.
             _taskQueue.CurrentTaskExecutor is not QuestBattle.WaitForOutcomeExecutor &&
+            _taskQueue.CurrentTaskExecutor is not FieldZone.EnterExecutor &&
             _taskQueue.CurrentTaskExecutor is not JobGear.TakeExecutor &&
             _taskQueue.CurrentTaskExecutor is not Mail.TakeExecutor &&
             _taskQueue.CurrentTaskExecutor is not Repair.TakeExecutor)
@@ -1947,7 +1955,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         {
             StepProgress = StepProgress with
             {
-                PointMenuCounter = StepProgress.PointMenuCounter + 1
+                PointMenuCounter = StepProgress.PointMenuCounter + 1,
             };
         }
     }

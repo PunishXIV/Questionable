@@ -6,12 +6,10 @@ using Questionable.Model.Questing;
 
 namespace Questionable.QuestPaths;
 
-[SuppressMessage("ReSharper", "PartialTypeWithSinglePart", Justification = "Required for RELEASE")]
 public static partial class AssemblyQuestLoader
 {
     private static Dictionary<ElementId, QuestRoot>? _quests;
 
-    [SuppressMessage("Style", "IDE0074:Use compound assignment")]
     public static IReadOnlyDictionary<ElementId, QuestRoot> Quests
     {
         get

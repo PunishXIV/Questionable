@@ -9,68 +9,24 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 818,
-      "Steps": [
-        {
-          "DataId": 1030514,
-          "Position": [479.5758, 368.87827, -340.99335],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 818,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Tempest - Ondo Cups"
-        },
-        {
-          "DataId": 1030515,
-          "Position": [605.3711, 350.3518, -196.91772],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 818,
-      "Steps": [
-        {
-          "DataId": 1030516,
-          "Position": [569.4209, 350.03647, -227.95453],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 818,
-      "Steps": [
-        {
-          "Position": [796.1852, 449.08664, -710.04565],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 10316,
-              "MinimumKillCount": 3
-            }
-          ]
-        }
-      ]
+      "Position": [796.1852, 449.08664, -710.04565],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 818,
-      "Steps": [
-        {
-          "DataId": 1027758,
-          "Position": [568.1085, 350.2004, -230.36548],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

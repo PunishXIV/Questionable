@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1191,
-      "Steps": [
-        {
-          "DataId": 1050666,
-          "Position": [-446.79944, 37.14403, -266.62097],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -39,19 +32,6 @@
           "Position": [-498.92047, 40.894764, -325.42456],
           "InteractionType": "WaitForNpcAtPosition",
           "NpcWaitDistance": 5
-        },
-        {
-          "Position": [-529.6522, 41.341557, -311.63504],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "ComplexCombatData": [
-            {
-              "DataId": 17679,
-              "MinimumKillCount": 1,
-              "IgnoreQuestMarker": true
-            }
-          ],
-          "CombatDelaySecondsAtStart": 2
         },
         {
           "DataId": 17678,

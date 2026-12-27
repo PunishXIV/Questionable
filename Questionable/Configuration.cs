@@ -24,14 +24,12 @@ internal sealed class Configuration : IPluginConfiguration
     public const int PluginSetupVersion = 6;
     public const int PluginConfigVersion = 2;
     public int PluginSetupCompleteVersion { get; set; }
-#pragma warning disable IDE1006 // Configuration members are never renamed (AGENTS.md naming rules).
-    [JsonProperty(nameof(General))] private GeneralConfiguration _general { get; } = new();
-    [JsonProperty(nameof(Stop))] private StopConfiguration _stop { get; } = new();
-    [JsonProperty(nameof(Duties))] private DutyConfiguration _duties { get; } = new();
-    [JsonProperty(nameof(SinglePlayerDuties))] private SinglePlayerDutyConfiguration _singlePlayerDuties { get; } = new();
-    [JsonProperty(nameof(Notifications))] private NotificationConfiguration _notifications { get; } = new();
-    [JsonProperty(nameof(Advanced))] private AdvancedConfiguration _advanced { get; } = new();
-#pragma warning restore IDE1006
+    [JsonProperty(nameof(General))] private GeneralConfiguration OwnGeneral { get; } = new();
+    [JsonProperty(nameof(Stop))] private StopConfiguration OwnStop { get; } = new();
+    [JsonProperty(nameof(Duties))] private DutyConfiguration OwnDuties { get; } = new();
+    [JsonProperty(nameof(SinglePlayerDuties))] private SinglePlayerDutyConfiguration OwnSinglePlayerDuties { get; } = new();
+    [JsonProperty(nameof(Notifications))] private NotificationConfiguration OwnNotifications { get; } = new();
+    [JsonProperty(nameof(Advanced))] private AdvancedConfiguration OwnAdvanced { get; } = new();
     public WindowConfig DebugWindowConfig { get; } = new();
     public WindowConfig ConfigWindowConfig { get; } = new();
     public WindowConfig JournalWindowConfig { get; } = new();
@@ -59,15 +57,15 @@ internal sealed class Configuration : IPluginConfiguration
     internal bool IsPluginSetupComplete() => PluginSetupCompleteVersion == PluginSetupVersion;
     internal void MarkPluginSetupComplete() => PluginSetupCompleteVersion = PluginSetupVersion;
 
-    [JsonIgnore] public GeneralConfiguration General => _activeGeneral ?? _general;
-    [JsonIgnore] public StopConfiguration Stop => _activeStop ?? _stop;
-    [JsonIgnore] public DutyConfiguration Duties => _activeDuties ?? _duties;
-    [JsonIgnore] public SinglePlayerDutyConfiguration SinglePlayerDuties => _activeQuestBattles ?? _singlePlayerDuties;
-    [JsonIgnore] public NotificationConfiguration Notifications => _activeNotifications ?? _notifications;
-    [JsonIgnore] public AdvancedConfiguration Advanced => _activeAdvanced ?? _advanced;
+    [JsonIgnore] public GeneralConfiguration General => _activeGeneral ?? OwnGeneral;
+    [JsonIgnore] public StopConfiguration Stop => _activeStop ?? OwnStop;
+    [JsonIgnore] public DutyConfiguration Duties => _activeDuties ?? OwnDuties;
+    [JsonIgnore] public SinglePlayerDutyConfiguration SinglePlayerDuties => _activeQuestBattles ?? OwnSinglePlayerDuties;
+    [JsonIgnore] public NotificationConfiguration Notifications => _activeNotifications ?? OwnNotifications;
+    [JsonIgnore] public AdvancedConfiguration Advanced => _activeAdvanced ?? OwnAdvanced;
 
-    internal GeneralConfiguration BaseGeneral => _general;
-    internal AdvancedConfiguration BaseAdvanced => _advanced;
+    internal GeneralConfiguration BaseGeneral => OwnGeneral;
+    internal AdvancedConfiguration BaseAdvanced => OwnAdvanced;
 
     internal event EventHandler? LanguageChanged;
 
@@ -137,12 +135,12 @@ internal sealed class Configuration : IPluginConfiguration
         string previousLanguage = General.Language;
         CaptureActiveProfile();
         ActiveProfileName = profileName;
-        _activeGeneral = MergeSection(_general, patches, "General");
-        _activeStop = MergeSection(_stop, patches, "Stop");
-        _activeDuties = MergeSection(_duties, patches, "Duties");
-        _activeQuestBattles = MergeSection(_singlePlayerDuties, patches, "SinglePlayerDuties");
-        _activeNotifications = MergeSection(_notifications, patches, "Notifications");
-        _activeAdvanced = MergeSection(_advanced, patches, "Advanced");
+        _activeGeneral = MergeSection(OwnGeneral, patches, "General");
+        _activeStop = MergeSection(OwnStop, patches, "Stop");
+        _activeDuties = MergeSection(OwnDuties, patches, "Duties");
+        _activeQuestBattles = MergeSection(OwnSinglePlayerDuties, patches, "SinglePlayerDuties");
+        _activeNotifications = MergeSection(OwnNotifications, patches, "Notifications");
+        _activeAdvanced = MergeSection(OwnAdvanced, patches, "Advanced");
         NotifyLanguageChanged(previousLanguage);
     }
 
@@ -166,12 +164,12 @@ internal sealed class Configuration : IPluginConfiguration
     {
         Dictionary<string, object> sections = new()
         {
-            ["General"] = _general,
-            ["Stop"] = _stop,
-            ["Duties"] = _duties,
-            ["SinglePlayerDuties"] = _singlePlayerDuties,
-            ["Notifications"] = _notifications,
-            ["Advanced"] = _advanced,
+            ["General"] = OwnGeneral,
+            ["Stop"] = OwnStop,
+            ["Duties"] = OwnDuties,
+            ["SinglePlayerDuties"] = OwnSinglePlayerDuties,
+            ["Notifications"] = OwnNotifications,
+            ["Advanced"] = OwnAdvanced,
         };
         try
         {
@@ -207,7 +205,7 @@ internal sealed class Configuration : IPluginConfiguration
         if (string.IsNullOrWhiteSpace(profileName) || ParsePatches(patchesJson) is not { } patches)
             return false;
 
-        bool active = ActiveProfileName == profileName;
+        bool active = string.Equals(ActiveProfileName, profileName, StringComparison.Ordinal);
         // Re-applying it first would save the old settings over the new patches.
         if (active)
             ActiveProfileName = null;
@@ -229,12 +227,12 @@ internal sealed class Configuration : IPluginConfiguration
         if (ActiveProfileName == null || !Profiles.TryGetValue(ActiveProfileName, out var patches))
             return;
 
-        CapturePatch(patches, "General", _general, _activeGeneral);
-        CapturePatch(patches, "Stop", _stop, _activeStop);
-        CapturePatch(patches, "Duties", _duties, _activeDuties);
-        CapturePatch(patches, "SinglePlayerDuties", _singlePlayerDuties, _activeQuestBattles);
-        CapturePatch(patches, "Notifications", _notifications, _activeNotifications);
-        CapturePatch(patches, "Advanced", _advanced, _activeAdvanced);
+        CapturePatch(patches, "General", OwnGeneral, _activeGeneral);
+        CapturePatch(patches, "Stop", OwnStop, _activeStop);
+        CapturePatch(patches, "Duties", OwnDuties, _activeDuties);
+        CapturePatch(patches, "SinglePlayerDuties", OwnSinglePlayerDuties, _activeQuestBattles);
+        CapturePatch(patches, "Notifications", OwnNotifications, _activeNotifications);
+        CapturePatch(patches, "Advanced", OwnAdvanced, _activeAdvanced);
     }
 
     private static void CapturePatch<T>(Dictionary<string, JObject> patches, string sectionKey, T @base, T? active)
@@ -268,29 +266,29 @@ internal sealed class Configuration : IPluginConfiguration
 
         var toRemove = new List<string>();
         foreach (var (charId, name) in CharacterProfiles)
-            if (name == profileName)
+            if (string.Equals(name, profileName, StringComparison.Ordinal))
                 toRemove.Add(charId);
         foreach (var charId in toRemove)
             CharacterProfiles.Remove(charId);
 
-        if (SessionProfile == profileName)
+        if (string.Equals(SessionProfile, profileName, StringComparison.Ordinal))
             SessionProfile = null;
-        if (ActiveProfileName == profileName)
+        if (string.Equals(ActiveProfileName, profileName, StringComparison.Ordinal))
             ClearActiveProfile();
     }
 
     internal bool RenameProfile(string oldName, string newName)
     {
-        if (oldName == newName || Profiles.ContainsKey(newName) || !Profiles.Remove(oldName, out var patches))
+        if (string.Equals(oldName, newName, StringComparison.Ordinal) || Profiles.ContainsKey(newName) || !Profiles.Remove(oldName, out var patches))
             return false;
 
         Profiles[newName] = patches;
-        foreach (var charId in CharacterProfiles.Where(x => x.Value == oldName).Select(x => x.Key).ToList())
+        foreach (var charId in CharacterProfiles.Where(x => string.Equals(x.Value, oldName, StringComparison.Ordinal)).Select(x => x.Key).ToList())
             CharacterProfiles[charId] = newName;
 
-        if (ActiveProfileName == oldName)
+        if (string.Equals(ActiveProfileName, oldName, StringComparison.Ordinal))
             ActiveProfileName = newName;
-        if (SessionProfile == oldName)
+        if (string.Equals(SessionProfile, oldName, StringComparison.Ordinal))
             SessionProfile = newName;
         return true;
     }
@@ -358,11 +356,11 @@ internal sealed class Configuration : IPluginConfiguration
         public bool ShowRemainingTasks { get; set; }
         public bool ConfigureTextAdvance { get; set; } = true;
         public bool DontSkipCutscenes { get; set; }
-        public bool SkipLowPriorityDuties { get; set; }
         public bool ConfirmCurrencyOverCap { get; set; }
         public bool SameJobThroughoutQuest { get; set; }
         public bool TitleBarPillCenter { get; set; } = true;
         public bool ClaimMail { get; set; } = true;
+        public bool TryQuestsWithoutPath { get; set; }
         public List<uint> DeliveryNpcs { get; set; } = [];
         public Dictionary<uint, EDeliveryItem> DeliveryItems { get; set; } = [];
 
@@ -409,13 +407,13 @@ internal sealed class Configuration : IPluginConfiguration
         internal string? GetPreset(ElementId questId)
         {
             string id = questId.ToString();
-            return PresetsAfterQuest.FirstOrDefault(x => x.QuestId == id)?.Preset;
+            return PresetsAfterQuest.FirstOrDefault(x => string.Equals(x.QuestId, id, StringComparison.Ordinal))?.Preset;
         }
 
         internal void SetPreset(ElementId questId, string? preset)
         {
             string id = questId.ToString();
-            PresetsAfterQuest.RemoveAll(x => x.QuestId == id);
+            PresetsAfterQuest.RemoveAll(x => string.Equals(x.QuestId, id, StringComparison.Ordinal));
             if (preset != null)
                 PresetsAfterQuest.Add(new StopPreset { QuestId = id, Preset = preset });
         }
@@ -449,7 +447,7 @@ internal sealed class Configuration : IPluginConfiguration
 
     internal sealed class CharacterResult
     {
-        public Controller.CharacterRun.EResult Result { get; set; }
+        public CharacterRun.EResult Result { get; set; }
         public string Reason { get; set; } = string.Empty;
         public List<ushort> Quests { get; set; } = [];
     }
@@ -506,8 +504,7 @@ internal sealed class Configuration : IPluginConfiguration
         public bool RetryOnFailure { get; set; } = true;
         public int MaxAttempts { get; set; } = 5;
 
-        [SuppressMessage("Performance", "CA1822")]
-        public byte RetryDifficulty => 2;
+        public const byte RetryDifficulty = 2;
 
         public HashSet<uint> WhitelistedSinglePlayerDutyCfcIds { get; set; } = [];
         public HashSet<uint> BlacklistedSinglePlayerDutyCfcIds { get; set; } = [];
@@ -545,6 +542,8 @@ internal sealed class Configuration : IPluginConfiguration
         public bool ShowHoveredItem { get; set; }
         public bool SkipAetherCurrents { get; set; }
         public bool SkipClassJobQuests { get; set; }
+        public bool? SkipRoleQuests { get; set; }
+        public bool BasicUnlocks { get; set; } = true;
         public bool SkipARealmRebornHardModePrimals { get; set; }
         public bool SkipCrystalTowerRaids { get; set; }
         public bool SkipFeistyLittleChocobo { get; set; }
@@ -566,7 +565,7 @@ internal sealed class Configuration : IPluginConfiguration
 
     internal void ResetAutoRedeem()
     {
-        _advanced.AutoRedeemRewardItems = false;
+        OwnAdvanced.AutoRedeemRewardItems = false;
 
         foreach (Dictionary<string, JObject> profile in Profiles.Values)
         {
@@ -582,13 +581,13 @@ internal sealed class Configuration : IPluginConfiguration
     // Setups that already used the stop command keep it after problem stops.
     internal void KeepProblemStop()
     {
-        _stop.RunAfterProblemStop = _stop.RunCommandAfterStop;
+        OwnStop.RunAfterProblemStop = OwnStop.RunCommandAfterStop;
 
         foreach (Dictionary<string, JObject> profile in Profiles.Values)
         {
             if (profile.TryGetValue(nameof(Stop), out JObject? stopPatch) &&
                 stopPatch.Value<bool?>(nameof(StopConfiguration.RunCommandAfterStop)) is { } runCommand &&
-                runCommand != _stop.RunAfterProblemStop)
+                runCommand != OwnStop.RunAfterProblemStop)
                 stopPatch[nameof(StopConfiguration.RunAfterProblemStop)] = runCommand;
         }
     }
@@ -596,7 +595,7 @@ internal sealed class Configuration : IPluginConfiguration
     // Saved as off before it had a setting.
     internal void TurnOnClaimMail()
     {
-        _general.ClaimMail = true;
+        OwnGeneral.ClaimMail = true;
 
         foreach (Dictionary<string, JObject> profile in Profiles.Values)
         {

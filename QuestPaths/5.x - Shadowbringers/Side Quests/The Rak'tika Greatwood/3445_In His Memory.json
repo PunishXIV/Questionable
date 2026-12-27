@@ -5,40 +5,16 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 1029024,
-          "Position": [-301.534, 8.68231, 711.299],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 1029878,
-          "Position": [-295.12476, 7.516978, 591.82104],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
       "TerritoryId": 817,
       "Steps": [
-        {
-          "Position": [-444.81573, 2.4261475, 530.2357],
-          "Mount": false,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            11114,
-            11115
-          ]
-        },
         {
           "DataId": 2009794,
           "Position": [-444.81573, 2.4261475, 530.2357],
@@ -59,7 +35,6 @@
       "Steps": [
         {
           "DataId": 1029879,
-          "Position": [-445.465, 2.46754, 531.341],
           "InteractionType": "Interact",
           "Comment": "Speak with Varthon"
         }
@@ -67,14 +42,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 1029024,
-          "Position": [-301.534, 8.68231, 711.299],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

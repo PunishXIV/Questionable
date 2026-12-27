@@ -5,45 +5,16 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1052617,
-          "Position": [-53.177734, -3.33786E-06, -72.129456],
-          "TerritoryId": 1237,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1237,
-      "Steps": [
-        {
-          "DataId": 1052624,
-          "Position": [-42.008118, 11.869998, -95.75043],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGWK201_05409_SYSTEM_100_021",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1291,
-      "Steps": [
-        {
-          "DataId": 1053219,
-          "Position": [287.49524, 52.00211, -382.9862],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 5410
-        }
-      ]
+      "NextQuestId": 5410,
+      "Steps": []
     }
   ]
 }

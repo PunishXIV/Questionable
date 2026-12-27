@@ -117,7 +117,7 @@ internal sealed class GatherChillIpc : Ipc, IDisposable
         }
         catch (Exception e)
         {
-            if (e.Message != _lastJobError)
+            if (!string.Equals(e.Message, _lastJobError, StringComparison.Ordinal))
                 _logger.LogDebug(e, "Unable to read Gather & Chill job {JobId}", jobId);
             _lastJobError = e.Message;
             return (ExternalOperationStatus.Unknown, e.Message);

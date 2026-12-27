@@ -4,9 +4,9 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 namespace Questionable.Model.Questing.Converter;
 
-public sealed class ElementIdListConverter : JsonConverter<List<ElementId>>
+public sealed class ElementIdListConverter : JsonConverter<IList<ElementId>>
 {
-    public override List<ElementId> Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    public override IList<ElementId> Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         if (reader.TokenType != JsonTokenType.StartArray)
             throw new JsonException();
@@ -28,7 +28,7 @@ public sealed class ElementIdListConverter : JsonConverter<List<ElementId>>
         return values;
     }
 
-    public override void Write(Utf8JsonWriter writer, List<ElementId> value, JsonSerializerOptions options)
+    public override void Write(Utf8JsonWriter writer, IList<ElementId> value, JsonSerializerOptions options)
     {
         writer.WriteStartArray();
         foreach (ElementId elementId in value)

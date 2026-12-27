@@ -5,83 +5,34 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 180,
-      "Steps": [
-        {
-          "DataId": 1005931,
-          "Position": [0.77819824, 16.159302, -171.49622],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_BANALL050_01471_Q1_000_000",
-              "Answer": "TEXT_BANALL050_01471_A1_000_001",
-              "Type": "List"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 180,
-      "Steps": [
-        {
-          "DataId": 1006325,
-          "Position": [-141.55798, 64.59769, -212.26831],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 180,
-      "Steps": [
-        {
-          "DataId": 2004257,
-          "Position": [-113.603455, 67.39905, -240.74164],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 154,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1009199,
-          "Position": [149.43152, -18.140081, 99.22937],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_BANALL050_01471_Q2_000_000",
-              "Answer": "TEXT_BANALL050_01471_A2_000_002",
-              "Type": "List"
-            }
-          ]
+          "Prompt": "TEXT_BANALL050_01471_Q2_000_000",
+          "Answer": "TEXT_BANALL050_01471_A2_000_002",
+          "Type": "List"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 2004261,
-          "Position": [322.1942, -6.363098, 18.295532],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1009204,
-          "Position": [151.93408, -18.41914, 100.72473],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

@@ -254,7 +254,7 @@ internal sealed class QuestReporter
         {
             if (await _send(body).ConfigureAwait(false))
             {
-                if (body.Outcome == "problem" && body.Kind != "playerStopped")
+                if (string.Equals(body.Outcome, "problem", StringComparison.Ordinal) && !string.Equals(body.Kind, "playerStopped", StringComparison.Ordinal))
                     Invalidate();
                 _logger.LogInformation("Sent quest report for {Quest}: {Outcome} {Kind}", body.Quest, body.Outcome, body.Kind);
             }

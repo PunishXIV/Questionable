@@ -9,25 +9,11 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1038584,
-          "Position": [47.68445, -16.246998, 147.02063],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1038578,
-          "Position": [49.69861, -16.246998, 145.2201],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -90,10 +76,6 @@
       "Steps": [
         {
           "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Old Sharlayan] The Leveilleur Estate"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
           "AethernetShard": "[Old Sharlayan] Journey's End"
         },
         {
@@ -105,19 +87,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Old Sharlayan] The Studium"
-        },
-        {
-          "DataId": 1038586,
-          "Position": [-0.015319824, 1.9073486e-6, -0.77819824],
-          "TerritoryId": 987,
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

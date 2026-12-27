@@ -7,5 +7,5 @@ public class DutyOptions
     public uint ContentFinderConditionId { get; set; }
     public bool LowPriority { get; set; }
     public bool? CanUnsync { get; set; }
-    public List<string> Notes { get; set; } = [];
+    public IList<string> Notes { get; set; } = [];
 }

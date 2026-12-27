@@ -20,13 +20,13 @@ internal sealed class PluginConfigComponent
 
     private static readonly string[] NightmareXivMirrors =
     [
-        "https://raw.githubusercontent.com/NightmareXIV/MyDalamudPlugins/main/pluginmaster.json"
+        "https://raw.githubusercontent.com/NightmareXIV/MyDalamudPlugins/main/pluginmaster.json",
     ];
 
     private const string PunishRepositoryUrl = "https://love.puni.sh/ment.json";
     private static readonly string[] PunishMirrors =
     [
-        "https://puni.sh/api/plugins"
+        "https://puni.sh/api/plugins",
     ];
     private const string DalamudOfficialRepo = "https://kamori.goats.dev/Plugin/PluginMaster";
 
@@ -59,7 +59,7 @@ internal sealed class PluginConfigComponent
                     new(PunishRepositoryUrl),
                     "/wrath",
                     MirrorUrls: PunishMirrors)
-            }
+            },
         }.AsReadOnly();
 
     private static readonly IReadOnlyList<PluginInfo> RequiredPlugins =
@@ -369,7 +369,7 @@ internal sealed class PluginConfigComponent
             : [.. RequiredPlugins];
 
     private bool HasMissingRequiredPlugins()
-        => RequiredWithCombat().Any(plugin => FindInstalledPlugin(plugin, requireLoaded: true) == null);
+        => RequiredWithCombat().Exists(plugin => FindInstalledPlugin(plugin, requireLoaded: true) == null);
 
     private bool IsCombatPluginReady()
     {
@@ -553,7 +553,7 @@ internal sealed class PluginConfigComponent
         object pluginManager = DalamudReflector.GetPluginManager();
         MethodInfo? installMethod = pluginManager.GetType()
             .GetMethods(BindingFlags.Instance | BindingFlags.Public)
-            .Where(method => method.Name == "InstallPluginAsync")
+            .Where(method => string.Equals(method.Name, "InstallPluginAsync", StringComparison.Ordinal))
             .OrderBy(method => method.GetParameters().Length)
             .FirstOrDefault();
         if (installMethod == null)
@@ -590,7 +590,7 @@ internal sealed class PluginConfigComponent
                     ? parameters[i].DefaultValue
                     : parameters[i].ParameterType.IsValueType
                         ? Activator.CreateInstance(parameters[i].ParameterType)
-                        : null
+                        : null,
             };
         }
 
@@ -662,7 +662,12 @@ internal sealed class PluginConfigComponent
             _logger.LogInformation("Removed leftover {Plugin} files at {Path}", internalName, pluginDir);
             return !Directory.Exists(pluginDir);
         }
-        catch (Exception e)
+        catch (IOException e)
+        {
+            _logger.LogWarning(e, "Could not remove leftover {Plugin} files at {Path}", internalName, pluginDir);
+            return false;
+        }
+        catch (UnauthorizedAccessException e)
         {
             _logger.LogWarning(e, "Could not remove leftover {Plugin} files at {Path}", internalName, pluginDir);
             return false;
@@ -680,7 +685,7 @@ internal sealed class PluginConfigComponent
                 DirectoryInfo info => info.FullName,
                 string path => path,
                 null => null,
-                _ => directory.GetFoP("FullName") as string
+                _ => directory.GetFoP("FullName") as string,
             };
             if (string.IsNullOrEmpty(root))
                 return null;

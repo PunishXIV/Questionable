@@ -36,7 +36,7 @@ internal static class WaitAtEnd
                         new WaitDelay(TimeSpan.FromSeconds(1)),
                         notInCombat,
                         new WaitDelay(TimeSpan.FromSeconds(1)),
-                        Next(quest, sequence)
+                        Next(quest, sequence),
                     ];
 
                 case EInteractionType.WaitForManualProgress:
@@ -63,7 +63,7 @@ internal static class WaitAtEnd
                     [
                         new ObjectAtPosition(step.DataId.Value, step.Position.Value, step.NpcWaitDistance ?? 0.5f),
                         new WaitDelay(TimeSpan.FromSeconds(1)),
-                        Next(quest, sequence)
+                        Next(quest, sequence),
                     ];
 
                 case EInteractionType.Interact when step.TargetTerritoryId != null:
@@ -72,7 +72,7 @@ internal static class WaitAtEnd
                     [
                         WaitUntilMoved(step, step.TargetTerritoryId.Value),
                         new WaitDelay(),
-                        Next(quest, sequence)
+                        Next(quest, sequence),
                     ];
 
                 case EInteractionType.AcceptQuest:
@@ -167,6 +167,22 @@ internal static class WaitAtEnd
         protected override bool Start() => true;
 
         public override ETaskResult Update() => ETaskResult.StillRunning;
+
+        public override bool ShouldInterruptOnDamage() => false;
+    }
+
+    internal sealed record Unfilled(string Quest, byte Sequence) : ITask
+    {
+        public override string ToString() => $"Unfilled({Sequence})";
+    }
+
+    internal sealed class UnfilledExecutor : TaskExecutor<Unfilled>
+    {
+        protected override bool Start() => true;
+
+        public override ETaskResult Update() =>
+            throw new NeedsPlayerException(_LE("Questionable has no path for this part of '{0}' (stage {1}), and the game's data doesn't say clearly what to do. Do this part yourself, then press Start again.",
+                Task.Quest, Task.Sequence));
 
         public override bool ShouldInterruptOnDamage() => false;
     }

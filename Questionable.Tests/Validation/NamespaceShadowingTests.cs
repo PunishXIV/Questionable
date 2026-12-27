@@ -26,7 +26,7 @@ public class NamespaceShadowingTests
                 continue;
 
             string ns = md.GetString(td.Namespace);
-            if (ns == "Questionable.Model" ||
+            if (string.Equals(ns, "Questionable.Model", StringComparison.Ordinal) ||
                 ns.StartsWith("Questionable.Model.", StringComparison.Ordinal))
             {
                 offenders.Add($"{ns}.{md.GetString(td.Name)}");

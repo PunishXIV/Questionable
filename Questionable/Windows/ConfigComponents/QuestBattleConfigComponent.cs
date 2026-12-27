@@ -16,7 +16,7 @@ internal sealed class QuestBattleConfigComponent : ConfigComponent, IDisposable
         (Job.WHM, _L("Healer Role Quests")),
         (Job.LNC, _L("Melee Role Quests")),
         (Job.BRD, _L("Physical Ranged Role Quests")),
-        (Job.BLM, _L("Magical Ranged Role Quests"))
+        (Job.BLM, _L("Magical Ranged Role Quests")),
     ];
 
     private readonly TerritoryData _territoryData;
@@ -81,7 +81,7 @@ internal sealed class QuestBattleConfigComponent : ConfigComponent, IDisposable
             {
                 { EAetheryteLocation.Limsa, [] },
                 { EAetheryteLocation.Gridania, [] },
-                { EAetheryteLocation.Uldah, [] }
+                { EAetheryteLocation.Uldah, [] },
             };
 
         List<BattleInfo> otherBattles = [];
@@ -185,7 +185,7 @@ internal sealed class QuestBattleConfigComponent : ConfigComponent, IDisposable
         SinglePlayerDutyOptions options = new()
         {
             Index = 0,
-            Enabled = false
+            Enabled = false,
         };
         if (_questRegistry.TryGetQuest(questId, out Quest? quest))
         {

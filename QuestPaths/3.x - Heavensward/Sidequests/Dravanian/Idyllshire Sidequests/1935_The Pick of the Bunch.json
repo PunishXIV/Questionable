@@ -5,73 +5,24 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012097,
-          "Position": [73.368, 205.873, 23.4836],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1012097 (Slowfix)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1012097,
-          "Position": [262.421, 65.5187, -295.466],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            4498
-          ]
-        }
-      ]
+      "Position": [262.421, 65.5187, -295.466],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "Position": [262.421, 65.5187, -295.466],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "FinishCombatIfAny",
-          "KillEnemyDataIds": [
-            4498
-          ]
-        },
-        {
-          "DataId": 1014323,
-          "Position": [263.362, 65.6403, -293.501],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012132,
-          "Position": [43.0156, 206.033, 56.5204],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1012132 (Drydox); hands over ITEM0=2001769"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012097,
-          "Position": [73.368, 205.873, 23.4836],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1012097 (Slowfix)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

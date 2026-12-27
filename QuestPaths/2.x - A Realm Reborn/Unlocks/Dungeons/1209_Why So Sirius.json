@@ -10,16 +10,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 138,
-      "Steps": [
-        {
-          "DataId": 1005398,
-          "Position": [295.76562, -40.425003, 382.52844],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 2201,
-          "$": "Next quest: Pharos Sirius Hard unlock quest 'Things Are Getting Sirius'"
-        }
-      ]
+      "NextQuestId": 2201,
+      "Steps": []
     }
   ]
 }

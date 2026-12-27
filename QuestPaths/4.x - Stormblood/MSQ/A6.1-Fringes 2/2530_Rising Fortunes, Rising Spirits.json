@@ -9,54 +9,16 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1020573,
-          "Position": [-90.68439, 50.00444, 210.46765],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_STMBDA604_02530_WARP_YESNO_TITLE",
-              "Yes": true
-            }
-          ],
-          "TargetTerritoryId": 612
-        }
-      ]
+      "TargetTerritoryId": 612,
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1022327,
-          "Position": [374.89893, 44.793087, 273.7621],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Fringes - Peering Stones"
-        },
-        {
-          "DataId": 1020801,
-          "Position": [461.9973, 114.210846, 230.12122],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179697
-        },
-        {
-          "DataId": 1020578,
-          "Position": [426.56592, 114.54993, 221.7898],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

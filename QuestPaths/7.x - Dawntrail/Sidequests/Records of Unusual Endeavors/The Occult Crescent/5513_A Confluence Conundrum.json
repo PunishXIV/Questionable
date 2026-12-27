@@ -5,16 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 1278,
-      "Steps": [
-        {
-          "DataId": 1059627,
-          "Position": [875.578, 258.5, 864.439],
-          "TerritoryId": 1346,
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1059627 (Ketenramm)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -32,7 +23,6 @@
         },
         {
           "DataId": 2015445,
-          "Position": [-290.571, 9.89588, 425.48],
           "InteractionType": "Interact",
           "$": "auto: lua EOBJECT0 -> 2015445 (confluence)"
         }
@@ -54,7 +44,6 @@
         },
         {
           "DataId": 1059626,
-          "Position": [877.365, 258.5, 865.178],
           "InteractionType": "CompleteQuest",
           "$": "auto: todo turn-in -> 1059626 (Archive)"
         }

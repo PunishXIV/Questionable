@@ -4,22 +4,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 1035135,
-          "Position": [-361.37946, 105.987305, 347.12744],
-          "TerritoryId": 928,
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKTA502_04035_Q1_000_000",
-              "Answer": "TEXT_LUCKTA502_04035_A1_000_001"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -32,35 +17,18 @@
         },
         {
           "DataId": 2011440,
-          "Position": [200, -478.47717, -558.8312],
           "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 2,
-      "TerritoryId": 928,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 779,
-            "Enabled": false
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 1035142,
-          "Position": [701.9607, 291.86115, -142.443],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 4036
-        }
-      ]
+      "NextQuestId": 4036,
+      "Steps": []
     }
   ]
 }

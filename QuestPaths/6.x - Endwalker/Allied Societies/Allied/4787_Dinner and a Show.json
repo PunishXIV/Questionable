@@ -4,117 +4,63 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 960,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1043515,
-          "Position": [303.39502, 481.99442, 152.81909],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANALL310_04787_Q1_000_007",
-              "Answer": "TEXT_BANALL310_04787_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_BANALL310_04787_Q1_000_007",
+          "Answer": "TEXT_BANALL310_04787_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 959,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1045899,
-          "Position": [-164.99585, -49.302116, -284.22986],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_BANALL310_04787_Q2_000_029",
-              "Answer": "TEXT_BANALL310_04787_A2_000_001",
-              "Type": "List"
-            }
-          ]
+          "Prompt": "TEXT_BANALL310_04787_Q2_000_029",
+          "Answer": "TEXT_BANALL310_04787_A2_000_001",
+          "Type": "List"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1044402,
-          "Position": [-193.89642, -49.19972, -262.13477],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1042300,
-          "Position": [-76.82922, 39.977543, 309.98706],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1045901,
-          "Position": [-79.6369, 39.981316, 311.78748],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 957,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1042300,
-          "Position": [-76.82922, 39.977543, 309.98706],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_BANALL310_04787_Q3_000_112",
-              "Yes": true
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANALL310_04787_Q4_000_116",
-              "Answer": "TEXT_BANALL310_04787_A4_000_003"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANALL310_04787_Q5_000_120",
-              "Answer": "TEXT_BANALL310_04787_A5_000_002"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANALL310_04787_Q6_000_124",
-              "Answer": "TEXT_BANALL310_04787_A6_000_003"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_BANALL310_04787_Q4_000_116",
+          "Answer": "TEXT_BANALL310_04787_A4_000_003"
+        },
+        {
+          "Type": "List",
+          "Prompt": "TEXT_BANALL310_04787_Q5_000_120",
+          "Answer": "TEXT_BANALL310_04787_A5_000_002"
+        },
+        {
+          "Type": "List",
+          "Prompt": "TEXT_BANALL310_04787_Q6_000_124",
+          "Answer": "TEXT_BANALL310_04787_A6_000_003"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1045901,
-          "Position": [-79.6369, 39.981316, 311.78748],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 4788
-        }
-      ]
+      "NextQuestId": 4788,
+      "Steps": []
     }
   ]
 }

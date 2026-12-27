@@ -10,82 +10,33 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 140,
-      "Steps": [
-        {
-          "DataId": 1004070,
-          "Position": [-455.86328, 23.11398, -326.92456],
-          "InteractionType": "Interact"
-        },
-        {
-          "DataId": 1004096,
-          "Position": [-444.75476, 25, -324.26947],
-          "InteractionType": "Interact"
-        },
-        {
-          "DataId": 1004094,
-          "Position": [-413.47375, 23.113977, -383.71863],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 140,
-      "Steps": [
-        {
-          "DataId": 1002316,
-          "Position": [-436.72852, 23.774809, -350.8202],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 140,
-      "Steps": [
-        {
-          "DataId": 1002315,
-          "Position": [-392.32477, 23.557693, -546.9902],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [
-            1239
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 140,
-      "Steps": [
-        {
-          "DataId": 1002315,
-          "Position": [-392.32477, 23.557693, -546.9902],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 140,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1002317,
-          "Position": [-269.85577, 15.346575, -718.1354],
-          "InteractionType": "SinglePlayerDuty",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_CLSTHM300_00353_Q_000_1",
-              "Answer": "TEXT_CLSTHM300_00353_A_000_2"
-            }
-          ],
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
+          "Type": "List",
+          "Prompt": "TEXT_CLSTHM300_00353_Q_000_1",
+          "Answer": "TEXT_CLSTHM300_00353_A_000_2"
         }
-      ]
+      ],
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,

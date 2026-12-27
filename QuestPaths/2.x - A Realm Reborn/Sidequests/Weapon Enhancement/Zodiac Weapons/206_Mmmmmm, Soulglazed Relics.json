@@ -8,43 +8,22 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 154,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1003075,
-          "Position": [440.60822, -0.9374456, -63.35452],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_JOBREL007_00206_Q1_000_000",
-              "Answer": "TEXT_JOBREL007_00206_A2_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_JOBREL007_00206_Q1_000_000",
+          "Answer": "TEXT_JOBREL007_00206_A2_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1008948,
-          "Position": [405.12, -4.49814, -89.1504],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1008948,
-          "Position": [405.12, -4.49814, -89.1504],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

@@ -19,11 +19,12 @@ public sealed class QuestFunctionsTests
 {
     private readonly FakeQuestGameState _state = new();
     private readonly FakeQuestCatalog _catalog = new();
+    private readonly Configuration _configuration = new();
     private readonly QuestFunctions _functions;
 
     public QuestFunctionsTests()
     {
-        _functions = new QuestFunctions(_catalog, _state, new AlliedSocietyData(), new Configuration(), Substitute.For<IChatGui>());
+        _functions = new QuestFunctions(_catalog, _state, new AlliedSocietyData(), _configuration, Substitute.For<IChatGui>());
     }
 
     private static QuestInfo Daily(ushort id, EAlliedSociety society) => TestQuestInfo.Create(id)
@@ -411,6 +412,34 @@ public sealed class QuestFunctionsTests
         Assert.Equal(new QuestId(expected), _functions.GetCurrentQuestInternal(allowNewMsq: true).CurrentQuest);
     }
 
+    [Theory]
+    [InlineData(false, null, new[] { 1, 2 })]
+    [InlineData(true, null, new int[0])]
+    [InlineData(true, false, new[] { 2 })]
+    [InlineData(false, true, new[] { 1 })]
+    public void RoleQuests_FollowTheirSwitch(bool skipClass, bool? skipRole, int[] expected)
+    {
+        _state.CurrentClassJobId = (byte)Job.WAR;
+        foreach ((ushort id, uint chapter) in new (ushort, uint)[] { (1, 76), (2, 136), (3, 154), (4, 178) })
+            _catalog.ClassJobQuests.Add((QuestInfo)_catalog.Add(TestQuestInfo.Create(id)
+                .With(nameof(QuestInfo.NewGamePlusChapter), chapter)).Info);
+        _configuration.Advanced.SkipClassJobQuests = skipClass;
+        _configuration.Advanced.SkipRoleQuests = skipRole;
+
+        Assert.Equal(expected, _functions.GetPriorityQuests(onlyClassAndRoleQuests: true).Select(x => (int)x.Value));
+    }
+
+    [Fact]
+    public void BasicUnlocks_OnlyWhenOn()
+    {
+        foreach (QuestId id in QuestData.BasicUnlocks)
+            _catalog.Add(TestQuestInfo.Create(id.Value));
+
+        Assert.Equal(QuestData.BasicUnlocks, _functions.GetPriorityQuests());
+        _configuration.Advanced.BasicUnlocks = false;
+        Assert.Empty(_functions.GetPriorityQuests());
+    }
+
     [Fact]
     public void StartedPriority_OnlyAccepted()
     {
@@ -436,7 +465,7 @@ public sealed class QuestFunctionsTests
         _catalog.ClassJobQuests.Add((QuestInfo)_catalog.Add(TestQuestInfo.Create(313),
             QuestTestData.Seq(0, new QuestStep { TerritoryId = 128 })).Info);
         if (setAside)
-            SetAsideQuests.Add(new QuestId(313), 0);
+            SetAsideQuests.Add(new QuestId(313), 0, "");
 
         try
         {

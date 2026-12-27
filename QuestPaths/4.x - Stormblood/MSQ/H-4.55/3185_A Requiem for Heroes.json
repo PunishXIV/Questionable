@@ -13,20 +13,11 @@
       "Steps": [
         {
           "DataId": 1026804,
-          "Position": [-524.55945, 8.698304, -15.487976],
           "InteractionType": "Interact",
-          "TargetTerritoryId": 829,
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_STMBDG102_03185_Q1_000_002",
-              "Yes": true
-            }
-          ]
+          "TargetTerritoryId": 829
         },
         {
           "DataId": 1026845,
-          "Position": [-476.67664, 107.63, 103.74609],
           "TerritoryId": 829,
           "InteractionType": "SinglePlayerDuty",
           "SinglePlayerDutyOptions": {
@@ -40,25 +31,11 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "Position": [21.133728, 22.323914, -631.281],
-          "InteractionType": "WalkTo",
-          "TargetTerritoryId": 351
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 351,
-      "Steps": [
-        {
-          "DataId": 1026990,
-          "Position": [-2.4262085, 0, -9.10968],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

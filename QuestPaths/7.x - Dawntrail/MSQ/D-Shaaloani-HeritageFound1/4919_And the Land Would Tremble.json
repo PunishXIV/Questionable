@@ -9,25 +9,11 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1190,
-      "Steps": [
-        {
-          "DataId": 2013809,
-          "Position": [342.61072, -16.434021, -441.91656],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1190,
-      "Steps": [
-        {
-          "DataId": 2013852,
-          "Position": [119.61548, -14.694458, -517.052],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -35,46 +21,28 @@
       "Steps": [
         {
           "DataId": 1050655,
-          "Position": [289.02112, -15.566031, -478.78235],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 5138
         },
         {
           "DataId": 1051283,
-          "Position": [374.19702, -0.24794838, 437.2472],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 5140
         },
         {
           "DataId": 1049324,
-          "Position": [-108.659546, 4.055336, 319.5697],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 5130
         },
         {
           "DataId": 1047001,
-          "Position": [-194.5373, 16.084282, -382.9862],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGMD108_04919_SYSTEM_000_043",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1170,
-      "Steps": [
-        {
-          "DataId": 1047002,
-          "Position": [-16.494995, 3.0954878, -49.851257],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

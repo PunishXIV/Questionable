@@ -69,7 +69,7 @@ internal sealed class ItemBlacklistSelector(IDataManager dataManager)
                 }
             }
 
-            if (_matchedFor != _searchString || _matchedBlacklistCount != blacklist.Count)
+            if (!string.Equals(_matchedFor, _searchString, StringComparison.Ordinal) || _matchedBlacklistCount != blacklist.Count)
                 FindMatches(blacklist);
 
             foreach ((uint id, string name) in _matches)

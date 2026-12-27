@@ -12,7 +12,7 @@ internal static class QuestStepCapture
             71201 or 71211 or 71221 or 71231 or 71341 or 71351 => EInteractionType.AcceptQuest,
             71202 or 71212 or 71222 or 71232 or 71342 or 71352 => EInteractionType.AcceptQuest,
             71205 or 71215 or 71225 or 71235 or 71345 or 71355 => EInteractionType.CompleteQuest,
-            _ => EInteractionType.Interact
+            _ => EInteractionType.Interact,
         };
     }
 

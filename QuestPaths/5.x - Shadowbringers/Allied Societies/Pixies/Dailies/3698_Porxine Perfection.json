@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1031811,
-          "Position": [-442.46588, 70.686165, 573.69336],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -24,7 +17,6 @@
       "Steps": [
         {
           "DataId": 2010891,
-          "Position": [-852.0485, 37.67456, 298.11548],
           "InteractionType": "Action",
           "Action": "Siphon Snout",
           "RequiredQuestVariables": [null,null,[
@@ -33,7 +25,6 @@
         },
         {
           "DataId": 2010892,
-          "Position": [-774.44116, 54.520386, 102.61682],
           "InteractionType": "Action",
           "Action": "Siphon Snout",
           "RequiredQuestVariables": [null,null,[
@@ -42,7 +33,6 @@
         },
         {
           "DataId": 2010893,
-          "Position": [-802.30414, 27.115234, -108.44586],
           "InteractionType": "Action",
           "Action": "Siphon Snout",
           "RequiredQuestVariables": [null,null,[
@@ -53,14 +43,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1031809,
-          "Position": [-454.3069, 71.43217, 575.1278],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

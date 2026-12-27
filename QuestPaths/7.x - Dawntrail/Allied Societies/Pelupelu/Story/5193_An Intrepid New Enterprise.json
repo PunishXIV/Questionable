@@ -9,116 +9,56 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1188,
-      "Steps": [
-        {
-          "DataId": 2014421,
-          "Position": [-65.72064, 2.39563, -400.22894],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1188,
-      "Steps": [
-        {
-          "DataId": 1051713,
-          "Position": [-67.88745, 2.4000018, -399.64905],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1188,
-      "Steps": [
-        {
-          "DataId": 1051713,
-          "Position": [-67.88745, 2.4000018, -399.64905],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 1188,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1051718,
-          "Position": [62.210938, 0.7218611, -333.94366],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANPEL001_05193_Q5_000_001",
-              "Answer": "TEXT_BANPEL001_05193_A5_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_BANPEL001_05193_Q5_000_001",
+          "Answer": "TEXT_BANPEL001_05193_A5_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 1188,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1051719,
-          "Position": [-42.923706, 21.48239, -88.76172],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANPEL001_05193_Q6_000_001",
-              "Answer": "TEXT_BANPEL001_05193_A6_000_003"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_BANPEL001_05193_Q6_000_001",
+          "Answer": "TEXT_BANPEL001_05193_A6_000_003"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 1188,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1051720,
-          "Position": [-183.45923, 0.39999998, -73.74689],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANPEL001_05193_Q7_000_001",
-              "Answer": "TEXT_BANPEL001_05193_A7_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_BANPEL001_05193_Q7_000_001",
+          "Answer": "TEXT_BANPEL001_05193_A7_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 7,
-      "TerritoryId": 1188,
-      "Steps": [
-        {
-          "DataId": 1051859,
-          "Position": [-73.411194, 2.4000018, -398.61145],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1188,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Kozama'uka - Dock Poga"
-        },
-        {
-          "DataId": 1051721,
-          "Position": [737.5753, 8.14118, -278.0957],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

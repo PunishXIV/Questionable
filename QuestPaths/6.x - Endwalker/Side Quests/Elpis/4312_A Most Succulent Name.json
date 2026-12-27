@@ -4,80 +4,24 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 961,
-      "Steps": [
-        {
-          "DataId": 1041841,
-          "Position": [-526.1769, 148.06625, -163.22583],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKZH017_04312_Q1_000_000",
-              "Answer": "TEXT_AKTKZH017_04312_A1_000_001"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 961,
-      "Steps": [
-        {
-          "DataId": 1041842,
-          "Position": [-481.77313, 172.34233, 35.294067],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKZH017_04312_Q2_000_000",
-              "Answer": "TEXT_AKTKZH017_04312_A2_000_001"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 961,
-      "Steps": [
-        {
-          "Position": [-480.1935, 172.11751, 34.781628],
-          "InteractionType": "Emote",
-          "Emote": "think"
-        }
-      ]
+      "Position": [-480.1935, 172.11751, 34.781628],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 961,
-      "Steps": [
-        {
-          "DataId": 1041843,
-          "Position": [-719.9359, 146.80272, -89.79938],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 961,
-      "Steps": [
-        {
-          "DataId": 1041846,
-          "Position": [-719.5392, 146.5275, -91.26422],
-          "InteractionType": "Emote",
-          "Emote": "think",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKZH017_04312_Q3_000_000",
-              "Answer": "TEXT_AKTKZH017_04312_A3_000_001"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

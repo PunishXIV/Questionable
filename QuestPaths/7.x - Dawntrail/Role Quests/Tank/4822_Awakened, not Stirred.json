@@ -9,75 +9,34 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 418,
-      "Steps": [
-        {
-          "DataId": 1048257,
-          "Position": [39.81079, 23.979128, -48.17273],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 418,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1048286,
-          "Position": [106.248535, 34.723896, 4.257263],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 1048285,
-          "Position": [-21.316895, 5.504703, 37.64392],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 1048287,
-          "Position": [-65.049255, 18.457891, -77.04285],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32],
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_KINGBA141_04822_Q1_000_000",
-              "Answer": "TEXT_KINGBA141_04822_A1_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_KINGBA141_04822_Q1_000_000",
+          "Answer": "TEXT_KINGBA141_04822_A1_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 418,
-      "Steps": [
-        {
-          "DataId": 1012163,
-          "Position": [128.25195, 24.458832, -0.6867676],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 418,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1048257,
-          "Position": [39.81079, 23.979128, -48.17273],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_KINGBA141_04822_Q3_000_000",
-              "Answer": "TEXT_KINGBA141_04822_A3_000_002"
-            }
-          ],
-          "NextQuestId": 4823
+          "Type": "List",
+          "Prompt": "TEXT_KINGBA141_04822_Q3_000_000",
+          "Answer": "TEXT_KINGBA141_04822_A3_000_002"
         }
-      ]
+      ],
+      "NextQuestId": 4823,
+      "Steps": []
     }
   ]
 }

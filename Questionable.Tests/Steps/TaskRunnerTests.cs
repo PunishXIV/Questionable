@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Runtime.CompilerServices;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.Text.SeStringHandling;
 using Microsoft.Extensions.DependencyInjection;
@@ -6,6 +7,7 @@ using Microsoft.Extensions.Logging;
 using NSubstitute;
 using Questionable.Controller.Steps;
 using Questionable.Controller.Steps.Interactions;
+using Questionable.Controller.Steps.Movement;
 using Questionable.Controller.Steps.Shared;
 using Questionable.Model.Questing;
 using Xunit;
@@ -89,7 +91,7 @@ public sealed class TaskRunnerTests
 
         Assert.Same(expected, Assert.Single(end.Failures));
         Assert.Equal("RetryStep not supported", Assert.Single(fixture.Controller.Stops));
-        Assert.DoesNotContain(fixture.Chat.ReceivedCalls(), x => x.GetMethodInfo().Name == "PrintError");
+        Assert.DoesNotContain(fixture.Chat.ReceivedCalls(), x => string.Equals(x.GetMethodInfo().Name, "PrintError", StringComparison.Ordinal));
         Assert.Empty(fixture.Notifications);
     }
 
@@ -103,9 +105,8 @@ public sealed class TaskRunnerTests
         var failing = Substitute.For<ITaskExecutor, IStoppable>();
         failing.Start(Arg.Any<ITask>()).Returns(_ => throw expected);
         ServiceCollection registrations = [];
-        if (failurePoint != "missing")
-            registrations.AddKeyedTransient<ITaskExecutor>(typeof(WaitAtEnd.NextStep), (_, _) =>
-                failurePoint == "factory" ? throw expected : failing);
+        if (!string.Equals(failurePoint, "missing", StringComparison.Ordinal))
+            registrations.AddKeyedTransient<ITaskExecutor>(typeof(WaitAtEnd.NextStep), (_, _) => string.Equals(failurePoint, "factory", StringComparison.Ordinal) ? throw expected : failing);
         int replacementStarts = 0;
         registrations.AddKeyedTransient<ITaskExecutor>(typeof(WaitAtEnd.WaitDelay), (_, _) =>
         {
@@ -122,17 +123,17 @@ public sealed class TaskRunnerTests
         Assert.Equal("Task failed to start", Assert.Single(fixture.Controller.Stops));
         var failure = Assert.Single(fixture.Controller.Failures);
         Assert.Same(final, failure.Task);
-        if (failurePoint != "missing")
+        if (!string.Equals(failurePoint, "missing", StringComparison.Ordinal))
             Assert.Same(expected, failure.Error);
         Assert.Single(fixture.Log.Entries, x => x.Level == LogLevel.Error && ReferenceEquals(x.Exception, failure.Error));
-        var chat = Assert.Single(fixture.Chat.ReceivedCalls(), x => x.GetMethodInfo().Name == "PrintError");
+        var chat = Assert.Single(fixture.Chat.ReceivedCalls(), x => string.Equals(x.GetMethodInfo().Name, "PrintError", StringComparison.Ordinal));
         Assert.Contains("Could not start", Convert.ToString(chat.GetArguments()[0], CultureInfo.InvariantCulture), System.StringComparison.Ordinal);
         Assert.Contains("Could not start", Assert.Single(fixture.Notifications), System.StringComparison.Ordinal);
         Assert.True(fixture.Queue.AllTasksComplete);
         Assert.Equal(0, fixture.Controller.CompletedTasks);
         if (skipping)
             ((IStoppable)previous!).Received(1).StopNow();
-        if (failurePoint == "start")
+        if (string.Equals(failurePoint, "start", StringComparison.Ordinal))
             ((IStoppable)failing).Received(1).StopNow();
 
         fixture.Controller.Tick();
@@ -159,7 +160,7 @@ public sealed class TaskRunnerTests
         Assert.Equal("Task failed to update", Assert.Single(fixture.Controller.Stops));
         Assert.Same(expected, Assert.Single(fixture.Controller.Failures).Error);
         Assert.Contains("update failed", Assert.Single(fixture.Notifications), System.StringComparison.Ordinal);
-        Assert.Single(fixture.Chat.ReceivedCalls(), x => x.GetMethodInfo().Name == "PrintError");
+        Assert.Single(fixture.Chat.ReceivedCalls(), x => string.Equals(x.GetMethodInfo().Name, "PrintError", StringComparison.Ordinal));
         Assert.True(fixture.Queue.AllTasksComplete);
     }
 
@@ -192,8 +193,8 @@ public sealed class TaskRunnerTests
 
         Assert.Equal(starting ? "Task failed to start" : "Task failed to update", Assert.Single(fixture.Controller.Stops));
         Assert.Equal("Attune to the aetheryte first.", Assert.Single(fixture.Notifications));
-        Assert.DoesNotContain(fixture.Chat.ReceivedCalls(), x => x.GetMethodInfo().Name == "PrintError");
-        var chat = Assert.Single(fixture.Chat.ReceivedCalls(), x => x.GetMethodInfo().Name == "Print");
+        Assert.DoesNotContain(fixture.Chat.ReceivedCalls(), x => string.Equals(x.GetMethodInfo().Name, "PrintError", StringComparison.Ordinal));
+        var chat = Assert.Single(fixture.Chat.ReceivedCalls(), x => string.Equals(x.GetMethodInfo().Name, "Print", StringComparison.Ordinal));
         Assert.Matches(@"^\[\d{2}:\d{2}:\d{2}\] Attune to the aetheryte first\.$",
             Convert.ToString(chat.GetArguments()[0], CultureInfo.InvariantCulture));
         Assert.DoesNotContain(fixture.Log.Entries, x => x.Level == LogLevel.Error);
@@ -208,6 +209,7 @@ public sealed class TaskRunnerTests
     [InlineData("Unrelated error", true, false, false)]
     public void Toasts_KeepDamageFlightNonCombatRules(string text, bool damage, bool flight, bool interrupted)
     {
+        ArgumentNullException.ThrowIfNull(text);
         using var fixture = new TaskRunnerFixture();
         fixture.Condition[ConditionFlag.InFlight].Returns(flight);
         var executor = new WaitAtEnd.WaitDelayExecutor();
@@ -221,6 +223,23 @@ public sealed class TaskRunnerTests
         Assert.Same(interrupted ? null : executor, fixture.Queue.CurrentTaskExecutor);
         Assert.Equal(interrupted && text.StartsWith("Action", StringComparison.Ordinal),
             fixture.Queue.RemainingTasks.Any(x => x is Combat.Recheck));
+    }
+
+    [Theory]
+    [InlineData("Event canceled.")]
+    [InlineData("Unable to execute command while suffering status affliction.")]
+    public void CancelToast_KeepsRoute(string text)
+    {
+        using var fixture = new TaskRunnerFixture();
+        var travel = (ITaskExecutor)RuntimeHelpers.GetUninitializedObject(typeof(Travel.Executor));
+        fixture.Queue.CurrentTaskExecutor = travel;
+        SeString message = text;
+        bool handled = false;
+
+        fixture.Controller.OnErrorToast(ref message, ref handled);
+
+        Assert.Same(travel, fixture.Queue.CurrentTaskExecutor);
+        fixture.Queue.CurrentTaskExecutor = null;
     }
 
     [Theory]

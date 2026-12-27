@@ -12,7 +12,6 @@
       "Steps": [
         {
           "DataId": 2012393,
-          "Position": [-238.88, 35.965454, 122.78931],
           "InteractionType": "Interact",
           "DialogueChoices": [
             {
@@ -25,7 +24,6 @@
         },
         {
           "DataId": 2012393,
-          "Position": [-238.88, 35.965454, 122.78931],
           "InteractionType": "Interact",
           "DialogueChoices": [
             {
@@ -38,7 +36,6 @@
         },
         {
           "DataId": 2012392,
-          "Position": [-237.10992, 35.965454, 122.75879],
           "InteractionType": "Interact",
           "DialogueChoices": [
             {
@@ -51,7 +48,6 @@
         },
         {
           "DataId": 2012391,
-          "Position": [-235.52307, 35.965454, 122.23999],
           "InteractionType": "Interact",
           "DialogueChoices": [
             {
@@ -64,7 +60,6 @@
         },
         {
           "DataId": 2012391,
-          "Position": [-235.52307, 35.965454, 122.23999],
           "InteractionType": "Interact",
           "DialogueChoices": [
             {
@@ -77,13 +72,11 @@
         },
         {
           "DataId": 1041149,
-          "Position": [-226.64227, 36, 108.56787],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         },
         {
           "DataId": 1041148,
-          "Position": [-223.59052, 36, 143.328],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         }

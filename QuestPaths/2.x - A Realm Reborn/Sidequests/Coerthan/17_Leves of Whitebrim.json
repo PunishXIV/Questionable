@@ -15,7 +15,6 @@
         {
           "Comment": "Accept Trial Leve",
           "DataId": 1002401,
-          "Position": [-441.104, 211.014, -235.496],
           "InteractionType": "AcceptQuest"
         }
       ]

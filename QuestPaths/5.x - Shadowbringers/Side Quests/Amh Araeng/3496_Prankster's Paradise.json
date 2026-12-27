@@ -4,75 +4,24 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 1030975,
-          "Position": [-462.302, 45.5245, -254.18],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 1030976,
-          "Position": [-233.78351, 20.1522, -247.6997],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKZG011_03496_Q1_000_000",
-              "Answer": "TEXT_LUCKZG011_03496_A1_000_001"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "Position": [-124.08991, 29.458086, -250.90923],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "KillEnemyDataIds": [
-            10347
-          ]
-        }
-      ]
+      "Position": [-124.08991, 29.458086, -250.90923],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 1030976,
-          "Position": [-233.78351, 20.1522, -247.6997],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 1030975,
-          "Position": [-462.302, 45.5245, -254.18],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKZG011_03496_Q2_000_000",
-              "Answer": "TEXT_LUCKZG011_03496_A2_000_001"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     }
   ]
 }

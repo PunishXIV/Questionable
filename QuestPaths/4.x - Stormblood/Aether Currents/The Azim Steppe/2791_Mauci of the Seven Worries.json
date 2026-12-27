@@ -9,47 +9,18 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 622,
-      "Steps": [
-        {
-          "DataId": 1019321,
-          "Position": [-473.0144, 2.320309, 616.907],
-          "InteractionType": "Interact",
-          "$": "QW: 0 0    0 0    0 0 -> QW: 1 0    0 0    0 128",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 1022222,
-          "Position": [-485.22168, 2.6499166, 609.94885],
-          "InteractionType": "Interact",
-          "$": "QW: 1 0    0 0    0 128 -> QW: 2 0    0 0    0 192",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 1022228,
-          "Position": [-436.72852, 2.253339, 573.4187],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 622,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1023193,
-          "Position": [-434.0429, 2.5501096, 650.01904],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_STMBDZ613_02791_Q1_000_000",
-              "Answer": "TEXT_STMBDZ613_02791_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_STMBDZ613_02791_Q1_000_000",
+          "Answer": "TEXT_STMBDZ613_02791_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

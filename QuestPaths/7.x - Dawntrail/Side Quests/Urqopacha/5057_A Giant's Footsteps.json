@@ -5,32 +5,11 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "DataId": 1051207,
-          "Position": [425.07043, 118.935005, 606.13403],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_KINGZB303_05057_Q1_000_000",
-              "Answer": "TEXT_KINGZB303_05057_A1_000_001"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "DataId": 1051214,
-          "Position": [256.21423, 25.563068, 227.55774],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -58,17 +37,7 @@
           "NpcWaitDistance": 6
         },
         {
-          "Position": [194.26257, 47.196045, 45.853394],
-          "Mount": false,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            17654
-          ]
-        },
-        {
           "DataId": 2014276,
-          "Position": [194.26257, 47.196045, 45.853394],
           "InteractionType": "Interact"
         }
       ]
@@ -100,26 +69,12 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "DataId": 1051215,
-          "Position": [247.60815, 29.59192, -64.40839],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "DataId": 1051207,
-          "Position": [425.07043, 118.935005, 606.13403],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 5058
-        }
-      ]
+      "NextQuestId": 5058,
+      "Steps": []
     }
   ]
 }

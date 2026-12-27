@@ -257,7 +257,7 @@ internal sealed class QueueComponent
                 ImGui.TextDisabled(_L("Yours"));
                 foreach (string name in userLists.Keys)
                 {
-                    if (ImGui.Selectable(name, _selectedPresetName == name))
+                    if (ImGui.Selectable(name, string.Equals(_selectedPresetName, name, StringComparison.Ordinal)))
                         PickPreset(name, empty);
                 }
 
@@ -271,7 +271,7 @@ internal sealed class QueueComponent
                 using var indent = ImRaii.PushIndent();
                 foreach (PriorityPresets.Preset preset in group)
                 {
-                    if (ImGui.Selectable(preset.Short ?? preset.Name, _selectedPresetName == preset.Name))
+                    if (ImGui.Selectable(preset.Short ?? preset.Name, string.Equals(_selectedPresetName, preset.Name, StringComparison.Ordinal)))
                         PickPreset(preset.Name, empty);
                     if (preset.Hint != null && ImGui.IsItemHovered())
                         QstWidgets.Tooltip(preset.Hint);
@@ -361,7 +361,7 @@ internal sealed class QueueComponent
         ImGui.InputTextWithHint("##PresetName", _L("Name..."), ref _presetName, 128);
 
         string name = _presetName.Trim();
-        bool isBuiltIn = _presets.BuiltIn.Any(x => x.Name == name);
+        bool isBuiltIn = _presets.BuiltIn.Any(x => string.Equals(x.Name, name, StringComparison.Ordinal));
         bool exists = userLists.ContainsKey(name);
         using (ImRaii.Disabled(name.Length == 0 || isBuiltIn || (exists && !ImGui.IsKeyDown(ImGuiKey.ModCtrl))))
         {
@@ -413,7 +413,7 @@ internal sealed class QueueComponent
 
         if (_presets.TryGetByName(name, out List<ElementId>? quests))
             _questController.PriorityManager.Import(quests);
-        _jobQuestsReplace = name == _presets.JobQuestsName ? replace : null;
+        _jobQuestsReplace = string.Equals(name, _presets.JobQuestsName, StringComparison.Ordinal) ? replace : null;
         _jobQuestsLoaded = [.. _questController.PriorityManager.Quests.Select(x => x.Id)];
     }
 

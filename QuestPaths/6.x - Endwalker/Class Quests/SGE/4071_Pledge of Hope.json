@@ -9,72 +9,25 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012133,
-          "Position": [-26.840637, 206.49944, 28.67163],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "Position": [-501.8255, 147.54488, -191.78416],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "ComplexCombatData": [
-            {
-              "DataId": 14030,
-              "MinimumKillCount": 1
-            }
-          ]
-        }
-      ]
+      "Position": [-501.8255, 147.54488, -191.78416],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1039282,
-          "Position": [-504.87527, 147.53165, -199.17603],
-          "InteractionType": "Action",
-          "Action": "Diagnosis",
-          "Comment": "This might get stuck if we are high level and killed the mob too fast?, we ended up locking ourselves on eukrasia aura, Diagnosis can't be casted!"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "Position": [-383.24777, 147.98257, 52.931572],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "ComplexCombatData": [
-            {
-              "DataId": 14029,
-              "MinimumKillCount": 2
-            }
-          ]
-        }
-      ]
+      "Position": [-383.24777, 147.98257, 52.931572],
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1039284,
-          "Position": [-382.49792, 147.96011, 47.53174],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

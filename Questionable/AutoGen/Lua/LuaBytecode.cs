@@ -83,7 +83,7 @@ internal static class LuaBytecode
         {
             Code = code,
             Constants = constants,
-            Protos = protos
+            Protos = protos,
         };
     }
 

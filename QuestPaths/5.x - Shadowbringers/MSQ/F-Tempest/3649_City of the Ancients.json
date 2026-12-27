@@ -13,13 +13,11 @@
       "Steps": [
         {
           "DataId": 1031015,
-          "Position": [530.51025, 353.54364, -244.00702],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 3588
         },
         {
           "DataId": 1030518,
-          "Position": [400.38135, 363.65552, -439.6582],
           "InteractionType": "Interact"
         }
       ]
@@ -30,14 +28,12 @@
       "Steps": [
         {
           "DataId": 2010141,
-          "Position": [405.38635, 361.22668, -414.38928],
           "InteractionType": "Snipe",
           "Comment": "Click top left (broken) window",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },
         {
           "DataId": 2010142,
-          "Position": [326.8329, 355.79456, -477.53113],
           "InteractionType": "UseItem",
           "ItemId": 2002673,
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
@@ -46,36 +42,15 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 818,
-      "Steps": [
-        {
-          "DataId": 1030518,
-          "Position": [400.38135, 363.65552, -439.6582],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 818,
-      "Steps": [
-        {
-          "DataId": 2010143,
-          "Position": [25.711426, 381.6128, -522.3316],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 818,
-      "Steps": [
-        {
-          "DataId": 1030225,
-          "Position": [28.824219, 381.81906, -524.4374],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

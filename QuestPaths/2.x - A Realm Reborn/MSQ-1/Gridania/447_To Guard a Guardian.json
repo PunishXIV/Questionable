@@ -13,19 +13,10 @@
       "Steps": [
         {
           "DataId": 1000423,
-          "Position": [232.04382, 1.999974, 45.578613],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANFST007_00447_Q1_000_1",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         },
         {
           "DataId": 1003061,
-          "Position": [-0.015319824, 0.500025, -4.3793945],
           "TerritoryId": 204,
           "InteractionType": "Interact"
         }
@@ -33,17 +24,10 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1000456,
-          "Position": [-303.5172, 21.902342, 127.45862],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 3
@@ -54,19 +38,10 @@
       "Steps": [
         {
           "DataId": 1000423,
-          "Position": [232.04382, 1.999974, 45.578613],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANFST007_00447_Q1_000_1",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         },
         {
           "DataId": 1003061,
-          "Position": [-0.015319824, 0.500025, -4.3793945],
           "TerritoryId": 204,
           "InteractionType": "CompleteQuest"
         }

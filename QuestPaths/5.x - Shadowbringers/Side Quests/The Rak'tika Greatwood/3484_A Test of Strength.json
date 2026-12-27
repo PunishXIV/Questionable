@@ -9,40 +9,16 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 1027714,
-          "Position": [349.5078, 7.4945126, -124.80359],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 1031401,
-          "Position": [556.75586, 26.861193, 139.8794],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
       "TerritoryId": 817,
       "Steps": [
-        {
-          "Position": [249.18459, -66.52561, -123.772446],
-          "Mount": false,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            11168
-          ],
-          "CombatDelaySecondsAtStart": 0
-        },
         {
           "DataId": 2010723,
           "Position": [241.35193, -66.331055, -122.453674],
@@ -51,40 +27,11 @@
           "DelaySecondsAtStart": 5
         },
         {
-          "Position": [102.04852, 38.524307, -160.11539],
-          "Mount": false,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            11169
-          ],
-          "CombatDelaySecondsAtStart": 0
-        },
-        {
           "DataId": 2010724,
           "Position": [99.77869, 38.651123, -156.17609],
           "Mount": false,
           "InteractionType": "Interact",
           "DelaySecondsAtStart": 5
-        },
-        {
-          "Position": [628.8899, 12.333022, -382.83636],
-          "Mount": false,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            11170
-          ],
-          "CombatDelaySecondsAtStart": 0
-        },
-        {
-          "Position": [628.8899, 12.333022, -382.83636],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            11149
-          ],
-          "CombatDelaySecondsAtStart": 5
         },
         {
           "DataId": 2010725,

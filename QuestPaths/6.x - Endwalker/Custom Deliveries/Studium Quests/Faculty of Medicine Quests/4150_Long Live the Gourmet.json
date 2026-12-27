@@ -5,70 +5,23 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1039220,
-          "Position": [-287.15, 21.846, -150.752],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_AKTKLA305_04150_Q1_000_000",
-              "Answer": "TEXT_AKTKLA305_04150_A1_000_001",
-              "Type": "List"
-            }
-          ],
-          "$": "auto: issuer 1039220 (Debroye)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1039229,
-          "Position": [172.586, 5.76694, 602.996],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1039229 (Debroye)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 963,
-      "Steps": [
-        {
-          "DataId": 1039230,
-          "Position": [-12.849, -2, 89.7766],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1039230 (Debroye)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 963,
-      "Steps": [
-        {
-          "DataId": 1039231,
-          "Position": [131.548, 4.78412, -164.207],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1039231 (apprentice alchemist)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 963,
-      "Steps": [
-        {
-          "DataId": 1039232,
-          "Position": [87.2466, -24.6933, -219.061],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1039232 (amiable alchemist)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
@@ -78,13 +31,6 @@
           "DataId": 1039230,
           "Position": [-13.850028, 3.0150015, -215.53165],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_AKTKLA305_04150_Q3_000_000",
-              "Answer": "TEXT_AKTKLA305_04150_A3_000_001",
-              "Type": "List"
-            }
-          ],
           "$": "auto: lua ACTOR2 -> 1039230 (Debroye)"
         }
       ]
@@ -100,7 +46,6 @@
         },
         {
           "DataId": 1039233,
-          "Position": [-9.61604, 3.03, -214.05],
           "TerritoryId": 963,
           "InteractionType": "Interact",
           "$": "auto: todo location -> 1039233 (Debroye); npc trade"
@@ -109,15 +54,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1039220,
-          "Position": [-287.15, 21.846, -150.752],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1039220 (Debroye)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

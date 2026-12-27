@@ -9,164 +9,51 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "DataId": 2009398,
-          "Position": [279.4994, 16.55597, 844.541],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_STMBDY301_03015_Q5_000_000",
-              "Yes": true
-            },
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_STMBDY301_03015_Q6_000_000",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 284,
-            "Enabled": true
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3
     },
     {
       "Sequence": 4,
-      "TerritoryId": 764,
-      "Steps": [
-        {
-          "DataId": 1025142,
-          "Position": [51.5907, -90.000015, -492.51547],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 1025141,
-          "Position": [55.161255, -89.90002, -459.0982],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 1025143,
-          "Position": [97.67297, -89.90002, -480.36932],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 764,
-      "Steps": [
-        {
-          "DataId": 1025138,
-          "Position": [61.997314, -90.00002, -478.14148],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 764,
-      "Steps": [
-        {
-          "DataId": 1025144,
-          "Position": [8.804443, -90, -470.63403],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,
-      "TerritoryId": 614,
-      "Steps": [
-        {
-          "DataId": 1025148,
-          "Position": [509.17822, 23.72771, -764.0345],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 8,
-      "TerritoryId": 614,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 290,
-            "Enabled": false
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 9,
-      "TerritoryId": 614,
-      "Steps": [
-        {
-          "DataId": 1025469,
-          "Position": [505.5161, 23.265062, -768.6732],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 10,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "DataId": 1025137,
-          "Position": [281.66626, 16.350018, 846.89087],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_STMBDY301_03015_Q7_000_000",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 11,
-      "TerritoryId": 764,
-      "Steps": [
-        {
-          "DataId": 1025168,
-          "Position": [75.638916, -89.90002, -503.95975],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "DataId": 1019178,
-          "Position": [319.69165, -120.03494, -250.90417],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 3016
-        }
-      ]
+      "NextQuestId": 3016,
+      "Steps": []
     }
   ]
 }

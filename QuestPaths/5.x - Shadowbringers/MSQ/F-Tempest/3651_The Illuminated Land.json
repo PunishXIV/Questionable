@@ -9,80 +9,31 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 818,
-      "Steps": [
-        {
-          "DataId": 1027757,
-          "Position": [609.7047, 350.3518, -197.95532],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 818,
-      "Steps": [
-        {
-          "DataId": 1031279,
-          "Position": [514.6715, 356.58453, -268.51306],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 818,
-      "Steps": [
-        {
-          "DataId": 1030570,
-          "Position": [400.59497, 303.51035, -245.10571],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 818,
-      "Steps": [
-        {
-          "DataId": 1030532,
-          "Position": [302.02173, 238.75215, -346.15094],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 818,
-      "Steps": [
-        {
-          "DataId": 1030527,
-          "Position": [87.937744, 199.56166, -143.0534],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 818,
-      "Steps": [
-        {
-          "DataId": 1030528,
-          "Position": [-182.66577, 139.76859, -220.93542],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,
-      "TerritoryId": 818,
-      "Steps": [
-        {
-          "DataId": 1030534,
-          "Position": [-501.915, 127.18983, -257.435],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 8,
@@ -96,14 +47,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 818,
-      "Steps": [
-        {
-          "DataId": 1030344,
-          "Position": [-792.9656, 73.244484, -211.62744],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

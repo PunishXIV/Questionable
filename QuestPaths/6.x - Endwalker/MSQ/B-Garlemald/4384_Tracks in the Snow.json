@@ -9,47 +9,19 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 1038840,
-          "Position": [-157.06122, 18.316332, 364.06494],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 2012076,
-          "Position": [-31.265808, -0.25946045, 362.81372],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 2012077,
-          "Position": [36.942017, -12.039368, 362.2339],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 1038843,
-          "Position": [66.84973, -14.344919, 385.7328],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
@@ -57,7 +29,6 @@
       "Steps": [
         {
           "DataId": 2012078,
-          "Position": [117.81482, -16.922302, 390.46313],
           "InteractionType": "Interact",
           "Comment": "Follow Girl in Green"
         }
@@ -69,20 +40,12 @@
       "Steps": [
         {
           "DataId": 2012078,
-          "Position": [117.81482, -16.922302, 390.46313],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
               "NotTargetable": true
             }
           },
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKMB105_04384_Q1_000_116",
-              "Yes": true
-            }
-          ],
           "Comment": "retry point"
         },
         {
@@ -168,14 +131,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 1038846,
-          "Position": [555.8098, 32.30835, 159.10571],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

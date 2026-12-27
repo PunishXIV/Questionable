@@ -59,7 +59,6 @@
         },
         {
           "DataId": 1023637,
-          "Position": [-89.28058, 2.150006, 59.739014],
           "InteractionType": "SinglePlayerDuty",
           "SinglePlayerDutyOptions": {"Enabled": true}
         }
@@ -67,32 +66,11 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "DataId": 1023637,
-          "Position": [-89.28058, 2.150006, 59.739014],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_JOBSAM501_02560_Q1_000_035",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1021835,
-          "Position": [35.66028, 6.9999986, -82.993835],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

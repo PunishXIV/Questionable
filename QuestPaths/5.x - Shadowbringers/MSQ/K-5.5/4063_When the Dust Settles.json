@@ -9,66 +9,30 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 130,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1036388,
-          "Position": [-76.46301, 42, 58.243652],
-          "TerritoryId": 131,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKMK106_04063_Q1_000_100",
-              "Answer": "TEXT_LUCKMK106_04063_A2_000_100"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKMK106_04063_Q1_000_100",
+          "Answer": "TEXT_LUCKMK106_04063_A2_000_100"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "DataId": 1036391,
-          "Position": [-77.71423, 42, 58.854004],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "DataId": 1036392,
-          "Position": [-14.328308, 36.01278, 61.08191],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "Position": [21.133728, 22.323914, -631.281],
-          "InteractionType": "WalkTo",
-          "TargetTerritoryId": 351
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 351,
-      "Steps": [
-        {
-          "DataId": 1036399,
-          "Position": [-3.402832, 0.01804012, -8.499329],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

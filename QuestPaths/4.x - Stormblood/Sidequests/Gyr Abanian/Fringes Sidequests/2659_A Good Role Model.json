@@ -5,31 +5,12 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1019519,
-          "Position": [-613.092, 129.992, -529.839],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1019519 (Serpent Marshal Brookstone)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1019519,
-          "Position": [-283.642, 65.5611, 91.8643],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "KillEnemyDataIds": [
-            6590
-          ],
-          "$": "auto: lua overworld enemies -> 6590"
-        }
-      ]
+      "Position": [-283.642, 65.5611, 91.8643],
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -51,7 +32,6 @@
         },
         {
           "DataId": 1022755,
-          "Position": [-289.90027, 44.038303, -21.669342],
           "InteractionType": "Interact",
           "DialogueChoices": [
             {
@@ -67,15 +47,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1019519,
-          "Position": [-613.092, 129.992, -529.839],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1019519 (Serpent Marshal Brookstone)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

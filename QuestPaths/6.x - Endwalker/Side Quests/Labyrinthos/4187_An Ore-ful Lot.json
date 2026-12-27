@@ -12,38 +12,19 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 956,
-      "Steps": [
-        {
-          "DataId": 1039334,
-          "Position": [563.47, 164.255, -400.87],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 956,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 2011822,
-          "Position": [561.761, 164.5, -402.304],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKZA008_04187_SYSTEM_000_020",
-              "PromptIsRegularExpression": true,
-              "Yes": true
-            },
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKZA008_04187_SYSTEM_100_021",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_AKTKZA008_04187_SYSTEM_000_020",
+          "PromptIsRegularExpression": true,
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -51,7 +32,6 @@
       "Steps": [
         {
           "DataId": 1039334,
-          "Position": [563.47, 164.255, -400.87],
           "Mount": false,
           "InteractionType": "Interact",
           "DialogueChoices": [
@@ -59,11 +39,6 @@
               "Type": "YesNo",
               "Prompt": "TEXT_AKTKZA008_04187_SYSTEM_000_020",
               "PromptIsRegularExpression": true,
-              "Yes": true
-            },
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKZA008_04187_SYSTEM_100_021",
               "Yes": true
             }
           ]
@@ -88,7 +63,6 @@
         },
         {
           "DataId": 1039335,
-          "Position": [575.799, 167.59, -228.046],
           "Mount": false,
           "InteractionType": "Interact"
         }

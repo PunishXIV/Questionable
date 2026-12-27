@@ -5,26 +5,11 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1053347,
-          "Position": [-214.03827, 0.49999455, 67.429565],
-          "TerritoryId": 1310,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1310,
-      "Steps": [
-        {
-          "DataId": 1053350,
-          "Position": [-212.90918, 0.49999422, 66.33093],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -36,6 +21,7 @@
         },
         {
           "DataId": 1053350,
+          "Position": [-150.87642, 0.4999528, -32.872852],
           "InteractionType": "Interact"
         }
       ]
@@ -50,6 +36,7 @@
         },
         {
           "DataId": 1053350,
+          "Position": [178.9768, -1.0270685, -53.013298],
           "InteractionType": "Interact"
         }
       ]
@@ -64,6 +51,7 @@
         },
         {
           "DataId": 1053350,
+          "Position": [378.45917, 150.62898, 529.2559],
           "InteractionType": "Interact"
         }
       ]
@@ -74,7 +62,6 @@
       "Steps": [
         {
           "DataId": 2015098,
-          "Position": [573.8816, 130.9777, 178.3217],
           "Comment": "Click the 7 arrows other than Namingway",
           "InteractionType": "Interact",
           "PointMenuChoices": [
@@ -85,18 +72,6 @@
             4,
             5,
             6
-          ],
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_KINGWK302_05449_Q2_100_000",
-              "Type": "YesNo",
-              "Yes": true
-            },
-            {
-              "Prompt": "TEXT_KINGWK302_05449_Q4_000_000",
-              "Type": "List",
-              "Answer": "TEXT_KINGWK302_05449_A4_000_001"
-            }
           ]
         }
       ]
@@ -112,7 +87,6 @@
         },
         {
           "DataId": 1053349,
-          "Position": [-214.03827, 0.49999455, 67.429565],
           "InteractionType": "CompleteQuest",
           "NextQuestId": 5483
         }

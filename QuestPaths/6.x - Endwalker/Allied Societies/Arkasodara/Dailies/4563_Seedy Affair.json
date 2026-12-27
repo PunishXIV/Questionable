@@ -9,39 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 2012884,
-          "Position": [111.46704, 5.935669, -294.36182],
-          "InteractionType": "UseItem",
-          "ItemId": 2003420,
-          "RequiredQuestVariables": [null,[
-              19
-            ],null,null,null,null
-          ]
-        },
-        {
-          "DataId": 2012885,
-          "Position": [108.17114, 8.224609, -373.22046],
-          "InteractionType": "UseItem",
-          "ItemId": 2003420,
-          "RequiredQuestVariables": [null,[
-              18
-            ],null,null,null,null
-          ]
-        },
-        {
-          "DataId": 2012886,
-          "Position": [135.91211, 6.4850464, -327.5349],
-          "InteractionType": "UseItem",
-          "ItemId": 2003420,
-          "RequiredQuestVariables": [null,[
-              17
-            ],null,null,null,null
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -49,7 +17,6 @@
       "Steps": [
         {
           "DataId": 2012884,
-          "Position": [111.46704, 5.935669, -294.36182],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,null,[
               0
@@ -57,7 +24,6 @@
         },
         {
           "DataId": 2012885,
-          "Position": [108.17114, 8.224609, -373.22046],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,null,[
               64
@@ -65,7 +31,6 @@
         },
         {
           "DataId": 2012886,
-          "Position": [135.91211, 6.4850464, -327.5349],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,null,[
               128

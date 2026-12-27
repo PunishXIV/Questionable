@@ -5,7 +5,7 @@ internal sealed class BasicSequenceValidator : IQuestValidator
 {
     public IEnumerable<ValidationIssue> Validate(Quest quest)
     {
-        List<QuestSequence> sequences = quest.Root.QuestSequence;
+        IList<QuestSequence> sequences = quest.Root.QuestSequence;
         QuestSequence? foundStart = sequences.FirstOrDefault(x => x.Sequence == 0);
         if (foundStart == null)
         {
@@ -16,7 +16,7 @@ internal sealed class BasicSequenceValidator : IQuestValidator
                 Step = null,
                 Type = EIssueType.MissingSequence0,
                 Severity = EIssueSeverity.Error,
-                Description = _L("Missing quest start")
+                Description = _L("Missing quest start"),
             };
             yield break;
         }
@@ -35,7 +35,7 @@ internal sealed class BasicSequenceValidator : IQuestValidator
                     Step = null,
                     Type = EIssueType.InstantQuestWithMultipleSteps,
                     Severity = EIssueSeverity.Error,
-                    Description = _L("This quest ends as soon as it's accepted, so its path shouldn't have later sequences")
+                    Description = _L("This quest ends as soon as it's accepted, so its path shouldn't have later sequences"),
                 };
             }
         }
@@ -71,7 +71,7 @@ internal sealed class BasicSequenceValidator : IQuestValidator
                 Step = null,
                 Type = EIssueType.MissingSequence,
                 Severity = EIssueSeverity.Error,
-                Description = _L("Missing sequence")
+                Description = _L("Missing sequence"),
             };
         }
 
@@ -84,7 +84,7 @@ internal sealed class BasicSequenceValidator : IQuestValidator
                 Step = null,
                 Type = EIssueType.DuplicateSequence,
                 Severity = EIssueSeverity.Error,
-                Description = _L("Duplicate sequence")
+                Description = _L("Duplicate sequence"),
             };
         }
 

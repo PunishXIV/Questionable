@@ -5,34 +5,18 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 370,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1008540,
-          "Position": [-60.31891, 76.76807, -203.23492],
-          "TerritoryId": 147,
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_GAIUSD302_01314_Q1_000_000",
-              "Yes": false
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_GAIUSD302_01314_Q1_000_000",
+          "Yes": false
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 140,
-      "Steps": [
-        {
-          "DataId": 1007478,
-          "Position": [-2.822998, -3.0000014, -56.229553],
-          "TerritoryId": 212,
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

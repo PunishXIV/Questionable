@@ -8,15 +8,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1278,
-      "Steps": [
-        {
-          "DataId": 1039456,
-          "Position": [28.854736, 0, 13.351624],
-          "InteractionType": "Emote",
-          "Emote": "doubt"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -24,7 +16,6 @@
       "Steps": [
         {
           "DataId": 1048933,
-          "Position": [-381.5824, 23.535583, -436.94214],
           "TerritoryId": 1189,
           "InteractionType": "PurchaseItem",
           "ItemId": 46852,
@@ -56,7 +47,6 @@
         },
         {
           "DataId": 1053908,
-          "Position": [28.854736, 0, 13.351624],
           "TerritoryId": 1278,
           "InteractionType": "Interact"
         }
@@ -68,7 +58,6 @@
       "Steps": [
         {
           "DataId": 2014937,
-          "Position": [27.60829, 0, 11.74576],
           "InteractionType": "Interact",
           "NextQuestId": 5381
         },

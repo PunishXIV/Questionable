@@ -4,21 +4,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 1036043,
-          "Position": [653.8948, 297.51984, -171.80133],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKTA522_04051_Q1_000_000",
-              "Answer": "TEXT_LUCKTA522_04051_A1_000_001"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -42,7 +28,6 @@
         },
         {
           "DataId": 2011477,
-          "Position": [-233.6004, 2.5177002, 49.637573],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,null,null,[1,3],null,null],
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
@@ -66,7 +51,6 @@
         },
         {
           "DataId": 2011458,
-          "Position": [-295.1858, -203.93689, -329.36603],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,null,null,[2,17],null,null],
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
@@ -83,7 +67,6 @@
         },
         {
           "DataId": 2011459,
-          "Position": [205.8899, -500.0229, -167.86456],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,null,null,[2,19],null,null]
         }

@@ -97,7 +97,7 @@ internal sealed class ClassJobUtils
                 ? [gatherJob]
                 : [],
 
-            var _ => throw new ArgumentOutOfRangeException(nameof(classJob), classJob, message: null)
+            var _ => throw new ArgumentOutOfRangeException(nameof(classJob), classJob, message: null),
         };
     }
 
@@ -147,7 +147,7 @@ internal sealed class ClassJobUtils
                 var _ when x.ClassJob.IsMelee() => 30,
                 var _ when x.ClassJob.IsTank() => 20,
                 var _ when x.ClassJob.IsHealer() => 10,
-                var _ => 0
+                var _ => 0,
             })
             .Select(x => x.ClassJob)
             .DefaultIfEmpty(Job.ADV)
@@ -217,7 +217,7 @@ internal sealed class ClassJobUtils
                 { Job.CNJ, (Job.WHM, 4547) },
                 { Job.THM, (Job.BLM, 4548) },
                 { Job.ACN, (Job.SMN, 4549) },
-                { Job.ROG, (Job.NIN, 7886) }
+                { Job.ROG, (Job.NIN, 7886) },
             };
     internal static Job FollowUpJob(Job classJob, Job arcanistJob) =>
         classJob == Job.ACN ? (arcanistJob == Job.SCH ? Job.SCH : Job.SMN) : classJob.AsJob();

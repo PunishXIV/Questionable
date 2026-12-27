@@ -10,83 +10,29 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 147,
-      "Steps": [
-        {
-          "DataId": 1022765,
-          "Position": [49.66809, 3.9999626, 429.22095],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 147,
-      "Steps": [
-        {
-          "DataId": 1022770,
-          "Position": [82.38342, 14.362329, 221.20996],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [
-            7228
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 147,
-      "Steps": [
-        {
-          "DataId": 1022772,
-          "Position": [87.907104, 14.713098, 222.03394],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [
-            7229
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 147,
-      "Steps": [
-        {
-          "DataId": 1022772,
-          "Position": [87.907104, 14.713098, 222.03394],
-          "DelaySecondsAtStart":10,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [
-            7230
-          ]
-        }
-      ]
+      "DelaySecondsAtStart":10,
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 147,
-      "Steps": [
-        {
-          "DataId": 1022773,
-          "Position": [74.66235, 14.033362, 228.5343],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1006756,
-          "Position": [-16.891846, 10.17425, -246.87573],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 2627
-        }
-      ]
+      "NextQuestId": 2627,
+      "Steps": []
     }
   ]
 }

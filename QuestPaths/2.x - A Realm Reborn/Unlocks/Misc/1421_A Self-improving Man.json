@@ -9,15 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 1001304,
-          "Position": [25.589355, 29, -825.37573],
-          "InteractionType": "Interact",
-          "$": "Don't fly in the building, it takes a long time for pathing"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

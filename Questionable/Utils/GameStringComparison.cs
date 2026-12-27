@@ -9,7 +9,7 @@ internal static partial class GameStringComparison
     private static partial Regex MacroLiteralRegex { get; }
 
     public static bool AreEqual(string? left, string? right) =>
-        left == null ? right == null : right != null && Normalize(left) == Normalize(right);
+        left == null ? right == null : right != null && string.Equals(Normalize(left), Normalize(right), StringComparison.Ordinal);
 
     // A macro like <string(gstr1)> is text the game fills in.
     public static bool Matches(string? left, string? right)

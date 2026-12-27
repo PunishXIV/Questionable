@@ -12,62 +12,20 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 956,
-      "Steps": [
-        {
-          "DataId": 1041690,
-          "Position": [464.334, 66.1619, -136.175],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKZI103_04486_Q1_000_000",
-              "Answer": "TEXT_AKTKZI103_04486_A1_000_001"
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 956,
-      "Steps": [
-        {
-          "DataId": 1041691,
-          "Position": [455.931, 81.1368, 64.4963],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 956,
-      "Steps": [
-        {
-          "Position": [449.507, 81.4173, 83.6619],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "ComplexCombatData": [
-            {
-              "DataId": 14068,
-              "MinimumKillCount": 1,
-              "RewardItemId": 2003334,
-              "RewardItemCount": 1
-            }
-          ]
-        }
-      ]
+      "Position": [449.507, 81.4173, 83.6619],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 956,
-      "Steps": [
-        {
-          "DataId": 1041691,
-          "Position": [455.931, 81.1368, 64.4963],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

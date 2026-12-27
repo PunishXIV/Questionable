@@ -18,7 +18,7 @@ public sealed class AlliedSocietyDataTests
     [InlineData(100, EAlliedSociety.None, true, EAlliedSociety.None)]
     public void CommonTurnIn_RepeatableSocietyOnly(ushort quest, EAlliedSociety society, bool repeatable,
         EAlliedSociety expected) =>
-        Assert.Equal(expected, new AlliedSocietyData().GetCommonTurnIn(TestQuestInfo.Create(quest, "Quest")
+        Assert.Equal(expected, AlliedSocietyData.GetCommonTurnIn(TestQuestInfo.Create(quest, "Quest")
             .With(nameof(QuestInfo.AlliedSociety), society)
             .With(nameof(QuestInfo.IsRepeatable), repeatable)));
 

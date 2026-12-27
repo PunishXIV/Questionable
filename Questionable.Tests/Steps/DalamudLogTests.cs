@@ -14,7 +14,7 @@ public sealed class DalamudLogTests
     [Fact]
     public void LogsFolder_IsTheFallback() =>
         Assert.Equal(Path.Combine(Root, "logs"),
-            DalamudLog.FindFolder(Root, x => x == Path.Combine(Root, "logs", "dalamud.log")));
+            DalamudLog.FindFolder(Root, x => string.Equals(x, Path.Combine(Root, "logs", "dalamud.log"), StringComparison.Ordinal)));
 
     [Fact]
     public void NoLog_GivesNull() => Assert.Null(DalamudLog.FindFolder(Root, _ => false));

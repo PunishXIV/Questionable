@@ -65,13 +65,11 @@ internal sealed class DraftQuestPathService(
                 _L("Experimental: expect wrong targets and stalls. Watch the quest while it runs - do not go AFK."),
                 CommandHandler.MessageTag, CommandHandler.TagColor);
         }
-#pragma warning disable CA1031
         catch (Exception e)
         {
             logger.LogError(e, "Unable to generate draft quest path for {QuestId}", questInfo.QuestId);
             chatGui.PrintError(_L("Unable to generate a draft path, check /xllog for details."),
                 CommandHandler.MessageTag, CommandHandler.TagColor);
         }
-#pragma warning restore CA1031
     }
 }

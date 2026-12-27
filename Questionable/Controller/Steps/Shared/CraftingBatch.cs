@@ -8,12 +8,12 @@ internal static class CraftingBatch
             return null;
 
         var crafts = task.Quest.AllSteps().Where(x => x.Step.InteractionType == EInteractionType.Craft).ToList();
-        if (crafts.Count == 0 || !crafts.Any(x => ReferenceEquals(x.Step, task.Step)))
+        if (crafts.Count == 0 || !crafts.Exists(x => ReferenceEquals(x.Step, task.Step)))
             return null;
 
         QuestSequence sequence = crafts[0].Sequence;
         if (sequence.Sequence != task.Sequence ||
-            crafts.Any(x => !ReferenceEquals(x.Sequence, sequence) || HasUncertainScope(x.Step)) ||
+            crafts.Exists(x => !ReferenceEquals(x.Sequence, sequence) || HasUncertainScope(x.Step)) ||
             crafts[^1].StepId - crafts[0].StepId + 1 != crafts.Count)
             return null;
 

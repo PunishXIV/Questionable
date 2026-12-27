@@ -9,93 +9,30 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1189,
-      "Steps": [
-        {
-          "DataId": 1051052,
-          "Position": [585.90063, -142.49187, 510.21594],
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 5103
-        },
-        {
-          "DataId": 1050884,
-          "Position": [531.0597, -142.49185, 492.0271],
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 5114
-        },
-        {
-          "DataId": 1047701,
-          "Position": [572.7473, -117.35814, 288.3192],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1189,
-      "Steps": [
-        {
-          "DataId": 1047623,
-          "Position": [531.18164, -130.77031, 307.45398],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1189,
-      "Steps": [
-        {
-          "DataId": 2013658,
-          "Position": [740.93225, -133.19604, 515.80054],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 1189,
-      "Steps": [
-        {
-          "DataId": 1047707,
-          "Position": [-711.1162, -199.5873, 624.1703],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGMC113_04909_Q1_000_090",
-              "Yes": true
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 1189,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 829,
-            "Enabled": true
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1047718,
-          "Position": [-156.4508, -14.999485, 210.40662],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

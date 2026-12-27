@@ -59,5 +59,5 @@ public enum EExtendedClassJob
     ConfiguredCombatJob = 251,
     QuestStartJob = 252,
     ConfiguredCraftingJob = 253,
-    ConfiguredGatheringJob = 254
+    ConfiguredGatheringJob = 254,
 }

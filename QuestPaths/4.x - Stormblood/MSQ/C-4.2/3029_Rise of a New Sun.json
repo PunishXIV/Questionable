@@ -5,55 +5,24 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 759,
-      "Steps": [
-        {
-          "DataId": 1025008,
-          "Position": [-0.19836426, 0.021091364, -2.7619019],
-          "TerritoryId": 744,
-          "InteractionType": "AcceptQuest",
-          "DelaySecondsAtStart": 3,
-          "$": "This may skip movement as the game thinks we're close enough at the start; unsure if delay helps"
-        }
-      ]
+      "DelaySecondsAtStart": 3,
+      "$": "This may skip movement as the game thinks we're close enough at the start; unsure if delay helps",
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 744,
-      "Steps": [
-        {
-          "DataId": 1025012,
-          "Position": [1.5715942, 0, 18.631226],
-          "TerritoryId": 759,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2
     },
     {
       "Sequence": 3,
-      "TerritoryId": 614,
-      "Steps": [
-        {
-          "DataId": 1025019,
-          "Position": [366.53687, 1.286227, 746.2118],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "DataId": 1020622,
-          "Position": [0.045776367, 0, -2.3041382],
-          "TerritoryId": 639,
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

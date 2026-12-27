@@ -9,58 +9,32 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 813,
-      "Steps": [
-        {
-          "DataId": 1030369,
-          "Position": [614.4961, 13.3097515, 305.80603],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 819,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 2012123,
-          "Position": [-64.042114, -37.70508, -210.52875],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKME101_04419_Q2_000_071",
-              "Yes": true
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKME101_04419_Q3_000_083",
-              "Answer": "TEXT_AKTKME101_04419_A3_000_087"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKME101_04419_Q4_000_113",
-              "Answer": "TEXT_AKTKME101_04419_A4_000_114"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKME101_04419_Q5_000_129",
-              "Answer": "TEXT_AKTKME101_04419_A5_000_131"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKME101_04419_Q3_000_083",
+          "Answer": "TEXT_AKTKME101_04419_A3_000_087"
+        },
+        {
+          "Type": "List",
+          "Prompt": "TEXT_AKTKME101_04419_Q4_000_113",
+          "Answer": "TEXT_AKTKME101_04419_A4_000_114"
+        },
+        {
+          "Type": "List",
+          "Prompt": "TEXT_AKTKME101_04419_Q5_000_129",
+          "Answer": "TEXT_AKTKME101_04419_A5_000_131"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 819,
-      "Steps": [
-        {
-          "DataId": 1039992,
-          "Position": [-65.26294, -37.7, -208.85028],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

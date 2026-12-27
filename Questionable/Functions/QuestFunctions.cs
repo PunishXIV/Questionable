@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using ECommons.ExcelServices;
 using static Questionable.Domain.QuestInfo;
 using static Questionable.Utils.CacheUtils;
@@ -53,7 +54,6 @@ internal sealed class QuestFunctions
     internal static bool IsOpeningZone(uint territoryId) => OpeningQuests.ContainsKey(territoryId);
 
     private ushort? _randomCompanyQuest;
-    [SuppressMessage("Security", "CA5394")]
     public QuestReference GetCurrentQuest(bool allowNewMsq = true, bool skipPriority = false)
     {
         QuestReference internalQuest = GetCurrentQuestInternal(allowNewMsq, skipPriority);
@@ -75,11 +75,7 @@ internal sealed class QuestFunctions
 
             if (configuration.General.GrandCompany.Equals(GrandCompany.None))
             {
-                if (_randomCompanyQuest == null)
-                {
-                    Random rand = new();
-                    _randomCompanyQuest = (ushort)(rand.Next() % 2 + 680);
-                }
+                _randomCompanyQuest ??= (ushort)RandomNumberGenerator.GetInt32(680, 682);
                 return new(new QuestId(_randomCompanyQuest.Value), 0, questState);
             }
             return configuration.General.GrandCompany switch
@@ -87,7 +83,7 @@ internal sealed class QuestFunctions
                 GrandCompany.TwinAdder => new(new QuestId(680), 0, questState),
                 GrandCompany.Maelstrom => new(new QuestId(681), 0, questState),
                 GrandCompany.ImmortalFlames => new(new QuestId(682), 0, questState),
-                var _ => QuestReference.NoQuest(MainScenarioQuestState.Unavailable)
+                var _ => QuestReference.NoQuest(MainScenarioQuestState.Unavailable),
             };
         }
 
@@ -124,7 +120,7 @@ internal sealed class QuestFunctions
         GrandCompany.TwinAdder => 700,
         GrandCompany.Maelstrom => 701,
         GrandCompany.ImmortalFlames => 702,
-        var _ => 0
+        var _ => 0,
     };
 
     // The Chocobo Issuance costs 200 seals.
@@ -170,12 +166,6 @@ internal sealed class QuestFunctions
                 trackedQuests.Add((currentQuest, sequence));
         }
 
-        if (configuration.General.SkipLowPriorityDuties && trackedQuests.Count > 0)
-        {
-            IReadOnlyList<(uint CfcId, ElementId QuestId, int Sequence)> lowPriorityQuests = catalog.LowPriorityCfcQuests;
-            trackedQuests.RemoveAll(x => lowPriorityQuests.Any(y => x.Quest == y.QuestId && x.Sequence == y.Sequence));
-        }
-
         if (trackedQuests.Count > 0)
         {
             (ElementId firstTrackedQuest, byte firstTrackedSequence) = trackedQuests[0];
@@ -213,7 +203,7 @@ internal sealed class QuestFunctions
                     {
                         sameSocietyQuests.Insert(0, (firstTrackedQuest, firstTrackedSequence));
 
-                        alliedSocietyData.GetCommonNpcs(firstTrackedAlliedSociety,
+                        AlliedSocietyData.GetCommonNpcs(firstTrackedAlliedSociety,
                             out uint[]? normalNpcs,
                             out uint[] _);
 
@@ -315,19 +305,19 @@ internal sealed class QuestFunctions
             if (potentialQuests.Count > 1)
             {
                 // The agent data can briefly not know the next quest.
-                if (potentialQuests.All(x => x.QuestId.Value is 680 or 681 or 682))
+                if (potentialQuests.TrueForAll(x => x.QuestId.Value is 680 or 681 or 682))
                 {
                     currentQuest = new(681); // The Company You Keep; GetCurrentQuest picks the right one
                 }
-                else if (potentialQuests.Any(x => x.QuestId.Value == 1583))
+                else if (potentialQuests.Exists(x => x.QuestId.Value == 1583))
                     currentQuest = new(1583); // HW: Over the Wall vs. Onwards and Upwards
-                else if (potentialQuests.Any(x => x.QuestId.Value == 2451))
+                else if (potentialQuests.Exists(x => x.QuestId.Value == 2451))
                     currentQuest = new(2451); // SB: A Friend of a Friend in Need vs. A Familiar Face Forgotten
-                else if (potentialQuests.Any(x => x.QuestId.Value == 3282))
+                else if (potentialQuests.Exists(x => x.QuestId.Value == 3282))
                     currentQuest = new(3282); // ShB: In Search of Alphinaud vs. In Search of Alisaie
-                else if (potentialQuests.Any(x => x.QuestId.Value == 4359))
+                else if (potentialQuests.Exists(x => x.QuestId.Value == 4359))
                     currentQuest = new(4359); // EW: Hitting the Books vs. For Thavnair Bound
-                else if (potentialQuests.Any(x => x.QuestId.Value == 4865))
+                else if (potentialQuests.Exists(x => x.QuestId.Value == 4865))
                     currentQuest = new(4865); // DT: To Kozama'uk vs. To Urqopacha
 
                 if (currentQuest.Value == 0)
@@ -478,7 +468,7 @@ internal sealed class QuestFunctions
     public List<ElementId> OpenQuests => _openQuests.Get(GetOpenQuests);
 
     private EAlliedSociety CommonTurnIn(ElementId id) =>
-        alliedSocietyData.GetCommonTurnIn(catalog.TryGetQuestInfo(id, out IQuestInfo? info) ? info : null);
+        AlliedSocietyData.GetCommonTurnIn(catalog.TryGetQuestInfo(id, out IQuestInfo? info) ? info : null);
 
     private List<ElementId> GetOpenQuests()
     {
@@ -502,7 +492,7 @@ internal sealed class QuestFunctions
         [
             .. openQuests
                 .OrderByDescending(x => x.Sequence == 255)
-                .Select(x => x.QuestId)
+                .Select(x => x.QuestId),
         ];
     }
 
@@ -574,7 +564,7 @@ internal sealed class QuestFunctions
     private ElementId? GetClassQuestFirst(ElementId msq)
     {
         if (_classQuestFirst is { } kept && kept.Msq == msq &&
-            (CanContinue(kept.Quest) || NextPriorityQuests.Any(x => x.QuestId == kept.Quest && x.IsAvailable && !IsSetAside(x.QuestId))))
+            (CanContinue(kept.Quest) || NextPriorityQuests.Exists(x => x.QuestId == kept.Quest && x.IsAvailable && !IsSetAside(x.QuestId))))
             return kept.Quest;
         _classQuestFirst = null;
 
@@ -642,7 +632,7 @@ internal sealed class QuestFunctions
             .. quest.AllSteps()
                 .Select(x => x.Step)
                 .Where(x => x is { InteractionType: EInteractionType.AttuneAetheryte, Aetheryte: not null })
-                .Select(x => x.Aetheryte!.Value)
+                .Select(x => x.Aetheryte!.Value),
         ];
 
         foreach ((uint From, uint To) change in ZoneChanges(quest).Where(x => strict ? !IsOpenWalk(x) : !IsWalk(x)))
@@ -669,7 +659,7 @@ internal sealed class QuestFunctions
                     .Select(a => (a, teleportCosts[(uint)a]))
                     .OrderBy(a => a.Item2)
                     .FirstOrDefault())
-                .Where(x => x.Item2 > 0)
+                .Where(x => x.Item2 > 0),
         ];
         if (teleports.Count == 0)
             return 0;
@@ -692,9 +682,14 @@ internal sealed class QuestFunctions
 
             if (!configuration.Advanced.SkipFeistyLittleChocobo)
                 priorityQuests.Add(new QuestId(1162));
+
+            if (configuration.Advanced.BasicUnlocks)
+                priorityQuests.AddRange(QuestData.BasicUnlocks);
         }
 
-        if (!configuration.Advanced.SkipClassJobQuests)
+        bool classQuests = !configuration.Advanced.SkipClassJobQuests;
+        bool roleQuests = !(configuration.Advanced.SkipRoleQuests ?? configuration.Advanced.SkipClassJobQuests);
+        if (classQuests || roleQuests)
         {
             Job classJob = (Job)state.CurrentClassJobId;
             uint[] shadowbringersChapters = QuestData.AllRoleQuestChapters.Select(x => x[0]).ToArray();
@@ -710,12 +705,12 @@ internal sealed class QuestFunctions
                         }
 
                         if (shadowbringersChapters.Contains(questInfo.NewGamePlusChapter))
-                            return !QuestData.FinalShadowbringersRoleQuests.Any(IsQuestComplete);
+                            return roleQuests && !QuestData.FinalShadowbringersRoleQuests.Any(IsQuestComplete);
 
                         if (QuestData.AllRoleQuestChapters.Any(y => y.Contains(questInfo.NewGamePlusChapter)))
                             return false;
 
-                        return true;
+                        return classQuests;
                     })
                     .Select(x => x.QuestId));
             }
@@ -1005,7 +1000,7 @@ internal sealed class QuestFunctions
             (EExpansionVersion)state.MaxExpansion == EExpansionVersion.Shadowbringers &&
             (new ushort[]
             {
-                1432, 1433, 1434
+                1432, 1433, 1434,
             }).Contains(questId.Value))
             return true;
 

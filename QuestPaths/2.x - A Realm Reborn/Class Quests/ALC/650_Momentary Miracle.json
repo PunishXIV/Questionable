@@ -1,110 +1,30 @@
 ﻿{
   "$schema": "https://qstxiv.github.io/schema/quest-v2.json",
   "Author": "Gezah",
-  "Comment": "!!Requires Manual Melding!! Crafted Item:\n 1x Budding Rosewood Wand HQ with 1x Quicktongue Materia III\nAutocraft requires:\n 1x Growth Formula Gamma,\n 1x Rosewood Branch,\n 1x Spoken Blood,\n 1x Mega-Potion of Mind",
+  "Comment": "Crafted item:\n 1x Budding Rosewood Wand HQ with 1x Quicktongue Materia III\nAutocraft requires:\n 1x Growth Formula Gamma,\n 1x Rosewood Branch,\n 1x Spoken Blood,\n 1x Mega-Potion of Mind",
   "LastChecked": {"Username": "alydev", "Date": "2026-10-03"},
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "DataId": 1002299,
-          "Position": [-103.62651, 41.50014, 120.44341],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Position": [-103.62651, 41.50014, 120.44341],
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "DataId": 1003927,
-          "Position": [105.94336, 7.9999933, -32.700073],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1001309,
-          "Position": [37.67456, 7.9999285, -113.206726],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            { "High": 4 }
-          ]
-        },
-        {
-          "DataId": 1001301,
-          "Position": [14.175598, 6.9733276, -83.878845],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            { "High": 8 }
-          ]
-        },
-        {
-          "DataId": 1001354,
-          "Position": [-34.16504, 9.0999775, -87.44946],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            { "High": 2 }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "InteractionType": "Craft",
-          "ItemId": 1987,
-          "ItemCount": 1,
-          "ItemQuality": "HQ"
-        },
-        {
-          "Position": [-103.62651, 41.50014, 120.44341],
-          "TerritoryId": 131,
-          "InteractionType": "WaitForManualProgress",
-          "Comment": "Meld Quicktongue Materia III on a high-quality Budding Rosewood Wand, then hand it in."
-        },
-        {
-          "DataId": 1002299,
-          "Position": [-103.62651, 41.50014, 120.44341],
-          "TerritoryId": 131,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "DataId": 1002299,
-          "Position": [-103.62651, 41.50014, 120.44341],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Position": [-103.62651, 41.50014, 120.44341],
+      "Steps": []
     }
   ]
 }

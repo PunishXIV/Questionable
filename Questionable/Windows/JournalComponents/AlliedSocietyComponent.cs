@@ -197,7 +197,7 @@ internal sealed class AlliedSocietyComponent
         }
 
         if (ImGui.IsItemHovered())
-            QstWidgets.Tooltip(_L("How many of this society's dailies Do dailies takes per run, highest rank first. A Realm Reborn societies offer three per rank."));
+            QstWidgets.Tooltip(_L("How many of this society's dailies you want done per day, highest rank first. Dailies you already did today count too, also the ones you did yourself. A Realm Reborn societies offer three per rank."));
     }
 
     private bool DrawTesterTools()
@@ -274,10 +274,10 @@ internal sealed class AlliedSocietyComponent
                 reports.Add((info.Name, questReporter.StatusFor(path)));
         }
         ReportStatus group = ReportStatus.Worst(reports.Select(x => x.Status));
-        if (missing.Count > 0 || reports.Any(x => x.Status.NeedsAttention))
+        if (missing.Count > 0 || reports.Exists(x => x.Status.NeedsAttention))
             _needsAttention++;
 
-        bool incomplete = quests.Any(x => !questFunctions.IsQuestComplete(x.QuestId));
+        bool incomplete = quests.Exists(x => !questFunctions.IsQuestComplete(x.QuestId));
         if (incomplete)
             _incomplete++;
         Vector4? color = HeaderColor(debug, configuration.Reports.ShowCounts, missing.Count > 0, group.State, incomplete);
