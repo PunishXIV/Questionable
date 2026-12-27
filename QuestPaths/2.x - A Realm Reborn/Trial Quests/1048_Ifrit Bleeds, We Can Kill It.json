@@ -13,14 +13,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 146,
-      "Steps": [
-        {
-          "DataId": 2002581,
-          "Mount": false,
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Mount": false,
+      "Steps": []
     }
   ]
 }

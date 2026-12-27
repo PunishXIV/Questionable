@@ -9,24 +9,17 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 155,
-      "Steps": [
+      "CombatItemUse": {
+        "ItemId": 2000961,
+        "Condition": "MissingStatus",
+        "Value": 22
+      },
+      "ComplexCombatData": [
         {
-          "DataId": 2002158,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "CombatItemUse": {
-            "ItemId": 2000961,
-            "Condition": "MissingStatus",
-            "Value": 22
-          },
-          "ComplexCombatData": [
-            {
-              "DataId": 2196
-            }
-          ]
+          "DataId": 2196
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,

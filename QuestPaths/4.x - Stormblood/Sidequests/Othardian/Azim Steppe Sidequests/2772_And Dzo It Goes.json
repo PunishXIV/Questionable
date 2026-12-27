@@ -13,26 +13,20 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 622,
-      "Steps": [
+      "Comment": "should eventually avoid doing enough damage to actually capture the target",
+      "Position": [421.68283, -15.7144985, 436.9947],
+      "ComplexCombatData": [
         {
-          "Comment": "should eventually avoid doing enough damage to actually capture the target",
-          "Position": [421.68283, -15.7144985, 436.9947],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 6632,
-              "MinimumKillCount": 2
-            }
-          ],
-          "CombatItemUse": {
-            "Condition": "Health%",
-            "Value": 60,
-            "ItemId": 2002370
-          }
+          "DataId": 6632,
+          "MinimumKillCount": 2
         }
-      ]
+      ],
+      "CombatItemUse": {
+        "Condition": "Health%",
+        "Value": 60,
+        "ItemId": 2002370
+      },
+      "Steps": []
     },
     {
       "Sequence": 3,

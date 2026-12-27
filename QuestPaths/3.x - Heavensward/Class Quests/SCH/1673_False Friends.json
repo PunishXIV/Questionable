@@ -9,21 +9,14 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 180,
-      "Steps": [
+      "Mount": false,
+      "ComplexCombatData": [
         {
-          "DataId": 2005521,
-          "Mount": false,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "ComplexCombatData": [
-            {
-              "DataId": 30,
-              "NameId": 4108
-            }
-          ]
+          "DataId": 30,
+          "NameId": 4108
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,

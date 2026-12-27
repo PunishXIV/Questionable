@@ -31,17 +31,9 @@
     },
     {
       "Sequence": 6,
-      "TerritoryId": 956,
-      "Steps": [
-        {
-          "DataId": 1038701,
-          "Position": [280.38452, 216.34708, -823.3921],
-          "Mount": false,
-          "InteractionType": "UseItem",
-          "ItemId": 2003129,
-          "DelaySecondsAtStart": 2
-        }
-      ]
+      "Mount": false,
+      "DelaySecondsAtStart": 2,
+      "Steps": []
     },
     {
       "Sequence": 7,

@@ -9,19 +9,13 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 401,
       "Comment": "Requires flight",
-      "Steps": [
-        {
-          "DataId": 1013745,
-          "InteractionType": "Interact",
-          "SkipConditions": {
-            "StepIf": {
-              "Flying": "Locked"
-            }
-          }
+      "SkipConditions": {
+        "StepIf": {
+          "Flying": "Locked"
         }
-      ]
+      },
+      "Steps": []
     },
     {
       "Sequence": 2,

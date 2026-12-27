@@ -49,10 +49,14 @@ internal static class ImplicitSteps
     {
         QuestStep[] setup = [.. targets.Select(x => x.Setup).OfType<QuestStep>()];
         targets = [.. targets.Where(x => x.Setup == null)];
-        // A place or a battle can't say which of several targets it is for.
-        if (targets.Count == 0 || (targets.Count > 1 && (sequence.Position != null || sequence.SinglePlayerDutyOptions != null)))
+        // A place, a battle or a setting can't say which of several targets it is for.
+        if (targets.Count == 0 || (targets.Count > 1 && (sequence.Position != null || sequence.SinglePlayerDutyOptions != null || HasSettings(sequence))))
             return false;
         if (sequence.SinglePlayerDutyOptions != null && targets[0].Type is not (EInteractionType.Interact or EInteractionType.UseItem or EInteractionType.WalkTo))
+            return false;
+        if (sequence.DutyOptions != null && sequence.DutyOptions.ContentFinderConditionId != targets[0].Duty)
+            return false;
+        if ((sequence.ComplexCombatData.Count > 0 || sequence.CombatItemUse != null) && targets[0].Type != EInteractionType.Combat)
             return false;
 
         sequence.Steps.AddRange(setup);
@@ -88,11 +92,40 @@ internal static class ImplicitSteps
             sequence.SinglePlayerDutyOptions = null;
         }
 
+        MoveSettings(sequence, last!);
         last!.NextQuestId = sequence.NextQuestId;
         sequence.Position = null;
         sequence.DialogueChoices = [];
         sequence.NextQuestId = null;
         sequence.FromGameData = true;
         return true;
+    }
+
+    private static bool HasSettings(QuestSequence sequence) =>
+        sequence.Mount != null || sequence.TargetTerritoryId != null || sequence.DelaySecondsAtStart != null ||
+        sequence.ComplexCombatData.Count > 0 || sequence.CombatItemUse != null || sequence.DutyOptions != null ||
+        sequence.SkipConditions != null || sequence.PointMenuChoices.Count > 0;
+
+    private static void MoveSettings(QuestSequence sequence, QuestStep step)
+    {
+        step.Comment = sequence.Comment;
+        step.Mount = sequence.Mount;
+        step.TargetTerritoryId = sequence.TargetTerritoryId ?? step.TargetTerritoryId;
+        step.DelaySecondsAtStart = sequence.DelaySecondsAtStart;
+        step.CombatItemUse = sequence.CombatItemUse;
+        step.DutyOptions = sequence.DutyOptions ?? step.DutyOptions;
+        step.SkipConditions = sequence.SkipConditions;
+        step.PointMenuChoices = sequence.PointMenuChoices;
+        if (sequence.ComplexCombatData.Count > 0)
+            (step.ComplexCombatData, step.KillEnemyDataIds) = (sequence.ComplexCombatData, []);
+
+        sequence.Mount = null;
+        sequence.TargetTerritoryId = null;
+        sequence.DelaySecondsAtStart = null;
+        sequence.ComplexCombatData = [];
+        sequence.CombatItemUse = null;
+        sequence.DutyOptions = null;
+        sequence.SkipConditions = null;
+        sequence.PointMenuChoices = [];
     }
 }

@@ -13,17 +13,12 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1028,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 802,
-            "Enabled": false
-          },
-          "Comment": "The Dark Inside"
-        }
-      ]
+      "DutyOptions": {
+        "ContentFinderConditionId": 802,
+        "Enabled": false
+      },
+      "Comment": "The Dark Inside",
+      "Steps": []
     },
     {
       "Sequence": 3

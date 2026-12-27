@@ -9,23 +9,14 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "Position": [-279.87, -54.6372, 484.74],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "CombatItemUse": {
-            "Condition": "Health%",
-            "Value": 30,
-            "ItemId": 2000621
-          },
-          "KillEnemyDataIds": [
-            2265
-          ],
-          "$": "auto: lua overworld enemies -> 2265"
-        }
-      ]
+      "Position": [-279.87, -54.6372, 484.74],
+      "CombatItemUse": {
+        "Condition": "Health%",
+        "Value": 30,
+        "ItemId": 2000621
+      },
+      "$": "auto: lua overworld enemies -> 2265",
+      "Steps": []
     },
     {
       "Sequence": 255,

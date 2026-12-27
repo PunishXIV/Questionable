@@ -13,14 +13,8 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 401,
-      "Steps": [
-        {
-          "DataId": 1016089,
-          "Mount": false,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Mount": false,
+      "Steps": []
     },
     {
       "Sequence": 3,

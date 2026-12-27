@@ -8,26 +8,20 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 154,
-      "Steps": [
+      "Position": [-218.99034, -30.112806, 339.3762],
+      "ComplexCombatData": [
         {
-          "Position": [-218.99034, -30.112806, 339.3762],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 2266,
-              "MinimumKillCount": 2,
-              "RewardItemId": 2000628
-            }
-          ],
-          "CombatItemUse": {
-            "ItemId": 2000627,
-            "Condition": "Health%",
-            "Value": 50
-          }
+          "DataId": 2266,
+          "MinimumKillCount": 2,
+          "RewardItemId": 2000628
         }
-      ]
+      ],
+      "CombatItemUse": {
+        "ItemId": 2000627,
+        "Condition": "Health%",
+        "Value": 50
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,

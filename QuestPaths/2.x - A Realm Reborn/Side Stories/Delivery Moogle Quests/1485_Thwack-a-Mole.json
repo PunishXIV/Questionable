@@ -17,26 +17,12 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "DataId": 2004276,
-          "InteractionType": "UseItem",
-          "ItemId": 2001329
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "DataId": 2004277,
-          "InteractionType": "UseItem",
-          "ItemId": 2001328,
-          "DelaySecondsAtStart": 3
-        }
-      ]
+      "DelaySecondsAtStart": 3,
+      "Steps": []
     },
     {
       "Sequence": 5,

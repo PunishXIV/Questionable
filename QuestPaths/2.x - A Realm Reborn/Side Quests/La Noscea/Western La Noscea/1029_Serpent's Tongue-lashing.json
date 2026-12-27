@@ -9,29 +9,23 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 138,
-      "Steps": [
+      "Position": [-436.22018, -40.76637, -226.32536],
+      "Comment": "If FATE is up, might take a while for\nnon-FATE mobs to respawn",
+      "ComplexCombatData": [
         {
-          "Position": [-436.22018, -40.76637, -226.32536],
-          "InteractionType": "Combat",
-          "Comment": "If FATE is up, might take a while for\nnon-FATE mobs to respawn",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 773,
-              "NameId": 347
-            },
-            {
-              "DataId": 774,
-              "NameId": 345
-            },
-            {
-              "DataId": 776,
-              "NameId": 559
-            }
-          ]
+          "DataId": 773,
+          "NameId": 347
+        },
+        {
+          "DataId": 774,
+          "NameId": 345
+        },
+        {
+          "DataId": 776,
+          "NameId": 559
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,

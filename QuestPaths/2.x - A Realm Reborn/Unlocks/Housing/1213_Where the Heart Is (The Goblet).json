@@ -29,15 +29,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 341,
-      "Steps": [
-        {
-          "DataId": 1002001,
-          "TerritoryId": 140,
-          "InteractionType": "CompleteQuest",
-          "DelaySecondsAtStart": 3
-        }
-      ]
+      "DelaySecondsAtStart": 3,
+      "Steps": []
     }
   ]
 }

@@ -13,17 +13,12 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 68,
-            "Enabled": true,
-            "LowPriority": true
-          }
-        }
-      ]
+      "DutyOptions": {
+        "ContentFinderConditionId": 68,
+        "Enabled": true,
+        "LowPriority": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,

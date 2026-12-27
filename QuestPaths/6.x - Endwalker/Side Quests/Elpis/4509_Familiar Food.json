@@ -16,15 +16,9 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 961,
-      "Steps": [
-        {
-          "DelaySecondsAtStart": 2,
-          "Position": [166.39954, 9.457411, 236.34692],
-          "InteractionType": "UseItem",
-          "ItemId": 2003299
-        }
-      ]
+      "DelaySecondsAtStart": 2,
+      "Position": [166.39954, 9.457411, 236.34692],
+      "Steps": []
     },
     {
       "Sequence": 255,

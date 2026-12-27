@@ -21,17 +21,12 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 813,
-      "Steps": [
-        {
-          "Comment": "Gear upgrades to ilvl 385 can be purchased from the Merchant at Fort Jobb",
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 676,
-            "Enabled": true
-          }
-        }
-      ]
+      "Comment": "Gear upgrades to ilvl 385 can be purchased from the Merchant at Fort Jobb",
+      "DutyOptions": {
+        "ContentFinderConditionId": 676,
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 5

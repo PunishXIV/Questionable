@@ -29,15 +29,8 @@
     },
     {
       "Sequence": 6,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1030046,
-          "InteractionType": "Action",
-          "Action": "Heavy Swing",
-          "DelaySecondsAtStart": 2
-        }
-      ]
+      "DelaySecondsAtStart": 2,
+      "Steps": []
     },
     {
       "Sequence": 255,

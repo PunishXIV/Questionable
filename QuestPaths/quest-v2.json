@@ -85,6 +85,38 @@
             "$ref": "#/$defs/SinglePlayerDutyOptions",
             "description": "For a sequence with empty Steps: its target starts a quest battle"
           },
+          "Mount": {
+            "$ref": "#/$defs/Step/properties/Mount",
+            "description": "For a sequence with empty Steps and one target: false: go there on foot"
+          },
+          "TargetTerritoryId": {
+            "$ref": "#/$defs/Step/properties/TargetTerritoryId",
+            "description": "For a sequence with empty Steps and one target: the zone its target leads to"
+          },
+          "DelaySecondsAtStart": {
+            "$ref": "#/$defs/Step/properties/DelaySecondsAtStart",
+            "description": "For a sequence with empty Steps and one target: time to wait before starting"
+          },
+          "ComplexCombatData": {
+            "$ref": "#/$defs/ComplexCombatData",
+            "description": "For a sequence with empty Steps and one target: replaces the enemies from the game data"
+          },
+          "CombatItemUse": {
+            "$ref": "#/$defs/CombatItemUse",
+            "description": "For a sequence with empty Steps and one target: the item to use during the fight"
+          },
+          "DutyOptions": {
+            "$ref": "#/$defs/DutyOptions",
+            "description": "For a sequence with empty Steps and one target: how to run the duty from the game data"
+          },
+          "SkipConditions": {
+            "$ref": "#/$defs/Step/properties/SkipConditions",
+            "description": "For a sequence with empty Steps and one target: when to skip it"
+          },
+          "PointMenuChoices": {
+            "$ref": "#/$defs/PointMenuChoices",
+            "description": "For a sequence with empty Steps and one target: what to pick in its point menu"
+          },
           "NextQuestId": {
             "type": [
               "number",
@@ -165,6 +197,114 @@
         "Enabled"
       ],
       "additionalProperties": false
+    },
+    "ComplexCombatData": {
+      "description": "If multiple different enemies are supposed to be killed in a single quest step, this typically is handled via items",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "DataId": {
+            "description": "The enemy data id which is supposed to be killed",
+            "type": "integer"
+          },
+          "NameId": {
+            "description": "Name id of the enemy which is supposed to be killed, helpful if multiple nearby enemies share the same DataId",
+            "type": "integer"
+          },
+          "MinimumKillCount": {
+            "description": "Only used together with IgnoreQuestMarker: after killing this many of this enemy, it no longer counts as a target. Otherwise the quest marker on the enemy decides when enough have been killed.",
+            "type": "integer"
+          },
+          "RewardItemId": {
+            "type": "integer"
+          },
+          "RewardItemCount": {
+            "type": "integer"
+          },
+          "CompletionQuestVariablesFlags": {
+            "$ref": "https://qstxiv.github.io/schema/common-completionflags.json"
+          },
+          "IgnoreQuestMarker": {
+            "type": "boolean"
+          },
+          "$": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "DataId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "CombatItemUse": {
+      "description": "Unlike the 'AfterItemUse' condition that is used for spawning an enemy in the first place, interacting with an item at a certain stage of combat is required",
+      "type": "object",
+      "properties": {
+        "ItemId": {
+          "type": "integer",
+          "maximum": 2010000
+        },
+        "Condition": {
+          "type": "string",
+          "enum": [
+            "Incapacitated",
+            "Health%",
+            "MissingStatus"
+          ]
+        },
+        "Value": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "ItemId",
+        "Condition"
+      ],
+      "additionalProperties": false
+    },
+    "PointMenuChoices": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "DutyOptions": {
+      "type": "object",
+      "properties": {
+        "ContentFinderConditionId": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 3000
+        },
+        "Enabled": {
+          "type": "boolean"
+        },
+        "Notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "LowPriority": {
+          "type": "boolean",
+          "description": "Indicates that this dungeon is included in the 'Skip certain optional dungeons and raids' option"
+        },
+        "CanUnsync": {
+          "type": "boolean",
+          "default": true,
+          "description": "When false, Questionable will not run this duty unsynced even if 'Run content unsynced where safe' is enabled"
+        },
+        "$": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ContentFinderConditionId",
+        "Enabled"
+      ]
     },
     "DialogueChoices": {
       "type": "array",
@@ -777,70 +917,10 @@
                 }
               },
               "ComplexCombatData": {
-                "description": "If multiple different enemies are supposed to be killed in a single quest step, this typically is handled via items",
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "DataId": {
-                      "description": "The enemy data id which is supposed to be killed",
-                      "type": "integer"
-                    },
-                    "NameId": {
-                      "description": "Name id of the enemy which is supposed to be killed, helpful if multiple nearby enemies share the same DataId",
-                      "type": "integer"
-                    },
-                    "MinimumKillCount": {
-                      "description": "Only used together with IgnoreQuestMarker: after killing this many of this enemy, it no longer counts as a target. Otherwise the quest marker on the enemy decides when enough have been killed.",
-                      "type": "integer"
-                    },
-                    "RewardItemId": {
-                      "type": "integer"
-                    },
-                    "RewardItemCount": {
-                      "type": "integer"
-                    },
-                    "CompletionQuestVariablesFlags": {
-                      "$ref": "https://qstxiv.github.io/schema/common-completionflags.json"
-                    },
-                    "IgnoreQuestMarker": {
-                      "type": "boolean"
-                    },
-                    "$": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "DataId"
-                  ],
-                  "additionalProperties": false
-                }
+                "$ref": "#/$defs/ComplexCombatData"
               },
               "CombatItemUse": {
-                "description": "Unlike the 'AfterItemUse' condition that is used for spawning an enemy in the first place, interacting with an item at a certain stage of combat is required",
-                "type": "object",
-                "properties": {
-                  "ItemId": {
-                    "type": "integer",
-                    "maximum": 2010000
-                  },
-                  "Condition": {
-                    "type": "string",
-                    "enum": [
-                      "Incapacitated",
-                      "Health%",
-                      "MissingStatus"
-                    ]
-                  },
-                  "Value": {
-                    "type": "integer"
-                  }
-                },
-                "required": [
-                  "ItemId",
-                  "Condition"
-                ],
-                "additionalProperties": false
+                "$ref": "#/$defs/CombatItemUse"
               },
               "CombatDelaySecondsAtStart": {
                 "type": "number"
@@ -1573,11 +1653,7 @@
                 "$ref": "#/$defs/DialogueChoices"
               },
               "PointMenuChoices": {
-                "type": "array",
-                "items": {
-                  "type": "integer",
-                  "minimum": 0
-                }
+                "$ref": "#/$defs/PointMenuChoices"
               }
             }
           }
@@ -1593,39 +1669,7 @@
           "then": {
             "properties": {
               "DutyOptions": {
-                "type": "object",
-                "properties": {
-                  "ContentFinderConditionId": {
-                    "type": "integer",
-                    "exclusiveMinimum": 0,
-                    "exclusiveMaximum": 3000
-                  },
-                  "Enabled": {
-                    "type": "boolean"
-                  },
-                  "Notes": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    }
-                  },
-                  "LowPriority": {
-                    "type": "boolean",
-                    "description": "Indicates that this dungeon is included in the 'Skip certain optional dungeons and raids' option"
-                  },
-                  "CanUnsync": {
-                    "type": "boolean",
-                    "default": true,
-                    "description": "When false, Questionable will not run this duty unsynced even if 'Run content unsynced where safe' is enabled"
-                  },
-                  "$": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "ContentFinderConditionId",
-                  "Enabled"
-                ]
+                "$ref": "#/$defs/DutyOptions"
               },
               "DataId": {
                 "type": "null"

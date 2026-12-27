@@ -8,22 +8,13 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 956,
-      "Steps": [
-        {
-          "Position": [379.89767, 68.15723, -169.26231],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "KillEnemyDataIds": [
-            13415
-          ],
-          "CombatItemUse": {
-            "ItemId": 2003316,
-            "Condition": "Health%",
-            "Value": 50
-          }
-        }
-      ]
+      "Position": [379.89767, 68.15723, -169.26231],
+      "CombatItemUse": {
+        "ItemId": 2003316,
+        "Condition": "Health%",
+        "Value": 50
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,

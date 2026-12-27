@@ -24,16 +24,11 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 880,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 666,
-            "Enabled": true
-          }
-        }
-      ]
+      "DutyOptions": {
+        "ContentFinderConditionId": 666,
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,

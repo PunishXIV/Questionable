@@ -413,7 +413,8 @@ def strip_travel(text: str, kind_of=travel_kind) -> tuple[str, list[tuple[int, i
 
 
 # What the game data can't say stays next to the empty "Steps".
-SHORT_ENTRY = ("DialogueChoices", "NextQuestId", "SinglePlayerDutyOptions")
+SHORT_ENTRY = ("DialogueChoices", "NextQuestId", "SinglePlayerDutyOptions", "Mount", "TargetTerritoryId", "DelaySecondsAtStart",
+               "ComplexCombatData", "CombatItemUse", "DutyOptions", "SkipConditions", "PointMenuChoices", "Comment", "$")
 SHORT_PLACE = ("Position", *SHORT_ENTRY)
 
 
@@ -428,15 +429,16 @@ def strip_implicit(text: str, numbers: set[int], placed: set[int] = frozenset())
     for seq, node, seq_expected in zip(data["QuestSequence"], sequences_node["items"], expected["QuestSequence"]):
         if seq["Sequence"] not in numbers:
             continue
-        assert set(seq) <= {"Sequence", "TerritoryId", "Steps"} and seq["Steps"], f"sequence {seq['Sequence']} isn't plain"
+        assert set(seq) <= {"Sequence", "TerritoryId", "Steps", "Comment"} and seq["Steps"], f"sequence {seq['Sequence']} isn't plain"
+        assert "Comment" not in seq or "Comment" not in seq["Steps"][-1], f"sequence {seq['Sequence']} has two comments"
         line = text[text.rfind("\n", 0, node["start"]) + 1:node["start"]]
         indent = line[:len(line) - len(line.lstrip())]
         wanted = SHORT_PLACE if seq["Sequence"] in placed else SHORT_ENTRY
-        kept = {key: value for key, value in seq["Steps"][-1].items() if key in wanted}
+        kept = {key: value for key, value in [*seq.items(), *seq["Steps"][-1].items()] if key in wanted}
         assert not any(key in SHORT_ENTRY for step in seq["Steps"][:-1] for key in step), f"sequence {seq['Sequence']} answers early"
         last = next(n for k, _, n in node["members"] if k == "Steps")["items"][-1]
         lines = [f"\"Sequence\": {seq['Sequence']}"]
-        for key, key_start, value in last["members"]:
+        for key, key_start, value in [*(x for x in node["members"] if x[0] == "Comment"), *last["members"]]:
             if key in kept:
                 step_line = text[text.rfind("\n", 0, key_start) + 1:key_start]
                 step_indent = step_line[:len(step_line) - len(step_line.lstrip())]

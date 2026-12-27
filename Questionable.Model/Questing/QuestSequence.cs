@@ -37,6 +37,14 @@ public sealed class QuestSequence : IJsonOnDeserialized
     public ElementId? NextQuestId { get; set; }
 
     public SinglePlayerDutyOptions? SinglePlayerDutyOptions { get; set; }
+    public bool? Mount { get; set; }
+    public ushort? TargetTerritoryId { get; set; }
+    public float? DelaySecondsAtStart { get; set; }
+    public IList<ComplexCombatData> ComplexCombatData { get; set; } = [];
+    public CombatItemUse? CombatItemUse { get; set; }
+    public DutyOptions? DutyOptions { get; set; }
+    public SkipConditions? SkipConditions { get; set; }
+    public IList<uint> PointMenuChoices { get; set; } = [];
 
     [JsonIgnore]
     public bool FromGameData { get; set; }

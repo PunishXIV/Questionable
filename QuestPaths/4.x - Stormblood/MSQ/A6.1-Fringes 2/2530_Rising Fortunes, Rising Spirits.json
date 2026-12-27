@@ -9,14 +9,8 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1020573,
-          "InteractionType": "Interact",
-          "TargetTerritoryId": 612
-        }
-      ]
+      "TargetTerritoryId": 612,
+      "Steps": []
     },
     {
       "Sequence": 2,

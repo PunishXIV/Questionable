@@ -25,16 +25,9 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 397,
-      "Steps": [
-        {
-          "DataId": 1014010,
-          "InteractionType": "Emote",
-          "Emote": "rally",
-          "DelaySecondsAtStart": 1,
-          "$": "Delay added due to step being cancelled abruptly if started immediately"
-        }
-      ]
+      "DelaySecondsAtStart": 1,
+      "$": "Delay added due to step being cancelled abruptly if started immediately",
+      "Steps": []
     },
     {
       "Sequence": 255,

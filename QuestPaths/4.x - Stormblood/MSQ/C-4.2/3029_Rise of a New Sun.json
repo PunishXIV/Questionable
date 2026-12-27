@@ -5,16 +5,9 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 759,
-      "Steps": [
-        {
-          "DataId": 1025008,
-          "TerritoryId": 744,
-          "InteractionType": "AcceptQuest",
-          "DelaySecondsAtStart": 3,
-          "$": "This may skip movement as the game thinks we're close enough at the start; unsure if delay helps"
-        }
-      ]
+      "DelaySecondsAtStart": 3,
+      "$": "This may skip movement as the game thinks we're close enough at the start; unsure if delay helps",
+      "Steps": []
     },
     {
       "Sequence": 1,

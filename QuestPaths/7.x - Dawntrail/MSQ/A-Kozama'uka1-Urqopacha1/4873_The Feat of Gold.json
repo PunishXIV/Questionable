@@ -21,16 +21,10 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "DataId": 1048192,
-          "InteractionType": "Interact",
-          "PointMenuChoices": [
-            3
-          ]
-        }
-      ]
+      "PointMenuChoices": [
+        3
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,

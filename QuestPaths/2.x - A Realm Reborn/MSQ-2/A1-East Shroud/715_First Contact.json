@@ -17,15 +17,8 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 152,
-      "Steps": [
-        {
-          "DataId": 1000580,
-          "InteractionType": "Emote",
-          "Emote": "dance",
-          "DelaySecondsAtStart": 1
-        }
-      ]
+      "DelaySecondsAtStart": 1,
+      "Steps": []
     },
     {
       "Sequence": 255,

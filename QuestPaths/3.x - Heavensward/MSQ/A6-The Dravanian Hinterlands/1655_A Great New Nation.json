@@ -9,25 +9,15 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "Position": [-802.08453, -122.82994, 577.8909],
-          "InteractionType": "WalkTo",
-          "TargetTerritoryId": 399
-        }
-      ]
+      "Position": [-802.08453, -122.82994, 577.8909],
+      "TargetTerritoryId": 399,
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "Position": [-229.85187, 107.00484, -632.70197],
-          "InteractionType": "WalkTo",
-          "TargetTerritoryId": 478
-        }
-      ]
+      "Position": [-229.85187, 107.00484, -632.70197],
+      "TargetTerritoryId": 478,
+      "Steps": []
     },
     {
       "Sequence": 255,

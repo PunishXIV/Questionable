@@ -9,24 +9,18 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 148,
-      "Steps": [
+      "Position": [-291.6655, 60.450222, -163.48296],
+      "ComplexCombatData": [
         {
-          "Position": [-291.6655, 60.450222, -163.48296],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 2267
-            }
-          ],
-          "CombatItemUse": {
-            "ItemId": 2000632,
-            "Condition": "Health%",
-            "Value": 50
-          }
+          "DataId": 2267
         }
-      ]
+      ],
+      "CombatItemUse": {
+        "ItemId": 2000632,
+        "Condition": "Health%",
+        "Value": 50
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,

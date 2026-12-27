@@ -16,21 +16,12 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 960,
-      "Steps": [
-        {
-          "Position": [656.94653, 437.98502, 302.6322],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            14044
-          ],
-          "CombatItemUse": {
-            "ItemId": 2003273,
-            "Condition": "Incapacitated"
-          }
-        }
-      ]
+      "Position": [656.94653, 437.98502, 302.6322],
+      "CombatItemUse": {
+        "ItemId": 2003273,
+        "Condition": "Incapacitated"
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,

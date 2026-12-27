@@ -12,19 +12,13 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 956,
-      "Steps": [
-        {
-          "DataId": 1041317,
-          "Mount": false,
-          "InteractionType": "Interact",
-          "SkipConditions": {
-            "StepIf": {
-              "Never": true
-            }
-          }
+      "Mount": false,
+      "SkipConditions": {
+        "StepIf": {
+          "Never": true
         }
-      ]
+      },
+      "Steps": []
     },
     {
       "Sequence": 2,

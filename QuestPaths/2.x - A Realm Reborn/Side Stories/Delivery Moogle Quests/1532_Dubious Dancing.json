@@ -25,29 +25,15 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 180,
-      "Steps": [
-        {
-          "DataId": 1009268,
-          "InteractionType": "UseItem",
-          "ItemId": 2001334,
-          "$": "Delay is needed; without it the step seems to have trouble using items consecutively",
-          "DelaySecondsAtStart": 1
-        }
-      ]
+      "$": "Delay is needed; without it the step seems to have trouble using items consecutively",
+      "DelaySecondsAtStart": 1,
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 180,
-      "Steps": [
-        {
-          "DataId": 1009268,
-          "InteractionType": "UseItem",
-          "ItemId": 2001334,
-          "$": "Delay is needed; without it the step seems to have trouble using items consecutively",
-          "DelaySecondsAtStart": 1
-        }
-      ]
+      "$": "Delay is needed; without it the step seems to have trouble using items consecutively",
+      "DelaySecondsAtStart": 1,
+      "Steps": []
     },
     {
       "Sequence": 7,

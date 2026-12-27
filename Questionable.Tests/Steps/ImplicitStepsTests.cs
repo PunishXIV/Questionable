@@ -145,6 +145,53 @@ public sealed class ImplicitStepsTests
     }
 
     [Fact]
+    public void StageSettings_MoveToStep()
+    {
+        QuestRoot root = Root("""
+            {"Sequence":2,"Comment":"Tip","Mount":false,"TargetTerritoryId":198,"DelaySecondsAtStart":2,"PointMenuChoices":[0,1],
+             "SkipConditions":{"StepIf":{"Flying":"Locked"}},"Steps":[]}
+            """);
+
+        Assert.True(ImplicitSteps.Fill(root, _ => [Near]));
+
+        QuestSequence stage = root.QuestSequence[0];
+        QuestStep step = Assert.Single(stage.Steps);
+        Assert.Equal((300u, false, (ushort)198, 2f), (step.DataId!.Value, step.Mount!.Value, step.TargetTerritoryId!.Value, step.DelaySecondsAtStart!.Value));
+        Assert.Equal("Tip", step.Comment);
+        Assert.Equal([0u, 1u], step.PointMenuChoices);
+        Assert.NotNull(step.SkipConditions);
+        Assert.Equal((null, null, null, null, 0),
+            (stage.Mount, stage.TargetTerritoryId, stage.DelaySecondsAtStart, stage.SkipConditions, stage.PointMenuChoices.Count));
+    }
+
+    [Theory]
+    [InlineData(EInteractionType.Combat, true)]
+    [InlineData(EInteractionType.Interact, false)]
+    public void StageFight_ReplacesEnemies(EInteractionType type, bool expected)
+    {
+        QuestRoot root = Root("""
+            {"Sequence":2,"ComplexCombatData":[{"DataId":7}],"CombatItemUse":{"ItemId":9,"Condition":"Health%","Value":50},"Steps":[]}
+            """);
+
+        Assert.Equal(expected, ImplicitSteps.Fill(root, _ => [Near with { Type = type, Enemies = [5] }]));
+
+        Assert.Equal(expected ? 1 : 0, root.QuestSequence[0].Steps
+            .Count(x => x is { KillEnemyDataIds.Count: 0, CombatItemUse.ItemId: 9 } && x.ComplexCombatData.Single().DataId == 7));
+    }
+
+    [Theory]
+    [InlineData(92, true)]
+    [InlineData(93, false)]
+    public void StageDuty_MustMatchGame(uint duty, bool expected)
+    {
+        QuestRoot root = Root("""{"Sequence":2,"DutyOptions":{"ContentFinderConditionId":92,"Enabled":true,"LowPriority":true},"Steps":[]}""");
+
+        Assert.Equal(expected, ImplicitSteps.Fill(root, _ => [new StageTarget(EInteractionType.Duty, 0, 0, default) { Duty = duty }]));
+
+        Assert.Equal(expected ? 1 : 0, root.QuestSequence[0].Steps.Count(x => x.DutyOptions is { LowPriority: true }));
+    }
+
+    [Fact]
     public void DutyTarget_StaysInLastZone()
     {
         QuestRoot root = Root("""{"Sequence":1,"TerritoryId":140,"Steps":[{"InteractionType":"WalkTo","Position":[60,0,0]}]}""",
@@ -160,6 +207,7 @@ public sealed class ImplicitStepsTests
     [Theory]
     [InlineData("""{"Sequence":2,"Position":[7,8,9],"Steps":[]}""")]
     [InlineData("""{"Sequence":2,"SinglePlayerDutyOptions":{"Enabled":true},"Steps":[]}""")]
+    [InlineData("""{"Sequence":2,"Mount":false,"Steps":[]}""")]
     public void ShortEntryWithSeveralTargets_Unfilled(string json) =>
         Assert.False(ImplicitSteps.Fill(Root(json), _ => [Near, Far]));
 

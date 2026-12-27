@@ -21,14 +21,8 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1041828,
-          "InteractionType": "Interact",
-          "DelaySecondsAtStart": 5
-        }
-      ]
+      "DelaySecondsAtStart": 5,
+      "Steps": []
     },
     {
       "Sequence": 255,

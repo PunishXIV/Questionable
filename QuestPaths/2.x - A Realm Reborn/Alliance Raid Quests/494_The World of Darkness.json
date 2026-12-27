@@ -20,18 +20,13 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "Comment": "The ARR Alliance Raids must be completed to progress to Heavensward.\nWorld of Darkness can be completed by one max level player or a light party, but they must form an Alliance Raid with three parties of at least one person each to enter.",
-          "DutyOptions": {
-            "ContentFinderConditionId": 111,
-            "Enabled": true,
-            "LowPriority": true
-          }
-        }
-      ]
+      "Comment": "The ARR Alliance Raids must be completed to progress to Heavensward.\nWorld of Darkness can be completed by one max level player or a light party, but they must form an Alliance Raid with three parties of at least one person each to enter.",
+      "DutyOptions": {
+        "ContentFinderConditionId": 111,
+        "Enabled": true,
+        "LowPriority": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,
