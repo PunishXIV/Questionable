@@ -570,6 +570,23 @@ public sealed class ImplicitStepsTests
         Assert.Equal(fills ? ["3L", "3H"] : [], steps.Select(x => x.CompletionQuestVariablesFlags.Single(y => y != null)!.ToString()));
     }
 
+    [GameDataFact]
+    public void KillsWithOwnTodo_BesideOthers()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+        StageTargets stages = GameStages.Create(gameData);
+        QuestRoot root = Root("""{"Sequence":2,"EnemyPositions":{"179":[1,2,3],"7":[9,2,3]},"Steps":[]}""");
+
+        Assert.True(ImplicitSteps.Fill(root, x => stages.For(3858, x)));
+
+        IList<QuestStep> steps = root.QuestSequence[0].Steps;
+        Assert.Equal([(0u, 179), (0u, 7), (2001913u, 0), (2001914u, 0), (2001915u, 0)],
+            steps.Select(x => (x.DataId ?? 0, (int)x.ComplexCombatData.Sum(y => y.DataId))).OrderBy(x => x.Item1).ThenByDescending(x => x.Item2));
+        Assert.All(steps, x => Assert.Contains(x.CompletionQuestVariablesFlags, y => y != null));
+        Assert.Equal([new Vector3(1, 2, 3), new Vector3(9, 2, 3)], steps.Where(x => x.DataId == null).Select(x => x.Position!.Value).OrderBy(x => x.X));
+    }
+
     [Fact]
     public void StageDelay_OnFirstStep()
     {

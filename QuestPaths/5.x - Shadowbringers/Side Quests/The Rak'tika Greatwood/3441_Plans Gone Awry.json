@@ -12,29 +12,11 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 1028922,
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_LUCKZE007_03441_SYSTEM_100_011"
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 1029141,
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_LUCKZE007_03441_SYSTEM_100_021"
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

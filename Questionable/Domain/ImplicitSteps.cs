@@ -51,9 +51,9 @@ internal static class ImplicitSteps
         targets = [.. targets.Where(x => x.Setup == null)];
         if (sequence.EnemyPositions is { } spots)
         {
-            if (!targets.SelectMany(x => x.Enemies ?? []).ToHashSet().SetEquals(spots.Keys))
+            if (!targets.Where(x => x.Counts != null).SelectMany(x => x.Enemies!).ToHashSet().SetEquals(spots.Keys))
                 return false;
-            targets = [.. targets.SelectMany(x => x.Enemies!.Zip(x.Counts ?? [], (enemy, count) =>
+            targets = [.. targets.SelectMany(x => x.Counts == null ? [x] : x.Enemies!.Zip(x.Counts, (enemy, count) =>
                 x with { Enemies = [enemy], Counts = [count], Position = new(spots[enemy]) }))];
         }
 

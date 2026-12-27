@@ -9,29 +9,11 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 148,
       "Comment": "Avoid AOEs/turn on VBM if you have it",
-      "Steps": [
-        {
-          "DataId": 2000010,
-          "Position": [481.88, 7.62, -52.29],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "Position": [434.71976, 8.614418, -87.96375],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "KillEnemyDataIds": [
-            142
-          ],
-          "CompletionQuestVariablesFlags": [
-            null,
-            {"High": 3},
-          null,null,null,null
-          ]
-        }
-      ]
+      "EnemyPositions": {
+        "142": [434.71976, 8.614418, -87.96375]
+      },
+      "Steps": []
     },
     {
       "Sequence": 2,

@@ -62,7 +62,14 @@ internal sealed class QuestUses(QuestGameData gameData)
             Todos(quest, texts),
             texts,
             Functions(script, symbols, texts),
-            script == null ? [] : UsableItems.Read(script, QuestSymbols.From(quest)));
+            script == null ? [] : UsableItems.Read(script, QuestSymbols.From(quest)))
+        {
+            Choices = script == null ? [] :
+            [
+                .. UsableItems.Choices(script, "IsActionTarget", QuestSymbols.From(quest)),
+                .. UsableItems.Choices(script, "IsAcceptSayEvent", QuestSymbols.From(quest)),
+            ],
+        };
 
         return Read(facts, FindEmote, IsGroundItem);
     }
@@ -86,6 +93,7 @@ internal sealed class QuestUses(QuestGameData gameData)
             ];
             HashSet<string> near = [.. facts.Functions.Where(x => x.Overlaps(names)).SelectMany(x => x)];
             List<string> todos = [.. facts.Todos.Where(x => x.Sequence == sequence).Select(x => x.Text)];
+            string[] choices = [.. facts.Choices.Where(x => x.Stage == sequence && x.Target == dataId).Select(x => x.Name)];
 
             Use use = new(sequence, dataId, kind);
             switch (kind)
@@ -97,7 +105,7 @@ internal sealed class QuestUses(QuestGameData gameData)
                     break;
 
                 case EUse.Action:
-                    uint? action = Only(Values(facts.Symbols, near, IsAction)) ?? Only(Values(facts.Symbols, facts.Symbols.Keys, IsAction));
+                    uint? action = Only(Values(facts.Symbols, choices, IsAction)) ?? Only(Values(facts.Symbols, near, IsAction)) ?? Only(Values(facts.Symbols, facts.Symbols.Keys, IsAction));
                     if (action is { } id && Enum.IsDefined((EAction)id))
                         use = use with { Action = (EAction)id };
                     break;
@@ -114,7 +122,7 @@ internal sealed class QuestUses(QuestGameData gameData)
                     break;
 
                 case EUse.Say:
-                    use = use with { SayKey = SayKey(todos, facts.Texts, near) };
+                    use = use with { SayKey = choices.FirstOrDefault(facts.Texts.ContainsKey) };
                     break;
             }
 
@@ -139,22 +147,6 @@ internal sealed class QuestUses(QuestGameData gameData)
     {
         List<uint> distinct = [.. values.Where(x => x != 0).Distinct().Take(2)];
         return distinct.Count == 1 ? distinct[0] : null;
-    }
-
-    internal static IEnumerable<string> Quoted(string text)
-    {
-        int start = -1;
-        for (int i = 0; i < text.Length; i++)
-        {
-            char c = text[i];
-            if (start < 0 && c is '“' or '"')
-                start = i + 1;
-            else if (start >= 0 && c is '”' or '"')
-            {
-                yield return text[start..i];
-                start = -1;
-            }
-        }
     }
 
     private static IEnumerable<uint> Values(IReadOnlyDictionary<string, uint> symbols, IEnumerable<string> names,
@@ -186,21 +178,6 @@ internal sealed class QuestUses(QuestGameData gameData)
         }
     }
 
-    // The line is typed in the client's language, so only a key will do; two keys can share their English text.
-    private static string? SayKey(List<string> todos, IReadOnlyDictionary<string, string> texts, HashSet<string> near)
-    {
-        List<string> phrases = [.. todos.SelectMany(Quoted).Select(x => x.Trim())];
-        List<string> keys =
-        [
-            .. texts.Where(x => !x.Key.Contains("_TODO_", StringComparison.Ordinal) &&
-                                phrases.Exists(y => y.Length > 0 && string.Equals(x.Value.Trim(), y, StringComparison.OrdinalIgnoreCase)))
-                .Select(x => x.Key),
-        ];
-        if (keys.Count > 1)
-            keys = [.. keys.Where(near.Contains)];
-        return keys.Count == 1 ? keys[0] : null;
-    }
-
     private Dictionary<string, string> Texts(Quest quest)
     {
         string id = quest.Id.ExtractText();
@@ -211,7 +188,7 @@ internal sealed class QuestUses(QuestGameData gameData)
         ExcelSheet<QuestDialogueText>? sheet;
         try
         {
-            // English whatever the client: the emote commands and quoted lines are matched as text.
+            // English whatever the client: the emote commands are matched as text.
             sheet = gameData.GameData.Excel.GetSheet<QuestDialogueText>(Language.English,
                 $"quest/{id.Substring(underscore + 1, 3)}/{id}");
         }
@@ -232,11 +209,12 @@ internal sealed class QuestUses(QuestGameData gameData)
 
     private static List<(byte Sequence, string Text)> Todos(Quest quest, Dictionary<string, string> texts)
     {
+        // A quest battle has to-dos of its own in the same sheet (350).
+        string own = $"TEXT_{quest.Id.ExtractText().ToUpperInvariant()}_TODO_";
         Dictionary<int, string> byIndex = [];
         foreach ((string key, string value) in texts)
         {
-            int marker = key.IndexOf("_TODO_", StringComparison.Ordinal);
-            if (marker >= 0 && int.TryParse(key[(marker + "_TODO_".Length)..], NumberStyles.Integer, CultureInfo.InvariantCulture, out int index))
+            if (key.StartsWith(own, StringComparison.Ordinal) && int.TryParse(key[own.Length..], NumberStyles.Integer, CultureInfo.InvariantCulture, out int index))
                 byIndex[index] = value;
         }
 
@@ -329,4 +307,7 @@ internal sealed record QuestFacts(
     IReadOnlyList<(byte Sequence, string Text)> Todos,
     IReadOnlyDictionary<string, string> Texts,
     IReadOnlyList<IReadOnlySet<string>> Functions,
-    IReadOnlyList<UsableItems.Pair> Usable);
+    IReadOnlyList<UsableItems.Pair> Usable)
+{
+    public IReadOnlyList<UsableItems.Choice> Choices { get; init; } = [];
+}

@@ -14,24 +14,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1002301,
-          "InteractionType": "Emote",
-          "Emote": "cry"
-        },
-        {
-          "DataId": 1002300,
-          "InteractionType": "Emote",
-          "Emote": "cry"
-        },
-        {
-          "DataId": 1002302,
-          "InteractionType": "Emote",
-          "Emote": "cry"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,

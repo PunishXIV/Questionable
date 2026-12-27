@@ -121,11 +121,13 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         if (stage is not (0 or 255) && items.Count == 0 && RandomOf(questId, quest)?.Covers(stage) != true &&
             Ambushes(stage, ListenersOf(quest), SpawnsOf(quest)) is [var first, ..] ambushes)
             return [.. Setup(questId, quest, stage, first.TerritoryId), .. ambushes];
-        if (stage is not (0 or 255) && items.Count == 0 && RandomOf(questId, quest)?.Covers(stage) != true &&
-            Hunts(stage, ListenersOf(quest), todo => PlacesOf(quest, stage, todo), x => BitsOf(questId, quest)?.KillsOf(stage, x)) is [var hunt, ..] hunts)
-            return [.. Setup(questId, quest, stage, hunt.TerritoryId), .. hunts];
+        IReadOnlyList<StageTarget> hunts = stage is not (0 or 255) && items.Count == 0 && RandomOf(questId, quest)?.Covers(stage) != true
+            ? Hunts(stage, ListenersOf(quest), todo => PlacesOf(quest, stage, todo), x => BitsOf(questId, quest)?.KillsOf(stage, x)) : [];
+        if (hunts.Count > 0 && OnlyKills(stage, ListenersOf(quest)))
+            return [.. Setup(questId, quest, stage, hunts[0].TerritoryId), .. hunts];
 
-        IReadOnlyList<StageTarget> found = Targets(questId, quest, stage, items);
+        IReadOnlyList<StageTarget> found = hunts.Count == 0 ? Targets(questId, quest, stage, items)
+            : Listed(questId, quest, stage, [], KillTodos(stage, ListenersOf(quest))) is { Count: > 0 } others ? [.. hunts, .. others] : [];
         if (AreaTodo(stage, ListenersOf(quest)) is { } todo)
         {
             if (found is [{ Type: EInteractionType.Interact } person])
@@ -170,11 +172,11 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         return found.Count > 0 || items.Count == 0 ? found : Listed(questId, quest, stage, items);
     }
 
-    private IReadOnlyList<StageTarget> Listed(ushort questId, ExcelQuest quest, byte stage, IReadOnlyList<StageItem> items)
+    private IReadOnlyList<StageTarget> Listed(ushort questId, ExcelQuest quest, byte stage, IReadOnlyList<StageItem> items, byte[]? without = null)
     {
         Marker[] markers =
         [
-            .. quest.TodoParams.Where(x => x.ToDoCompleteSeq == stage).SelectMany(x => x.ToDoLocation).Select(x => x.ValueNullable)
+            .. quest.TodoParams.Where((x, i) => x.ToDoCompleteSeq == stage && without?.Contains((byte)i) != true).SelectMany(x => x.ToDoLocation).Select(x => x.ValueNullable)
                 .Where(x => x is { Territory.RowId: > 0 }).Select(x => ToMarker(stage, x!.Value)),
         ];
         // The markers without an object show where to gather (4607).
@@ -189,7 +191,8 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
             return DutyOf(quest, markers) is { } duty ? [new(EInteractionType.Duty, 0, 0, default) { Duty = duty, Manual = !Automatic(duty) }] : [];
         }
 
-        IReadOnlyList<Listener> listeners = Takers(stage, items, ListenersOf(quest));
+        IReadOnlyList<Listener> listeners = FromObjects(stage,
+            [.. Takers(stage, items, ListenersOf(quest)).Where(x => x.Stage != stage || without?.Contains(x.Todo) != true)], x => BitsOf(questId, quest)?.Of(stage, x));
         uint[] zones = [.. markers.Select(x => x.TerritoryId).Distinct()];
         Func<uint, IReadOnlyList<Marker>> placements = id =>
         {
@@ -347,7 +350,7 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         Listener[] wanted = [.. listeners.Where(x => x.Stage == stage && x.Todo != Bystander && x.Id is >= FirstNpc and < FirstLevel)];
         Listener[] companions = [.. wanted.Where(x => tickOf(x.Id) is { Mask: 0 })];
         bool choice = wanted.Except(companions).GroupBy(x => x.Todo).Any(x => neededIn(x.Key) > 0 && x.DistinctBy(y => y.Id).Count() > neededIn(x.Key));
-        return choice || companions.Length == 0 || companions.Length == wanted.Length ? [] : [.. listeners.Except(companions)];
+        return choice || companions.Length == 0 || companions.Length == wanted.Length ? [] : [.. listeners.Where(x => !companions.Contains(x))];
     }
 
     internal static IReadOnlyList<Listener> Takers(byte stage, IReadOnlyList<StageItem> items, IReadOnlyList<Listener> listeners)
@@ -763,19 +766,46 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         todo >= quest.TodoParams.Count || quest.TodoParams[todo].ToDoCompleteSeq != stage ? []
             : [.. quest.TodoParams[todo].ToDoLocation.Select(x => x.ValueNullable).Where(x => x is { Territory.RowId: > 0 }).Select(x => ToMarker(stage, x!.Value)).Distinct()];
 
+    internal static byte[] KillTodos(byte stage, IReadOnlyList<Listener> listeners) =>
+    [
+        .. listeners.Where(x => x.Stage == stage && x.Id != 0 && x.Todo != Bystander).GroupBy(x => x.Todo)
+            .Where(x => x.All(y => y is { Id: < FirstNpc, Use: Kill or KillAny })).Select(x => x.Key),
+    ];
+
+    private static bool OnlyKills(byte stage, IReadOnlyList<Listener> listeners) =>
+        listeners.All(x => x.Stage != stage || x.Id == 0 || x.Todo == Bystander || KillTodos(stage, listeners).Contains(x.Todo));
+
+    // The enemies come out of the objects, but only the kills have a to-do (2187, 1383).
+    internal static IReadOnlyList<Listener> FromObjects(byte stage, IReadOnlyList<Listener> listeners, Func<uint, ProgressBits.Tick?> tickOf)
+    {
+        Listener[] here = [.. listeners.Where(x => x.Stage == stage && x.Id != 0)];
+        if (stage == 255 || here.Where(x => x is { Todo: not Bystander, Id: < FirstNpc, Use: Kill or KillAny }).ToArray() is not [var kill, ..])
+            return listeners;
+
+        ILookup<uint, uint> enemies = EnemiesBySpot(here);
+        uint[] spots = [.. here.Where(x => x is { Todo: Bystander, Id: >= FirstNpc and < FirstLevel } && enemies.Contains(x.Id)).Select(x => x.Id).Distinct()];
+        // One person in front of the enemy only talks about it (1405).
+        if (spots.Length == 0 || (spots.Length == 1 ? here.SkipWhile(x => x.Id != spots[0]).Any(x => x.Todo != Bystander) : !Array.TrueForAll(spots, x => tickOf(x) is { Mask: > 0 })))
+            return listeners;
+
+        return [.. listeners.Select(x => x.Stage != stage ? x : spots.Contains(x.Id) ? x with { Todo = kill.Todo } : IsEnemy(x.Id) ? x with { Todo = Bystander } : x)];
+    }
+
     // Each kind of enemy has a to-do of its own, often in another place (533).
     internal static IReadOnlyList<StageTarget> Hunts(byte stage, IReadOnlyList<Listener> listeners, Func<byte, IReadOnlyList<Marker>> placesOf,
         Func<uint, ProgressBits.Count?> countOf)
     {
         Listener[] here = [.. listeners.Where(x => x.Stage == stage && x.Id != 0)];
-        Listener[] kills = [.. here.Where(x => x.Todo != Bystander)];
-        if (kills.DistinctBy(x => x.Todo).Count() < 2 || here.Except(kills).Any(x => IsEnemy(x.Id) || x.Id >= FirstTrigger))
+        byte[] todos = KillTodos(stage, listeners);
+        Listener[] kills = [.. here.Where(x => todos.Contains(x.Todo))];
+        bool alone = OnlyKills(stage, listeners);
+        if (todos.Length < (alone ? 2 : 1) || here.Except(kills).Any(x => IsEnemy(x.Id) || x.Id >= FirstTrigger))
             return [];
 
         List<(Listener Kill, Marker Place, ProgressBits.Count Count)> found = [];
         foreach (Listener kill in kills)
         {
-            if (kill is not { Id: < FirstNpc, Use: Kill or KillAny } || placesOf(kill.Todo) is not [{ Id: 0 } place] || countOf(kill.Id) is not { } count)
+            if (placesOf(kill.Todo) is not [{ Id: 0 } place] || countOf(kill.Id) is not { } count)
                 return [];
             found.Add((kill, place, count));
         }
@@ -787,7 +817,7 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
                 Todo = kills[0].Todo, Spawn = EEnemySpawnType.OverworldEnemies, Enemies = [x.Kill.Id], Counts = [x.Count],
             }),
         ];
-        return hunts.DistinctBy(x => (x.TerritoryId, x.Position)).Count() > 1 ? hunts
+        return !alone || hunts.DistinctBy(x => (x.TerritoryId, x.Position)).Count() > 1 ? hunts
             : [hunts[0] with { Enemies = [.. found.Select(x => x.Kill.Id)], Counts = [.. found.Select(x => x.Count)] }];
     }
 

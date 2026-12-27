@@ -1,6 +1,9 @@
+using Questionable.AutoGen;
 using Questionable.Data;
 using Questionable.Domain;
 using Questionable.Model.Questing;
+using Questionable.Tests.AutoGen;
+using Questionable.Tests.TestData;
 using Xunit;
 
 namespace Questionable.Tests.Steps;
@@ -101,22 +104,31 @@ public sealed class QuestUsesTests
         Assert.False(Single(Facts(2, todo: "Use /slap on the guard and /rally on the recruit.")).Known);
 
     [Fact]
-    public void Say_KeyOfQuotedLine()
+    public void Say_LineFromScript()
     {
-        Use use = Single(Facts(23, todo: "With the chat mode in Say, enter “With the Wind” to begin.",
-            texts: new() { ["TEXT_Q_SYSTEM_100_062"] = "With the Wind", ["TEXT_Q_TODO_01"] = "With the Wind" }));
+        QuestFacts facts = Facts(23, todo: "Say “Open sesame” to the door.", texts: new() { ["TEXT_Q_SAY_000"] = "Open sesame", ["TEXT_Q_SAY_001"] = "Open sesame" });
 
-        Assert.Equal("TEXT_Q_SYSTEM_100_062", use.SayKey);
+        Assert.False(Single(facts).Known);
+        Assert.Equal("TEXT_Q_SAY_001",
+            Single(facts with { Choices = [new(1, Npc, "TEXT_Q_SAY_000"), new(2, Npc, "CompareString"), new(2, Npc, "TEXT_Q_SAY_001")] }).SayKey);
     }
 
     [Fact]
-    public void Say_TwoKeysNeedTheScript()
+    public void Action_ByStageAndTarget()
     {
-        Dictionary<string, string> texts = new() { ["TEXT_Q_SAY_000"] = "Open sesame", ["TEXT_Q_SAY_001"] = "Open sesame" };
-        const string todo = "Say \"Open sesame\" to the door.";
+        QuestFacts facts = Facts(18, new() { ["ACTION0"] = (uint)EAction.HeavyShot, ["ACTION1"] = (uint)EAction.Bootshine });
 
-        Assert.False(Single(Facts(23, todo: todo, texts: texts)).Known);
-        Assert.Equal("TEXT_Q_SAY_001",
-            Single(Facts(23, todo: todo, texts: texts, functions: [["ACTOR0", "TEXT_Q_SAY_001"]])).SayKey);
+        Assert.False(Single(facts).Known);
+        Assert.Equal(EAction.Bootshine,
+            Single(facts with { Choices = [new(1, Npc, "ACTION0"), new(2, Npc + 1, "ACTION0"), new(2, Npc, "ACTION1")] }).Action);
+    }
+
+    [GameDataFact]
+    public void Emote_NotFromBattleTodos()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+
+        Assert.All(new QuestUses(gameData).For(350), x => Assert.Equal(EEmote.Cry, x.Emote));
     }
 }

@@ -14,67 +14,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 145,
-      "Steps": [
-        {
-          "DataId": 2001391,
-          "Position": [-216.40947, -30.56079, 204.89229],
-          "InteractionType": "Action",
-          "Action": "Bootshine"
-        },
-        {
-          "Position": [-215.99152, -29.495728, 203.78418],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "CombatDelaySecondsAtStart": 1,
-          "ComplexCombatData": [
-            {
-              "DataId": 139,
-              "MinimumKillCount": 1
-            },
-            {
-              "DataId": 136,
-              "MinimumKillCount": 2
-            }
-          ]
-        },
-        {
-          "DataId": 2001389,
-          "Position": [-242.4201, -26.138794, 229.17517],
-          "InteractionType": "Action",
-          "Action": "Bootshine"
-        },
-        {
-          "Position": [-242.4201, -26.138794, 229.17517],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "CombatDelaySecondsAtStart": 1,
-          "ComplexCombatData": [
-            {
-              "DataId": 57,
-              "MinimumKillCount": 2
-            }
-          ]
-        },
-        {
-          "DataId": 2001390,
-          "Position": [-228.8396, -27.8172, 250.14111],
-          "InteractionType": "Action",
-          "Action": "Bootshine"
-        },
-        {
-          "Position": [-228.8396, -27.8172, 250.14111],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "CombatDelaySecondsAtStart": 1,
-          "ComplexCombatData": [
-            {
-              "DataId": 57,
-              "MinimumKillCount": 2
-            }
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,

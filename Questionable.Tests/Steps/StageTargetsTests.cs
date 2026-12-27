@@ -340,12 +340,30 @@ public sealed class StageTargetsTests
         Assert.Empty(together.CompletionQuestVariablesFlags);
 
         Assert.Empty(Find(kills[..1]));
-        Assert.Empty(Find([.. kills, new(2, 4, Npc, 1)]));
+        Assert.Equal(3, Find([.. kills, new(2, 4, Npc, 1)]).Count);
+        Assert.Empty(Find([.. kills, new(2, 1, Npc, 1)]));
         Assert.Empty(Find([.. kills, new(2, 255, FirstTrigger, 10)]));
         counts[385] = null;
         Assert.Empty(Find(kills));
 
         IReadOnlyList<StageTarget> Find(Listener[] listeners) => Hunts(2, listeners, x => places.GetValueOrDefault(x) ?? [], x => counts[x]);
+    }
+
+    [Fact]
+    public void FromObjects_ObjectsTakeTheTodo()
+    {
+        Listener[] one = [new(2, 1, 300, 9), new(2, 255, Npc, 1), new(2, 255, Npc, 8), new(2, 255, 300, 5), new(2, 255, Npc + 9, 1)];
+        Listener[] several = [new(2, 255, Npc, 1), new(2, 1, 300, 5), new(2, 255, Npc + 1, 1), new(2, 1, 301, 5), new(2, 255, Npc + 9, 1)];
+        ProgressBits.Tick? Bit(uint id) => new(5, (byte)(id > Npc + 1 ? 0 : 128 >> (int)(id - Npc)));
+
+        Assert.Equal([(Npc, 1), (Npc, 8)], Wanted(FromObjects(2, one, _ => null)));
+        Assert.Equal([(Npc, 1), (Npc + 1, 1)], Wanted(FromObjects(2, several, Bit)));
+
+        Assert.Same(several, FromObjects(2, several, _ => null));
+        Listener[] person = [new(2, 255, Npc, 1), new(2, 1, 300, 5)];
+        Assert.Same(person, FromObjects(2, person, Bit));
+
+        (uint, int)[] Wanted(IReadOnlyList<Listener> listeners) => [.. listeners.Where(x => x.Todo == 1).Select(x => (x.Id, (int)x.Use))];
     }
 
     private static readonly Listener[] Spots =

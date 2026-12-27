@@ -9,16 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 2006305,
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_JOBDRK500_02058_SAY_000_000"
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

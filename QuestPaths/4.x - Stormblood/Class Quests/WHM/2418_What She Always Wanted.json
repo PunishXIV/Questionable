@@ -17,14 +17,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1019130,
-          "InteractionType": "Emote",
-          "Emote": "soothe"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,

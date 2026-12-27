@@ -10,14 +10,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 2004928,
-          "InteractionType": "Action",
-          "Action": "Raiton"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -25,14 +18,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 2004929,
-          "InteractionType": "Action",
-          "Action": "Katon"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,

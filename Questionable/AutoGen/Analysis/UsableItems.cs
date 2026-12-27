@@ -6,11 +6,13 @@ internal static class UsableItems
 {
     internal readonly record struct Pair(byte Stage, uint Target, uint ItemId);
 
+    internal readonly record struct Choice(byte Stage, uint Target, string Name);
+
     // Some scripts only list the items the player holds (403).
     internal static IReadOnlyList<Pair> Read(LuaProto script, QuestSymbols symbols)
     {
-        Pair[] usable = [.. Named(script, "IsEventItemUsable", symbols)];
-        return usable.Length > 0 ? usable : [.. Named(script, "GetEventItems", symbols)];
+        Pair[] usable = [.. Items(script, "IsEventItemUsable", symbols)];
+        return usable.Length > 0 ? usable : [.. Items(script, "GetEventItems", symbols)];
     }
 
     internal static IReadOnlyList<Pair> Worn(LuaProto script, QuestSymbols symbols)
@@ -33,10 +35,14 @@ internal static class UsableItems
         return [.. worn.Distinct()];
     }
 
-    private static IEnumerable<Pair> Named(LuaProto proto, string name, QuestSymbols symbols) =>
-        string.Equals(proto.Name, name, StringComparison.Ordinal) ? Pairs(proto, symbols) : proto.Protos.SelectMany(x => Named(x, name, symbols));
+    internal static IEnumerable<Choice> Choices(LuaProto proto, string name, QuestSymbols symbols) =>
+        string.Equals(proto.Name, name, StringComparison.Ordinal) ? Choices(proto, symbols) : proto.Protos.SelectMany(x => Choices(x, name, symbols));
 
-    private static IEnumerable<Pair> Pairs(LuaProto function, QuestSymbols symbols)
+    private static IEnumerable<Pair> Items(LuaProto script, string name, QuestSymbols symbols) =>
+        Choices(script, name, symbols).Where(x => QuestSymbols.IsItemSymbol(x.Name) && symbols.Value(x.Name) is > 0)
+            .Select(x => new Pair(x.Stage, x.Target, symbols.Value(x.Name)!.Value));
+
+    private static IEnumerable<Choice> Choices(LuaProto function, QuestSymbols symbols)
     {
         byte? stage = null;
         uint target = 0;
@@ -46,8 +52,8 @@ internal static class UsableItems
                 (stage, target) = (next, 0);
             else if (symbols.DataId(name) is { } id)
                 target = id;
-            else if (stage is { } here && QuestSymbols.IsItemSymbol(name) && symbols.Value(name) is { } item and > 0)
-                yield return new(here, target, item);
+            else if (stage is { } here)
+                yield return new(here, target, name);
         }
     }
 }
