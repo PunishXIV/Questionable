@@ -35,6 +35,7 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     internal const uint RouletteMount = uint.MaxValue;
     internal const string UnknownLocation = "UnknownLocation";
     internal const string TargetNotLoaded = "TargetNotLoaded";
+    internal const string RouteBroke = "Failed";
 
     private readonly Configuration _configuration;
 
@@ -82,6 +83,7 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     public bool? GetPathfinding() => IpcInvoke.SafeFunc<bool?>(() => _isPathfinding(), null);
 
     public bool IsMeshBuilding() => GetMeshBuild() is { GroundReady: false };
+    public bool IsBusy() => GetPathing() == true || GetPathfinding() == true || GetMoving() == true || IsMeshBuilding();
 
     // Progress is 0 to 1, or -1 while MappingTheRealm doesn't know it yet.
     public (bool GroundReady, float Progress)? GetMeshBuild() => IpcInvoke.SafeFunc<(bool, float)?>(

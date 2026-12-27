@@ -53,6 +53,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
     private readonly HighlightObject _highlightObject;
     private readonly ILogger<QuestController> _logger;
     private readonly MovementController _movementController;
+    private readonly MappingTheRealmIpc _mappingTheRealm;
     private readonly IObjectTable _objectTable;
 
     private readonly Lock _progressLock = new();
@@ -168,7 +169,8 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
         bool hold = StartedQuest is { Step: > 0 } current &&
                     SelectionState.GetSequence(current.Quest.Id) == current.Sequence &&
-                    (_questFunctions.IsQuestAccepted(current.Quest.Id) || current.Sequence == 0);
+                    (_questFunctions.IsQuestAccepted(current.Quest.Id) || current.Sequence == 0) &&
+                    !_questFunctions.CanHandInLater(current.Quest, current.Sequence, current.Step);
         Quest? quest = _retryDaily || hold ? StartedQuest?.Quest : _dailies.Choose(StartedQuest);
         _retryDaily = false;
         if (quest == null)
@@ -246,6 +248,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         GameFunctions gameFunctions,
         QuestFunctions questFunctions,
         MovementController movementController,
+        MappingTheRealmIpc mappingTheRealm,
         CombatController combatController,
         GatheringController gatheringController,
         OperationCoordinator externalOperations,
@@ -286,6 +289,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         _questFunctions = questFunctions;
         _classJobUtils = classJobUtils;
         _movementController = movementController;
+        _mappingTheRealm = mappingTheRealm;
         _combatController = combatController;
         _gatheringController = gatheringController;
         _externalOperations = externalOperations;
@@ -672,7 +676,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         _condition[ConditionFlag.OccupiedInCutSceneEvent] ||
         _condition[ConditionFlag.BetweenAreas] || _condition[ConditionFlag.BetweenAreas51] ||
         _condition[ConditionFlag.Crafting] || _condition[ConditionFlag.Gathering] || _condition[ConditionFlag.Fishing] ||
-        _gameFunctions.IsOccupied();
+        _gameFunctions.IsOccupied() || _mappingTheRealm.IsBusy();
 
     private void UpdateCurrentQuest()
     {
@@ -995,6 +999,11 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
             Stop("No active Quest");
         }
     }
+
+    // Earlier steps work below the quest's level; the hand-in doesn't (1655).
+    internal static bool IsHandInOnThisJob(QuestSequence? sequence, QuestStep? step) =>
+        sequence != null && step is { InteractionType: EInteractionType.CompleteQuest } &&
+        SwitchClassJob.EarlierSwitch(sequence, step) == null;
 
     private unsafe bool StopIfLevelTooLow(Quest quest)
     {
@@ -1627,10 +1636,19 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
                 return;
         }
 
+        bool handsIn = IsHandInOnThisJob(seq, step);
         // A quest already picked when Start is pressed skips SwitchToQuest's check, and its NPC never offers it (1212).
         if (_dailies == null && SimulatedQuest == null && AutomationType != EAutomationType.Manual &&
-            !_questFunctions.IsQuestAccepted(CurrentQuest.Quest.Id) && StopIfLevelTooLow(CurrentQuest.Quest))
+            (handsIn || !_questFunctions.IsQuestAccepted(CurrentQuest.Quest.Id)) && StopIfLevelTooLow(CurrentQuest.Quest))
             return;
+
+        if (handsIn && _dailies == null && SimulatedQuest == null && AutomationType != EAutomationType.Manual &&
+            _gameFunctions.MissingCostItems(CurrentQuest.Quest.Id) is { } missing)
+        {
+            _stopPolicy.ReportTurnInBlocked(missing);
+            Stop("Turn-in blocked");
+            return;
+        }
 
         _movementController.Stop();
         _combatController.Stop("Execute next step");

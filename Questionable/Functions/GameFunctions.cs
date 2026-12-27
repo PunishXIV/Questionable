@@ -497,6 +497,39 @@ internal sealed unsafe partial class GameFunctions
         return unlockedLinks;
     }
 
+    public string? MissingCostItems(ElementId questId)
+    {
+        if (questId is not QuestId id ||
+            dataManager.GetExcelSheet<Lumina.Excel.Sheets.Quest>().GetRowOrDefault(id.Value + 65536u) is not { } quest)
+            return null;
+
+        string missing = string.Join(", ", QuestCraftingRequirements.GetCostItems(Symbols(quest))
+            .Select(x => (x.ItemId, x.Count, Owned: Inventory.Count(x.ItemId)))
+            .Where(x => x.Owned < x.Count)
+            .Select(x => string.Create(CultureInfo.InvariantCulture,
+                $"{dataManager.GetExcelSheet<Item>().GetRowOrDefault(x.ItemId)?.Name.ExtractText()} ({x.Owned}/{x.Count})")));
+        return missing.Length > 0
+            ? _LF("'{0}' can't be turned in yet, you still need: {1}. Get them, then press Start.", quest.Name.ExtractText(), missing)
+            : null;
+    }
+
+    private static IEnumerable<(string Instruction, uint Value)> Symbols(Lumina.Excel.Sheets.Quest quest) =>
+        quest.QuestParams.Select(x => (x.ScriptInstruction.ExtractText(), x.ScriptArg));
+
+    private string LowGear(Lumina.Excel.Sheets.Quest quest)
+    {
+        InventoryManager* inventory = InventoryManager.Instance();
+        if (inventory == null || !QuestCraftingRequirements.ChecksWornGear(Symbols(quest)))
+            return "";
+
+        return string.Join(", ", QuestCraftingRequirements.LowGearSlots(slot =>
+            {
+                InventoryItem* item = inventory->GetInventorySlot(InventoryType.EquippedItems, slot);
+                return item == null ? 0 : dataManager.GetExcelSheet<Item>().GetRowOrDefault(item->ItemId)?.LevelItem.RowId ?? 0;
+            })
+            .Select(x => dataManager.GetExcelSheet<ItemUICategory>().GetRowOrDefault(x)?.Name.ExtractText()));
+    }
+
     // The game shows no event for a turn-in it won't take, so a retry only repeats it.
     public string? TurnInBlocker(ElementId questId)
     {
@@ -506,13 +539,16 @@ internal sealed unsafe partial class GameFunctions
 
         string name = quest.Name.ExtractText();
         // 100 is a placeholder in 101 dailies, and crafting materials are gone by the turn-in.
-        uint[] items = [.. QuestCraftingRequirements.GetRequiredItemIds(quest.QuestParams
-                .Select(x => (x.ScriptInstruction.ExtractText(), x.ScriptArg)))
+        uint[] items = [.. QuestCraftingRequirements.GetRequiredItemIds(Symbols(quest))
             .Where(x => x is > 100 and < 1_000_000)];
         if (items.Length > 0 && items.All(x => Inventory.Count(x, collectables: true, equipped: true) == 0))
             return _LF("'{0}' can't be turned in: you have no {1}. Get it, then press Start.", name,
                 string.Join(", ", items.Select(x => dataManager.GetExcelSheet<Item>().GetRowOrDefault(x)?.Name.ExtractText() ??
                                                     x.ToString(CultureInfo.InvariantCulture))));
+
+        if (LowGear(quest) is { Length: > 0 } low)
+            return _LF("'{0}' can't be turned in: it needs gear of item level {1} or higher here: {2}. Equip it, then press Start.",
+                name, QuestCraftingRequirements.GearItemLevel, low);
 
         bool givesItems = quest.Reward.Any(x => x.RowId > 0 && x.Is<Item>()) || quest.OptionalItemReward.Any(x => x.RowId > 0);
         InventoryManager* inventory = InventoryManager.Instance();

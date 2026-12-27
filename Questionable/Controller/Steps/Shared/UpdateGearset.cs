@@ -13,7 +13,7 @@ internal static class UpdateGearset
 
             Job? classJob = null;
             if (step.TargetClass != EExtendedClassJob.None)
-                classJob = classJobUtils.AsIndividualJobs(step.TargetClass, quest.Id).Single();
+                classJob = classJobUtils.AsIndividualJobs(step.TargetClass, quest.Id).Cast<Job?>().SingleOrDefault();
 
             return new Task(classJob);
         }

@@ -215,6 +215,20 @@ public sealed class DialogueChoiceHandlerTests
         Assert.Null(DialogueChoiceHandler.QuestMenuOption(talks, new QuestId(1127)));
     }
 
+    [GameDataFact]
+    public void UpgradeOption_NamesItsQuest()
+    {
+        string? directory = GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory);
+        using var data = new Lumina.GameData(directory!, new Lumina.LuminaOptions { PanicOnSheetChecksumMismatch = false });
+        var texts = data.GetExcelSheet<Lumina.Excel.Sheets.Addon>()!;
+        var quests = data.GetExcelSheet<Lumina.Excel.Sheets.Quest>()!;
+
+        foreach (ushort id in (ushort[])[4653, 4726, 4731, 4732, 4768, 4769, 4772, 4803, 4804, 4807])
+            Assert.StartsWith(quests.GetRow(id + 0x10000u).Name.ExtractText(), DialogueChoiceHandler.UpgradeOption(texts, new QuestId(id)), StringComparison.Ordinal);
+        Assert.Null(DialogueChoiceHandler.UpgradeOption(texts, new QuestId(1127)));
+    }
+
     [Fact]
     public void QuestDialogue_PairsPromptsWithAnswers()
     {

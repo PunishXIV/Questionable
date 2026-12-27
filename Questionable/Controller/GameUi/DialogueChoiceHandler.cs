@@ -4,6 +4,7 @@ using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
 using ECommons.UIHelpers.AddonMasterImplementations;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Misc;
+using Lumina.Excel;
 using Lumina.Excel.Sheets;
 using Quest = Questionable.Domain.Quest;
 
@@ -200,7 +201,8 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
         foreach (Quest quest in quests)
         {
             if (quest.Id is QuestId id && !_questFunctions.IsQuestAccepted(id) &&
-                QuestMenuOption(_dataManager.GetExcelSheet<CustomTalk>(), id) is { } option && FindText(answers, option) is { } index)
+                (QuestMenuOption(_dataManager.GetExcelSheet<CustomTalk>(), id) ?? UpgradeOption(_dataManager.GetExcelSheet<Addon>(), id)) is { } option &&
+                FindText(answers, option) is { } index)
                 return index;
         }
 
@@ -222,6 +224,23 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
         talks.Where(x => x.Name.ExtractText().Contains("QuestSelect", StringComparison.Ordinal) &&
                          x.Script.Any(y => y.ScriptArg == questId.Value + 0x10000u))
             .Select(x => x.MainOption.ExtractText()).FirstOrDefault();
+
+    private static readonly Dictionary<ushort, uint> UpgradeOptions = new()
+    {
+        [4653] = 15700,
+        [4726] = 15701,
+        [4772] = 15704,
+        [4807] = 15707, // Manderville weapons
+        [4731] = 15702,
+        [4732] = 15703,
+        [4768] = 15705,
+        [4769] = 15706,
+        [4803] = 15708,
+        [4804] = 15709, // Splendorous tools
+    };
+
+    internal static string? UpgradeOption(ExcelSheet<Addon> texts, QuestId questId) =>
+        UpgradeOptions.TryGetValue(questId.Value, out uint row) ? texts.GetRowOrDefault(row)?.Text.ExtractText() : null;
 
     private IEnumerable<Quest> WantedQuests()
     {

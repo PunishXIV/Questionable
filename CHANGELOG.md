@@ -1,6 +1,19 @@
-- Bug fix: If you're still on a society's quest mount, Questionable now gets off before it picks up a quest in another zone. Before, every one of those quests failed with "no route". -Kage
-- Feature: The path editor has a "Show on map" button that puts a map flag on the step you're editing. -Kage
-- Change: "Locate quest issuer" in the journal now puts the map flag exactly on the NPC instead of close to it. -Kage
-- Bug fix: Quests on the Sylphs' goobbue, such as "Something to Sneeze At", stay on the ground. Before, the goobbue kept jumping because it tried to fly. -Kage
-- Bug fix: If a fight interrupts a quest step that was already done, Questionable goes on with the next one instead of trying the finished one again. -Kage
-- Bug fix: If you don't have enough tomestones for a quest item, such as the ones for the Manderville weapons, Questionable now tells you how many you need and how many you have. -Kage
+- Bug fix: Upgrade quests for Splendorous tools and Manderville weapons are picked from the menu when you do them again for another job. Before, Questionable stopped at that menu. -Kage
+- Bug fix: Questionable now waits a moment after switching jobs or opening a coffer before it travels on. Before, the teleport right after often failed and stopped the run. -Kage
+- Bug fix: If the NPC or object of a quest step isn't there yet when you arrive, Questionable waits up to 30 seconds for it. Before, it stopped right away. -Kage
+- Bug fix: Questionable no longer walks to an NPC to hand in a quest your job is too low for. It stops and tells you the level you need. -Kage
+- Bug fix: "Arcane Artistry" now tells you which demiatma you still need before it goes to hand in. -Kage
+- Bug fix: If "Passing Muster", "Dressed to Call" or "Prudence at This Junction" can't be handed in because of your gear, Questionable names the pieces that are too low. -Kage
+- Bug fix: Cosmic Exploration quests that need stellar missions first, such as "A Manager's Patience", are skipped until you've unlocked them. -Kage
+- Change: If a quest gets stuck on a path file from your own Quests folder, Questionable now says so. -Kage
+- Change: A step no longer counts as stuck while MappingTheRealm is still preparing the zone, finding a route or moving you. -Kage
+- Bug fix: When you fly to an NPC, Questionable now lands and dismounts next to them first. Before, you could end up hovering above the NPC, which stopped the run. -Kage
+- Change: If MappingTheRealm gets stuck in the zone of a quest step, Questionable now tries the trip once more before it stops. -Kage
+- Bug fix: Quests you hide in the game's journal no longer show up in the list in Questionable's main window. -Kage
+- Change: The Dalamud theme now looks like Dalamud itself: your own spacing and corners, normal headers and tick boxes, and hardly any boxes. The main window takes up less space with it. -Kage
+- Change: Every section on the main window's first tab can be folded, and stays that way after a restart. The list of steps starts folded, and so do the options to stop early, which now have their own section "When to stop". -Kage
+- Change: Leave the chocobo name empty and your chocobo gets a random name. Before, clearing the name in the settings filled in a new one for you. -Kage
+- Bug fix: Dailies where you gather or fish, such as the Qitari ones, are handed in together at the end. Before, Questionable went back after every single one. -Kage
+- Bug fix: Quests where you ride a magitek armor, such as "Magiteknical Failure", now fight with the armor's own attacks. Before, Questionable sat in it without attacking. -Kage
+- Bug fix: Questionable now walks close enough to use a quest item on something above you, such as in "Deck the Hut". Before, it kept trying from too far away. -Kage
+- Bug fix: "Leave Nothing to Waste" and other Ixal crafting dailies no longer stop with an error before the craft. -Kage

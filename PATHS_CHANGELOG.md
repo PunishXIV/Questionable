@@ -1,1 +1,4 @@
-- Bug fix: "Breath of Fresh Air" (Vath) no longer goes back to a spot you've already done after a fight. -Kage
+- Bug fix: "A Brother's Duty" no longer stops at the end of the chase. -Kage
+- Bug fix: "All Fun and Games" can be finished; the talk after the shooting scene was missing. -Kage
+- Bug fix: "Work It Harder, Make It Better" no longer waits at Denys when you already have the Dragonsung tool, and equips it for you. -Kage
+- Bug fix: "Dashing through the Starlight" no longer gets stuck when you've already talked to one of the two people. -Kage

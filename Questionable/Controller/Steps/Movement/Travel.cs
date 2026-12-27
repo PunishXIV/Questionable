@@ -75,6 +75,7 @@ internal static class Travel
     {
         private static readonly TimeSpan SpotWait = TimeSpan.FromSeconds(5);
         private static readonly TimeSpan StandStill = TimeSpan.FromSeconds(2);
+        private static readonly TimeSpan TargetWait = TimeSpan.FromSeconds(30);
         private static readonly MappingTheRealmIpc.MovementOptions WalkOptions = new() { UseMount = false, UseSprint = false };
         // A teleport takes away a society's quest mount (2178); carrying blocks teleports (5204).
         internal static readonly MappingTheRealmIpc.MovementOptions QuestMountOptions = new()
@@ -104,6 +105,7 @@ internal static class Travel
             StayInZone = true,
         };
         private const uint VesperBayTicket = 30362;
+        private const float LandingRadius = 4;
         internal static readonly Vector3 VesperBay = new(-408.92343f, 23.167036f, -351.16223f);
 
         private Route? _route;
@@ -128,7 +130,11 @@ internal static class Travel
         private bool _following;
         private bool _ticketTried;
         private bool _onTicket;
+        private bool _landTried;
+        private bool _landing;
+        private bool _retried;
         private DateTime? _leftOpening;
+        private DateTime? _missingSince;
 
         protected override bool Start()
         {
@@ -138,9 +144,12 @@ internal static class Travel
             _walk = null;
             _walkFails = 0;
             _ticketTried = false;
+            _landTried = false;
+            _retried = false;
             _leaderAt = null;
             _stoodAt = null;
             _spots = null;
+            _missingSince = null;
             _zone = clientState.TerritoryType;
             if (Task.Position == null && _zone == Task.TerritoryId)
                 return false;
@@ -213,6 +222,7 @@ internal static class Travel
             _route = null;
             _started = false;
             _onTicket = false;
+            _landing = false;
             _waiting = true;
             _readyAfter = DateTime.Now + settle;
         }
@@ -287,6 +297,18 @@ internal static class Travel
                 options = WalkOptions;
             if (Task.StayInZone)
                 options = (options ?? new()) with { UseAetherytes = false, UseWarps = false, UseChocoboPorter = false, StayInZone = here };
+            if (!_landTried && !_escort && !questMount && options?.UseMount != false &&
+                LandsFirst(Task, here && !condition[ConditionFlag.InFlight] ? objectTable[0]?.Position : null) &&
+                GameFunctions.IsFlyingUnlocked(Task.TerritoryId))
+            {
+                _landTried = true;
+                _landing = true;
+                logger.LogInformation("Landing near {DataId} first", Task.DataId);
+                _route = mappingTheRealm.TravelNear(Task.TerritoryId, Task.Position!.Value, LandingRadius, withHeight: true,
+                    (options ?? new()) with { LandAndDismount = true });
+                return;
+            }
+
             // With a position MappingTheRealm only looks for the id on the way.
             _route = _escort
                 ? mappingTheRealm.Travel(Task.TerritoryId, Task.Position, null, options: options, keepMount: questMount)
@@ -294,6 +316,11 @@ internal static class Travel
                 ? mappingTheRealm.TravelNear(Task.TerritoryId, spot, Task.Range, withHeight: true, options, questMount)
                 : mappingTheRealm.Travel(Task.TerritoryId, UseId ? null : Task.Position, Task.DataId, Task.Range, options, questMount);
         }
+
+        // Flying straight to an NPC, MappingTheRealm can stay in the air above them and never land (3215).
+        internal static bool LandsFirst(Task task, Vector3? standing) =>
+            task is { DataId: >= 1_000_000 and < 2_000_000, Position: { } npc, Range: 0, Walk: false } &&
+            (standing is not { } at || Vector3.Distance(at, npc) > 10);
 
         // Passing the NPC fails the step, and a resting one waits until the player is close (4798).
         internal static (float Min, float Max) FollowRange(bool resting) => resting ? (1.8f, 2) : (3, 5);
@@ -423,6 +450,14 @@ internal static class Travel
                 return ETaskResult.StillRunning;
             }
 
+            if (_landing && !_route.IsCanceled)
+            {
+                if (_route.Exception?.GetBaseException() is { } failed)
+                    logger.LogWarning("Couldn't land near {DataId}, travelling to it normally: {Reason}", Task.DataId, failed.Message);
+                Restart(TimeSpan.Zero);
+                return ETaskResult.StillRunning;
+            }
+
             // Some targets have no known location; only the step's position works for them (1516).
             if (_route is { IsFaulted: true } byId && UseId && Task.Position != null &&
                 MappingTheRealmIpc.FailureCode(byId.Exception) == MappingTheRealmIpc.UnknownLocation)
@@ -430,6 +465,25 @@ internal static class Travel
                 logger.LogInformation("MappingTheRealm couldn't route to {DataId} ({Reason}), trying the step's position",
                     Task.DataId, byId.Exception!.GetBaseException().Message);
                 _byPosition = true;
+                Restart(TimeSpan.Zero);
+                return ETaskResult.StillRunning;
+            }
+
+            if (_route is { IsFaulted: true } missing && Task.DataId is { } target && _zone == Task.TerritoryId &&
+                MappingTheRealmIpc.FailureCode(missing.Exception) == MappingTheRealmIpc.TargetNotLoaded)
+            {
+                if (_missingSince == null)
+                    logger.LogInformation("Arrived, but {DataId} isn't there yet, waiting for it", target);
+                _missingSince ??= DateTime.Now;
+                if (AwaitTarget(gameFunctions.FindObjectByDataId(target)?.IsTargetable == true, DateTime.Now - _missingSince.Value) is { } result)
+                    return result;
+            }
+
+            if (_route is { IsFaulted: true } broken && !_retried &&
+                TriesAgain(MappingTheRealmIpc.FailureCode(broken.Exception), _zone == Task.TerritoryId))
+            {
+                _retried = true;
+                logger.LogWarning("The route broke on the way, trying once more: {Reason}", broken.Exception!.GetBaseException().Message);
                 Restart(TimeSpan.Zero);
                 return ETaskResult.StillRunning;
             }
@@ -473,6 +527,12 @@ internal static class Travel
             LogArrival();
             return ETaskResult.TaskComplete;
         }
+
+        internal static bool TriesAgain(string? failure, bool inStepZone) =>
+            inStepZone && failure == MappingTheRealmIpc.RouteBroke;
+
+        internal static ETaskResult? AwaitTarget(bool here, TimeSpan waited) =>
+            here ? ETaskResult.TaskComplete : waited < TargetWait ? ETaskResult.StillRunning : null;
 
         internal static bool GetsOff(bool onFoot, bool mounted, bool inStepZone, bool questMount) =>
             onFoot && mounted && inStepZone && !questMount;

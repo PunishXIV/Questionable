@@ -224,18 +224,18 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
     {
         _activeQuestComponent.Draw(false);
         _quickAccessComponent.Draw();
-        if (_aRealmRebornComponent.ShouldDraw && QstWidgets.SectionHeader(_L("A Realm Reborn"), "ARealmReborn"))
+        if (_aRealmRebornComponent.ShouldDraw && QstWidgets.SavedSection(_L("A Realm Reborn"), "ARealmReborn"))
             _aRealmRebornComponent.Draw();
 
-        if (_eventInfoComponent.ShouldDraw && QstWidgets.SectionHeader(_L("Events"), "Events"))
+        if (_eventInfoComponent.ShouldDraw && QstWidgets.SavedSection(_L("Events"), "Events"))
             _eventInfoComponent.Draw();
 
         int tasks = _remainingTasksComponent.Tasks.Count;
         if ((_configuration.Advanced.Debug || _configuration.General.ShowRemainingTasks) && (tasks > 0 || _questController.IsRunning) &&
-            QstWidgets.SectionHeader(_L("Remaining tasks"), "RemainingTasks", tasks))
+            QstWidgets.SavedSection(_L("Remaining tasks"), "RemainingTasks", tasks))
             _remainingTasksComponent.Draw();
 
-        if (QstWidgets.SectionHeader(_L("Target tools"), "PathTools", defaultOpen: false))
+        if (QstWidgets.SavedSection(_L("Target tools"), "PathTools", defaultOpen: false))
             _creationUtilsComponent.Draw();
     }
 

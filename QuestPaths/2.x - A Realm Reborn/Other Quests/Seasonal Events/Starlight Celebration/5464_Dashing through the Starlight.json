@@ -22,14 +22,34 @@
           "DataId": 1000691,
           "Position": [71.97681, 8, -166.52173],
           "InteractionType": "Interact",
-          "Mount": false
+          "Mount": false,
+          "CompletionQuestVariablesFlags": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "High": 4
+            }
+          ]
         },
         {
           "DataId": 1000153,
           "Position": [-44.87683, -1.2500024, 56.839844],
           "TerritoryId": 132,
           "InteractionType": "Interact",
-          "Mount": false
+          "Mount": false,
+          "CompletionQuestVariablesFlags": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "High": 8
+            }
+          ]
         }
       ]
     },

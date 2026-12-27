@@ -34,9 +34,10 @@ internal static class QstTheme
         internal WindowStyleScope()
         {
             Theme.Push();
-            _styles = ImRaii.PushStyle(ImGuiStyleVar.WindowPadding, new Vector2(10, 9))
-                .Push(ImGuiStyleVar.ItemInnerSpacing, new Vector2(6, 4))
-                .Push(ImGuiStyleVar.CellPadding, new Vector2(4, 4));
+            bool ownLook = !Theme.UseDalamudTheme;
+            _styles = ImRaii.PushStyle(ImGuiStyleVar.WindowPadding, new Vector2(10, 9), ownLook)
+                .Push(ImGuiStyleVar.ItemInnerSpacing, new Vector2(6, 4), ownLook)
+                .Push(ImGuiStyleVar.CellPadding, new Vector2(4, 4), ownLook);
         }
 
         public void Dispose()

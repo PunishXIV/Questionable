@@ -85,6 +85,33 @@ public sealed class TravelTests
             [(155, Vector3.Zero), (156, Vector3.Zero), (156, new(50, 0, 0))], zone, new(gap, 0, 0)));
 
     [Theory]
+    [InlineData(1006751u, 0f, false, null, true)]
+    [InlineData(1006751u, 0f, false, 30f, true)]
+    [InlineData(1006751u, 0f, false, 5f, false)]
+    [InlineData(1006751u, 3f, false, null, false)]
+    [InlineData(1006751u, 0f, true, null, false)]
+    [InlineData(2001481u, 0f, false, null, false)]
+    [InlineData(8u, 0f, false, null, false)]
+    [InlineData(null, 0f, false, null, false)]
+    public void LandsFirst_OnlyForDistantNpcs(uint? dataId, float range, bool walk, float? gap, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.LandsFirst(new Travel.Task(153, Vector3.Zero, dataId, range, walk),
+            gap is { } x ? new Vector3(x, 0, 0) : null));
+
+    [Theory]
+    [InlineData("Failed", true, true)]
+    [InlineData("Failed", false, false)]
+    [InlineData("NoRoute", true, false)]
+    [InlineData("TargetNotLoaded", true, false)]
+    [InlineData("InCombat", true, false)]
+    [InlineData(null, true, false)]
+    public void TriesAgain_OnlyBrokenInZone(string? failure, bool inStepZone, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.TriesAgain(failure, inStepZone));
+
+    [Fact]
+    public void LandsFirst_NeedsPosition() =>
+        Assert.False(Travel.Executor.LandsFirst(new Travel.Task(153, null, 1006751), null));
+
+    [Theory]
     [InlineData(true, false, false, 2, true)]
     [InlineData(true, false, false, 1, false)]
     [InlineData(false, false, false, 5, false)]
@@ -259,6 +286,14 @@ public sealed class TravelTests
         Assert.True(Travel.Executor.QuestMountOptions.UseMount);
         Assert.False(Travel.Executor.CarryOptions.UseMount);
     }
+
+    [Theory]
+    [InlineData(true, 0, nameof(ETaskResult.TaskComplete))]
+    [InlineData(true, 40, nameof(ETaskResult.TaskComplete))]
+    [InlineData(false, 29, nameof(ETaskResult.StillRunning))]
+    [InlineData(false, 30, null)]
+    public void MissingTarget_WaitsThenFails(bool here, int seconds, string? expected) =>
+        Assert.Equal(expected, Travel.Executor.AwaitTarget(here, TimeSpan.FromSeconds(seconds))?.ToString());
 
     [Fact]
     public void Escort_GoalIsTheSpot()
