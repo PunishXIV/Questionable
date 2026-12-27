@@ -1,3 +1,1 @@
-- Bug fix: If you're already close enough to use a skill on a quest target, Questionable now uses it right away. Before, it could stop with an error when the target hangs high up, such as in the archer quest "Violators Will Be Shot". -Kage
-- Change: Questionable now stands at a random free spot near a quest NPC, instead of the same place every time. -Kage
-- Bug fix: When Questionable buys gear, repairs, or returns after you are knocked out, it only says yes to that question. Before, it could also accept something else that was open, such as a party invite. -Kage
+- Bug fix: Crafting for a quest no longer fails right after gathering when "Auto Interact" is on in Gather & Chill. Questionable now pauses that while it is running, and turns it back on afterwards. -Kage
