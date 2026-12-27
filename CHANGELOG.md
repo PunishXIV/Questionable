@@ -1,1 +1,3 @@
 - Bug fix: After "A Mizzenmast Repast" and "A Royal Reception", your own gear goes back on instead of what the quest made you wear. -Kage
+- Bug fix: When a quest asks you to follow someone, Questionable now keeps the right distance: not so close that they notice you, not so far that they leave you behind. If it still loses them, it starts that part over, up to three times. -Kage
+- Bug fix: Quest items now also work when the target stands on a ledge or slope, such as in "Waterbringer". -Kage

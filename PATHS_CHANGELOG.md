@@ -1,1 +1,4 @@
 - Feature: New paths for 30 side quests in Amh Araeng. -Censored
+- Bug fix: Questionable now stays behind the person you follow in "Children Are Our Future", "Tracks in the Snow", "A Way Forward", "Sea of Sorrow", "Back to Old Tricks", "The Yedlihmad Hunt", "Take Me to Your Leader", "Pointing the Way", "Drowned Vestiges" and "Secrets in the Cinderfield". -Kage
+- Bug fix: "An Unwelcome Guest" no longer stops after picking up the quest on the way. -Kage
+- Bug fix: In "Mi Casa, Toupasa", Questionable now walks around the statues that make you drop the stone. -Kage

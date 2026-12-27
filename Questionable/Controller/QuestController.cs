@@ -36,6 +36,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
     private const int AcceptStallSeconds = 15;
     private (ElementId? Quest, int Count) _acceptStalls;
+    private (ElementId? Quest, byte Sequence, int Count) _restarts;
 
     private readonly QuestAcceptanceController _acceptance;
     private readonly QuestSelectionController _selection;
@@ -1260,6 +1261,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         }
         AttuneStopDue = false;
         ClearAcceptStalls();
+        _restarts = default;
         _recovery.Reset();
         _highlightObject.SetHighlight([]);
         using IDisposable? scope = _logger.BeginScope($"Stop/{label}");
@@ -1604,6 +1606,29 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
                     CurrentQuest.Quest.Id, CurrentQuest.Sequence, CurrentQuest.Step);
         CheckNextTasks("RetryStep");
     }
+
+    protected override void OnRestartSequence()
+    {
+        if (CurrentQuest is not { } current)
+            return;
+
+        int count = Equals(_restarts.Quest, current.Quest.Id) && _restarts.Sequence == current.Sequence ? _restarts.Count + 1 : 1;
+        _restarts = (current.Quest.Id, current.Sequence, count);
+        if (!CanRestart(current.Step, count))
+        {
+            _stopPolicy.ReportStuckLimit(current.Quest, count - 1);
+            _reports.Problem(EProblemKind.Stuck);
+            Stop("Lost the NPC");
+            return;
+        }
+
+        lock (_progressLock)
+            current.SetStep(0);
+        CheckNextTasks("RestartSequence");
+    }
+
+    // Without a step before it, nothing gets the NPC to walk again (4838, 4893).
+    internal static bool CanRestart(int step, int tries) => step > 0 && tries <= StuckWatch.MaxTries;
 
     internal void ExecuteNextStep()
     {

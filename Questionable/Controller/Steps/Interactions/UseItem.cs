@@ -282,9 +282,11 @@ internal static class UseItem
                 ItemId, Task.DataId, _approaches, MaxApproaches);
             // MappingTheRealm finds no way to an object well above the ground (1257).
             movementController.NavigateTo(EMovementType.Quest, null, target.Position,
-                new() { StopDistance = 3f, VerticalStopDistance = float.MaxValue });
+                new() { StopDistance = ApproachRange(_approaches), VerticalStopDistance = float.MaxValue });
             return true;
         }
+
+        internal static float ApproachRange(int attempt) => Math.Max(4.75f - attempt, 0.5f);
 
         internal static bool CanApproach(int approaches, bool walkFailed) => !walkFailed && approaches < MaxApproaches;
 

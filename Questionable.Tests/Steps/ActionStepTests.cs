@@ -297,6 +297,13 @@ public sealed class ActionStepTests
         Assert.Equal(expected, UseItem.UseOnObjectExecutor.CanApproach(approaches, walkFailed));
 
     [Theory]
+    [InlineData(1, 3.75f)] // 1273
+    [InlineData(4, 0.75f)] // 153
+    [InlineData(5, 0.5f)]
+    public void EachApproach_GetsCloser(int attempt, float expected) =>
+        Assert.Equal(expected, UseItem.UseOnObjectExecutor.ApproachRange(attempt));
+
+    [Theory]
     [InlineData(3632u, 3617u, true, 3632u)]
     [InlineData(3632u, 3617u, false, 3617u)]
     [InlineData(3617u, 3617u, true, 3617u)]

@@ -70,10 +70,34 @@ public sealed class TravelTests
     }
 
     [Theory]
-    [InlineData(false, 3f, 5f)]
-    [InlineData(true, 1.8f, 2f)]
-    public void FollowRange_ClosesInOnRestingNpc(bool resting, float min, float max) =>
-        Assert.Equal((min, max), Travel.Executor.FollowRange(resting));
+    [InlineData(false, 0f, 3f, 5f)]
+    [InlineData(true, 0f, 1.8f, 2f)]
+    [InlineData(true, 5f, 1.8f, 2f)]
+    [InlineData(true, 65f, 55f, 65f)]
+    public void FollowRange_ClosesInOnRestingNpc(bool resting, float behind, float min, float max) =>
+        Assert.Equal((min, max), Travel.Executor.FollowRange(resting, behind));
+
+    [Theory]
+    [InlineData(true, 1f, 30, false)]
+    [InlineData(true, 1f, 61, true)]
+    [InlineData(true, 89f, 0, true)] // 4232
+    [InlineData(false, 0f, 5, false)]
+    [InlineData(false, 0f, 11, true)]
+    public void LostLeader_JumpedGoneOrStill(bool loaded, float jump, int still, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.LostLeader(loaded, jump, TimeSpan.FromSeconds(still)));
+
+    [Theory]
+    [InlineData(1040635u, false, 65f)]
+    [InlineData(1040635u, null, 0f)]
+    [InlineData(2013614u, false, 0f)] // 4886
+    public void WalkingNpc_KeepsDistance(uint dataId, bool? mount, float expected)
+    {
+        QuestStep step = new() { InteractionType = EInteractionType.WalkTo, DataId = dataId, Mount = mount, StopDistance = 65 };
+
+        Assert.Equal(expected, Travel.KeepBehind(step));
+        Assert.Equal(65 - expected, Travel.HoldBack(step));
+        Assert.Equal(expected > 0, Travel.Escorts(new() { Steps = [step] }));
+    }
 
     [Theory]
     [InlineData(155u, 0.5f, true)]
