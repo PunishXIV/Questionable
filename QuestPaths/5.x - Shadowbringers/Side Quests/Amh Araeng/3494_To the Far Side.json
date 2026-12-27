@@ -1,0 +1,68 @@
+{
+  "$schema": "https://qstxiv.github.io/schema/quest-v2.json",
+  "Author": "Censored",
+  "QuestSequence": [
+    {
+      "Sequence": 0,
+      "TerritoryId": 815,
+      "Steps": [
+        {
+          "DataId": 1027881,
+          "Position": [-494.234, 45.635, -238.532],
+          "InteractionType": "AcceptQuest"
+        }
+      ]
+    },
+    {
+      "Sequence": 1,
+      "TerritoryId": 815,
+      "Steps": [
+        {
+          "DataId": 1030998,
+          "Position": [-257.00775, 4.1480613, 69.16907],
+          "InteractionType": "Interact"
+        }
+      ]
+    },
+    {
+      "Sequence": 2,
+      "TerritoryId": 815,
+      "Steps": [
+        {
+          "DataId": 1030999,
+          "Position": [-26.1259, -64.6157, 242.777],
+          "InteractionType": "Interact"
+        }
+      ]
+    },
+    {
+      "Sequence": 3,
+      "TerritoryId": 815,
+      "Steps": [
+        {
+          "DataId": 1030998,
+          "Position": [-257.00775, 4.1480613, 69.16907],
+          "InteractionType": "Interact"
+        }
+      ]
+    },
+    {
+      "Sequence": 255,
+      "TerritoryId": 815,
+      "Steps": [
+        {
+          "DataId": 1027881,
+          "Position": [-494.234, 45.635, -238.532],
+          "InteractionType": "CompleteQuest",
+          "DialogueChoices": [
+            {
+              "Type": "List",
+              "Prompt": "TEXT_LUCKZG009_03494_Q1_000_000",
+              "Answer": "TEXT_LUCKZG009_03494_A1_000_001"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
