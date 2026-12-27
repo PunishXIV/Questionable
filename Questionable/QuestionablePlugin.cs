@@ -268,7 +268,6 @@ public sealed class QuestionablePlugin(
         LoadStage("path updater");
         serviceProvider.GetRequiredService<QuestRegistry>().Reload();
         LoadStage("quest paths");
-        serviceProvider.GetRequiredService<QuestBattleConfigComponent>().Reload();
         serviceProvider.GetRequiredService<ProfileController>();
         _shutDownQuesting = serviceProvider.GetRequiredService<QuestController>().Shutdown;
         serviceProvider.GetRequiredService<CharacterRun>();

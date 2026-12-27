@@ -62,7 +62,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
     private readonly QuestRegistry _questRegistry;
     private readonly QuestPriorityManager _priorityManager;
     private readonly QuestProgressTracker _tracker;
-    private readonly QuestBattleConfigComponent _questBattleConfig;
     private readonly QuestStopPolicy _stopPolicy;
     private readonly QuestReporter _reports;
     private readonly StuckWatch _stuckWatch;
@@ -270,7 +269,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         InterruptHandler interruptHandler,
         TaskToastClassifier toastClassifier,
         NotificationMasterIpc notificationMasterIpc,
-        QuestBattleConfigComponent questBattleConfig,
         QuestStopPolicy stopPolicy,
         StuckWatch stuckWatch,
         StoryCatchUp storyCatchUp,
@@ -302,7 +300,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         _toastGui = toastGui;
         _configuration = configuration;
         _taskCreator = taskCreator;
-        _questBattleConfig = questBattleConfig;
         _stopPolicy = stopPolicy;
         _stopPolicy.ErrorShown += (_, e) => OnErrorShown(e);
         _stuckWatch = stuckWatch;
@@ -484,7 +481,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
             ResetState();
 
-            _questBattleConfig.Reload();
             _alliedSocietyQuests.Reload();
         }
 

@@ -27,11 +27,14 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
     private const int MaxFlags = 8;
     private const uint RaidContent = 5;
     private const int DeliveryCount = 6;
+    private const uint AnyZone = 1;
+    private const uint AllClasses = 1;
 
     private readonly ConcurrentDictionary<ushort, QuestScriptAnalysis> _scripts = [];
     private readonly ConcurrentDictionary<ushort, ProgressBits?> _bits = [];
     private readonly ConcurrentDictionary<ushort, RandomTargets?> _random = [];
     private readonly ConcurrentDictionary<ushort, IReadOnlyList<StageItem>> _handIns = [];
+    private readonly ConcurrentDictionary<ushort, IReadOnlyList<UsableItems.Pair>> _worn = [];
     private readonly Lazy<HashSet<uint>> _craftable = new(() =>
         [.. gameData.GameData.GetExcelSheet<Recipe>()!.Select(x => x.ItemResult.RowId).Where(x => x != 0)]);
     private readonly Lazy<HashSet<uint>> _fish = new(() =>
@@ -110,13 +113,17 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         if (gameData.Quests.GetRowOrDefault(0x10000u + questId) is not { } quest)
             return [];
 
+        if (HasTrialLeve(quest) && quest.TodoParams.Where(x => x.ToDoCompleteSeq == stage).SelectMany(x => x.ToDoLocation).Select(x => x.ValueNullable)
+                .FirstOrDefault(x => x is { Territory.RowId: > 0, Object.RowId: 0 }) is { } leve)
+            return [new(EInteractionType.Instruction, 0, leve.Territory.RowId, new(leve.X, leve.Y, leve.Z))];
+
         IReadOnlyList<StageItem> items = ToGet(stage, HandInsOf(questId, quest), x => SourceOf(x) != null);
         if (stage is not (0 or 255) && items.Count == 0 && RandomOf(questId, quest)?.Covers(stage) != true &&
             Ambushes(stage, ListenersOf(quest), SpawnsOf(quest)) is [var first, ..] ambushes)
-            return [.. Setup(quest, stage, first.TerritoryId), .. ambushes];
+            return [.. Setup(questId, quest, stage, first.TerritoryId), .. ambushes];
         if (stage is not (0 or 255) && items.Count == 0 && RandomOf(questId, quest)?.Covers(stage) != true &&
             Hunts(stage, ListenersOf(quest), todo => PlacesOf(quest, stage, todo), x => BitsOf(questId, quest)?.KillsOf(stage, x)) is [var hunt, ..] hunts)
-            return [.. Setup(quest, stage, hunt.TerritoryId), .. hunts];
+            return [.. Setup(questId, quest, stage, hunt.TerritoryId), .. hunts];
 
         IReadOnlyList<StageTarget> found = Targets(questId, quest, stage, items);
         if (AreaTodo(stage, ListenersOf(quest)) is { } todo)
@@ -140,7 +147,7 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         uint zone = found[0].TerritoryId;
         return
         [
-            .. Setup(quest, stage, zone), .. stage == 0 ? FirstGear(quest, zone) : [], .. suppliers, .. GatheringGear(quest, items, zone),
+            .. Setup(questId, quest, stage, zone), .. stage == 0 ? FirstGear(quest, zone) : [], .. suppliers, .. GatheringGear(quest, items, zone),
             .. items.Select(x => Get(x, SourceOf(x)!.Value, zone, ShopOf(x))), .. found,
         ];
     }
@@ -427,12 +434,41 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
     });
 
     // A class unlock quest sets up the new class's gear right after it is accepted (345).
-    private StageTarget[] Setup(ExcelQuest quest, byte stage, uint territoryId) =>
+    private StageTarget[] Setup(ushort questId, ExcelQuest quest, byte stage, uint territoryId) =>
         territoryId is FieldZone.Bozja or FieldZone.Zadnor ? [EnterField(territoryId)]
         : stage == 1 && quest.ClassJobUnlock.RowId != 0
             ? [.. new[] { EInteractionType.CreateGearset, EInteractionType.EquipRecommended, EInteractionType.UpdateGearset }
                 .Select(x => Gear(x, territoryId))]
+            : stage == 0 && HasTrialLeve(quest)
+                ? [new(EInteractionType.SwitchClass, 0, territoryId, default)
+                {
+                    Setup = new(EInteractionType.SwitchClass, null, null, territoryId) { TargetClass = EExtendedClassJob.ConfiguredCombatJob },
+                }]
+                : Outfit(questId, quest, stage);
+
+    private StageTarget[] Outfit(ushort questId, ExcelQuest quest, byte stage)
+    {
+        IReadOnlyList<UsableItems.Pair> worn = WornOf(questId, quest);
+        if (worn.Any(x => x.Stage == stage))
+            return [.. worn.Where(x => x.Stage == stage).Select(x => Owned(EInteractionType.EquipItem, x.ItemId, AnyZone, skipMissing: false))];
+
+        // An unfinished relic or a job's own armor has to stay on (1119, 1052).
+        ExcelSheet<Item> items = gameData.GameData.GetExcelSheet<Item>()!;
+        return worn.Count > 0 && Stages(questId).LastOrDefault(x => x < stage) == worn.Max(x => x.Stage) &&
+               worn.All(x => items.GetRow(x.ItemId).ClassJobCategory.RowId == AllClasses)
+            ? [new(EInteractionType.EquipRecommended, 0, AnyZone, default) { Setup = new(EInteractionType.EquipRecommended, null, null, AnyZone) }]
             : [];
+    }
+
+    private IReadOnlyList<UsableItems.Pair> WornOf(ushort questId, ExcelQuest quest)
+    {
+        if (!_worn.TryGetValue(questId, out IReadOnlyList<UsableItems.Pair>? worn))
+            _worn[questId] = worn = quest.QuestParams.Any(x => x.ScriptInstruction.Data.Span.StartsWith("RITEM"u8)) &&
+                gameData.LoadScript(quest, out _) is { } script ? UsableItems.Worn(script, QuestSymbols.From(quest)) : [];
+        return worn;
+    }
+
+    private static bool HasTrialLeve(ExcelQuest quest) => quest.QuestParams.Any(x => x.ScriptInstruction.Data.Span.SequenceEqual("LEVE"u8));
 
     private StageTarget EnterField(uint territoryId) => new(EInteractionType.Interact, 0, territoryId, default)
     {
@@ -858,6 +894,7 @@ internal readonly record struct StageTarget(EInteractionType Type, uint DataId, 
 
     internal QuestStep ToStep() => new(Type, DataId == 0 ? null : DataId, Duty == null ? Position : null, TerritoryId)
     {
+        Comment = Type == EInteractionType.Instruction ? "Complete the trial levequest, by hand or with Battlevest." : null,
         ItemId = ItemId,
         GroundTarget = Ground,
         Emote = Emote,

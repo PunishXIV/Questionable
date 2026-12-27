@@ -31,7 +31,8 @@ internal sealed class QuestRegistry : IDisposable
     private readonly TerritoryData _territoryData;
     private CancellationTokenSource? _load;
     private Action? _afterLoad;
-    private List<Ready> _untested = [];
+    private QuestSet _tested = new([], []);
+    private QuestSet _withUntested = new([], []);
     private bool _showsUntested;
 
     public QuestRegistry(
@@ -114,12 +115,8 @@ internal sealed class QuestRegistry : IDisposable
             _logger.LogWarning("Bundled quests were not loaded, we have no quests!");
         AddUserDirectory(loaded, token);
         AddCurrentZones(loaded.Quests);
-        if (!empty)
-            loaded.Untested = Untested(loaded.Quests.ContainsKey, token);
-        loaded.ShowsUntested = _configuration.General.TryQuestsWithoutPath;
-        if (loaded.ShowsUntested)
-            AddUntested(loaded.Quests, loaded.Untested);
-        loaded.CfcSteps = FindCfcSteps(loaded.Quests);
+        loaded.Tested = new(loaded.Quests, FindCfcSteps(loaded.Quests));
+        loaded.WithUntested = empty ? loaded.Tested : AddUntested(loaded.Quests, token);
         return loaded;
     }
 
@@ -131,10 +128,9 @@ internal sealed class QuestRegistry : IDisposable
         _load = null;
         load.Dispose();
         _questValidator.Reset();
-        _quests = loaded.Quests;
-        _untested = loaded.Untested;
-        _showsUntested = loaded.ShowsUntested;
-        _cfcSteps = loaded.CfcSteps;
+        _tested = loaded.Tested;
+        _withUntested = loaded.WithUntested;
+        ShowQuests();
         foreach (ParsedQuest quest in loaded.Written)
             _jsonSchemaValidator.Enqueue(quest.QuestId, quest.Node);
         ValidateQuests();
@@ -155,34 +151,23 @@ internal sealed class QuestRegistry : IDisposable
     }
 
     // Written paths and the checked list always win.
-    private void AddUntested(Dictionary<ElementId, Quest> quests, List<Ready> untested)
+    private QuestSet AddUntested(Dictionary<ElementId, Quest> tested, CancellationToken token)
     {
-        int count = 0;
-        foreach (Ready quest in untested)
-        {
-            if (quests.TryAdd(quest.Id, new Quest { Id = quest.Id, Root = quest.Root, Info = quest.Info, Source = Quest.ESource.GameData }))
-                ++count;
-        }
-
-        _logger.LogInformation("Added {Count} untested quests without a path", count);
-    }
-
-    private List<Ready> Untested(Func<ElementId, bool> skip, CancellationToken token = default)
-    {
-        List<Ready> found = [];
+        Dictionary<ElementId, Quest> quests = new(tested);
         foreach (IQuestInfo info in _questData.GetAll())
         {
             token.ThrowIfCancellationRequested();
-            if (info.QuestId is not QuestId { Value: var id } || skip(info.QuestId) ||
+            if (info.QuestId is not QuestId { Value: var id } || tested.ContainsKey(info.QuestId) ||
                 QuestFunctions.IsQuestRemoved(info.QuestId) || _stageTargets.NeedsPath(id))
                 continue;
 
             QuestRoot root = ImplicitSteps.EmptyRoot(_stageTargets.Stages(id));
             if (ImplicitSteps.Fill(root, stage => _stageTargets.For(id, stage)))
-                found.Add(new(info.QuestId, root, info));
+                quests[info.QuestId] = new Quest { Id = info.QuestId, Root = root, Info = info, Source = Quest.ESource.GameData };
         }
 
-        return found;
+        _logger.LogInformation("Found {Count} untested quests without a path", quests.Count - tested.Count);
+        return new(quests, FindCfcSteps(quests));
     }
 
     private void AddCurrentZones(Dictionary<ElementId, Quest> quests)
@@ -220,19 +205,17 @@ internal sealed class QuestRegistry : IDisposable
     // Logging in, switching profiles and other plugins all change the setting.
     public void Update()
     {
-        if (!IsLoading && _showsUntested != _configuration.General.TryQuestsWithoutPath)
-            UpdateUntested();
+        if (IsLoading || _showsUntested == _configuration.General.TryQuestsWithoutPath)
+            return;
+
+        ShowQuests();
+        Reloaded?.Invoke(this, EventArgs.Empty);
     }
 
-    private void UpdateUntested()
+    private void ShowQuests()
     {
-        foreach (ElementId id in _quests.Values.Where(x => x.Source == Quest.ESource.GameData).Select(x => x.Id).ToList())
-            _quests.Remove(id);
         _showsUntested = _configuration.General.TryQuestsWithoutPath;
-        if (_showsUntested)
-            AddUntested(_quests, _untested);
-        _cfcSteps = FindCfcSteps(_quests);
-        Reloaded?.Invoke(this, EventArgs.Empty);
+        (_quests, _cfcSteps) = _showsUntested ? _withUntested : _tested;
     }
 
     private Loaded? ReadProject(CancellationToken token)
@@ -418,15 +401,14 @@ internal sealed class QuestRegistry : IDisposable
 
     internal sealed record ParsedQuest(ElementId QuestId, JsonNode Node, QuestRoot Root);
 
-    internal sealed record Ready(ElementId Id, QuestRoot Root, IQuestInfo Info);
+    internal sealed record QuestSet(Dictionary<ElementId, Quest> Quests, Dictionary<uint, (ElementId QuestId, QuestStep Step)> CfcSteps);
 
     internal sealed class Loaded
     {
         public Dictionary<ElementId, Quest> Quests { get; } = [];
         public List<ParsedQuest> Written { get; } = [];
-        public List<Ready> Untested { get; set; } = [];
-        public bool ShowsUntested { get; set; }
-        public Dictionary<uint, (ElementId QuestId, QuestStep Step)> CfcSteps { get; set; } = [];
+        public QuestSet Tested { get; set; } = new([], []);
+        public QuestSet WithUntested { get; set; } = new([], []);
         public CheckedQuests? Listed { get; set; }
     }
 

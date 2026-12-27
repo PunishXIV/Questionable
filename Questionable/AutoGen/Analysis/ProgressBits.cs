@@ -34,7 +34,7 @@ internal sealed class ProgressBits(LuaProto? accept, LuaProto? announce, QuestSy
         return _counts.Count == 1 ? _counts.Single() : null;
     }
 
-    private static LuaProto? Find(LuaProto proto, string name) =>
+    internal static LuaProto? Find(LuaProto proto, string name) =>
         string.Equals(proto.Name, name, StringComparison.Ordinal) ? proto : proto.Protos.Select(x => Find(x, name)).FirstOrDefault(x => x != null);
 
     private Tick? Read(LuaProto? function, byte stage, uint target)

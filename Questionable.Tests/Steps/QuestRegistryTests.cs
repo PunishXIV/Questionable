@@ -148,19 +148,33 @@ public sealed class QuestRegistryTests : IDisposable
         QuestInfo written = TestQuestInfo.Create(1), untested = TestQuestInfo.Create(2);
         Set("_configuration", configuration);
         Set("_logger", NullLogger<QuestRegistry>.Instance);
-        Set("_cfcSteps", new Dictionary<uint, (ElementId, QuestStep)>());
-        Set("_quests", new Dictionary<ElementId, Quest>
+        Dictionary<ElementId, Quest> tested = new()
         {
             [written.QuestId] = new() { Id = written.QuestId, Root = new(), Info = written, Source = Quest.ESource.ProjectDirectory },
-        });
-        Set("_untested", new List<QuestRegistry.Ready> { new(untested.QuestId, new(), untested) });
+        };
+        Set("_cfcSteps", new Dictionary<uint, (ElementId, QuestStep)>());
+        Set("_quests", tested);
+        Set("_tested", new QuestRegistry.QuestSet(tested, new() { [10] = Duty(written) }));
+        Set("_withUntested", new QuestRegistry.QuestSet(new(tested)
+        {
+            [untested.QuestId] = new() { Id = untested.QuestId, Root = new(), Info = untested, Source = Quest.ESource.GameData },
+        }, new() { [20] = Duty(untested) }));
+        int reloads = 0;
+        registry.Reloaded += (_, _) => ++reloads;
 
         foreach (bool on in new[] { false, true, false, true })
         {
             configuration.General.TryQuestsWithoutPath = on;
             registry.Update();
+            registry.Update();
             Assert.Equal(on ? 2 : 1, registry.AllQuests.Count());
+            Assert.Equal(on, registry.TryGetDutyByCfcId(20, out _));
         }
+
+        Assert.Equal(3, reloads);
+
+        static (ElementId, QuestStep) Duty(QuestInfo info) =>
+            (info.QuestId, new QuestStep(EInteractionType.Duty, null, null, 0) { DutyOptions = new() });
 
         void Set(string field, object value) =>
             typeof(QuestRegistry).GetField(field, BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(registry, value);

@@ -5,31 +5,11 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "$": "Switch to combat job",
-          "InteractionType": "SwitchClass",
-          "TargetClass": "ConfiguredCombatJob"
-        },
-        {
-          "Comment": "Accept Trial Leve",
-          "DataId": 1002384,
-          "Position": [228.30836, 222, 340.4614],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "Position": [317.90305, 228.5404, 267.53296],
-          "InteractionType": "Instruction",
-          "Comment": "Complete the Trial Levequest\nComplete manually or can use Battlevest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

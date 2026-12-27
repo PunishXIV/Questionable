@@ -47,6 +47,19 @@ public sealed class ImplicitStepsTests
         Assert.All(root.QuestSequence[0].Steps, x => Assert.Empty(x.CompletionQuestVariablesFlags));
     }
 
+    [Theory]
+    [InlineData("{\"Sequence\":1,\"Steps\":[]}", "Complete the trial levequest, by hand or with Battlevest.")]
+    [InlineData("{\"Sequence\":1,\"Comment\":\"Remove gear.\",\"Steps\":[]}", "Remove gear.")]
+    public void TrialLeve_OwnTipWins(string stage, string comment)
+    {
+        QuestRoot root = Root(stage);
+
+        Assert.True(ImplicitSteps.Fill(root, _ => [Near with { Type = EInteractionType.Instruction, DataId = 0 }]));
+
+        Assert.Equal((EInteractionType.Instruction, comment),
+            (Assert.Single(root.QuestSequence[0].Steps).InteractionType, root.QuestSequence[0].Steps[0].Comment));
+    }
+
     [Fact]
     public void SetupAlone_DoesNotFill() =>
         Assert.False(ImplicitSteps.Fill(Root("""{"Sequence":1,"Steps":[]}"""),
@@ -463,6 +476,40 @@ public sealed class ImplicitStepsTests
         Assert.Equal(["EquipItem 20388", "CreateGearset", "UseItem 20620", "EquipRecommended", "UpdateGearset", "AcceptQuest"], Steps(2560));
         Assert.Equal(["AcceptQuest"], Steps(3019));
         Assert.Equal(["AcceptQuest"], Steps(1055));
+    }
+
+    [GameDataFact]
+    public void QuestOutfit_OnAndOffAgain()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+        StageTargets stages = GameStages.Create(gameData);
+        string[] Gear(ushort id, byte stage) => [.. stages.For(id, stage).Select(x => x.Setup).OfType<QuestStep>().Select(x => $"{x.InteractionType} {x.ItemId} {x.TerritoryId}")];
+
+        Assert.Equal(["EquipItem 20596 1", "EquipItem 20597 1", "EquipItem 20598 1", "EquipItem 20599 1", "EquipItem 20600 1"], Gear(2496, 5));
+        Assert.Equal(["EquipRecommended  1"], Gear(2496, 6));
+        Assert.Empty(Gear(2496, 255));
+        Assert.Empty(Gear(574, 2)); // Worn again at stage 3
+        Assert.Equal(["EquipItem 2995 1", "EquipItem 3306 1"], Gear(574, 3));
+        Assert.Empty(Gear(1119, 11)); // A Relic Reborn (Bravura)
+        Assert.Empty(Gear(1052, 4)); // Looking the Part
+    }
+
+    [GameDataFact]
+    public void TrialLeve_WaitsAtItsStart()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+        StageTargets stages = GameStages.Create(gameData);
+        string[] Steps(ushort id, byte stage) => [.. stages.For(id, stage).Select(x => x.Setup ?? x.ToStep())
+            .Select(x => $"{x.InteractionType} {x.TargetClass} {x.DataId} {x.TerritoryId} {x.Position?.X:0}")];
+
+        Assert.Equal(["SwitchClass ConfiguredCombatJob  132 ", "AcceptQuest None 1000101 132 25"], Steps(220, 0));
+        Assert.Equal(["Interact None 1000105 148 55"], Steps(220, 1));
+        Assert.Equal(["Instruction None  148 -136"], Steps(220, 2));
+        Assert.Equal(["Instruction None  137 98"], Steps(14, 1));
+        Assert.Equal(["Instruction None  155 332"], Steps(16, 1));
+        Assert.DoesNotContain(stages.For(2106, 0), x => x.Setup != null); // Leves of Ishgard
     }
 
     [GameDataFact]

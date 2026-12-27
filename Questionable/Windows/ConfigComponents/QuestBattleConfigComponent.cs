@@ -43,6 +43,8 @@ internal sealed class QuestBattleConfigComponent : ConfigComponent, IDisposable
     private ImmutableList<(string Label, List<BattleInfo>)> _otherQuestBattles =
         ImmutableList<(string Label, List<BattleInfo>)>.Empty;
 
+    private bool _outdated = true;
+
     public QuestBattleConfigComponent(
         IDalamudPluginInterface pluginInterface,
         Configuration configuration,
@@ -59,15 +61,17 @@ internal sealed class QuestBattleConfigComponent : ConfigComponent, IDisposable
         _dataManager = dataManager;
         _classJobUtils = classJobUtils;
         _logger = logger;
-        _questRegistry.Reloaded += Reload;
+        _questRegistry.Reloaded += OnQuestsReloaded;
     }
 
     public void Dispose()
     {
-        _questRegistry.Reloaded -= Reload;
+        _questRegistry.Reloaded -= OnQuestsReloaded;
     }
 
-    public void Reload(object? sender = null, EventArgs? e = null)
+    private void OnQuestsReloaded(object? sender, EventArgs e) => _outdated = true;
+
+    private void ListBattles()
     {
         List<ElementId> questsWithMultipleBattles = _territoryData.GetAllQuestBattles()
             .GroupBy(x => x.QuestId)
@@ -226,6 +230,12 @@ internal sealed class QuestBattleConfigComponent : ConfigComponent, IDisposable
 
     public void DrawSection()
     {
+        if (_outdated)
+        {
+            ListBattles();
+            _outdated = false;
+        }
+
         bool useBossMod;
         using (QstWidgets.Section("Boss Mod"))
             useBossMod = DrawBossMod();

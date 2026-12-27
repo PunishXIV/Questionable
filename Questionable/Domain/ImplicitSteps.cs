@@ -128,7 +128,7 @@ internal static class ImplicitSteps
 
     private static void MoveSettings(QuestSequence sequence, QuestStep step)
     {
-        step.Comment = sequence.Comment;
+        step.Comment = sequence.Comment ?? step.Comment;
         step.TargetTerritoryId = sequence.TargetTerritoryId ?? step.TargetTerritoryId;
         sequence.Steps[0].DelaySecondsAtStart = sequence.DelaySecondsAtStart;
         step.CombatItemUse = sequence.CombatItemUse;

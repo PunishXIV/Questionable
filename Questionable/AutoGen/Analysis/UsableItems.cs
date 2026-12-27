@@ -13,6 +13,26 @@ internal static class UsableItems
         return usable.Length > 0 ? usable : [.. Named(script, "GetEventItems", symbols)];
     }
 
+    internal static IReadOnlyList<Pair> Worn(LuaProto script, QuestSymbols symbols)
+    {
+        List<Pair> worn = [];
+        byte stage = 0;
+        bool listed = false;
+        foreach (string name in ProgressBits.Find(script, "IsQualified") is { } function ? LuaSymbolWalk.Deep(function) : [])
+        {
+            if (listed && name.StartsWith("RITEM", StringComparison.Ordinal) && symbols.Value(name) is { } item and > 0)
+            {
+                worn.Add(new(stage, 0, item));
+                continue;
+            }
+
+            listed = string.Equals(name, "IsItemsEquipped", StringComparison.Ordinal);
+            stage = symbols.SequenceValue(name) ?? stage;
+        }
+
+        return [.. worn.Distinct()];
+    }
+
     private static IEnumerable<Pair> Named(LuaProto proto, string name, QuestSymbols symbols) =>
         string.Equals(proto.Name, name, StringComparison.Ordinal) ? Pairs(proto, symbols) : proto.Protos.SelectMany(x => Named(x, name, symbols));
 

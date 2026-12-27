@@ -5,30 +5,12 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 153,
-      "Steps": [
-        {
-          "$": "Switch to combat job",
-          "InteractionType": "SwitchClass",
-          "TargetClass": "ConfiguredCombatJob"
-        },
-        {
-          "Comment": "Accept Trial Leve",
-          "DataId": 1000823,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 153,
-      "Steps": [
-        {
-          "Position": [134.62703, 7.1539955, -51.938957],
-          "InteractionType": "Instruction",
-          "Comment": "Remove gear, or use an underleveled class.\nComplete Trial Leve to continue"
-        }
-      ]
+      "Comment": "Remove gear, or use an underleveled class.\nComplete Trial Leve to continue",
+      "Steps": []
     },
     {
       "Sequence": 255,
