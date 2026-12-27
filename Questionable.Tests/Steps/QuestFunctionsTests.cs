@@ -413,13 +413,11 @@ public sealed class QuestFunctionsTests
     }
 
     [Theory]
-    [InlineData(false, null, false, new[] { 1, 2 })]
-    [InlineData(true, null, false, new int[0])]
-    [InlineData(true, null, true, new int[0])]
-    [InlineData(true, false, false, new[] { 2 })]
-    [InlineData(false, true, true, new[] { 1 })]
-    [InlineData(false, false, true, new[] { 1, 2, 3, 4 })]
-    public void RoleQuests_FollowTheirSwitch(bool skipClass, bool? skipRole, bool later, int[] expected)
+    [InlineData(false, null, new[] { 1, 2 })]
+    [InlineData(true, null, new int[0])]
+    [InlineData(true, false, new[] { 2 })]
+    [InlineData(false, true, new[] { 1 })]
+    public void RoleQuests_FollowTheirSwitch(bool skipClass, bool? skipRole, int[] expected)
     {
         _state.CurrentClassJobId = (byte)Job.WAR;
         foreach ((ushort id, uint chapter) in new (ushort, uint)[] { (1, 76), (2, 136), (3, 154), (4, 178) })
@@ -427,7 +425,6 @@ public sealed class QuestFunctionsTests
                 .With(nameof(QuestInfo.NewGamePlusChapter), chapter)).Info);
         _configuration.Advanced.SkipClassJobQuests = skipClass;
         _configuration.Advanced.SkipRoleQuests = skipRole;
-        _configuration.Advanced.LaterRoleQuests = later;
 
         Assert.Equal(expected, _functions.GetPriorityQuests(onlyClassAndRoleQuests: true).Select(x => (int)x.Value));
     }
@@ -438,9 +435,9 @@ public sealed class QuestFunctionsTests
         foreach (QuestId id in QuestData.BasicUnlocks)
             _catalog.Add(TestQuestInfo.Create(id.Value));
 
-        Assert.Empty(_functions.GetPriorityQuests());
-        _configuration.Advanced.BasicUnlocks = true;
         Assert.Equal(QuestData.BasicUnlocks, _functions.GetPriorityQuests());
+        _configuration.Advanced.BasicUnlocks = false;
+        Assert.Empty(_functions.GetPriorityQuests());
     }
 
     [Fact]

@@ -227,8 +227,16 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
 
     private static readonly Dictionary<ushort, uint> UpgradeOptions = new()
     {
-        [4653] = 15700, [4726] = 15701, [4772] = 15704, [4807] = 15707, // Manderville weapons
-        [4731] = 15702, [4732] = 15703, [4768] = 15705, [4769] = 15706, [4803] = 15708, [4804] = 15709, // Splendorous tools
+        [4653] = 15700,
+        [4726] = 15701,
+        [4772] = 15704,
+        [4807] = 15707, // Manderville weapons
+        [4731] = 15702,
+        [4732] = 15703,
+        [4768] = 15705,
+        [4769] = 15706,
+        [4803] = 15708,
+        [4804] = 15709, // Splendorous tools
     };
 
     internal static string? UpgradeOption(ExcelSheet<Addon> texts, QuestId questId) =>

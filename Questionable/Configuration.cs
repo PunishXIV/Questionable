@@ -540,12 +540,10 @@ internal sealed class Configuration : IPluginConfiguration
         public bool ShowActionManager { get; set; }
         public bool ShowNewGamePlus { get; set; }
         public bool ShowHoveredItem { get; set; }
-        public bool LogQuestMarkers { get; set; }
         public bool SkipAetherCurrents { get; set; }
         public bool SkipClassJobQuests { get; set; }
         public bool? SkipRoleQuests { get; set; }
-        public bool LaterRoleQuests { get; set; }
-        public bool BasicUnlocks { get; set; }
+        public bool BasicUnlocks { get; set; } = true;
         public bool SkipARealmRebornHardModePrimals { get; set; }
         public bool SkipCrystalTowerRaids { get; set; }
         public bool SkipFeistyLittleChocobo { get; set; }

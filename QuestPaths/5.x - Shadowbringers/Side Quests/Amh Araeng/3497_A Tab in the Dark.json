@@ -1,0 +1,23 @@
+{
+  "$schema": "https://qstxiv.github.io/schema/quest-v2.json",
+  "Author": "Censored",
+  "QuestSequence": [
+    {
+      "Sequence": 0,
+      "Steps": []
+    },
+    {
+      "Sequence": 1,
+      "Position": [-448.69604, 22.65076, -137.51288],
+      "Steps": []
+    },
+    {
+      "Sequence": 2,
+      "Steps": []
+    },
+    {
+      "Sequence": 255,
+      "Steps": []
+    }
+  ]
+}

@@ -476,18 +476,10 @@ internal sealed class GeneralConfigComponent : ConfigComponent
             },
             _L("Turning this off isn't recommended if you queue with the Duty Finder or Party Finder: ARR, Heavensward and Stormblood (level 70) skills come from these quests."));
 
-        bool roleQuests = DrawPickUp(_L("Pick up role quests"),
+        DrawPickUp(_L("Pick up role quests"),
             () => Configuration.Advanced.SkipRoleQuests ?? Configuration.Advanced.SkipClassJobQuests,
             value => Configuration.Advanced.SkipRoleQuests = value,
             _L("The Shadowbringers role quests for your current job, until you finish one role's story."));
-
-        using (ImRaii.Disabled(!roleQuests))
-        using (ImRaii.PushIndent())
-        {
-            DrawCheck(_L("Also Endwalker and Dawntrail role quests"),
-                () => Configuration.Advanced.LaterRoleQuests,
-                value => Configuration.Advanced.LaterRoleQuests = value);
-        }
 
         DrawPickUp(_L("Pick up \"My Feisty Little Chocobo\""),
             () => Configuration.Advanced.SkipFeistyLittleChocobo,
@@ -558,7 +550,7 @@ internal sealed class GeneralConfigComponent : ConfigComponent
     };
 
     // The settings store "skip".
-    private bool DrawPickUp(string label, Func<bool> getSkip, Action<bool> setSkip, string help) =>
+    private void DrawPickUp(string label, Func<bool> getSkip, Action<bool> setSkip, string help) =>
         DrawCheck(label, () => !getSkip(), value => setSkip(!value), help);
 
     private void DrawRewardRedemption()

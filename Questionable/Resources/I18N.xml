@@ -1114,22 +1114,6 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/DebugConfigComponent.cs -->
-    <Key>Compare quest icons with the paths</Key>
-    <Value lang="en">Compare quest icons with the paths</Value>
-    <Value lang="ja-jp">クエストアイコンとパスを比較する</Value>
-    <Value lang="zh-cn">将任务图标与路径进行比较</Value>
-    <Value lang="zh-tw">將任務圖示與路徑進行比較</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/DebugConfigComponent.cs -->
-    <Key>At every step, writes down which targets show a quest icon, next to the target the path names. Quests run as usual. The file is marker-log.tsv in Questionable's config folder.</Key>
-    <Value lang="en">At every step, writes down which targets show a quest icon, next to the target the path names. Quests run as usual. The file is marker-log.tsv in Questionable's config folder.</Value>
-    <Value lang="ja-jp">各ステップで、クエストアイコンが表示されている対象と、パスが指定する対象を記録します。クエストの進行は変わりません。ファイルはQuestionableの設定フォルダーにあるmarker-log.tsvです。</Value>
-    <Value lang="zh-cn">在每个步骤记录显示任务图标的目标，以及路径指定的目标。任务照常进行。文件为 Questionable 配置文件夹中的 marker-log.tsv。</Value>
-    <Value lang="zh-tw">在每個步驟記錄顯示任務圖示的目標，以及路徑指定的目標。任務照常進行。檔案為 Questionable 設定資料夾中的 marker-log.tsv。</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/DebugConfigComponent.cs -->
     <Key>Draw additional status information</Key>
     <Value lang="en">Draw additional status information</Value>
     <Value lang="ja-jp">追加ステータス情報を表示</Value>
@@ -1255,14 +1239,6 @@
     <Value lang="ja-jp">現在のジョブの漆黒のヴィランズのロールクエストです。いずれかのロールの物語を終えるまで受注します。</Value>
     <Value lang="zh-cn">当前职业的暗影之逆焰职能任务，直到完成其中一个职能的剧情。</Value>
     <Value lang="zh-tw">目前職業的5.x職能任務，直到完成其中一個職能的劇情。</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
-    <Key>Also Endwalker and Dawntrail role quests</Key>
-    <Value lang="en">Also Endwalker and Dawntrail role quests</Value>
-    <Value lang="ja-jp">暁月のフィナーレと黄金のレガシーのロールクエストも受注する</Value>
-    <Value lang="zh-cn">也接取晓月之终途和金曦之遗辉的职能任务</Value>
-    <Value lang="zh-tw">也接取6.x和7.x的職能任務</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->

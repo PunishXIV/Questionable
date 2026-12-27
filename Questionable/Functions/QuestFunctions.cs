@@ -708,7 +708,7 @@ internal sealed class QuestFunctions
                             return roleQuests && !QuestData.FinalShadowbringersRoleQuests.Any(IsQuestComplete);
 
                         if (QuestData.AllRoleQuestChapters.Any(y => y.Contains(questInfo.NewGamePlusChapter)))
-                            return roleQuests && configuration.Advanced.LaterRoleQuests;
+                            return false;
 
                         return classQuests;
                     })

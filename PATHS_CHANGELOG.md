@@ -1,1 +1,1 @@
-- Bug fix: If you leave the Starlight Stalls during "Dashing through the Starlight" or "Sleigh Bells Ring", Questionable now goes back in. Before, it stopped with an error. -Kage
+- Feature: New paths for 30 side quests in Amh Araeng. -Censored

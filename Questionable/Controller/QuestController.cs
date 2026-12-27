@@ -59,7 +59,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
     private readonly Lock _progressLock = new();
     private readonly QuestFunctions _questFunctions;
     private readonly ClassJobUtils _classJobUtils;
-    private readonly MarkerLog _markerLog;
     private readonly QuestRegistry _questRegistry;
     private readonly QuestPriorityManager _priorityManager;
     private readonly QuestProgressTracker _tracker;
@@ -278,8 +277,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         PriorityPresets presets,
         AlliedSocietyQuestFunctions alliedSocietyQuests,
         QuestReporter reports,
-        ClassJobUtils classJobUtils,
-        MarkerLog markerLog)
+        ClassJobUtils classJobUtils)
         : base(chatGui, condition, serviceProvider, interruptHandler, toastClassifier,
             notificationMasterIpc.NotifyOnFailure, logger)
     {
@@ -288,7 +286,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         _gameFunctions = gameFunctions;
         _questFunctions = questFunctions;
         _classJobUtils = classJobUtils;
-        _markerLog = markerLog;
         _movementController = movementController;
         _mappingTheRealm = mappingTheRealm;
         _combatController = combatController;
@@ -1574,9 +1571,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
     protected override void OnTaskComplete(ITask task)
     {
-        if (task is Steps.Movement.Travel.Task travel && CurrentQuest is { } current)
-            _markerLog.Arrived(current, travel);
-
         if (task is WaitAtEnd.QuestCompleted completed)
         {
             if (_dailies != null && !_questFunctions.IsPriorityQuestDone(completed.ElementId))
