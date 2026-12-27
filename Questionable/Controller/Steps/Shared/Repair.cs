@@ -2,6 +2,7 @@ using ECommons.ExcelServices;
 using ECommons.UIHelpers.AddonMasterImplementations;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
+using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using Lumina.Excel.Sheets;
 using Questionable.Controller.Steps.Common;
@@ -147,9 +148,10 @@ internal static class Repair
                 return ETaskResult.StillRunning;
             _nextTry = DateTime.Now.AddSeconds(1);
 
-            if (GenericHelpers.TryGetAddonMaster<AddonMaster.SelectYesno>(out var yesno) && yesno.IsAddonReady)
+            AtkUnitBase* question = YesNoWindow.From(AgentId.Repair);
+            if (question != null)
             {
-                yesno.Yes();
+                new AddonMaster.SelectYesno((nint)question).Yes();
                 return ETaskResult.StillRunning;
             }
 

@@ -14,6 +14,14 @@ public sealed class PurchaseTests
     }
 
     [Fact]
+    public void ShortTomestones_NamesPriceAndCount()
+    {
+        Assert.Equal("Not enough Allagan Tomestone of Poetics to buy 3x Item: it costs 1500 and you have 1498.",
+            Purchase.TomestoneShortage(500, 3, 1498, "Item", "Allagan Tomestone of Poetics")?.English);
+        Assert.Null(Purchase.TomestoneShortage(500, 3, 1500, "Item", "Allagan Tomestone of Poetics"));
+    }
+
+    [Fact]
     public void KnightshopperOutOfGil_IsYourTurn()
     {
         Assert.Equal("Not enough gil to buy Leather Eyepatch. Knightshopper said: Insufficient Gil for Leather Eyepatch. Need 141, have 0.",

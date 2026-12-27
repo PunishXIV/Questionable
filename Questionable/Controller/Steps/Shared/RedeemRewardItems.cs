@@ -125,8 +125,11 @@ internal static class RedeemRewardItems
 
         private static readonly TimeSpan GiveUpAfter = TimeSpan.FromSeconds(30);
 
+        private static readonly TimeSpan Settle = TimeSpan.FromSeconds(1.5);
+
         private DateTime _giveUpAt;
         private DateTime _continueAt;
+        private DateTime? _settledAt;
         private bool _usedItem;
         private bool _refused;
         private int _itemCountBeforeUse;
@@ -216,6 +219,10 @@ internal static class RedeemRewardItems
                 _giveUpAt = DateTime.Now.Add(GiveUpAfter);
                 return ETaskResult.StillRunning;
             }
+
+            // A teleport right after using an item often fails.
+            if (used && (IsAnimationLocked() || DateTime.Now < (_settledAt ??= DateTime.Now + Settle)))
+                return ETaskResult.StillRunning;
 
             // A stop mid-cast must not hide the rest of the stack.
             if (!used)

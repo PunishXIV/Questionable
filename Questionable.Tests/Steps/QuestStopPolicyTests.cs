@@ -368,6 +368,20 @@ public sealed class QuestStopPolicyTests
         Assert.Empty(reports.Notified);
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void StuckLimit_PointsAtOwnPath(bool ownPath)
+    {
+        var reports = new Reports(notifySetting: false);
+        Quest quest = TestQuest();
+        Quest.ESource source = ownPath ? Quest.ESource.UserDirectory : Quest.ESource.DownloadedBundle;
+
+        reports.Policy.ReportStuckLimit(new Quest { Id = quest.Id, Root = quest.Root, Info = quest.Info, Source = source }, 3);
+
+        Assert.Equal(ownPath, Assert.Single(reports.Errors).Contains("your own Quests folder", StringComparison.Ordinal));
+    }
+
     private static Quest TestQuest()
     {
         Quest quest = QuestTestData.CreateQuest(new QuestId(500), QuestTestData.Seq(0, new QuestStep()));

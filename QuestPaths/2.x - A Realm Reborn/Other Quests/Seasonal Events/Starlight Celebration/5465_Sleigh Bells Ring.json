@@ -7,6 +7,18 @@
       "TerritoryId": 1384,
       "Steps": [
         {
+          "DataId": 1058468,
+          "Position": [-53.97119, 5.798081, -100.93848],
+          "TerritoryId": 133,
+          "InteractionType": "Interact",
+          "TargetTerritoryId": 1384,
+          "SkipConditions": {
+            "StepIf": {
+              "InTerritory": [1384]
+            }
+          }
+        },
+        {
           "DataId": 1058433,
           "InteractionType": "AcceptQuest",
           "Mount": false
@@ -18,6 +30,18 @@
       "TerritoryId": 1384,
       "Steps": [
         {
+          "DataId": 1058468,
+          "Position": [-53.97119, 5.798081, -100.93848],
+          "TerritoryId": 133,
+          "InteractionType": "Interact",
+          "TargetTerritoryId": 1384,
+          "SkipConditions": {
+            "StepIf": {
+              "InTerritory": [1384]
+            }
+          }
+        },
+        {
           "DataId": 1058440,
           "InteractionType": "Interact",
           "Mount": false
@@ -28,6 +52,18 @@
       "Sequence": 2,
       "TerritoryId": 1384,
       "Steps": [
+        {
+          "DataId": 1058468,
+          "Position": [-53.97119, 5.798081, -100.93848],
+          "TerritoryId": 133,
+          "InteractionType": "Interact",
+          "TargetTerritoryId": 1384,
+          "SkipConditions": {
+            "StepIf": {
+              "InTerritory": [1384]
+            }
+          }
+        },
         {
           "DataId": 1058438,
           "InteractionType": "Interact",
@@ -69,6 +105,18 @@
       "Sequence": 3,
       "TerritoryId": 1384,
       "Steps": [
+        {
+          "DataId": 1058468,
+          "Position": [-53.97119, 5.798081, -100.93848],
+          "TerritoryId": 133,
+          "InteractionType": "Interact",
+          "TargetTerritoryId": 1384,
+          "SkipConditions": {
+            "StepIf": {
+              "InTerritory": [1384]
+            }
+          }
+        },
         {
           "DataId": 1058440,
           "InteractionType": "Interact",

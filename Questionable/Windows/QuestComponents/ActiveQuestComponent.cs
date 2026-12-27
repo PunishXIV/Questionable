@@ -406,12 +406,12 @@ internal sealed partial class ActiveQuestComponent
             return;
 
         const int maxRows = 10;
-        float scale = ImGuiHelpers.GlobalScale;
-        Genesis.Widgets.Section(_L("In your journal"));
-        using ImRaii.StyleDisposable spacing = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, ImGui.GetStyle().ItemSpacing with { Y = 2f * scale });
+        if (!QstWidgets.SavedSection(_L("In your journal"), "TrackedQuests"))
+            return;
+
+        using ImRaii.StyleDisposable spacing = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, ImGui.GetStyle().ItemSpacing with { Y = QstWidgets.ListRowGap });
         using ImRaii.ChildDisposable child = ImRaii.Child("##trackedQuests",
-            new Vector2(Genesis.Widgets.Available, (ImGui.GetTextLineHeight() + 12f * scale) * Math.Min(trackedQuests.Count, maxRows)),
-            border: false);
+            new Vector2(Genesis.Widgets.Available, QstWidgets.ListHeight(Math.Min(trackedQuests.Count, maxRows))), border: false);
         if (!child)
             return;
 
@@ -425,12 +425,8 @@ internal sealed partial class ActiveQuestComponent
             questFunctions.PopulatePrereqCache(info.QuestId.Value, info);
         (_, string[]? reasons) = questFunctions.IsQuestLocked(info.QuestId);
         (_, _, string status) = uiUtils.GetQuestStyle(info.QuestId);
-        bool hidden = questFunctions.IsQuestAccepted(info.QuestId) &&
-                      QuestManager.Instance()->GetQuestById(info.QuestId.Value)->IsHidden;
         string tooltip = $"{info.Name} ({info.QuestId})\n" +
-                         (reasons is { Length: > 0 } ? status + "\n  " + string.Join("\n  ", reasons)
-                             : hidden ? _L("This quest is accepted, but is hidden in your Journal.")
-                             : status);
+                         (reasons is { Length: > 0 } ? status + "\n  " + string.Join("\n  ", reasons) : status);
         if (QstWidgets.ListRow($"Tracked{info.QuestId}", _LF("Lv {0}", info.Level), info.Name,
                 status.Split('\n')[0].TrimEnd(':'), 50f * ImGuiHelpers.GlobalScale, tooltip: tooltip))
             AgentQuestJournal.Instance()->OpenForQuest(info.QuestId.Value, type: 1);
@@ -451,7 +447,7 @@ internal sealed partial class ActiveQuestComponent
         for (int i = questManager->NormalQuests.Length - 1; i >= 0; --i)
             if (questData.TryGetQuestInfo(QuestId.FromRowId(questManager->NormalQuests[i].QuestId), out var info) && !quests.Contains(info))
                 quests = quests.Append(info);
-        return quests.ToImmutableList();
+        return quests.Where(x => !questFunctions.IsQuestHidden(x.QuestId)).ToImmutableList();
     }
 
     private void DrawQuestNames(QuestController.QuestProgress currentQuest,
@@ -848,7 +844,6 @@ internal sealed partial class ActiveQuestComponent
 
     private void DrawStopRows()
     {
-        using ImRaii.DisabledDisposable disabled = ImRaii.Disabled(!questController.IsRunning);
         (string Label, bool On, Action<bool> Set)[] stops =
         [
             (_L("After this quest"), questController.StopAfterCurrentQuest, x => questController.StopAfterCurrentQuest = x),
@@ -857,6 +852,11 @@ internal sealed partial class ActiveQuestComponent
             (_L("After the next aetheryte"), questController.StopAfterAttune, x => questController.StopAfterAttune = x),
         ];
         string[] on = [.. stops.Where(x => x.On).Select(x => x.Label)];
+        int chosen = on.Length + (questController.EndActionOnce != null ? 1 : 0);
+        if (!QstWidgets.SavedSection(_L("When to stop"), "Stopping", chosen > 0 ? chosen : null, defaultOpen: false))
+            return;
+
+        using ImRaii.DisabledDisposable disabled = ImRaii.Disabled(!questController.IsRunning);
         Genesis.Widgets.ComboRow(_L("Stop early"), on.Length switch { 0 => _L("No"), 1 => on[0], _ => _LF("{0} chosen", on.Length) }, () =>
         {
             foreach ((string label, bool isOn, Action<bool> set) in stops)

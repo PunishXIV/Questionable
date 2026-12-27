@@ -1,7 +1,7 @@
 import { env, exports } from "cloudflare:workers";
 import { beforeEach, describe, expect, it } from "vitest";
 import { prune } from "../src/index";
-import { atLeast, errorGroup, hasReportTxt, MAX_ZIP_BYTES, parseSummary, readZipText } from "../src/logs";
+import { atLeast, errorGroup, hasReportTxt, MAX_ZIP_BYTES, parseSummary, readZipText, ZIPS_PER_PROBLEM } from "../src/logs";
 import { zip } from "./zip";
 
 const CHARACTER = "c".repeat(64);
@@ -148,6 +148,85 @@ describe("zip uploads", () => {
     expect(hasReportTxt(QST_ZIP)).toBe(true);
     expect(hasReportTxt(DOTNET_ZIP)).toBe(true);
     expect(hasReportTxt(new TextEncoder().encode("PK\x03\x04 report.txt"))).toBe(false);
+  });
+});
+
+describe("zip cap", () => {
+  const hovering = (quest: number, zone = 153, name = "South Shroud") => upload(summaryZip({
+    error: `MappingTheRealm couldn't reach ${name} (${zone}) (PathToInteractableById): Step 1/1: local navigation stopped following the path at <${quest}, 2, 3>. No landable position within interaction range was reached.`,
+  }), `quest=${quest}&character=${CHARACTER}&kind=mtr&version=16.1.0.1`);
+  const codeOf = async (response: Response) => (await response.json<{ code: string }>()).code;
+  const files = async () => (await env.ZIPS.list()).objects.map(x => x.key);
+
+  it("keeps a few zips per problem and zone, and every report", async () => {
+    const kept = [];
+    for (let quest = 1; quest <= ZIPS_PER_PROBLEM; quest++) {
+      kept.push(await codeOf(await hovering(quest)));
+    }
+    const extra = await codeOf(await hovering(2, 153, "Forêt du sud"));
+    expect(extra).toMatch(/^[A-HJKMNP-Z2-9]{6}$/);
+    expect((await files()).sort()).toEqual([...kept].sort());
+
+    const viewer = await token("knightmore", "viewer");
+    const list = async (query: string) => (await admin(`/v2/admin/logs${query}`, viewer)).json<{ zips: { code: string; stored: number }[]; total: number }>();
+    expect((await list("")).total).toBe(ZIPS_PER_PROBLEM);
+    expect((await list("?quest=2")).zips.map(x => x.stored).sort()).toEqual([0, 1]);
+    expect((await list(`?code=${extra}`)).zips).toMatchObject([{ code: extra, stored: 0 }]);
+    const download = await admin(`/v2/admin/logs/${extra}`, viewer);
+    expect(new Uint8Array(await download.arrayBuffer())).toEqual(new Uint8Array(await (await env.ZIPS.get(kept[1]))!.arrayBuffer()));
+  });
+
+  it("counts other zones, problems and kinds apart", async () => {
+    for (let quest = 1; quest <= ZIPS_PER_PROBLEM + 1; quest++) {
+      await hovering(quest);
+      await upload(summaryZip({ error: "Unable to use action Trample" }), `quest=${quest}&character=${CHARACTER}&kind=step`);
+      await upload(QST_ZIP);
+    }
+    const before = (await files()).length;
+    expect(before).toBe(ZIPS_PER_PROBLEM + 2 * (ZIPS_PER_PROBLEM + 1));
+    await hovering(1, 1187, "Urqopacha");
+    await upload(summaryZip({ error: "MappingTheRealm couldn't reach South Shroud (153) (PathToInteractableById): No MappingTheRealm route was found to T153." }));
+    await upload(summaryZip({ error: "MappingTheRealm couldn't reach South Shroud (153) (PathToInteractableById): Something new." }));
+    expect(await files()).toHaveLength(before + 3);
+    const { results } = await env.DB.prepare("SELECT DISTINCT problem FROM zips WHERE problem IS NOT NULL ORDER BY problem").all<{ problem: string }>();
+    expect(results.map(x => x.problem)).toEqual([
+      "MappingTheRealm couldn't reach South Shroud (#) (PathToInteractableById): Something new. | 153",
+      "landing | 1187", "landing | 153", "no route | 153",
+    ]);
+  });
+
+  it("starts keeping zips again once they are deleted", async () => {
+    const kept = [];
+    for (let quest = 1; quest <= ZIPS_PER_PROBLEM; quest++) {
+      kept.push(await codeOf(await hovering(quest)));
+    }
+    const extra = await codeOf(await hovering(9));
+    const owner = await token("kage", "admin");
+    for (const code of kept.slice(1)) {
+      await admin(`/v2/admin/logs/${code}`, owner, { method: "DELETE" });
+    }
+    expect((await admin(`/v2/admin/logs/${extra}`, owner)).status).toBe(200);
+    await admin(`/v2/admin/logs/${kept[0]}`, owner, { method: "DELETE" });
+    expect((await env.DB.prepare("SELECT code FROM zips").all()).results).toEqual([]);
+    const next = await codeOf(await hovering(9));
+    expect(await files()).toEqual([next]);
+  });
+});
+
+describe("zip cap cleanup", () => {
+  it("keeps newer reports when the kept zips expire", async () => {
+    const send = async () => (await (await upload(summaryZip({ territory: 153, error: "No complete path" }))).json<{ code: string }>()).code;
+    for (let i = 0; i < ZIPS_PER_PROBLEM; i++) {
+      await send();
+    }
+    await env.DB.prepare("UPDATE zips SET created_at = ?").bind(Date.now() - 31 * DAY).run();
+    const extra = await send();
+    await prune(env, Date.now());
+    const { code: other } = await (await upload(QST_ZIP)).json<{ code: string }>();
+    await admin(`/v2/admin/logs/${other}`, await token("kage", "admin"), { method: "DELETE" });
+    const next = await send();
+    const { results } = await env.DB.prepare("SELECT code, stored FROM zips ORDER BY stored").all();
+    expect(results).toEqual([{ code: extra, stored: 0 }, { code: next, stored: 1 }]);
   });
 });
 

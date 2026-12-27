@@ -51,6 +51,19 @@ public sealed class RuntimeConfigurationTests : IDisposable
     }
 
     [Fact]
+    public void OpenSections_StayOutOfProfiles()
+    {
+        _configuration.CreateProfile("Alt");
+        _configuration.ActivateProfile("Alt");
+        _configuration.OpenSections["Stopping"] = true;
+
+        Configuration saved = JsonConvert.DeserializeObject<Configuration>(JsonConvert.SerializeObject(_configuration))!;
+
+        Assert.True(saved.OpenSections["Stopping"]);
+        Assert.Empty(saved.Profiles["Alt"]);
+    }
+
+    [Fact]
     public void OldInstanceCleanup_KeepsReplacement()
     {
         Configuration replacement = new();

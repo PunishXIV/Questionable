@@ -15,6 +15,20 @@ internal static class QstWidgets
     public static bool SectionHeader(string label, string id, int? count = null, bool defaultOpen = true) =>
         Genesis.Widgets.FoldSection($"{label}{(count is { } number ? string.Create(CultureInfo.CurrentCulture, $" ({number})") : "")}###{id}", defaultOpen);
 
+    public static bool SavedSection(string label, string id, int? count = null, bool defaultOpen = true)
+    {
+        Configuration configuration = Configuration.Instance();
+        bool wasOpen = configuration.OpenSections.GetValueOrDefault(id, defaultOpen);
+        bool open = SectionHeader(label, id, count, wasOpen);
+        if (open != wasOpen)
+        {
+            configuration.OpenSections[id] = open;
+            configuration.Save();
+        }
+
+        return open;
+    }
+
     public static void TitleBarPill(string text, Vector4 color, string windowTitle, bool alignCenter = true)
     {
         float frameHeight = ImGui.GetFrameHeight();
@@ -45,6 +59,12 @@ internal static class QstWidgets
         return Genesis.Widgets.Check("", ref value);
     }
 
+    private static float ListRowPadding => Genesis.Theme.UseDalamudTheme ? 0f : 5f * ImGuiHelpers.GlobalScale;
+
+    public static float ListRowGap => Genesis.Theme.UseDalamudTheme ? ImGui.GetStyle().ItemSpacing.Y : 2f * ImGuiHelpers.GlobalScale;
+
+    public static float ListHeight(int rows) => (ImGui.GetTextLineHeight() + ListRowPadding * 2f + ListRowGap) * rows;
+
     public static bool ListRow(string id, string left, string middle, string right, float leftWidth, bool current = false, string? tooltip = null)
     {
         float scale = ImGuiHelpers.GlobalScale;
@@ -52,10 +72,10 @@ internal static class QstWidgets
         float padding = 8f * scale;
         float width = Genesis.Widgets.Available;
         Vector2 pos = ImGui.GetCursorScreenPos();
-        bool clicked = Genesis.Widgets.ListRow(id, line + 10f * scale, current);
+        bool clicked = Genesis.Widgets.ListRow(id, line + ListRowPadding * 2f, current);
         bool hovered = ImGui.IsItemHovered();
         ImDrawListPtr drawList = ImGui.GetWindowDrawList();
-        float top = pos.Y + 5f * scale;
+        float top = pos.Y + ListRowPadding;
         float rightWidth = ImGui.CalcTextSize(right).X;
         float room = width - leftWidth - rightWidth - padding * 3f;
         Vector4 text = current ? QstTheme.Accent : QstTheme.Text;

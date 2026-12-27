@@ -5,6 +5,7 @@ export const MAX_ZIP_BYTES = 10 * 1024 * 1024;
 const ZIP_RETENTION_DAYS = 30;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const LIST_LIMIT = 100;
+export const ZIPS_PER_PROBLEM = 3;
 // No 0/O, 1/I/L: players read the code off the chat and type it into Discord.
 const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const VERSION = /^\d{1,5}(\.\d{1,5}){1,3}$/;
@@ -12,7 +13,7 @@ const VERSION = /^\d{1,5}(\.\d{1,5}){1,3}$/;
 const MIN_VERSION = "16.1.0.0";
 const ZIP_KINDS = ["path", "mtr", "death", "step", "other", "artisan", "autoduty", "feesh", "gatherchill", "knightshopper", "vnavmesh"] as const;
 
-const ZIP_COLUMNS = "code, quest_id, kind, version, size, created_at, sequence, step, path, interaction, territory, task, error, error_group";
+const ZIP_COLUMNS = "code, quest_id, kind, version, size, created_at, sequence, step, path, interaction, territory, task, error, error_group, stored";
 // report.json is a few hundred bytes; anything far bigger isn't ours.
 const MAX_SUMMARY_BYTES = 64 * 1024;
 const MAX_ERROR_LENGTH = 4000;
@@ -34,6 +35,7 @@ interface ZipRow {
   task: string | null;
   error: string | null;
   error_group: string | null;
+  stored: number;
 }
 
 // The fields of the zip's report.json the Worker keeps; quest, kind and version come from the query, as before.
@@ -205,6 +207,14 @@ export function errorGroup(error: string | null): string | null {
   return group.length > 0 ? group : null;
 }
 
+// One statement: with a separate count, uploads at the same moment could all be left out.
+async function leaveOut(env: Env, code: string): Promise<boolean> {
+  const { meta } = await env.DB.prepare(`UPDATE zips SET stored = 0 WHERE code = ?
+    AND (SELECT COUNT(*) FROM zips kept WHERE kept.problem = zips.problem AND kept.stored = 1) > ?`)
+    .bind(code, ZIPS_PER_PROBLEM).run();
+  return meta.changes > 0;
+}
+
 export async function postZip(request: Request, env: Env, url: URL,
   hashCharacter: (character: string) => Promise<string>, onStored?: (zip: ZipNotice) => void): Promise<Response> {
   // Errors between quests have no quest.
@@ -248,6 +258,9 @@ export async function postZip(request: Request, env: Env, url: URL,
       .run();
     if (inserted.meta.changes === 1) {
       try {
+        if (await leaveOut(env, code)) {
+          return json({ code });
+        }
         await env.ZIPS.put(code, bytes, { httpMetadata: { contentType: "application/zip" } });
       } catch (error) {
         await env.DB.prepare("DELETE FROM zips WHERE code = ?").bind(code).run();
@@ -331,6 +344,9 @@ export async function listZips(env: Env, params: URLSearchParams): Promise<Respo
     return filters;
   }
   const { where, binds } = filters;
+  if (!params.has("quest") && !params.has("group")) {
+    where.push("stored = 1");
+  }
   const total = await env.DB.prepare(`SELECT COUNT(*) AS n FROM zips ${where.length > 0 ? `WHERE ${where.join(" AND ")}` : ""}`)
     .bind(...binds).first<number>("n");
   // created_at:code of the last zip on the previous page; the code keeps zips from the same millisecond apart.
@@ -371,7 +387,14 @@ export async function listGroups(env: Env, params: URLSearchParams): Promise<Res
 }
 
 export async function downloadZip(env: Env, code: string): Promise<Response> {
-  const object = /^[A-Z0-9]{6}$/.test(code) ? await env.ZIPS.get(code) : null;
+  if (!/^[A-Z0-9]{6}$/.test(code)) {
+    return json({ error: "not found" }, 404);
+  }
+  const kept = await env.DB.prepare(`
+    SELECT other.code FROM zips own JOIN zips other ON other.problem = own.problem AND other.stored = 1
+    WHERE own.code = ? AND own.stored = 0
+    ORDER BY other.quest_id IS own.quest_id DESC, other.created_at DESC LIMIT 1`).bind(code).first<string>("code");
+  const object = await env.ZIPS.get(kept ?? code);
   if (!object) {
     return json({ error: "not found" }, 404);
   }
@@ -389,8 +412,13 @@ export async function deleteZip(env: Env, code: string): Promise<Response> {
   }
   // Object first: a row left behind is still pruned after 30 days, an orphaned object never is.
   await env.ZIPS.delete(code);
-  const { meta } = await env.DB.prepare("DELETE FROM zips WHERE code = ?").bind(code).run();
-  return meta.changes > 0 ? json({ deleted: code }) : json({ error: "not found" }, 404);
+  const deleted = await env.DB.prepare("DELETE FROM zips WHERE code = ? RETURNING problem, stored").bind(code)
+    .first<{ problem: string | null; stored: number }>();
+  if (deleted?.stored === 1 && deleted.problem !== null) {
+    await env.DB.prepare(`DELETE FROM zips WHERE problem = ?1 AND stored = 0
+      AND NOT EXISTS (SELECT 1 FROM zips kept WHERE kept.problem = ?1 AND kept.stored = 1)`).bind(deleted.problem).run();
+  }
+  return deleted ? json({ deleted: code }) : json({ error: "not found" }, 404);
 }
 
 export async function pruneZips(env: Env, now: number): Promise<void> {

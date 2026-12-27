@@ -14,6 +14,10 @@
     },
     {
       "Sequence": 2,
+      "Steps": []
+    },
+    {
+      "Sequence": 3,
       "DialogueChoices": [
         {
           "Prompt": "TEXT_AKTKZE006_04245_Q1_000_000",

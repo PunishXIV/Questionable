@@ -138,7 +138,7 @@ internal sealed class MovementController
 
     private Task GoNear(DestinationData destination, MappingTheRealmIpc.MovementOptions? options) =>
         mappingTheRealm.TravelNear(destination.TerritoryId, destination.Position, destination.StopDistance,
-            destination.VerticalStopDistance < float.MaxValue, options);
+            destination.VerticalStopDistance < float.MaxValue, options, gameFunctions.IsQuestMount(GameFunctions.GetMountId()));
 
     // Combat plugins never attack from a mount (1121), and MappingTheRealm can't land at an enemy in water.
     internal static MappingTheRealmIpc.MovementOptions? OptionsFor(EMovementType type, bool mayRide = false, bool mayLand = false) =>

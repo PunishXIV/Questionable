@@ -38,7 +38,9 @@ internal sealed class QuickAccessComponent
 
     public void Draw()
     {
-        Genesis.Widgets.Section(_L("Start something else"));
+        if (!QstWidgets.SavedSection(_L("Start something else"), "QuickAccess"))
+            return;
+
         bool loggedIn = objectTable[0] != null;
         bool ticked = configuration.Dailies.Societies.Count > 0;
         if (DrawAction(_L("Society dailies"),

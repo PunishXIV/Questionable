@@ -195,9 +195,10 @@ internal static class JobGear
                 return ETaskResult.StillRunning;
             _nextTry = DateTime.Now.AddSeconds(1);
 
-            if (GenericHelpers.TryGetAddonMaster<AddonMaster.SelectYesno>(out var yesno) && yesno.IsAddonReady)
+            AtkUnitBase* question = YesNoWindow.FromNpc();
+            if (question != null)
             {
-                yesno.Yes();
+                new AddonMaster.SelectYesno((nint)question).Yes();
                 return ETaskResult.StillRunning;
             }
 

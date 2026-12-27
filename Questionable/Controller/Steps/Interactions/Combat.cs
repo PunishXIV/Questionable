@@ -1,11 +1,11 @@
-﻿using Questionable.Controller.Steps.Shared;
+﻿using Questionable.Controller.CombatModules;
+using Questionable.Controller.Steps.Shared;
 namespace Questionable.Controller.Steps.Interactions;
 
 internal static class Combat
 {
     internal sealed class Factory() : ITaskFactory
     {
-        private const ushort Mount128Id = 128;
         private const ushort Mount147Id = 147;
 
         public IEnumerable<ITask> CreateAllTasks(Quest quest, QuestSequence sequence, QuestStep step)
@@ -15,7 +15,7 @@ internal static class Combat
             if (!step.EnemySpawnType.HasValue)
                 throw new ArgumentException($"{nameof(step.EnemySpawnType)} is missing", nameof(step));
 
-            if (GameFunctions.GetMountId() != Mount128Id &&
+            if (GameFunctions.GetMountId() != MagitekArmorModule.MountId &&
                 GameFunctions.GetMountId() != Mount147Id)
             {
                 yield return new MountStep.UnmountTask();

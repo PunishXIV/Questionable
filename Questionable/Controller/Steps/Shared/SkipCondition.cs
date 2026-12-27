@@ -59,6 +59,7 @@ internal static class SkipCondition
         IReadOnlyList<GatheredItem>? FishAhead = null,
         bool SkipWhenOwned = false) : ITask
     {
+        public bool ShouldRedoOnInterrupt() => true;
         public override string ToString() => "CheckSkip";
     }
 

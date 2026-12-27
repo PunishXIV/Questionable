@@ -280,7 +280,9 @@ internal static class UseItem
             _approaches++;
             logger.LogInformation("Too far away to use item {ItemId} on {DataId}, moving closer ({Attempt}/{Max})",
                 ItemId, Task.DataId, _approaches, MaxApproaches);
-            movementController.NavigateTo(EMovementType.Quest, target.BaseId, target.Position, new() { StopDistance = 2f });
+            // MappingTheRealm finds no way to an object well above the ground (1257).
+            movementController.NavigateTo(EMovementType.Quest, null, target.Position,
+                new() { StopDistance = 3f, VerticalStopDistance = float.MaxValue });
             return true;
         }
 
