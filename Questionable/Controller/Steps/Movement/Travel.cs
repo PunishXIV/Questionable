@@ -67,7 +67,7 @@ internal static class Travel
         step.InteractionType is EInteractionType.Interact or EInteractionType.AcceptQuest or EInteractionType.CompleteQuest
             or EInteractionType.SinglePlayerDuty or EInteractionType.PurchaseItem or EInteractionType.UnlockTaxiStand
             ? StandingSpot.Farthest
-            : 2.5f;
+            : 2f;
 
     internal sealed record Task(uint TerritoryId, Vector3? Position, uint? DataId, float Range = 0, bool Walk = false,
         uint? Leader = null, bool OnFoot = false, uint[]? AnyOf = null, float StopWithin = 0, bool Redo = false,
@@ -102,6 +102,7 @@ internal static class Travel
         {
             UseMount = false,
             UseSprint = false,
+            UseJumps = false,
             UseAetherytes = false,
             UseAethernet = false,
             UseWarps = false,
@@ -144,6 +145,9 @@ internal static class Travel
         private bool _standTried;
         private bool _standing;
         private bool _retried;
+        private bool _needsJumps;
+        private bool _withoutJumps;
+        private Route? _jumps;
         private DateTime? _leftOpening;
         private DateTime? _missingSince;
 
@@ -157,6 +161,8 @@ internal static class Travel
             _ticketTried = false;
             _standTried = false;
             _retried = false;
+            _needsJumps = false;
+            _jumps = null;
             _leaderAt = null;
             _stoodAt = null;
             _spots = null;
@@ -234,6 +240,7 @@ internal static class Travel
             _started = false;
             _onTicket = false;
             _standing = false;
+            _withoutJumps = false;
             _waiting = true;
             _readyAfter = DateTime.Now + settle;
         }
@@ -242,7 +249,7 @@ internal static class Travel
         private void TryGo()
         {
             if (DateTime.Now < _readyAfter || mappingTheRealm.IsMeshBuilding() ||
-                _spots is { IsCompleted: false } && DateTime.Now - _readyAfter < SpotWait)
+                _spots is { IsCompleted: false } && DateTime.Now - _readyAfter < SpotWait || _needsJumps && AwaitsJumps())
                 return;
             // There is no route out of a duty (261, 1640).
             if (WaitsInDuty(condition[ConditionFlag.BoundByDuty], clientState.TerritoryType == Task.TerritoryId))
@@ -257,6 +264,8 @@ internal static class Travel
 
             bool questMount = OnQuestMount;
             bool here = clientState.TerritoryType == Task.TerritoryId;
+            if (!here)
+                mappingTheRealm.BuildZone(Task.TerritoryId);
 
             if (!_ticketTried && !questMount && !gameFunctions.IsMountOrSprintBlocked() && HasTicket() &&
                 UsesVesperTicket(Task.TerritoryId, Task.Position, clientState.TerritoryType))
@@ -306,6 +315,9 @@ internal static class Travel
             // Follow steps fail when you outrun the NPC.
             else if (Task.Walk && here)
                 options = WalkOptions;
+            if (HasCompany(Task, _escort))
+                options = (options ?? new()) with { UseJumps = false };
+            _withoutJumps = options?.UseJumps == false;
             if (Task.StayInZone)
                 options = (options ?? new()) with { UseAetherytes = false, UseWarps = false, UseChocoboPorter = false, StayInZone = here };
             if (!_standTried && !_escort && !questMount && Stands(Task))
@@ -319,7 +331,7 @@ internal static class Travel
                 }
 
                 logger.LogInformation("Going to a spot near {DataId}", Task.DataId);
-                _route = mappingTheRealm.TravelBeside(Task.TerritoryId, Task.Position!.Value, Spots, options);
+                _route = mappingTheRealm.TravelBeside(Task.TerritoryId, Task.Position!.Value, Task.DataId!.Value, Spots, options);
                 return;
             }
 
@@ -331,6 +343,21 @@ internal static class Travel
                 : mappingTheRealm.Travel(Task.TerritoryId, UseId ? null : Task.Position, Task.DataId, Task.Range, options, questMount);
         }
 
+        // MappingTheRealm walks a zone before its jumps are known, and then finds no route that needs one.
+        private bool AwaitsJumps()
+        {
+            if (!mappingTheRealm.LacksJumps())
+                return false;
+            if (mappingTheRealm.GetMeshBuild() != null)
+                return true;
+
+            _jumps ??= mappingTheRealm.BuildJumps();
+            return !_jumps.IsCompleted;
+        }
+
+        // A drop leaves the NPC behind.
+        internal static bool HasCompany(Task task, bool escort) => escort || task.Walk && (task.Leader != null || task.StayInZone);
+
         internal static bool Stands(Task task) =>
             task is { DataId: >= 1_000_000 and < 2_000_000, Position: not null, Range: 0, Walk: false };
 
@@ -341,10 +368,11 @@ internal static class Travel
 
         private Vector3[] Spots()
         {
-            if (objectTable[0]?.Position is not { } here || Goal is not { } npc)
+            if (clientState.TerritoryType != Task.TerritoryId || objectTable[0]?.Position is not { } here || Goal is not { } npc ||
+                Vector3.Distance(here, npc) > StandingSpot.LookRange)
                 return [];
             return StandingSpot.Around(npc, here, StandingSpot.Others(objectTable, here), mappingTheRealm.GetFloor,
-                spot => StandingSpot.Sees(spot, npc), Task.StandWithin);
+                spot => StandingSpot.Sees(spot, npc), StandingSpot.IsLevel, Task.StandWithin);
         }
 
         // Passing the NPC fails the step, and a resting one waits until the player is close (4798).
@@ -502,6 +530,17 @@ internal static class Travel
                 _missingSince ??= DateTime.Now;
                 if (AwaitTarget(gameFunctions.FindObjectByDataId(target)?.IsTargetable == true, DateTime.Now - _missingSince.Value) is { } result)
                     return result;
+            }
+
+            if (_route is { IsFaulted: true } unreached && !_needsJumps && !_withoutJumps &&
+                MappingTheRealmIpc.FailureCode(unreached.Exception) == MappingTheRealmIpc.NoRoute && mappingTheRealm.LacksJumps())
+            {
+                _needsJumps = true;
+                if (_standing)
+                    _standTried = false;
+                logger.LogInformation("No route without this zone's jumps, waiting for them: {Reason}", unreached.Exception!.GetBaseException().Message);
+                Restart(TimeSpan.Zero);
+                return ETaskResult.StillRunning;
             }
 
             if (_route is { IsFaulted: true } broken && !_retried &&

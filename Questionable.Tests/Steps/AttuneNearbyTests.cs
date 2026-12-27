@@ -40,6 +40,14 @@ public sealed class AttuneNearbyTests
     public void Current_PickedFromFurtherAway(float distance, int expected) =>
         Assert.Equal(expected, Pick(Missing(unlocks: [Unlock(EKind.AetherCurrent, 4, distance), Unlock(EKind.Porter, 5, distance)]), Vector3.Zero).Count);
 
+    [Theory]
+    [InlineData(299f, false, false)]
+    [InlineData(301f, true, true)]
+    [InlineData(null, false, true)]
+    [InlineData(null, true, false)]
+    public void LongWalk_TooFar(float? walk, bool lacksJumps, bool expected) =>
+        Assert.Equal(expected, IsTooFar(walk, lacksJumps));
+
     [Fact]
     public void Currents_GoOneAtATime()
     {

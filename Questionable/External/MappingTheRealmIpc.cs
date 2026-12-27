@@ -20,6 +20,11 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     [EzIPC("PathToInteractable")] private readonly Func<uint, Vector3, uint, float, MovementOptions?, Task> _pathToInteractable = null!;
     [EzIPC("PathToInteractableById")] private readonly Func<uint, uint, float, MovementOptions?, Task> _pathToInteractableById = null!;
     [EzIPC("PathToNearestInteractable")] private readonly Func<uint[], MovementOptions?, Task> _pathToNearestInteractable = null!;
+    [EzIPC("BuildJumps")] private readonly Func<Task> _buildJumps = null!;
+    [EzIPC("BuildZone")] private readonly Func<uint, Task<bool>> _buildZone = null!;
+    [EzIPC("GetPathDistance")] private readonly Func<Vector3, Vector3, bool, CancellationToken, Task<float?>> _getPathDistance = null!;
+    [EzIPC("CanFly")] private readonly Func<bool> _canFly = null!;
+    [EzIPC("CalculatePath")] private readonly Func<Vector3, Vector3, bool, CancellationToken, Task<Vector3[]>> _calculatePath = null!;
     [EzIPC("CanReach")] private readonly Func<uint, Vector3, CancellationToken, MovementOptions?, Task<bool>> _canReach = null!;
     [EzIPC("GetFloor")] private readonly Func<Vector3, bool, float, Vector3?> _getFloor = null!;
     [EzIPC("TravelToVesperBay")] private readonly Func<MovementOptions?, Task> _travelToVesperBay = null!;
@@ -37,8 +42,11 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     internal const string UnknownLocation = "UnknownLocation";
     internal const string TargetNotLoaded = "TargetNotLoaded";
     internal const string RouteBroke = "Failed";
+    internal const string NoRoute = "NoRoute";
+    private const string CodeKey = "MappingTheRealm.Code";
 
     private readonly Configuration _configuration;
+    private readonly HashSet<uint> _builtZones = [];
     private CancellationTokenSource _beside = new();
 
     public MappingTheRealmIpc(ILogger<MappingTheRealmIpc> logger, Configuration configuration)
@@ -92,11 +100,32 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
         () => _getMeshStatus() is { IsBuilding: true } status ? (status.GroundReady, status.Progress) : null, null);
 
     public bool AreJumpsOff() => IpcInvoke.SafeFunc(() => !_getJumpsEnabled(), false);
+    public bool LacksJumps() => IpcInvoke.SafeFunc(() => _getJumpsEnabled() && !_getMeshStatus().JumpsReady, false);
+
+    public Task BuildJumps()
+    {
+        _logger.LogInformation("Asking MappingTheRealm to build this zone's jumps");
+        return Track(() => _buildJumps());
+    }
+
+    // MappingTheRealm loads the zone's whole map again for every request.
+    public void BuildZone(uint territoryId)
+    {
+        if (!_builtZones.Add(territoryId))
+            return;
+
+        _logger.LogInformation("Asking MappingTheRealm to build T{TerritoryId} before getting there", territoryId);
+        _ = Track(() => _buildZone(territoryId)).Exception;
+    }
+
+    // Null when there is no way there on foot.
+    public Task<float?> GetWalk(Vector3 from, Vector3 to) =>
+        IpcInvoke.SafeFunc(() => _getPathDistance(from, to, false, CancellationToken.None), Task.FromResult<float?>(null));
 
     public Task Follow(ulong objectId, float min, float max)
     {
         LastCall = "FollowObject";
-        return Track(() => _followObject(objectId, min, max, false, Queued(null)));
+        return Track(() => _followObject(objectId, min, max, false, Queued(new() { UseJumps = false })));
     }
 
     public Task Approach(ulong objectId, float distance)
@@ -140,22 +169,44 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
         return Track(() => _pathToArea(territoryId, center, radius, withHeight, options));
     }
 
-    public Task TravelBeside(uint territoryId, Vector3 npc, Func<IEnumerable<Vector3>> look, MovementOptions? options)
+    public Task TravelBeside(uint territoryId, Vector3 npc, uint dataId, Func<IEnumerable<Vector3>> look, MovementOptions? options)
     {
         _beside = new();
         CancellationToken token = _beside.Token;
         _logger.LogDebug("Asking MappingTheRealm for a spot near {Npc} in T{TerritoryId}", npc.ToString("G5", CultureInfo.InvariantCulture), territoryId);
         MovementOptions route = Options(options);
-        LastCall = "PathToArea";
+        LastCall = "PathToInteractable";
         return Track(() => Svc.Framework.Run(() => StandingSpot.Walk(
-            () => _pathToArea(territoryId, npc, StandingSpot.LookRange, true, route),
-            look,
-            spot => _canReach(territoryId, spot, token, route),
-            spot => _pathToArea(territoryId, spot, StandingSpot.Reach, true, route with { StayInZone = true, LandAndDismount = true }),
-            "There is no free spot near the NPC.", token), token));
+            () => Track(() => _pathToInteractable(territoryId, npc, dataId, 0, route)),
+            // There is no floor to stand on in the water (2985).
+            () => InWater() ? [] : look(),
+            spot => WalkTo(spot, route, token),
+            spot =>
+            {
+                LastCall = "PathToArea";
+                return _pathToArea(territoryId, spot, StandingSpot.Reach, true, route with { StayInZone = true, LandAndDismount = true });
+            }, token), token));
     }
 
-    public Vector3? GetFloor(Vector3 point) => IpcInvoke.SafeFunc<Vector3?>(() => _getFloor(point, false, StandingSpot.Reach), null);
+    private static bool InWater() => Svc.Condition[ConditionFlag.Swimming] || Svc.Condition[ConditionFlag.Diving];
+
+    // CanReach says yes to every spot in the zone, also to floor that is cut off.
+    private async Task<float?> WalkTo(Vector3 spot, MovementOptions route, CancellationToken token)
+    {
+        if (Svc.Objects[0]?.Position is not { } here)
+            return null;
+        bool flies = route is { UseMount: not false, UseFlight: not false } && _canFly();
+        float? walk = LengthTo(here, await _calculatePath(here, spot, false, token).ConfigureAwait(true), spot);
+        float? flight = flies ? LengthTo(here, await _calculatePath(here, spot, true, token).ConfigureAwait(true), spot) : null;
+        return walk is { } onFoot && flight is { } inAir ? MathF.Min(onFoot, inAir) : walk ?? flight;
+    }
+
+    internal static float? LengthTo(Vector3 here, Vector3[] path, Vector3 spot) =>
+        path.Length > 0 && Vector3.Distance(path[^1], spot) <= StandingSpot.Reach
+            ? path.Prepend(here).Zip(path, Vector3.Distance).Sum()
+            : null;
+
+    public Vector3? GetFloor(Vector3 point) => IpcInvoke.SafeFunc<Vector3?>(() => _getFloor(point, false, StandingSpot.FloorSearch), null);
 
     public Task TravelToNearest(uint[] dataIds)
     {
@@ -213,7 +264,7 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
 
     public string? GetTravelSettings() => IpcInvoke.SafeFunc<string?>(() => _getTravelSettings(), null);
 
-    internal static string? FailureCode(Exception? failure) => failure?.GetBaseException().Data["MappingTheRealm.Code"] as string;
+    internal static string? FailureCode(Exception? failure) => failure?.GetBaseException().Data[CodeKey] as string;
 
     public Task StopAsync()
     {
@@ -244,6 +295,7 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
         public bool? UseMountRoulette { get; init; }
         public uint? MountId { get; init; }
         public bool? UseFlight { get; init; }
+        public bool? UseJumps { get; init; }
         public bool? UseSprint { get; init; }
         public uint? MinMountDistance { get; init; }
         public uint? MinRunDistance { get; init; }

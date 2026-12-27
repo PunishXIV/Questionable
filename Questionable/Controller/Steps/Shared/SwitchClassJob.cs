@@ -36,6 +36,12 @@ internal static class SwitchClassJob
 
     internal static unsafe bool IsCurrentJob(Job job) => PlayerState.Instance()->CurrentClassJobId == (uint)job;
 
+    internal static Job? ReturnJob(Quest quest, QuestSequence sequence) =>
+        sequence.Sequence > 0
+            ? AcceptedJob(quest.Id, quest.Info.ClassJobs, quest.Info.Level,
+                sequence.Steps.Any(x => x.InteractionType is EInteractionType.Combat or EInteractionType.SinglePlayerDuty or EInteractionType.Duty))
+            : null;
+
     internal static unsafe Job? AcceptedJob(ElementId id, IReadOnlyList<Job> questJobs, int questLevel, bool fights = false)
     {
         if (id is not QuestId questId || !QuestManager.Instance()->IsQuestAccepted(questId.Value))

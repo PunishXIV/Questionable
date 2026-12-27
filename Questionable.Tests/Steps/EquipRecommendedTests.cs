@@ -92,13 +92,14 @@ public sealed class EquipRecommendedTests
     }
 
     [Theory]
-    [InlineData(Job.PLD, EInteractionType.AcceptQuest, true)]
-    [InlineData(Job.WAR, EInteractionType.AcceptQuest, false)]
-    [InlineData(Job.PLD, EInteractionType.UnequipItem, false)]
-    [InlineData(Job.PLD, EInteractionType.SwitchClass, false)]
-    public void NewCrystal_WornUnlessTakenOff(Job job, EInteractionType type, bool expected) =>
+    [InlineData(Job.PLD, EInteractionType.AcceptQuest, false, true)]
+    [InlineData(Job.PLD, EInteractionType.CompleteQuest, true, false)] // 961
+    [InlineData(Job.WAR, EInteractionType.AcceptQuest, false, false)]
+    [InlineData(Job.PLD, EInteractionType.UnequipItem, false, false)]
+    [InlineData(Job.PLD, EInteractionType.SwitchClass, false, false)]
+    public void NewCrystal_WornUnlessTakenOff(Job job, EInteractionType type, bool switches, bool expected) =>
         Assert.Equal(expected, EquipRecommended.BeforeDutyOrInstance.CanWearCrystal([Job.GLA, Job.PLD], job,
-            new QuestSequence { Steps = [new QuestStep { InteractionType = type }] }));
+            new QuestSequence { Steps = [new QuestStep { InteractionType = type }] }, switches));
 
     [Fact]
     public void QuestWeapon_StaysOnBeforeDuty()
