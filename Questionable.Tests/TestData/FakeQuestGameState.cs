@@ -99,11 +99,13 @@ internal sealed class FakeQuestGameState : IQuestGameState
     public byte? DomanEnclaveMilestone { get; set; }
     public bool IsAchievementComplete(int[] achievementIds) => false;
     public bool IsMountUnlocked(ushort mountId) => false;
+    public uint GetCurrencyCount(uint itemId) => 0;
     public byte GetDeliveryRank(byte npcRowId) => 0;
     public bool IsUnlockLinkUnlocked(ushort unlockLinkId) => UnlockLinks.Contains(unlockLinkId);
     public bool IsAetherCurrentUnlocked(uint aetherCurrentId) => AetherCurrents.Contains(aetherCurrentId);
     public string AchievementName(int achievementId) => string.Create(CultureInfo.InvariantCulture, $"A{achievementId}");
     public string MountName(ushort mountId) => $"M{mountId}";
+    public string QuestName(ushort questId) => $"Q{questId}";
 }
 
 internal sealed class FakeQuestCatalog : IQuestCatalog

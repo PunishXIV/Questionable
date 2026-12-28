@@ -5881,6 +5881,24 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Data/QuestPrerequisite.cs -->
+    <Key>Needs the repeatable Komra quests ({0}/{1})</Key>
+    <Value lang="en">Needs the repeatable Komra quests ({0}/{1})</Value>
+    <Value lang="ja-jp">コメラの村の繰り返しクエストが必要 ({0}/{1})</Value>
+    <Value lang="zh-cn">需要完成古姆拉村的可重复任务 ({0}/{1})</Value>
+    <Value lang="zh-tw">需要完成古姆拉村的可重複任務 ({0}/{1})</Value>
+    <Value lang="ko">콤라 마을 반복 퀘스트 필요 ({0}/{1})</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Data/QuestPrerequisite.cs -->
+    <Key>Gives no more Komra progress</Key>
+    <Value lang="en">Gives no more Komra progress</Value>
+    <Value lang="ja-jp">コメラの村の進行度はこれ以上増えません</Value>
+    <Value lang="zh-cn">不再增加古姆拉村的进度</Value>
+    <Value lang="zh-tw">不再增加古姆拉村的進度</Value>
+    <Value lang="ko">콤라 마을 진행도가 더 이상 오르지 않음</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Data/QuestPrerequisite.cs -->
     <Key>Needs custom delivery rank {0}</Key>
     <Value lang="en">Needs custom delivery rank {0}</Value>
     <Value lang="ja-jp">納品ランク {0} が必要</Value>

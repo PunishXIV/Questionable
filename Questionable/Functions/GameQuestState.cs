@@ -290,6 +290,8 @@ internal sealed unsafe class GameQuestState(
         }
     }
 
+    public uint GetCurrencyCount(uint itemId) => CurrencyManager.Instance()->GetItemCount(itemId);
+
     public byte GetDeliveryRank(byte npcRowId)
     {
         Span<byte> ranks = SatisfactionSupplyManager.Instance()->SatisfactionRanks;
@@ -309,4 +311,5 @@ internal sealed unsafe class GameQuestState(
     public bool IsAetherCurrentUnlocked(uint aetherCurrentId) => PlayerState.Instance()->IsAetherCurrentUnlocked(aetherCurrentId);
     public string AchievementName(int achievementId) => _T<Lumina.Excel.Sheets.Achievement>((uint)achievementId);
     public string MountName(ushort mountId) => _T<Mount>(mountId);
+    public string QuestName(ushort questId) => _T<Lumina.Excel.Sheets.Quest>(questId + 65536u);
 }

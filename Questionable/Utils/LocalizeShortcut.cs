@@ -47,6 +47,7 @@ internal static partial class LocalizeShortcut
             HowTo howTo => howTo.Name.ToMacroString(),
             Achievement achievement => achievement.Name.ToMacroString(),
             Mount mount => mount.Singular.ToMacroString(),
+            Lumina.Excel.Sheets.Quest quest => quest.Name.ToMacroString(),
             _ => throw new InvalidOperationException($"No known Name/Text mapping for {typeof(T).Name}"),
         };
         _translatedStrings[(typeof(T), rowId)] = value;
