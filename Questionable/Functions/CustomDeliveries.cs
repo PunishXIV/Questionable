@@ -37,7 +37,7 @@ internal sealed unsafe class CustomDeliveries : IDisposable
     public void Dispose()
     {
         _clientState.Logout -= OnLogout;
-        IpcInvoke.TryOnFrameworkThread(_framework, () => _achievementHook.Dispose(), _logger);
+        IpcInvoke.DisposeHook(_framework, _achievementHook, _logger);
     }
 
     public static int WeeklyLeft => SatisfactionSupplyManager.Instance()->GetRemainingAllowances();

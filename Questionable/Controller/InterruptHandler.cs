@@ -31,11 +31,7 @@ internal sealed unsafe class InterruptHandler : IDisposable, ITaskInterruptionSo
 
     public void Dispose()
     {
-        IpcInvoke.TryOnFrameworkThread(_framework, () =>
-        {
-            _processActionEffectHook.Disable();
-            _processActionEffectHook.Dispose();
-        }, _logger);
+        IpcInvoke.DisposeHook(_framework, _processActionEffectHook, _logger);
     }
 
     public event EventHandler? Interrupted;

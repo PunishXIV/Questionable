@@ -10077,6 +10077,31 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/PluginSwitch.cs -->
+    <Key>Boss Mod Reborn is switched off and Boss Mod on while Questionable runs; both change back when Questionable stops.</Key>
+    <Value lang="en">Boss Mod Reborn is switched off and Boss Mod on while Questionable runs; both change back when Questionable stops.</Value>
+    <Value lang="ja-jp">Questionableの実行中はBoss Mod Rebornをオフ、Boss Modをオンにします。Questionableが停止すると両方とも元に戻ります。</Value>
+    <Value lang="zh-cn">Questionable 运行时会关闭 Boss Mod Reborn 并开启 Boss Mod，停止后两者都会恢复原状。</Value>
+    <Value lang="zh-tw">Questionable 執行時會關閉 Boss Mod Reborn 並開啟 Boss Mod，停止後兩者都會恢復原狀。</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/PluginSwitch.cs -->
+    <Key>Boss Mod Reborn doesn't work with Questionable. Install Boss Mod, then start Questionable again.</Key>
+    <Value lang="en">Boss Mod Reborn doesn't work with Questionable. Install Boss Mod, then start Questionable again.</Value>
+    <Value lang="ja-jp">Boss Mod RebornはQuestionableに対応していません。Boss Modをインストールしてから、Questionableを再開してください。</Value>
+    <Value lang="zh-cn">Boss Mod Reborn 不兼容 Questionable。请安装 Boss Mod，然后重新启动 Questionable。</Value>
+    <Value lang="zh-tw">Boss Mod Reborn 不相容 Questionable。請安裝 Boss Mod，然後重新啟動 Questionable。</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/PluginSwitch.cs -->
+    <Key>Boss Mod Reborn is switched off while Questionable runs; it comes back on when Questionable stops.</Key>
+    <Value lang="en">Boss Mod Reborn is switched off while Questionable runs; it comes back on when Questionable stops.</Value>
+    <Value lang="ja-jp">Questionableの実行中はBoss Mod Rebornをオフにします。Questionableが停止すると元に戻ります。</Value>
+    <Value lang="zh-cn">Questionable 运行时会关闭 Boss Mod Reborn，停止后会重新开启。</Value>
+    <Value lang="zh-tw">Questionable 執行時會關閉 Boss Mod Reborn，停止後會重新開啟。</Value>
+    <Value lang="ko">Questionable이 실행되는 동안 Boss Mod Reborn을 끄고, 멈추면 다시 켭니다.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/PluginSwitch.cs -->
     <Key>WigglyQuest is switched off while Questionable runs; it comes back on when Questionable stops.</Key>
     <Value lang="en">WigglyQuest is switched off while Questionable runs; it comes back on when Questionable stops.</Value>
     <Value lang="ja-jp">Questionableの実行中はWigglyQuestをオフにします。Questionableが停止すると元に戻ります。</Value>

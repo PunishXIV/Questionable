@@ -110,6 +110,15 @@ internal static class IpcInvoke
         }
     }
 
+    // While the game closes the framework runs nothing anymore, which left the hook behind.
+    public static void DisposeHook(IFramework framework, IDisposable? hook, ILogger logger)
+    {
+        if (framework.IsFrameworkUnloading)
+            hook?.Dispose();
+        else
+            TryOnFrameworkThread(framework, () => hook?.Dispose(), logger);
+    }
+
     // Subscriber exceptions come back as TargetInvocationException, not IpcError.
     internal static bool IsSafeFailure(Exception e) =>
         e is IpcError or TargetInvocationException;
