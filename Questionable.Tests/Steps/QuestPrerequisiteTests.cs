@@ -108,16 +108,51 @@ public sealed class QuestPrerequisiteTests
         Assert.Null(prerequisite.GetUnmetReason(state));
     }
 
+    [Theory]
+    [InlineData(4044, 0, "Needs the repeatable Komra quests (0/10)")]
+    [InlineData(4045, 10, "Needs the repeatable Komra quests (10/20)")]
+    [InlineData(4047, 30, "Needs the repeatable Komra quests (30/40)")]
+    [InlineData(4047, 40, null)]
+    [InlineData(4049, 60, null)]
+    public void KonoggQuests_NeedKomraProgress(ushort questId, uint progress, string? expected)
+    {
+        _state.Currencies[33138] = progress;
+
+        Assert.Equal(expected, QuestData.SpecialPrerequisites[questId].GetUnmetReason(_state));
+    }
+
+    [Theory]
+    [InlineData(4050, 0, false, null)]
+    [InlineData(4050, 10, false, "Needs quest: Q4044")]
+    [InlineData(4050, 10, true, null)]
+    [InlineData(4050, 20, true, "Gives no more Komra progress")]
+    [InlineData(4051, 29, false, null)]
+    [InlineData(4051, 30, false, "Needs quest: Q4046")]
+    [InlineData(4051, 40, true, "Gives no more Komra progress")]
+    [InlineData(4052, 50, false, "Needs quest: Q4048")]
+    [InlineData(4052, 50, true, null)]
+    [InlineData(4052, 60, true, "Gives no more Komra progress")]
+    public void KomraRepeatables_FollowProgress(ushort questId, uint progress, bool konoggDone, string? expected)
+    {
+        _state.Currencies[33138] = progress;
+        if (konoggDone)
+            _state.Quests.UnionWith([4044, 4046, 4048]);
+
+        Assert.Equal(expected, QuestData.SpecialPrerequisites[questId].GetUnmetReason(_state));
+    }
+
     private sealed class FakeState : IPrerequisiteState
     {
         public HashSet<int> Achievements { get; } = [];
         public HashSet<ushort> Mounts { get; } = [];
         public HashSet<ushort> UnlockLinks { get; } = [];
+        public Dictionary<uint, uint> Currencies { get; } = [];
         public Dictionary<byte, byte> DeliveryRanks { get; } = [];
         public byte ChocoboRacingRank { get; set; }
         public bool HasRetiredChocobo { get; set; }
         public byte? DomanEnclaveMilestone { get; set; }
 
+        public uint GetCurrencyCount(uint itemId) => Currencies.GetValueOrDefault(itemId);
         public byte GetDeliveryRank(byte npcRowId) => DeliveryRanks.GetValueOrDefault(npcRowId);
         public bool IsAchievementComplete(int[] achievementIds) => achievementIds.All(Achievements.Contains);
         public bool IsMountUnlocked(ushort mountId) => Mounts.Contains(mountId);
@@ -126,5 +161,6 @@ public sealed class QuestPrerequisiteTests
         public bool IsUnlockLinkUnlocked(ushort unlockLinkId) => UnlockLinks.Contains(unlockLinkId);
         public string AchievementName(int achievementId) => string.Create(CultureInfo.InvariantCulture, $"A{achievementId}");
         public string MountName(ushort mountId) => $"M{mountId}";
+        public string QuestName(ushort questId) => $"Q{questId}";
     }
 }

@@ -533,7 +533,8 @@ internal static class Interact
 
         public void OnConditionChange(ConditionFlag flag, bool value)
         {
-            if (ProgressContext != null && (ProgressContext.WasInterrupted() || ProgressContext.WasSuccessful()))
+            // WasSuccessful can already be true here; returning on it lets a late toast undo a talk that started (3211).
+            if (ProgressContext != null && ProgressContext.WasInterrupted())
                 return;
 
             logger.LogDebug("Condition change: {Flag} = {Value}", flag, value);

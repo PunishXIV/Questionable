@@ -3,3 +3,4 @@
 - Bug fix: "A Good Samurai Is Hard to Find" no longer gets stuck on the stairs below the Bokairo Inn aethernet shard. -Kage
 - Bug fix: "A Way Forward" no longer gets stuck trying to talk to Alisaie while she is already leading the way. -Kage
 - Bug fix: "Putting Out Fires" now fights the enemies that appear and uses the quest item on them. -Kage
+- Bug fix: "A Monk's Legacy" no longer goes back to people you already talked to after a restart. -Kage

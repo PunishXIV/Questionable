@@ -6,3 +6,8 @@
 - Feature: The minimized quest window has its stop buttons back: stop after this quest, after accepting the next one, before going to another zone or after the next aetheryte, and choose what happens when the run ends. -Kage
 - Change: The zip Questionable saves when a quest errors is now much smaller, as it only has the last 2 hours of the log. -Kage
 - Change: When MappingTheRealm can't find a route, the message in chat now sends you to #mtr-reports instead of #questionable-issues. -Kage
+- Bug fix: Konogg's quests in Komra, like "Dwarves of a Beard", no longer get stuck next to Konogg. Questionable now shows them as locked until you've done enough of the repeatable Komra quests. -Kage
+- Bug fix: Questionable no longer gets stuck next to someone it already talked to, like in "A Monk's Legacy". -Kage
+- Bug fix: Duties run by AutoDuty no longer fail to start when AutoDuty is set to its playlist mode. -Kage
+- Bug fix: AutoDuty now stays in a quest duty until it's complete, instead of sometimes leaving too early. -Kage
+- Bug fix: The repeatable Komra quests, like "All That Grinds Is Not Gloom", now show as locked while Konogg wants to talk to you first, or once they give no more progress. -Kage
