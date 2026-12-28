@@ -30,6 +30,7 @@ internal sealed class Configuration : IPluginConfiguration
     [JsonProperty(nameof(SinglePlayerDuties))] private SinglePlayerDutyConfiguration OwnSinglePlayerDuties { get; } = new();
     [JsonProperty(nameof(Notifications))] private NotificationConfiguration OwnNotifications { get; } = new();
     [JsonProperty(nameof(Advanced))] private AdvancedConfiguration OwnAdvanced { get; } = new();
+    [JsonProperty(nameof(Dailies))] private DailiesConfiguration OwnDailies { get; } = new();
     public WindowConfig DebugWindowConfig { get; } = new();
     public WindowConfig ConfigWindowConfig { get; } = new();
     public WindowConfig JournalWindowConfig { get; } = new();
@@ -40,7 +41,6 @@ internal sealed class Configuration : IPluginConfiguration
     public ReportConfiguration Reports { get; } = new();
     public PathDataConfiguration PathData { get; } = new();
     public JournalConfiguration Journal { get; } = new();
-    public DailiesConfiguration Dailies { get; } = new();
     public int Version { get; set; } = PluginConfigVersion;
     public int WigglyQuestOffIn { get; set; }
 
@@ -63,6 +63,7 @@ internal sealed class Configuration : IPluginConfiguration
     [JsonIgnore] public SinglePlayerDutyConfiguration SinglePlayerDuties => _activeQuestBattles ?? OwnSinglePlayerDuties;
     [JsonIgnore] public NotificationConfiguration Notifications => _activeNotifications ?? OwnNotifications;
     [JsonIgnore] public AdvancedConfiguration Advanced => _activeAdvanced ?? OwnAdvanced;
+    [JsonIgnore] public DailiesConfiguration Dailies => _activeDailies ?? OwnDailies;
 
     internal GeneralConfiguration BaseGeneral => OwnGeneral;
     internal AdvancedConfiguration BaseAdvanced => OwnAdvanced;
@@ -88,6 +89,7 @@ internal sealed class Configuration : IPluginConfiguration
     [JsonIgnore] private SinglePlayerDutyConfiguration? _activeQuestBattles;
     [JsonIgnore] private NotificationConfiguration? _activeNotifications;
     [JsonIgnore] private AdvancedConfiguration? _activeAdvanced;
+    [JsonIgnore] private DailiesConfiguration? _activeDailies;
 
     internal void ActivateForCharacter(string contentId)
     {
@@ -123,6 +125,7 @@ internal sealed class Configuration : IPluginConfiguration
         _activeQuestBattles = null;
         _activeNotifications = null;
         _activeAdvanced = null;
+        _activeDailies = null;
         NotifyLanguageChanged(previousLanguage);
     }
 
@@ -141,6 +144,7 @@ internal sealed class Configuration : IPluginConfiguration
         _activeQuestBattles = MergeSection(OwnSinglePlayerDuties, patches, "SinglePlayerDuties");
         _activeNotifications = MergeSection(OwnNotifications, patches, "Notifications");
         _activeAdvanced = MergeSection(OwnAdvanced, patches, "Advanced");
+        _activeDailies = MergeSection(OwnDailies, patches, "Dailies");
         NotifyLanguageChanged(previousLanguage);
     }
 
@@ -170,6 +174,7 @@ internal sealed class Configuration : IPluginConfiguration
             ["SinglePlayerDuties"] = OwnSinglePlayerDuties,
             ["Notifications"] = OwnNotifications,
             ["Advanced"] = OwnAdvanced,
+            ["Dailies"] = OwnDailies,
         };
         try
         {
@@ -233,6 +238,7 @@ internal sealed class Configuration : IPluginConfiguration
         CapturePatch(patches, "SinglePlayerDuties", OwnSinglePlayerDuties, _activeQuestBattles);
         CapturePatch(patches, "Notifications", OwnNotifications, _activeNotifications);
         CapturePatch(patches, "Advanced", OwnAdvanced, _activeAdvanced);
+        CapturePatch(patches, "Dailies", OwnDailies, _activeDailies);
     }
 
     private static void CapturePatch<T>(Dictionary<string, JObject> patches, string sectionKey, T @base, T? active)

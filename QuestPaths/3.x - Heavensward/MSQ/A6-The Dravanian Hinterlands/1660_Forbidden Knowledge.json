@@ -17,26 +17,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 463,
-      "Steps": [
-        {
-          "DataId": 1012141,
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 1966,
-          "SkipConditions": {
-            "StepIf": {
-              "InTerritory": [
-                399
-              ]
-            }
-          }
-        },
-        {
-          "DataId": 1012427,
-          "TerritoryId": 399,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,

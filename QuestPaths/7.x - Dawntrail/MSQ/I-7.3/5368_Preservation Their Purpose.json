@@ -16,36 +16,15 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1299,
-      "Steps": [
-        {
-          "DataId": 2014877,
-          "Position": [-53.76658, 0.4967778, 10.78857],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 1299,
-      "Steps": [
-        {
-          "DataId": 2014879,
-          "InteractionType": "UseItem",
-          "ItemId": 2003767
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 1299,
-      "Steps": [
-        {
-          "DataId": 2014880,
-          "InteractionType": "UseItem",
-          "ItemId": 2003789
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
@@ -53,34 +32,14 @@
     },
     {
       "Sequence": 7,
-      "TerritoryId": 1299,
-      "Steps": [
-        {
-          "Comment": "Code: 11509",
-          "DataId": 2014883,
-          "InteractionType": "Interact",
-          "PointMenuChoices": [
-            0,
-            0,
-            4,
-            10,
-            8,
-            11
-          ],
-          "$": "1..9 -> 0..8, Clear -> 9, 0 -> 10, Confirm -> 11, View Current Input -> 12, Cancel -> 13"
-        }
-      ]
+      "Comment": "Code: 11509",
+      "$": "1..9 -> 0..8, Clear -> 9, 0 -> 10, Confirm -> 11, View Current Input -> 12, Cancel -> 13",
+      "PointMenuChoices": [0, 0, 4, 10, 8, 11],
+      "Steps": []
     },
     {
       "Sequence": 8,
-      "TerritoryId": 1299,
-      "Steps": [
-        {
-          "DataId": 2014881,
-          "InteractionType": "UseItem",
-          "ItemId": 2003768
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 9,
@@ -92,62 +51,42 @@
     },
     {
       "Sequence": 11,
-      "TerritoryId": 1299,
-      "$": "Initial QW: 0 16 108 0 0 0",
       "Comment": "NW:◇ NE: ○ SE: □ SW: ▽",
-      "Steps": [
+      "$": "Initial QW: 0 16 108 0 0 0",
+      "DialogueChoices": [
         {
           "DataId": 2014884,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "$": "108 -> 44",
-              "$.1": "Choices are, in order for QW: 0 16 X 0 0 0: triangle 128, circle 64, square 192, rotated square 0",
-              "Type": "List",
-              "Prompt": "TEXT_KINGMI105_05368_Q1_100_000",
-              "Answer": "TEXT_KINGMI105_05368_A1_100_004"
-            }
-          ]
+          "$": "108 -> 44",
+          "$.1": "Choices are, in order for QW: 0 16 X 0 0 0: triangle 128, circle 64, square 192, rotated square 0",
+          "Type": "List",
+          "Prompt": "TEXT_KINGMI105_05368_Q1_100_000",
+          "Answer": "TEXT_KINGMI105_05368_A1_100_004"
         },
         {
           "DataId": 2014885,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "$": "44 -> 28",
-              "$.1": "Choices are, in order for QW: 0 16 X 0 0 0: triangle 32, circle 16, square 48, rotated square 0",
-              "Type": "List",
-              "Prompt": "TEXT_KINGMI105_05368_Q1_100_000",
-              "Answer": "TEXT_KINGMI105_05368_A1_100_002"
-            }
-          ]
+          "$": "44 -> 28",
+          "$.1": "Choices are, in order for QW: 0 16 X 0 0 0: triangle 32, circle 16, square 48, rotated square 0",
+          "Type": "List",
+          "Prompt": "TEXT_KINGMI105_05368_Q1_100_000",
+          "Answer": "TEXT_KINGMI105_05368_A1_100_002"
         },
         {
           "DataId": 2014887,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "$": "28 -> 31",
-              "$.1": "Choices are, in order for QW: 0 16 X 0 0 0: triangle 2, circle 1, square 3, rotated square 0",
-              "Type": "List",
-              "Prompt": "TEXT_KINGMI105_05368_Q1_100_000",
-              "Answer": "TEXT_KINGMI105_05368_A1_100_003"
-            }
-          ]
+          "$": "28 -> 31",
+          "$.1": "Choices are, in order for QW: 0 16 X 0 0 0: triangle 2, circle 1, square 3, rotated square 0",
+          "Type": "List",
+          "Prompt": "TEXT_KINGMI105_05368_Q1_100_000",
+          "Answer": "TEXT_KINGMI105_05368_A1_100_003"
         },
         {
           "DataId": 2014886,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "$": "Choices are, in order for QW: 0 16 X 0 0 0: triangle 16, circle 8, square 24, rotated square 0",
-              "Type": "List",
-              "Prompt": "TEXT_KINGMI105_05368_Q1_100_000",
-              "Answer": "TEXT_KINGMI105_05368_A1_100_001"
-            }
-          ]
+          "$": "Choices are, in order for QW: 0 16 X 0 0 0: triangle 16, circle 8, square 24, rotated square 0",
+          "Type": "List",
+          "Prompt": "TEXT_KINGMI105_05368_Q1_100_000",
+          "Answer": "TEXT_KINGMI105_05368_A1_100_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,

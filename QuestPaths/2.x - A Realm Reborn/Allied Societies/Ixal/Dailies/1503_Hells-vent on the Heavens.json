@@ -9,21 +9,8 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "InteractionType": "SwitchClass",
-          "TargetClass": "ConfiguredCombatJob"
-        },
-        {
-          "Position": [76.630516, 7.3852587, -54.13745],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "KillEnemyDataIds": [
-            29
-          ]
-        }
-      ]
+      "Position": [76.630516, 7.3852587, -54.13745],
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -31,24 +18,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "Position": [160.12163, -6.672044, 71.121284],
-          "StopDistance": 4,
-          "InteractionType": "WalkTo"
-        },
-        {
-          "InteractionType": "Craft",
-          "ItemId": 8110,
-          "ItemCount": 4
-        },
-        {
-          "DataId": 1009214,
-          "Position": [160.12163, -6.672044, 71.121284],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

@@ -1,5 +1,6 @@
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using Questionable.Model.Common;
 using Xunit;
 
 namespace Questionable.Tests.Serialization;
@@ -76,6 +77,27 @@ public sealed class ConfigurationProfileTests
         Assert.Null(configuration.Stop.GetPreset(quest));
         configuration.ClearActiveProfile();
         Assert.Equal("custom:Mine", configuration.Stop.GetPreset(quest));
+    }
+
+    [Fact]
+    public void Societies_FollowTheProfile()
+    {
+        Configuration configuration = JsonConvert.DeserializeObject<Configuration>(
+            "{\"Dailies\": {\"Societies\": [1, 2], \"ArrLimits\": {\"Amaljaa\": 3}}}")!;
+        Assert.Equal([EAlliedSociety.Amaljaa, EAlliedSociety.Sylphs], configuration.Dailies.Societies);
+
+        configuration.CreateProfile("Alt");
+        configuration.ActivateProfile("Alt");
+        configuration.Dailies.Societies.Remove(EAlliedSociety.Amaljaa);
+        configuration.Dailies.ArrLimits[EAlliedSociety.Amaljaa] = 6;
+
+        Configuration saved = JsonConvert.DeserializeObject<Configuration>(JsonConvert.SerializeObject(configuration))!;
+
+        Assert.Equal([EAlliedSociety.Amaljaa, EAlliedSociety.Sylphs], saved.Dailies.Societies);
+        Assert.Equal(3, saved.Dailies.ArrLimits[EAlliedSociety.Amaljaa]);
+        saved.ActivateProfile("Alt");
+        Assert.Equal([EAlliedSociety.Sylphs], saved.Dailies.Societies);
+        Assert.Equal(6, saved.Dailies.ArrLimits[EAlliedSociety.Amaljaa]);
     }
 
     [Fact]

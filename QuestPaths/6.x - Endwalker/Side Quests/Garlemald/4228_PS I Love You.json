@@ -9,21 +9,15 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 958,
-      "Steps": [
+      "$": "this is the correct option, we can skip the other two",
+      "DialogueChoices": [
         {
-          "DataId": 1040659,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKZD004_04228_Q1_000_000",
-              "Answer": "TEXT_AKTKZD004_04228_A1_000_002"
-            }
-          ],
-          "$": "this is the correct option, we can skip the other two"
+          "Type": "List",
+          "Prompt": "TEXT_AKTKZD004_04228_Q1_000_000",
+          "Answer": "TEXT_AKTKZD004_04228_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,

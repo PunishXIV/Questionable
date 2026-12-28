@@ -53,6 +53,18 @@ internal sealed class PluginSwitch : IDisposable
         if (running)
         {
             _idleSince = DateTime.MinValue;
+            if (BossModIpc.IsRebornLoaded)
+            {
+                if (EzThrottler.Throttle("RebornStop", 5000))
+                {
+                    _logger.LogWarning("Boss Mod Reborn is loaded, stopping");
+                    _chatGui.PrintError(BossModIpc.RebornLoaded.Shown, CommandHandler.MessageTag, CommandHandler.TagColor);
+                }
+
+                _questController.StopAll("Boss Mod Reborn is loaded", requested: true);
+                return;
+            }
+
             if (IsLoaded(WigglyQuest))
                 SwitchOff();
 

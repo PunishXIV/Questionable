@@ -9,47 +9,17 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1319,
-      "Steps": [
-        {
-          "Comment": "Shortcut: aethernet Sylvan Stacks",
-          "DataId": 1056862,
-          "InteractionType": "Interact",
-          "TargetTerritoryId": 1319
-        }
-      ]
+      "TargetTerritoryId": 1319,
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1319,
-      "Steps": [
-        {
-          "InteractionType": "Action",
-          "Action": "Duty Action I",
-          "$": "Stellar Return"
-        },
-        {
-          "DataId": 1056863,
-          "InteractionType": "Interact",
-          "TargetTerritoryId": 1319
-        }
-      ]
+      "TargetTerritoryId": 1319,
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1319,
-      "Steps": [
-        {
-          "InteractionType": "Action",
-          "Action": "Duty Action I",
-          "$": "Stellar Return"
-        },
-        {
-          "DataId": 1056861,
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1056861 (lively Loporrit)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

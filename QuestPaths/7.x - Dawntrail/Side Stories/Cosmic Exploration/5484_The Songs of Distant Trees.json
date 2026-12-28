@@ -17,52 +17,21 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1319,
-      "Steps": [
-        {
-          "DataId": 1056834,
-          "Position": [336.5421, 483.1289, -277.0652],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 1319,
-      "Steps": [
-        {
-          "InteractionType": "Action",
-          "Action": "Duty Action I",
-          "$": "Stellar Return"
-        },
-        {
-          "DataId": 1056834,
-          "Position": [269.125, 205.6674, 359.51294],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 1319,
-      "Steps": [
-        {
-          "DataId": 1056834,
-          "Position": [-276.47836, 168.05, 307.5031],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Position": [-276.47836, 168.05, 307.5031],
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 1319,
-      "Steps": [
-        {
-          "DataId": 2015406,
-          "InteractionType": "Interact",
-          "PointMenuChoices": [0, 1, 2, 3, 4, 5, 7]
-        }
-      ]
+      "PointMenuChoices": [0, 1, 2, 3, 4, 5, 7],
+      "Steps": []
     },
     {
       "Sequence": 255,

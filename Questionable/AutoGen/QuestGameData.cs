@@ -24,7 +24,7 @@ internal sealed class QuestGameData : IDisposable
     private readonly Lazy<ILookup<uint, Level>> _levelsByObject;
     private readonly Lazy<Dictionary<string, EEmote>> _emotesByCommand;
 
-    private readonly ConcurrentDictionary<uint, Dictionary<uint, List<Vector3>>> _layerPlacements = [];
+    private readonly ConcurrentDictionary<uint, ZoneLayers> _layers = [];
 
     private static readonly string[] LayerFiles = ["planevent", "planmap", "planlive", "planner"];
 
@@ -99,26 +99,32 @@ internal sealed class QuestGameData : IDisposable
         }
     }
 
+    private sealed record ZoneLayers(Dictionary<uint, List<Vector3>> Placements, Dictionary<uint, Vector3> PathPoints);
+
     internal IEnumerable<Level> LevelsForObject(uint dataId) => _levelsByObject.Value[dataId];
 
     internal IReadOnlyList<Vector3> LayerPositions(uint dataId, uint territoryId) =>
-        LayerPlacements(territoryId).TryGetValue(dataId, out List<Vector3>? positions) ? positions : [];
+        Layers(territoryId).Placements.TryGetValue(dataId, out List<Vector3>? positions) ? positions : [];
+
+    internal Vector3? PathPoint(uint instanceId, uint territoryId) =>
+        Layers(territoryId).PathPoints.TryGetValue(instanceId, out Vector3 point) ? point : null;
 
     internal Vector3? LevelSpot(uint dataId, uint territoryId) =>
         LevelsForObject(dataId).Where(x => x.Territory.RowId == territoryId).Select(x => new Vector3(x.X, x.Y, x.Z)).Distinct().Take(2).ToArray()
             is [var spot] ? spot : null;
 
-    private Dictionary<uint, List<Vector3>> LayerPlacements(uint territoryId) => _layerPlacements.GetOrAdd(territoryId, ReadLayers);
+    private ZoneLayers Layers(uint territoryId) => _layers.GetOrAdd(territoryId, ReadLayers);
 
-    private Dictionary<uint, List<Vector3>> ReadLayers(uint territoryId)
+    private ZoneLayers ReadLayers(uint territoryId)
     {
         Dictionary<uint, List<Vector3>> placements = [];
+        Dictionary<uint, Vector3> pathPoints = [];
 
         TerritoryType? territory = _gameData.GetExcelSheet<TerritoryType>()?.GetRowOrDefault(territoryId);
         string bg = territory?.Bg.ExtractText() ?? string.Empty;
         int lastSlash = bg.LastIndexOf('/');
         if (lastSlash < 0)
-            return placements;
+            return new(placements, pathPoints);
 
         foreach (string name in LayerFiles)
         {
@@ -152,11 +158,18 @@ internal sealed class QuestGameData : IDisposable
                         _ => 0u,
                     };
 
-                    if (baseId == 0)
+                    bool pathPoint = instance.AssetType is LayerEntryType.ClientPath or LayerEntryType.TargetMarker;
+                    if (baseId == 0 && !pathPoint)
                         continue;
 
                     Vector3 position = new(instance.Transform.Translation.X, instance.Transform.Translation.Y,
                         instance.Transform.Translation.Z);
+                    if (pathPoint)
+                    {
+                        pathPoints[instance.InstanceId] = position;
+                        continue;
+                    }
+
                     if (placements.TryGetValue(baseId, out List<Vector3>? existing))
                     {
                         if (!existing.Contains(position))
@@ -168,7 +181,7 @@ internal sealed class QuestGameData : IDisposable
             }
         }
 
-        return placements;
+        return new(placements, pathPoints);
     }
 
     internal Level? FindLevel(uint levelRowId)

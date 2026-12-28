@@ -345,12 +345,37 @@ public sealed class ImplicitStepsTests
         Assert.Equal(["Craft 2670", "Craft 3322", "CompleteQuest 1003818"], Steps(590, 255));
         Assert.Equal((5276u, 12, EItemQuality.Any), Craft(135));
         Assert.Equal((3823u, 1, EItemQuality.HQ), Craft(593));
+        Assert.Equal(["SwitchClass ", "Combat "], Steps(1503, 1));
+        Assert.Equal(["WalkTo ", "Craft 8110", "CompleteQuest 1009214"], Steps(1503, 255));
+        Assert.StartsWith("Craft ", Steps(1498, 255)[0], StringComparison.Ordinal);
+        Assert.Equal(["Action ", "CompleteQuest 1053331"], Steps(5414, 255));
+        Assert.Equal(["Action ", "Interact 1056834"], Steps(5484, 4));
+        Assert.Equal(["CompleteQuest 1055138"], Steps(5484, 255));
+        Assert.Equal(["Interact 2015115"], Steps(5451, 2));
+        Assert.Equal(["CompleteQuest 1053331"], Steps(5411, 255));
 
         (uint, int, EItemQuality) Craft(ushort id)
         {
             QuestStep step = stages.For(id, 255)[0].Setup!;
             return (step.ItemId!.Value, step.ItemCount!.Value, step.ItemQuality);
         }
+    }
+
+    [GameDataFact]
+    public void LedWalks_ReadFromGame()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+        StageTargets stages = GameStages.Create(gameData);
+        string[] Steps(ushort id, byte stage) => [.. stages.For(id, stage).Select(x => x.Setup ?? x.ToStep())
+            .Select(x => string.Create(CultureInfo.InvariantCulture, $"{x.InteractionType} {x.DataId} {x.Position!.Value.X:F0},{x.Position!.Value.Z:F0} {x.StopDistance}"))];
+
+        Assert.Equal(["Interact 1046646 567,237 ", "WalkTo 1046646 563,192 5", "WalkTo  585,189 "], Steps(4885, 3));
+        Assert.Equal(["Interact 1046647 585,189 ", "WalkTo 1046647 573,172 5", "WalkTo  576,157 "], Steps(4885, 5));
+        Assert.Equal(["Interact 1039985 -190,420 ", "WalkTo 1039985 105,455 5", "WalkTo  44,524 "], Steps(4397, 5));
+        Assert.Equal(["WalkTo 1046885 564,613 5", "WalkTo  566,564 "], Steps(4893, 2));
+        Assert.Equal(["Interact 1039353 -308,414 ", "WalkTo 1039353 -322,98 5", "Interact 1039355 -319,-9 "], Steps(4233, 2));
+        Assert.Equal(["Interact 1039880 -308,366 "], Steps(4387, 4));
     }
 
     [GameDataFact]

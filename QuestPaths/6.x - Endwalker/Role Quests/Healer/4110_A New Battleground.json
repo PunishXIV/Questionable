@@ -17,58 +17,14 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 131,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1039418,
-          "Position": [147.52042, 3.9999995, -7.714897],
-          "InteractionType": "WaitForNpcAtPosition"
-        },
-        {
-          "DataId": 1039418,
-          "Position": [147.70839, 4, -11.791445],
-          "InteractionType": "WaitForNpcAtPosition",
-          "NpcWaitDistance": 2
-        },
-        {
-          "DataId": 1039418,
-          "Position": [134.52821, 4, -65.066986],
-          "InteractionType": "WalkTo"
-        },
-        {
-          "DataId": 1039418,
-          "Position": [129.31218, 4, -66.995674],
-          "InteractionType": "WaitForNpcAtPosition",
-          "NpcWaitDistance": 2
-        },
-        {
-          "DataId": 1039418,
-          "Position": [117.33298, 4, -72.35007],
-          "InteractionType": "WalkTo"
-        },
-        {
-          "DataId": 1039418,
-          "Position": [116.47475, 4, -76.0361],
-          "InteractionType": "WaitForNpcAtPosition",
-          "NpcWaitDistance": 2
-        },
-        {
-          "DataId": 1039419,
-          "Position": [102.311646, 4, -102.64752],
-          "InteractionType": "WalkTo"
-        },
-        {
-          "InteractionType": "None",
-          "DelaySecondsAtStart": 120,
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKBA221_04110_Q2_000_000",
-              "Answer": "TEXT_AKTKBA221_04110_A2_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKBA221_04110_Q2_000_000",
+          "Answer": "TEXT_AKTKBA221_04110_A2_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -76,14 +32,8 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "DataId": 1039419,
-          "Position": [73.12596, 12.789965, 47.394222],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Position": [73.12596, 12.789965, 47.394222],
+      "Steps": []
     },
     {
       "Sequence": 6,

@@ -16,69 +16,28 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1291,
-      "Steps": [
-        {
-          "DataId": 1053329,
-          "Position": [178.63318, 59.500084, -449.1137],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Position": [178.63318, 59.500084, -449.1137],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1291,
-      "Steps": [
-        {
-          "DataId": 1053329,
-          "Position": [-237.54039, -4.605281, -372.70197],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Position": [-237.54039, -4.605281, -372.70197],
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 1291,
-      "Steps": [
-        {
-          "DataId": 1053329,
-          "Position": [-399.0595, 13.291788, 476.76926],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Position": [-399.0595, 13.291788, 476.76926],
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 1291,
-      "Steps": [
-        {
-          "DataId": 2014920,
-          "InteractionType": "Interact",
-          "PointMenuChoices": [
-            0,
-            1,
-            2,
-            3,
-            4
-          ]
-        }
-      ]
+      "PointMenuChoices": [0, 1, 2, 3, 4],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1291,
-      "Steps": [
-        {
-          "InteractionType": "Action",
-          "Action": "Duty Action I",
-          "$": "Stellar Return"
-        },
-        {
-          "DataId": 1053328,
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 5448
-        }
-      ]
+      "NextQuestId": 5448,
+      "Steps": []
     }
   ]
 }

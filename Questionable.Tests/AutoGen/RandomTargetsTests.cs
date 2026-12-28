@@ -18,6 +18,7 @@ public sealed class RandomTargetsTests
         Assert.Equal(6, random.Of(1, 1000).Count);
         Assert.True(random.Covers(1));
         Assert.False(random.Covers(2));
+        Assert.Equal((2, 0), (random.PicksIn(1), random.PicksIn(2)));
     }
 
     [Fact]

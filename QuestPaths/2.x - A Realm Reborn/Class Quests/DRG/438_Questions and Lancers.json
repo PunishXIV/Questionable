@@ -14,18 +14,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 152,
-      "Steps": [
-        {
-          "DataId": 2000963,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterItemUse",
-          "ItemId": 2000243,
-          "KillEnemyDataIds": [
-            38
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -37,14 +26,7 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 153,
-      "Steps": [
-        {
-          "DataId": 2000921,
-          "InteractionType": "UseItem",
-          "ItemId": 2000232
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
@@ -61,18 +43,12 @@
     },
     {
       "Sequence": 9,
-      "TerritoryId": 154,
-      "Steps": [
+      "ComplexCombatData": [
         {
-          "DataId": 2000922,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [
-            18
-          ],
-          "CombatDelaySecondsAtStart": 3
+          "DataId": 18
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 10,

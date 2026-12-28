@@ -23,25 +23,13 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1291,
-      "Steps": [
-        {
-          "DataId": 1053341,
-          "Position": [401.22586, 65.49994, -516.17633],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Position": [401.22586, 65.49994, -516.17633],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1291,
-      "Steps": [
-        {
-          "DataId": 1053341,
-          "Position": [313.30792, 53.05, -101.33872],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Position": [313.30792, 53.05, -101.33872],
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -76,18 +64,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1291,
-      "Steps": [
-        {
-          "InteractionType": "Action",
-          "Action": "Duty Action I",
-          "$": "Stellar Return"
-        },
-        {
-          "DataId": 1053331,
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

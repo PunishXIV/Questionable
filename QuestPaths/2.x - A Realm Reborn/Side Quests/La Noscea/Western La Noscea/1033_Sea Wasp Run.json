@@ -9,33 +9,8 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 138,
-      "Steps": [
-        {
-          "DataId": 1006627,
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 1034,
-          "SkipConditions": {
-            "StepIf": {
-              "QuestsAccepted": [
-                1034
-              ],
-              "QuestsCompleted": [
-                1034
-              ]
-            }
-          }
-        },
-        {
-          "Position": [-350.9165, -39.204124, -221.48236],
-          "Comment": "7 mobs spawn at once, have to wait for respawn",
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "KillEnemyDataIds": [
-            312
-          ]
-        }
-      ]
+      "Position": [-350.9165, -39.204124, -221.48236],
+      "Steps": []
     },
     {
       "Sequence": 255,

@@ -10,39 +10,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 2001718,
-          "InteractionType": "Action",
-          "Action": "Bootshine",
-          "CompletionQuestVariablesFlags": [null,null,null,128,null,null]
-        },
-        {
-          "DataId": 2001719,
-          "InteractionType": "Action",
-          "Action": "Bootshine",
-          "CompletionQuestVariablesFlags": [null,null,null,64,null,null]
-        },
-        {
-          "DataId": 2001720,
-          "InteractionType": "Action",
-          "Action": "Bootshine",
-          "CompletionQuestVariablesFlags": [null,null,null,32,null,null]
-        },
-        {
-          "DataId": 2001721,
-          "InteractionType": "Action",
-          "Action": "Bootshine",
-          "CompletionQuestVariablesFlags": [null,null,null,16,null,null]
-        },
-        {
-          "DataId": 2001722,
-          "InteractionType": "Action",
-          "Action": "Bootshine",
-          "CompletionQuestVariablesFlags": [null,null,null,8,null,null]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -50,19 +18,8 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "Position": [-210.32118, 21.582167, -94.337494],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "KillEnemyDataIds": [
-            771
-          ],
-          "CombatDelaySecondsAtStart": 0,
-          "$": "Will stop once 3 Qiqirn Shellsweppers get hit by Snap Punch since it will move on to the next sequence"
-        }
-      ]
+      "Position": [-210.32118, 21.582167, -94.337494],
+      "Steps": []
     },
     {
       "Sequence": 255,

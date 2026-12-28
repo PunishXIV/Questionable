@@ -50,25 +50,8 @@
     },
     {
       "Sequence": 6,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 2013574,
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 2013575,
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        },
-        {
-          "DataId": 2013573,
-          "Mount": false,
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        }
-      ]
+      "Mount": false,
+      "Steps": []
     },
     {
       "Sequence": 7,

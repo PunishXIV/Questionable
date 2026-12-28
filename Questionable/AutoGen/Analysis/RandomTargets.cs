@@ -47,6 +47,8 @@ internal sealed partial class RandomTargets
 
     internal bool Covers(byte stage) => _stages.ContainsKey(stage);
 
+    internal int PicksIn(byte stage) => _stages.TryGetValue(stage, out Roll? roll) ? roll.Rows.Max(x => x.Count) : 0;
+
     // Empty for a target that always counts.
     internal IList<IList<QuestWorkValue>?> Of(byte stage, uint target)
     {

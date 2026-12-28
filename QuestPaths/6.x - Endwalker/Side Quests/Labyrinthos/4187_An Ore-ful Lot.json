@@ -28,45 +28,8 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 956,
-      "Steps": [
-        {
-          "DataId": 1039334,
-          "Mount": false,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKZA008_04187_SYSTEM_000_020",
-              "PromptIsRegularExpression": true,
-              "Yes": true
-            }
-          ]
-        },
-        {
-          "Position": [615.75146, 168.56168, -294.40198],
-          "Mount": false,
-          "InteractionType": "WalkTo",
-          "DelaySecondsAtStart": 20
-        },
-        {
-          "Position": [618.61115, 172.58095, -256.74924],
-          "Mount": false,
-          "InteractionType": "WalkTo",
-          "DelaySecondsAtStart": 20
-        },
-        {
-          "Position": [579.22754, 167.59027, -233.25731],
-          "Mount": false,
-          "InteractionType": "WalkTo",
-          "DelaySecondsAtStart": 20
-        },
-        {
-          "DataId": 1039335,
-          "Mount": false,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Mount": false,
+      "Steps": []
     },
     {
       "Sequence": 255,

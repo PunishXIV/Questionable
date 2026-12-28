@@ -17,47 +17,18 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1186,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1056091,
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        },
-        {
-          "DataId": 1056090,
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 1054508,
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128],
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_KINGMI101_05364_Q3_000_000",
-              "Answer": "TEXT_KINGMI101_05364_A3_000_003"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_KINGMI101_05364_Q3_000_000",
+          "Answer": "TEXT_KINGMI101_05364_A3_000_003"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "DataId": 1054507,
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 1054506,
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,

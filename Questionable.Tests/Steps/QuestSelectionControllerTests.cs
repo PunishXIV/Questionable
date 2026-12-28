@@ -76,12 +76,15 @@ public sealed class QuestSelectionControllerTests
     }
 
     [Theory]
-    [InlineData((int)EAutomationType.SingleQuestB, true, false, 357)]
-    [InlineData((int)EAutomationType.SingleQuestB, true, true, 1121)]
-    [InlineData((int)EAutomationType.SingleQuestB, false, false, 1121)]
-    [InlineData((int)EAutomationType.Automatic, true, false, 1121)]
-    public void SingleQuest_StaysUntilTurnedIn(int automation, bool accepted, bool collecting, ushort expected)
+    [InlineData((int)EAutomationType.SingleQuestB, true, false, false, 357)]
+    [InlineData((int)EAutomationType.SingleQuestB, true, false, true, 357)]
+    [InlineData((int)EAutomationType.SingleQuestB, true, true, false, 1121)]
+    [InlineData((int)EAutomationType.SingleQuestB, false, false, false, 1121)]
+    [InlineData((int)EAutomationType.Automatic, true, false, false, 1121)]
+    public void SingleQuest_StaysUntilTurnedIn(int automation, bool accepted, bool collecting, bool hidden, ushort expected)
     {
+        if (hidden)
+            _state.Hidden.Add(new QuestId(357));
         if (collecting)
             _state.Collecting.Add(new QuestId(357));
         _state.Current = new QuestReference(new QuestId(1121), 7, MainScenarioQuestState.Available);

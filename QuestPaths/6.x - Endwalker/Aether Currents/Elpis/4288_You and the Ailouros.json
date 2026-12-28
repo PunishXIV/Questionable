@@ -9,32 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 961,
-      "Steps": [
-        {
-          "DataId": 1041141,
-          "InteractionType": "Interact"
-        },
-        {
-          "DataId": 1041141,
-          "Position": [-655.5854, -22.394821, 498.91443],
-          "InteractionType": "WaitForNpcAtPosition"
-        },
-        {
-          "DataId": 1041141,
-          "Position": [-686.881, -25.994936, 443.804],
-          "InteractionType": "WaitForNpcAtPosition"
-        },
-        {
-          "DataId": 1041141,
-          "Position": [-738.11304, -25.933691, 487.78436],
-          "InteractionType": "WaitForNpcAtPosition"
-        },
-        {
-          "Position": [-819.6994, -38.65795, 506.43152],
-          "InteractionType": "WalkTo"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

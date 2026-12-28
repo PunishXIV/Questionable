@@ -14,17 +14,12 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 146,
-      "Steps": [
-        {
-          "Position": [-431.92166, 6.5580425, -17.561014],
-          "Mount": false,
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "Position": [-431.92166, 6.5580425, -17.561014],
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Mount": false,
+      "Steps": []
     },
     {
       "Sequence": 3,

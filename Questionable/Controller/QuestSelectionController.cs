@@ -147,7 +147,7 @@ internal sealed class QuestSelectionController(Configuration configuration)
         priorityQuests.All(x => x.Id != questId && !waitingToAccept(x.Id));
 
     internal static bool CanContinue(IQuestSelectionState state, ElementId questId) =>
-        state.IsAccepted(questId) && !state.IsHidden(questId) && !state.StillCollecting(questId) &&
+        state.IsAccepted(questId) && !state.StillCollecting(questId) &&
         !SetAsideQuests.Contains(questId, state.GetSequence(questId));
 
     private sealed class SimulatedRule : IQuestRule

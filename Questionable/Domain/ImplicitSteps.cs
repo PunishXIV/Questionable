@@ -75,7 +75,7 @@ internal static class ImplicitSteps
             return false;
 
         foreach (QuestStep step in setup)
-            step.Mount = sequence.Mount;
+            step.Mount ??= sequence.Mount;
         sequence.Steps.AddRange(setup);
         List<StageTarget> left = [.. targets.Select(x => x with { Position = sequence.Position ?? x.Position })];
         targets = [.. left];

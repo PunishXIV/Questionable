@@ -29,7 +29,11 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
     private const int DeliveryCount = 6;
     private const uint AnyZone = 1;
     private const uint AllClasses = 1;
+    private const uint AllCrafters = 33;
+    private const uint CosmicExploration = 60; // TerritoryIntendedUse
+    private const float WalkStart = 5;
 
+    private readonly LedWalks _walks = new(gameData);
     private readonly ConcurrentDictionary<ushort, QuestScriptAnalysis> _scripts = [];
     private readonly ConcurrentDictionary<ushort, ProgressBits?> _bits = [];
     private readonly ConcurrentDictionary<ushort, RandomTargets?> _random = [];
@@ -113,9 +117,50 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         if (gameData.Quests.GetRowOrDefault(0x10000u + questId) is not { } quest)
             return [];
 
+        IReadOnlyList<StageTarget> found = StageOf(questId, quest, stage);
+        if (found.Count == 0)
+            return found;
+        if (quest.ClassJobCategory0.RowId != AllCrafters)
+            return IsBackAtBase(questId, quest, stage, found[0]) ? [StellarReturn(found[0].TerritoryId), .. found] : found;
+        if (found.Any(x => x.Type == EInteractionType.Combat))
+            return [CombatJob(found[0].TerritoryId), .. found];
+        // Crafting right after the fight gets the crafter killed by the enemies there (1503).
+        return found.Any(x => x.Type == EInteractionType.Craft) && found[^1] is { Type: EInteractionType.CompleteQuest } handIn &&
+               Stages(questId).Any(x => x < stage && StageOf(questId, quest, x).Any(y => y.Type == EInteractionType.Combat))
+            ? [Approach(handIn), .. found] : found;
+    }
+
+    // Stellar Return goes to the base, where these quests start; 5484 is handed in far away from it.
+    private bool IsBackAtBase(ushort questId, ExcelQuest quest, byte stage, StageTarget target) =>
+        quest.IssuerLocation.ValueNullable is { } start && start.Territory.RowId == target.TerritoryId &&
+        start.Territory.ValueNullable?.TerritoryIntendedUse.RowId == CosmicExploration &&
+        Stages(questId).Where(x => x < stage).Select(x => StageOf(questId, quest, x)).LastOrDefault() is [.., var last] &&
+        last.TerritoryId == target.TerritoryId &&
+        Vector3.Distance(last.Position, target.Position) - Vector3.Distance(new(start.X, start.Y, start.Z), target.Position) > (stage == 255 ? 300 : 500);
+
+    private static StageTarget StellarReturn(uint territoryId) => new(EInteractionType.Action, 0, territoryId, default)
+    {
+        Setup = new(EInteractionType.Action, null, null, territoryId) { Action = EAction.DutyAction1 },
+    };
+
+    private static StageTarget CombatJob(uint territoryId) => new(EInteractionType.SwitchClass, 0, territoryId, default)
+    {
+        Setup = new(EInteractionType.SwitchClass, null, null, territoryId) { TargetClass = EExtendedClassJob.ConfiguredCombatJob },
+    };
+
+    private static StageTarget Approach(StageTarget target) => new(EInteractionType.WalkTo, 0, target.TerritoryId, default)
+    {
+        Setup = new(EInteractionType.WalkTo, null, target.Position, target.TerritoryId) { StopDistance = 4 },
+    };
+
+    private IReadOnlyList<StageTarget> StageOf(ushort questId, ExcelQuest quest, byte stage)
+    {
         if (HasTrialLeve(quest) && quest.TodoParams.Where(x => x.ToDoCompleteSeq == stage).SelectMany(x => x.ToDoLocation).Select(x => x.ValueNullable)
                 .FirstOrDefault(x => x is { Territory.RowId: > 0, Object.RowId: 0 }) is { } leve)
             return [new(EInteractionType.Instruction, 0, leve.Territory.RowId, new(leve.X, leve.Y, leve.Z))];
+
+        if (stage is not (0 or 255) && LedStage(questId, quest, stage) is { Count: > 0 } led)
+            return [.. Setup(questId, quest, stage, led[0].TerritoryId), .. led];
 
         IReadOnlyList<StageItem> items = ToGet(stage, HandInsOf(questId, quest), x => SourceOf(x) != null);
         if (stage is not (0 or 255) && items.Count == 0 && RandomOf(questId, quest)?.Covers(stage) != true &&
@@ -142,7 +187,8 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         found = Counted(Receivers(found, items), todo => todo < quest.TodoParams.Count ? quest.TodoParams[todo].ToDoQty : 0,
             target => BitsOf(questId, quest)?.Of(stage, target));
         if (RandomOf(questId, quest) is { } random)
-            found = [.. found.Select(x => x with { Rolls = random.Of(stage, x.DataId) })];
+            found = Rolled([.. found.Select(x => x with { Rolls = random.Of(stage, x.DataId) })], random.PicksIn(stage),
+                todo => todo < quest.TodoParams.Count ? quest.TodoParams[todo].ToDoQty : 0);
         // Crafters get their materials from the stage's other NPC first (3103, 3105).
         IEnumerable<StageTarget> suppliers = items.Any(x => x.Job == EExtendedClassJob.DoH)
             ? Listed(questId, quest, stage, []).Where(x => found.All(y => y.DataId != x.DataId)).Select(Supplier) : [];
@@ -152,6 +198,46 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
             .. Setup(questId, quest, stage, zone), .. stage == 0 ? FirstGear(quest, zone) : [], .. suppliers, .. GatheringGear(quest, items, zone),
             .. items.Select(x => Get(x, SourceOf(x)!.Value, zone, ShopOf(x))), .. found,
         ];
+    }
+
+    private IReadOnlyList<StageTarget> LedStage(ushort questId, ExcelQuest quest, byte stage)
+    {
+        Marker[] markers = [.. Enumerable.Range(0, quest.TodoParams.Count).SelectMany(x => PlacesOf(quest, stage, (byte)x))];
+        return markers.Select(x => x.TerritoryId).Distinct().ToArray() is [var zone]
+            ? Led(stage, ListenersOf(quest), markers, [.. _walks.Of(questId, quest, zone)], x => gameData.LevelSpot(x, zone)) : [];
+    }
+
+    internal static IReadOnlyList<StageTarget> Led(byte stage, IReadOnlyList<Listener> listeners, IReadOnlyList<Marker> markers,
+        IReadOnlyList<LedWalks.Walk> walks, Func<uint, Vector3?> spotOf)
+    {
+        // Whoever stands in the goal area can lead the next stage's walk (4885).
+        Marker[] areas = [.. markers.Where(x => x.Id is 0 or FirstTrigger)];
+        var starts = markers.Where(x => x.Id is >= FirstNpc and < FirstObject && !areas.Any(y => Vector2.Distance(new(x.Position.X, x.Position.Z), new(y.Position.X, y.Position.Z)) < WalkStart))
+            .SelectMany(x => walks.Select(y => (Leader: x, Walk: y, Gap: Vector3.Distance(x.Position, y.Start)))).Where(x => x.Gap < WalkStart).OrderBy(x => x.Gap);
+        if (starts.Take(1).ToArray() is not [var (leader, walk, _)])
+            return [];
+
+        Listener[] wanted = [.. listeners.Where(x => x.Stage == stage && x.Todo != Bystander)];
+        StageTarget[] ends =
+        [
+            .. wanted.Where(x => x is { Id: >= FirstNpc and < FirstLevel, Use: 1 }).Select(x => x.Id).Distinct()
+                .Select(x => (Id: x, Spot: markers.Where(y => y.Id == x).Select(y => (Vector3?)y.Position).FirstOrDefault() ?? spotOf(x)))
+                .Where(x => x.Spot is { } spot && Vector3.Distance(spot, walk.Start) >= WalkStart)
+                .Select(x => new StageTarget(EInteractionType.Interact, x.Id, leader.TerritoryId, x.Spot!.Value)),
+        ];
+        // The goal area can be smaller than the distance QST talks from (4110).
+        if (ends.Length <= 1 && wanted.Any(x => x is { Id: FirstTrigger, Use: EnterArea }) && (ends is [var person] ? person.Position : walk.Goal) is { } goal)
+            ends = [new(EInteractionType.WalkTo, 0, leader.TerritoryId, goal)];
+        if (ends is not [var end])
+            return [];
+
+        StageTarget follow = new(EInteractionType.WalkTo, 0, leader.TerritoryId, default)
+        {
+            Setup = new(EInteractionType.WalkTo, leader.Id, walk.End, leader.TerritoryId) { StopDistance = 5, Mount = false },
+        };
+        return walk.Talk
+            ? [new(EInteractionType.Interact, 0, leader.TerritoryId, default) { Setup = new(EInteractionType.Interact, leader.Id, leader.Position, leader.TerritoryId) }, follow, end]
+            : [follow, end];
     }
 
     private IReadOnlyList<StageTarget> Targets(ushort questId, ExcelQuest quest, byte stage, IReadOnlyList<StageItem> items)
@@ -443,10 +529,7 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
             ? [.. new[] { EInteractionType.CreateGearset, EInteractionType.EquipRecommended, EInteractionType.UpdateGearset }
                 .Select(x => Gear(x, territoryId))]
             : stage == 0 && HasTrialLeve(quest)
-                ? [new(EInteractionType.SwitchClass, 0, territoryId, default)
-                {
-                    Setup = new(EInteractionType.SwitchClass, null, null, territoryId) { TargetClass = EExtendedClassJob.ConfiguredCombatJob },
-                }]
+                ? [CombatJob(territoryId)]
                 : Outfit(questId, quest, stage);
 
     private StageTarget[] Outfit(ushort questId, ExcelQuest quest, byte stage)
@@ -548,6 +631,10 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
     };
 
     private static SkipConditions NotInNewGamePlus() => new() { StepIf = new() { ExtraCondition = EExtraSkipCondition.NewGamePlus } };
+
+    // 1224 lists an object that no roll picks; 2984 needs one more than its roll picks.
+    internal static IReadOnlyList<StageTarget> Rolled(IReadOnlyList<StageTarget> targets, int picks, Func<byte, int> neededIn) =>
+        [.. targets.Where(x => x.Rolls is [_, ..] || neededIn(x.Todo) > picks || !targets.Any(y => y.Todo == x.Todo && y.Rolls is [_, ..]))];
 
     // Companions and lifts are listed like the targets that count (4360).
     internal static IReadOnlyList<StageTarget> Counted(IReadOnlyList<StageTarget> targets, Func<byte, int> neededIn, Func<uint, ProgressBits.Tick?> tickOf)

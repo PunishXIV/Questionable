@@ -9,14 +9,8 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "DataId": 1048172,
-          "InteractionType": "Interact",
-          "DelaySecondsAtStart": 2
-        }
-      ]
+      "DelaySecondsAtStart": 2,
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -28,34 +22,7 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "DataId": 1048078,
-          "Position": [344.63077, 59.99995, 50.459126],
-          "InteractionType": "WaitForNpcAtPosition"
-        },
-        {
-          "DataId": 1048078,
-          "Position": [344.64206, 60, 79.1161],
-          "InteractionType": "WaitForNpcAtPosition",
-          "NpcWaitDistance": 3
-        },
-        {
-          "DataId": 1048078,
-          "Position": [346.05466, 50.75, 153.15274],
-          "InteractionType": "WaitForNpcAtPosition"
-        },
-        {
-          "DataId": 1048078,
-          "Position": [293.66595, 51.038002, 172.77852],
-          "InteractionType": "WaitForNpcAtPosition"
-        },
-        {
-          "Position": [290.3639, 51.39998, 199.20642],
-          "InteractionType": "WalkTo"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

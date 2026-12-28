@@ -58,6 +58,7 @@ public sealed class EmbeddedQuest
         ImplicitSteps.Fill(root, stage => [.. quest.Filled.Where(x => x.Seq == stage)
             .Select(x => x.Type switch
             {
+                _ when x.Setup == true => OnTheWay(x),
                 EInteractionType.Craft or EInteractionType.Gather or EInteractionType.Fish or EInteractionType.PurchaseItem =>
                     StageTargets.Get(new(x.Seq, 0, x.Item!.Value, x.Count!.Value, x.HQ == true) { Job = x.Job }, x.Type, x.Territory, x.Shop),
                 EInteractionType.CreateGearset or EInteractionType.EquipRecommended or EInteractionType.UpdateGearset =>
@@ -68,6 +69,18 @@ public sealed class EmbeddedQuest
                 _ => Target(x),
             })]);
         return root;
+    }
+
+    private static StageTarget OnTheWay(Filled x)
+    {
+        Vector3 spot = new(x.Pos[0], x.Pos[1], x.Pos[2]);
+        QuestStep step = new(x.Type, x.Object == 0 ? null : x.Object, spot == default ? null : spot, x.Territory)
+        {
+            Action = x.Action, StopDistance = x.Stop, Mount = x is { Type: EInteractionType.WalkTo, Object: not 0 } ? false : null,
+        };
+        if (x.Class is { } job)
+            step.TargetClass = job;
+        return new(x.Type, 0, x.Territory, default) { Setup = step };
     }
 
     private static StageTarget Target(Filled x)
@@ -92,7 +105,8 @@ public sealed class EmbeddedQuest
 
     private readonly record struct Filled(byte Seq, byte Todo, EInteractionType Type, uint Object, uint Territory, float[] Pos,
         uint? Item, bool? Ground, EEmote? Emote, EAction? Action, string? Say, EEnemySpawnType? Spawn, IReadOnlyList<uint>? Enemies, uint? Duty,
-        int? Count, bool? HQ, EExtendedClassJob? Job, int[]? Progress, bool? Manual, bool? EntersZone, uint? Shop, bool? InArea);
+        int? Count, bool? HQ, EExtendedClassJob? Job, int[]? Progress, bool? Manual, bool? EntersZone, uint? Shop, bool? InArea,
+        float? Stop, EExtendedClassJob? Class, bool? Setup);
 
     public override string ToString() => ShortName;
 }

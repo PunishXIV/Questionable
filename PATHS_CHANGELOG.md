@@ -1,5 +1,1 @@
-- Bug fix: "The Great Work" no longer gets stuck waiting at each stop along the way. -Kage
-- Bug fix: "A Way Forward" no longer gets stuck trying to talk to Alisaie while she is already leading the way. -Kage
-- Bug fix: "Putting Out Fires" now fights the enemies that appear and uses the quest item on them. -Kage
-- Bug fix: "A Legend for a Legend", "Fiery Wings, Fiery Hearts", "The Dragon Made" and "The Wing Spirit Cometh" no longer get stuck at the end. Questionable now uses the quest item there. -Kage
-- Bug fix: "Reach for the Stars" now steps into the purple field first, so the first spider appears. -Kage
+- Bug fix: "Take Me to Your Leader" no longer stops with "Lost the NPC". Questionable now follows closely enough for the NPC to keep walking. -Kage

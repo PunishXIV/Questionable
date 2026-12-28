@@ -1,7 +1,6 @@
 ﻿{
   "$schema": "https://qstxiv.github.io/schema/quest-v2.json",
   "Author": "plogon_enjoyer",
-  "Comment": "Requires manual interaction",
   "Interruptible": false,
   "LastChecked": {"Username": "alydev", "Date": "2026-10-08"},
   "QuestSequence": [
@@ -11,34 +10,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 2001798,
-          "InteractionType": "Action",
-          "Action": "Bootshine"
-        },
-        {
-          "DataId": 2001799,
-          "InteractionType": "Action",
-          "Action": "Bootshine"
-        },
-        {
-          "DataId": 2001800,
-          "InteractionType": "Action",
-          "Action": "Bootshine"
-        },
-        {
-          "DataId": 2001801,
-          "InteractionType": "Action",
-          "Action": "Bootshine"
-        },
-        {
-          "DataId": 2001802,
-          "InteractionType": "Action",
-          "Action": "Bootshine"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -46,19 +18,8 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "Position": [-210.32118, 21.582167, -94.337494],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "KillEnemyDataIds": [
-            771
-          ],
-          "CombatDelaySecondsAtStart": 0,
-          "$": "Will stop once 3 Qiqirn Shellsweppers get hit by Snap Punch since it will move on to the next sequence"
-        }
-      ]
+      "Position": [-210.32118, 21.582167, -94.337494],
+      "Steps": []
     },
     {
       "Sequence": 255,

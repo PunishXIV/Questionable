@@ -284,6 +284,22 @@ public sealed class StageTargetsTests
     }
 
     [Theory]
+    [InlineData(0, 0, new[] { 100u })]
+    [InlineData(1, 0, new[] { 100u })]
+    [InlineData(2, 0, new[] { 100u, 101u })]
+    [InlineData(1, 1, new[] { 100u, 101u })]
+    public void NotInRollTable_LeftOut(int needed, byte todo, uint[] kept)
+    {
+        StageTarget[] all =
+        [
+            new(EInteractionType.Interact, 100, 140, default) { Rolls = [[new QuestWorkValue(1)]] },
+            new(EInteractionType.Interact, 101, 140, default) { Rolls = [], Todo = todo },
+        ];
+
+        Assert.Equal(kept, StageTargets.Rolled(all, 1, _ => needed).Select(x => x.DataId));
+    }
+
+    [Theory]
     [InlineData(1, new[] { 100u })]
     [InlineData(0, new[] { 100u, 101u })]
     [InlineData(2, new[] { 100u, 101u })]

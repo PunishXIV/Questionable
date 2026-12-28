@@ -120,6 +120,7 @@
     "235": "Strangers in a Strange Land",
     "240": "Blues on Emerald Avenue",
     "242": "Guildmaster, Prelate, and Plot",
+    "245": "It's Probably Pirates",
     "254": "My First Skillet",
     "256": "Kicking the Hornet's Nest",
     "259": "Releasing a Burden",
@@ -196,6 +197,7 @@
     "413": "Do Angry Pirates Dream",
     "415": "Righting the Shipwright",
     "416": "Forbidden Island",
+    "417": "Say It with Flowers",
     "420": "Administrative Decision",
     "421": "An Unexpected Ambition",
     "422": "Ancient Ways, Timeless Wants",
@@ -234,6 +236,7 @@
     "495": "The Light of Hope",
     "496": "Better Left Unfound",
     "503": "Give It to Me Raw",
+    "507": "The Gridanian Envoy",
     "509": "The Scions of the Seventh Dawn",
     "510": "A Wild Rose by Any Other Name",
     "511": "A Hero in the Making",
@@ -507,10 +510,12 @@
     "1082": "Following in His Footsteps",
     "1083": "Yearn for the Urn",
     "1085": "A Song of Bards and Bowmen",
+    "1086": "The Archer's Anthem",
     "1087": "Bard's-eye View",
     "1089": "Pieces of the Past",
     "1093": "Shadowing the Summoner",
     "1098": "The Last Remnants",
+    "1101": "For Your Fellow Man",
     "1103": "Topaz Teachings",
     "1104": "A Pup No Longer (Maelstrom)",
     "1105": "A Pup No Longer (Twin Adder)",
@@ -532,6 +537,7 @@
     "1144": "Walk of Shame",
     "1157": "In for Garuda Awakening",
     "1158": "In a Titan Spot",
+    "1175": "The Price of Principles",
     "1189": "Hail to the King, Kupo",
     "1191": "On the Properties of Primals",
     "1194": "Primal Nature",
@@ -548,12 +554,19 @@
     "1216": "Out of Sight, Out of Mine",
     "1217": "Peace for Thanalan",
     "1218": "Brotherhood of Ash",
+    "1219": "Ranger Rescue",
+    "1224": "A Sappy Ending",
     "1226": "Fighting Firesand with Fire",
+    "1227": "Smothering Instinct",
+    "1229": "Ravage the Ravagers",
     "1234": "Forged in Flame",
+    "1235": "Beacon Keepers",
     "1236": "Singed Fur Their Own Good",
+    "1237": "The Gland That Feeds You",
     "1239": "Before They Are Tempered",
     "1244": "Raiding the Cache",
     "1246": "Demolition Drake",
+    "1248": "Nothing Sacred",
     "1249": "Fodder for the Flamefangs",
     "1252": "Seeking Solace",
     "1253": "Voyce of Concern",
@@ -563,6 +576,8 @@
     "1259": "Gourd Grief",
     "1260": "Feed Me",
     "1261": "Giddy for Goobbues",
+    "1263": "Imperial Intruders",
+    "1265": "Not Who They Seem",
     "1269": "Mushroom Madness",
     "1271": "Something to Sneeze At",
     "1272": "Shocking Developments",
@@ -598,13 +613,17 @@
     "1367": "Genius at Work",
     "1369": "A Meal Fit for a Fugleman",
     "1374": "They Came from the Deep",
+    "1380": "Standard Procedure",
     "1382": "A Taste for Paste",
     "1383": "Spawning Ground Salvation",
     "1388": "Skullduggery",
     "1389": "One Night in Amdapor",
     "1392": "Get a Lode of This",
+    "1394": "Better Ash Than Blood",
+    "1395": "Put a Shhhock in It",
     "1397": "A Nap Before Drowning",
     "1402": "An Enthralling Engagement",
+    "1403": "Up In Shhhmoke",
     "1410": "This Time's for Fun",
     "1411": "Curds and Slay",
     "1412": "The King Lives",
@@ -646,12 +665,18 @@
     "1483": "A Debt Unpaid",
     "1484": "Dream On",
     "1486": "A Bad Bladder",
+    "1488": "A Designer Job",
+    "1489": "The Boy from Gridania",
     "1490": "Lathe to the Party",
+    "1491": "Standing at the Helm",
     "1492": "Never Be Royal",
+    "1493": "Spread Your Wings and Soar",
+    "1494": "Trust, but Verify",
     "1495": "Misdirected Woo",
     "1497": "Blow, Ye Winds",
     "1500": "Right-wing Aeronautics",
     "1501": "Left-wing Aeronautics",
+    "1502": "Getting into Gear",
     "1505": "Of Rodents and Rigging",
     "1507": "One Ixal's Buzzard",
     "1508": "The Right Tool for the Tools",
@@ -715,6 +740,7 @@
     "1636": "Unrest in Ishgard",
     "1637": "He Who Would Not Be Denied",
     "1638": "Ill-weather Friends",
+    "1641": "The Sins of Antiquity",
     "1642": "In Search of the Soleil",
     "1645": "Devourer of Worlds",
     "1646": "Black and the White",
@@ -950,6 +976,7 @@
     "2173": "Endymion Disco",
     "2174": "Pilfering Pots from the Pantry",
     "2175": "Chigoe Cha-cha",
+    "2176": "Water Crystal Waltz",
     "2177": "Hard-boiled Hustle",
     "2178": "Sanuwa Samba",
     "2179": "Bird Watching",
@@ -1173,6 +1200,7 @@
     "2545": "Raubahn's Invitation",
     "2546": "Liberty or Death",
     "2547": "The Lady in Red",
+    "2548": "Upon the Great Loch's Shore",
     "2551": "The Legacy of Our Fathers",
     "2554": "Gift of the Gob",
     "2555": "Thick Skin",
@@ -1450,7 +1478,9 @@
     "3228": "To Struggle Nu Mou",
     "3230": "Cherished Memories",
     "3233": "Friends of a Feather",
+    "3236": "On the Trail of a Myth",
     "3237": "Shedding Light on the Myth",
+    "3239": "Well Eel Be Damned",
     "3240": "Fishing for Confidence",
     "3242": "For Every Child a Star",
     "3243": "The Man with Too Many Scars",
@@ -1480,6 +1510,7 @@
     "3298": "The Time Left to Us",
     "3299": "Tears on the Sand",
     "3301": "Warrior of Darkness",
+    "3302": "An Unwelcome Guest",
     "3303": "The Crystarium's Resolve",
     "3307": "Sul Uin's Request",
     "3308": "Ys Iala's Errand",
@@ -1557,11 +1588,13 @@
     "3429": "By Way of Reparation",
     "3432": "Duplicity in the Depths",
     "3433": "Marks of the Monarch",
+    "3435": "Lofty Goals",
     "3437": "Of Graveyards and Gremlins",
     "3440": "Barking Up the Right Tree",
     "3442": "Like Pulling Teeth",
     "3443": "Tea Time",
     "3444": "What We Do for Family",
+    "3445": "In His Memory",
     "3446": "Pick Their Poison",
     "3447": "Worth a Candle",
     "3449": "You're a Gem",
@@ -1570,12 +1603,15 @@
     "3454": "The Arrow Points the Way",
     "3456": "On Her Own",
     "3457": "Carrying On",
+    "3460": "Paying Respects",
     "3461": "A Recipe for Trouble",
     "3465": "Back Where It Belongs",
     "3466": "Not Unfamiliar",
     "3467": "Suit Up",
+    "3469": "Out on One's Own",
     "3473": "Down Feathers",
     "3474": "Out on Patrol",
+    "3476": "Rock Solid",
     "3479": "Seeing Eye to Eye",
     "3483": "In Pursuit of Knowledge",
     "3487": "Assault on a Deadly Weapon",
@@ -2001,6 +2037,7 @@
     "4202": "Paint, Perfume, and Pecs",
     "4203": "Alchemist or Dancer",
     "4204": "A Nose for Trouble",
+    "4205": "Missing Alchemist",
     "4208": "Cutting Edge Solutions",
     "4209": "Rushing up That Hill",
     "4211": "The Light of Progress",
@@ -2016,6 +2053,7 @@
     "4225": "And Then a Hero Comes Along",
     "4227": "A Light That Never Goes Out",
     "4229": "Brick by Brick, Tank by Tank",
+    "4233": "Mama, She Is in Rubble Deep",
     "4234": "Put Your Plasma Where Your Mouth Is",
     "4235": "The Hero Never Bombs",
     "4237": "Ordnance Cleanup Committee",
@@ -2031,6 +2069,7 @@
     "4259": "Radiant Patrol",
     "4262": "My Friend the Yeti",
     "4267": "Dreams of Venom",
+    "4268": "An Unexpected Guide",
     "4269": "A Bond Eternal",
     "4271": "Tidings from Afar",
     "4272": "The Pangs of Hunger",
@@ -2094,9 +2133,11 @@
     "4382": "Best of the Best",
     "4385": "How the Mighty Are Fallen",
     "4386": "At the End of the Trail",
+    "4387": "A Way Forward",
     "4389": "Personae non Gratae",
     "4391": "No Good Deed",
     "4392": "Alea Iacta Est",
+    "4397": "Sea of Sorrow",
     "4399": "In Shadow's Wake",
     "4400": "Helping Hands",
     "4401": "A Harey Situation",
@@ -2118,6 +2159,7 @@
     "4441": "Going Underground",
     "4442": "No Job Too Small",
     "4443": "Wise Guides",
+    "4445": "Sage Council",
     "4446": "Hither and Yarns",
     "4447": "Once Forged",
     "4451": "Friends Gathered",
@@ -2125,6 +2167,7 @@
     "4456": "Roads Pαved││Sacri┣ice",
     "4457": "Fεsh AbanΔon┨Δ",
     "4458": "Where Kn∞wledge Leads",
+    "4459": "Vic┨οry  ̈ ̈ ̈╳, │̆││ε Lost",
     "4461": "Hello, World",
     "4473": "The Faculty",
     "4474": "The Meeting of Minds",
@@ -2138,6 +2181,7 @@
     "4493": "What's in a Parent",
     "4494": "Curing What Ails",
     "4495": "The Sins We Bear",
+    "4496": "Societal Alchemy",
     "4498": "In Pursuit of Power",
     "4500": "Operation Reactivation",
     "4501": "Energy for All",
@@ -2311,6 +2355,7 @@
     "4778": "The Brave and the Blue",
     "4779": "Remembering the Past",
     "4790": "A Fish a Day",
+    "4792": "Embraced by Gods",
     "4794": "Where Worries Melt Away",
     "4799": "Of Duplicity and Duplication",
     "4802": "Dance Like Mowen Is Watching",
@@ -2349,11 +2394,13 @@
     "4880": "A Leaking Workpot",
     "4881": "Lending a Helphand",
     "4882": "The Feat of Pots",
+    "4885": "Lost Promise",
     "4887": "Feeding the River",
     "4888": "Sibling Rescue",
     "4889": "History's Keepers",
     "4890": "The Feat of Proof",
     "4892": "An Echo of Madness",
+    "4893": "Pointing the Way",
     "4895": "The Feat of Ice",
     "4896": "The Promise of Peace",
     "4898": "Village of the Hunt",
@@ -2568,6 +2615,7 @@
     "5174": "Well-wishing at the Wishing Well",
     "5175": "The Canals of History",
     "5179": "Blueprint Protocol",
+    "5181": "Leaving This Place for Good",
     "5182": "Fire Red, Beast Green",
     "5184": "The Aether-starved Ahriman",
     "5185": "All Fiends Sated on All Saints' Wake",
@@ -2645,6 +2693,7 @@
     "5282": "Creative Composting",
     "5283": "Stores to Dry For",
     "5284": "Keeping the Lights On",
+    "5285": "Gifts of the Gainery",
     "5286": "A Seasoning for Soup",
     "5287": "Store-to-door Delivery",
     "5288": "Above-average Beverage",
@@ -2656,6 +2705,7 @@
     "5296": "The Case of the Fiendish Fugitives",
     "5297": "An Adventurous Ambition",
     "5298": "A Light That Ever Burns",
+    "5301": "In Search of Meaning",
     "5302": "A Jewel Shattered",
     "5303": "The Meeting",
     "5305": "Shared Paths",
@@ -2710,6 +2760,7 @@
     "5379": "On the Trail of Destruction",
     "5405": "Pilgrimage of Light",
     "5411": "A Manager's Discernment",
+    "5412": "Perspective Reflected",
     "5413": "Pilot Wanted",
     "5426": "With the Winds",
     "5429": "Around the City",
@@ -2726,6 +2777,7 @@
     "5446": "A Need for Speed",
     "5447": "Meteorites and Meteor-wrongs",
     "5450": "A Manager's Prudence",
+    "5451": "Terror along the Tracks",
     "5452": "A Manager's Power",
     "5457": "Earning Your Water Wings",
     "5460": "Taco Time",
@@ -2739,6 +2791,7 @@
     "5485": "His Gift, His Way",
     "5486": "A Manager's Foresight",
     "5487": "A Manager's Fulfillment",
+    "5489": "Another Interstellar Field Trip",
     "5490": "Strangers in the Wood",
     "5502": "Under No Illusion",
     "5506": "All Too Fleeting",
@@ -2803,10 +2856,12 @@
     1082,
     1083,
     1085,
+    1086,
     1087,
     1089,
     1093,
     1098,
+    1101,
     1103,
     1257,
     1322,
@@ -2897,10 +2952,12 @@
     "1082": 1083,
     "1083": 1084,
     "1085": 1086,
+    "1086": 1087,
     "1087": 1088,
     "1089": 1090,
     "1093": 1094,
     "1098": 1099,
+    "1101": 1102,
     "1103": 458,
     "1109": 1110,
     "1111": 1112,
@@ -3262,6 +3319,7 @@
     "4493": 4494,
     "4494": 4495,
     "4495": 4496,
+    "4496": 4497,
     "4500": 4501,
     "4503": 4504,
     "4504": 4505,
@@ -3395,6 +3453,11 @@
     "5510": 5520
   },
   "PickUps": {
+    "245": {
+      "1": [
+        1431
+      ]
+    },
     "272": {
       "1": [
         638
@@ -3419,6 +3482,21 @@
     "801": {
       "1": [
         802
+      ]
+    },
+    "1033": {
+      "1": [
+        1034
+      ]
+    },
+    "1034": {
+      "1": [
+        1033
+      ]
+    },
+    "1086": {
+      "255": [
+        3019
       ]
     },
     "1128": {
@@ -3449,6 +3527,11 @@
     "1133": {
       "1": [
         1014
+      ]
+    },
+    "1175": {
+      "1": [
+        1047
       ]
     },
     "1599": {
@@ -3498,6 +3581,11 @@
         1828
       ]
     },
+    "1641": {
+      "255": [
+        1874
+      ]
+    },
     "1647": {
       "1": [
         1909
@@ -3519,6 +3607,11 @@
     "1659": {
       "1": [
         1963
+      ]
+    },
+    "1660": {
+      "3": [
+        1966
       ]
     },
     "2453": {
@@ -3617,9 +3710,20 @@
         434
       ]
     },
+    "3286": {
+      "1": [
+        3360,
+        3371
+      ]
+    },
     "3294": {
       "1": [
         3375
+      ]
+    },
+    "3302": {
+      "1": [
+        3380
       ]
     },
     "3305": {
@@ -3672,6 +3776,11 @@
     "3511": {
       "255": [
         3503
+      ]
+    },
+    "3616": {
+      "1": [
+        3511
       ]
     },
     "3619": {
@@ -3746,11 +3855,22 @@
         4313
       ]
     },
+    "4445": {
+      "1": [
+        4480
+      ]
+    },
     "4446": {
       "1": [
         4329,
         4484,
         4320
+      ]
+    },
+    "4459": {
+      "1": [
+        4342,
+        4346
       ]
     },
     "4870": {
@@ -3858,6 +3978,13 @@
         52
       ]
     },
+    "507": {
+      "6": [
+        8,
+        42,
+        41
+      ]
+    },
     "674": {
       "255": [
         47,
@@ -3913,6 +4040,7 @@
   },
   "Favored": [
     3,
+    8,
     9,
     52
   ],
@@ -3936,6 +4064,16 @@
       "255": [
         1000423,
         1003061
+      ]
+    },
+    "507": {
+      "4": [
+        1002703,
+        1002693
+      ],
+      "8": [
+        1004434,
+        1004336
       ]
     },
     "510": {
@@ -3998,6 +4136,12 @@
         1002694
       ]
     },
+    "1641": {
+      "255": [
+        1011223,
+        1013183
+      ]
+    },
     "1650": {
       "1": [
         1011223,
@@ -4022,6 +4166,13 @@
     "1967": {
       "1": [
         2006064
+      ]
+    },
+    "2176": {
+      "2": [
+        2006662,
+        2006661,
+        2006658
       ]
     },
     "2238": {
@@ -4066,6 +4217,11 @@
         1024853
       ]
     },
+    "3089": {
+      "5": [
+        1025499
+      ]
+    },
     "3118": {
       "2": [
         1025802
@@ -4093,6 +4249,11 @@
         1028923
       ]
     },
+    "3286": {
+      "6": [
+        2009967
+      ]
+    },
     "3521": {
       "1": [
         1030466
@@ -4101,6 +4262,12 @@
     "3579": {
       "1": [
         2010107
+      ]
+    },
+    "3616": {
+      "4": [
+        1029758,
+        2009913
       ]
     },
     "3772": {
@@ -4150,6 +4317,11 @@
         2011821
       ]
     },
+    "4228": {
+      "1": [
+        1040659
+      ]
+    },
     "4240": {
       "1": [
         1041132
@@ -4158,6 +4330,13 @@
     "4251": {
       "2": [
         2012597
+      ]
+    },
+    "4270": {
+      "2": [
+        2012395,
+        2012396,
+        1041152
       ]
     },
     "4303": {
@@ -4212,6 +4391,23 @@
       "2": [
         1039545,
         1039711
+      ]
+    },
+    "4445": {
+      "3": [
+        1040422,
+        1040420,
+        1040421,
+        1040417,
+        1040418,
+        1040423,
+        1040419,
+        1040416
+      ]
+    },
+    "4459": {
+      "6": [
+        2012289
       ]
     },
     "4527": {
@@ -4274,18 +4470,27 @@
         1051072
       ]
     },
-    "5230": {
-      "2": [
-        1051866,
-        1051873
-      ],
+    "5301": {
+      "4": [
+        1053843,
+        1053842,
+        1053841
+      ]
+    },
+    "5364": {
       "3": [
-        1051873,
-        1051874
+        1056091,
+        1056090,
+        1054508
       ],
       "4": [
-        1051874,
-        1051875
+        1054507,
+        1054506
+      ]
+    },
+    "5368": {
+      "3": [
+        2014877
       ]
     },
     "5454": {
