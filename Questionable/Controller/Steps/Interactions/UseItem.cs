@@ -286,7 +286,7 @@ internal static class UseItem
             return true;
         }
 
-        internal static float ApproachRange(int attempt) => Math.Max(4f - attempt, 0.5f);
+        internal static float ApproachRange(int attempt) => Math.Max(4.75f - attempt, 0.5f);
 
         internal static bool CanApproach(int approaches, bool walkFailed) => !walkFailed && approaches < MaxApproaches;
 

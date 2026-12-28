@@ -25,15 +25,10 @@
         {
           "DataId": 1016241,
           "Position": [-182.94049, 213.612, 204.57764],
-          "InteractionType": "Emote",
-          "Emote": "sundropdance"
-        },
-        {
-          "Position": [-182.94049, 213.612, 204.57764],
           "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "KillEnemyDataIds": [5235],
-          "CombatDelaySecondsAtStart": 0
+          "EnemySpawnType": "AfterEmote",
+          "Emote": "sundropdance",
+          "KillEnemyDataIds": [5235]
         },
         {
           "DataId": 1016239,

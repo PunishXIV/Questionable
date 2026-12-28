@@ -16,6 +16,11 @@
           "Position": [40.42102, 2.232896, 261.49377],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 3380
+        },
+        {
+          "Position": [117.997925, 14.649025, 7.156433],
+          "InteractionType": "WalkTo",
+          "TargetTerritoryId": 844
         }
       ]
     },

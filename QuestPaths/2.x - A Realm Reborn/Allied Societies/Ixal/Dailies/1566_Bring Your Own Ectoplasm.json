@@ -54,11 +54,12 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 155,
+      "TerritoryId": 154,
       "Steps": [
         {
-          "InteractionType": "SwitchClass",
-          "TargetClass": "QuestStartJob"
+          "Position": [164.35486, -22.797548, 114.64099],
+          "StopDistance": 4,
+          "InteractionType": "WalkTo"
         },
         {
           "InteractionType": "Craft",
@@ -68,7 +69,6 @@
         {
           "DataId": 1009216,
           "Position": [164.35486, -22.797548, 114.64099],
-          "TerritoryId": 154,
           "InteractionType": "CompleteQuest"
         }
       ]

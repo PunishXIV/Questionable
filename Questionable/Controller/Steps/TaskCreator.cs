@@ -110,10 +110,10 @@ internal sealed class TaskCreator
                     newTasks.InsertRange(0, switchTasks);
                 }
             }
-            else if (SwitchClassJob.ReturnJob(quest, sequence) is { } acceptedJob)
+            else if (SwitchClassJob.ReturnJob(quest, sequence, step) is { } acceptedJob)
             {
                 _logger.LogInformation("{QuestId} was accepted as {Job}, switching back", quest.Id, acceptedJob);
-                newTasks.Insert(0, new SwitchClassJob.Task(acceptedJob));
+                newTasks.Insert(Math.Max(0, newTasks.FindIndex(x => x is Craft.Task)), new SwitchClassJob.Task(acceptedJob));
             }
         }
 

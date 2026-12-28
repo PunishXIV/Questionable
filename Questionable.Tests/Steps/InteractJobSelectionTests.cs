@@ -103,6 +103,30 @@ public sealed class InteractJobSelectionTests
     public void Namazu_SwitchesToPreferredKind(Job current, bool preferCraft, EAlliedSociety society, bool expected) =>
         Assert.Equal(expected, Interact.WrongNamazuKind(current, [Job.CRP, Job.BSM, Job.MIN, Job.BTN], society, preferCraft));
 
+    [Theory]
+    [InlineData(new[] { Job.CRP, Job.BSM }, false, Job.BSM)]
+    [InlineData(new[] { Job.MIN, Job.BTN }, true, Job.BTN)]
+    [InlineData(new[] { Job.CRP, Job.BSM, Job.MIN, Job.BTN }, true, Job.BSM)]
+    [InlineData(new[] { Job.CRP, Job.BSM, Job.MIN, Job.BTN }, false, Job.BTN)]
+    [InlineData(new[] { Job.WAR, Job.CRP, Job.MIN }, true, null)]
+    public void HandJob_UsesPreferredJob(Job[] questJobs, bool preferCraft, Job? expected)
+    {
+        var configuration = new Configuration();
+        configuration.General.CraftingJob = Job.BSM;
+        configuration.General.GatheringJob = Job.BTN;
+
+        Assert.Equal(expected, Interact.HandJob(questJobs, preferCraft, configuration));
+    }
+
+    [Theory]
+    [InlineData(Job.CRP, Job.BSM, Job.BSM)]
+    [InlineData(Job.BSM, Job.BSM, null)]
+    [InlineData(Job.CRP, Job.ADV, null)]
+    [InlineData(Job.CRP, Job.CUL, null)]
+    public void SocietyCraft_SwitchesToPreferred(Job current, Job preferred, Job? expected) =>
+        Assert.Equal(expected, Interact.SocietyJobSwitch([Job.CRP, Job.BSM], current, EAlliedSociety.Moogles, preferred,
+            lowest: false, () => Job.WAR));
+
     [Fact]
     public void Namazu_NoCrafterLevelled_KeepsGatherer() =>
         Assert.False(Interact.WrongNamazuKind(Job.MIN, [Job.MIN, Job.BTN], EAlliedSociety.Namazu, true));

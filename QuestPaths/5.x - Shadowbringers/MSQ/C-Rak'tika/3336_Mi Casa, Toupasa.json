@@ -45,6 +45,19 @@
           }
         },
         {
+          "Position": [190.7, 1.2180231, -779],
+          "InteractionType": "WalkTo",
+          "Comment": "Stay clear of the statues, they make you drop the stone"
+        },
+        {
+          "Position": [180, 1.2180231, -800],
+          "InteractionType": "WalkTo"
+        },
+        {
+          "Position": [92, -8.781985, -852],
+          "InteractionType": "WalkTo"
+        },
+        {
           "DataId": 2010217,
           "Position": [115.43445, -7.400635, -895.4757],
           "InteractionType": "Interact"

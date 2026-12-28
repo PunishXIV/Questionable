@@ -1,2 +1,6 @@
-- Bug fix: In "Gnome Ore Heroes", Questionable now also goes after the second kind of enemy. -Kage
-- Bug fix: In "A Visit to the Nu Mou", Questionable now stays off the mount so the fae cloak doesn't break, and asks Urianger for a new one when you were sent back. -Kage
+- Bug fix: Questionable now stays behind the person you follow in "Children Are Our Future", "Tracks in the Snow", "A Way Forward", "Sea of Sorrow", "Back to Old Tricks", "The Yedlihmad Hunt", "Take Me to Your Leader", "Pointing the Way", "Drowned Vestiges" and "Secrets in the Cinderfield". -Kage
+- Bug fix: "An Unwelcome Guest" no longer stops after picking up the quest on the way. -Kage
+- Bug fix: In "Mi Casa, Toupasa", Questionable now walks around the statues that make you drop the stone. -Kage
+- Bug fix: "Electric Gunduloo" and "Keeping the Spirit Alive" no longer get stuck after the enemies you provoke are defeated. -Kage
+- Bug fix: Eleven Ixal dailies with a fight, such as "Getting into Gear", now go to the hand-in spot before switching to your crafter. -Kage
+- Bug fix: In "Passing Muster", "Dressed to Call" and "Prudence at This Junction", Questionable now puts on the best gear you already own before it buys a hat. -Kage
