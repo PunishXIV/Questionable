@@ -1,3 +1,5 @@
 - Bug fix: "The Great Work" no longer gets stuck waiting at each stop along the way. -Kage
 - Bug fix: "For Your Spies Only" now goes to the right person at the end. -Kage
+- Bug fix: "A Good Samurai Is Hard to Find" no longer gets stuck on the stairs below the Bokairo Inn aethernet shard. -Kage
+- Bug fix: "A Way Forward" no longer gets stuck trying to talk to Alisaie while she is already leading the way. -Kage
 - Bug fix: "Putting Out Fires" now fights the enemies that appear and uses the quest item on them. -Kage

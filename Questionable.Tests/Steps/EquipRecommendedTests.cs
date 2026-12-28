@@ -7,6 +7,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 using NSubstitute;
 using Questionable.Controller.Steps;
 using Questionable.Controller.Steps.Interactions;
+using Questionable.Functions;
 using Questionable.Model.Common;
 using Questionable.Model.Questing;
 using Questionable.Tests.TestData;
@@ -110,7 +111,7 @@ public sealed class EquipRecommendedTests
 
         (quest, sequence, step) = QuestTestData.FactoryContext(new QuestId(1127), 12, new QuestStep { InteractionType = EInteractionType.Duty });
         var beforeDuty = Assert.IsType<EquipRecommended.EquipTask>(
-            Assert.Single(new EquipRecommended.BeforeDutyOrInstance(Substitute.For<IObjectTable>(), Substitute.For<IDataManager>(), Substitute.For<ICondition>()).CreateAllTasks(quest, sequence, step)));
+            Assert.Single(new EquipRecommended.BeforeDutyOrInstance(Substitute.For<IObjectTable>(), Substitute.For<IDataManager>(), Substitute.For<ICondition>(), Substitute.For<IQuestGameState>()).CreateAllTasks(quest, sequence, step)));
         Assert.False(beforeDuty.PutSetOn);
         Assert.Null(beforeDuty.TakeOff);
     }

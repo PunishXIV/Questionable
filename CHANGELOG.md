@@ -1,6 +1,8 @@
 - Bug fix: The Botanist quests "Aromatic Aspirations", "What Nature Giveth", "Crisis of Faith" and "Botanist in a Bind" no longer send you to Old Gridania first when you still have to gather. -Kage
 - Bug fix: Questionable no longer walks to spots that are too high above someone to talk to them. -Kage
 - Bug fix: "Old Sharlayan, New to You" no longer gets stuck next to Krile. Questionable now leads her to the right place. -Kage
+- Bug fix: The anima weapon quests, like "A Dream Fulfilled", now switch back to the job you took the quest with, instead of stopping when you're on another job. -Kage
 - Feature: "Preferred combat job" has a new choice: "Lowest level that can take the quest". -Kage
+- Feature: The minimized quest window has its stop buttons back: stop after this quest, after accepting the next one, before going to another zone or after the next aetheryte, and choose what happens when the run ends. -Kage
 - Change: The zip Questionable saves when a quest errors is now much smaller, as it only has the last 2 hours of the log. -Kage
 - Change: When MappingTheRealm can't find a route, the message in chat now sends you to #mtr-reports instead of #questionable-issues. -Kage

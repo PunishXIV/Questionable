@@ -14300,6 +14300,87 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Stop after the current quest completes.</Key>
+    <Value lang="en">Stop after the current quest completes.</Value>
+    <Value lang="ja-jp">現在のクエスト完了後に停止。</Value>
+    <Value lang="zh-cn">当前任务完成后停止。</Value>
+    <Value lang="zh-tw">目前任務完成後停止。</Value>
+    <Value lang="ko">현재 퀘스트 완료 후 중지합니다.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Cancel scheduled stop after current quest.</Key>
+    <Value lang="en">Cancel scheduled stop after current quest.</Value>
+    <Value lang="ja-jp">現在のクエスト完了後の停止予約をキャンセル。</Value>
+    <Value lang="zh-cn">取消当前任务完成后的计划停止。</Value>
+    <Value lang="zh-tw">取消目前任務完成後的計劃停止。</Value>
+    <Value lang="ko">현재 퀘스트 완료 후 예약된 중지를 취소합니다.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Stop after accepting the next quest.</Key>
+    <Value lang="en">Stop after accepting the next quest.</Value>
+    <Value lang="ja-jp">次のクエスト受注後に停止。</Value>
+    <Value lang="zh-cn">接受下一个任务后停止。</Value>
+    <Value lang="zh-tw">接受下一個任務後停止。</Value>
+    <Value lang="ko">다음 퀘스트 수락 후 중지합니다.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Cancel scheduled stop after accepting the next quest.</Key>
+    <Value lang="en">Cancel scheduled stop after accepting the next quest.</Value>
+    <Value lang="ja-jp">次のクエスト受注後の停止予約をキャンセル。</Value>
+    <Value lang="zh-cn">取消接受下一个任务后的计划停止。</Value>
+    <Value lang="zh-tw">取消接受下一個任務後的計劃停止。</Value>
+    <Value lang="ko">다음 퀘스트 수락 후 예약된 중지를 취소합니다.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Stop before the next trip to another zone.</Key>
+    <Value lang="en">Stop before the next trip to another zone.</Value>
+    <Value lang="ja-jp">次に別のエリアへ移動する前に停止します。</Value>
+    <Value lang="zh-cn">下次前往其他区域前停止。</Value>
+    <Value lang="zh-tw">下次前往其他區域前停止。</Value>
+    <Value lang="ko">다음에 다른 지역으로 이동하기 전에 멈춥니다.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Cancel the stop before the next zone trip.</Key>
+    <Value lang="en">Cancel the stop before the next zone trip.</Value>
+    <Value lang="ja-jp">次のエリア移動前の停止を取り消します。</Value>
+    <Value lang="zh-cn">取消下次跨区域移动前的停止。</Value>
+    <Value lang="zh-tw">取消下次跨區域移動前的停止。</Value>
+    <Value lang="ko">다음 지역 이동 전 중지를 취소합니다.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Stop after attuning to the next aetheryte.</Key>
+    <Value lang="en">Stop after attuning to the next aetheryte.</Value>
+    <Value lang="ja-jp">次のエーテライトと交感した後に停止します。</Value>
+    <Value lang="zh-cn">与下一个以太之光交感后停止。</Value>
+    <Value lang="zh-tw">與下一個乙太之光交感後停止。</Value>
+    <Value lang="ko">다음 에테라이트와 교감한 뒤 멈춥니다.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Cancel scheduled stop after attuning.</Key>
+    <Value lang="en">Cancel scheduled stop after attuning.</Value>
+    <Value lang="ja-jp">交感後の停止予約を取り消します。</Value>
+    <Value lang="zh-cn">取消交感后停止的预约。</Value>
+    <Value lang="zh-tw">取消交感後停止的預約。</Value>
+    <Value lang="ko">교감 후 예약한 중지를 취소합니다.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>When this run ends: {0}. Click to change it for this run only.</Key>
+    <Value lang="en">When this run ends: {0}. Click to change it for this run only.</Value>
+    <Value lang="ja-jp">今回の実行終了時：{0}。クリックすると、今回のみの設定を変更できます。</Value>
+    <Value lang="zh-cn">本轮结束时：{0}。点击可仅修改本轮设置。</Value>
+    <Value lang="zh-tw">本輪結束時：{0}。點擊可僅修改本輪設定。</Value>
+    <Value lang="ko">이 실행이 끝나면: {0}. 누르면 이번 실행에서만 바꿉니다.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
     <Key>After this quest</Key>
     <Value lang="en">After this quest</Value>
     <Value lang="ja-jp">このクエストの後</Value>

@@ -1,11 +1,14 @@
 using Dalamud.Game.ClientState.Objects.SubKinds;
 using Dalamud.Plugin.Services;
 using ECommons.ExcelServices;
+using FFXIVClientStructs.FFXIV.Application.Network.WorkDefinitions;
 using Lumina.Excel;
 using Lumina.Excel.Sheets;
 using NSubstitute;
 using Questionable.Controller.Steps;
 using Questionable.Controller.Steps.Interactions;
+using Questionable.Domain;
+using Questionable.Functions;
 using Questionable.Model.Questing;
 using Questionable.Tests.AutoGen;
 using Questionable.Tests.TestData;
@@ -41,6 +44,16 @@ public sealed class AnimaWeaponTests(GameDataFixture fixture) : IClassFixture<Ga
         Assert.Equal([new EquipItem.Task(13611), new EquipItem.Task(13624)], Tasks(2213, 1, EInteractionType.Duty));
 
     [GameDataFact]
+    public void OtherJob_EquipsAcceptedWeapon() =>
+        Assert.Equal([new EquipItem.Task(14877)], Tasks(2328, 2, EInteractionType.WaitForManualProgress, Job.MCH));
+
+    [Theory]
+    [InlineData(2328, true)]
+    [InlineData(1127, false)]
+    public void OnlyAnimaQuests_LockTheJob(ushort questId, bool locked) =>
+        Assert.Equal(locked, AnimaWeapon.LocksJob(new QuestId(questId)));
+
+    [GameDataFact]
     public void HandIn_TakesWeaponOff()
     {
         var task = Assert.IsType<EquipRecommended.EquipTask>(Assert.Single(Tasks(2213, 255, EInteractionType.CompleteQuest)));
@@ -50,7 +63,7 @@ public sealed class AnimaWeaponTests(GameDataFixture fixture) : IClassFixture<Ga
     private IReadOnlyList<uint> Weapon(ushort questId, Job job) =>
         AnimaWeapon.For(Sheet<AnimaWeaponItem>(), new QuestId(questId), job);
 
-    private List<ITask> Tasks(ushort questId, byte stage, EInteractionType type)
+    private List<ITask> Tasks(ushort questId, byte stage, EInteractionType type, Job? accepted = null)
     {
         var player = Substitute.For<IPlayerCharacter>();
         player.ClassJob.Returns(new RowRef<ClassJob>(fixture.GameData!.GameData.Excel, (uint)Job.PLD, Lumina.Data.Language.English));
@@ -59,7 +72,10 @@ public sealed class AnimaWeaponTests(GameDataFixture fixture) : IClassFixture<Ga
         var data = Substitute.For<IDataManager>();
         data.GetExcelSheet<AnimaWeaponItem>().Returns(Sheet<AnimaWeaponItem>());
         var (quest, sequence, step) = QuestTestData.FactoryContext(new QuestId(questId), stage, new QuestStep { InteractionType = type });
-        return [.. new EquipRecommended.BeforeDutyOrInstance(objects, data, Substitute.For<ICondition>()).CreateAllTasks(quest, sequence, step)];
+        var state = Substitute.For<IQuestGameState>();
+        if (accepted is { } job)
+            state.GetQuestProgress(questId).Returns(new QuestProgressInfo(new QuestWork { AcceptClassJob = (byte)job }));
+        return [.. new EquipRecommended.BeforeDutyOrInstance(objects, data, Substitute.For<ICondition>(), state).CreateAllTasks(quest, sequence, step)];
     }
 
     private ExcelSheet<T> Sheet<T>() where T : struct, IExcelRow<T> => fixture.GameData!.GameData.GetExcelSheet<T>()!;

@@ -46,10 +46,6 @@
           "AethernetShard": "[Kugane] Rakuza District"
         },
         {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Kugane] Bokairo Inn"
-        },
-        {
           "DataId": 1018982,
           "Position": [-83.08539, 18.05, -191.14978],
           "InteractionType": "Interact"
