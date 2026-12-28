@@ -86,8 +86,8 @@ internal static class EquipRecommended
     internal sealed class BeforeDutyOrInstance(IObjectTable objectTable, IDataManager dataManager, ICondition condition) : ITaskFactory
     {
         // Putting it back on would undo a stage that takes it off or switches to the plain class (1097).
-        internal static bool CanWearCrystal(IReadOnlyList<Job> questJobs, Job job, QuestSequence sequence) =>
-            questJobs.Contains(job) &&
+        internal static bool CanWearCrystal(IReadOnlyList<Job> questJobs, Job job, QuestSequence sequence, bool switches) =>
+            !switches && questJobs.Contains(job) &&
             !sequence.Steps.Any(x => x.InteractionType is EInteractionType.UnequipItem or EInteractionType.SwitchClass);
 
         public IEnumerable<ITask> CreateAllTasks(Quest quest, QuestSequence sequence, QuestStep step)
@@ -122,7 +122,7 @@ internal static class EquipRecommended
                         hasJobStone = true;
                 }
                 if (hasJobStone && !condition[ConditionFlag.InCombat] && !condition[ConditionFlag.BoundByDuty] &&
-                    CanWearCrystal(quest.Info.ClassJobs, targetJob, sequence))
+                    CanWearCrystal(quest.Info.ClassJobs, targetJob, sequence, SwitchClassJob.ReturnJob(quest, sequence, step) != null))
                 {
                     yield return new EquipItem.Task(jobStone);
                     yield return new CreateGearset.Task();

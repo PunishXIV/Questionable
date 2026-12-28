@@ -12,44 +12,60 @@ namespace Questionable.External;
 internal static class StandingSpot
 {
     public const float LookRange = 15f;
-    public const float Reach = 0.5f;
+    // MappingTheRealm's floor can be up to 0.9 above the ground the player ends up on.
+    public const float Reach = 1f;
+    public const float FloorSearch = 0.5f;
     public const float Farthest = 4.5f;
-    public const float Nearest = 2f;
+    public const float Nearest = 1.5f;
     public const float Room = 1.5f;
-    private const float MaxStep = 1.5f;
+    private const float CutOff = 1f;
+    private const float LongestWalk = 25f;
+    private const float MaxStep = 2f;
+    private const float MaxGap = 0.3f;
     private const float EyeHeight = 1.5f;
     private const int Looks = 40;
-    private const int Checks = 5;
     private const int AgainMs = 250;
 
-    public static async Task Walk(Func<Task> approach, Func<IEnumerable<Vector3>> look, Func<Vector3, Task<bool>> canReach,
-        Func<Vector3, Task> stand, string noSpot, CancellationToken token, int lookMs = 5_000)
+    public static async Task Walk(Func<Task> approach, Func<IEnumerable<Vector3>> look, Func<Vector3, Task<float?>> walkTo,
+        Func<Vector3, Task> stand, CancellationToken token)
     {
-        // With false, the look reads the object table off the game thread.
-        await approach().ConfigureAwait(true);
-        long until = Environment.TickCount64 + lookMs;
-        // MappingTheRealm can end a flight before it knows the floor there.
-        do
+        List<Vector3> cutOff = [];
+        Task? route = null;
+        while (true)
         {
-            foreach (Vector3 spot in look().Take(Checks))
+            bool arrived = route is { IsCompleted: true };
+            if (arrived)
+                await route!.ConfigureAwait(true);
+
+            foreach (Vector3 spot in look().Where(spot => cutOff.All(other => Vector3.Distance(other, spot) > CutOff)))
             {
-                if (await canReach(spot).ConfigureAwait(true))
+                // With false, the look reads the object table off the game thread.
+                float? walk = await walkTo(spot).ConfigureAwait(true);
+                token.ThrowIfCancellationRequested();
+                if (walk == null)
                 {
-                    token.ThrowIfCancellationRequested();
-                    await stand(spot).ConfigureAwait(true);
-                    return;
+                    cutOff.Add(spot);
+                    continue;
                 }
+
+                // Close by, but still behind a wall or on another floor.
+                if (walk > LongestWalk)
+                    break;
+
+                await stand(spot).ConfigureAwait(true);
+                return;
             }
 
+            if (arrived)
+                return;
+
+            route ??= approach();
             await Task.Delay(AgainMs, token).ConfigureAwait(true);
         }
-        while (Environment.TickCount64 < until);
-
-        throw new InvalidOperationException(noSpot);
     }
 
     public static Vector3[] Around(Vector3 npc, Vector3 player, IReadOnlyCollection<Vector3> others, Func<Vector3, Vector3?> floor,
-        Func<Vector3, bool> sees, float farthest = Farthest, Random? random = null)
+        Func<Vector3, bool> sees, Func<Vector3, bool> isLevel, float farthest = Farthest, Random? random = null)
     {
         random ??= Random.Shared;
         float side = MathF.Atan2(player.X - npc.X, player.Z - npc.Z);
@@ -66,14 +82,19 @@ internal static class StandingSpot
             }
         }
 
-        return [.. spots.OrderByDescending(spot => others.Select(other => Vector3.Distance(other, spot)).Append(Room).Min())];
+        return [.. spots.OrderByDescending(isLevel).ThenByDescending(spot => others.Select(other => Vector3.Distance(other, spot)).Append(Room).Min())];
     }
 
     public static Vector3[] Others(IEnumerable<IGameObject> objects, Vector3 player) =>
         [.. objects.Where(thing => thing is IPlayerCharacter || thing.ObjectKind == ObjectKind.EventNpc).Select(thing => thing.Position).Where(at => at != player)];
 
     public static bool InReach(Vector3 npc, Vector3 player, float farthest = Farthest) =>
-        Vector3.Distance(npc, player) <= farthest + 1f && MathF.Abs(npc.Y - player.Y) <= MaxStep + Reach && Sees(player, npc);
+        Vector3.Distance(npc, player) <= farthest + 1f && MathF.Abs(npc.Y - player.Y) <= MaxStep && Sees(player, npc);
+
+    // MappingTheRealm drops a landing that ends more than 0.5 below the floor it knows.
+    public static bool IsLevel(Vector3 spot) =>
+        BGCollisionModule.RaycastMaterialFilter(spot + (Vector3.UnitY * EyeHeight), -Vector3.UnitY, out RaycastHit hit, EyeHeight + MaxStep) &&
+        MathF.Abs(hit.Point.Y - spot.Y) <= MaxGap;
 
     public static bool Sees(Vector3 from, Vector3 to)
     {

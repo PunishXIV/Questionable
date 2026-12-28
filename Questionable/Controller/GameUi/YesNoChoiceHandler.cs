@@ -311,14 +311,15 @@ internal sealed class YesNoChoiceHandler : IDisposable
                 continue;
             }
 
-            string message = $"Question: '{actualPrompt}', {(_configuration.General.DontSkipCutscenes ? "scripted:" : "answering")} {(dialogueChoice.Yes ? "Yes" : "No")}";
-            if (_configuration.General.DontSkipCutscenes)
+            bool leaveToPlayer = _configuration.General.DontSkipCutscenes && !DialogueChoiceHandler.IsMenu(dialogueChoice);
+            if (leaveToPlayer)
             {
+                string message = $"Question: '{actualPrompt}', scripted: {(dialogueChoice.Yes ? "Yes" : "No")}";
                 _toastGui.ShowQuest(message);
                 _chatGui.Print(message, CommandHandler.MessageTag, CommandHandler.TagColor);
             }
             _logger.LogInformation("Returning {YesNo} for '{Prompt}'", dialogueChoice.Yes ? "Yes" : "No", actualPrompt);
-            if (!_configuration.General.DontSkipCutscenes)
+            if (!leaveToPlayer)
                 addonSelectYesno->AtkUnitBase.FireCallbackInt(dialogueChoice.Yes ? 0 : 1);
             return true;
         }

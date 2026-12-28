@@ -1,21 +1,33 @@
-﻿using FFXIVClientStructs.FFXIV.Client.Game;
+﻿using ECommons.ExcelServices;
+using FFXIVClientStructs.FFXIV.Client.Game;
+using FFXIVClientStructs.FFXIV.Client.Game.UI;
+using Questionable.Controller.Steps.Shared;
 using Quest = Questionable.Domain.Quest;
 
 namespace Questionable.Controller.Steps.Interactions;
 
 internal static class EquipItem
 {
-    internal sealed class Factory : SimpleTaskFactory
+    internal sealed class Factory : ITaskFactory
     {
-        public override ITask? CreateTask(Quest quest, QuestSequence sequence, QuestStep step)
+        public unsafe IEnumerable<ITask> CreateAllTasks(Quest quest, QuestSequence sequence, QuestStep step)
         {
             if (step.InteractionType != EInteractionType.EquipItem)
-                return null;
+                return [];
             if (!step.ItemId.HasValue)
                 throw new ArgumentException($"{nameof(step.ItemId)} is missing", nameof(step));
 
-            return new Task(step.ItemId.Value);
+            Task equip = new(step.ItemId.Value);
+            return CrystalSwitch(equip.ItemId, (Job)PlayerState.Instance()->CurrentClassJobId, ClassJobUtils.CanEquip) is { } job
+                ? [new SwitchClassJob.Task(job), equip]
+                : [equip];
         }
+
+        // The game refuses a soul crystal on any other job (1056, 1074).
+        internal static Job? CrystalSwitch(uint item, Job current, Func<Job, bool> canEquip) =>
+            ClassJobUtils.CrystalJob(item) is { } job && ClassJobUtils.ClassOf(job) is var baseClass && current != job && current != baseClass
+                ? canEquip(job) ? job : baseClass
+                : null;
     }
 
     internal sealed record Task(uint ItemId) : ITask

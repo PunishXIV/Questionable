@@ -39,6 +39,14 @@ public sealed class CraftingRequirementTests
         Assert.Equal([34u, 37u], QuestCraftingRequirements.LowGearSlots(x => worn.GetValueOrDefault(x)));
     }
 
+    [Theory]
+    [InlineData(34, 5, true)]
+    [InlineData(34, 4, false)]
+    [InlineData(34, 0, false)]
+    [InlineData(40, 5, false)]
+    public void WornHat_DecidesPurchase(uint category, uint hatLevel, bool expected) =>
+        Assert.Equal(expected, QuestCraftingRequirements.IsSlotFine(category, x => x == 2 ? hatLevel : 0));
+
     [Fact]
     public void PartialHighQuality_CraftsFullCount()
     {

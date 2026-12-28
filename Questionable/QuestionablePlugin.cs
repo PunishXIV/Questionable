@@ -294,6 +294,7 @@ public sealed class QuestionablePlugin(
         serviceProvider.GetRequiredService<TextAdvanceIpc>();
         serviceProvider.GetRequiredService<YesAlreadyIpc>();
         serviceProvider.GetRequiredService<PandorasBoxIpc>();
+        serviceProvider.GetRequiredService<GatherChillAssist>();
 
         pathDataUpdater.CheckForUpdates();
     }
