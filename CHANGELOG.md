@@ -1,14 +1,4 @@
-- Bug fix: The Botanist quests "Aromatic Aspirations", "What Nature Giveth", "Crisis of Faith" and "Botanist in a Bind" no longer send you to Old Gridania first when you still have to gather. -Kage
-- Bug fix: Questionable no longer walks to spots that are too high above someone to talk to them. -Kage
-- Bug fix: "Old Sharlayan, New to You" no longer gets stuck next to Krile. Questionable now leads her to the right place. -Kage
-- Bug fix: The anima weapon quests, like "A Dream Fulfilled", now switch back to the job you took the quest with, instead of stopping when you're on another job. -Kage
-- Feature: "Preferred combat job" has a new choice: "Lowest level that can take the quest". -Kage
-- Feature: The minimized quest window has its stop buttons back: stop after this quest, after accepting the next one, before going to another zone or after the next aetheryte, and choose what happens when the run ends. -Kage
-- Change: The zip Questionable saves when a quest errors is now much smaller, as it only has the last 2 hours of the log. -Kage
-- Change: When MappingTheRealm can't find a route, the message in chat now sends you to #mtr-reports instead of #questionable-issues. -Kage
-- Bug fix: Konogg's quests in Komra, like "Dwarves of a Beard", no longer get stuck next to Konogg. Questionable now shows them as locked until you've done enough of the repeatable Komra quests. -Kage
-- Bug fix: Questionable no longer gets stuck next to someone it already talked to, like in "A Monk's Legacy". -Kage
-- Bug fix: Duties run by AutoDuty no longer fail to start when AutoDuty is set to its playlist mode. -Kage
-- Bug fix: AutoDuty now stays in a quest duty until it's complete, instead of sometimes leaving too early. -Kage
-- Bug fix: The repeatable Komra quests, like "All That Grinds Is Not Gloom", now show as locked while Konogg wants to talk to you first, or once they give no more progress. -Kage
+- Feature: Profiles now also remember which allied societies to do and how many of their dailies, so each character can have its own. Custom deliveries already worked this way. -Kage
+- Change: If Boss Mod Reborn is on when you start, Questionable now switches it off for you, and turns Boss Mod on if it was off. Both change back when Questionable stops. -Kage
 - Bug fix: When another plugin, like Reliquary, asks Questionable to do a quest you already accepted, it now does that quest even if it's hidden in your journal. It did another quest instead. -Kage
+- Bug fix: Closing the game no longer leaves a warning about Questionable in the Dalamud log. -Kage

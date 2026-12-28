@@ -62,6 +62,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
 
     public bool HasQuestBattle => _session is { IsQuestBattle: true };
     public bool HasPendingCleanup => _session is { Stopping: true };
+    public bool IsSwitching { get; set; }
     public string? CleanupReason => _session?.Reason?.Shown;
 
     // Boss Mod also returns null for multiple presets.

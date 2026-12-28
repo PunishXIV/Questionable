@@ -36,7 +36,7 @@
         {
           "DataId": 1048318,
           "Position": [-259.88, 264.71, 569.75],
-          "StopDistance": 65,
+          "StopDistance": 40,
           "Mount": false,
           "InteractionType": "WalkTo"
         },
