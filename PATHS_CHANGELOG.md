@@ -4,3 +4,4 @@
 - Bug fix: "Electric Gunduloo" and "Keeping the Spirit Alive" no longer get stuck after the enemies you provoke are defeated. -Kage
 - Bug fix: Eleven Ixal dailies with a fight, such as "Getting into Gear", now go to the hand-in spot before switching to your crafter. -Kage
 - Bug fix: In "Passing Muster", "Dressed to Call" and "Prudence at This Junction", Questionable now puts on the best gear you already own before it buys a hat. -Kage
+- Bug fix: "A Soldier's Breakfast", "Hot Cross Buns" and "The Path Infernal" now go to the right spot. Before, Questionable tried to reach a place you can't get to. -Kage
