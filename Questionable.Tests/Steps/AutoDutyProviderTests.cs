@@ -18,12 +18,12 @@ public sealed class AutoDutyProviderTests
             ["Meta.AutoDutyModeEnum"] = "Playlist",
             ["Meta.DutyModeEnum"] = "None",
             ["DutyConfig.AutoExitDuty"] = "False",
-            ["DutyConfig.OnlyExitWhenDutyDone"] = waitsForCompletion == "True" ? "False" : "True",
+            ["DutyConfig.OnlyExitWhenDutyDone"] = string.Equals(waitsForCompletion, "True", StringComparison.Ordinal) ? "False" : "True",
             ["DutyConfig.LootTreasure"] = "False",
             ["DutyConfig.LootBossTreasureOnly"] = "True",
         };
         Set(fixture.AutoDuty, nameof(AutoDutyIpc.GetConfig), new Func<string, string>(key =>
-            key == "Meta.DutyModeEnum" && settings["Meta.AutoDutyModeEnum"] == "Playlist" ? "Trust" : settings[key]));
+            string.Equals(key, "Meta.DutyModeEnum", StringComparison.Ordinal) && string.Equals(settings["Meta.AutoDutyModeEnum"], "Playlist", StringComparison.Ordinal) ? "Trust" : settings[key]));
         Set(fixture.AutoDuty, nameof(AutoDutyIpc.SetConfig), new Action<string, object>((key, value) => settings[key] = (string)value));
 
         fixture.Provider<AutoDutyProvider>().ApplySettings(Enum.Parse<Duty.Mode>(modeName), loot: true);

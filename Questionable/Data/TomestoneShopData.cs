@@ -1,8 +1,6 @@
 using Lumina.Excel.Sheets;
 namespace Questionable.Data;
 
-internal readonly record struct TomestonePrice(uint ItemId, uint Amount);
-
 [RegisterSingleton]
 internal sealed class TomestoneShopData(IDataManager dataManager)
 {
@@ -45,3 +43,5 @@ internal sealed class TomestoneShopData(IDataManager dataManager)
     internal static bool IsTomestoneCost(uint costId, int shopType, IReadOnlySet<uint> tomestoneRows) =>
         shopType == TomestoneShopType && tomestoneRows.Contains(costId);
 }
+
+internal readonly record struct TomestonePrice(uint ItemId, uint Amount);

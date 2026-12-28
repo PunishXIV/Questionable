@@ -79,7 +79,7 @@ internal static class Travel
         step is
         {
             InteractionType: EInteractionType.WalkTo or EInteractionType.WaitForNpcAtPosition or EInteractionType.Action,
-            StopDistance: { } distance
+            StopDistance: { } distance,
         } && KeepBehind(step) == 0
             ? distance
             : 0;
@@ -577,7 +577,7 @@ internal static class Travel
             }
 
             if (_route is { IsFaulted: true } missing && Task.DataId is { } target && _zone == Task.TerritoryId &&
-                MappingTheRealmIpc.FailureCode(missing.Exception) == MappingTheRealmIpc.TargetNotLoaded)
+                string.Equals(MappingTheRealmIpc.FailureCode(missing.Exception), MappingTheRealmIpc.TargetNotLoaded, StringComparison.Ordinal))
             {
                 if (_missingSince == null)
                     logger.LogInformation("Arrived, but {DataId} isn't there yet, waiting for it", target);
@@ -587,7 +587,7 @@ internal static class Travel
             }
 
             if (_route is { IsFaulted: true } unreached && !_needsJumps && !_withoutJumps &&
-                MappingTheRealmIpc.FailureCode(unreached.Exception) == MappingTheRealmIpc.NoRoute && mappingTheRealm.LacksJumps())
+                string.Equals(MappingTheRealmIpc.FailureCode(unreached.Exception), MappingTheRealmIpc.NoRoute, StringComparison.Ordinal) && mappingTheRealm.LacksJumps())
             {
                 _needsJumps = true;
                 if (_standing)
@@ -649,7 +649,7 @@ internal static class Travel
         }
 
         internal static bool TriesAgain(string? failure, bool inStepZone) =>
-            inStepZone && failure == MappingTheRealmIpc.RouteBroke;
+            inStepZone && string.Equals(failure, MappingTheRealmIpc.RouteBroke, StringComparison.Ordinal);
 
         internal static ETaskResult? AwaitTarget(bool here, TimeSpan waited) =>
             here ? ETaskResult.TaskComplete : waited < TargetWait ? ETaskResult.StillRunning : null;

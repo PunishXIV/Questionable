@@ -502,7 +502,7 @@ public sealed class ImplicitStepsTests
             Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
         StageTargets stages = GameStages.Create(gameData);
         string[] Steps(ushort id, byte stage) => [.. stages.For(id, stage).Select(x => x.Setup ?? x.ToStep())
-            .Select(x => $"{x.InteractionType} {x.TargetClass} {x.DataId} {x.TerritoryId} {x.Position?.X:0}")];
+            .Select(x => string.Create(CultureInfo.InvariantCulture, $"{x.InteractionType} {x.TargetClass} {x.DataId} {x.TerritoryId} {x.Position?.X:0}"))];
 
         Assert.Equal(["SwitchClass ConfiguredCombatJob  132 ", "AcceptQuest None 1000101 132 25"], Steps(220, 0));
         Assert.Equal(["Interact None 1000105 148 55"], Steps(220, 1));

@@ -38,7 +38,7 @@ internal static class Purchase
 
             return [new BuyTask(step.ItemId!.Value, Math.Max(1, step.ItemCount.GetValueOrDefault(1)), step.ItemQuality,
                 currency, Vendor: currency == Tomestone ? null : step.DataId,
-                Price: currency == Tomestone ? tomestoneShopData.GetPrice(step.PurchaseMenu!.Key.AsRowId(), step.ItemId.Value) : null)];
+                Price: currency == Tomestone ? tomestoneShopData.GetPrice(step.PurchaseMenu!.Key!.AsRowId(), step.ItemId.Value) : null)];
         }
     }
 

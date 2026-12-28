@@ -32,7 +32,7 @@ internal sealed class RecentLog(Func<string, string>? category = null) : ILogger
         lock (_entries)
         {
             int count = 1;
-            int same = _entries.FindIndex(x => x.Level == level && x.Message == message);
+            int same = _entries.FindIndex(x => x.Level == level && string.Equals(x.Message, message, StringComparison.Ordinal));
             if (same >= 0)
             {
                 count += _entries[same].Count;

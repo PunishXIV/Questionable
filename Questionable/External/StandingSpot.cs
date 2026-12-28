@@ -39,7 +39,7 @@ internal static class StandingSpot
             if (arrived)
                 await route!.ConfigureAwait(true);
 
-            foreach (Vector3 spot in look().Where(spot => cutOff.All(other => Vector3.Distance(other, spot) > CutOff)))
+            foreach (Vector3 spot in look().Where(spot => cutOff.TrueForAll(other => Vector3.Distance(other, spot) > CutOff)))
             {
                 // With false, the look reads the object table off the game thread.
                 float? walk = await walkTo(spot).ConfigureAwait(true);

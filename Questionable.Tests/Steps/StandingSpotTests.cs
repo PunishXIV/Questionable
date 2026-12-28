@@ -109,7 +109,7 @@ public sealed class StandingSpotTests
         List<Vector3> stood = [];
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => StandingSpot.Walk(NoApproach, () => [Npc], async _ =>
         {
-            await stop.CancelAsync();
+            await stop.CancelAsync().ConfigureAwait(true);
             return 5;
         }, spot => Stand(stood, spot), stop.Token));
         Assert.Empty(stood);

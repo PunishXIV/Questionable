@@ -2,9 +2,4 @@
     <PropertyGroup Condition="'$(MSBuildProjectName)' != 'PunishLib'">
         <Version>16.2.0.3</Version>
     </PropertyGroup>
-
-    <!-- The PunishLib submodule doesn't track a lock file; writing one would leave the submodule dirty. -->
-    <PropertyGroup Condition="'$(MSBuildProjectName)' == 'PunishLib'">
-        <RestorePackagesWithLockFile>false</RestorePackagesWithLockFile>
-    </PropertyGroup>
 </Project>

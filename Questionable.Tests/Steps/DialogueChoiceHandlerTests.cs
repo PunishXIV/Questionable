@@ -106,7 +106,7 @@ public sealed class DialogueChoiceHandlerTests
             Type = EDialogChoiceType.List,
             ExcelSheet = sheet,
             Prompt = ExcelRef.FromKey("TEXT_Q1_000_1"),
-            Answer = ExcelRef.FromKey("TEXT_A1_000_1")
+            Answer = ExcelRef.FromKey("TEXT_A1_000_1"),
         }));
 
     [Fact]
