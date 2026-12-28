@@ -4,3 +4,5 @@
 - Bug fix: "A Way Forward" no longer gets stuck trying to talk to Alisaie while she is already leading the way. -Kage
 - Bug fix: "Putting Out Fires" now fights the enemies that appear and uses the quest item on them. -Kage
 - Bug fix: "A Monk's Legacy" no longer goes back to people you already talked to after a restart. -Kage
+- Bug fix: "A Legend for a Legend", "Fiery Wings, Fiery Hearts", "The Dragon Made" and "The Wing Spirit Cometh" no longer get stuck at the end. Questionable now uses the quest item there. -Kage
+- Bug fix: "Reach for the Stars" now steps into the purple field first, so the first spider appears. -Kage

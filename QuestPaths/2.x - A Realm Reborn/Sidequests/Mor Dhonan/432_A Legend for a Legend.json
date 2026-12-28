@@ -32,6 +32,12 @@
         {
           "DataId": 2005120,
           "Position": [-121, 46.4597, -188],
+          "InteractionType": "UseItem",
+          "ItemId": 2001549
+        },
+        {
+          "DataId": 2005120,
+          "Position": [-121, 46.4597, -188],
           "InteractionType": "CompleteQuest"
         }
       ]
