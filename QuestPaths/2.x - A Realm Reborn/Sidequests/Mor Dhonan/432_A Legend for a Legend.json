@@ -23,6 +23,11 @@
       "Steps": [
         {
           "DataId": 2005120,
+          "InteractionType": "UseItem",
+          "ItemId": 2001549
+        },
+        {
+          "DataId": 2005120,
           "InteractionType": "CompleteQuest"
         }
       ]
