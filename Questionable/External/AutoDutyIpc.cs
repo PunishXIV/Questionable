@@ -167,11 +167,7 @@ internal sealed class AutoDutyProvider : PluginOperationProvider, IDisposable
 
         try
         {
-            ApplySetting("Meta.Unsynced", (dutyMode == Duty.Mode.Regular).ToString());
-            ApplySetting("Meta.DutyModeEnum", dutyMode.ToString());
-            ApplySetting("DutyConfig.AutoExitDuty", "True");
-            ApplySetting("DutyConfig.LootTreasure", loot.ToString());
-            ApplySetting("DutyConfig.LootBossTreasureOnly", "False");
+            ApplySettings(dutyMode, loot);
             if (_ipc.GetStopped() != true)
             {
                 Operation.RequireConfirmation(_LE("AutoDuty started something else during setup; check it before restarting"));
@@ -244,6 +240,19 @@ internal sealed class AutoDutyProvider : PluginOperationProvider, IDisposable
         {
             return default;
         }
+    }
+
+    internal void ApplySettings(Duty.Mode dutyMode, bool loot)
+    {
+        ApplySetting("Meta.Unsynced", (dutyMode == Duty.Mode.Regular).ToString());
+        // First, as AutoDuty reads back the playlist's duty mode while it's on Playlist.
+        ApplySetting("Meta.AutoDutyModeEnum", "Looping");
+        ApplySetting("Meta.DutyModeEnum", dutyMode.ToString());
+        ApplySetting("DutyConfig.AutoExitDuty", "True");
+        // The Hall of the Novice never reports that it's complete.
+        ApplySetting("DutyConfig.OnlyExitWhenDutyDone", (dutyMode != Duty.Mode.NoviceHall).ToString());
+        ApplySetting("DutyConfig.LootTreasure", loot.ToString());
+        ApplySetting("DutyConfig.LootBossTreasureOnly", "False");
     }
 
     // Every write saves the profile to disk, and an unknown key reads back empty.

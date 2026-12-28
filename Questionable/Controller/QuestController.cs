@@ -1989,11 +1989,14 @@ internal sealed class AutomationEventArgs(QuestController.EAutomationType automa
 }
 
 // Untranslated, so zips from every client language group together.
-internal sealed class ProblemEventArgs(EErrorKind kind, string error, string? task = null) : EventArgs
+internal sealed class ProblemEventArgs(EErrorKind kind, string error, string? task = null, string? failureCode = null,
+    uint? targetTerritory = null) : EventArgs
 {
     public EErrorKind Kind { get; } = kind;
     public string Error { get; } = error;
     public string? Task { get; } = task;
+    public string? FailureCode { get; } = failureCode;
+    public uint? TargetTerritory { get; } = targetTerritory;
 }
 
 internal sealed class QuestCompletedEventArgs(ElementId questId) : EventArgs

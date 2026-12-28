@@ -83,7 +83,8 @@ internal static class EquipRecommended
         }
     }
 
-    internal sealed class BeforeDutyOrInstance(IObjectTable objectTable, IDataManager dataManager, ICondition condition) : ITaskFactory
+    internal sealed class BeforeDutyOrInstance(IObjectTable objectTable, IDataManager dataManager, ICondition condition,
+        IQuestGameState gameState) : ITaskFactory
     {
         // Putting it back on would undo a stage that takes it off or switches to the plain class (1097).
         internal static bool CanWearCrystal(IReadOnlyList<Job> questJobs, Job job, QuestSequence sequence, bool switches) =>
@@ -93,7 +94,7 @@ internal static class EquipRecommended
         public IEnumerable<ITask> CreateAllTasks(Quest quest, QuestSequence sequence, QuestStep step)
         {
             IReadOnlyList<uint> anima = objectTable[0] is IPlayerCharacter wearer
-                ? AnimaWeapon.For(dataManager.GetExcelSheet<AnimaWeaponItem>(), quest.Id, (Job)wearer.ClassJob.RowId)
+                ? AnimaWeapon.For(dataManager.GetExcelSheet<AnimaWeaponItem>(), quest.Id, AcceptedJob(quest.Id) ?? (Job)wearer.ClassJob.RowId)
                 : [];
             if (anima.Count > 0 && AnimaWeapon.IsWorn(quest.Id, sequence.Sequence))
             {
@@ -135,6 +136,9 @@ internal static class EquipRecommended
             // PutSetOn would take off the unfinished relic the Hydra duty needs (1127).
             yield return new EquipTask([.. QuestItems(quest), .. anima]);
         }
+
+        private Job? AcceptedJob(ElementId id) =>
+            id is QuestId questId && gameState.GetQuestProgress(questId.Value) is { ClassJob: not Job.ADV and var job } ? job : null;
     }
 
     internal sealed record EquipTask(IReadOnlyList<uint>? QuestItems = null, bool PutSetOn = false,

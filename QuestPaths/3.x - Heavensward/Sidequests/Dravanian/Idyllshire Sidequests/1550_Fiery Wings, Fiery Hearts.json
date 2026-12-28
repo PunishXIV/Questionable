@@ -43,6 +43,12 @@
         {
           "DataId": 2007704,
           "Position": [738.402, 277.97, 460.954],
+          "InteractionType": "UseItem",
+          "ItemId": 2002052
+        },
+        {
+          "DataId": 2007704,
+          "Position": [738.402, 277.97, 460.954],
           "InteractionType": "CompleteQuest"
         }
       ]

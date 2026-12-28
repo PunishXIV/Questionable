@@ -60,6 +60,32 @@ internal sealed record DomanEnclavePrerequisite(byte Milestone) : QuestPrerequis
         state.DomanEnclaveMilestone >= Milestone ? null : _L("Needs Doman Enclave progress");
 }
 
+internal sealed record KomraProgressPrerequisite(uint Needed) : QuestPrerequisite
+{
+    public const uint ProgressItemId = 33138;
+
+    public override string? GetUnmetReason(IPrerequisiteState state)
+    {
+        uint current = state.GetCurrencyCount(ProgressItemId);
+        return current >= Needed ? null : _LF("Needs the repeatable Komra quests ({0}/{1})", current, Needed);
+    }
+}
+
+internal sealed record KomraRepeatablePrerequisite(ushort KonoggQuestId, uint Limit) : QuestPrerequisite
+{
+    private const uint ProgressPerRun = 10;
+
+    public override string? GetUnmetReason(IPrerequisiteState state)
+    {
+        uint current = state.GetCurrencyCount(KomraProgressPrerequisite.ProgressItemId);
+        if (current >= Limit)
+            return _L("Gives no more Komra progress");
+        return current < Limit - ProgressPerRun || state.IsQuestComplete(KonoggQuestId)
+            ? null
+            : _LF("Needs quest: {0}", state.QuestName(KonoggQuestId));
+    }
+}
+
 internal static class PreviousQuestReason
 {
     private const int ShownNames = 2;
@@ -87,6 +113,7 @@ internal interface IPrerequisiteState
     // Null while the game hasn't loaded the enclave's state.
     byte? DomanEnclaveMilestone { get; }
 
+    uint GetCurrencyCount(uint itemId);
     byte GetDeliveryRank(byte npcRowId);
     bool IsAchievementComplete(int[] achievementIds);
     bool IsMountUnlocked(ushort mountId);
@@ -94,4 +121,5 @@ internal interface IPrerequisiteState
     bool IsUnlockLinkUnlocked(ushort unlockLinkId);
     string AchievementName(int achievementId);
     string MountName(ushort mountId);
+    string QuestName(ushort questId);
 }

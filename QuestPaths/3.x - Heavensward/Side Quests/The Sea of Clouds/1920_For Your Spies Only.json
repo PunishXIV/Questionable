@@ -36,8 +36,8 @@
       "TerritoryId": 401,
       "Steps": [
         {
-          "DataId": 1013576,
-          "Position": [24.826416, 150.46924, -137.71265],
+          "DataId": 1012064,
+          "Position": [-542.773, -37.1163, -386.685],
           "InteractionType": "CompleteQuest"
         }
       ]

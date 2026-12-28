@@ -90,9 +90,6 @@ internal static class Interact
     internal static bool IsKind(Job job, bool crafter) =>
         crafter ? job is >= Job.CRP and <= Job.CUL : job is Job.MIN or Job.BTN or Job.FSH;
 
-    internal static Job LowestCombatJob(IEnumerable<Job> acceptableJobs, Func<Job, short> level, Func<Job, bool> canEquip) =>
-        acceptableJobs.Where(x => x is not (>= Job.CRP and <= Job.FSH) && canEquip(x)).OrderBy(level).FirstOrDefault();
-
     internal const int MaxUnmountTries = 3;
 
     internal static bool ShouldUnmount(bool mounted, bool isGatheringPoint, int tries) =>
@@ -453,11 +450,11 @@ internal static class Interact
                 Job playerJob = (Job)player.ClassJob.Value.RowId;
                 bool lowest = configuration.General.SocietyLowestJob;
                 bool preferCraft = configuration.Advanced.NamazuPreferCraft;
-                Func<Job> combatJob = () => classJobUtils.LookupConfiguredJob(EExtendedClassJob.ConfiguredCombatJob);
+                Func<Job> combatJob = () => classJobUtils.LookupConfiguredJob(EExtendedClassJob.ConfiguredCombatJob, Task.Quest.Info.Level);
                 Job? societySwitch = SocietyJobSwitch(acceptableJobs, playerJob, Task.Quest.Info.AlliedSociety,
                     HandJob(Task.Quest.Info.ClassJobs, preferCraft, configuration) ??
                     SocietyJob(lowest, configuration.General.SocietyCombatJob,
-                        () => LowestCombatJob(acceptableJobs, gameState.GetClassJobLevel, ClassJobUtils.CanEquip), combatJob),
+                        () => ClassJobUtils.LowestCombatJob(acceptableJobs, gameState.GetClassJobLevel, ClassJobUtils.CanEquip), combatJob),
                     lowest, combatJob);
                 bool needsCombat = jobGearSets.Count > 0 &&
                     NeedsCombatJob(playerJob, acceptableJobs, Task.Quest.Info.AlliedSociety);
@@ -469,8 +466,13 @@ internal static class Interact
                     if (namazuSwitch)
                         acceptableJobs = [.. acceptableJobs.Where(x => IsKind(x, preferCraft))];
                     Job firstJob = acceptableJobs[0];
-                    Job candidate = societySwitch ?? SelectQuestJob(acceptableJobs, configuration,
-                        Task.Quest.Info.AlliedSociety, firstJob.IsCrafter(), firstJob.IsGatherer());
+                    Job lowestJob = configuration.General.LowestCombatJob
+                        ? ClassJobUtils.LowestQuestJob(acceptableJobs, Task.Quest.Info.Level, gameState.GetClassJobLevel, ClassJobUtils.CanEquip)
+                        : Job.ADV;
+                    Job candidate = societySwitch ?? (lowestJob != Job.ADV
+                        ? lowestJob
+                        : SelectQuestJob(acceptableJobs, configuration,
+                            Task.Quest.Info.AlliedSociety, firstJob.IsCrafter(), firstJob.IsGatherer()));
                     if (ClassJobUtils.ClassToJobStone(candidate) is (Job job, ushort item))
                     {
                         _unequipItem = item;
@@ -531,7 +533,8 @@ internal static class Interact
 
         public void OnConditionChange(ConditionFlag flag, bool value)
         {
-            if (ProgressContext != null && (ProgressContext.WasInterrupted() || ProgressContext.WasSuccessful()))
+            // WasSuccessful can already be true here; returning on it lets a late toast undo a talk that started (3211).
+            if (ProgressContext != null && ProgressContext.WasInterrupted())
                 return;
 
             logger.LogDebug("Condition change: {Flag} = {Value}", flag, value);
@@ -635,14 +638,8 @@ internal static class Interact
             _continueAt = DateTime.Now.AddSeconds(0.5);
         }
 
-        private unsafe bool HasAnyMarker(IGameObject gameObject)
-        {
-            if (Task.SkipMarkerCheck || gameObject.ObjectKind != ObjectKind.EventNpc)
-                return true;
-
-            GameObject* gameObjectStruct = (GameObject*)gameObject.Address;
-            return gameObjectStruct->NamePlateIconId != 0;
-        }
+        private bool HasAnyMarker(IGameObject gameObject) =>
+            Task.SkipMarkerCheck || gameObject.ObjectKind != ObjectKind.EventNpc || GameFunctions.HasIcon(gameObject);
 
         private enum EInteractionState
         {

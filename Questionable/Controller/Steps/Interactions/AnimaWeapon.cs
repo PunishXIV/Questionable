@@ -18,6 +18,9 @@ internal static class AnimaWeapon
         _ => 0,
     };
 
+    // The game blocks progress on any job but the one that took the quest.
+    internal static bool LocksJob(ElementId questId) => Row(questId) != 0;
+
     internal static IReadOnlyList<uint> For(ExcelSheet<AnimaWeaponItem> sheet, ElementId questId, Job job) =>
         Row(questId) is var row and not 0
             ? [.. sheet.GetRow(row).Item.Where(x => x.Value.ClassJobCategory.Value.IsJobInCategory(job)).Select(x => x.RowId)]

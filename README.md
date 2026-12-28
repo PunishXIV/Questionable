@@ -94,6 +94,8 @@ Something went wrong? Make a new thread in [#questionable-issues](https://discor
 - **The report code**, if Questionable gave you one in chat. The zip is already uploaded then.
 - **The troubleshooting zip.** Questionable saves one when a quest errors. For anything else, click **Stuck?** (the life ring) in the quest window to make one.
 
+If the error says "MappingTheRealm couldn't reach ...", post it in [#mtr-reports](https://discord.com/channels/1001823907193552978/1586050719071469568) instead and attach the zip.
+
 The zip holds Questionable's log and settings, with your character names removed.
 
 Want to help out? Read [CONTRIBUTING.md](CONTRIBUTING.md).

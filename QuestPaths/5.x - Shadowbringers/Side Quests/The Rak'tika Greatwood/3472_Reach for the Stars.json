@@ -15,6 +15,11 @@
       "TerritoryId": 817,
       "Steps": [
         {
+          "Position": [254.636, -18.0247, -417.007],
+          "InteractionType": "WalkTo",
+          "Comment": "The spider only appears once you stand in the field"
+        },
+        {
           "DataId": 11122,
           "Position": [253.427, -19.5168, -427.718],
           "InteractionType": "Combat",

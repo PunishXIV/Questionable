@@ -78,8 +78,10 @@ export const DASHBOARD = `<!doctype html>
           <option value="gatherchill">Gather &amp; Chill</option>
           <option value="knightshopper">Knightshopper</option>
           <option value="vnavmesh">vnavmesh</option>
+          <option value="notmtr">All except MTR</option>
           <option value="none">Not set</option>
         </select>
+        <input id="zip-mtr" type="search" placeholder="MTR version or newer" aria-label="MTR version or newer">
         <button class="chip" type="submit">Show</button>
         <button class="chip" type="button" id="zip-by-error" aria-pressed="false">Group by error</button>
         <button class="chip" type="button" id="zip-group" hidden></button>
@@ -241,7 +243,7 @@ function renderZips() {
   }
   const table = document.createElement("table");
   const head = table.createTHead().insertRow();
-  for (const label of ["Code", "Quest", "ID", "Step", "Problem", "Error", "QST version", "Size", "Uploaded", ""]) {
+  for (const label of ["Code", "Quest", "ID", "Step", "Problem", "Error", "QST version", "MTR", "Size", "Uploaded", ""]) {
     const th = document.createElement("th");
     th.textContent = label;
     head.append(th);
@@ -257,6 +259,7 @@ function renderZips() {
     const error = cell(tr, z.error ? (z.task ? z.task + ": " : "") + clip(z.error, 200) : "–", "error");
     if (z.error) error.title = (z.task ? z.task + " failed: " : "") + z.error;
     cell(tr, z.version || "–", "num");
+    cell(tr, [z.mtr_version, z.failure_code].filter(Boolean).join(" · ") || "–", "num");
     const size = cell(tr, z.stored ? Math.max(1, Math.round(z.size / 1024)) + " KB" : "Shared", "num");
     if (!z.stored) size.title = "Not kept: there are enough zips of this problem. Download gives one of those.";
     cell(tr, new Date(z.created_at).toLocaleString(undefined, { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }));
@@ -290,7 +293,7 @@ function renderGroups() {
   }
   const table = document.createElement("table");
   const head = table.createTHead().insertRow();
-  for (const label of ["Zips", "Players", "Quests", "Problem", "Last seen", "Error", ""]) {
+  for (const label of ["Zips", "Players", "Quest", "Problem", "Last seen", "Error", ""]) {
     const th = document.createElement("th");
     th.textContent = label;
     head.append(th);
@@ -300,7 +303,8 @@ function renderGroups() {
     const tr = body.insertRow();
     cell(tr, String(g.zips), "num");
     cell(tr, String(g.players), "num");
-    cell(tr, String(g.quests), "num");
+    cell(tr, g.quest ? (names[g.quest] || "Quest") + " (" + g.quest + ")" + (g.step === null ? "" : " · " + g.sequence + "/" + g.step)
+      : g.quests ? g.quests + (g.quests === 1 ? " quest" : " quests") : "No quest", "name");
     cell(tr, g.kinds.map(k => KIND_LABELS[k] || k).join(", ") || "–");
     cell(tr, new Date(g.latest).toLocaleString());
     cell(tr, g.example, "error").title = g.group;
@@ -334,9 +338,11 @@ async function loadGroups() {
   const list = document.getElementById("zip-list");
   const quest = document.getElementById("zip-quest").value.trim();
   const kind = document.getElementById("zip-kind").value;
+  const mtr = document.getElementById("zip-mtr").value.trim();
   const params = new URLSearchParams();
   if (quest) params.set("quest", quest);
   if (kind) params.set("kind", kind);
+  if (mtr) params.set("mtr", mtr);
   list.className = "empty muted";
   list.textContent = "Loading…";
   document.getElementById("zip-more").hidden = true;
@@ -345,6 +351,7 @@ async function loadGroups() {
     zipTotal = null;
     showZipCount();
     renderGroups();
+    loadNames(groups.map(g => g.quest).filter(Boolean), () => { if (byError) renderGroups(); });
   } catch (e) {
     if (e.message !== "unauthorized") list.textContent = "Could not load the errors (" + e.message + ").";
   }
@@ -368,11 +375,13 @@ async function loadZips(more = false) {
   const quest = document.getElementById("zip-quest").value.trim();
   const code = document.getElementById("zip-code").value.trim().toUpperCase();
   const kind = document.getElementById("zip-kind").value;
+  const mtr = document.getElementById("zip-mtr").value.trim();
   const params = new URLSearchParams();
   if (code) params.set("code", code);
   else {
     if (quest) params.set("quest", quest);
     if (kind) params.set("kind", kind);
+    if (mtr) params.set("mtr", mtr);
     if (group) params.set("group", group);
     if (more && nextPage) params.set("before", nextPage);
   }

@@ -48,6 +48,9 @@ internal static class TroubleshootingReport
         public uint? Territory { get; init; }
         public string? Task { get; init; }
         public string? Error { get; init; }
+        public string? MtrVersion { get; init; }
+        public string? FailureCode { get; init; }
+        public uint? TargetTerritory { get; init; }
     }
 
     internal static string Build(Input input)
@@ -84,7 +87,7 @@ internal static class TroubleshootingReport
         {
             text.Append("\nRecent log (oldest first):\n");
             foreach (RecentLog.Entry entry in input.Log.OrderBy(x => x.Time))
-                text.Append(CultureInfo.InvariantCulture, $"-{Age(input.NowUtc - entry.Time)} {LevelTag(entry.Level)} {Clean(entry.Message)}\n");
+                text.Append(CultureInfo.InvariantCulture, $"-{Age(input.NowUtc - entry.Time)} {LevelTag(entry.Level)} {Clean(entry.Message)}{(entry.Count > 1 ? $" (x{entry.Count})" : "")}\n");
         }
 
         return text.ToString().TrimEnd() + "\n";

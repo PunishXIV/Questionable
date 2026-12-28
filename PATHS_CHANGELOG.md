@@ -1,7 +1,8 @@
-- Bug fix: Questionable now stays behind the person you follow in "Children Are Our Future", "Tracks in the Snow", "A Way Forward", "Sea of Sorrow", "Back to Old Tricks", "The Yedlihmad Hunt", "Take Me to Your Leader", "Pointing the Way", "Drowned Vestiges" and "Secrets in the Cinderfield". -Kage
-- Bug fix: "An Unwelcome Guest" no longer stops after picking up the quest on the way. -Kage
-- Bug fix: In "Mi Casa, Toupasa", Questionable now walks around the statues that make you drop the stone. -Kage
-- Bug fix: "Electric Gunduloo" and "Keeping the Spirit Alive" no longer get stuck after the enemies you provoke are defeated. -Kage
-- Bug fix: Eleven Ixal dailies with a fight, such as "Getting into Gear", now go to the hand-in spot before switching to your crafter. -Kage
-- Bug fix: In "Passing Muster", "Dressed to Call" and "Prudence at This Junction", Questionable now puts on the best gear you already own before it buys a hat. -Kage
-- Bug fix: "A Soldier's Breakfast", "Hot Cross Buns" and "The Path Infernal" now go to the right spot. Before, Questionable tried to reach a place you can't get to. -Kage
+- Bug fix: "The Great Work" no longer gets stuck waiting at each stop along the way. -Kage
+- Bug fix: "For Your Spies Only" now goes to the right person at the end. -Kage
+- Bug fix: "A Good Samurai Is Hard to Find" no longer gets stuck on the stairs below the Bokairo Inn aethernet shard. -Kage
+- Bug fix: "A Way Forward" no longer gets stuck trying to talk to Alisaie while she is already leading the way. -Kage
+- Bug fix: "Putting Out Fires" now fights the enemies that appear and uses the quest item on them. -Kage
+- Bug fix: "A Monk's Legacy" no longer goes back to people you already talked to after a restart. -Kage
+- Bug fix: "A Legend for a Legend", "Fiery Wings, Fiery Hearts", "The Dragon Made" and "The Wing Spirit Cometh" no longer get stuck at the end. Questionable now uses the quest item there. -Kage
+- Bug fix: "Reach for the Stars" now steps into the purple field first, so the first spider appears. -Kage
