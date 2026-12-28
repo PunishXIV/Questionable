@@ -1,6 +1,1 @@
-- Bug fix: When a quest asks you to follow someone, Questionable now keeps the right distance: not so close that they notice you, not so far that they leave you behind. If it still loses them, it starts that part over, up to three times. -Kage
-- Bug fix: Quest items now also work when the target stands on a ledge or slope, such as in "Waterbringer". -Kage
-- Bug fix: With "Don't skip cutscenes or dialogue" on, Questionable now still clicks through chocobo porters, shops and other menus that aren't story. Before, those windows stayed open. -Kage
-- Bug fix: Allied society dailies for crafters and gatherers now use your preferred crafting or gathering job when its level is high enough. Before, Questionable could take them on another one. -Kage
-- Bug fix: In Ixal dailies with a fight, Questionable now stays on your combat job until it is time to craft. Before, it travelled as a crafter and could die on the way. -Kage
-- Bug fix: "Passing Muster", "Dressed to Call" and "Prudence at This Junction" no longer stop to buy a hat when the one you wear is already good enough. -Kage
+- Bug fix: The Botanist quests "Aromatic Aspirations", "What Nature Giveth", "Crisis of Faith" and "Botanist in a Bind" no longer send you to Old Gridania first when you still have to gather. -Kage

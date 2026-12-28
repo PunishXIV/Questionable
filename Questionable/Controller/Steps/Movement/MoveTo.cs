@@ -49,7 +49,8 @@ internal static class MoveTo
             List<ITask> tasks = [];
             if (clientState.TerritoryType != step.TerritoryId &&
                 Travel.CanTravel(step) &&
-                (Travel.InteractTarget(step) != null || PlaceBoundTerritories.Contains(step.TerritoryId)))
+                (Travel.InteractTarget(step) != null || PlaceBoundTerritories.Contains(step.TerritoryId) &&
+                    step.InteractionType != EInteractionType.EquipRecommended))
                 tasks.Add(new Travel.Task(step.TerritoryId, null, Travel.InteractTarget(step)));
             if (step is { DataId: not null, StopDistance: not null })
                 tasks.Add(new WaitNearTask(step.DataId.Value, step.StopDistance.Value));

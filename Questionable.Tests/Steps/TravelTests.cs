@@ -1,4 +1,6 @@
 using System.Numerics;
+using Dalamud.Plugin.Services;
+using Microsoft.Extensions.Logging.Abstractions;
 using NSubstitute;
 using Questionable.Controller.Steps;
 using Questionable.Controller;
@@ -22,6 +24,17 @@ public sealed class TravelTests
     [InlineData(129u, 128u, false)]
     public void OpeningZone_NeverRouted(uint target, uint here, bool waits) =>
         Assert.Equal(waits, Travel.Executor.LeftOpening(target, here));
+
+    [Theory]
+    [InlineData(EInteractionType.EquipRecommended, false)]
+    [InlineData(EInteractionType.Craft, true)]
+    public void EquipStep_NeedsNoTrip(EInteractionType type, bool travels)
+    {
+        var (quest, sequence, step) = QuestTestData.FactoryContext(new QuestId(9), 255, new QuestStep(type, null, null, 133));
+        MoveTo.Factory factory = new(Substitute.For<IClientState>(), null!, null!, [], NullLogger<MoveTo.Factory>.Instance);
+
+        Assert.Equal(travels, factory.CreateAllTasks(quest, sequence, step).Any());
+    }
 
     [Fact]
     public void LostMount_FindsIssuer()
