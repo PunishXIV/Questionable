@@ -65,17 +65,21 @@
       "Steps": [
         {
           "DataId": 1039882,
-          "Position": [-286.71664, 5.6315875, 264.1926],
-          "Mount": false,
-          "InteractionType": "WaitForNpcAtPosition",
-          "NpcWaitDistance": 5
+          "Position": [-305.26, 22.32, 366.84],
+          "InteractionType": "Interact",
+          "SkipConditions": {
+            "StepIf": {
+              "NotTargetable": true,
+              "NotNamePlateIconId": [71203]
+            }
+          }
         },
         {
           "DataId": 1039882,
           "Position": [-126.2175, 0.18809877, 233.39058],
+          "StopDistance": 5,
           "Mount": false,
-          "InteractionType": "WaitForNpcAtPosition",
-          "NpcWaitDistance": 5
+          "InteractionType": "WalkTo"
         },
         {
           "DataId": 1039880,

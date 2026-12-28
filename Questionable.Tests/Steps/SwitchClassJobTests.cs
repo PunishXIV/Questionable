@@ -1,6 +1,7 @@
 using ECommons.ExcelServices;
 using Questionable.Controller.Steps;
 using Questionable.Controller.Steps.Shared;
+using Questionable.Model.Common;
 using Questionable.Model.Questing;
 using Questionable.Tests.TestData;
 using Xunit;
@@ -37,6 +38,16 @@ public sealed class SwitchClassJobTests
     [InlineData(true, false, false, true, typeof(NeedsPlayerException))]
     public void RefusedSwitch_Stops(bool armoryFull, bool itemsMissing, bool timedOut, bool canEquip, Type? expected) =>
         Assert.Equal(expected, SwitchClassJob.Attempt.Refusal(Job.WAR, armoryFull, itemsMissing, timedOut, _ => canEquip)?.GetType());
+
+    [Theory]
+    [InlineData(EAlliedSociety.Ixal, EInteractionType.Interact, false)]
+    [InlineData(EAlliedSociety.Ixal, EInteractionType.WalkTo, false)]
+    [InlineData(EAlliedSociety.Ixal, EInteractionType.Craft, true)]
+    [InlineData(EAlliedSociety.Ixal, EInteractionType.CompleteQuest, true)]
+    [InlineData(EAlliedSociety.None, EInteractionType.Interact, true)]
+    [InlineData(EAlliedSociety.Qitari, EInteractionType.Interact, true)]
+    public void Ixal_CrafterOnlyForCraft(EAlliedSociety society, EInteractionType step, bool expected) =>
+        Assert.Equal(expected, SwitchClassJob.NeedsQuestJob(society, new QuestStep { InteractionType = step }));
 
     [Fact]
     public void NeedsSwitch_ClassQuestOnJob_Stays() =>

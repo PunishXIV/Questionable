@@ -77,14 +77,10 @@
       "Steps": [
         {
           "DataId": 1046886,
-          "Position": [559.54816, 98.436874, 539.67975],
-          "InteractionType": "WaitForNpcAtPosition",
-          "DelaySecondsAtStart": 2
-        },
-        {
-          "DataId": 1046886,
           "Position": [508.8067, 104.9486, 449.75946],
-          "InteractionType": "WaitForNpcAtPosition"
+          "StopDistance": 5,
+          "Mount": false,
+          "InteractionType": "WalkTo"
         },
         {
           "DataId": 1046886,

@@ -122,6 +122,9 @@ internal static class SkipCondition
             if (CheckItem(step, skipConditions))
                 return true;
 
+            if (CheckWornGear(elementId, step))
+                return true;
+
             if (CheckAetheryte(step, skipConditions))
                 return true;
 
@@ -365,6 +368,16 @@ internal static class SkipCondition
             }
 
             return false;
+        }
+
+        private bool CheckWornGear(ElementId elementId, QuestStep step)
+        {
+            if (step is not { InteractionType: EInteractionType.PurchaseItem, ItemId: { } itemId } ||
+                !gameFunctions.WearsEnough(elementId, itemId))
+                return false;
+
+            logger.LogInformation("Skipping step, the gear worn instead of {ItemId} is good enough", itemId);
+            return true;
         }
 
         private bool CheckAetheryte(QuestStep step, SkipStepConditions skipConditions)

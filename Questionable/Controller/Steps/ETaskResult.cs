@@ -13,6 +13,8 @@ internal enum ETaskResult
 
     RetryStep,
 
+    RestartSequence,
+
     NextStep,
     End
 }

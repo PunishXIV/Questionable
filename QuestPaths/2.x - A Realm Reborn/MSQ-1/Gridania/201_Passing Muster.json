@@ -12,6 +12,9 @@
       "TerritoryId": 148,
       "Steps": [
         {
+          "InteractionType": "EquipRecommended"
+        },
+        {
           "InteractionType": "PurchaseItem",
           "ItemId": 2653,
           "ItemCount": 1,

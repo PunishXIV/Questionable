@@ -14,7 +14,7 @@
       "Steps": [
         {
           "DataId": 2000010,
-          "Position": [481.88, 7.62, -52.29],
+          "Position": [480.88794, 30.746826, -49.729187],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },

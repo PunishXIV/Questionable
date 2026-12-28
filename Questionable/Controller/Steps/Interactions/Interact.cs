@@ -64,6 +64,15 @@ internal static class Interact
         return back != Job.ADV && back != current && acceptableJobs.Contains(back) ? back : null;
     }
 
+    internal static Job? HandJob(IReadOnlyList<Job> questJobs, bool preferCraft, Configuration configuration)
+    {
+        if (!questJobs.All(x => x is >= Job.CRP and <= Job.FSH))
+            return null;
+
+        bool craft = questJobs.Any(x => IsKind(x, crafter: true)) && (preferCraft || !questJobs.Any(x => IsKind(x, crafter: false)));
+        return craft ? configuration.General.CraftingJob : configuration.General.GatheringJob;
+    }
+
     // The setting's default reads "Same as preferred combat job".
     internal static Job SocietyJob(bool lowest, Job setting, Func<Job> lowestJob, Func<Job> combatJob) =>
         lowest ? lowestJob() : setting == Job.ADV ? combatJob() : setting;
@@ -443,14 +452,15 @@ internal static class Interact
 
                 Job playerJob = (Job)player.ClassJob.Value.RowId;
                 bool lowest = configuration.General.SocietyLowestJob;
+                bool preferCraft = configuration.Advanced.NamazuPreferCraft;
                 Func<Job> combatJob = () => classJobUtils.LookupConfiguredJob(EExtendedClassJob.ConfiguredCombatJob);
                 Job? societySwitch = SocietyJobSwitch(acceptableJobs, playerJob, Task.Quest.Info.AlliedSociety,
+                    HandJob(Task.Quest.Info.ClassJobs, preferCraft, configuration) ??
                     SocietyJob(lowest, configuration.General.SocietyCombatJob,
                         () => LowestCombatJob(acceptableJobs, gameState.GetClassJobLevel, ClassJobUtils.CanEquip), combatJob),
                     lowest, combatJob);
                 bool needsCombat = jobGearSets.Count > 0 &&
                     NeedsCombatJob(playerJob, acceptableJobs, Task.Quest.Info.AlliedSociety);
-                bool preferCraft = configuration.Advanced.NamazuPreferCraft;
                 bool namazuSwitch = WrongNamazuKind(playerJob, acceptableJobs, Task.Quest.Info.AlliedSociety, preferCraft);
                 if (!acceptableJobs.Contains(playerJob) || societySwitch != null || needsCombat || namazuSwitch)
                 {

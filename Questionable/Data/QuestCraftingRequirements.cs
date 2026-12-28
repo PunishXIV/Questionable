@@ -28,6 +28,9 @@ internal static class QuestCraftingRequirements
     internal static IEnumerable<uint> LowGearSlots(Func<int, uint> itemLevel) =>
         GearSlots.Where(x => itemLevel(x.Slot) < GearItemLevel).Select(x => x.Category);
 
+    internal static bool IsSlotFine(uint category, Func<int, uint> itemLevel) =>
+        GearSlots.Any(x => x.Category == category && itemLevel(x.Slot) >= GearItemLevel);
+
     internal static IReadOnlyList<CraftingItem> GetItems(ElementId questId) =>
         questId is QuestId && Items.TryGetValue(questId.Value, out var items) ? items : [];
 

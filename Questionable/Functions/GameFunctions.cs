@@ -518,17 +518,26 @@ internal sealed unsafe partial class GameFunctions
 
     private string LowGear(Lumina.Excel.Sheets.Quest quest)
     {
-        InventoryManager* inventory = InventoryManager.Instance();
-        if (inventory == null || !QuestCraftingRequirements.ChecksWornGear(Symbols(quest)))
+        if (InventoryManager.Instance() == null || !QuestCraftingRequirements.ChecksWornGear(Symbols(quest)))
             return "";
 
-        return string.Join(", ", QuestCraftingRequirements.LowGearSlots(slot =>
-            {
-                InventoryItem* item = inventory->GetInventorySlot(InventoryType.EquippedItems, slot);
-                return item == null ? 0 : dataManager.GetExcelSheet<Item>().GetRowOrDefault(item->ItemId)?.LevelItem.RowId ?? 0;
-            })
+        return string.Join(", ", QuestCraftingRequirements.LowGearSlots(WornItemLevel)
             .Select(x => dataManager.GetExcelSheet<ItemUICategory>().GetRowOrDefault(x)?.Name.ExtractText()));
     }
+
+    private uint WornItemLevel(int slot)
+    {
+        InventoryManager* inventory = InventoryManager.Instance();
+        InventoryItem* item = inventory == null ? null : inventory->GetInventorySlot(InventoryType.EquippedItems, slot);
+        return item == null ? 0 : dataManager.GetExcelSheet<Item>().GetRowOrDefault(item->ItemId)?.LevelItem.RowId ?? 0;
+    }
+
+    public bool WearsEnough(ElementId questId, uint itemId) =>
+        questId is QuestId id &&
+        dataManager.GetExcelSheet<Lumina.Excel.Sheets.Quest>().GetRowOrDefault(id.Value + 65536u) is { } quest &&
+        QuestCraftingRequirements.ChecksWornGear(Symbols(quest)) &&
+        dataManager.GetExcelSheet<Item>().GetRowOrDefault(itemId) is { } item &&
+        QuestCraftingRequirements.IsSlotFine(item.ItemUICategory.RowId, WornItemLevel);
 
     // The game shows no event for a turn-in it won't take, so a retry only repeats it.
     public string? TurnInBlocker(ElementId questId)

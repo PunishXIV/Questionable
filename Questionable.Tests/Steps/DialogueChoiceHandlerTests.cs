@@ -107,6 +107,48 @@ public sealed class DialogueChoiceHandlerTests
         Assert.Equal(nextReady ? 2 : (int?)null, result);
     }
 
+    [Theory]
+    [InlineData("transport/ChocoboTaxiStand", true)]
+    [InlineData("Addon", true)]
+    [InlineData("SpecialShop", true)]
+    [InlineData("GimmickYesNo", true)]
+    [InlineData("custom/007/CtsMjiEntrance_00798", true)]
+    [InlineData("quest/001/ManSea001_00107", false)]
+    [InlineData("opening/OpeningGridania", false)]
+    [InlineData("ContentTalk", false)]
+    [InlineData(null, false)]
+    public void IsMenu_OnlyOutsideStory(string? sheet, bool expected) =>
+        Assert.Equal(expected, DialogueChoiceHandler.IsMenu(new()
+        {
+            Type = EDialogChoiceType.List,
+            ExcelSheet = sheet,
+            Prompt = ExcelRef.FromKey("TEXT_Q1_000_1"),
+            Answer = ExcelRef.FromKey("TEXT_A1_000_1")
+        }));
+
+    [Fact]
+    public void IsMenu_Warp() => Assert.True(DialogueChoiceHandler.IsMenu(MenuStep().DialogueChoices[0]));
+
+    [Theory]
+    [InlineData(true, true, 2)]
+    [InlineData(true, false, -1)]
+    [InlineData(false, false, 2)]
+    public void NoSkipping_OnlyHoldsStory(bool dontSkip, bool menu, int expected)
+    {
+        var handler = (DialogueChoiceHandler)RuntimeHelpers.GetUninitializedObject(typeof(DialogueChoiceHandler));
+        var configuration = new Configuration();
+        configuration.General.DontSkipCutscenes = dontSkip;
+        Set(handler, "_configuration", configuration);
+        Set(handler, "_toastGui", Substitute.For<IToastGui>());
+        Set(handler, "_chatGui", Substitute.For<IChatGui>());
+        Set(handler, "_logger", NullLogger<DialogueChoiceHandler>.Instance);
+
+        object? result = typeof(DialogueChoiceHandler).GetMethod("UseAnswer", BindingFlags.Instance | BindingFlags.NonPublic)!
+            .Invoke(handler, ["Prompt", "Answer", 2, menu]);
+
+        Assert.Equal(expected, result);
+    }
+
     [Fact]
     public void JobAnswer_SkipsAnotherJob()
     {

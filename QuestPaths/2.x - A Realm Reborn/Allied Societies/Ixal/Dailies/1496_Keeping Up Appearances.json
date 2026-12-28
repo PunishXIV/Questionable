@@ -47,8 +47,9 @@
       "TerritoryId": 154,
       "Steps": [
         {
-          "InteractionType": "SwitchClass",
-          "TargetClass": "QuestStartJob"
+          "Position": [153.8872, -9.001622, 77.50049],
+          "StopDistance": 4,
+          "InteractionType": "WalkTo"
         },
         {
           "InteractionType": "Craft",

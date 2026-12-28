@@ -36,8 +36,12 @@ internal static class SwitchClassJob
 
     internal static unsafe bool IsCurrentJob(Job job) => PlayerState.Instance()->CurrentClassJobId == (uint)job;
 
-    internal static Job? ReturnJob(Quest quest, QuestSequence sequence) =>
-        sequence.Sequence > 0
+    // Crafters die to the enemies on the way (1503), and only these two steps need one.
+    internal static bool NeedsQuestJob(EAlliedSociety society, QuestStep step) =>
+        society != EAlliedSociety.Ixal || step.InteractionType is EInteractionType.Craft or EInteractionType.CompleteQuest;
+
+    internal static Job? ReturnJob(Quest quest, QuestSequence sequence, QuestStep step) =>
+        sequence.Sequence > 0 && NeedsQuestJob(quest.Info.AlliedSociety, step)
             ? AcceptedJob(quest.Id, quest.Info.ClassJobs, quest.Info.Level,
                 sequence.Steps.Any(x => x.InteractionType is EInteractionType.Combat or EInteractionType.SinglePlayerDuty or EInteractionType.Duty))
             : null;

@@ -34,41 +34,28 @@
       "TerritoryId": 1191,
       "Steps": [
         {
-          "DataId": 1047493,
-          "Position": [-543.3764, -1.6255682, 170.78006],
-          "StopDistance": 50,
-          "InteractionType": "WaitForNpcAtPosition"
-        },
-        {
-          "DataId": 1047493,
-          "Position": [-497.62363, 0.7720427, 171.72368],
-          "StopDistance": 50,
-          "InteractionType": "WaitForNpcAtPosition"
-        },
-        {
-          "DataId": 1047493,
-          "Position": [-443.81244, 3.592197, 168.61993],
-          "StopDistance": 100,
-          "InteractionType": "WaitForNpcAtPosition"
-        },
-        {
-          "DataId": 1047493,
-          "Position": [-431.33353, 4.24635, 211.52757],
-          "StopDistance": 100,
-          "InteractionType": "WaitForNpcAtPosition"
-        },
-        {
-          "DataId": 1047493,
-          "Position": [-444.92905, 3.5340097, 257.89444],
-          "StopDistance": 100,
-          "InteractionType": "WaitForNpcAtPosition"
+          "DataId": 2013841,
+          "Position": [-556.0541, 1.5411377, 118.638916],
+          "InteractionType": "Interact",
+          "SkipConditions": {
+            "StepIf": {
+              "NotTargetable": true
+            }
+          },
+          "DialogueChoices": [
+            {
+              "Type": "YesNo",
+              "Prompt": "%s",
+              "Yes": true
+            }
+          ]
         },
         {
           "DataId": 1047493,
           "Position": [-472.45474, 7.6260962, 323.47836],
-          "StopDistance": 100,
-          "InteractionType": "WaitForNpcAtPosition",
-          "NpcWaitDistance": 5
+          "StopDistance": 65,
+          "Mount": false,
+          "InteractionType": "WalkTo"
         },
         {
           "DataId": 2013719,

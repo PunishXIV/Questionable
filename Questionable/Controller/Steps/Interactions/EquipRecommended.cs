@@ -122,7 +122,7 @@ internal static class EquipRecommended
                         hasJobStone = true;
                 }
                 if (hasJobStone && !condition[ConditionFlag.InCombat] && !condition[ConditionFlag.BoundByDuty] &&
-                    CanWearCrystal(quest.Info.ClassJobs, targetJob, sequence, SwitchClassJob.ReturnJob(quest, sequence) != null))
+                    CanWearCrystal(quest.Info.ClassJobs, targetJob, sequence, SwitchClassJob.ReturnJob(quest, sequence, step) != null))
                 {
                     yield return new EquipItem.Task(jobStone);
                     yield return new CreateGearset.Task();

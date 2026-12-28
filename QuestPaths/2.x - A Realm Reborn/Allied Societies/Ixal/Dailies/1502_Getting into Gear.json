@@ -138,15 +138,6 @@
       "TerritoryId": 154,
       "Steps": [
         {
-          "InteractionType": "None",
-          "$": "Wait for 'unable to switch job at this time'",
-          "DelaySecondsAtStart": 3
-        },
-        {
-          "InteractionType": "SwitchClass",
-          "TargetClass": "QuestStartJob"
-        },
-        {
           "DataId": 1009218,
           "Position": [-4.264094, -40.94998, 178.43575],
           "InteractionType": "Interact"
@@ -157,6 +148,11 @@
       "Sequence": 255,
       "TerritoryId": 154,
       "Steps": [
+        {
+          "Position": [160.12163, -6.672044, 71.121284],
+          "StopDistance": 4,
+          "InteractionType": "WalkTo"
+        },
         {
           "InteractionType": "Craft",
           "ItemId": 8109,

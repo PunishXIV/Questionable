@@ -172,7 +172,8 @@ internal abstract class MiniTaskController<T> : IDisposable
                 return;
 
             case ETaskResult.RetryStep:
-                _logger.LogInformation("{Task} → {Result}, clearing queue and retrying current step",
+            case ETaskResult.RestartSequence:
+                _logger.LogInformation("{Task} → {Result}, clearing queue",
                     _taskQueue.CurrentTaskExecutor.CurrentTask, result);
 
                 if (!CanStartNextTask())
@@ -186,7 +187,11 @@ internal abstract class MiniTaskController<T> : IDisposable
                     Stop("Task cancellation failed");
                     return;
                 }
-                if (CanStartNextTask())
+                if (!CanStartNextTask())
+                    return;
+                if (result == ETaskResult.RestartSequence)
+                    OnRestartSequence();
+                else
                     OnRetryStep();
                 return;
 
@@ -303,6 +308,11 @@ internal abstract class MiniTaskController<T> : IDisposable
 
     protected virtual void OnNextStep(ILastTask task)
     {
+    }
+
+    protected virtual void OnRestartSequence()
+    {
+        Stop("RestartSequence not supported");
     }
 
     protected virtual void OnRetryStep()

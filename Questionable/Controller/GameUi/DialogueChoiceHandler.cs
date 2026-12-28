@@ -144,7 +144,7 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
         if (answer != null)
         {
             _logger.LogInformation("Using choice {Choice} for list prompt '{Prompt}'", answer, actualPrompt);
-            if (!_configuration.General.DontSkipCutscenes)
+            if (answer != LeaveToPlayer)
                 addonSelectString->AtkUnitBase.FireCallbackInt(answer.Value);
         }
     }
@@ -178,7 +178,7 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
         if (answer != null)
         {
             _logger.LogInformation("Using choice {Choice} for list prompt '{Prompt}'", answer, actualPrompt);
-            if (!_configuration.General.DontSkipCutscenes)
+            if (answer != LeaveToPlayer)
                 addonSelectIconString->AtkUnitBase.FireCallbackInt(answer.Value);
             return;
         }
@@ -278,7 +278,7 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
                 continue;
 
             if (FindAnswer(answers, excelAnswer) is { } index)
-                return UseAnswer(actualPrompt, answers[index], index);
+                return UseAnswer(actualPrompt, answers[index], index, IsMenu(dialogueChoice));
         }
 
         if (AnswerOwnQuestion(currentQuest, actualPrompt, answers) is { } own)
@@ -555,17 +555,25 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
         return index >= 0 ? index : null;
     }
 
-    private int? UseAnswer(string? actualPrompt, string? answer, int index)
+    private const int LeaveToPlayer = -1;
+
+    // Porters, shops and travel aren't story, so "Don't skip cutscenes or dialogue" must not leave them open.
+    internal static bool IsMenu(DialogueChoice choice) => choice.ExcelSheet is { } sheet
+        ? sheet is "Addon" or "GimmickYesNo" or "SpecialShop" || sheet.StartsWith("transport/", StringComparison.Ordinal) ||
+          sheet.StartsWith("custom/", StringComparison.Ordinal)
+        : choice.Answer is { Type: ExcelRef.EType.RawString };
+
+    private int? UseAnswer(string? actualPrompt, string? answer, int index, bool menu = false)
     {
-        string message = $"Question: '{actualPrompt}', {(_configuration.General.DontSkipCutscenes ? "scripted:" : "answering")} '{answer}'";
-        if (_configuration.General.DontSkipCutscenes)
-        {
-            _toastGui.ShowQuest(message);
-            _chatGui.Print(message, CommandHandler.MessageTag, CommandHandler.TagColor);
-        }
         _logger.LogInformation("Returning {Index}: '{Answer}' for '{Prompt}'",
             index, answer, actualPrompt);
-        return index;
+        if (menu || !_configuration.General.DontSkipCutscenes)
+            return index;
+
+        string message = $"Question: '{actualPrompt}', scripted: '{answer}'";
+        _toastGui.ShowQuest(message);
+        _chatGui.Print(message, CommandHandler.MessageTag, CommandHandler.TagColor);
+        return LeaveToPlayer;
     }
 
     private void ReportPrompts(Quest? currentQuest)
