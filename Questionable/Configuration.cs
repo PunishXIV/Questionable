@@ -43,6 +43,8 @@ internal sealed class Configuration : IPluginConfiguration
     public JournalConfiguration Journal { get; } = new();
     public int Version { get; set; } = PluginConfigVersion;
     public int WigglyQuestOffIn { get; set; }
+    public int BossModRebornOffIn { get; set; }
+    public int BossModOnIn { get; set; }
 
     public bool AutoRedeemOffResetApplied { get; set; }
     public bool ProblemStopApplied { get; set; }

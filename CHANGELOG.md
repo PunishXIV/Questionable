@@ -1,3 +1,4 @@
 - Feature: Profiles now also remember which allied societies to do and how many of their dailies, so each character can have its own. Custom deliveries already worked this way. -Kage
-- Change: Questionable now stops as soon as Boss Mod Reborn is turned on, also when you were already questing, claiming mail, redeeming rewards, collecting job gear or doing custom deliveries. -Kage
+- Change: If Boss Mod Reborn is on when you start, Questionable now switches it off for you, and turns Boss Mod on if it was off. Both change back when Questionable stops. -Kage
 - Bug fix: When another plugin, like Reliquary, asks Questionable to do a quest you already accepted, it now does that quest even if it's hidden in your journal. It did another quest instead. -Kage
+- Bug fix: Closing the game no longer leaves a warning about Questionable in the Dalamud log. -Kage

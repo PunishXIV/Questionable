@@ -26,7 +26,7 @@ internal sealed class CombatCleanupProvider(
     public bool MayBeMovingCharacter() => false;
     public bool HandlesTravel(QuestStep step) => false;
 
-    public bool CanUpdateTask(ITaskExecutor? executor) => !HasOperation;
+    public bool CanUpdateTask(ITaskExecutor? executor) => !HasOperation && !bossModIpc.IsSwitching;
 
     public bool Update(IExternalOperationHost host, IOperationContext context)
     {

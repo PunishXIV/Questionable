@@ -47,10 +47,7 @@ internal sealed unsafe class AutoSnipe : IDisposable
 
     public void Dispose()
     {
-        IpcInvoke.TryOnFrameworkThread(_framework, () =>
-        {
-            _startHook?.Dispose();
-        }, _logger);
+        IpcInvoke.DisposeHook(_framework, _startHook, _logger);
     }
 
     private int OnStart(EventSceneModuleImplBase* scene, lua_State* state)
