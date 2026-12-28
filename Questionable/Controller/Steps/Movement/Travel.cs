@@ -2,6 +2,7 @@ using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Event;
 using Questionable.Controller.Steps.Interactions;
 using static Questionable.Controller.Steps.ITaskExecutor;
+using ObjectKind = Dalamud.Game.ClientState.Objects.Enums.ObjectKind;
 using Route = System.Threading.Tasks.Task;
 
 namespace Questionable.Controller.Steps.Movement;
@@ -32,8 +33,13 @@ internal static class Travel
     internal static bool StaysWithNpc(QuestSequence sequence, QuestStep step) =>
         step.Mount == false && Escorts(sequence) || Follows(step) && sequence.Steps.Count(Follows) > 1;
 
+    // The object marking the spot never turns targetable (787).
+    private static bool IsGroundSpot(QuestStep step) =>
+        step is { GroundTarget: true, Position: not null, DataId: >= 2_000_000 };
+
     internal static uint? InteractTarget(QuestStep step) => step.InteractionType switch
     {
+        _ when IsGroundSpot(step) => null,
         EInteractionType.AttuneAetheryte or EInteractionType.RegisterFreeOrFavoredAetheryte => (uint?)step.Aetheryte,
         EInteractionType.AttuneAethernetShard => (uint?)step.AethernetShard,
         // The NPC walks off and turns untargetable (4885).
@@ -51,17 +57,21 @@ internal static class Travel
     {
         { InteractionType: EInteractionType.Action, DataId: not null } => step.StopDistance ?? 3f,
         // Nobody can stand in the middle of an object, so an exact route to it never ends (939).
+        _ when IsGroundSpot(step) => 2f,
         { EnemySpawnType: EEnemySpawnType.AutoOnEnterArea } when sequence.Steps.Any(x => x.DataId != null && x.Position == step.Position) => 2f,
         _ => 0,
     };
 
     // A fight can end out of reach, and no step moves closer on its own (4875, 952).
-    internal static bool RedoAfterFight(QuestStep step) => InteractTarget(step) != null ||
+    internal static bool RedoAfterFight(QuestStep step) => InteractTarget(step) != null || IsGroundSpot(step) ||
         step.InteractionType is EInteractionType.UseItem or EInteractionType.Emote or EInteractionType.Say;
 
     // A mounted jump misses the landing and never ends (3360).
     internal static bool OnFoot(QuestStep step) =>
         step.Mount == false || step is { InteractionType: EInteractionType.Jump, Mount: null };
+
+    internal static bool NeedsIcon(QuestStep step) =>
+        step.InteractionType is EInteractionType.Interact or EInteractionType.CompleteQuest && !Interact.SkipsMarkerCheck(step);
 
     // Walking onto the NPC's waypoint gets the player seen (4886).
     // There is no ground to walk to near a target that hangs high (68).
@@ -83,7 +93,8 @@ internal static class Travel
 
     internal sealed record Task(uint TerritoryId, Vector3? Position, uint? DataId, float Range = 0, bool Walk = false,
         uint? Leader = null, bool OnFoot = false, uint[]? AnyOf = null, float StopWithin = 0, bool Redo = false,
-        bool StayInZone = false, float StandWithin = StandingSpot.Farthest, float KeepBehind = 0) : ITask
+        bool StayInZone = false, float StandWithin = StandingSpot.Farthest, float KeepBehind = 0,
+        bool NeedsIcon = false) : ITask
     {
         public bool ShouldRedoOnInterrupt() => Redo;
 
@@ -241,7 +252,12 @@ internal static class Travel
         private bool NearPlayer(uint id) =>
             Task is { Position: { } spot } && _zone == Task.TerritoryId &&
             gameFunctions.FindObjectByDataId(id) is { } target && objectTable[0] is { } player &&
-            Vector3.Distance(target.Position, player.Position) < 10 && Vector3.Distance(target.Position, spot) > 10;
+            WalksAlong(Vector3.Distance(target.Position, player.Position), Vector3.Distance(target.Position, spot),
+                Task.NeedsIcon && target.ObjectKind == ObjectKind.EventNpc && !GameFunctions.HasIcon(target));
+
+        // A guide only gets its quest icon at the goal, other NPCs can stand up to 9 off their spot (4358, 5199).
+        internal static bool WalksAlong(float toPlayer, float toSpot, bool lacksIcon) =>
+            toPlayer < 10 && toSpot > (lacksIcon ? 3 : 10);
 
         private bool Followed(uint id) =>
             gameFunctions.FindObjectByDataId(id) is not { } target || objectTable[0] is not { } player ||
@@ -594,7 +610,7 @@ internal static class Travel
 
             if (_route is { IsFaulted: true } faulted)
                 throw new TaskException(_LE("MappingTheRealm couldn't reach {0} ({1}): {2}", TerritoryData.GetNameAndId(Task.TerritoryId),
-                    Call, faulted.Exception!.GetBaseException().Message));
+                    Call, faulted.Exception!.GetBaseException().Message), faulted.Exception.GetBaseException());
 
             if (_route is { IsCanceled: true })
                 throw new NeedsPlayerException(_LE("The route was cancelled in MappingTheRealm. Press Start to carry on."));

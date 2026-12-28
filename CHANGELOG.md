@@ -1,18 +1,9 @@
-- Bug fix: After "A Mizzenmast Repast" and "A Royal Reception", your own gear goes back on instead of what the quest made you wear. -Kage
-- Bug fix: When a quest asks you to follow someone, Questionable now keeps the right distance: not so close that they notice you, not so far that they leave you behind. If it still loses them, it starts that part over, up to three times. -Kage
-- Bug fix: Quest items now also work when the target stands on a ledge or slope, such as in "Waterbringer". -Kage
-- Bug fix: Crafting for a quest no longer fails right after gathering when "Auto Interact" is on in Gather & Chill. Questionable now pauses that while it is running, and turns it back on afterwards. -Kage
-- Bug fix: Questionable no longer gives up with "There is no free spot near the NPC" or stops too far away next to NPCs on steps, ledges, balconies or in the water. -Kage
-- Bug fix: On the way to a quest NPC, Questionable no longer goes to the wrong side of a wall or the floor below first. -Kage
-- Bug fix: When the only way somewhere needs a jump, Questionable now waits until MappingTheRealm knows the jumps in that zone, and asks for them if needed. This needs "Jumps and drops" on in MappingTheRealm. -Kage
-- Bug fix: Class quests that start with putting on a soul crystal now switch to the right job first. -Kage
-- Bug fix: Going back to the story on another job after unlocking a new one no longer stops with "Unable to equip gear". -Kage
-- Bug fix: When a quest item is used from too far away, Questionable now really steps closer each time. -Kage
-- Bug fix: Changing job during a fight no longer stops Questionable when Wrath Combo is the combat plugin. -Kage
-- Bug fix: Questionable no longer jumps off a ledge while it follows or escorts someone, or carries something. -Kage
-- Change: Aether currents on the way are left for later when the walk there is long, instead of taking a big detour. -Kage
-- Change: On a trip to another zone, MappingTheRealm now starts on that zone's map before you get there. -Kage
-- Bug fix: With "Don't skip cutscenes or dialogue" on, Questionable now still clicks through chocobo porters, shops and other menus that aren't story. Before, those windows stayed open. -Kage
-- Bug fix: Allied society dailies for crafters and gatherers now use your preferred crafting or gathering job when its level is high enough. Before, Questionable could take them on another one. -Kage
-- Bug fix: In Ixal dailies with a fight, Questionable now stays on your combat job until it is time to craft. Before, it travelled as a crafter and could die on the way. -Kage
-- Bug fix: "Passing Muster", "Dressed to Call" and "Prudence at This Junction" no longer stop to buy a hat when the one you wear is already good enough. -Kage
+- Bug fix: The Botanist quests "Aromatic Aspirations", "What Nature Giveth", "Crisis of Faith" and "Botanist in a Bind" no longer send you to Old Gridania first when you still have to gather. -Kage
+- Bug fix: Questionable no longer walks to spots that are too high above someone to talk to them. -Kage
+- Bug fix: "Old Sharlayan, New to You" no longer gets stuck next to Krile. Questionable now leads her to the right place. -Kage
+- Bug fix: The anima weapon quests, like "A Dream Fulfilled", now switch back to the job you took the quest with, instead of stopping when you're on another job. -Kage
+- Bug fix: Quests that ask you to use an item on a spot on the ground, such as "Rock of Rancor", no longer stop with an error once you get there. -Kage
+- Feature: "Preferred combat job" has a new choice: "Lowest level that can take the quest". -Kage
+- Feature: The minimized quest window has its stop buttons back: stop after this quest, after accepting the next one, before going to another zone or after the next aetheryte, and choose what happens when the run ends. -Kage
+- Change: The zip Questionable saves when a quest errors is now much smaller, as it only has the last 2 hours of the log. -Kage
+- Change: When MappingTheRealm can't find a route, the message in chat now sends you to #mtr-reports instead of #questionable-issues. -Kage

@@ -5,10 +5,10 @@ import { PATH, QUEST } from "./validate";
 const WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
 const ADMIN_REPORT_LIMIT = 200;
 const STATUS_TTL_SECONDS = 600;
-const STATUS_CACHE_KEY = "https://qst-reports.internal/v2/status";
+// Next to the zips; those keys are always 6 characters without a dot.
+const STATUS_KEY = "status.json";
 const QUEST_LIST_URL = "https://github.com/PunishXIV/Questionable/releases/download/paths-latest/quests.json";
 const QUEST_LIST_TIMEOUT_MS = 5000;
-let memoryStatus: { body: string; expiresAt: number } | null = null;
 
 export interface PathStatus {
   worked: number;
@@ -35,34 +35,22 @@ function reply(body: unknown, status = 200): Response {
   return Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
-function cachedResponse(body: string): Response {
+function cachedResponse(body: string | ReadableStream): Response {
   return new Response(body, {
     headers: { "Content-Type": "application/json", "Cache-Control": `public, max-age=${STATUS_TTL_SECONDS}` },
   });
 }
 
-export async function resetStatusCache(): Promise<void> {
-  memoryStatus = null;
-  await caches.default.delete(STATUS_CACHE_KEY);
+// The aggregate reads every report, so it runs on a schedule and everyone gets the stored result.
+export async function storeStatus(env: Env): Promise<string> {
+  const body = await (await getStatus(env)).text();
+  await env.ZIPS.put(STATUS_KEY, body);
+  return body;
 }
 
-export async function getCachedStatus(env: Env, ctx: ExecutionContext, fresh: boolean): Promise<Response> {
-  // Admin actions bypass all colos' caches. Do not let an older in-flight cache rebuild replace this response.
-  if (fresh) {
-    return getStatus(env);
-  }
-  if (memoryStatus && memoryStatus.expiresAt > Date.now()) {
-    return cachedResponse(memoryStatus.body);
-  }
-  const cached = await caches.default.match(STATUS_CACHE_KEY);
-  if (cached) {
-    return cached;
-  }
-  const response = await getStatus(env);
-  const body = await response.text();
-  memoryStatus = { body, expiresAt: Date.now() + STATUS_TTL_SECONDS * 1000 };
-  ctx.waitUntil(caches.default.put(STATUS_CACHE_KEY, cachedResponse(body)));
-  return cachedResponse(body);
+export async function getStoredStatus(env: Env): Promise<Response> {
+  const stored = await env.ZIPS.get(STATUS_KEY);
+  return cachedResponse(stored?.body ?? await storeStatus(env));
 }
 
 function record(body: unknown): body is Record<string, unknown> {
@@ -103,25 +91,19 @@ export async function getStatus(env: Env, now?: number): Promise<Response> {
   const cutoff = at - WINDOW_MS;
   const { results } = await env.DB.prepare(`
     WITH latest AS (
-      SELECT e.* FROM reports r JOIN report_events e ON e.id = r.meaningful_id
-    ), success AS (
-      SELECT quest_id, path_hash, created_at,
-        ROW_NUMBER() OVER (PARTITION BY quest_id, path_hash ORDER BY created_at DESC, id DESC) AS position
-      FROM latest WHERE worked = 1
-    ), problem AS (
-      SELECT quest_id, path_hash,
-        CASE WHEN json_valid(versions) THEN json_extract(versions, '$.Questionable') END AS version,
-        ROW_NUMBER() OVER (PARTITION BY quest_id, path_hash ORDER BY created_at DESC, id DESC) AS position
-      FROM latest WHERE worked = 0 AND resolved_at IS NULL
-    ), counts AS (
-      SELECT quest_id, path_hash, SUM(worked) AS worked, COUNT(*) AS total,
-        SUM(CASE WHEN worked = 1 AND created_at >= ?1 THEN 1 ELSE 0 END) AS recentWorked,
-        SUM(CASE WHEN worked = 0 AND resolved_at IS NULL AND created_at >= ?1 THEN 1 ELSE 0 END) AS recentProblems,
-        MAX(CASE WHEN worked = 1 THEN created_at END) AS lastWorkedAt,
-        MAX(CASE WHEN worked = 0 AND resolved_at IS NULL THEN created_at END) AS lastProblemAt
-      FROM latest GROUP BY quest_id, path_hash
+      SELECT e.quest_id, e.path_hash, e.worked, e.versions, e.created_at,
+        e.worked = 0 AND e.resolved_at IS NULL AS open,
+        ROW_NUMBER() OVER (PARTITION BY e.quest_id, e.path_hash, e.worked, e.resolved_at IS NULL
+          ORDER BY e.created_at DESC, e.id DESC) AS position
+      FROM reports r JOIN report_events e ON e.id = r.meaningful_id
     ), history AS (
-      SELECT quest_id, path_hash, MAX(created_at) AS lastReportAt
+      SELECT quest_id, path_hash, SUM(worked) AS worked, COUNT(*) AS total,
+        SUM(worked = 1 AND created_at >= ?1) AS recentWorked, SUM(open AND created_at >= ?1) AS recentProblems,
+        MAX(created_at) AS lastReportAt,
+        MAX(CASE WHEN worked = 1 THEN created_at END) AS lastWorkedAt,
+        MAX(CASE WHEN worked = 1 AND position = 5 THEN created_at END) AS fifthWorkedAt,
+        MAX(CASE WHEN open THEN created_at END) AS lastProblemAt,
+        MAX(CASE WHEN open AND position = 1 AND json_valid(versions) THEN json_extract(versions, '$.Questionable') END) AS lastProblemVersion
       FROM latest GROUP BY quest_id, path_hash
     ), stops AS (
       -- Players stopping by hand at the same sequence is how an unreported break shows up (1005).
@@ -135,15 +117,12 @@ export async function getStatus(env: Env, now?: number): Promise<Response> {
       SELECT quest_id, path_hash FROM history UNION SELECT quest_id, path_hash FROM verifications
       UNION SELECT quest_id, path_hash FROM repeated
     )
-    SELECT k.quest_id, k.path_hash, COALESCE(c.worked, 0) AS worked, COALESCE(c.total, 0) AS total,
-      COALESCE(c.recentWorked, 0) AS recentWorked, COALESCE(c.recentProblems, 0) AS recentProblems,
-      h.lastReportAt, c.lastWorkedAt, s.created_at AS fifthWorkedAt, c.lastProblemAt,
-      p.version AS lastProblemVersion, v.verified_at AS verifiedAt, rs.repeatStopAt
+    SELECT k.quest_id, k.path_hash, COALESCE(h.worked, 0) AS worked, COALESCE(h.total, 0) AS total,
+      COALESCE(h.recentWorked, 0) AS recentWorked, COALESCE(h.recentProblems, 0) AS recentProblems,
+      h.lastReportAt, h.lastWorkedAt, h.fifthWorkedAt, h.lastProblemAt, h.lastProblemVersion,
+      v.verified_at AS verifiedAt, rs.repeatStopAt
     FROM keys k
-    LEFT JOIN counts c USING (quest_id, path_hash)
     LEFT JOIN history h USING (quest_id, path_hash)
-    LEFT JOIN success s ON s.quest_id = k.quest_id AND s.path_hash = k.path_hash AND s.position = 5
-    LEFT JOIN problem p ON p.quest_id = k.quest_id AND p.path_hash = k.path_hash AND p.position = 1
     LEFT JOIN verifications v USING (quest_id, path_hash)
     LEFT JOIN repeated rs USING (quest_id, path_hash)`)
     .bind(cutoff).all<StatusRow>();
@@ -194,9 +173,6 @@ export async function resolveReport(env: Env, admin: string, body: unknown): Pro
     UPDATE report_events SET resolved_at = COALESCE(resolved_at, ?), resolved_by = COALESCE(resolved_by, ?)
     WHERE quest_id = ? AND id = ? AND worked = 0`)
     .bind(Date.now(), admin, body.quest, body.id).run();
-  if (result.meta.changes > 0) {
-    await resetStatusCache();
-  }
   return result.meta.changes > 0 ? reply({ ok: true }) : reply({ error: "report not found" }, 404);
 }
 
@@ -224,6 +200,5 @@ export async function verifyPath(env: Env, admin: string, body: unknown): Promis
         verified_at = excluded.verified_at, verified_by = excluded.verified_by, through_id = excluded.through_id`)
       .bind(body.quest, body.path, now, admin, body.snapshot),
   ]);
-  await resetStatusCache();
   return reply({ ok: true });
 }

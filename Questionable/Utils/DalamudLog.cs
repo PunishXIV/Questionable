@@ -23,11 +23,11 @@ internal static class DalamudLog
     internal const int HelperEntries = 2000;
 
     internal static List<string> Read(string path, IReadOnlyCollection<string> plugins, IReadOnlyCollection<string> helpers,
-        IReadOnlyCollection<string> problemsOnly)
+        IReadOnlyCollection<string> problemsOnly, DateTimeOffset? since = null)
     {
         using FileStream stream = new(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
         using StreamReader reader = new(stream, Encoding.UTF8);
-        return Filter(Lines(reader), plugins, helpers, problemsOnly);
+        return Filter(Lines(reader), plugins, helpers, problemsOnly, since);
     }
 
     private static IEnumerable<string> Lines(StreamReader reader)
@@ -37,7 +37,7 @@ internal static class DalamudLog
     }
 
     internal static List<string> Filter(IEnumerable<string> lines, IReadOnlyCollection<string> plugins,
-        IReadOnlyCollection<string>? helpers = null, IReadOnlyCollection<string>? problemsOnly = null)
+        IReadOnlyCollection<string>? helpers = null, IReadOnlyCollection<string>? problemsOnly = null, DateTimeOffset? since = null)
     {
         List<(StringBuilder Text, string? Helper)> entries = [];
         StringBuilder? current = null;
@@ -49,9 +49,10 @@ internal static class DalamudLog
                 if (Noise.Any(x => line.Contains(x, StringComparison.Ordinal)))
                     continue;
                 string? helper = null;
-                if (Tagged(line, plugins) ||
-                    !Chatty(line) && (helper = helpers?.FirstOrDefault(x => Tagged(line, [x]))) != null ||
-                    (Problem(line) || PluginEvent(line)) && (helper = problemsOnly?.FirstOrDefault(x => Tagged(line, [x]))) != null)
+                if ((Tagged(line, plugins) ||
+                     !Chatty(line) && (helper = helpers?.FirstOrDefault(x => Tagged(line, [x]))) != null ||
+                     (Problem(line) || PluginEvent(line)) && (helper = problemsOnly?.FirstOrDefault(x => Tagged(line, [x]))) != null) &&
+                    (since == null || PluginEvent(line) || !(LoggedAt(line) < since)))
                 {
                     current = new(line);
                     entries.Add((current, helper));
@@ -73,6 +74,12 @@ internal static class DalamudLog
         result.Reverse();
         return result;
     }
+
+    private const string TimeFormat = "yyyy-MM-dd HH:mm:ss.fff zzz";
+
+    private static DateTimeOffset? LoggedAt(string line) =>
+        line.Length > TimeFormat.Length + 2 && DateTimeOffset.TryParseExact(line.AsSpan(0, TimeFormat.Length + 3), TimeFormat,
+            CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTimeOffset at) ? at : null;
 
     // Wrath's verbose lines would push out the reason it stopped.
     private static bool Chatty(string line) => line.Contains(" [VRB] ", StringComparison.Ordinal);

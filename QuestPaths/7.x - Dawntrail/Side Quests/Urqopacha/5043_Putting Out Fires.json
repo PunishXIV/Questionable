@@ -13,8 +13,14 @@
       "Steps": [
         {
           "DataId": 2014126,
-          "InteractionType": "UseItem",
-          "ItemId": 2003612,
+          "InteractionType": "Combat",
+          "EnemySpawnType": "AfterInteraction",
+          "KillEnemyDataIds": [17648],
+          "CombatItemUse": {
+            "ItemId": 2003612,
+            "Condition": "Health%",
+            "Value": 50
+          },
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },
         {
@@ -24,8 +30,14 @@
         },
         {
           "DataId": 2014127,
-          "InteractionType": "UseItem",
-          "ItemId": 2003612,
+          "InteractionType": "Combat",
+          "EnemySpawnType": "AfterInteraction",
+          "KillEnemyDataIds": [17648],
+          "CombatItemUse": {
+            "ItemId": 2003612,
+            "Condition": "Health%",
+            "Value": 50
+          },
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         }
       ]

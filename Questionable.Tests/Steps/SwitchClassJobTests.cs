@@ -64,6 +64,10 @@ public sealed class SwitchClassJobTests
         Assert.False(SwitchClassJob.NeedsSwitch(Job.WAR, Job.BLU, [Job.WAR, Job.BLU, Job.DRK], 50, 50, 50));
 
     [Fact]
+    public void AnimaQuest_SwitchesBack() =>
+        Assert.True(SwitchClassJob.NeedsSwitch(Job.WAR, Job.MCH, [Job.WAR, Job.MCH], 100, 100, 60, jobLocked: true));
+
+    [Fact]
     public void AnyJobQuest_TooLow_SwitchesBack() =>
         Assert.True(SwitchClassJob.NeedsSwitch(Job.SGE, Job.ARC, [Job.SGE, Job.ARC, Job.DRK], 4, 90, 50));
 

@@ -128,7 +128,8 @@ internal sealed class QuickAccessComponent
             _lastAutoExport = DateTime.Now;
         string? travel = TravelSettings();
         if (Interlocked.Exchange(ref _exporting, 1) == 0)
-            Task.Run(() => WriteReportFile(report, summary, input.PrivateTexts, travel, auto, upload));
+            Task.Run(() => WriteReportFile(report, summary, input.PrivateTexts, travel, auto, upload,
+                problem?.Kind == EErrorKind.MappingTheRealm));
     }
 
     private sealed record Upload(string Character, string? Quest, string? Kind);
@@ -148,6 +149,7 @@ internal sealed class QuickAccessComponent
     };
 
     private static readonly TimeSpan AutoExportGap = TimeSpan.FromMinutes(5);
+    private static readonly TimeSpan AutoLogSpan = TimeSpan.FromHours(2);
     private const int AutoExportsKept = 10;
     private DateTime _lastAutoExport = DateTime.MinValue;
     private int _exporting;
@@ -161,7 +163,7 @@ internal sealed class QuickAccessComponent
     private static readonly string[] ProblemPlugins = ["BossMod", "BossModReborn"];
 
     private async Task WriteReportFile(string report, string summary, IReadOnlyList<string> privateTexts, string? travel,
-        bool auto, Upload? upload)
+        bool auto, Upload? upload, bool mtr)
     {
         try
         {
@@ -174,9 +176,7 @@ internal sealed class QuickAccessComponent
                     ? null
                     : await reportApi.UploadZipAsync(await File.ReadAllBytesAsync(file).ConfigureAwait(false), upload.Character,
                         upload.Quest, upload.Kind, typeof(QuickAccessComponent).Assembly.GetName().Version!.ToString(4)).ConfigureAwait(false);
-                string message = code != null
-                    ? _LF("Uploaded a troubleshooting zip for this error, report code {0}. If you report it in #questionable-issues, mention this code. A copy is saved in {1}", code, file)
-                    : _LF("Saved a troubleshooting zip for this error: {0}. If you report it in #questionable-issues, attach this zip.", file);
+                string message = ErrorMessage(code, file, mtr);
                 await Svc.Framework.RunOnFrameworkThread(() => chatGui.Print(message, CommandHandler.MessageTag, CommandHandler.TagColor))
                     .ConfigureAwait(false);
                 return;
@@ -197,14 +197,23 @@ internal sealed class QuickAccessComponent
         }
     }
 
+    internal static string ErrorMessage(string? code, string file, bool mtr) => (code, mtr) switch
+    {
+        ({ } sent, true) => _LF("Uploaded a troubleshooting zip for this MappingTheRealm error, report code {0}. If you report it in #mtr-reports, attach the copy saved in {1}", sent, file),
+        ({ } sent, false) => _LF("Uploaded a troubleshooting zip for this error, report code {0}. If you report it in #questionable-issues, mention this code. A copy is saved in {1}", sent, file),
+        (null, true) => _LF("Saved a troubleshooting zip for this MappingTheRealm error: {0}. If you report it in #mtr-reports, attach this zip.", file),
+        (null, false) => _LF("Saved a troubleshooting zip for this error: {0}. If you report it in #questionable-issues, attach this zip.", file),
+    };
+
     private (DirectoryInfo Folder, string File) SaveZip(string report, string summary, IReadOnlyList<string> privateTexts,
         string? travel, bool auto)
     {
+        DateTimeOffset? since = auto ? DateTimeOffset.Now - AutoLogSpan : null;
         string? root = DalamudLog.FindFolder(pluginInterface.ConfigDirectory.Parent?.Parent?.FullName, File.Exists);
         List<string> entries = root == null
             ? ["No dalamud.log was found next to Questionable's settings or in its logs folder; questionable-recent.log has Questionable's own lines."]
             : [.. LogFiles.Select(x => Path.Combine(root, x)).Where(File.Exists)
-                .SelectMany(x => DalamudLog.Read(x, LoggedPlugins, HelperPlugins, ProblemPlugins))];
+                .SelectMany(x => DalamudLog.Read(x, LoggedPlugins, HelperPlugins, ProblemPlugins, since))];
         if (root != null && DalamudLog.IsFull(Path.Combine(root, "dalamud.log")))
             entries.Insert(0, "dalamud.log reached Dalamud's 100 MB limit and stopped growing, so it misses this session's recent lines; questionable-recent.log has Questionable's own. Restarting the game starts a new log.");
         DirectoryInfo folder = pluginInterface.ConfigDirectory.CreateSubdirectory("reports");
@@ -312,6 +321,10 @@ internal sealed class QuickAccessComponent
                 Territory = clientState.TerritoryType,
                 Task = problem?.Task,
                 Error = problem?.Error,
+                MtrVersion = pluginInterface.InstalledPlugins
+                    .FirstOrDefault(x => x is { InternalName: "MappingTheRealm", IsLoaded: true })?.Version.ToString(),
+                FailureCode = problem?.FailureCode,
+                TargetTerritory = problem?.TargetTerritory,
             },
             Facts = facts.OfType<string>().ToList(),
             Tasks = questController.TaskList(),

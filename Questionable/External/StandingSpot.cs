@@ -21,6 +21,8 @@ internal static class StandingSpot
     private const float CutOff = 1f;
     private const float LongestWalk = 25f;
     private const float MaxStep = 2f;
+    // The game refuses to talk from more than 2 above, and the landing can end higher than the spot (1619).
+    private const float MaxAbove = 1f;
     private const float MaxGap = 0.3f;
     private const float EyeHeight = 1.5f;
     private const int Looks = 40;
@@ -75,7 +77,7 @@ internal static class StandingSpot
             float spread = MathF.PI * MathF.Min(1f, 0.4f + ((float)look / Looks));
             (float sin, float cos) = MathF.SinCos(side + (spread * ((random.NextSingle() * 2f) - 1f)));
             float away = Nearest + (random.NextSingle() * (farthest - Nearest));
-            if (floor(npc + new Vector3(sin * away, MaxStep, cos * away)) is { } spot && MathF.Abs(spot.Y - npc.Y) <= MaxStep
+            if (floor(npc + new Vector3(sin * away, MaxStep, cos * away)) is { } spot && IsNearLevel(npc, spot)
                 && Vector3.Distance(spot, npc) >= Nearest && Vector3.Distance(spot, npc) <= farthest && sees(spot))
             {
                 spots.Add(spot);
@@ -89,7 +91,9 @@ internal static class StandingSpot
         [.. objects.Where(thing => thing is IPlayerCharacter || thing.ObjectKind == ObjectKind.EventNpc).Select(thing => thing.Position).Where(at => at != player)];
 
     public static bool InReach(Vector3 npc, Vector3 player, float farthest = Farthest) =>
-        Vector3.Distance(npc, player) <= farthest + 1f && MathF.Abs(npc.Y - player.Y) <= MaxStep && Sees(player, npc);
+        Vector3.Distance(npc, player) <= farthest + 1f && IsNearLevel(npc, player) && Sees(player, npc);
+
+    internal static bool IsNearLevel(Vector3 npc, Vector3 spot) => spot.Y - npc.Y is >= -MaxStep and <= MaxAbove;
 
     // MappingTheRealm drops a landing that ends more than 0.5 below the floor it knows.
     public static bool IsLevel(Vector3 spot) =>

@@ -1,4 +1,6 @@
 using System.Numerics;
+using Dalamud.Plugin.Services;
+using Microsoft.Extensions.Logging.Abstractions;
 using NSubstitute;
 using Questionable.Controller.Steps;
 using Questionable.Controller;
@@ -22,6 +24,17 @@ public sealed class TravelTests
     [InlineData(129u, 128u, false)]
     public void OpeningZone_NeverRouted(uint target, uint here, bool waits) =>
         Assert.Equal(waits, Travel.Executor.LeftOpening(target, here));
+
+    [Theory]
+    [InlineData(EInteractionType.EquipRecommended, false)]
+    [InlineData(EInteractionType.Craft, true)]
+    public void EquipStep_NeedsNoTrip(EInteractionType type, bool travels)
+    {
+        var (quest, sequence, step) = QuestTestData.FactoryContext(new QuestId(9), 255, new QuestStep(type, null, null, 133));
+        MoveTo.Factory factory = new(Substitute.For<IClientState>(), null!, null!, [], NullLogger<MoveTo.Factory>.Instance);
+
+        Assert.Equal(travels, factory.CreateAllTasks(quest, sequence, step).Any());
+    }
 
     [Fact]
     public void LostMount_FindsIssuer()
@@ -170,6 +183,24 @@ public sealed class TravelTests
             Travel.InteractTarget(new QuestStep { InteractionType = type, EnemySpawnType = spawn, DataId = 1007541 }));
 
     [Theory]
+    [InlineData(EInteractionType.UseItem, 2001983u, true, true)]
+    [InlineData(EInteractionType.Combat, 2003039u, true, true)]
+    [InlineData(EInteractionType.UseItem, 1005818u, true, false)]
+    [InlineData(EInteractionType.UseItem, 2001983u, false, false)]
+    public void GroundSpot_TravelsToPosition(EInteractionType type, uint dataId, bool ground, bool byPosition)
+    {
+        QuestStep step = new(type, dataId, Vector3.One, 154) { GroundTarget = ground, EnemySpawnType = EEnemySpawnType.AfterItemUse };
+
+        Assert.Equal(byPosition ? null : dataId, Travel.InteractTarget(step));
+        Assert.Equal(byPosition ? 2f : 0f, Travel.StopRange(new QuestSequence { Steps = [step] }, step));
+        Assert.True(Travel.RedoAfterFight(step));
+    }
+
+    [Fact]
+    public void GroundSpot_NeedsPosition() =>
+        Assert.Equal(2003039u, Travel.InteractTarget(new QuestStep(EInteractionType.UseItem, 2003039, null, 152) { GroundTarget = true }));
+
+    [Theory]
     [InlineData(EInteractionType.AttuneAetherCurrent, 300u, true)]
     [InlineData(EInteractionType.Interact, 300u, true)]
     [InlineData(EInteractionType.UseItem, null, true)]
@@ -259,6 +290,22 @@ public sealed class TravelTests
     [InlineData(false, false, false)]
     public void InDuty_WaitsBeforeLeavingZone(bool inDuty, bool inStepZone, bool expected) =>
         Assert.Equal(expected, Travel.Executor.WaitsInDuty(inDuty, inStepZone));
+
+    [Theory]
+    [InlineData(5.8f, 8f, true, true)]
+    [InlineData(5.8f, 9.1f, false, false)]
+    [InlineData(5.8f, 10.5f, false, true)]
+    [InlineData(5.8f, 2f, true, false)]
+    [InlineData(12f, 8f, true, false)]
+    public void Guide_WalksAlong(float toPlayer, float toSpot, bool lacksIcon, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.WalksAlong(toPlayer, toSpot, lacksIcon));
+
+    [Theory]
+    [InlineData(EInteractionType.Interact, null, true)]
+    [InlineData(EInteractionType.Interact, (ushort)133, false)]
+    [InlineData(EInteractionType.UseItem, null, false)]
+    public void NeedsIcon_OnlyForTalks(EInteractionType type, ushort? target, bool expected) =>
+        Assert.Equal(expected, Travel.NeedsIcon(new QuestStep(type, 1038578, null, 962) { TargetTerritoryId = target }));
 
     [Theory]
     [InlineData(60f, true, 9.5f, true)]

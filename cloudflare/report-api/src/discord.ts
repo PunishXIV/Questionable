@@ -42,7 +42,8 @@ export interface DailyCounts {
   worked: number;
   zips: number;
   problemQuests: { quest: string; count: number }[];
-  errorGroups: { group: string; count: number }[];
+  errorGroups: { group: string; count: number; quest: string | null; sequence: number | null; step: number | null }[];
+  mtrGroups: { group: string; count: number }[];
   issues: number;
   review: number;
   verified: number;
@@ -157,10 +158,15 @@ export async function dailyCounts(env: Env, now: number): Promise<DailyCounts> {
     GROUP BY quest_id ORDER BY count DESC, quest_id LIMIT ?`)
     .bind(since, TOP_QUESTS).all<{ quest: string; count: number }>();
   const { results: errorGroups } = await env.DB.prepare(`
-    SELECT error_group AS "group", COUNT(*) AS count FROM zips
-    WHERE created_at >= ? AND error_group IS NOT NULL
-    GROUP BY error_group HAVING COUNT(*) > 1 ORDER BY count DESC, error_group LIMIT ?`)
-    .bind(since, TOP_ERRORS).all<{ group: string; count: number }>();
+    SELECT error_group AS "group", COUNT(*) AS count, quest_id AS quest, sequence, step FROM zips
+    WHERE created_at >= ? AND error_group IS NOT NULL AND problem IS NULL
+    GROUP BY error_group, quest_id, sequence, step HAVING COUNT(*) > 1 ORDER BY count DESC, error_group, quest_id LIMIT ?`)
+    .bind(since, TOP_ERRORS).all<DailyCounts["errorGroups"][number]>();
+  const { results: mtrGroups } = await env.DB.prepare(`
+    SELECT problem AS "group", COUNT(*) AS count FROM zips
+    WHERE created_at >= ? AND problem IS NOT NULL
+    GROUP BY problem HAVING COUNT(*) > 1 ORDER BY count DESC, problem LIMIT ?`)
+    .bind(since, TOP_ERRORS).all<DailyCounts["mtrGroups"][number]>();
 
   const { quests } = await (await getStatus(env, now)).json() as { quests: Record<string, Record<string, PathStatus>> };
   return {
@@ -169,6 +175,7 @@ export async function dailyCounts(env: Env, now: number): Promise<DailyCounts> {
     zips: zips?.n ?? 0,
     problemQuests,
     errorGroups,
+    mtrGroups,
     ...statusGroups(quests, now, await questList()),
   };
 }
@@ -188,7 +195,15 @@ export function summaryMessage(counts: DailyCounts, names: Record<string, string
   if (counts.errorGroups.length > 0) {
     fields.push({
       name: "Repeated errors",
-      value: counts.errorGroups.map(g => `${g.count}× ${codeBlock(g.group, 250)}`).join("\n"),
+      value: counts.errorGroups.map(g => `${g.count}× ${questLabel(g.quest, names)}${
+        g.step === null ? "" : `, sequence ${g.sequence}, step ${g.step}`} ${codeBlock(g.group, 200)}`).join("\n"),
+      inline: false,
+    });
+  }
+  if (counts.mtrGroups.length > 0) {
+    fields.push({
+      name: "Repeated MTR errors (problem | zone)",
+      value: counts.mtrGroups.map(g => `${g.count}× ${codeBlock(g.group, 200)}`).join("\n"),
       inline: false,
     });
   }
@@ -236,7 +251,7 @@ export async function postDailySummary(env: Env, now: number): Promise<void> {
     if (counts.problems + counts.worked + counts.zips === 0) {
       return;
     }
-    await send(env, summaryMessage(counts, await questNames(counts.problemQuests.map(q => q.quest))));
+    await send(env, summaryMessage(counts, await questNames([...counts.problemQuests, ...counts.errorGroups].map(q => q.quest))));
   } catch (error) {
     console.error(error);
   }

@@ -16,7 +16,7 @@ internal static class SwitchClassJob
                 yield break;
 
             // The game doesn't always know which job took the quest (1512).
-            if (classJobUtils.AsIndividualJobs(step.TargetClass, quest.Id).ToList() is not [var classJob])
+            if (classJobUtils.AsIndividualJobs(step.TargetClass, quest.Id, quest.Info.Level).ToList() is not [var classJob])
                 yield break;
 
             if (ClassJobUtils.ClassToJobStone(classJob) is (Job job, ushort jobStone))
@@ -53,14 +53,15 @@ internal static class SwitchClassJob
 
         Job accepted = (Job)QuestManager.Instance()->GetQuestById(questId.Value)->AcceptClassJob;
         Job current = (Job)PlayerState.Instance()->CurrentClassJobId;
-        return NeedsSwitch(accepted, current, questJobs, current.Level(), accepted.Level(), questLevel, fights) ? accepted : null;
+        return NeedsSwitch(accepted, current, questJobs, current.Level(), accepted.Level(), questLevel, fights,
+            AnimaWeapon.LocksJob(id)) ? accepted : null;
     }
 
     // Any-job quests still need a high enough combat job (2012, 661).
     internal static bool NeedsSwitch(Job accepted, Job current, IReadOnlyList<Job> questJobs, int currentLevel,
-        int acceptedLevel, int questLevel, bool fights = false) =>
+        int acceptedLevel, int questLevel, bool fights = false, bool jobLocked = false) =>
         accepted != Job.ADV && accepted != current && questJobs.Count > 0 &&
-        (!questJobs.Contains(current) || (currentLevel < questLevel && acceptedLevel >= questLevel) ||
+        (jobLocked || !questJobs.Contains(current) || (currentLevel < questLevel && acceptedLevel >= questLevel) ||
          (fights && IsHandOrLand(current) && !IsHandOrLand(accepted)));
 
     private static bool IsHandOrLand(Job job) => job is >= Job.CRP and <= Job.FSH;

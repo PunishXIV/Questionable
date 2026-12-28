@@ -6,7 +6,7 @@ import {
   type DailyCounts, isSummaryTime, notifyZip, postDailySummary, statusGroups, summaryMessage, type ZipNotice, zipMessage,
 } from "../src/discord";
 import { postZip, ZIPS_PER_PROBLEM } from "../src/logs";
-import { resetStatusCache, type PathStatus } from "../src/status";
+import type { PathStatus } from "../src/status";
 import { zip } from "./zip";
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -50,7 +50,6 @@ beforeEach(async () => {
     env.DB.prepare("DELETE FROM paths"),
     env.DB.prepare("DELETE FROM zips"),
   ]);
-  await resetStatusCache();
 });
 
 afterEach(() => {
@@ -157,28 +156,31 @@ describe("daily summary", () => {
     const insert = (character: string, worked: number, kind: string | null, at: number) =>
       env.DB.prepare(`INSERT INTO reports (character, quest_id, path_hash, worked, kind, created_at)
         VALUES (?, '1189', '1111111111111111', ?, ?, ?)`).bind(character, worked, kind, at);
-    const zipRow = (code: string, group: string, at: number) =>
-      env.DB.prepare("INSERT INTO zips (code, character, quest_id, size, created_at, error_group) VALUES (?, 'x', '1189', 1, ?, ?)")
-        .bind(code, at, group);
+    const zipRow = (code: string, group: string, at: number, step = 1, kind = "step") =>
+      env.DB.prepare(`INSERT INTO zips (code, character, quest_id, size, created_at, error, error_group, sequence, step, kind)
+        VALUES (?, 'x', '1189', 1, ?, ?, ?, 2, ?, ?)`).bind(code, at, group, group, step, kind);
     await env.DB.batch([
       insert("a", 0, "mtr", NOW - DAY / 2),
       insert("b", 0, "mtr", NOW - DAY / 2),
       insert("c", 0, "playerStopped", NOW - DAY / 2),
       insert("d", 1, null, NOW - DAY / 2),
       insert("e", 0, "mtr", NOW - 3 * DAY),
-      zipRow("AAAAAA", "No route to T#", NOW - DAY / 2),
-      zipRow("BBBBBB", "No route to T#", NOW - DAY / 2),
-      zipRow("CCCCCC", "Something else", NOW - DAY / 2),
+      zipRow("AAAAAA", "Too far away", NOW - DAY / 2),
+      zipRow("BBBBBB", "Too far away", NOW - DAY / 2),
+      zipRow("CCCCCC", "Too far away", NOW - DAY / 2, 5),
+      zipRow("DDDDDD", "couldn't reach The Ruby Sea (613) (PathTo): No route was found", NOW - DAY / 2, 1, "mtr"),
+      zipRow("EEEEEE", "couldn't reach Mer de Rubis (613) (PathTo): No route was found", NOW - DAY / 2, 1, "mtr"),
     ]);
 
     await postDailySummary(withWebhook(), NOW);
 
     expect(sent).toHaveLength(1);
     const fields = Object.fromEntries(sent[0].body.embeds[0].fields.map(f => [f.name, f.value]));
-    expect(fields["Last 24 hours"]).toBe("2 problem reports · 1 worked · 3 error zips");
+    expect(fields["Last 24 hours"]).toBe("2 problem reports · 1 worked · 5 error zips");
     expect(fields["Status page"]).toBe("1 with issues · 2 need verification · 0 verified");
     expect(fields["Most problems"]).toBe("The Lotus Stand (1189): 2");
-    expect(fields["Repeated errors"]).toBe("2× ```\nNo route to T#\n```");
+    expect(fields["Repeated errors"]).toBe("2× The Lotus Stand (1189), sequence 2, step 1 ```\nToo far away\n```");
+    expect(fields["Repeated MTR errors (problem | zone)"]).toBe("2× ```\nno route | 613\n```");
   });
 
   it("skips a day with nothing in it", async () => {
@@ -189,7 +191,7 @@ describe("daily summary", () => {
 
   it("leaves out empty sections", () => {
     const counts: DailyCounts = {
-      problems: 0, worked: 3, zips: 0, problemQuests: [], errorGroups: [], issues: 0, review: 1, verified: 2,
+      problems: 0, worked: 3, zips: 0, problemQuests: [], errorGroups: [], mtrGroups: [], issues: 0, review: 1, verified: 2,
     };
     expect(summaryMessage(counts).embeds[0].fields).toHaveLength(2);
   });

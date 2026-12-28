@@ -2,7 +2,7 @@ import { DASHBOARD } from "./dashboard";
 import { isSummaryTime, notifyZip, postDailySummary } from "./discord";
 import { deleteZip, downloadZip, listGroups, listZips, postZip, pruneZips } from "./logs";
 import { validateReport } from "./validate";
-import { getCachedStatus, getQuestList, getReportPage, resetStatusCache, resolveReport, verifyPath } from "./status";
+import { getQuestList, getReportPage, getStatus, getStoredStatus, resolveReport, storeStatus, verifyPath } from "./status";
 
 const MAX_BODY_BYTES = 8 * 1024;
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -152,7 +152,6 @@ export async function prune(env: Env, now: number): Promise<void> {
         AND first_seen < ?`)
       .bind(now - RETENTION_DAYS * DAY_MS),
   ]);
-  await resetStatusCache();
   await pruneZips(env, now);
 }
 
@@ -185,10 +184,10 @@ export default {
       }
 
       if (url.pathname === "/v2/status" && request.method === "GET") {
-        // Uncached reads run the full aggregate, so only admins get them; everyone else gets the cache.
+        // Uncached reads run the full aggregate, so only admins get them; everyone else gets the stored one.
         const wantsFresh = url.searchParams.get("fresh") === "1";
         const limited = wantsFresh ? await rateLimited(env.ADMIN_IP_LIMITER, request) : null;
-        return limited ?? await getCachedStatus(env, ctx, wantsFresh && await findAdmin(request, env) !== null);
+        return limited ?? await (wantsFresh && await findAdmin(request, env) !== null ? getStatus(env) : getStoredStatus(env));
       }
 
       if (url.pathname === "/v2/quests" && request.method === "GET") {
@@ -250,8 +249,12 @@ export default {
     }
   },
 
-  // Two crons cover summer and winter time; only the one at local midnight does anything.
+  // The 10-minute cron refreshes the status. Two more cover summer and winter time; only the one at local midnight does anything.
   async scheduled(controller, env): Promise<void> {
+    if (!controller.cron.startsWith("0 ")) {
+      await storeStatus(env);
+      return;
+    }
     if (!isSummaryTime(controller.scheduledTime)) {
       return;
     }
