@@ -340,6 +340,7 @@ internal sealed class Configuration : IPluginConfiguration
         public uint TravelMount { get; set; }
         public GrandCompany GrandCompany { get; set; } = GrandCompany.None;
         public Job CombatJob { get; set; } = Job.ADV;
+        public bool LowestCombatJob { get; set; }
         public Job ArcanistJob { get; set; } = Job.SMN;
         public Job CraftingJob { get; set; } = Job.ADV;
         public Job GatheringJob { get; set; } = Job.ADV;

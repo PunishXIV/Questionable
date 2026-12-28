@@ -16,7 +16,7 @@ internal static class SwitchClassJob
                 yield break;
 
             // The game doesn't always know which job took the quest (1512).
-            if (classJobUtils.AsIndividualJobs(step.TargetClass, quest.Id).ToList() is not [var classJob])
+            if (classJobUtils.AsIndividualJobs(step.TargetClass, quest.Id, quest.Info.Level).ToList() is not [var classJob])
                 yield break;
 
             if (ClassJobUtils.ClassToJobStone(classJob) is (Job job, ushort jobStone))

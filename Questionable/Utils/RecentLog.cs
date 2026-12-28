@@ -31,13 +31,21 @@ internal sealed class RecentLog(Func<string, string>? category = null) : ILogger
     {
         lock (_entries)
         {
+            int count = 1;
+            int same = _entries.FindIndex(x => x.Level == level && x.Message == message);
+            if (same >= 0)
+            {
+                count += _entries[same].Count;
+                _entries.RemoveAt(same);
+            }
+
             if (_entries.Count == Capacity)
             {
                 LogLevel lowest = _entries.Min(x => x.Level);
                 _entries.RemoveAt(_entries.FindIndex(x => x.Level == lowest));
             }
 
-            _entries.Add(new(time, level, message));
+            _entries.Add(new(time, level, message, count));
         }
     }
 
@@ -51,7 +59,7 @@ internal sealed class RecentLog(Func<string, string>? category = null) : ILogger
         }
     }
 
-    internal readonly record struct Entry(DateTime Time, LogLevel Level, string Message);
+    internal readonly record struct Entry(DateTime Time, LogLevel Level, string Message, int Count = 1);
 
     private sealed class Logger(RecentLog log, string category) : ILogger
     {

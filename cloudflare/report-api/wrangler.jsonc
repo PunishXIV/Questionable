@@ -12,9 +12,11 @@
 			"head_sampling_rate": 1
 		}
 	},
-	// Both are needed: midnight here is 22:00 UTC in summer and 23:00 UTC in winter.
+	// The first refreshes the status page, clear of the midnight clean-up.
+	// Both others are needed: midnight here is 22:00 UTC in summer and 23:00 UTC in winter.
 	"triggers": {
 		"crons": [
+			"5,15,25,35,45,55 * * * *",
 			"0 22 * * *",
 			"0 23 * * *"
 		]

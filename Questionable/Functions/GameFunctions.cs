@@ -469,6 +469,8 @@ internal sealed unsafe partial class GameFunctions
         return slots;
     }
 
+    internal static unsafe bool HasIcon(IGameObject npc) => ((GameObject*)npc.Address)->NamePlateIconId != 0;
+
     public static uint GetBaseId(IGameObject? obj)
     {
         if (obj == null)

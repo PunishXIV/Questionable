@@ -2,7 +2,7 @@ import { env, exports } from "cloudflare:workers";
 import { createScheduledController } from "cloudflare:test";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import worker, { prune, rateKey } from "../src/index";
-import { getStatus, resetStatusCache, type PathStatus } from "../src/status";
+import { getStatus, getStoredStatus, type PathStatus } from "../src/status";
 
 const CHARACTER_A = "a".repeat(64);
 const CHARACTER_B = "b".repeat(64);
@@ -48,7 +48,7 @@ beforeEach(async () => {
     env.DB.prepare("DELETE FROM paths"),
     env.DB.prepare("DELETE FROM admins"),
   ]);
-  await resetStatusCache();
+  await env.ZIPS.delete("status.json");
 });
 
 describe("reports", () => {
@@ -298,7 +298,7 @@ describe("report status", () => {
     }
   });
 
-  it("caches ordinary reads while fresh reads bypass stale shared snapshots", async () => {
+  it("stores ordinary reads until the next scheduled run", async () => {
     const cached = await exports.default.fetch("https://reports.test/v2/status");
     expect(cached.headers.get("Cache-Control")).toBe("public, max-age=600");
     expect((await cached.json() as StatusReply).quests).toEqual({});
@@ -308,9 +308,25 @@ describe("report status", () => {
     expect((await status()).quests["1190"][PATH_1].worked).toBe(1);
     const cachedAgain = await exports.default.fetch("https://reports.test/v2/status");
     expect((await cachedAgain.json() as StatusReply).quests).toEqual({});
+
+    await worker.scheduled(createScheduledController({ scheduledTime: Date.now(), cron: "5,15,25,35,45,55 * * * *" }), env);
+    const refreshed = await exports.default.fetch("https://reports.test/v2/status");
+    expect((await refreshed.json() as StatusReply).quests["1190"][PATH_1].worked).toBe(1);
   });
 
-  it("serves the cache to fresh reads without an admin token", async () => {
+  it("never runs the aggregate for ordinary reads", async () => {
+    await env.ZIPS.put("status.json", JSON.stringify({ at: 1, quests: {} }));
+    const prepare = vi.spyOn(env.DB, "prepare");
+    try {
+      const response = await getStoredStatus({ ...env, DB: env.DB } as Env);
+      expect(await response.json()).toEqual({ at: 1, quests: {} });
+      expect(prepare).not.toHaveBeenCalled();
+    } finally {
+      prepare.mockRestore();
+    }
+  });
+
+  it("serves the stored status to fresh reads without an admin token", async () => {
     await exports.default.fetch("https://reports.test/v2/status");
     await post(report(CHARACTER_A, PATH_1, "worked"));
     for (const token of [undefined, "wrong-token"]) {

@@ -123,7 +123,11 @@ describe("zip uploads", () => {
   it("drops report.json fields that don't fit", () => {
     expect(parseSummary(JSON.stringify({
       sequence: 300, step: -1, path: "not-a-path", interaction: "Inter act", territory: 1.5, task: 4, error: "  ",
-    }))).toEqual({ sequence: null, step: null, path: null, interaction: null, territory: null, task: null, error: null });
+      mtrVersion: "2.0-beta", failureCode: "No Route", targetTerritory: 70000,
+    }))).toEqual({
+      sequence: null, step: null, path: null, interaction: null, territory: null, task: null, error: null,
+      mtrVersion: null, failureCode: null, targetTerritory: null,
+    });
     expect(parseSummary("[1, 2]").error).toBeNull();
     expect(parseSummary("{ broken").error).toBeNull();
     expect(parseSummary(null).error).toBeNull();
@@ -261,10 +265,10 @@ describe("zip admin", () => {
     const { groups } = await (await admin("/v2/admin/logs/groups", viewer)).json<{ groups: Record<string, unknown>[] }>();
     expect(groups).toHaveLength(2);
     expect(groups[0]).toMatchObject({
-      group: "MappingTheRealm couldn't reach Lotus Stand (#): No MappingTheRealm route was found to T# (Lotus Stand) <…>.",
+      group: "no route | ",
       zips: 2, quests: 2, players: 2, kinds: ["mtr"],
     });
-    expect(groups[1]).toMatchObject({ group: "Unable to use action Trample", zips: 1, kinds: ["step"] });
+    expect(groups[1]).toMatchObject({ group: "Unable to use action Trample | 3038", zips: 1, kinds: ["step"] });
 
     const step = await (await admin("/v2/admin/logs/groups?kind=step", viewer)).json<{ groups: unknown[] }>();
     expect(step.groups).toHaveLength(1);
@@ -279,6 +283,60 @@ describe("zip admin", () => {
     expect(inGroup.zips.map(x => x.code)).toContain(code);
     expect(inGroup.zips[0].error).toContain("Lotus Stand");
     expect((await admin("/v2/admin/logs/groups", "wrong")).status).toBe(401);
+  });
+
+  it("groups MTR errors across languages", async () => {
+    const reach = (zone: string, error: string, extra = {}) => upload(summaryZip({
+      error: `MappingTheRealm couldn't reach ${zone} (613) (PathToArea): ${error}`, ...extra,
+    }));
+    await reach("The Ruby Sea", "Could not reach ground within 15 yalms of <1, 2, 3> after 3 route attempt(s) from 17 ground candidate(s).");
+    await reach("紅玉海", "Could not reach ground within 0.5 yalms of <4, 5, 6> after 1 route attempt(s) from 9 ground candidate(s).");
+    await reach("红玉海", "Something new.", { failureCode: "UnknownLocation", targetTerritory: 614 });
+    const viewer = await token("knightmore", "viewer");
+    const { groups } = await (await admin("/v2/admin/logs/groups", viewer)).json<{ groups: { group: string; zips: number; example: string }[] }>();
+    expect(groups.map(x => [x.group, x.zips])).toEqual([["no ground | 613", 2], ["UnknownLocation | 614", 1]]);
+    expect(groups[0].example).toContain("The Ruby Sea");
+    const inGroup = await (await admin(`/v2/admin/logs?group=${encodeURIComponent("no ground | 613")}`, viewer)).json<{ total: number }>();
+    expect(inGroup.total).toBe(2);
+  });
+
+  it("groups our errors by quest step", async () => {
+    const far = (npc: number, quest: number | null, sequence: number | null, step: number | null) => upload(
+      summaryZip({ error: `Too far away to interact with ${npc}`, ...(sequence !== null && { sequence, step }) }),
+      `${quest === null ? "" : `quest=${quest}&`}character=${CHARACTER}&kind=step&version=16.1.0.1`);
+    await far(1, 2473, 3, 1);
+    await far(2, 2473, 3, 1);
+    await far(1, 2473, 3, 0);
+    await far(1, 1619, 3, 1);
+    await far(1, null, null, null);
+    await upload(summaryZip({ error: LOTUS_ERROR, sequence: 1, step: 1 }));
+    const viewer = await token("knightmore", "viewer");
+    const { groups } = await (await admin("/v2/admin/logs/groups?kind=notmtr", viewer))
+      .json<{ groups: { group: string; zips: number; quest: string | null; sequence: number | null; step: number | null }[] }>();
+    expect(groups.map(x => [x.group, x.zips]).sort()).toEqual([
+      ["Too far away to interact with # | 1619 3/1", 1], ["Too far away to interact with # | 2473 3/0", 1],
+      ["Too far away to interact with # | 2473 3/1", 2], ["Too far away to interact with # | no quest", 1],
+    ]);
+    expect(groups[0]).toMatchObject({ quest: "2473", sequence: 3, step: 1 });
+    const inGroup = await (await admin(`/v2/admin/logs?group=${encodeURIComponent(groups[0].group)}`, viewer)).json<{ total: number }>();
+    expect(inGroup.total).toBe(2);
+    const mtr = await (await admin("/v2/admin/logs/groups?kind=mtr", viewer)).json<{ groups: Record<string, unknown>[] }>();
+    expect(mtr.groups).toMatchObject([{ quest: null, sequence: null, step: null }]);
+  });
+
+  it("filters by MTR version", async () => {
+    await upload(summaryZip({ error: LOTUS_ERROR, mtrVersion: "2.0.0.5", failureCode: "NoRoute", targetTerritory: 205 }));
+    await upload(summaryZip({ error: LOTUS_ERROR, mtrVersion: "2.0.0.10" }));
+    await upload(summaryZip({ error: LOTUS_ERROR }));
+    const viewer = await token("knightmore", "viewer");
+    const list = async (query: string) => (await admin(`/v2/admin/logs${query}`, viewer))
+      .json<{ zips: { mtr_version: string; failure_code: string; target_territory: number }[]; total: number }>();
+    expect((await list("")).total).toBe(3);
+    expect((await list("?mtr=2")).total).toBe(2);
+    expect((await list("?mtr=2.0.0.6")).zips.map(x => x.mtr_version)).toEqual(["2.0.0.10"]);
+    expect((await list("?mtr=2.0.0.5")).zips.find(x => x.mtr_version === "2.0.0.5"))
+      .toMatchObject({ failure_code: "NoRoute", target_territory: 205 });
+    expect((await admin("/v2/admin/logs?mtr=new", viewer)).status).toBe(400);
   });
 
   it("needs a token", async () => {

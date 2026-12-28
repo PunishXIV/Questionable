@@ -10220,6 +10220,24 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
+    <Key>Uploaded a troubleshooting zip for this MappingTheRealm error, report code {0}. If you report it in #mtr-reports, attach the copy saved in {1}</Key>
+    <Value lang="en">Uploaded a troubleshooting zip for this MappingTheRealm error, report code {0}. If you report it in #mtr-reports, attach the copy saved in {1}</Value>
+    <Value lang="ja-jp">このMappingTheRealmのエラーのトラブルシューティングzipをアップロードしました。レポートコードは{0}です。#mtr-reportsで報告する時は、{1}に保存されたコピーを添付してください</Value>
+    <Value lang="zh-cn">已为此 MappingTheRealm 错误上传故障排除 zip，报告代码 {0}。如果在 #mtr-reports 中报告，请附上保存在 {1} 的副本</Value>
+    <Value lang="zh-tw">已為此 MappingTheRealm 錯誤上傳疑難排解 zip，回報代碼 {0}。如果在 #mtr-reports 中回報，請附上儲存在 {1} 的副本</Value>
+    <Value lang="ko">이 MappingTheRealm 오류의 문제 해결 zip을 올렸습니다. 보고 코드는 {0}입니다. #mtr-reports에 제보할 때 {1}에 저장된 사본을 첨부하세요</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
+    <Key>Saved a troubleshooting zip for this MappingTheRealm error: {0}. If you report it in #mtr-reports, attach this zip.</Key>
+    <Value lang="en">Saved a troubleshooting zip for this MappingTheRealm error: {0}. If you report it in #mtr-reports, attach this zip.</Value>
+    <Value lang="ja-jp">このMappingTheRealmのエラーのトラブルシューティングzipを保存しました：{0}。#mtr-reportsで報告する時はこのzipを添付してください。</Value>
+    <Value lang="zh-cn">已为此 MappingTheRealm 错误保存故障排除 zip：{0}。如果在 #mtr-reports 中报告，请附上此 zip。</Value>
+    <Value lang="zh-tw">已為此 MappingTheRealm 錯誤儲存疑難排解 zip：{0}。如果在 #mtr-reports 中回報，請附上此 zip。</Value>
+    <Value lang="ko">이 MappingTheRealm 오류의 문제 해결 zip을 저장했습니다: {0}. #mtr-reports에 제보할 때 이 zip을 첨부하세요.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
     <Key>Saved a troubleshooting zip for this error: {0}. If you report it in #questionable-issues, attach this zip.</Key>
     <Value lang="en">Saved a troubleshooting zip for this error: {0}. If you report it in #questionable-issues, attach this zip.</Value>
     <Value lang="ja-jp">このエラーのトラブルシューティングzipを保存しました：{0}。#questionable-issuesで報告する時はこのzipを添付してください。</Value>
@@ -11758,12 +11776,12 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
-    <Key>The job Questionable switches to when a quest needs a combat job and you're on another one, such as after a crafting or gathering quest, some A Realm Reborn side quests and allied society quests. Jobs without a gearset are skipped, so with only one levelled job it just uses that one.</Key>
-    <Value lang="en">The job Questionable switches to when a quest needs a combat job and you're on another one, such as after a crafting or gathering quest, some A Realm Reborn side quests and allied society quests. Jobs without a gearset are skipped, so with only one levelled job it just uses that one.</Value>
-    <Value lang="ja-jp">クエストで戦闘ジョブが必要なのに別のジョブになっている時（クラフター・ギャザラーのクエストの後、一部の新生エオルゼアのサブクエストや友好部族クエストなど）にQuestionableが切り替えるジョブです。ギアセットのないジョブはスキップされるので、レベル上げしたジョブが1つだけならそれが使われます。</Value>
-    <Value lang="zh-cn">当任务需要战斗职业而你正在使用其他职业时（例如制作或采集任务之后、部分重生之境支线任务和友好部族任务），Questionable 会切换到的职业。没有装备套装的职业会被跳过，所以只练了一个职业时就会使用那一个。</Value>
-    <Value lang="zh-tw">當任務需要戰鬥職業而你正在使用其他職業時（例如製作或採集任務之後、部分重生之境支線任務和友好部族任務），Questionable 會切換到的職業。沒有裝備套裝的職業會被略過，所以只練了一個職業時就會使用那一個。</Value>
-    <Value lang="ko">퀘스트에 전투 직업이 필요한데 다른 직업일 때(제작·채집 퀘스트 뒤, 일부 신생 에오르제아 서브 퀘스트나 우호 부족 퀘스트 등) Questionable이 바꾸는 직업입니다. 장비 세트가 없는 직업은 건너뛰므로, 키운 직업이 하나뿐이면 그 직업을 씁니다.</Value>
+    <Key>The job Questionable switches to when a quest needs a combat job and you're on another one, such as after a crafting or gathering quest, some A Realm Reborn side quests and allied society quests. Jobs without a gearset are skipped, so with only one levelled job it just uses that one. 'Lowest level' picks your lowest combat job that can take the quest; a combat job you're already on stays while it can take the quest too.</Key>
+    <Value lang="en">The job Questionable switches to when a quest needs a combat job and you're on another one, such as after a crafting or gathering quest, some A Realm Reborn side quests and allied society quests. Jobs without a gearset are skipped, so with only one levelled job it just uses that one. 'Lowest level' picks your lowest combat job that can take the quest; a combat job you're already on stays while it can take the quest too.</Value>
+    <Value lang="ja-jp">クエストで戦闘ジョブが必要なのに別のジョブになっている時（クラフター・ギャザラーのクエストの後、一部の新生エオルゼアのサブクエストや友好部族クエストなど）にQuestionableが切り替えるジョブです。ギアセットのないジョブはスキップされるので、レベル上げしたジョブが1つだけならそれが使われます。「最低レベル」はクエストを受けられる一番低い戦闘ジョブを選びます。今の戦闘ジョブでもクエストを受けられる間は、そのジョブのままです。</Value>
+    <Value lang="zh-cn">当任务需要战斗职业而你正在使用其他职业时（例如制作或采集任务之后、部分重生之境支线任务和友好部族任务），Questionable 会切换到的职业。没有装备套装的职业会被跳过，所以只练了一个职业时就会使用那一个。“最低等级”会选择可接任务的最低等级战斗职业；如果当前的战斗职业也能接该任务，则保持不变。</Value>
+    <Value lang="zh-tw">當任務需要戰鬥職業而你正在使用其他職業時（例如製作或採集任務之後、部分重生之境支線任務和友好部族任務），Questionable 會切換到的職業。沒有裝備套裝的職業會被略過，所以只練了一個職業時就會使用那一個。「最低等級」會選擇可接任務的最低等級戰鬥職業；如果目前的戰鬥職業也能接該任務，則保持不變。</Value>
+    <Value lang="ko">퀘스트에 전투 직업이 필요한데 다른 직업일 때(제작·채집 퀘스트 뒤, 일부 신생 에오르제아 서브 퀘스트나 우호 부족 퀘스트 등) Questionable이 바꾸는 직업입니다. 장비 세트가 없는 직업은 건너뛰므로, 키운 직업이 하나뿐이면 그 직업을 씁니다. '가장 낮은 레벨'은 퀘스트를 받을 수 있는 가장 낮은 전투 직업을 고릅니다. 지금 전투 직업으로도 퀘스트를 받을 수 있으면 그대로 둡니다.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->

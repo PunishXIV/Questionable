@@ -274,6 +274,22 @@ public sealed class TravelTests
         Assert.Equal(expected, Travel.Executor.WaitsInDuty(inDuty, inStepZone));
 
     [Theory]
+    [InlineData(5.8f, 8f, true, true)]
+    [InlineData(5.8f, 9.1f, false, false)]
+    [InlineData(5.8f, 10.5f, false, true)]
+    [InlineData(5.8f, 2f, true, false)]
+    [InlineData(12f, 8f, true, false)]
+    public void Guide_WalksAlong(float toPlayer, float toSpot, bool lacksIcon, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.WalksAlong(toPlayer, toSpot, lacksIcon));
+
+    [Theory]
+    [InlineData(EInteractionType.Interact, null, true)]
+    [InlineData(EInteractionType.Interact, (ushort)133, false)]
+    [InlineData(EInteractionType.UseItem, null, false)]
+    public void NeedsIcon_OnlyForTalks(EInteractionType type, ushort? target, bool expected) =>
+        Assert.Equal(expected, Travel.NeedsIcon(new QuestStep(type, 1038578, null, 962) { TargetTerritoryId = target }));
+
+    [Theory]
     [InlineData(60f, true, 9.5f, true)]
     [InlineData(60f, true, 80f, false)]
     [InlineData(60f, false, 9.5f, false)]

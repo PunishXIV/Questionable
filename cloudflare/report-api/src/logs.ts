@@ -13,12 +13,15 @@ const VERSION = /^\d{1,5}(\.\d{1,5}){1,3}$/;
 const MIN_VERSION = "16.1.0.0";
 const ZIP_KINDS = ["path", "mtr", "death", "step", "other", "artisan", "autoduty", "feesh", "gatherchill", "knightshopper", "vnavmesh"] as const;
 
-const ZIP_COLUMNS = "code, quest_id, kind, version, size, created_at, sequence, step, path, interaction, territory, task, error, error_group, stored";
+const ZIP_COLUMNS = "code, quest_id, kind, version, size, created_at, sequence, step, path, interaction, territory, task, error, error_group, mtr_version, failure_code, target_territory, stored";
 // report.json is a few hundred bytes; anything far bigger isn't ours.
 const MAX_SUMMARY_BYTES = 64 * 1024;
 const MAX_ERROR_LENGTH = 4000;
 const MAX_GROUP_LENGTH = 300;
-const GROUP_LIMIT = 100;
+const GROUP_LIMIT = 500;
+// MTR's errors name zones in the player's language, so their text can't group them.
+const GROUP = `COALESCE(problem,
+  error_group || ' | ' || COALESCE(quest_id || ' ' || sequence || '/' || step, quest_id, 'no quest'))`;
 
 interface ZipRow {
   code: string;
@@ -35,6 +38,9 @@ interface ZipRow {
   task: string | null;
   error: string | null;
   error_group: string | null;
+  mtr_version: string | null;
+  failure_code: string | null;
+  target_territory: number | null;
   stored: number;
 }
 
@@ -47,6 +53,9 @@ export interface ZipSummary {
   territory: number | null;
   task: string | null;
   error: string | null;
+  mtrVersion: string | null;
+  failureCode: string | null;
+  targetTerritory: number | null;
 }
 
 interface ZipEntry {
@@ -182,6 +191,8 @@ export function parseSummary(text: string | null): ZipSummary {
     ? value.trim().slice(0, max) : null;
   const path = str(raw.path, 16);
   const interaction = str(raw.interaction, 40);
+  const mtrVersion = str(raw.mtrVersion, 23);
+  const failureCode = str(raw.failureCode, 40);
   return {
     sequence: int(raw.sequence, 255),
     step: int(raw.step, 65535),
@@ -190,6 +201,9 @@ export function parseSummary(text: string | null): ZipSummary {
     territory: int(raw.territory, 65535),
     task: str(raw.task, 300),
     error: str(raw.error, MAX_ERROR_LENGTH),
+    mtrVersion: mtrVersion !== null && VERSION.test(mtrVersion) ? mtrVersion : null,
+    failureCode: failureCode !== null && /^[A-Za-z]+$/.test(failureCode) ? failureCode : null,
+    targetTerritory: int(raw.targetTerritory, 65535),
   };
 }
 
@@ -251,10 +265,11 @@ export async function postZip(request: Request, env: Env, url: URL,
     const code = newCode();
     const inserted = await env.DB.prepare(`
       INSERT INTO zips (code, character, quest_id, kind, version, size, created_at,
-        sequence, step, path, interaction, territory, task, error, error_group)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (code) DO NOTHING`)
+        sequence, step, path, interaction, territory, task, error, error_group, mtr_version, failure_code, target_territory)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (code) DO NOTHING`)
       .bind(code, hashed, quest, kind, version, bytes.byteLength, now, summary.sequence, summary.step, summary.path,
-        summary.interaction, summary.territory, summary.task, summary.error, group)
+        summary.interaction, summary.territory, summary.task, summary.error, group, summary.mtrVersion, summary.failureCode,
+        summary.targetTerritory)
       .run();
     if (inserted.meta.changes === 1) {
       try {
@@ -304,6 +319,8 @@ async function zipFilters(env: Env, params: URLSearchParams): Promise<{ where: s
   const kind = params.get("kind");
   if (kind === "none") {
     where.push("kind IS NULL");
+  } else if (kind === "notmtr") {
+    where.push("kind IS NOT 'mtr'");
   } else if (kind !== null) {
     if (!(ZIP_KINDS as readonly string[]).includes(kind)) {
       return json({ error: "invalid parameters" }, 400);
@@ -311,22 +328,25 @@ async function zipFilters(env: Env, params: URLSearchParams): Promise<{ where: s
     where.push("kind = ?");
     binds.push(kind);
   }
-  // "from" keeps zips from this QST version or newer; D1 can't compare dotted versions, so the matching ones are listed first.
-  const from = params.get("from");
-  if (from !== null) {
+  // "from" and "mtr" keep zips from this QST or MTR version or newer; D1 can't compare dotted versions, so the matching ones are listed first.
+  for (const [name, column] of [["from", "version"], ["mtr", "mtr_version"]]) {
+    const from = params.get(name);
+    if (from === null) {
+      continue;
+    }
     if (!/^\d{1,5}(\.\d{1,5}){0,3}$/.test(from)) {
       return json({ error: "invalid parameters" }, 400);
     }
-    const { results: versions } = await env.DB.prepare("SELECT DISTINCT version FROM zips WHERE version IS NOT NULL")
+    const { results: versions } = await env.DB.prepare(`SELECT DISTINCT ${column} AS version FROM zips WHERE ${column} IS NOT NULL`)
       .all<{ version: string }>();
     const newer = versions.map(x => x.version).filter(x => atLeast(x, from));
     // Matches nothing, without a separate empty reply for each caller.
-    where.push(newer.length === 0 ? "0" : `version IN (${newer.map(() => "?").join(", ")})`);
+    where.push(newer.length === 0 ? "0" : `${column} IN (${newer.map(() => "?").join(", ")})`);
     binds.push(...newer);
   }
   const group = params.get("group");
   if (group !== null) {
-    where.push("error_group = ?");
+    where.push(`${GROUP} = ?`);
     binds.push(group);
   }
   return { where, binds };
@@ -376,12 +396,15 @@ export async function listGroups(env: Env, params: URLSearchParams): Promise<Res
   }
   const where = ["error_group IS NOT NULL", ...filters.where].join(" AND ");
   const { results } = await env.DB.prepare(`
-    SELECT error_group AS "group", COUNT(*) AS zips, COUNT(DISTINCT quest_id) AS quests, COUNT(DISTINCT character) AS players,
-      GROUP_CONCAT(DISTINCT kind) AS kinds, MIN(created_at) AS first, MAX(created_at) AS latest, MAX(error) AS example
+    SELECT ${GROUP} AS "group", COUNT(*) AS zips, COUNT(DISTINCT quest_id) AS quests, COUNT(DISTINCT character) AS players,
+      GROUP_CONCAT(DISTINCT kind) AS kinds, MIN(created_at) AS first, MAX(created_at) AS latest, MIN(error) AS example,
+      MIN(CASE WHEN problem IS NULL THEN quest_id END) AS quest, MIN(CASE WHEN problem IS NULL THEN sequence END) AS sequence,
+      MIN(CASE WHEN problem IS NULL THEN step END) AS step
     FROM zips WHERE ${where}
-    GROUP BY error_group ORDER BY zips DESC, latest DESC LIMIT ?`)
+    GROUP BY ${GROUP} ORDER BY zips DESC, latest DESC LIMIT ?`)
     .bind(...filters.binds, GROUP_LIMIT).all<{
       group: string; zips: number; quests: number; players: number; kinds: string | null; first: number; latest: number; example: string;
+      quest: string | null; sequence: number | null; step: number | null;
     }>();
   return json({ groups: results.map(x => ({ ...x, kinds: x.kinds === null ? [] : x.kinds.split(",") })) });
 }

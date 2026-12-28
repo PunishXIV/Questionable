@@ -30,6 +30,15 @@ public sealed class StandingSpotTests
         Assert.Empty(StandingSpot.Around(Npc, Player, [], point => point with { Y = Npc.Y }, _ => false, _ => true));
     }
 
+    [Theory]
+    [InlineData(-1.9f, true)]
+    [InlineData(1f, true)]
+    [InlineData(1.2f, false)]
+    [InlineData(-2.1f, false)]
+    public void Around_NotFarAboveNpc(float height, bool found) =>
+        Assert.Equal(found, StandingSpot.Around(Npc, Player, [], point => point with { Y = Npc.Y + height }, _ => true, _ => true,
+            random: new Random(1)).Length > 0);
+
     [Fact]
     public void Around_LevelGroundFirst()
     {

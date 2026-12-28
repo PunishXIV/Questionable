@@ -225,10 +225,12 @@ internal sealed class GeneralConfigComponent : ConfigComponent
         _plugins.DrawCombatPicker();
 
         (Job[] combatJobIds, string[] combatJobNames) = _combatJobs.Value;
-        DrawComboOption(_L("Preferred combat job"), combatJobIds, combatJobNames,
-            () => Configuration.General.CombatJob,
-            v => Configuration.General.CombatJob = v,
-            _L("The job Questionable switches to when a quest needs a combat job and you're on another one, such as after a crafting or gathering quest, some A Realm Reborn side quests and allied society quests. Jobs without a gearset are skipped, so with only one levelled job it just uses that one."));
+        DrawComboOption(_L("Preferred combat job"),
+            [(combatJobIds[0], false), (combatJobIds[0], true), .. combatJobIds[1..].Select(x => (x, false))],
+            [combatJobNames[0], _L("Lowest level that can take the quest"), .. combatJobNames[1..]],
+            () => (Configuration.General.CombatJob, Configuration.General.LowestCombatJob),
+            v => (Configuration.General.CombatJob, Configuration.General.LowestCombatJob) = v,
+            _L("The job Questionable switches to when a quest needs a combat job and you're on another one, such as after a crafting or gathering quest, some A Realm Reborn side quests and allied society quests. Jobs without a gearset are skipped, so with only one levelled job it just uses that one. 'Lowest level' picks your lowest combat job that can take the quest; a combat job you're already on stays while it can take the quest too."));
 
         DrawComboOption(_L("Arcanist job line"), [Job.SMN, Job.SCH], [_L("Summoner"), _L("Scholar")],
             () => Configuration.General.ArcanistJob,
