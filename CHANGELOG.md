@@ -11,3 +11,4 @@
 - Bug fix: Duties run by AutoDuty no longer fail to start when AutoDuty is set to its playlist mode. -Kage
 - Bug fix: AutoDuty now stays in a quest duty until it's complete, instead of sometimes leaving too early. -Kage
 - Bug fix: The repeatable Komra quests, like "All That Grinds Is Not Gloom", now show as locked while Konogg wants to talk to you first, or once they give no more progress. -Kage
+- Bug fix: When another plugin, like Reliquary, asks Questionable to do a quest you already accepted, it now does that quest even if it's hidden in your journal. It did another quest instead. -Kage
