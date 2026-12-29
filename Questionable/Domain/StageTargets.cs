@@ -32,6 +32,7 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
     private const uint AllCrafters = 33;
     private const uint CosmicExploration = 60; // TerritoryIntendedUse
     private const float WalkStart = 5;
+    private const float ObjectReach = 2;
 
     private readonly LedWalks _walks = new(gameData);
     private readonly ConcurrentDictionary<ushort, QuestScriptAnalysis> _scripts = [];
@@ -196,9 +197,36 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         return
         [
             .. Setup(questId, quest, stage, zone), .. stage == 0 ? FirstGear(quest, zone) : [], .. suppliers, .. GatheringGear(quest, items, zone),
-            .. items.Select(x => Get(x, SourceOf(x)!.Value, zone, ShopOf(x))), .. found,
+            .. items.Select(x => Get(x, SourceOf(x)!.Value, zone, ShopOf(x))),
+            .. AmbushesBy(questId, quest, stage, found), .. found,
         ];
     }
+
+    private IEnumerable<StageTarget> AmbushesBy(ushort questId, ExcelQuest quest, byte stage, IReadOnlyList<StageTarget> targets)
+    {
+        Listener[] here = [.. ListenersOf(quest).Where(x => x.Stage == stage && x.Id != 0)];
+        IReadOnlyList<uint> enemies = IsAmbush(here) ? uses.Enemies(questId, here.Select(x => x.Id)) : [];
+        if (enemies.Count == 0)
+            return [];
+
+        uint zone = targets[0].TerritoryId;
+        return quest.QuestListenerParams.Where(x => x.ActorSpawnSeq == stage && x.Listener == FirstTrigger && x.QuestUInt8A == EnterArea).Select(x => x.ConditionValue).Distinct()
+            .Select(x => gameData.RoundArea(x, zone)).OfType<(Vector3 Center, float Radius)>()
+            .Select(x => (Area: x, Near: targets.MinBy(y => FlatDistance(x.Center, y.Position))))
+            .Where(x => CanMiss(x.Area.Center, x.Area.Radius, x.Near))
+            .Select(x => new StageTarget(EInteractionType.Combat, 0, zone, x.Area.Center) { Spawn = EEnemySpawnType.AutoOnEnterArea, Enemies = enemies, Rolls = x.Near.Rolls })
+            .Select(x => x with { Setup = x.ToStep() });
+    }
+
+    // The enemies only come while you stand in their area, and the target can be used from outside it (886).
+    internal static bool CanMiss(Vector3 center, float radius, StageTarget target)
+    {
+        float away = FlatDistance(center, target.Position);
+        float reach = target.DataId < FirstObject ? StandingSpot.Farthest : ObjectReach;
+        return away + reach > radius && away - reach < radius;
+    }
+
+    private static float FlatDistance(Vector3 a, Vector3 b) => Vector2.Distance(new(a.X, a.Z), new(b.X, b.Z));
 
     private IReadOnlyList<StageTarget> LedStage(ushort questId, ExcelQuest quest, byte stage)
     {

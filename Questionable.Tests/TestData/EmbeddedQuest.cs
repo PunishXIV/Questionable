@@ -77,6 +77,7 @@ public sealed class EmbeddedQuest
         QuestStep step = new(x.Type, x.Object == 0 ? null : x.Object, spot == default ? null : spot, x.Territory)
         {
             Action = x.Action, StopDistance = x.Stop, Mount = x is { Type: EInteractionType.WalkTo, Object: not 0 } ? false : null,
+            EnemySpawnType = x.Spawn, KillEnemyDataIds = [.. x.Enemies ?? []],
         };
         if (x.Class is { } job)
             step.TargetClass = job;

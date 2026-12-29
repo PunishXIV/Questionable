@@ -9,7 +9,7 @@
     },
     {
       "Sequence": 1,
-      "Position": [-279.87, -54.6372, 484.74],
+      "Position": [-264.87, -78.9, 484.74],
       "CombatItemUse": {
         "Condition": "Health%",
         "Value": 30,

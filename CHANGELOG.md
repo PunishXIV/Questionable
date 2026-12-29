@@ -1,2 +1,8 @@
 - Bug fix: Questionable could fail to find a route in quests like "A Recipe for Trouble" and "In Pursuit of Knowledge", because the spot to walk to was above the ground or out of reach. It now goes to the closest ground nearby. This needs MappingTheRealm 2.0.0.6 or newer. -Kage
+- Bug fix: Vanu Vanu and Moogle quests like "Endymion Disco" and "Tremble Finishing" could fail to find a route to targets that hang in the air. Questionable now uses the mount's Buffet or Roar from up to 15 yalms away. -Kage
 - Bug fix: While you carry something, like in "The Yolk's on You", Questionable no longer picks a place next to the NPC that you can only jump to. -Kage
+- Bug fix: If an enemy pulls you away while you pick something up or talk to someone, Questionable now fights back and then finishes the step. It stopped with "Too far away" and left you standing in the fight. -Kage
+- Bug fix: The character list now waits until you're out of combat before it switches to the next character. -Kage
+- Bug fix: The window no longer says "Idle" while the character list, the trip after a run or AutoRetainer's pass is still busy. -Kage
+- Bug fix: In quests where enemies only come once you stand close to someone, like "Power of Deduction", Questionable could talk from just outside that spot and then stand still. It now walks in and fights first. -Kage
+- Bug fix: In some quests Questionable waited forever, or kept trying forever, when the game didn't count a finished step. It now tries again up to three times and then tells you it's stuck. -Kage

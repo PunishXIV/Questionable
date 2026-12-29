@@ -146,6 +146,15 @@ public sealed class StageTargetsTests
     }
 
     [Theory]
+    [InlineData(Npc, 1.7f, 3.5f, true)]
+    [InlineData(Npc, 0.2f, 6f, false)]
+    [InlineData(2_000_100u, 0.1f, 2.6f, false)]
+    [InlineData(2_000_100u, 3.2f, 3.8f, true)]
+    [InlineData(Npc, 24f, 6.5f, false)]
+    public void AmbushArea_MissedNearItsEdge(uint target, float away, float radius, bool expected) =>
+        Assert.Equal(expected, CanMiss(Here with { X = Here.X + away }, radius, new(EInteractionType.Interact, target, 132, Here)));
+
+    [Theory]
     [InlineData(5_000_001u, 10, 300u, "AutoOnEnterArea")]
     [InlineData(300u, 5, 300u, "OverworldEnemies")]
     [InlineData(5_000_001u, 10, 0u, null)]

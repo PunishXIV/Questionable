@@ -50,6 +50,13 @@ public sealed class InteractTests
         Assert.Equal(expected, Say.IsPreventedTurnIn(new() { InteractionType = type }, configuration));
     }
 
+    [Theory]
+    [InlineData(true, true, true)]
+    [InlineData(true, false, false)]
+    [InlineData(false, true, false)]
+    public void TooFar_FightsFirstInCombat(bool tooFar, bool inCombat, bool fights) =>
+        Assert.Equal(fights, Interact.Executor.FightsFirst(tooFar, inCombat));
+
     [Fact]
     public void Mounted_UnmountsFirst()
     {

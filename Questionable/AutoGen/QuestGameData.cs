@@ -99,7 +99,8 @@ internal sealed class QuestGameData : IDisposable
         }
     }
 
-    private sealed record ZoneLayers(Dictionary<uint, List<Vector3>> Placements, Dictionary<uint, Vector3> PathPoints);
+    private sealed record ZoneLayers(Dictionary<uint, List<Vector3>> Placements, Dictionary<uint, Vector3> PathPoints,
+        Dictionary<uint, (Vector3 Center, float Radius)> Areas);
 
     internal IEnumerable<Level> LevelsForObject(uint dataId) => _levelsByObject.Value[dataId];
 
@@ -108,6 +109,9 @@ internal sealed class QuestGameData : IDisposable
 
     internal Vector3? PathPoint(uint instanceId, uint territoryId) =>
         Layers(territoryId).PathPoints.TryGetValue(instanceId, out Vector3 point) ? point : null;
+
+    internal (Vector3 Center, float Radius)? RoundArea(uint instanceId, uint territoryId) =>
+        Layers(territoryId).Areas.TryGetValue(instanceId, out (Vector3, float) area) ? area : null;
 
     internal Vector3? LevelSpot(uint dataId, uint territoryId) =>
         LevelsForObject(dataId).Where(x => x.Territory.RowId == territoryId).Select(x => new Vector3(x.X, x.Y, x.Z)).Distinct().Take(2).ToArray()
@@ -119,12 +123,13 @@ internal sealed class QuestGameData : IDisposable
     {
         Dictionary<uint, List<Vector3>> placements = [];
         Dictionary<uint, Vector3> pathPoints = [];
+        Dictionary<uint, (Vector3, float)> areas = [];
 
         TerritoryType? territory = _gameData.GetExcelSheet<TerritoryType>()?.GetRowOrDefault(territoryId);
         string bg = territory?.Bg.ExtractText() ?? string.Empty;
         int lastSlash = bg.LastIndexOf('/');
         if (lastSlash < 0)
-            return new(placements, pathPoints);
+            return new(placements, pathPoints, areas);
 
         foreach (string name in LayerFiles)
         {
@@ -159,11 +164,19 @@ internal sealed class QuestGameData : IDisposable
                     };
 
                     bool pathPoint = instance.AssetType is LayerEntryType.ClientPath or LayerEntryType.TargetMarker;
-                    if (baseId == 0 && !pathPoint)
+                    bool area = instance.AssetType == LayerEntryType.EventRange &&
+                        ((LayerCommon.EventRangeInstanceObject)instance.Object).ParentData.TriggerBoxShape == TriggerBoxShape.TriggerBoxShapeCylinder;
+                    if (baseId == 0 && !pathPoint && !area)
                         continue;
 
                     Vector3 position = new(instance.Transform.Translation.X, instance.Transform.Translation.Y,
                         instance.Transform.Translation.Z);
+                    if (area)
+                    {
+                        areas[instance.InstanceId] = (position, MathF.Min(instance.Transform.Scale.X, instance.Transform.Scale.Z));
+                        continue;
+                    }
+
                     if (pathPoint)
                     {
                         pathPoints[instance.InstanceId] = position;
@@ -181,7 +194,7 @@ internal sealed class QuestGameData : IDisposable
             }
         }
 
-        return new(placements, pathPoints);
+        return new(placements, pathPoints, areas);
     }
 
     internal Level? FindLevel(uint levelRowId)

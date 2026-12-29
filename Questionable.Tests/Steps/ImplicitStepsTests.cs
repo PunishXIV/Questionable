@@ -555,6 +555,23 @@ public sealed class ImplicitStepsTests
     }
 
     [GameDataFact]
+    public void SmallAmbush_FoughtBeforeTheTalk()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+        StageTargets stages = GameStages.Create(gameData);
+        QuestRoot root = Root("""{"Sequence":1,"Steps":[]}""");
+        Assert.True(ImplicitSteps.Fill(root, x => stages.For(886, x)));
+
+        Assert.Equal(["Combat AutoOnEnterArea  51,349 724 725", "Interact  1006731 52,348 "], root.QuestSequence[0].Steps.Select(x =>
+            string.Create(CultureInfo.InvariantCulture, $"{x.InteractionType} {x.EnemySpawnType} {x.DataId} {x.Position!.Value.X:F0},{x.Position!.Value.Z:F0} {string.Join(' ', x.KillEnemyDataIds)}")));
+        Assert.All(root.QuestSequence[0].Steps, x => Assert.Empty(x.CompletionQuestVariablesFlags));
+        Assert.Equal([EInteractionType.Interact], stages.For(53, 3).Select(x => x.Type)); // Back and Fourth
+        Assert.Equal([EInteractionType.CompleteQuest], stages.For(2422, 255).Select(x => x.Type)); // its area has no enemies
+        Assert.All(stages.For(3047, 1), x => Assert.NotNull(x.Rolls)); // Out for Delivery, one of three at random
+    }
+
+    [GameDataFact]
     public void FieldZone_EntersFirst()
     {
         using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(

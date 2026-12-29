@@ -107,7 +107,7 @@ public sealed class GameFactsTests(GameDataFixture fixture, ITestOutputHelper ou
                 x.Setup?.RequiredQuestAcceptedJob.Select(y => (EExtendedClassJob?)y).FirstOrDefault(),
                 x.Progress is { } tick ? [tick.Variable, tick.Mask] : null, x.Manual ? true : null, x.EntersZone ? true : null, x.Setup?.PurchaseMenu?.Key?.AsRowId(), x.InArea ? true : null,
                 x.Setup?.StopDistance, x.Setup?.TargetClass is { } job and not EExtendedClassJob.None ? job : null,
-                x.Setup is { InteractionType: EInteractionType.Interact or EInteractionType.WalkTo or EInteractionType.SwitchClass or EInteractionType.Action, RequiredQuestAcceptedJob.Count: 0 } ? true : null))];
+                x.Setup is { InteractionType: EInteractionType.Interact or EInteractionType.WalkTo or EInteractionType.SwitchClass or EInteractionType.Action or EInteractionType.Combat, RequiredQuestAcceptedJob.Count: 0 } ? true : null))];
     }
 
     private static float[] Rounded(System.Numerics.Vector3 spot) => [MathF.Round(spot.X, 2), MathF.Round(spot.Y, 2), MathF.Round(spot.Z, 2)];

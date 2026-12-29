@@ -273,6 +273,16 @@ public sealed class TravelTests
         Assert.Equal(expected, Travel.StopRange(new QuestSequence(), new QuestStep { InteractionType = type, DataId = 1, StopDistance = distance }));
 
     [Theory]
+    [InlineData(EAction.BuffetSanuwa, null, 15f)]
+    [InlineData(EAction.Roar, null, 15f)]
+    [InlineData(EAction.Roar, 5f, 5f)]
+    [InlineData(EAction.BuffetGriffin, null, 3f)]
+    [InlineData(EAction.Cure, null, 3f)]
+    public void StopRange_UsesTheActionsRange(EAction action, float? distance, float expected) =>
+        Assert.Equal(expected, Travel.StopRange(new QuestSequence(),
+            new QuestStep { InteractionType = EInteractionType.Action, Action = action, DataId = 1, StopDistance = distance }));
+
+    [Theory]
     [InlineData(5, EEnemySpawnType.AutoOnEnterArea, 2)]
     [InlineData(6, EEnemySpawnType.AutoOnEnterArea, 0)]
     [InlineData(5, EEnemySpawnType.OverworldEnemies, 0)]

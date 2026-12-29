@@ -758,7 +758,7 @@ internal sealed class QuestPathAutoGenerator(QuestGameData gameData, string auth
     private void Note(QuestStep step, string provenance) => _provenance[step] = provenance;
 
     // Object-less Level rows can sit just under the floor, where no route starts or ends.
-    private const float AreaHeightPadding = 30f;
+    private const float AreaHeightPadding = 9f;
 
     private static Vector3 Position(Level level) => new(level.X, level.Y, level.Z);
 

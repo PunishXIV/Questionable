@@ -1,1 +1,2 @@
-- Bug fix: "Take Me to Your Leader" no longer stops with "Lost the NPC". Questionable now follows closely enough for the NPC to keep walking. -Kage
+- Bug fix: 19 quests, like "Hematophagic Harassment" and "Drink Your Beans, Dear", had a wrong spot to go to, most of them high above the ground. Questionable could fail to find a route there if you can't fly yet. -Kage
+- Bug fix: "The Unending War" no longer stops next to the Keeled-over Knight. Questionable now fights the Hooded Assaulters first. -Kage

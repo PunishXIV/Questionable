@@ -55,6 +55,8 @@ internal static class Travel
     // MappingTheRealm otherwise stops at interaction range (2001481).
     internal static float StopRange(QuestSequence sequence, QuestStep step) => step switch
     {
+        // These reach 15 y, and some of their targets hang in the air (2173).
+        { Action: EAction.BuffetSanuwa or EAction.Roar, DataId: not null } => step.StopDistance ?? 15f,
         { InteractionType: EInteractionType.Action, DataId: not null } => step.StopDistance ?? 3f,
         // Nobody can stand in the middle of an object, so an exact route to it never ends (939).
         _ when IsGroundSpot(step) => 2f,

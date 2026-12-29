@@ -14,6 +14,8 @@ internal sealed class StuckWatch(TimeProvider? timeProvider = null)
     private ITask? _task;
     private Vector3 _position;
     private long _since;
+    private (ElementId QuestId, byte Sequence)? _redone;
+    private int _redos;
 
     public int Tries { get; private set; }
 
@@ -22,8 +24,11 @@ internal sealed class StuckWatch(TimeProvider? timeProvider = null)
     {
         if (_step != step)
         {
+            if (_redone != (step.QuestId, step.Sequence))
+                (_redone, _redos) = ((step.QuestId, step.Sequence), 0);
             _step = step;
-            Tries = 0;
+            // A redo passes through every step, so counting per step would redo it forever.
+            Tries = step.Step == QuestStepPlanner.CompletedStep ? _redos : 0;
             Restart(task, position);
             return EResult.None;
         }
@@ -38,7 +43,10 @@ internal sealed class StuckWatch(TimeProvider? timeProvider = null)
             return EResult.None;
 
         Restart(task, position);
-        return ++Tries > maxTries ? EResult.Stop : EResult.Retry;
+        bool stop = ++Tries > maxTries;
+        if (step.Step == QuestStepPlanner.CompletedStep)
+            _redos = stop ? 0 : Tries;
+        return stop ? EResult.Stop : EResult.Retry;
     }
 
     public void Reset()
@@ -53,7 +61,7 @@ internal sealed class StuckWatch(TimeProvider? timeProvider = null)
 
     // An interaction the game didn't count leaves no task to retry.
     internal static bool CanRedoSequence(QuestSequence? sequence) =>
-        sequence is { Steps.Count: > 0 } && sequence.Steps.All(x => SafeSteps.Contains(x.InteractionType));
+        sequence is { Steps.Count: > 0 } && sequence.Steps.All(x => SafeSteps.Contains(x.InteractionType) || x.EnemySpawnType == EEnemySpawnType.AutoOnEnterArea);
 
     private static readonly HashSet<EInteractionType> SafeSteps =
     [
@@ -61,6 +69,7 @@ internal sealed class StuckWatch(TimeProvider? timeProvider = null)
         EInteractionType.CompleteQuest, EInteractionType.UnlockTaxiStand, EInteractionType.AttuneAetheryte,
         EInteractionType.AttuneAethernetShard, EInteractionType.AttuneAetherCurrent,
         EInteractionType.RegisterFreeOrFavoredAetheryte, EInteractionType.Say, EInteractionType.Emote,
+        EInteractionType.EquipRecommended,
     ];
 
     private static bool IsInteraction(ITask? task) =>
