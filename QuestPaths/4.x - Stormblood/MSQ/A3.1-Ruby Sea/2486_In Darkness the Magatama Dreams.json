@@ -37,7 +37,7 @@
       "TerritoryId": 613,
       "Steps": [
         {
-          "Position": [-220.46619, -193.02971, 222.901],
+          "Position": [-220.46619, -192.0, 222.901],
           "InteractionType": "UseItem",
           "ItemId": 2002243
         }

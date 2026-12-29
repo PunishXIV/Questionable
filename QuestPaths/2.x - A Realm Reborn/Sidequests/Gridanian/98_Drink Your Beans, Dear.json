@@ -20,7 +20,7 @@
       "TerritoryId": 154,
       "Steps": [
         {
-          "Position": [277.168, 3.0592003, -32.6562],
+          "Position": [277.168, -6.8, -32.6562],
           "InteractionType": "Combat",
           "EnemySpawnType": "OverworldEnemies",
           "ComplexCombatData": [

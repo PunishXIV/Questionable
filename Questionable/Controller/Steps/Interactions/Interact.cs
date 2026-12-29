@@ -584,6 +584,12 @@ internal static class Interact
 
         public override bool ShouldInterruptOnDamage() => true;
 
+        // A pull does no damage, so no hit starts the fight (848).
+        public override bool WasInterrupted() =>
+            FightsFirst(_tooFar, condition[ConditionFlag.InCombat]) || base.WasInterrupted();
+
+        internal static bool FightsFirst(bool tooFar, bool inCombat) => tooFar && inCombat;
+
         protected override bool Start()
         {
             InteractionType = Task.InteractionType;

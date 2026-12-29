@@ -21,7 +21,7 @@
         {
           "Comment": "Assign Opo-opo to First Battlehorn, and Flying trap to Second Battlehorn\nSummon Opo-opo, enter combat with target dummy, use Tempered Release\nRepeat for Flying trap",
           "DataId": 1059323,
-          "Position": [107.636, 20.557869, -75.573],
+          "Position": [107.636, -8.0, -75.573],
           "InteractionType": "Combat",
           "EnemySpawnType": "OverworldEnemies",
           "KillEnemyDataIds": [
@@ -61,7 +61,7 @@
       "Steps": [
         {
           "DataId": 1059323,
-          "Position": [107.636, 20.557869, -75.573],
+          "Position": [107.636, -8.0, -75.573],
           "InteractionType": "Combat",
           "EnemySpawnType": "OverworldEnemies",
           "KillEnemyDataIds": [

@@ -23,7 +23,7 @@
       "TerritoryId": 957,
       "Steps": [
         {
-          "Position": [0, 0, 0],
+          "Position": [199.63, 1.77, 757.42],
           "InteractionType": "WalkTo",
           "Comment": "Quest automatically progresses once teleported to Yedlihmad"
         }

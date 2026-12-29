@@ -1,2 +1,1 @@
-- Bug fix: "Take Me to Your Leader" no longer stops with "Lost the NPC". Questionable now follows closely enough for the NPC to keep walking. -Kage
-- Bug fix: "An Ore-ful Lot" no longer gets stuck at the end of the walk. Questionable now stays right behind the NPC and stops where the walk ends. -Kage
+- Bug fix: 22 quests, like "Hematophagic Harassment" and "Drink Your Beans, Dear", had a wrong spot to go to, most of them high above the ground. Questionable could fail to find a route there if you can't fly yet. -Kage

@@ -255,6 +255,16 @@ public sealed class TravelTests
         Assert.Equal(expected, Travel.StopRange(new QuestSequence(), new QuestStep { InteractionType = type, DataId = 1, StopDistance = distance }));
 
     [Theory]
+    [InlineData(EAction.BuffetSanuwa, null, 15f)]
+    [InlineData(EAction.Roar, null, 15f)]
+    [InlineData(EAction.Roar, 5f, 5f)]
+    [InlineData(EAction.BuffetGriffin, null, 3f)]
+    [InlineData(EAction.Cure, null, 3f)]
+    public void StopRange_UsesTheActionsRange(EAction action, float? distance, float expected) =>
+        Assert.Equal(expected, Travel.StopRange(new QuestSequence(),
+            new QuestStep { InteractionType = EInteractionType.Action, Action = action, DataId = 1, StopDistance = distance }));
+
+    [Theory]
     [InlineData(5, EEnemySpawnType.AutoOnEnterArea, 2)]
     [InlineData(6, EEnemySpawnType.AutoOnEnterArea, 0)]
     [InlineData(5, EEnemySpawnType.OverworldEnemies, 0)]
@@ -264,6 +274,19 @@ public sealed class TravelTests
         QuestSequence sequence = new() { Steps = [ambush, new QuestStep(EInteractionType.Interact, 2002170, new(objectX, 0, 0), 155)] };
 
         Assert.Equal(expected, Travel.StopRange(sequence, ambush));
+    }
+
+    [Fact]
+    public void WithoutJumps_GoesStraightToNpc() =>
+        Assert.False(Travel.Executor.Stands(new(815, Vector3.Zero, 1031035), withoutJumps: true));
+
+    [Fact]
+    public void ExactSpot_SnapsToGround()
+    {
+        Assert.True(Travel.Executor.Snaps(new(817, Vector3.One, null)));
+        Assert.False(Travel.Executor.Snaps(new(817, Vector3.One, null, 2)));
+        Assert.False(Travel.Executor.Snaps(new(817, Vector3.One, 1031035)));
+        Assert.False(Travel.Executor.Snaps(new(817, null, null)));
     }
 
     [Theory]

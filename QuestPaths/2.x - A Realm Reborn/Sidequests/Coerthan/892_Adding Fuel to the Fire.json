@@ -66,7 +66,7 @@
       "TerritoryId": 155,
       "Steps": [
         {
-          "Position": [172.718, 267.288, 169.796],
+          "Position": [172.718, 260.2, 169.796],
           "InteractionType": "WalkTo"
         }
       ]
