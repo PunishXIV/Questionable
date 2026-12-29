@@ -21,7 +21,7 @@
       "Steps": [
         {
           "DataId": 1012101,
-          "Position": [459.892, 102.684, 5.24306],
+          "Position": [459.892, 83.7, 5.24306],
           "InteractionType": "Combat",
           "EnemySpawnType": "OverworldEnemies",
           "KillEnemyDataIds": [

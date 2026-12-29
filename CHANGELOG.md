@@ -1,4 +1,16 @@
-- Feature: Profiles now also remember which allied societies to do and how many of their dailies, so each character can have its own. Custom deliveries already worked this way. -Kage
-- Change: If Boss Mod Reborn is on when you start, Questionable now switches it off for you, and turns Boss Mod on if it was off. Both change back when Questionable stops. -Kage
-- Bug fix: When another plugin, like Reliquary, asks Questionable to do a quest you already accepted, it now does that quest even if it's hidden in your journal. It did another quest instead. -Kage
-- Bug fix: Closing the game no longer leaves a warning about Questionable in the Dalamud log. -Kage
+- Bug fix: In some story quests a chocobokeep is there but can't be talked to yet, and Questionable kept waiting next to them to unlock the chocobo porter. It now goes on with the quest and comes back later. -Kage
+- Bug fix: On the way to a fight, like in "By the Lights of Ishgard", Questionable no longer jumps down a cliff and lands with 1 HP right before the enemies appear. It walks around, unless a jump is the only way. -Kage
+- Bug fix: When enemies appear around something you have to use, Questionable could count that step as done while they were still alive, then die and just lie there. It now fights them, gets back up if you die, and does the step again. -Kage
+- Bug fix: Questionable could fail to find a route in quests like "A Recipe for Trouble" and "In Pursuit of Knowledge", because the spot to walk to was above the ground or out of reach. It now goes to the closest ground nearby. This needs MappingTheRealm 2.0.0.6 or newer. -Kage
+- Bug fix: While you carry something, like in "Hope Upon a Flower" and "Dream a Little Dream", Questionable could stop with "no route" when the way there needs a jump or a drop. It can use those again. -Kage
+- Bug fix: If an enemy pulls you away while you pick something up or talk to someone, Questionable now fights back and then finishes the step. It stopped with "Too far away" and left you standing in the fight. -Kage
+- Bug fix: The character list now waits until you're out of combat before it switches to the next character. -Kage
+- Bug fix: The window no longer says "Idle" while the character list, the trip after a run or AutoRetainer's pass is still busy. -Kage
+- Bug fix: Vanu Vanu and Moogle quests like "Endymion Disco" and "Tremble Finishing" could fail to find a route to targets that hang in the air. Questionable now uses the mount's Buffet or Roar from up to 15 yalms away. -Kage
+- Bug fix: On a mount that a quest gives you, like in "Sleigh Bells Ring", Questionable could stop on the stairs above the person to talk to and then fail with "Too far away". It now goes to a spot right next to them. -Kage
+- Bug fix: In quests where you use an item on an enemy, like "Hot Cross Buns" and "Bhoot Camps", Questionable could stop with a route error when that enemy had walked off. It now goes to the enemy's spot first. -Kage
+- Bug fix: A new Arcanist, Archer, Conjurer, Pugilist or Thaumaturge got the "Close to Home" of another class, and Questionable stopped with "Nothing to do" right after the first quest. It now takes the one for your own class. -Kage
+- Bug fix: When you fly to someone, Questionable could pick a place where the game doesn't let your mount land, like the edge of a ledge or right next to some walls, and then stop. It now checks the exact place you land on first. -Kage
+- Bug fix: In some quests Questionable waited forever, or kept trying forever, when the game didn't count a finished step. It now tries again up to three times and then tells you it's stuck. -Kage
+- Bug fix: In quests where you use an item on a spot on the ground, like "Worm Food" and "Boom and Dust", Questionable could wait next to it and then stop with an error. It now uses the item there. -Kage
+- Bug fix: Questionable no longer keeps waiting for a fight when no enemy shows up. -Kage

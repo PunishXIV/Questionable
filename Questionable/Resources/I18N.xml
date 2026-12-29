@@ -14905,4 +14905,12 @@
     <Value lang="zh-cn">打开地图，并在此步骤的位置放置旗标。</Value>
     <Value lang="zh-tw">開啟地圖，並在此步驟的位置放置旗標。</Value>
   </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Busy</Key>
+    <Value lang="en">Busy</Value>
+    <Value lang="ja-jp">処理中</Value>
+    <Value lang="zh-cn">处理中</Value>
+    <Value lang="zh-tw">處理中</Value>
+  </Entry>
 </I18N>

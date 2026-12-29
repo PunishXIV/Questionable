@@ -36,7 +36,7 @@
           }
         },
         {
-          "Position": [12.0299, 1.60842, 663.292],
+          "Position": [12.0299, 19.7, 663.292],
           "InteractionType": "Combat",
           "EnemySpawnType": "OverworldEnemies",
           "KillEnemyDataIds": [11799, 11801],

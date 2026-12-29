@@ -32,8 +32,18 @@ internal static class Travel
     internal static bool StaysWithNpc(QuestSequence sequence, QuestStep step) =>
         step.Mount == false && Escorts(sequence) || Follows(step) && sequence.Steps.Count(Follows) > 1;
 
+    // The object marking the spot never turns targetable (787).
+    private static bool IsGroundSpot(QuestStep step) =>
+        step is { GroundTarget: true, Position: not null, DataId: >= 2_000_000 };
+
+    // MappingTheRealm only arrives once the enemy itself is in reach, and that one walks around (1516).
+    private static bool IsItemOnEnemy(QuestStep step) =>
+        step is { DataId: < 1_000_000, Position: not null } &&
+        (step.InteractionType == EInteractionType.UseItem || step.EnemySpawnType == EEnemySpawnType.AfterItemUse);
+
     internal static uint? InteractTarget(QuestStep step) => step.InteractionType switch
     {
+        _ when IsGroundSpot(step) || IsItemOnEnemy(step) => null,
         EInteractionType.AttuneAetheryte or EInteractionType.RegisterFreeOrFavoredAetheryte => (uint?)step.Aetheryte,
         EInteractionType.AttuneAethernetShard => (uint?)step.AethernetShard,
         // The NPC walks off and turns untargetable (4885).
@@ -49,14 +59,17 @@ internal static class Travel
     // MappingTheRealm otherwise stops at interaction range (2001481).
     internal static float StopRange(QuestSequence sequence, QuestStep step) => step switch
     {
+        // These reach 15 y, and some of their targets hang in the air (2173).
+        { Action: EAction.BuffetSanuwa or EAction.Roar, DataId: not null } => step.StopDistance ?? 15f,
         { InteractionType: EInteractionType.Action, DataId: not null } => step.StopDistance ?? 3f,
         // Nobody can stand in the middle of an object, so an exact route to it never ends (939).
+        _ when IsGroundSpot(step) => 2f,
         { EnemySpawnType: EEnemySpawnType.AutoOnEnterArea } when sequence.Steps.Any(x => x.DataId != null && x.Position == step.Position) => 2f,
         _ => 0,
     };
 
     // A fight can end out of reach, and no step moves closer on its own (4875, 952).
-    internal static bool RedoAfterFight(QuestStep step) => InteractTarget(step) != null ||
+    internal static bool RedoAfterFight(QuestStep step) => InteractTarget(step) != null || IsGroundSpot(step) || IsItemOnEnemy(step) ||
         step.InteractionType is EInteractionType.UseItem or EInteractionType.Emote or EInteractionType.Say;
 
     // A mounted jump misses the landing and never ends (3360).
@@ -65,6 +78,9 @@ internal static class Travel
 
     internal static bool NeedsIcon(QuestStep step) =>
         step.InteractionType is EInteractionType.Interact or EInteractionType.CompleteQuest && !Interact.SkipsMarkerCheck(step);
+
+    // MappingTheRealm drops from any height, and the fight then starts at 1 HP (939).
+    internal static bool LeadsToFight(QuestStep step) => step.InteractionType == EInteractionType.Combat;
 
     // Walking onto the NPC's waypoint gets the player seen (4886).
     // There is no ground to walk to near a target that hangs high (68).
@@ -87,7 +103,7 @@ internal static class Travel
     internal sealed record Task(uint TerritoryId, Vector3? Position, uint? DataId, float Range = 0, bool Walk = false,
         uint? Leader = null, bool OnFoot = false, uint[]? AnyOf = null, float StopWithin = 0, bool Redo = false,
         bool StayInZone = false, float StandWithin = StandingSpot.Farthest, float KeepBehind = 0,
-        bool NeedsIcon = false) : ITask
+        bool NeedsIcon = false, bool Fight = false) : ITask
     {
         public bool ShouldRedoOnInterrupt() => Redo;
 
@@ -118,7 +134,6 @@ internal static class Travel
         {
             UseMount = false,
             UseSprint = false,
-            UseJumps = false,
             UseAetherytes = false,
             UseAethernet = false,
             UseWarps = false,
@@ -163,6 +178,7 @@ internal static class Travel
         private bool _retried;
         private bool _needsJumps;
         private bool _withoutJumps;
+        private bool _mayJump;
         private Route? _jumps;
         private DateTime? _leftOpening;
         private DateTime? _missingSince;
@@ -178,6 +194,7 @@ internal static class Travel
             _standTried = false;
             _retried = false;
             _needsJumps = false;
+            _mayJump = !Task.Fight;
             _jumps = null;
             _leaderAt = null;
             _stoodAt = null;
@@ -338,12 +355,14 @@ internal static class Travel
             // Follow steps fail when you outrun the NPC.
             else if (Task.Walk && here)
                 options = WalkOptions;
-            if (HasCompany(Task, _escort))
+            if (HasCompany(Task, _escort) || !_mayJump)
                 options = (options ?? new()) with { UseJumps = false };
             _withoutJumps = options?.UseJumps == false;
             if (Task.StayInZone)
                 options = (options ?? new()) with { UseAetherytes = false, UseWarps = false, UseChocoboPorter = false, StayInZone = here };
-            if (!_standTried && !_escort && !questMount && Stands(Task))
+            if (Snaps(Task))
+                options = (options ?? new()) with { MaxGroundSnapDistance = 10 };
+            if (!_standTried && !_escort && Stands(Task, _withoutJumps, questMount))
             {
                 _standTried = true;
                 _standing = true;
@@ -354,7 +373,7 @@ internal static class Travel
                 }
 
                 logger.LogInformation("Going to a spot near {DataId}", Task.DataId);
-                _route = mappingTheRealm.TravelBeside(Task.TerritoryId, Task.Position!.Value, Task.DataId!.Value, Spots, options);
+                _route = mappingTheRealm.TravelBeside(Task.TerritoryId, Task.Position!.Value, Task.DataId!.Value, Spots, options, questMount);
                 return;
             }
 
@@ -381,7 +400,13 @@ internal static class Travel
         // A drop leaves the NPC behind.
         internal static bool HasCompany(Task task, bool escort) => escort || task.Walk && (task.Leader != null || task.StayInZone);
 
-        internal static bool Stands(Task task) =>
+        // The game's own spots can hang above the ground or a cut-off ledge (3461, 98).
+        internal static bool Snaps(Task task) => task is { DataId: null, Position: not null, Range: 0 };
+
+        // MappingTheRealm measures the way to a spot with jumps, also when the trip can't use them.
+        // The walk to a spot ends the ride, and items and actions still need a society's quest mount (3061).
+        internal static bool Stands(Task task, bool withoutJumps = false, bool questMount = false) =>
+            !withoutJumps && (!questMount || task.StandWithin >= StandingSpot.Farthest) &&
             task is { DataId: >= 1_000_000 and < 2_000_000, Position: not null, Range: 0, Walk: false };
 
         private bool StandsBeside() =>
@@ -395,7 +420,7 @@ internal static class Travel
                 Vector3.Distance(here, npc) > StandingSpot.LookRange)
                 return [];
             return StandingSpot.Around(npc, here, StandingSpot.Others(objectTable, here), mappingTheRealm.GetFloor,
-                spot => StandingSpot.Sees(spot, npc), StandingSpot.IsLevel, Task.StandWithin);
+                spot => StandingSpot.Sees(spot, npc), spot => StandingSpot.CanLand(spot, here), Task.StandWithin);
         }
 
         // Passing the NPC fails the step, and a resting one waits until the player is close (4798).
@@ -569,6 +594,15 @@ internal static class Travel
                 _missingSince ??= DateTime.Now;
                 if (AwaitTarget(gameFunctions.FindObjectByDataId(target)?.IsTargetable == true, DateTime.Now - _missingSince.Value) is { } result)
                     return result;
+            }
+
+            if (_route is { IsFaulted: true } walled && !_mayJump &&
+                MappingTheRealmIpc.FailureCode(walled.Exception) == MappingTheRealmIpc.NoRoute)
+            {
+                _mayJump = true;
+                logger.LogInformation("No way to the fight without jumps, allowing them: {Reason}", walled.Exception!.GetBaseException().Message);
+                Restart(TimeSpan.Zero);
+                return ETaskResult.StillRunning;
             }
 
             if (_route is { IsFaulted: true } unreached && !_needsJumps && !_withoutJumps &&

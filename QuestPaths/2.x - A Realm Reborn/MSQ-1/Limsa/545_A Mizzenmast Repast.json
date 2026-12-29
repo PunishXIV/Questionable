@@ -28,6 +28,9 @@
       "TerritoryId": 177,
       "Steps": [
         {
+          "InteractionType": "EquipRecommended"
+        },
+        {
           "DataId": 1002694,
           "Position": [-0.045776367, 1.6001425, -7.0039062],
           "TerritoryId": 198,

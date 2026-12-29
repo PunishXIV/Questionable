@@ -1,2 +1,5 @@
-- Bug fix: "Take Me to Your Leader" no longer stops with "Lost the NPC". Questionable now follows closely enough for the NPC to keep walking. -Kage
-- Bug fix: "An Ore-ful Lot" no longer gets stuck at the end of the walk. Questionable now stays right behind the NPC and stops where the walk ends. -Kage
+- Bug fix: 22 quests, like "Hematophagic Harassment" and "Drink Your Beans, Dear", had a wrong spot to go to, most of them high above the ground. Questionable could fail to find a route there if you can't fly yet. -Kage
+- Bug fix: "The Coeurl and the Colossus" no longer stops after the raid with "No path for sequence 4". -Kage
+- Bug fix: "Violence of the Clams" no longer gets stuck trying to go back to the clams at the end. -Kage
+- Bug fix: After "A Mizzenmast Repast" and "A Royal Reception", your own gear goes back on instead of what the quest made you wear. -Kage
+- Bug fix: In "Acting the Part", Questionable could stop just outside the spot where the enemies appear and then keep waiting. It now goes to the middle of it. -Kage

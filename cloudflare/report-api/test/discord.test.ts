@@ -3,7 +3,8 @@ import { createScheduledController } from "cloudflare:test";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import worker from "../src/index";
 import {
-  type DailyCounts, isSummaryTime, notifyZip, postDailySummary, statusGroups, summaryMessage, type ZipNotice, zipMessage,
+  type DailyCounts, isSummaryTime, newlyVerified, notifyZip, postDailySummary, statusGroups, summaryMessage, verifiedMessage,
+  type ZipNotice, zipMessage,
 } from "../src/discord";
 import { postZip, ZIPS_PER_PROBLEM } from "../src/logs";
 import type { PathStatus } from "../src/status";
@@ -194,6 +195,38 @@ describe("daily summary", () => {
       problems: 0, worked: 3, zips: 0, problemQuests: [], errorGroups: [], mtrGroups: [], issues: 0, review: 1, verified: 2,
     };
     expect(summaryMessage(counts).embeds[0].fields).toHaveLength(2);
+  });
+});
+
+describe("verified paths", () => {
+  const path = (values: Partial<PathStatus>): PathStatus => ({
+    worked: 0, total: 0, recentWorked: 0, recentProblems: 0, lastReportAt: NOW, lastWorkedAt: null, fifthWorkedAt: null,
+    lastProblemAt: null, lastProblemVersion: null, verifiedAt: null, repeatStopAt: null, ...values,
+  });
+
+  it("names a quest once, when one of its paths turns verified", () => {
+    const good = path({ fifthWorkedAt: NOW });
+    const before = { "1": { a: path({}) }, "2": { a: good }, "3": { a: path({ lastProblemAt: NOW, fifthWorkedAt: NOW }) }, "4": { a: path({}) } };
+    const after = { "1": { a: good }, "2": { a: good, b: path({}) }, "3": { a: good }, "4": { a: path({}) }, "5": { a: path({ verifiedAt: NOW }) } };
+    expect(newlyVerified({ at: NOW, quests: before }, { at: NOW, quests: after })).toEqual(["1", "3", "5"]);
+  });
+
+  it("cuts a long list short", () => {
+    const [embed] = verifiedMessage(Array.from({ length: 43 }, (_, i) => String(i))).embeds;
+    expect(embed.title).toBe("43 paths verified");
+    expect(String(embed.description).split("\n").slice(-2)).toEqual(["39", "and 3 more"]);
+  });
+
+  it("posts from the status refresh, and only once", async () => {
+    const refresh = () => worker.scheduled(createScheduledController({ scheduledTime: Date.now(), cron: "5,15,25,35,45,55 * * * *" }), withWebhook());
+    const sent = mockFetch();
+    await refresh();
+    await env.DB.batch(["a", "b", "c", "d", "e"].map(character => env.DB.prepare(`INSERT INTO reports (character, quest_id, path_hash, worked, created_at)
+      VALUES (?, '1189', '1111111111111111', 1, ?)`).bind(character, Date.now())));
+    await refresh();
+    await refresh();
+
+    expect(sent.map(s => [s.body.embeds[0].title, s.body.embeds[0].description])).toEqual([["Path verified", "The Lotus Stand (1189)"]]);
   });
 });
 

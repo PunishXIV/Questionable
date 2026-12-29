@@ -301,7 +301,9 @@ internal sealed partial class ActiveQuestComponent
         if (questController.CurrentTaskState is { Length: > 0 } taskState)
             return (taskState, true);
         if (!questController.IsRunning)
-            return (questController.DebugState is { Length: > 0 } idleState ? idleState : _L("Not started yet"), false);
+            return questController.DebugState is { Length: > 0 } idleState ? (idleState, false)
+                : IsActive ? (_L("Busy"), true)
+                : (_L("Not started yet"), false);
         if (movementController.IsPathRunning && step != null && questStepsComponent.Where(step) is { Length: > 0 } where)
             return (_LF("Walking to {0}", where), true);
         if (questController.DebugState is { Length: > 0 } debugState)
@@ -1004,6 +1006,8 @@ internal sealed partial class ActiveQuestComponent
             (text, color) = (_L("Stopping"), QstTheme.Amber);
         else if (questController.IsRunning)
             (text, color) = (_L("Running"), QstTheme.Success);
+        else if (IsActive)
+            (text, color) = (_L("Busy"), QstTheme.Accent);
         else
             (text, color) = (_L("Idle"), QstTheme.TextMuted);
 

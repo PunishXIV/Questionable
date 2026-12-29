@@ -493,6 +493,23 @@ public sealed class QuestFunctionsTests
         Assert.Equal(new QuestId(701), _functions.GetCurrentQuestInternal(allowNewMsq: true).CurrentQuest);
     }
 
+    [Theory]
+    [InlineData(Job.ACN, 108, 109)]
+    [InlineData(Job.MRD, 108, 108)]
+    [InlineData(Job.ADV, 108, 108)]
+    [InlineData(Job.ACN, 10, 10)]
+    public void MainScenario_FitsFirstClass(Job firstClass, ushort shown, ushort expected)
+    {
+        GuideShows(10);
+        _catalog.Add(TestQuestInfo.Create(108, mainScenario: true).With(nameof(QuestInfo.ClassUnlock), Job.MRD));
+        _catalog.Add(TestQuestInfo.Create(109, mainScenario: true).With(nameof(QuestInfo.ClassUnlock), Job.ACN));
+        _state.Guide = new(EScenarioGuideState.Ready, shown);
+        _state.FirstClass = (byte)firstClass;
+
+        Assert.Equal(new QuestId(expected), _functions.GetMainScenarioQuest().Item1.CurrentQuest);
+        Assert.Equal(new QuestId(expected), _functions.GetCurrentQuest().CurrentQuest);
+    }
+
     [Fact]
     public void MainScenario_SkipsDoneOrHidden()
     {

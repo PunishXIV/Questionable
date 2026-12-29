@@ -41,6 +41,19 @@ public sealed class QuestDeathRecoveryTests
         Assert.Empty(host.Effects);
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void DoneStep_StillGetsUp(bool waitsForStage)
+    {
+        var host = new RecoveryHost { IsUnconscious = true, WaitsForStage = waitsForStage };
+
+        Assert.Equal(waitsForStage, host.Recovery.Update(host));
+
+        Assert.Equal(waitsForStage, host.Recovery.IsRecovering);
+        Assert.Equal(waitsForStage, host.Effects.Contains("confirm-return"));
+    }
+
     [Fact]
     public void ClosedWindow_KeepsManualRecovery()
     {
@@ -127,6 +140,7 @@ public sealed class QuestDeathRecoveryTests
         public bool IsManual { get; set; }
         public bool IsQuestWindowOpen { get; set; } = true;
         public bool HasQueuedTasks { get; set; }
+        public bool WaitsForStage { get; set; }
         public bool IsLoggedIn { get; set; } = true;
         public bool IsUnconscious { get; set; }
         public bool ProviderHandlesDeath { get; set; }

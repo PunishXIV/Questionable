@@ -169,12 +169,13 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
         return Track(() => _pathToArea(territoryId, center, radius, withHeight, options));
     }
 
-    public Task TravelBeside(uint territoryId, Vector3 npc, uint dataId, Func<IEnumerable<Vector3>> look, MovementOptions? options)
+    public Task TravelBeside(uint territoryId, Vector3 npc, uint dataId, Func<IEnumerable<Vector3>> look, MovementOptions? options,
+        bool keepMount = false)
     {
         _beside = new();
         CancellationToken token = _beside.Token;
         _logger.LogDebug("Asking MappingTheRealm for a spot near {Npc} in T{TerritoryId}", npc.ToString("G5", CultureInfo.InvariantCulture), territoryId);
-        MovementOptions route = Options(options);
+        MovementOptions route = Options(options, keepMount);
         LastCall = "PathToInteractable";
         return Track(() => Svc.Framework.Run(() => StandingSpot.Walk(
             () => Track(() => _pathToInteractable(territoryId, npc, dataId, 0, route)),
@@ -289,6 +290,7 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     {
         public bool? ReplaceOwnRoute { get; init; }
         public bool? QueueIfBusy { get; init; }
+        public float? MaxGroundSnapDistance { get; init; }
         public bool? StayInZone { get; init; }
         public bool? LandAndDismount { get; init; }
         public bool? UseMount { get; init; }

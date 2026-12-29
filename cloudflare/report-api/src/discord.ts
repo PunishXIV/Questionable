@@ -7,6 +7,7 @@ const RECENT_MS = 30 * DAY_MS;
 const MAX_ERROR_LENGTH = 1000;
 const TOP_QUESTS = 5;
 const TOP_ERRORS = 3;
+const MAX_VERIFIED = 40;
 const NAME_TIMEOUT_MS = 3000;
 const SUMMARY_TIME_ZONE = "Europe/Brussels";
 const LOCAL_HOUR = new Intl.DateTimeFormat("en-GB", { timeZone: SUMMARY_TIME_ZONE, hour: "2-digit", hourCycle: "h23" });
@@ -17,6 +18,7 @@ export function isSummaryTime(at: number): boolean {
 
 const RED = 0xe5484d;
 const AMBER = 0xf5a524;
+const GREEN = 0x30a46c;
 const BLURPLE = 0x5865f2;
 
 export interface DiscordMessage {
@@ -35,6 +37,11 @@ export interface ZipNotice {
   territory: number | null;
   task: string | null;
   error: string | null;
+}
+
+export interface StatusBody {
+  at: number;
+  quests: Record<string, Record<string, PathStatus>>;
 }
 
 export interface DailyCounts {
@@ -119,25 +126,52 @@ export function zipMessage(zip: ZipNotice, names: Record<string, string> = {}): 
   });
 }
 
-// The status page's rules (evaluate() in dashboard.ts), on each quest's newest path.
+// The status page's rules (evaluate() in dashboard.ts).
+function pathState(s: PathStatus, now: number): "issues" | "review" | "verified" | null {
+  const recent = (at: number | null) => at !== null && at >= now - RECENT_MS;
+  if (s.lastReportAt === null && s.verifiedAt === null && s.repeatStopAt === null) {
+    return null;
+  }
+  if (recent(s.lastProblemAt) || recent(s.repeatStopAt)) {
+    return "issues";
+  }
+  return recent(s.verifiedAt) || recent(s.fifthWorkedAt) ? "verified" : "review";
+}
+
+// Per path: a quest's newest path switches between versions, and would turn verified again and again.
+export function newlyVerified(before: StatusBody, after: StatusBody): string[] {
+  const verified = ({ at, quests }: StatusBody, quest: string, path: string) => {
+    const status = quests[quest]?.[path];
+    return status !== undefined && pathState(status, at) === "verified";
+  };
+  return Object.keys(after.quests).filter(quest =>
+    Object.keys(after.quests[quest]).some(path => verified(after, quest, path) && !verified(before, quest, path)));
+}
+
+export function verifiedMessage(quests: string[], names: Record<string, string> = {}): DiscordMessage {
+  const lines = quests.slice(0, MAX_VERIFIED).map(quest => questLabel(quest, names));
+  if (quests.length > MAX_VERIFIED) {
+    lines.push(`and ${quests.length - MAX_VERIFIED} more`);
+  }
+  return message({
+    title: quests.length === 1 ? "Path verified" : `${quests.length} paths verified`,
+    url: DASHBOARD_URL,
+    color: GREEN,
+    description: lines.join("\n"),
+  });
+}
+
+// Counts each quest's newest path.
 export function statusGroups(quests: Record<string, Record<string, PathStatus>>, now: number, all: string[] = []):
   { issues: number; review: number; verified: number } {
-  const cutoff = now - RECENT_MS;
-  const recent = (at: number | null) => at !== null && at >= cutoff;
   // A quest nobody has reported still needs verification.
   const counts = { issues: 0, review: all.filter(quest => !(quest in quests)).length, verified: 0 };
   for (const paths of Object.values(quests)) {
     const s = Object.values(paths).sort((a, b) =>
       (b.lastReportAt ?? b.verifiedAt ?? 0) - (a.lastReportAt ?? a.verifiedAt ?? 0))[0];
-    if (!s || (s.lastReportAt === null && s.verifiedAt === null && s.repeatStopAt === null)) {
-      continue;
-    }
-    if (recent(s.lastProblemAt) || recent(s.repeatStopAt)) {
-      counts.issues++;
-    } else if (recent(s.verifiedAt) || recent(s.fifthWorkedAt)) {
-      counts.verified++;
-    } else {
-      counts.review++;
+    const state = s && pathState(s, now);
+    if (state) {
+      counts[state]++;
     }
   }
   return counts;
@@ -236,6 +270,21 @@ export async function notifyZip(env: Env, zip: ZipNotice): Promise<void> {
   }
   try {
     await send(env, zipMessage(zip, await questNames([zip.quest])));
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Compares the stored status with the one that replaces it.
+export async function postVerified(env: Env, before: string, after: string): Promise<void> {
+  if (!env.DISCORD_WEBHOOK_URL) {
+    return;
+  }
+  try {
+    const quests = newlyVerified(JSON.parse(before), JSON.parse(after));
+    if (quests.length > 0) {
+      await send(env, verifiedMessage(quests, await questNames(quests.slice(0, MAX_VERIFIED))));
+    }
   } catch (error) {
     console.error(error);
   }

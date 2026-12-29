@@ -274,8 +274,19 @@ internal sealed class QuestFunctions
         if (guide.State == EScenarioGuideState.Loading)
             return (QuestReference.NoQuest(MainScenarioQuestState.LoadingScreen), _L("Loading the Main Scenario Guide"));
 
-        QuestId currentQuest = new(guide.QuestId);
+        QuestId currentQuest = OwnStartQuest(new(guide.QuestId));
         return (new(currentQuest, state.GetQuestSequence(currentQuest.Value), MainScenarioQuestState.Available), $"sq: {currentQuest}");
+    }
+
+    // The game's guide can name another starting class's quest first, which this character never gets (108 for an arcanist).
+    private QuestId OwnStartQuest(QuestId questId)
+    {
+        Job firstClass = (Job)state.FirstClass;
+        return firstClass != Job.ADV && catalog.TryGetQuestInfo(questId, out IQuestInfo? info) &&
+               info is QuestInfo { ClassUnlock: not Job.ADV } &&
+               catalog.MainScenarioQuests.FirstOrDefault(x => x.ClassUnlock == firstClass)?.QuestId is QuestId own
+            ? own
+            : questId;
     }
 
     public (IQuestInfo Quest, short PlayerLevel)? LevelLockedMainScenario()

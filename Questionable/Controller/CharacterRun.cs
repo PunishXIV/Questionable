@@ -251,7 +251,7 @@ internal sealed class CharacterRun : IDisposable
                     return;
                 }
 
-                if (_clientState.IsLoggedIn && !IsPlayerReady())
+                if (_clientState.IsLoggedIn && (!IsPlayerReady() || _condition[ConditionFlag.InCombat]))
                     return;
 
                 if (_lifestream.ChangeCharacter(target.Name, target.World))

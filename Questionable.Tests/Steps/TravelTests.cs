@@ -36,6 +36,12 @@ public sealed class TravelTests
         Assert.Equal(travels, factory.CreateAllTasks(quest, sequence, step).Any());
     }
 
+    [Theory]
+    [InlineData(EInteractionType.Interact, false)]
+    [InlineData(EInteractionType.Combat, true)]
+    public void WayToFight_AvoidsJumps(EInteractionType type, bool expected) =>
+        Assert.Equal(expected, Travel.LeadsToFight(new QuestStep { InteractionType = type }));
+
     [Fact]
     public void LostMount_FindsIssuer()
     {
@@ -150,6 +156,19 @@ public sealed class TravelTests
     public void TriesAgain_OnlyBrokenInZone(string? failure, bool inStepZone, bool expected) =>
         Assert.Equal(expected, Travel.Executor.TriesAgain(failure, inStepZone));
 
+    [Theory]
+    [InlineData(EInteractionType.Interact, true)]
+    [InlineData(EInteractionType.CompleteQuest, true)]
+    [InlineData(EInteractionType.UseItem, false)]
+    [InlineData(EInteractionType.Emote, false)]
+    public void QuestMount_StandsOnlyToTalk(EInteractionType type, bool expected)
+    {
+        Travel.Task task = new(148, Vector3.Zero, 1058442, StandWithin: Travel.StandRange(new QuestStep { InteractionType = type }));
+
+        Assert.True(Travel.Executor.Stands(task));
+        Assert.Equal(expected, Travel.Executor.Stands(task, questMount: true));
+    }
+
     [Fact]
     public void Stands_NeedsPosition() =>
         Assert.False(Travel.Executor.Stands(new Travel.Task(153, null, 1006751)));
@@ -181,6 +200,38 @@ public sealed class TravelTests
     public void InteractTarget_OnlyWhereTheTargetMatters(EInteractionType type, EEnemySpawnType? spawn, bool byId) =>
         Assert.Equal(byId ? 1007541u : null,
             Travel.InteractTarget(new QuestStep { InteractionType = type, EnemySpawnType = spawn, DataId = 1007541 }));
+
+    [Theory]
+    [InlineData(EInteractionType.UseItem, 2001983u, true, true)]
+    [InlineData(EInteractionType.Combat, 2003039u, true, true)]
+    [InlineData(EInteractionType.UseItem, 1005818u, true, false)]
+    [InlineData(EInteractionType.UseItem, 2001983u, false, false)]
+    public void GroundSpot_TravelsToPosition(EInteractionType type, uint dataId, bool ground, bool byPosition)
+    {
+        QuestStep step = new(type, dataId, Vector3.One, 154) { GroundTarget = ground, EnemySpawnType = EEnemySpawnType.AfterItemUse };
+
+        Assert.Equal(byPosition ? null : dataId, Travel.InteractTarget(step));
+        Assert.Equal(byPosition ? 2f : 0f, Travel.StopRange(new QuestSequence { Steps = [step] }, step));
+        Assert.True(Travel.RedoAfterFight(step));
+    }
+
+    [Fact]
+    public void GroundSpot_NeedsPosition() =>
+        Assert.Equal(2003039u, Travel.InteractTarget(new QuestStep(EInteractionType.UseItem, 2003039, null, 152) { GroundTarget = true }));
+
+    [Theory]
+    [InlineData(EInteractionType.UseItem, null, 395u, true)] // 1516
+    [InlineData(EInteractionType.Combat, EEnemySpawnType.AfterItemUse, 2889u, true)] // 1391
+    [InlineData(EInteractionType.Combat, EEnemySpawnType.AfterInteraction, 5542u, false)]
+    [InlineData(EInteractionType.Interact, null, 9513u, false)]
+    [InlineData(EInteractionType.UseItem, null, 1005818u, false)]
+    public void ItemOnEnemy_TravelsToPosition(EInteractionType type, EEnemySpawnType? spawn, uint dataId, bool byPosition)
+    {
+        QuestStep step = new(type, dataId, Vector3.One, 155) { EnemySpawnType = spawn };
+
+        Assert.Equal(byPosition ? null : dataId, Travel.InteractTarget(step));
+        Assert.True(Travel.RedoAfterFight(step));
+    }
 
     [Theory]
     [InlineData(EInteractionType.AttuneAetherCurrent, 300u, true)]
@@ -255,6 +306,16 @@ public sealed class TravelTests
         Assert.Equal(expected, Travel.StopRange(new QuestSequence(), new QuestStep { InteractionType = type, DataId = 1, StopDistance = distance }));
 
     [Theory]
+    [InlineData(EAction.BuffetSanuwa, null, 15f)]
+    [InlineData(EAction.Roar, null, 15f)]
+    [InlineData(EAction.Roar, 5f, 5f)]
+    [InlineData(EAction.BuffetGriffin, null, 3f)]
+    [InlineData(EAction.Cure, null, 3f)]
+    public void StopRange_UsesTheActionsRange(EAction action, float? distance, float expected) =>
+        Assert.Equal(expected, Travel.StopRange(new QuestSequence(),
+            new QuestStep { InteractionType = EInteractionType.Action, Action = action, DataId = 1, StopDistance = distance }));
+
+    [Theory]
     [InlineData(5, EEnemySpawnType.AutoOnEnterArea, 2)]
     [InlineData(6, EEnemySpawnType.AutoOnEnterArea, 0)]
     [InlineData(5, EEnemySpawnType.OverworldEnemies, 0)]
@@ -264,6 +325,19 @@ public sealed class TravelTests
         QuestSequence sequence = new() { Steps = [ambush, new QuestStep(EInteractionType.Interact, 2002170, new(objectX, 0, 0), 155)] };
 
         Assert.Equal(expected, Travel.StopRange(sequence, ambush));
+    }
+
+    [Fact]
+    public void WithoutJumps_GoesStraightToNpc() =>
+        Assert.False(Travel.Executor.Stands(new(815, Vector3.Zero, 1031035), withoutJumps: true));
+
+    [Fact]
+    public void ExactSpot_SnapsToGround()
+    {
+        Assert.True(Travel.Executor.Snaps(new(817, Vector3.One, null)));
+        Assert.False(Travel.Executor.Snaps(new(817, Vector3.One, null, 2)));
+        Assert.False(Travel.Executor.Snaps(new(817, Vector3.One, 1031035)));
+        Assert.False(Travel.Executor.Snaps(new(817, null, null)));
     }
 
     [Theory]
@@ -345,7 +419,7 @@ public sealed class TravelTests
 
         Assert.True(Travel.Executor.QuestMountOptions.UseMount);
         Assert.False(Travel.Executor.CarryOptions.UseMount);
-        Assert.False(Travel.Executor.CarryOptions.UseJumps);
+        Assert.Null(Travel.Executor.CarryOptions.UseJumps); // 4420
     }
 
     [Theory]
