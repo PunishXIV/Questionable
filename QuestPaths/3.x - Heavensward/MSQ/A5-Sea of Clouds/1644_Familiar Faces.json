@@ -9,43 +9,20 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 401,
-      "Steps": [
-        {
-          "Position": [-703.7623, -61.975857, 113.54166],
-          "InteractionType": "Emote",
-          "Emote": "lookout"
-        }
-      ]
+      "Position": [-703.7623, -61.975857, 113.54166],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 401,
-      "Steps": [
-        {
-          "Position": [-761.80145, -39.054474, 77.39858],
-          "InteractionType": "SinglePlayerDuty",
-          "Emote": "lookout",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "Position": [-761.80145, -39.054474, 77.39858],
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 401,
-      "Steps": [
-        {
-          "Comment": "1645 starts here; without Ok' Zundu you can't walk back if you leave",
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "The Sea of Clouds - Ok' Zundu"
-        },
-        {
-          "DataId": 1013089,
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

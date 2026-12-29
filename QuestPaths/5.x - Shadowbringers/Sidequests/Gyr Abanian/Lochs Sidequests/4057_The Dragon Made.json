@@ -13,28 +13,11 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 402,
-      "Steps": [
-        {
-          "DataId": 2011470,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 402,
-      "Steps": [
-        {
-          "DataId": 2011470,
-          "InteractionType": "UseItem",
-          "ItemId": 2001992
-        },
-        {
-          "DataId": 2011470,
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

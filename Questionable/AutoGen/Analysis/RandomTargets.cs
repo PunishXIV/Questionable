@@ -8,7 +8,7 @@ internal sealed partial class RandomTargets
 {
     private const string TableSuffix = "RANDOM_SELECT_TABLE";
 
-    private readonly Dictionary<byte, Roll> _stages = [];
+    private readonly Dictionary<byte, List<Roll>> _stages = [];
 
     private sealed record Roll(int Variable, bool High, IReadOnlyList<HashSet<uint>> Rows);
 
@@ -41,18 +41,23 @@ internal sealed partial class RandomTargets
             else if (name.StartsWith("SEQ_", StringComparison.Ordinal))
                 stage = symbols.SequenceValue(name);
             else if (stage is { } own && variable.Success && tables.TryGetValue(name, out HashSet<uint>[]? rows))
-                _stages.TryAdd(own, new Roll(variable.Groups[1].Value[0] - 'A', variable.Groups[2].Value is "H", rows));
+            {
+                if (!_stages.TryGetValue(own, out List<Roll>? rolls))
+                    _stages[own] = rolls = [];
+                rolls.Add(new Roll(variable.Groups[1].Value[0] - 'A', variable.Groups[2].Value is "H", rows));
+            }
         }
     }
 
     internal bool Covers(byte stage) => _stages.ContainsKey(stage);
 
-    internal int PicksIn(byte stage) => _stages.TryGetValue(stage, out Roll? roll) ? roll.Rows.Max(x => x.Count) : 0;
+    internal int PicksIn(byte stage) => _stages.TryGetValue(stage, out List<Roll>? rolls) ? rolls.SelectMany(x => x.Rows).Max(x => x.Count) : 0;
 
     // Empty for a target that always counts.
     internal IList<IList<QuestWorkValue>?> Of(byte stage, uint target)
     {
-        if (!_stages.TryGetValue(stage, out Roll? roll))
+        // Two to-dos of one stage can each have a roll of their own (3052).
+        if (_stages.GetValueOrDefault(stage)?.Find(x => x.Rows.Any(y => y.Contains(target))) is not { } roll)
             return [];
 
         QuestWorkValue[] rolls =
@@ -60,7 +65,7 @@ internal sealed partial class RandomTargets
             .. Enumerable.Range(0, roll.Rows.Count).Where(x => roll.Rows[x].Contains(target)).Select(x => (byte)(x + 1))
                 .Select(x => new QuestWorkValue(roll.High ? x : null, roll.High ? null : x, EQuestWorkMode.Exact)),
         ];
-        return rolls.Length == 0 ? [] : [.. Enumerable.Range(0, 6).Select(x => x == roll.Variable ? rolls : null)];
+        return [.. Enumerable.Range(0, 6).Select(x => x == roll.Variable ? rolls : null)];
     }
 
     private static Dictionary<string, HashSet<uint>[]> Tables(LuaProto script, QuestSymbols symbols)

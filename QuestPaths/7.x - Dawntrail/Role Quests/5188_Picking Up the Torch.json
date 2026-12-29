@@ -13,14 +13,8 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "Position": [146.12386, 4, -23.562449],
-          "InteractionType": "Emote",
-          "Emote": "angry"
-        }
-      ]
+      "Position": [146.12386, 4, -23.562449],
+      "Steps": []
     },
     {
       "Sequence": 3,

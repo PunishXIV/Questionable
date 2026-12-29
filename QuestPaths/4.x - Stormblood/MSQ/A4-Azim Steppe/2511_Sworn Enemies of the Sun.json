@@ -13,19 +13,8 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 622,
-      "Steps": [
-        {
-          "DataId": 1023348,
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 2782
-        },
-        {
-          "Position": [-136.6883, 15.660965, 579.51746],
-          "InteractionType": "Emote",
-          "Emote": "lookout"
-        }
-      ]
+      "Position": [-136.6883, 15.660965, 579.51746],
+      "Steps": []
     },
     {
       "Sequence": 3,

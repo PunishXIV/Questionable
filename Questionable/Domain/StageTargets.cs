@@ -305,8 +305,11 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
     {
         Listener[] here = [.. listeners.Where(x => x.Stage == stage && x.Id != 0)];
         Listener[] wanted = [.. here.Where(x => x.Todo != Bystander)];
-        return use.Known && !here.Any(x => IsEnemy(x.Id)) && wanted.Length > 0 && wanted.All(x => x.Id == NoTarget) && markers.Distinct().ToArray() is [var spot]
-            ? new StageTarget(EInteractionType.Interact, 0, spot.TerritoryId, spot.Position) { Todo = wanted[0].Todo }.With(use) : null;
+        return use.Known && !here.Any(x => IsEnemy(x.Id)) && markers.Distinct().ToArray() is [var spot] &&
+               wanted.FirstOrDefault(x => x.Id == NoTarget) is { Id: not 0 } own &&
+               // The item goes to someone who also has something to say about it (4322).
+               wanted.All(x => x.Id == NoTarget || (use.Kind == EUse.Item && x is { Id: >= FirstNpc and < FirstObject, Use: 1 } && x.Id == spot.Id && x.Todo == own.Todo))
+            ? new StageTarget(EInteractionType.Interact, 0, spot.TerritoryId, spot.Position) { Todo = own.Todo }.With(use) : null;
     }
 
     private Use UseOf(ushort questId, byte stage, uint id) => uses.For(questId).FirstOrDefault(x => x.Sequence == stage && x.DataId == id);

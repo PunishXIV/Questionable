@@ -97,6 +97,19 @@ public sealed class StageTargetsTests
         Assert.Null(AtSpot(2, [.. listed, new(2, 255, 300, 5)], spot, use));
     }
 
+    [Theory]
+    [InlineData(0, 1, true)]
+    [InlineData(1, 1, false)]
+    [InlineData(0, 2, false)]
+    public void ItemForPerson_UsedWhereTheyStand(byte todo, byte code, bool used)
+    {
+        Use use = new(2, NoTarget, EUse.Item) { ItemId = 2_000_555 };
+
+        StageTarget? found = AtSpot(2, [new(2, todo, Npc, code), new(2, 0, NoTarget, 8)], [new(2, Npc, 132, Here)], use);
+
+        Assert.Equal(used ? new StageTarget(EInteractionType.UseItem, 0, 132, Here) { ItemId = 2_000_555 } : null, found);
+    }
+
     [Fact]
     public void SeveralSpots_FightOwnEnemies()
     {

@@ -57,7 +57,7 @@ internal sealed class QuestUses(QuestGameData gameData)
         Dictionary<string, string> texts = Texts(quest);
         LuaProto? script = gameData.LoadScript(quest, out _);
         QuestFacts facts = new(
-            [.. quest.QuestListenerParams.Select(x => (x.Listener, x.ActorSpawnSeq, x.QuestUInt8A))],
+            [.. quest.QuestListenerParams.Select(x => (x.Listener, x.ActorSpawnSeq, x.QuestUInt8A, x.ActorDespawnSeq))],
             symbols,
             Todos(quest, texts),
             texts,
@@ -110,15 +110,15 @@ internal sealed class QuestUses(QuestGameData gameData)
                         use = use with { Action = (EAction)id };
                     break;
 
-                case EUse.Emote when dataId == StageTargets.NoTarget:
-                    if (Only(Values(facts.Symbols, facts.Symbols.Keys, IsEmote)) is { } own && Enum.IsDefined((EEmote)own))
-                        use = use with { Emote = (EEmote)own };
-                    break;
-
                 case EUse.Emote:
-                    List<EEmote> emotes = [.. todos.SelectMany(x => EmotesIn(x, emote)).Distinct().Take(2)];
-                    if (emotes.Count == 1)
-                        use = use with { Emote = emotes[0] };
+                    EEmote? named = Only(todos.SelectMany(x => EmotesIn(x, emote))) ??
+                                    Only(facts.Todos.Where(x => target.Any(y => y.Code == 2 && y.Todo == x.Index)).SelectMany(x => EmotesIn(x.Text, emote)));
+                    // The to-do can name another emote than the script takes (2384); the script's can also belong to another stage (3090).
+                    if ((named != null || dataId == StageTargets.NoTarget) &&
+                        Only(Values(facts.Symbols, facts.Symbols.Keys, IsEmote)) is { } own && Enum.IsDefined((EEmote)own) &&
+                        (named == null || !facts.Todos.Any(x => EmotesIn(x.Text, emote).Contains((EEmote)own))))
+                        named = (EEmote)own;
+                    use = use with { Emote = named };
                     break;
 
                 case EUse.Say:
@@ -148,6 +148,8 @@ internal sealed class QuestUses(QuestGameData gameData)
         List<uint> distinct = [.. values.Where(x => x != 0).Distinct().Take(2)];
         return distinct.Count == 1 ? distinct[0] : null;
     }
+
+    private static EEmote? Only(IEnumerable<EEmote> emotes) => emotes.Distinct().Take(2).ToArray() is [var only] ? only : null;
 
     private static IEnumerable<uint> Values(IReadOnlyDictionary<string, uint> symbols, IEnumerable<string> names,
         Func<string, uint, bool> wanted) =>
@@ -207,7 +209,7 @@ internal sealed class QuestUses(QuestGameData gameData)
         return texts;
     }
 
-    private static List<(byte Sequence, string Text)> Todos(Quest quest, Dictionary<string, string> texts)
+    private static List<(byte Sequence, string Text, byte Index)> Todos(Quest quest, Dictionary<string, string> texts)
     {
         // A quest battle has to-dos of its own in the same sheet (350).
         string own = $"TEXT_{quest.Id.ExtractText().ToUpperInvariant()}_TODO_";
@@ -218,11 +220,11 @@ internal sealed class QuestUses(QuestGameData gameData)
                 byIndex[index] = value;
         }
 
-        List<(byte, string)> todos = [];
+        List<(byte, string, byte)> todos = [];
         for (int i = 0; i < quest.TodoParams.Count; i++)
         {
             if (byIndex.TryGetValue(i, out string? text))
-                todos.Add((quest.TodoParams[i].ToDoCompleteSeq, text));
+                todos.Add((quest.TodoParams[i].ToDoCompleteSeq, text, (byte)i));
         }
 
         return todos;
@@ -302,9 +304,9 @@ internal readonly record struct Use(byte Sequence, uint DataId, EUse Kind)
 }
 
 internal sealed record QuestFacts(
-    IReadOnlyList<(uint Listener, byte Sequence, byte Code)> Listeners,
+    IReadOnlyList<(uint Listener, byte Sequence, byte Code, byte Todo)> Listeners,
     IReadOnlyDictionary<string, uint> Symbols,
-    IReadOnlyList<(byte Sequence, string Text)> Todos,
+    IReadOnlyList<(byte Sequence, string Text, byte Index)> Todos,
     IReadOnlyDictionary<string, string> Texts,
     IReadOnlyList<IReadOnlySet<string>> Functions,
     IReadOnlyList<UsableItems.Pair> Usable)

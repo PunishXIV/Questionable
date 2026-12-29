@@ -67,7 +67,7 @@ internal static class ImplicitSteps
         // A place, a battle or a setting can't say which of several targets it is for.
         if (targets.Count == 0 || (targets.Count > 1 && (sequence.Position != null || sequence.SinglePlayerDutyOptions != null || HasSettings(sequence))))
             return false;
-        if (sequence.SinglePlayerDutyOptions != null && targets[0].Type is not (EInteractionType.Interact or EInteractionType.UseItem or EInteractionType.WalkTo))
+        if (sequence.SinglePlayerDutyOptions != null && targets[0].Type is not (EInteractionType.Interact or EInteractionType.UseItem or EInteractionType.WalkTo or EInteractionType.Emote))
             return false;
         if (sequence.DutyOptions != null && sequence.DutyOptions.ContentFinderConditionId != targets[0].Duty)
             return false;
@@ -75,7 +75,11 @@ internal static class ImplicitSteps
             return false;
 
         foreach (QuestStep step in setup)
+        {
             step.Mount ??= sequence.Mount;
+            step.DialogueChoices = [.. step.DialogueChoices, .. sequence.DialogueChoices.Where(x => x.DataId != null && x.DataId == step.DataId)];
+        }
+
         sequence.Steps.AddRange(setup);
         List<StageTarget> left = [.. targets.Select(x => x with { Position = sequence.Position ?? x.Position })];
         targets = [.. left];

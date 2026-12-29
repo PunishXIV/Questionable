@@ -22,14 +22,8 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 2000297,
-          "Mount": false,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Mount": false,
+      "Steps": []
     },
     {
       "Sequence": 5,
@@ -37,17 +31,11 @@
     },
     {
       "Sequence": 6,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 2000299,
-          "Mount": false,
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "Mount": false,
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 7,

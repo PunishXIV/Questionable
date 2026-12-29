@@ -16,9 +16,9 @@ public sealed class QuestUsesTests
 
     private static QuestFacts Facts(byte code, Dictionary<string, uint>? symbols = null, string todo = "",
         Dictionary<string, string>? texts = null, params string[][] functions) =>
-        new([(Npc, 2, 1), (Npc, 2, code)],
+        new([(Npc, 2, 1, 255), (Npc, 2, code, 0)],
             new Dictionary<string, uint>(symbols ?? new Dictionary<string, uint>()) { ["ACTOR0"] = Npc },
-            [(2, todo)],
+            [(2, todo, 0)],
             texts ?? new Dictionary<string, string>(),
             [.. functions.Select(x => (IReadOnlySet<string>)x.ToHashSet())], []);
 
@@ -76,11 +76,37 @@ public sealed class QuestUsesTests
     [Fact]
     public void EmoteWithoutTarget_ById()
     {
-        QuestFacts facts = new([(StageTargets.NoTarget, 2, 2)], new Dictionary<string, uint> { ["EMOTE0"] = (uint)EEmote.Wave },
-            [(2, "Use /slap here.")], new Dictionary<string, string>(), [], []);
+        QuestFacts facts = new([(StageTargets.NoTarget, 2, 2, 0)], new Dictionary<string, uint> { ["EMOTE0"] = (uint)EEmote.Wave },
+            [(2, "Use /slap here.", 0)], new Dictionary<string, string>(), [], []);
 
         Assert.Equal(EEmote.Wave, Single(facts).Emote);
-        Assert.False(Single(facts with { Symbols = new Dictionary<string, uint>() }).Known);
+        Assert.Equal(EEmote.Slap, Single(facts with { Symbols = new Dictionary<string, uint>() }).Emote);
+        Assert.False(Single(facts with { Symbols = new Dictionary<string, uint>(), Todos = [(2, "Look around.", 0)] }).Known);
+    }
+
+    [Fact]
+    public void Emote_ScriptBeatsTodoText()
+    {
+        Dictionary<string, uint> symbols = new() { ["EMOTE0"] = (uint)EEmote.Wave };
+
+        Assert.Equal(EEmote.Wave, Single(Facts(2, symbols, todo: "Perform a /slap never seen before.")).Emote);
+        Assert.False(Single(Facts(2, symbols, todo: "Search for the miners.")).Known);
+    }
+
+    [Fact]
+    public void ScriptEmoteOfOtherStage_Ignored()
+    {
+        QuestFacts facts = Facts(2, new() { ["EMOTE0"] = (uint)EEmote.Rally }) with { Todos = [(2, "Use /slap here.", 0), (3, "Use /rally here.", 1)] };
+
+        Assert.Equal(EEmote.Slap, Single(facts).Emote);
+    }
+
+    [Fact]
+    public void Emote_FromOwnTodo()
+    {
+        QuestFacts facts = Facts(2) with { Todos = [(2, "Use /rally on the recruit.", 1), (2, "Use /slap on the guard.", 0)] };
+
+        Assert.Equal(EEmote.Slap, Single(facts).Emote);
     }
 
     [Fact]

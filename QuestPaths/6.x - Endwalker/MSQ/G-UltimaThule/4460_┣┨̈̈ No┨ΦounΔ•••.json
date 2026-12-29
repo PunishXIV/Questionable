@@ -9,31 +9,16 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 960,
-      "Steps": [
-        {
-          "DataId": 1041656,
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 4355
-        },
+      "DialogueChoices": [
         {
           "DataId": 1038043,
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 4354,
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "ExcelSheet": "quest/043/AktKzk001_04354",
-              "Prompt": "TEXT_AKTKZK001_04354_Q1_000_100",
-              "Answer": "TEXT_AKTKZK001_04354_A2_000_100"
-            }
-          ]
-        },
-        {
-          "DataId": 1040343,
-          "InteractionType": "Interact"
+          "Type": "List",
+          "ExcelSheet": "quest/043/AktKzk001_04354",
+          "Prompt": "TEXT_AKTKZK001_04354_Q1_000_100",
+          "Answer": "TEXT_AKTKZK001_04354_A2_000_100"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -53,24 +38,15 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 960,
-      "Steps": [
+      "DialogueChoices": [
         {
           "DataId": 2012796,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKMG111_04460_Q1_000_135",
-              "Yes": true
-            }
-          ]
-        },
-        {
-          "DataId": 1041157,
-          "InteractionType": "CompleteQuest"
+          "Type": "YesNo",
+          "Prompt": "TEXT_AKTKMG111_04460_Q1_000_135",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

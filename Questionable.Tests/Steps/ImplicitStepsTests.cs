@@ -134,6 +134,17 @@ public sealed class ImplicitStepsTests
     }
 
     [Fact]
+    public void StageAnswer_ReachesPersonOnTheWay()
+    {
+        QuestRoot root = Root("""{"Sequence":2,"DialogueChoices":[{"Type":"List","DataId":300},{"Type":"YesNo","DataId":400}],"Steps":[]}""");
+        QuestStep onTheWay = new(EInteractionType.AcceptQuest, 300, Vector3.Zero, 140);
+
+        ImplicitSteps.Fill(root, _ => [new(EInteractionType.AcceptQuest, 0, 140, default) { Setup = onTheWay }, Far]);
+
+        Assert.Equal(EDialogChoiceType.List, Assert.Single(root.QuestSequence[0].Steps[0].DialogueChoices).Type);
+    }
+
+    [Fact]
     public void ShortPlace_ReplacesMarker()
     {
         QuestRoot root = Root("""{"Sequence":2,"Position":[7,8,9],"Steps":[]}""");
@@ -390,6 +401,12 @@ public sealed class ImplicitStepsTests
         QuestStep step = root.QuestSequence[0].Steps.Single(x => x.DataId == 2003022);
         Assert.Equal(6, step.RequiredQuestVariables.Count);
         Assert.Equal([(null, (byte?)2), (null, (byte?)3), (null, (byte?)5)], step.RequiredQuestVariables[1]!.Select(x => (x.High, x.Low)));
+
+        QuestRoot both = Root("""{"Sequence":1,"Steps":[]}""");
+        Assert.True(ImplicitSteps.Fill(both, x => stages.For(3052, x)));
+        Assert.Equal([(1, null, (byte?)2, EEmote.Soothe), (1, null, (byte?)1, EEmote.Soothe), (2, (byte?)2, null, EEmote.Rally), (2, (byte?)1, null, EEmote.Rally)],
+            both.QuestSequence[0].Steps.OrderBy(x => x.DataId).Select(x => x.RequiredQuestVariables.Select((y, i) => (y, i)).Single(y => y.y != null) is var (values, variable)
+                ? (variable, values![0].High, values[0].Low, x.Emote!.Value) : default));
     }
 
     [GameDataFact]

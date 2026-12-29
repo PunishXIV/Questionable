@@ -17,52 +17,39 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1192,
-      "Steps": [
+      "DialogueChoices": [
         {
           "DataId": 2013780,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGMF110_04955_SYSTEM_000_108",
-              "Yes": true
-            },
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGMF110_04955_SYSTEM_000_109",
-              "Yes": false
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_KINGMF110_04955_SYSTEM_000_108",
+          "Yes": true
+        },
+        {
+          "DataId": 2013780,
+          "Type": "YesNo",
+          "Prompt": "TEXT_KINGMF110_04955_SYSTEM_000_109",
+          "Yes": false
         },
         {
           "DataId": 2013782,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGMF110_04955_SYSTEM_000_108",
-              "Yes": true
-            },
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGMF110_04955_SYSTEM_000_109",
-              "Yes": false
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_KINGMF110_04955_SYSTEM_000_108",
+          "Yes": true
+        },
+        {
+          "DataId": 2013782,
+          "Type": "YesNo",
+          "Prompt": "TEXT_KINGMF110_04955_SYSTEM_000_109",
+          "Yes": false
         },
         {
           "DataId": 1047955,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGMF110_04955_SYSTEM_100_120",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_KINGMF110_04955_SYSTEM_100_120",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 4,

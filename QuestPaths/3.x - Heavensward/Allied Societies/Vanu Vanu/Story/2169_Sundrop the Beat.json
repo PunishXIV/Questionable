@@ -16,15 +16,9 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 401,
-      "Steps": [
-        {
-          "Position": [-589.2831, -1.0348412, -340.14413],
-          "Mount": false,
-          "InteractionType": "Emote",
-          "Emote": "dance"
-        }
-      ]
+      "Position": [-589.2831, -1.0348412, -340.14413],
+      "Mount": false,
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -36,15 +30,9 @@
     },
     {
       "Sequence": 6,
-      "TerritoryId": 401,
-      "Steps": [
-        {
-          "Position": [702.4233, -60.78939, 145.91805],
-          "Mount": false,
-          "InteractionType": "Emote",
-          "Emote": "dance"
-        }
-      ]
+      "Position": [702.4233, -60.78939, 145.91805],
+      "Mount": false,
+      "Steps": []
     },
     {
       "Sequence": 7,

@@ -17,15 +17,8 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "$": "5364 → 0 - QW: -",
-          "Position": [-150.87975, 3.9999993, -29.415615],
-          "InteractionType": "Emote",
-          "Emote": "lookout"
-        }
-      ]
+      "Position": [-150.87975, 3.9999993, -29.415615],
+      "Steps": []
     },
     {
       "Sequence": 255,

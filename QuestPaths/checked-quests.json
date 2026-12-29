@@ -46,6 +46,7 @@
     "69": "Dark Words, Dark Deeds",
     "78": "Tendrils of Intrigue",
     "82": "A Simple Plan",
+    "85": "Close to Home (Lancer)",
     "86": "The Road Less Traveled",
     "87": "Eyes Unclouded",
     "89": "Let Us Cling Together",
@@ -66,6 +67,8 @@
     "119": "Lost and Found",
     "120": "I Stay the Streetlight",
     "121": "Back in the Water",
+    "123": "Close to Home (Archer)",
+    "124": "Close to Home (Conjurer)",
     "131": "Way of the Archer",
     "132": "Way of the Lancer",
     "133": "Way of the Conjurer",
@@ -257,6 +260,8 @@
     "554": "Harder than Rock",
     "560": "Rise and Shine",
     "565": "So You Think You Can Ride This Chocobo",
+    "569": "Close to Home (Pugilist)",
+    "570": "Close to Home (Thaumaturge)",
     "574": "Dressed to Deceive",
     "577": "My First Alembic",
     "585": "Better Axe Around",
@@ -1103,6 +1108,7 @@
     "2374": "A Redbill Farewell",
     "2382": "When Good Dragons Go Bad",
     "2383": "Who Was That Masked Man",
+    "2384": "Lift Me to the Moon",
     "2385": "Eternity, Loyalty, Honesty",
     "2386": "Let Me Gubal That for You",
     "2388": "Dead but Not Gone",
@@ -1375,6 +1381,7 @@
     "3048": "A Bit of Home Cooking",
     "3049": "Snack between Meals",
     "3050": "A Signal for the Senses",
+    "3052": "When Feathers Fly",
     "3053": "Sparring Lesson",
     "3058": "The Very Hungry Marid",
     "3059": "The Antlion's Share",
@@ -2102,6 +2109,7 @@
     "4316": "For the Love of Pudding",
     "4318": "Leveilleur Philanthropy",
     "4319": "Sandwiches and Pretzels",
+    "4322": "Gift for a Fan",
     "4327": "To Care Enough to Send the Very Best",
     "4333": "The Case of the Missing Gleaner",
     "4334": "Cooler than Being Cool",
@@ -2428,6 +2436,7 @@
     "4929": "A Day in the Life",
     "4931": "Gone and Forgotten",
     "4935": "Her People, Her Family",
+    "4937": "Gives You Teeth",
     "4938": "Little Footfalls",
     "4940": "Memories of a Knight",
     "4941": "At a Crossroads",
@@ -2497,6 +2506,7 @@
     "5021": "Painter on the Hill",
     "5022": "For Whom the Drum Beats",
     "5023": "Special Orders, Special Deliveries",
+    "5024": "Mulch Ado About Nothing",
     "5025": "Ferocious Beasts on Foreign Shores",
     "5026": "Once a Riddler, Now a Ruler",
     "5027": "A Trying Breed",
@@ -2763,6 +2773,7 @@
     "5412": "Perspective Reflected",
     "5413": "Pilot Wanted",
     "5426": "With the Winds",
+    "5428": "Beyond the Mountains",
     "5429": "Around the City",
     "5430": "To Work",
     "5431": "In Her Heart",
@@ -3113,6 +3124,7 @@
     "2372": 3008,
     "2382": 2383,
     "2383": 2384,
+    "2384": 2385,
     "2409": 2410,
     "2410": 2411,
     "2412": 2413,
@@ -3453,6 +3465,21 @@
     "5510": 5520
   },
   "PickUps": {
+    "85": {
+      "255": [
+        23
+      ]
+    },
+    "123": {
+      "255": [
+        21
+      ]
+    },
+    "124": {
+      "255": [
+        22
+      ]
+    },
     "245": {
       "1": [
         1431
@@ -3472,6 +3499,21 @@
       "2": [
         699,
         3017
+      ]
+    },
+    "568": {
+      "255": [
+        253
+      ]
+    },
+    "569": {
+      "255": [
+        533
+      ]
+    },
+    "570": {
+      "255": [
+        345
       ]
     },
     "743": {
@@ -3669,6 +3711,11 @@
     "2506": {
       "2": [
         2771
+      ]
+    },
+    "2511": {
+      "2": [
+        2782
       ]
     },
     "2513": {
@@ -3873,6 +3920,12 @@
         4346
       ]
     },
+    "4460": {
+      "1": [
+        4355,
+        4354
+      ]
+    },
     "4870": {
       "255": [
         5064,
@@ -3959,6 +4012,30 @@
     }
   },
   "Attunes": {
+    "85": {
+      "1": [
+        2,
+        25,
+        26,
+        29
+      ]
+    },
+    "123": {
+      "1": [
+        2,
+        25,
+        26,
+        29
+      ]
+    },
+    "124": {
+      "1": [
+        2,
+        25,
+        26,
+        29
+      ]
+    },
     "176": {
       "255": [
         3
@@ -3985,6 +4062,24 @@
         41
       ]
     },
+    "568": {
+      "1": [
+        9,
+        47
+      ]
+    },
+    "569": {
+      "1": [
+        9,
+        47
+      ]
+    },
+    "570": {
+      "1": [
+        9,
+        47
+      ]
+    },
     "674": {
       "255": [
         47,
@@ -3995,6 +4090,11 @@
       "255": [
         86,
         85
+      ]
+    },
+    "1644": {
+      "255": [
+        73
       ]
     },
     "2473": {
@@ -4036,15 +4136,39 @@
       "5": [
         238
       ]
+    },
+    "4937": {
+      "5": [
+        233
+      ]
     }
   },
   "Favored": [
+    2,
     3,
     8,
     9,
     52
   ],
   "Targets": {
+    "85": {
+      "1": [
+        1000768,
+        1000251
+      ]
+    },
+    "123": {
+      "1": [
+        1000768,
+        1000197
+      ]
+    },
+    "124": {
+      "1": [
+        1000768,
+        1000323
+      ]
+    },
     "372": {
       "2": [
         1007603,
@@ -4054,6 +4178,11 @@
     "414": {
       "1": [
         1002240
+      ]
+    },
+    "432": {
+      "1": [
+        2005120
       ]
     },
     "447": {
@@ -4089,6 +4218,24 @@
       "255": [
         1004005,
         1004003
+      ]
+    },
+    "568": {
+      "1": [
+        1003908,
+        1002277
+      ]
+    },
+    "569": {
+      "1": [
+        1003908,
+        1001286
+      ]
+    },
+    "570": {
+      "1": [
+        1003908,
+        1002279
       ]
     },
     "939": {
@@ -4134,6 +4281,11 @@
       "255": [
         1001029,
         1002694
+      ]
+    },
+    "1550": {
+      "2": [
+        2007704
       ]
     },
     "1641": {
@@ -4283,6 +4435,11 @@
         1033888
       ]
     },
+    "4057": {
+      "2": [
+        2011470
+      ]
+    },
     "4072": {
       "2": [
         1039288
@@ -4410,6 +4567,12 @@
         2012289
       ]
     },
+    "4460": {
+      "255": [
+        2012796,
+        1041157
+      ]
+    },
     "4527": {
       "3": [
         1039574
@@ -4465,6 +4628,19 @@
         2013599
       ]
     },
+    "4955": {
+      "3": [
+        2013780,
+        2013782,
+        1047955
+      ]
+    },
+    "5024": {
+      "1": [
+        1048431,
+        1051037
+      ]
+    },
     "5093": {
       "1": [
         1051072
@@ -4493,9 +4669,19 @@
         2014877
       ]
     },
+    "5428": {
+      "3": [
+        1056149
+      ]
+    },
     "5454": {
       "4": [
         1039458
+      ]
+    },
+    "5469": {
+      "1": [
+        2015333
       ]
     },
     "5502": {

@@ -16,14 +16,8 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "Position": [336.55447, 0.37424934, 164.44731],
-          "InteractionType": "Emote",
-          "Emote": "pray"
-        }
-      ]
+      "Position": [336.55447, 0.37424934, 164.44731],
+      "Steps": []
     },
     {
       "Sequence": 255,

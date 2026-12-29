@@ -9,60 +9,20 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "$": "Speak with Seseroga",
-          "DataId": 1003908,
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Ul'dah] Weavers' Guild"
-        },
-        {
-          "TerritoryId": 130,
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Ul'dah",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "TerritoryId": 130,
-          "InteractionType": "RegisterFreeOrFavoredAetheryte",
-          "Aetheryte": "Ul'dah"
-        },
-        {
-          "$": "Class guild",
-          "DataId": 1002277,
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 131,
-      "Steps": [
+      "DialogueChoices": [
         {
           "DataId": 1002277,
-          "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 253,
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "ExcelSheet": "quest/001/ClsGla001_00177",
-              "Prompt": 50,
-              "Yes": true
-            }
-          ]
-        },
-        {
-          "DataId": 1001353,
-          "TerritoryId": 130,
-          "InteractionType": "CompleteQuest"
+          "Type": "YesNo",
+          "ExcelSheet": "quest/001/ClsGla001_00177",
+          "Prompt": 50,
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }
