@@ -1,3 +1,7 @@
+- Bug fix: When enemies appear around something you have to use, like in "By the Lights of Ishgard", Questionable could count that step as done while they were still alive, then die and just lie there. It now fights them, gets back up if you die, and does the step again. -Kage
+- Bug fix: On the way to a fight, Questionable no longer jumps down a cliff and lands with 1 HP right before the enemies appear. It walks around, unless a jump is the only way. -Kage
+- Bug fix: Some fights only start once you walk into an area, like in "The Biggest Sucker", and Questionable could stop just outside it. It now goes to the middle of the area. -Kage
+- Bug fix: If you end up somewhere else after a quest's dungeon or trial, Questionable now goes to the zone where the quest continues. It used to just wait. -Kage
 - Bug fix: Questionable could fail to find a route in quests like "A Recipe for Trouble" and "In Pursuit of Knowledge", because the spot to walk to was above the ground or out of reach. It now goes to the closest ground nearby. This needs MappingTheRealm 2.0.0.6 or newer. -Kage
 - Bug fix: Vanu Vanu and Moogle quests like "Endymion Disco" and "Tremble Finishing" could fail to find a route to targets that hang in the air. Questionable now uses the mount's Buffet or Roar from up to 15 yalms away. -Kage
 - Bug fix: On a mount that a quest gives you, like in "Sleigh Bells Ring", Questionable could stop on the stairs above the person to talk to and then fail with "Too far away". It now goes to a spot right next to them. -Kage

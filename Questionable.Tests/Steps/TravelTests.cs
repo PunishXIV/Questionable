@@ -37,6 +37,22 @@ public sealed class TravelTests
     }
 
     [Fact]
+    public void StepWithoutSpot_GoesToItsZone()
+    {
+        var (quest, sequence, step) = QuestTestData.FactoryContext(new QuestId(9), 3, new QuestStep(EInteractionType.WalkTo, null, null, 155) { TargetTerritoryId = 155 });
+        MoveTo.Factory factory = new(Substitute.For<IClientState>(), null!, null!, [], NullLogger<MoveTo.Factory>.Instance);
+
+        Assert.Equal(new Travel.Task(155, null, null), Assert.Single(factory.CreateAllTasks(quest, sequence, step)));
+    }
+
+    [Theory]
+    [InlineData(EInteractionType.Interact, false, false)]
+    [InlineData(EInteractionType.Interact, true, true)]
+    [InlineData(EInteractionType.Combat, false, true)]
+    public void WayToFight_AvoidsJumps(EInteractionType type, bool ambush, bool expected) =>
+        Assert.Equal(expected, Travel.LeadsToFight(new QuestStep { InteractionType = type, Ambush = ambush }));
+
+    [Fact]
     public void LostMount_FindsIssuer()
     {
         QuestStep issuer = new(EInteractionType.Interact, 1052562, null, 1189);

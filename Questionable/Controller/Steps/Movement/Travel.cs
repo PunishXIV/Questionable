@@ -75,6 +75,9 @@ internal static class Travel
     internal static bool NeedsIcon(QuestStep step) =>
         step.InteractionType is EInteractionType.Interact or EInteractionType.CompleteQuest && !Interact.SkipsMarkerCheck(step);
 
+    // MappingTheRealm drops from any height, and the fight then starts at 1 HP (939).
+    internal static bool LeadsToFight(QuestStep step) => step.Ambush || step.InteractionType == EInteractionType.Combat;
+
     // Walking onto the NPC's waypoint gets the player seen (4886).
     // There is no ground to walk to near a target that hangs high (68).
     internal static float HoldBack(QuestStep step) =>
@@ -96,7 +99,7 @@ internal static class Travel
     internal sealed record Task(uint TerritoryId, Vector3? Position, uint? DataId, float Range = 0, bool Walk = false,
         uint? Leader = null, bool OnFoot = false, uint[]? AnyOf = null, float StopWithin = 0, bool Redo = false,
         bool StayInZone = false, float StandWithin = StandingSpot.Farthest, float KeepBehind = 0,
-        bool NeedsIcon = false) : ITask
+        bool NeedsIcon = false, bool Fight = false) : ITask
     {
         public bool ShouldRedoOnInterrupt() => Redo;
 
@@ -172,6 +175,7 @@ internal static class Travel
         private bool _retried;
         private bool _needsJumps;
         private bool _withoutJumps;
+        private bool _mayJump;
         private Route? _jumps;
         private DateTime? _leftOpening;
         private DateTime? _missingSince;
@@ -187,6 +191,7 @@ internal static class Travel
             _standTried = false;
             _retried = false;
             _needsJumps = false;
+            _mayJump = !Task.Fight;
             _jumps = null;
             _leaderAt = null;
             _stoodAt = null;
@@ -355,7 +360,7 @@ internal static class Travel
             // Follow steps fail when you outrun the NPC.
             else if (Task.Walk && here)
                 options = WalkOptions;
-            if (HasCompany(Task, _escort))
+            if (HasCompany(Task, _escort) || !_mayJump)
                 options = (options ?? new()) with { UseJumps = false };
             _withoutJumps = options?.UseJumps == false;
             if (Task.StayInZone)
@@ -594,6 +599,15 @@ internal static class Travel
                 _missingSince ??= DateTime.Now;
                 if (AwaitTarget(gameFunctions.FindObjectByDataId(target)?.IsTargetable == true, DateTime.Now - _missingSince.Value) is { } result)
                     return result;
+            }
+
+            if (_route is { IsFaulted: true } walled && !_mayJump &&
+                string.Equals(MappingTheRealmIpc.FailureCode(walled.Exception), MappingTheRealmIpc.NoRoute, StringComparison.Ordinal))
+            {
+                _mayJump = true;
+                logger.LogInformation("No way to the fight without jumps, allowing them: {Reason}", walled.Exception!.GetBaseException().Message);
+                Restart(TimeSpan.Zero);
+                return ETaskResult.StillRunning;
             }
 
             if (_route is { IsFaulted: true } unreached && !_needsJumps && !_withoutJumps &&

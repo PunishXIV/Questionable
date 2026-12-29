@@ -279,8 +279,19 @@ public sealed class ImplicitStepsTests
         Assert.DoesNotContain(listed.Quests.Keys, x => files.Contains(x.ToString(CultureInfo.InvariantCulture)));
         Assert.All(listed.NotInterruptible, x => Assert.True(listed.Quests.ContainsKey(x)));
         Assert.All(listed.NextQuests.Keys, x => Assert.True(listed.Quests.ContainsKey(x)));
+        Assert.All([.. listed.Comments!.Keys, .. listed.StageComments!.Keys], x => Assert.True(listed.Quests.ContainsKey(x)));
         Assert.All([.. listed.PickUps!.Keys, .. listed.Attunes!.Keys, .. listed.Targets!.Keys],
             x => Assert.True(listed.Quests.ContainsKey(x) || files.Contains(x.ToString(CultureInfo.InvariantCulture))));
+    }
+
+    [Fact]
+    public void ListedTexts_ReachTheirSteps()
+    {
+        QuestRoot root = new CheckedQuests([], [], [], Comments: new() { [18] = "Quest" }, StageComments: new() { [18] = new() { [1] = "Stage" } }).CreateRoot(18, [0, 1]);
+
+        Assert.True(ImplicitSteps.Fill(root, _ => [Near]));
+
+        Assert.Equal(("Quest", null, "Stage"), (root.Comment, root.QuestSequence[0].Steps[0].Comment, root.QuestSequence[1].Steps[0].Comment));
     }
 
     [Fact]
@@ -431,6 +442,22 @@ public sealed class ImplicitStepsTests
         Assert.Empty(Steps(1004, 255)[0].CompletionQuestVariablesFlags);
     }
 
+    [Fact]
+    public void ZoneAfterDuty_NeedsNoSpot()
+    {
+        QuestRoot root = Root("""{"Sequence":1,"Steps":[]}""", """{"Sequence":2,"Steps":[]}""", """{"Sequence":3,"Steps":[]}""");
+
+        Assert.True(ImplicitSteps.Fill(root, x => x switch
+        {
+            1 => [Near with { TerritoryId = 212 }],
+            2 => [new StageTarget(EInteractionType.Duty, 0, 0, default) { Duty = 92 }],
+            _ => [new StageTarget(EInteractionType.WalkTo, 0, 212, Vector3.One) { EntersZone = true }],
+        }));
+
+        QuestStep step = Assert.Single(root.QuestSequence[2].Steps);
+        Assert.Equal((EInteractionType.WalkTo, 212u, (ushort?)212, (Vector3?)null), (step.InteractionType, step.TerritoryId, step.TargetTerritoryId, step.Position));
+    }
+
     [Theory]
     [InlineData(140u, 140u, 212)]
     [InlineData(212u, 212u, null)]
@@ -567,6 +594,8 @@ public sealed class ImplicitStepsTests
             string.Create(CultureInfo.InvariantCulture, $"{x.InteractionType} {x.EnemySpawnType} {x.DataId} {x.Position!.Value.X:F0},{x.Position!.Value.Z:F0} {string.Join(' ', x.KillEnemyDataIds)}")));
         Assert.All(root.QuestSequence[0].Steps, x => Assert.Empty(x.CompletionQuestVariablesFlags));
         Assert.Equal([EInteractionType.Interact], stages.For(53, 3).Select(x => x.Type)); // Back and Fourth
+        Assert.True(Assert.Single(Listed().TargetsOf(939, 1, stages)).Ambush); // By the Lights of Ishgard
+        Assert.False(stages.For(939, 255)[0].Ambush);
         Assert.Equal([EInteractionType.CompleteQuest], stages.For(2422, 255).Select(x => x.Type)); // its area has no enemies
         Assert.All(stages.For(3047, 1), x => Assert.NotNull(x.Rolls)); // Out for Delivery, one of three at random
     }

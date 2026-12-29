@@ -125,6 +125,18 @@ public sealed class StuckWatchTests
     }
 
     [Fact]
+    public void RedoAfterFight_EndsAtLimit()
+    {
+        var watch = new StuckWatch(new TestClock());
+        var quest = new QuestId(939);
+
+        Assert.True(watch.TryRedo(quest, 1, 2));
+        Assert.True(watch.TryRedo(quest, 1, 2));
+        Assert.False(watch.TryRedo(quest, 1, 2));
+        Assert.True(watch.TryRedo(quest, 2, 2));
+    }
+
+    [Fact]
     public void NextSequence_ForgetsRedos()
     {
         var watch = new StuckWatch(_clock);

@@ -4,7 +4,8 @@ namespace Questionable.Data;
 
 internal sealed record CheckedQuests(Dictionary<ushort, string> Quests, HashSet<ushort> NotInterruptible, Dictionary<ushort, ushort> NextQuests,
     Dictionary<ushort, Dictionary<byte, ushort[]>>? PickUps = null, Dictionary<ushort, Dictionary<byte, ushort[]>>? Attunes = null,
-    HashSet<ushort>? Favored = null, Dictionary<ushort, Dictionary<byte, uint[]>>? Targets = null)
+    HashSet<ushort>? Favored = null, Dictionary<ushort, Dictionary<byte, uint[]>>? Targets = null,
+    Dictionary<ushort, string>? Comments = null, Dictionary<ushort, Dictionary<byte, string>>? StageComments = null)
 {
     internal const string FileName = "checked-quests.json";
 
@@ -25,6 +26,13 @@ internal sealed record CheckedQuests(Dictionary<ushort, string> Quests, HashSet<
     {
         QuestRoot root = ImplicitSteps.EmptyRoot(stages);
         root.Interruptible = !NotInterruptible.Contains(questId);
+        root.Comment = Comments?.GetValueOrDefault(questId);
+        if (StageComments?.GetValueOrDefault(questId) is { } comments)
+        {
+            foreach (QuestSequence stage in root.QuestSequence)
+                stage.Comment = comments.GetValueOrDefault(stage.Sequence);
+        }
+
         if (NextQuests.TryGetValue(questId, out ushort next))
             root.QuestSequence[^1].NextQuestId = new QuestId(next);
         return root;
@@ -37,7 +45,8 @@ internal sealed record CheckedQuests(Dictionary<ushort, string> Quests, HashSet<
         [
             .. Of(PickUps).Select(targets.PickUp).OfType<StageTarget>(),
             .. Of(Attunes).SelectMany(x => targets.Attune(x, Favored?.Contains(x) == true)),
-            .. Of(Targets) is [_, ..] ids ? StageTargets.Named(found, ids, targets.Person) : found,
+            .. Of(Targets) is [_, ..] ids ? StageTargets.Named(found, ids,
+                x => targets.Person(x) is { } person ? person with { Ambush = targets.HasAmbush(questId, stage) } : null) : found,
         ];
 
         T[] Of<T>(Dictionary<ushort, Dictionary<byte, T[]>>? extras) =>

@@ -5,6 +5,7 @@ internal interface IQuestRecoveryHost
     bool IsManual { get; }
     bool IsQuestWindowOpen { get; }
     bool HasQueuedTasks { get; }
+    bool WaitsForStage { get; }
     bool IsLoggedIn { get; }
     bool IsUnconscious { get; }
     bool ProviderHandlesDeath { get; }

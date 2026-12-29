@@ -33,7 +33,7 @@ internal sealed class QuestRecoveryController(
             if (host.ProviderHandlesDeath)
                 return false;
 
-            if (host.HasQueuedTasks || IsRecovering)
+            if (host.HasQueuedTasks || host.WaitsForStage || IsRecovering)
             {
                 BeginRecovery(host);
                 return true;

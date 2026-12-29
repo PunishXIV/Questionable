@@ -113,12 +113,18 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
 
     internal Vector3? SpotOf(uint dataId, uint territoryId) => gameData.LevelSpot(dataId, territoryId);
 
+    internal bool HasAmbush(ushort questId, byte stage) =>
+        gameData.Quests.GetRowOrDefault(0x10000u + questId) is { } quest && HasAmbush(quest, stage);
+
+    private static bool HasAmbush(ExcelQuest quest, byte stage) => IsAmbush([.. ListenersOf(quest).Where(x => x.Stage == stage && x.Id != 0)]);
+
     internal IReadOnlyList<StageTarget> For(ushort questId, byte stage)
     {
         if (gameData.Quests.GetRowOrDefault(0x10000u + questId) is not { } quest)
             return [];
 
-        IReadOnlyList<StageTarget> found = StageOf(questId, quest, stage);
+        IReadOnlyList<StageTarget> found = [.. StageOf(questId, quest, stage).Select(x => x.Spawn == EEnemySpawnType.AutoOnEnterArea
+            ? x with { Position = AreaSpot(x.Position, AreasOf(quest, stage, x.TerritoryId)) } : x)];
         if (found.Count == 0)
             return found;
         if (quest.ClassJobCategory0.RowId != AllCrafters)
@@ -198,7 +204,8 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         [
             .. Setup(questId, quest, stage, zone), .. stage == 0 ? FirstGear(quest, zone) : [], .. suppliers, .. GatheringGear(quest, items, zone),
             .. items.Select(x => Get(x, SourceOf(x)!.Value, zone, ShopOf(x))),
-            .. AmbushesBy(questId, quest, stage, found), .. found,
+            .. AmbushesBy(questId, quest, stage, found),
+            .. HasAmbush(quest, stage) ? found.Select(x => x with { Ambush = true }) : found,
         ];
     }
 
@@ -210,13 +217,20 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
             return [];
 
         uint zone = targets[0].TerritoryId;
-        return quest.QuestListenerParams.Where(x => x.ActorSpawnSeq == stage && x.Listener == FirstTrigger && x.QuestUInt8A == EnterArea).Select(x => x.ConditionValue).Distinct()
-            .Select(x => gameData.RoundArea(x, zone)).OfType<(Vector3 Center, float Radius)>()
+        return AreasOf(quest, stage, zone)
             .Select(x => (Area: x, Near: targets.MinBy(y => FlatDistance(x.Center, y.Position))))
             .Where(x => CanMiss(x.Area.Center, x.Area.Radius, x.Near))
             .Select(x => new StageTarget(EInteractionType.Combat, 0, zone, x.Area.Center) { Spawn = EEnemySpawnType.AutoOnEnterArea, Enemies = enemies, Rolls = x.Near.Rolls })
             .Select(x => x with { Setup = x.ToStep() });
     }
+
+    private (Vector3 Center, float Radius)[] AreasOf(ExcelQuest quest, byte stage, uint zone) =>
+        [.. quest.QuestListenerParams.Where(x => x.ActorSpawnSeq == stage && x.Listener == FirstTrigger && x.QuestUInt8A == EnterArea).Select(x => x.ConditionValue).Distinct()
+            .Select(x => gameData.RoundArea(x, zone)).OfType<(Vector3 Center, float Radius)>()];
+
+    // The quest marker is often outside the area, and then the enemies never come (5049).
+    internal static Vector3 AreaSpot(Vector3 marker, (Vector3 Center, float Radius)[] areas) =>
+        areas.Length == 0 ? marker : areas.MinBy(x => FlatDistance(x.Center, marker)).Center;
 
     // The enemies only come while you stand in their area, and the target can be used from outside it (886).
     internal static bool CanMiss(Vector3 center, float radius, StageTarget target)
@@ -1004,6 +1018,7 @@ internal readonly record struct StageTarget(EInteractionType Type, uint DataId, 
     public bool Manual { get; init; }
     public bool EntersZone { get; init; }
     public bool InArea { get; init; }
+    public bool Ambush { get; init; }
     public QuestStep? Setup { get; init; }
     public ProgressBits.Tick? Progress { get; init; }
     public IReadOnlyList<ProgressBits.Count>? Counts { get; init; }
@@ -1043,6 +1058,7 @@ internal readonly record struct StageTarget(EInteractionType Type, uint DataId, 
     internal QuestStep ToStep() => new(Type, DataId == 0 ? null : DataId, Duty == null ? Position : null, TerritoryId)
     {
         Comment = Type == EInteractionType.Instruction ? "Complete the trial levequest, by hand or with Battlevest." : null,
+        Ambush = Ambush,
         ItemId = ItemId,
         GroundTarget = Ground,
         Emote = Emote,

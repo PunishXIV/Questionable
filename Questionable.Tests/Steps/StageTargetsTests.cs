@@ -168,6 +168,15 @@ public sealed class StageTargetsTests
     }
 
     [Fact]
+    public void AreaFight_GoesToNearestCenter()
+    {
+        Vector3 near = new(174, 56, -18), far = new(238, 47, 78);
+
+        Assert.Equal(near, AreaSpot(new(172, 56, -20), [(far, 4), (near, 1)]));
+        Assert.Equal(Here, AreaSpot(Here, []));
+    }
+
+    [Fact]
     public void AreaWithSeveralMarkers_LeftOut() =>
         Assert.Empty(Find([new(2, 0, 5_000_001, 10)], [new(2, 0, 132, Here), new(2, 0, 132, There)]));
 

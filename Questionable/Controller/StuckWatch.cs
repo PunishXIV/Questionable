@@ -24,8 +24,7 @@ internal sealed class StuckWatch(TimeProvider? timeProvider = null)
     {
         if (_step != step)
         {
-            if (_redone != (step.QuestId, step.Sequence))
-                (_redone, _redos) = ((step.QuestId, step.Sequence), 0);
+            TrackRedos(step.QuestId, step.Sequence);
             _step = step;
             // A redo passes through every step, so counting per step would redo it forever.
             Tries = step.Step == QuestStepPlanner.CompletedStep ? _redos : 0;
@@ -47,6 +46,22 @@ internal sealed class StuckWatch(TimeProvider? timeProvider = null)
         if (step.Step == QuestStepPlanner.CompletedStep)
             _redos = stop ? 0 : Tries;
         return stop ? EResult.Stop : EResult.Retry;
+    }
+
+    public bool TryRedo(ElementId questId, byte sequence, int maxTries)
+    {
+        TrackRedos(questId, sequence);
+        if (_redos >= maxTries)
+            return false;
+
+        _redos++;
+        return true;
+    }
+
+    private void TrackRedos(ElementId questId, byte sequence)
+    {
+        if (_redone != (questId, sequence))
+            (_redone, _redos) = ((questId, sequence), 0);
     }
 
     public void Reset()

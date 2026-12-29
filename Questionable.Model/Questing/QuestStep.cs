@@ -34,6 +34,9 @@ public sealed class QuestStep
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public EInteractionType InteractionType { get; set; }
 
+    [JsonIgnore]
+    public bool Ambush { get; set; }
+
     public float? NpcWaitDistance { get; set; }
     public bool? Mount { get; set; }
     public ushort? TargetTerritoryId { get; set; }

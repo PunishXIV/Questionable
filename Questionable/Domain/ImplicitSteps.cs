@@ -31,14 +31,19 @@ internal static class ImplicitSteps
     {
         bool filled = true;
         QuestStep? last = null;
+        bool afterDuty = false;
         foreach (QuestSequence sequence in root.QuestSequence)
         {
             if (IsEmpty(sequence))
             {
                 sequence.Unfilled = !FillStage(sequence, targetsOf(sequence.Sequence), last);
                 filled &= !sequence.Unfilled;
+                // The game brings the player back into the zone, and its marker is often below the ground (75).
+                if (afterDuty && sequence.Steps is [{ InteractionType: EInteractionType.WalkTo, DataId: null } entry])
+                    (entry.TargetTerritoryId, entry.Position) = (entry.TargetTerritoryId ?? (ushort)entry.TerritoryId, null);
             }
 
+            afterDuty = sequence.LastStep()?.InteractionType == EInteractionType.Duty;
             last = sequence.Steps.LastOrDefault(x => x.Position != null || x.TargetTerritoryId != null) ?? last;
         }
 

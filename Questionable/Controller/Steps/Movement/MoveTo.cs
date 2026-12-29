@@ -27,7 +27,7 @@ internal static class MoveTo
 
             // A walk onto a zone line counts as a failed move.
             if (step is { InteractionType: EInteractionType.WalkTo, TargetTerritoryId: { } nextZone } &&
-                nextZone != step.TerritoryId && Travel.CanTravel(step))
+                (nextZone != step.TerritoryId || step.Position == null) && Travel.CanTravel(step))
                 return [new Travel.Task(nextZone, null, null)];
 
             if (step.Position != null)
@@ -75,7 +75,7 @@ internal static class MoveTo
                     step is { InteractionType: EInteractionType.WalkTo, Mount: false } ? step.DataId : null, OnFoot: Travel.OnFoot(step),
                     StopWithin: Travel.HoldBack(step), Redo: Travel.RedoAfterFight(step),
                     StayInZone: stay, StandWithin: Travel.StandRange(step),
-                    KeepBehind: Travel.KeepBehind(step), NeedsIcon: Travel.NeedsIcon(step))
+                    KeepBehind: Travel.KeepBehind(step), NeedsIcon: Travel.NeedsIcon(step), Fight: Travel.LeadsToFight(step))
                 : new Task(step, destination);
         }
     }
