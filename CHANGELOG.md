@@ -1,2 +1,4 @@
 - Bug fix: A new Arcanist, Archer, Conjurer, Pugilist or Thaumaturge got the "Close to Home" of another class, and Questionable stopped with "Nothing to do" right after the first quest. It now takes the one for your own class. -Kage
 - Bug fix: When you fly to someone, Questionable could pick a place where the game doesn't let your mount land, like the edge of a ledge or right next to some walls, and then stop. It now checks the exact place you land on first. -Kage
+- Bug fix: While you carry something, like in "Hope Upon a Flower" and "Dream a Little Dream", Questionable could stop with "no route" when the way there needs a jump or a drop. It can use those again. -Kage
+- Bug fix: In quests where you use an item on an enemy, like "Hot Cross Buns" and "Bhoot Camps", Questionable could stop with a route error when that enemy had walked off. It now goes to the enemy's spot first. -Kage

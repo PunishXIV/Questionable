@@ -225,6 +225,20 @@ public sealed class TravelTests
         Assert.True(Travel.RedoAfterFight(step));
     }
 
+    [Theory]
+    [InlineData(EInteractionType.UseItem, null, 395u, true)] // 1516
+    [InlineData(EInteractionType.Combat, EEnemySpawnType.AfterItemUse, 2889u, true)] // 1391
+    [InlineData(EInteractionType.Combat, EEnemySpawnType.AfterInteraction, 5542u, false)]
+    [InlineData(EInteractionType.Interact, null, 9513u, false)]
+    [InlineData(EInteractionType.UseItem, null, 1005818u, false)]
+    public void ItemOnEnemy_TravelsToPosition(EInteractionType type, EEnemySpawnType? spawn, uint dataId, bool byPosition)
+    {
+        QuestStep step = new(type, dataId, Vector3.One, 155) { EnemySpawnType = spawn };
+
+        Assert.Equal(byPosition ? null : dataId, Travel.InteractTarget(step));
+        Assert.True(Travel.RedoAfterFight(step));
+    }
+
     [Fact]
     public void GroundSpot_NeedsPosition() =>
         Assert.Equal(2003039u, Travel.InteractTarget(new QuestStep(EInteractionType.UseItem, 2003039, null, 152) { GroundTarget = true }));
@@ -427,7 +441,7 @@ public sealed class TravelTests
 
         Assert.True(Travel.Executor.QuestMountOptions.UseMount);
         Assert.False(Travel.Executor.CarryOptions.UseMount);
-        Assert.False(Travel.Executor.CarryOptions.UseJumps);
+        Assert.Null(Travel.Executor.CarryOptions.UseJumps); // 4420
     }
 
     [Theory]
