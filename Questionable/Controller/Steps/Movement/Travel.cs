@@ -362,7 +362,7 @@ internal static class Travel
                 options = (options ?? new()) with { UseAetherytes = false, UseWarps = false, UseChocoboPorter = false, StayInZone = here };
             if (Snaps(Task))
                 options = (options ?? new()) with { MaxGroundSnapDistance = 10 };
-            if (!_standTried && !_escort && !questMount && Stands(Task, _withoutJumps))
+            if (!_standTried && !_escort && Stands(Task, _withoutJumps, questMount))
             {
                 _standTried = true;
                 _standing = true;
@@ -373,7 +373,7 @@ internal static class Travel
                 }
 
                 logger.LogInformation("Going to a spot near {DataId}", Task.DataId);
-                _route = mappingTheRealm.TravelBeside(Task.TerritoryId, Task.Position!.Value, Task.DataId!.Value, Spots, options);
+                _route = mappingTheRealm.TravelBeside(Task.TerritoryId, Task.Position!.Value, Task.DataId!.Value, Spots, options, questMount);
                 return;
             }
 
@@ -404,8 +404,10 @@ internal static class Travel
         internal static bool Snaps(Task task) => task is { DataId: null, Position: not null, Range: 0 };
 
         // MappingTheRealm measures the way to a spot with jumps, also when the trip can't use them (3506).
-        internal static bool Stands(Task task, bool withoutJumps = false) =>
-            !withoutJumps && task is { DataId: >= 1_000_000 and < 2_000_000, Position: not null, Range: 0, Walk: false };
+        // The walk to a spot ends the ride, and items and actions still need a society's quest mount (3061).
+        internal static bool Stands(Task task, bool withoutJumps = false, bool questMount = false) =>
+            !withoutJumps && (!questMount || task.StandWithin >= StandingSpot.Farthest) &&
+            task is { DataId: >= 1_000_000 and < 2_000_000, Position: not null, Range: 0, Walk: false };
 
         private bool StandsBeside() =>
             !condition[ConditionFlag.Mounted] && objectTable[0] is { } player &&

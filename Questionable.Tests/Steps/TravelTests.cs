@@ -150,6 +150,19 @@ public sealed class TravelTests
     public void TriesAgain_OnlyBrokenInZone(string? failure, bool inStepZone, bool expected) =>
         Assert.Equal(expected, Travel.Executor.TriesAgain(failure, inStepZone));
 
+    [Theory]
+    [InlineData(EInteractionType.Interact, true)]
+    [InlineData(EInteractionType.CompleteQuest, true)]
+    [InlineData(EInteractionType.UseItem, false)]
+    [InlineData(EInteractionType.Emote, false)]
+    public void QuestMount_StandsOnlyToTalk(EInteractionType type, bool expected)
+    {
+        Travel.Task task = new(148, Vector3.Zero, 1058442, StandWithin: Travel.StandRange(new QuestStep { InteractionType = type }));
+
+        Assert.True(Travel.Executor.Stands(task));
+        Assert.Equal(expected, Travel.Executor.Stands(task, questMount: true));
+    }
+
     [Fact]
     public void Stands_NeedsPosition() =>
         Assert.False(Travel.Executor.Stands(new Travel.Task(153, null, 1006751)));
