@@ -284,6 +284,19 @@ public sealed class TravelTests
         Assert.Equal(expected, Travel.StopRange(sequence, ambush));
     }
 
+    [Fact]
+    public void WithoutJumps_GoesStraightToNpc() =>
+        Assert.False(Travel.Executor.Stands(new(815, Vector3.Zero, 1031035), withoutJumps: true));
+
+    [Fact]
+    public void ExactSpot_SnapsToGround()
+    {
+        Assert.True(Travel.Executor.Snaps(new(817, Vector3.One, null)));
+        Assert.False(Travel.Executor.Snaps(new(817, Vector3.One, null, 2)));
+        Assert.False(Travel.Executor.Snaps(new(817, Vector3.One, 1031035)));
+        Assert.False(Travel.Executor.Snaps(new(817, null, null)));
+    }
+
     [Theory]
     [InlineData(true, false, true)]
     [InlineData(true, true, false)]

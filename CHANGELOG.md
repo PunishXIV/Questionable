@@ -1,4 +1,2 @@
-- Feature: Profiles now also remember which allied societies to do and how many of their dailies, so each character can have its own. Custom deliveries already worked this way. -Kage
-- Change: If Boss Mod Reborn is on when you start, Questionable now switches it off for you, and turns Boss Mod on if it was off. Both change back when Questionable stops. -Kage
-- Bug fix: When another plugin, like Reliquary, asks Questionable to do a quest you already accepted, it now does that quest even if it's hidden in your journal. It did another quest instead. -Kage
-- Bug fix: Closing the game no longer leaves a warning about Questionable in the Dalamud log. -Kage
+- Bug fix: Questionable could fail to find a route in quests like "A Recipe for Trouble" and "In Pursuit of Knowledge", because the spot to walk to was above the ground or out of reach. It now goes to the closest ground nearby. This needs MappingTheRealm 2.0.0.6 or newer. -Kage
+- Bug fix: While you carry something, like in "The Yolk's on You", Questionable no longer picks a place next to the NPC that you can only jump to. -Kage

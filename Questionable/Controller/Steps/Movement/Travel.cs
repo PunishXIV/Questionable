@@ -358,7 +358,9 @@ internal static class Travel
             _withoutJumps = options?.UseJumps == false;
             if (Task.StayInZone)
                 options = (options ?? new()) with { UseAetherytes = false, UseWarps = false, UseChocoboPorter = false, StayInZone = here };
-            if (!_standTried && !_escort && !questMount && Stands(Task))
+            if (Snaps(Task))
+                options = (options ?? new()) with { MaxGroundSnapDistance = 10 };
+            if (!_standTried && !_escort && !questMount && Stands(Task, _withoutJumps))
             {
                 _standTried = true;
                 _standing = true;
@@ -396,8 +398,12 @@ internal static class Travel
         // A drop leaves the NPC behind.
         internal static bool HasCompany(Task task, bool escort) => escort || task.Walk && (task.Leader != null || task.StayInZone);
 
-        internal static bool Stands(Task task) =>
-            task is { DataId: >= 1_000_000 and < 2_000_000, Position: not null, Range: 0, Walk: false };
+        // The game's own spots can hang above the ground or a cut-off ledge (3461, 98).
+        internal static bool Snaps(Task task) => task is { DataId: null, Position: not null, Range: 0 };
+
+        // MappingTheRealm measures the way to a spot with jumps, also when the trip can't use them (3506).
+        internal static bool Stands(Task task, bool withoutJumps = false) =>
+            !withoutJumps && task is { DataId: >= 1_000_000 and < 2_000_000, Position: not null, Range: 0, Walk: false };
 
         private bool StandsBeside() =>
             !condition[ConditionFlag.Mounted] && objectTable[0] is { } player &&

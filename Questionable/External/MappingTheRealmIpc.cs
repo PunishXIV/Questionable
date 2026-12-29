@@ -289,6 +289,7 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     {
         public bool? ReplaceOwnRoute { get; init; }
         public bool? QueueIfBusy { get; init; }
+        public float? MaxGroundSnapDistance { get; init; }
         public bool? StayInZone { get; init; }
         public bool? LandAndDismount { get; init; }
         public bool? UseMount { get; init; }
