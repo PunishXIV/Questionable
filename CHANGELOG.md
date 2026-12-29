@@ -1,3 +1,6 @@
+- Bug fix: In quests that run without a path, Questionable often tried to walk to a spot below the ground for fights in the open world, like in "A Meating Long Overdue" and "Bringing the Nibbles", and then stopped. It now goes to the ground around that spot. -Kage
+- Bug fix: The fight in "Bridge to the Other Side" only starts when you say a name in chat. Questionable now says it. -Kage
+- Bug fix: In some story quests a chocobokeep is there but can't be talked to yet, and Questionable kept waiting next to them to unlock the chocobo porter. It now goes on with the quest and comes back later. -Kage
 - Bug fix: When enemies appear around something you have to use, like in "By the Lights of Ishgard", Questionable could count that step as done while they were still alive, then die and just lie there. It now fights them, gets back up if you die, and does the step again. -Kage
 - Bug fix: On the way to a fight, Questionable no longer jumps down a cliff and lands with 1 HP right before the enemies appear. It walks around, unless a jump is the only way. -Kage
 - Bug fix: Some fights only start once you walk into an area, like in "The Biggest Sucker", and Questionable could stop just outside it. It now goes to the middle of the area. -Kage

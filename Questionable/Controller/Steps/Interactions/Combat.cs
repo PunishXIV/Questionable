@@ -4,7 +4,7 @@ namespace Questionable.Controller.Steps.Interactions;
 
 internal static class Combat
 {
-    internal sealed class Factory() : ITaskFactory
+    internal sealed class Factory(ExcelFunctions excelFunctions) : ITaskFactory
     {
         private const ushort Mount147Id = 147;
 
@@ -31,7 +31,7 @@ internal static class Combat
                     if (!step.DataId.HasValue)
                         throw new ArgumentException($"{nameof(step.DataId)} is missing", nameof(step));
 
-                    yield return new Interact.Task(step.DataId.Value, quest, EInteractionType.None, SkipMarkerCheck: true);
+                    yield return Opener(excelFunctions, quest, step);
                     yield return new WaitAtEnd.WaitDelay(TimeSpan.FromSeconds(delayAfter));
                     yield return CreateTask(quest, sequence, step);
                     break;
@@ -114,6 +114,11 @@ internal static class Combat
                     throw new ArgumentOutOfRangeException(nameof(step), $"Unknown spawn type {step.EnemySpawnType}");
             }
         }
+
+        internal static ITask Opener(ExcelFunctions excelFunctions, Quest quest, QuestStep step) =>
+            step.ChatMessage is { } message
+                ? Say.CreateTask(excelFunctions, quest, message)
+                : new Interact.Task(step.DataId!.Value, quest, EInteractionType.None, SkipMarkerCheck: true);
 
         private static Task CreateTask(Quest quest, QuestSequence sequence, QuestStep step)
         {

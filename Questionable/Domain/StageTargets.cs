@@ -32,6 +32,9 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
     private const uint AllCrafters = 33;
     private const uint CosmicExploration = 60; // TerritoryIntendedUse
     private const float WalkStart = 5;
+    private const float MarkerRange = 10;
+    // Another floor lies above or below the marker, and any height would lead there.
+    private static readonly HashSet<ushort> OtherLevelFights = [958, 1033, 2130];
     private const float ObjectReach = 2;
 
     private readonly LedWalks _walks = new(gameData);
@@ -127,6 +130,8 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
             ? x with { Position = AreaSpot(x.Position, AreasOf(quest, stage, x.TerritoryId)) } : x)];
         if (found.Count == 0)
             return found;
+        if (!OtherLevelFights.Contains(questId))
+            found = [.. found.Select(x => x.Spawn == EEnemySpawnType.OverworldEnemies ? x with { Range = MarkerRange } : x)];
         if (quest.ClassJobCategory0.RowId != AllCrafters)
             return IsBackAtBase(questId, quest, stage, found[0]) ? [StellarReturn(found[0].TerritoryId), .. found] : found;
         if (found.Any(x => x.Type == EInteractionType.Combat))
@@ -1019,6 +1024,7 @@ internal readonly record struct StageTarget(EInteractionType Type, uint DataId, 
     public bool EntersZone { get; init; }
     public bool InArea { get; init; }
     public bool Ambush { get; init; }
+    public float? Range { get; init; }
     public QuestStep? Setup { get; init; }
     public ProgressBits.Tick? Progress { get; init; }
     public IReadOnlyList<ProgressBits.Count>? Counts { get; init; }
@@ -1059,6 +1065,7 @@ internal readonly record struct StageTarget(EInteractionType Type, uint DataId, 
     {
         Comment = Type == EInteractionType.Instruction ? "Complete the trial levequest, by hand or with Battlevest." : null,
         Ambush = Ambush,
+        StopDistance = Range,
         ItemId = ItemId,
         GroundTarget = Ground,
         Emote = Emote,

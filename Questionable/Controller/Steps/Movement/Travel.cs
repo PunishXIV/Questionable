@@ -61,8 +61,13 @@ internal static class Travel
         // Nobody can stand in the middle of an object, so an exact route to it never ends (939).
         _ when IsGroundSpot(step) => 2f,
         { EnemySpawnType: EEnemySpawnType.AutoOnEnterArea } when sequence.Steps.Any(x => x.DataId != null && x.Position == step.Position) => 2f,
+        _ when AnyHeight(step) => step.StopDistance!.Value,
         _ => 0,
     };
+
+    // The game's marker for these fights is usually below the ground (3352).
+    internal static bool AnyHeight(QuestStep step) =>
+        step is { EnemySpawnType: EEnemySpawnType.OverworldEnemies, StopDistance: not null };
 
     // A fight can end out of reach, and no step moves closer on its own (4875, 952).
     internal static bool RedoAfterFight(QuestStep step) => InteractTarget(step) != null || IsGroundSpot(step) ||
@@ -99,7 +104,7 @@ internal static class Travel
     internal sealed record Task(uint TerritoryId, Vector3? Position, uint? DataId, float Range = 0, bool Walk = false,
         uint? Leader = null, bool OnFoot = false, uint[]? AnyOf = null, float StopWithin = 0, bool Redo = false,
         bool StayInZone = false, float StandWithin = StandingSpot.Farthest, float KeepBehind = 0,
-        bool NeedsIcon = false, bool Fight = false) : ITask
+        bool NeedsIcon = false, bool Fight = false, bool AnyHeight = false) : ITask
     {
         public bool ShouldRedoOnInterrupt() => Redo;
 
@@ -386,7 +391,7 @@ internal static class Travel
             _route = _escort
                 ? mappingTheRealm.Travel(Task.TerritoryId, Task.Position, null, options: options, keepMount: questMount)
                 : Task is { DataId: null, Range: > 0, Position: { } spot }
-                ? mappingTheRealm.TravelNear(Task.TerritoryId, spot, Task.Range, withHeight: true, options, questMount)
+                ? mappingTheRealm.TravelNear(Task.TerritoryId, spot, Task.Range, withHeight: !Task.AnyHeight, options, questMount)
                 : mappingTheRealm.Travel(Task.TerritoryId, UseId ? null : Task.Position, Task.DataId, Task.Range, options, questMount);
         }
 
@@ -683,7 +688,7 @@ internal static class Travel
 
         private void LogArrival()
         {
-            if (Goal is not { } goal || objectTable[0]?.Position is not { } here || clientState.TerritoryType != Task.TerritoryId)
+            if (Task.AnyHeight || Goal is not { } goal || objectTable[0]?.Position is not { } here || clientState.TerritoryType != Task.TerritoryId)
                 return;
 
             float across = Vector2.Distance(new(here.X, here.Z), new(goal.X, goal.Z));

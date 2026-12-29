@@ -1,5 +1,6 @@
 using System.Numerics;
 using Questionable.Controller.Steps.Common;
+using Questionable.Controller.Steps.Interactions;
 using Questionable.Data;
 using Questionable.Domain;
 using Questionable.Model.Common;
@@ -47,6 +48,20 @@ public sealed class AttuneNearbyTests
     [InlineData(null, true, false)]
     public void LongWalk_TooFar(float? walk, bool lacksJumps, bool expected) =>
         Assert.Equal(expected, IsTooFar(walk, lacksJumps));
+
+    [Fact]
+    public void SilentPorter_SkippedAlone()
+    {
+        Interact.Task detour = new(990_001, null, EInteractionType.UnlockTaxiStand, SkipMarkerCheck: true, TaxiStandId: 1);
+
+        Assert.False(GivesUpOn(detour, TimeSpan.FromSeconds(4)));
+        Assert.True(GivesUpOn(detour, TimeSpan.FromSeconds(5)));
+        Assert.False(GivesUpOn(detour with { TaxiStandId = null }, TimeSpan.FromMinutes(1)));
+
+        SkipForNow(990_001);
+        Assert.Equal([990_002u], Missing(skipped: x => IsSkipped(x, DateTime.Now),
+            unlocks: [Unlock(EKind.Porter, 990_001, 1), Unlock(EKind.Porter, 990_002, 2)]).Select(x => x.DataId));
+    }
 
     [Fact]
     public void Currents_GoOneAtATime()

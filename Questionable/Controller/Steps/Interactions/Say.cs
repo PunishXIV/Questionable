@@ -21,15 +21,13 @@ internal static class Say
             if (step.ChatMessage == null)
                 throw new ArgumentException($"{nameof(step.ChatMessage)} is missing", nameof(step));
 
-            string excelString =
-                excelFunctions.GetDialogueText(quest, step.ChatMessage.ExcelSheet, step.ChatMessage.Key, isRegex: false)
-                    .GetString() ?? throw new InvalidOperationException($"No text for {step.ChatMessage.Key}");
-
-            MountStep.UnmountTask unmount = new();
-            Task task = new(excelString);
-            return [unmount, task];
+            return [new MountStep.UnmountTask(), CreateTask(excelFunctions, quest, step.ChatMessage)];
         }
     }
+
+    internal static Task CreateTask(ExcelFunctions excelFunctions, Quest quest, ChatMessage message) =>
+        new(excelFunctions.GetDialogueText(quest, message.ExcelSheet, message.Key, isRegex: false).GetString() ??
+            throw new InvalidOperationException($"No text for {message.Key}"));
 
     internal sealed record Task(string ChatMessage) : ITask
     {

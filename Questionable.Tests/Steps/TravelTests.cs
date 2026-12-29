@@ -323,6 +323,18 @@ public sealed class TravelTests
         Assert.Equal(expected, Travel.StopRange(sequence, ambush));
     }
 
+    [Theory]
+    [InlineData(10f, 10f, true)]
+    [InlineData(null, 0f, false)]
+    public void MarkerFight_TakesAnyHeight(float? distance, float range, bool anyHeight)
+    {
+        QuestStep fight = new(EInteractionType.Combat, dataId: null, Vector3.One, 814)
+            { EnemySpawnType = EEnemySpawnType.OverworldEnemies, StopDistance = distance };
+
+        Assert.Equal(range, Travel.StopRange(new QuestSequence { Steps = [fight] }, fight));
+        Assert.Equal(anyHeight, Travel.AnyHeight(fight));
+    }
+
     [Fact]
     public void WithoutJumps_GoesStraightToNpc() =>
         Assert.False(Travel.Executor.Stands(new(815, Vector3.Zero, 1031035), withoutJumps: true));

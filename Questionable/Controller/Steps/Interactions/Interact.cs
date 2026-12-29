@@ -221,6 +221,7 @@ internal static class Interact
 
         private DateTime _continueAt = DateTime.MinValue;
         private DateTime? _triggeredAt;
+        private DateTime? _untargetableSince;
         private bool _tooFar;
         private bool _bagsFull;
         private int _busyTries;
@@ -269,6 +270,14 @@ internal static class Interact
                 return questJobResult;
 
             bool isTargetable = gameObject.IsTargetable;
+            _untargetableSince = isTargetable ? null : _untargetableSince ?? DateTime.Now;
+            if (_untargetableSince is { } since && AttuneNearby.GivesUpOn(Task, DateTime.Now - since))
+            {
+                logger.LogInformation("Can't talk to {DataId} right now, leaving it for later", Task.DataId);
+                AttuneNearby.SkipForNow(Task.DataId);
+                return ETaskResult.RetryStep;
+            }
+
             bool hasAnyMarker = HasAnyMarker(gameObject);
             if (!isTargetable || !hasAnyMarker)
             {
@@ -599,6 +608,7 @@ internal static class Interact
             _unmountTries = 0;
             _busyTries = 0;
             _refused = null;
+            _untargetableSince = null;
             _landingTries = 0;
             _reportedStillMounted = false;
 

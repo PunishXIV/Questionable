@@ -59,7 +59,7 @@ internal static class ImplicitSteps
             if (!targets.Where(x => x.Counts != null).SelectMany(x => x.Enemies!).ToHashSet().SetEquals(spots.Keys))
                 return false;
             targets = [.. targets.SelectMany(x => x.Counts == null ? [x] : x.Enemies!.Zip(x.Counts, (enemy, count) =>
-                x with { Enemies = [enemy], Counts = [count], Position = new(spots[enemy]) }))];
+                x with { Enemies = [enemy], Counts = [count], Position = new(spots[enemy]), Range = null }))];
         }
 
         // Reaching the area is enough, but for some quests only the talk in it works (447).
@@ -86,7 +86,7 @@ internal static class ImplicitSteps
         }
 
         sequence.Steps.AddRange(setup);
-        List<StageTarget> left = [.. targets.Select(x => x with { Position = sequence.Position ?? x.Position })];
+        List<StageTarget> left = [.. targets.Select(x => sequence.Position is { } spot ? x with { Position = spot, Range = null } : x)];
         targets = [.. left];
         while (left.Count > 0)
         {

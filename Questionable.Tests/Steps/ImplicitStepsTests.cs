@@ -658,6 +658,33 @@ public sealed class ImplicitStepsTests
         Assert.Equal(fills ? ["3L", "3H"] : [], steps.Select(x => x.CompletionQuestVariablesFlags.Single(y => y != null)!.ToString()));
     }
 
+    [Theory]
+    [InlineData("""{"Sequence":2,"Steps":[]}""", 10f)]
+    [InlineData("""{"Sequence":2,"Position":[1,2,3],"Steps":[]}""", null)]
+    [InlineData("""{"Sequence":2,"EnemyPositions":{"351":[1,2,3]},"Steps":[]}""", null)]
+    public void PlacedFight_StaysExact(string stage, float? distance)
+    {
+        QuestRoot root = Root(stage);
+        StageTarget hunt = Near with
+        {
+            DataId = 0, Type = EInteractionType.Combat, Spawn = EEnemySpawnType.OverworldEnemies, Enemies = [351], Counts = [new(0, false, 3)], Range = 10,
+        };
+
+        Assert.True(ImplicitSteps.Fill(root, _ => [hunt]));
+
+        Assert.Equal(distance, Assert.Single(root.QuestSequence[0].Steps).StopDistance);
+    }
+
+    [GameDataFact]
+    public void MarkerFights_TakeNearbyGround()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+        StageTargets stages = GameStages.Create(gameData);
+
+        Assert.Equal([10f, 10f, null, null], new ushort[] { 3352, 3562, 2130, 3545 }.Select(x => Assert.Single(stages.For(x, 1)).ToStep().StopDistance));
+    }
+
     [GameDataFact]
     public void KillsWithOwnTodo_BesideOthers()
     {
