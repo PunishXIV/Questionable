@@ -40,13 +40,24 @@ public sealed class StandingSpotTests
             random: new Random(1)).Length > 0);
 
     [Fact]
-    public void Around_LevelGroundFirst()
+    public void Around_LandableFirst()
     {
         Vector3[] spots = StandingSpot.Around(Npc, Player, [Npc + new Vector3(2, 0, 0)], point => point with { Y = Npc.Y }, _ => true,
             spot => spot.X > Npc.X, random: new Random(1));
-        int level = spots.Count(spot => spot.X > Npc.X);
-        Assert.InRange(level, 1, spots.Length - 1);
-        Assert.All(spots.Take(level), spot => Assert.True(spot.X > Npc.X));
+        int landable = spots.Count(spot => spot.X > Npc.X);
+        Assert.InRange(landable, 1, spots.Length - 1);
+        Assert.All(spots.Take(landable), spot => Assert.True(spot.X > Npc.X));
+    }
+
+    [Theory]
+    [InlineData(20f, 0.45f)]
+    [InlineData(0.2f, 0.2f)]
+    [InlineData(0f, 0f)]
+    public void LandsAt_NotPastPlayer(float away, float expected)
+    {
+        Vector3 at = StandingSpot.LandsAt(Npc, Npc + new Vector3(0, 7, away));
+        Assert.Equal(Npc.Z + expected, at.Z, 0.001f);
+        Assert.Equal(Npc.Y, at.Y);
     }
 
     [Fact]

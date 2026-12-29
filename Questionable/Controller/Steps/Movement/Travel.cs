@@ -430,7 +430,7 @@ internal static class Travel
                 Vector3.Distance(here, npc) > StandingSpot.LookRange)
                 return [];
             return StandingSpot.Around(npc, here, StandingSpot.Others(objectTable, here), mappingTheRealm.GetFloor,
-                spot => StandingSpot.Sees(spot, npc), StandingSpot.IsLevel, Task.StandWithin);
+                spot => StandingSpot.Sees(spot, npc), spot => StandingSpot.CanLand(spot, here), Task.StandWithin);
         }
 
         // Passing the NPC fails the step, and a resting one waits until the player is close (4798).
