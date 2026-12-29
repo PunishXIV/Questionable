@@ -13,6 +13,7 @@ internal static class AttuneNearby
     private const int PorterLevel = 10;
     private static readonly TimeSpan SkipAfterFailure = TimeSpan.FromMinutes(30);
     private static readonly TimeSpan SkipWhenFar = TimeSpan.FromMinutes(2);
+    private static readonly TimeSpan PorterWait = TimeSpan.FromSeconds(5);
     private static readonly Dictionary<uint, DateTime> Failed = [];
 
     internal enum EKind : byte
@@ -75,6 +76,12 @@ internal static class AttuneNearby
         QuestData.AetherCurrentZoneQuests
             .Where(x => x.Key == zone || (next.IsMainScenarioQuest && next.PreviousQuests.Any(y => x.Value.Contains(y.QuestId.Value))))
             .Select(x => x.Key);
+
+    // Some story stages have the chocobokeep standing there without letting you talk to it (4384).
+    internal static bool GivesUpOn(Interact.Task task, TimeSpan waited) =>
+        task is { Quest: null, TaxiStandId: not null } && waited >= PorterWait;
+
+    internal static void SkipForNow(uint dataId) => Failed[dataId] = DateTime.Now + SkipAfterFailure;
 
     internal static bool IsSkipped(uint dataId, DateTime now) => Failed.TryGetValue(dataId, out DateTime until) && now < until;
 
@@ -209,7 +216,7 @@ internal static class AttuneNearby
         public void OnFailed(Exception exception)
         {
             foreach (uint id in DataIds)
-                Failed[id] = DateTime.Now + SkipAfterFailure;
+                SkipForNow(id);
             Svc.Log.Warning(exception, "Attuning nearby failed; skipping these for {Minutes} minutes", SkipAfterFailure.TotalMinutes);
         }
 

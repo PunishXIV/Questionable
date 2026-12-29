@@ -31,6 +31,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
     }
 
     private const int CompletedStep = QuestStepPlanner.CompletedStep;
+    private const int MoveOnSeconds = 2;
 
     private const float AnimationLockGraceSeconds = 1f;
 
@@ -604,6 +605,10 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
     internal bool UpdateStopAndDeath() => _recovery.Update(this);
 
+    // In a duty someone else can still raise the player.
+    private bool WaitsForStage => AutomationType == EAutomationType.Automatic && CurrentQuest is { Step: CompletedStep } &&
+                                  !HasExternalOperation && !SelectionState.InDuty;
+
     private bool UpdateStuckWatch()
     {
         ITask? task = _taskQueue.CurrentTaskExecutor?.CurrentTask;
@@ -618,6 +623,18 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         }
 
         int maxTries = _dailies != null ? 1 : StuckWatch.MaxTries;
+        // The game takes no interaction while the enemies around it live, yet the step passes for done (939).
+        if (redoSequence && WaitsForStage && _condition[ConditionFlag.InCombat] && !_gameFunctions.IsOccupied() &&
+            DateTime.Now >= current.StepProgress.StartedAt.AddSeconds(MoveOnSeconds) &&
+            _stuckWatch.TryRedo(current.Quest.Id, current.Sequence, maxTries))
+        {
+            RedoFinishedSequence();
+            ExecuteNextStep();
+            if (IsRunning)
+                InterruptQueueWithCombat();
+            return true;
+        }
+
         EInteractionType? stepType = current.FindStep()?.InteractionType;
         // With "Prevent quest completion" the player hands in, so waiting for it isn't stuck.
         bool playerHandsIn = _configuration.Advanced.PreventQuestCompletion && stepType == EInteractionType.CompleteQuest;
@@ -1354,17 +1371,24 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
     bool IQuestRecoveryHost.IsManual => AutomationType == EAutomationType.Manual;
     bool IQuestRecoveryHost.HasQueuedTasks => IsRunning;
+    bool IQuestRecoveryHost.WaitsForStage => WaitsForStage;
     bool IQuestRecoveryHost.IsLoggedIn => _clientState.IsLoggedIn;
     bool IQuestRecoveryHost.IsUnconscious => _condition[ConditionFlag.Unconscious];
     bool IQuestRecoveryHost.ProviderHandlesDeath => _externalOperations.HandlesPlayerDeath(_taskQueue.CurrentTaskExecutor);
     bool IQuestRecoveryHost.IsZoning => _condition[ConditionFlag.BetweenAreas] || _condition[ConditionFlag.BetweenAreas51];
     bool IQuestRecoveryHost.HasPlayer => _objectTable[0] != null;
     (ElementId QuestId, byte Sequence, int Step)? IQuestRecoveryHost.CurrentStep => CurrentQuest is { } current
-        ? (current.Quest.Id, current.Sequence, current.Step)
+        // A redo starts at the first step, and deaths on both must count together.
+        ? (current.Quest.Id, current.Sequence, current.Step == CompletedStep ? 0 : current.Step)
         : null;
     bool IQuestRecoveryHost.ClearTasks() => ClearTasksInternal();
     void IQuestRecoveryHost.StopMovement() => _movementController.Stop();
-    void IQuestRecoveryHost.RetryCurrentStep() => ExecuteNextStep();
+    void IQuestRecoveryHost.RetryCurrentStep()
+    {
+        RedoFinishedSequence();
+        ExecuteNextStep();
+    }
+
     void IQuestRecoveryHost.ReportDeathLimit(int deaths)
     {
         _stopPolicy.ReportDeathLimit(deaths);
@@ -1438,7 +1462,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         return ready;
     }
 
-    // Only on a player start: after the last step the game is still moving the quest on.
+    // Not right after the last step: the game is still moving the quest on then.
     internal void RedoFinishedSequence()
     {
         lock (_progressLock)

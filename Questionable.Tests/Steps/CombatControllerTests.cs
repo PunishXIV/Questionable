@@ -9,12 +9,15 @@ namespace Questionable.Tests.Steps;
 public sealed class CombatControllerTests
 {
     [Theory]
-    [InlineData(EEnemySpawnType.AutoOnEnterArea, false, 15, true)]
-    [InlineData(EEnemySpawnType.AutoOnEnterArea, false, 14, false)]
-    [InlineData(EEnemySpawnType.AutoOnEnterArea, true, 60, false)]
-    [InlineData(EEnemySpawnType.AfterInteraction, false, 60, false)]
-    public void Ambush_OverWhenNobodyComes(EEnemySpawnType type, bool hasTarget, int seconds, bool expected) =>
-        Assert.Equal(expected, CombatController.AmbushIsOver(type, hasTarget, TimeSpan.FromSeconds(seconds)));
+    [InlineData(EEnemySpawnType.AutoOnEnterArea, false, 15, false, true)]
+    [InlineData(EEnemySpawnType.AutoOnEnterArea, false, 14, false, false)]
+    [InlineData(EEnemySpawnType.AutoOnEnterArea, true, 60, false, false)]
+    [InlineData(EEnemySpawnType.AfterInteraction, false, 60, false, false)]
+    [InlineData(EEnemySpawnType.AfterItemUse, false, 4, true, true)]
+    [InlineData(EEnemySpawnType.AfterItemUse, false, 3, true, false)]
+    [InlineData(EEnemySpawnType.AfterItemUse, true, 60, true, false)]
+    public void Fight_OverWhenNobodyComes(EEnemySpawnType type, bool hasTarget, int seconds, bool counted, bool expected) =>
+        Assert.Equal(expected, CombatController.NobodyComes(type, hasTarget, TimeSpan.FromSeconds(seconds), counted));
 
     [Theory]
     [InlineData(ECombatModule.BossMod, "Boss Mod is the combat plugin")]

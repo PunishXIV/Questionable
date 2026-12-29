@@ -12,7 +12,7 @@
       "TerritoryId": 156,
       "Steps": [
         {
-          "Position": [-505.211, -1.9684448, -467.46014],
+          "Position": [-502.7407, -2.016007, -470.709],
           "InteractionType": "Combat",
           "EnemySpawnType": "AutoOnEnterArea",
           "KillEnemyDataIds": [

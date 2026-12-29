@@ -1,5 +1,5 @@
 import { DASHBOARD } from "./dashboard";
-import { isSummaryTime, notifyZip, postDailySummary } from "./discord";
+import { isSummaryTime, notifyZip, postDailySummary, postVerified } from "./discord";
 import { deleteZip, downloadZip, listGroups, listZips, postZip, pruneZips } from "./logs";
 import { validateReport } from "./validate";
 import { getQuestList, getReportPage, getStatus, getStoredStatus, resolveReport, storeStatus, verifyPath } from "./status";
@@ -252,7 +252,8 @@ export default {
   // The 10-minute cron refreshes the status. Two more cover summer and winter time; only the one at local midnight does anything.
   async scheduled(controller, env): Promise<void> {
     if (!controller.cron.startsWith("0 ")) {
-      await storeStatus(env);
+      const before = await (await getStoredStatus(env)).text();
+      await postVerified(env, before, await storeStatus(env));
       return;
     }
     if (!isSummaryTime(controller.scheduledTime)) {

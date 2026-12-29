@@ -117,14 +117,6 @@
       "TerritoryId": 138,
       "Steps": [
         {
-          "Position": [-814.84705, -42.154568, 694.3312],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "FinishCombatIfAny",
-          "KillEnemyDataIds": [
-            2874
-          ]
-        },
-        {
           "DataId": 1005938,
           "Position": [-220.7218, -40.720844, 37.247192],
           "InteractionType": "CompleteQuest"
