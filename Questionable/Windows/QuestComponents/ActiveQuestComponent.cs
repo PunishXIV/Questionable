@@ -446,7 +446,7 @@ internal sealed partial class ActiveQuestComponent
         for (int i = questManager->TrackedQuests.Length - 1; i >= 0; --i)
             if (questManager->TrackedQuests[i].QuestType == 1 &&
                     questData.TryGetQuestInfo(
-                        QuestId.FromRowId(questManager->NormalQuests[questManager->TrackedQuests[i].Index].QuestId), out var info))
+                        QuestId.FromRowId(questManager->NormalQuests[questManager->TrackedQuests[i].Index].QuestId), out var info) && !quests.Contains(info))
                 quests = quests.Append(info);
         for (int i = questManager->NormalQuests.Length - 1; i >= 0; --i)
             if (questData.TryGetQuestInfo(QuestId.FromRowId(questManager->NormalQuests[i].QuestId), out var info) && !quests.Contains(info))

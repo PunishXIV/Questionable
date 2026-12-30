@@ -173,7 +173,8 @@ internal static class Interact
                 step.PickUpItemId,
                 step.TaxiStandId,
                 step.SkipConditions?.StepIf,
-                step.CompletionQuestVariablesFlags);
+                step.CompletionQuestVariablesFlags,
+                Travel.Leads(sequence, step) ? step.Position : null);
         }
     }
 
@@ -186,7 +187,9 @@ internal static class Interact
         uint? PickUpItemId = null,
         uint? TaxiStandId = null,
         SkipStepConditions? SkipConditions = null,
-        List<QuestWorkValue?>? CompletionFlags = null) : ITask
+        List<QuestWorkValue?>? CompletionFlags = null,
+        Vector3? LeadsFrom = null,
+        bool WentBack = false) : ITask
     {
         public List<QuestWorkValue?> CompletionFlags { get; } = CompletionFlags ?? [];
 
@@ -211,8 +214,9 @@ internal static class Interact
         ILogger<Executor> logger,
         IQuestGameState gameState,
         TaskToastClassifier toastClassifier,
-        IDataManager dataManager)
-        : TaskExecutor<Task>, IConditionChangeAware, IToastAware
+        IDataManager dataManager,
+        IClientState clientState)
+        : TaskExecutor<Task>, IConditionChangeAware, IToastAware, IExtraTaskCreator
     {
         private static readonly TimeSpan RefusalWindow = TimeSpan.FromSeconds(2);
         private const int MaxBusyTries = 15;
@@ -221,6 +225,7 @@ internal static class Interact
         private DateTime? _triggeredAt;
         private DateTime? _untargetableSince;
         private bool _tooFar;
+        private bool _walking;
         private bool _bagsFull;
         private int _busyTries;
         private string? _refused;
@@ -244,8 +249,11 @@ internal static class Interact
             if (_bagsFull)
                 throw new NeedsPlayerException(_LE("Your inventory is full, so the game cancelled the quest event. Make room, then start Questionable again."));
 
+            // The character can run on after the trip, mostly while it dismounts (801).
             if (_tooFar)
-                throw new TaskException(_LE("Too far away to interact with {0}", Task.DataId));
+                return Task.WentBack
+                    ? throw new TaskException(_LE("Too far away to interact with {0}", Task.DataId))
+                    : ETaskResult.CreateNewTasks;
 
             if (_refused != null)
                 throw new TaskException(_LE("The game kept refusing to interact with {0}: {1}", Task.DataId, _refused));
@@ -260,6 +268,12 @@ internal static class Interact
             IGameObject? gameObject = gameFunctions.FindObjectByDataId(Task.DataId);
             if (gameObject == null)
                 return ETaskResult.StillRunning;
+
+            if (_walking || HasLeft(Task.LeadsFrom, gameObject.Position))
+            {
+                logger.LogInformation("{DataId} is already walking", Task.DataId);
+                return ETaskResult.TaskComplete;
+            }
 
             if (SwitchToAcceptJob() is { } acceptResult)
                 return acceptResult;
@@ -326,6 +340,12 @@ internal static class Interact
             TriggerInteraction(gameObject);
             return ETaskResult.StillRunning;
         }
+
+        public IEnumerable<ITask> CreateExtraTasks() => GoBack(Task, clientState.TerritoryType,
+            gameFunctions.FindObjectByDataId(Task.DataId)?.Position);
+
+        internal static ITask[] GoBack(Task task, uint territoryId, Vector3? target) =>
+            [new Travel.Task(territoryId, target, task.DataId), task with { WentBack = true }];
 
         // The fall after a mid-air dismount sets neither jumping condition.
         private static unsafe bool IsFalling()
@@ -569,6 +589,8 @@ internal static class Interact
                 logger.LogInformation("Too far away to interact with {DataId}", Task.DataId);
                 _tooFar = true;
             }
+            else if (Task.LeadsFrom != null && toastClassifier.IsWalking(message.TextValue))
+                _walking = true;
             // A refused interaction still reports success, so it passed for done (2902).
             else if (toastClassifier.IsBusy(message.TextValue))
             {
@@ -588,6 +610,9 @@ internal static class Interact
             return false;
         }
 
+        // Other NPCs can stand up to 9 off their spot (4358, 5199).
+        internal static bool HasLeft(Vector3? spot, Vector3 npc) => spot is { } at && Vector3.Distance(at, npc) > 10;
+
         internal static bool IsRefusal(bool triggered, DateTime? triggeredAt, DateTime now) =>
             triggered && triggeredAt is { } at && now - at <= RefusalWindow;
 
@@ -606,6 +631,7 @@ internal static class Interact
             _unmountTries = 0;
             _busyTries = 0;
             _refused = null;
+            _walking = false;
             _untargetableSince = null;
             _landingTries = 0;
             _reportedStillMounted = false;

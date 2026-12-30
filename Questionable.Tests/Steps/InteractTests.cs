@@ -51,11 +51,31 @@ public sealed class InteractTests
     }
 
     [Theory]
+    [InlineData(9f, false)]
+    [InlineData(11f, true)]
+    public void HasLeft_OnlyFarFromItsSpot(float away, bool expected)
+    {
+        Assert.Equal(expected, Interact.Executor.HasLeft(System.Numerics.Vector3.Zero, new(away, 0, 0)));
+        Assert.False(Interact.Executor.HasLeft(null, new(away, 0, 0)));
+    }
+
+    [Theory]
     [InlineData(true, true, true)]
     [InlineData(true, false, false)]
     [InlineData(false, true, false)]
     public void TooFar_FightsFirstInCombat(bool tooFar, bool inCombat, bool fights) =>
         Assert.Equal(fights, Interact.Executor.FightsFirst(tooFar, inCombat));
+
+    [Fact]
+    public void TooFar_GoesBackOnce()
+    {
+        Interact.Task talk = new(1006377, null, Questionable.Model.Questing.EInteractionType.Interact);
+        var tasks = Interact.Executor.GoBack(talk, 155, System.Numerics.Vector3.One);
+
+        Assert.Equal(new Questionable.Controller.Steps.Movement.Travel.Task(155, System.Numerics.Vector3.One, 1006377), tasks[0]);
+        Assert.True(Assert.IsType<Interact.Task>(tasks[1]).WentBack);
+        Assert.Equal(2, tasks.Length);
+    }
 
     [Fact]
     public void Mounted_UnmountsFirst()

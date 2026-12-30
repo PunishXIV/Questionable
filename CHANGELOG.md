@@ -1,16 +1,12 @@
-- Bug fix: In some story quests a chocobokeep is there but can't be talked to yet, and Questionable kept waiting next to them to unlock the chocobo porter. It now goes on with the quest and comes back later. -Kage
-- Bug fix: On the way to a fight, like in "By the Lights of Ishgard", Questionable no longer jumps down a cliff and lands with 1 HP right before the enemies appear. It walks around, unless a jump is the only way. -Kage
-- Bug fix: When enemies appear around something you have to use, Questionable could count that step as done while they were still alive, then die and just lie there. It now fights them, gets back up if you die, and does the step again. -Kage
-- Bug fix: Questionable could fail to find a route in quests like "A Recipe for Trouble" and "In Pursuit of Knowledge", because the spot to walk to was above the ground or out of reach. It now goes to the closest ground nearby. This needs MappingTheRealm 2.0.0.6 or newer. -Kage
-- Bug fix: While you carry something, like in "Hope Upon a Flower" and "Dream a Little Dream", Questionable could stop with "no route" when the way there needs a jump or a drop. It can use those again. -Kage
-- Bug fix: If an enemy pulls you away while you pick something up or talk to someone, Questionable now fights back and then finishes the step. It stopped with "Too far away" and left you standing in the fight. -Kage
-- Bug fix: The character list now waits until you're out of combat before it switches to the next character. -Kage
-- Bug fix: The window no longer says "Idle" while the character list, the trip after a run or AutoRetainer's pass is still busy. -Kage
-- Bug fix: Vanu Vanu and Moogle quests like "Endymion Disco" and "Tremble Finishing" could fail to find a route to targets that hang in the air. Questionable now uses the mount's Buffet or Roar from up to 15 yalms away. -Kage
-- Bug fix: On a mount that a quest gives you, like in "Sleigh Bells Ring", Questionable could stop on the stairs above the person to talk to and then fail with "Too far away". It now goes to a spot right next to them. -Kage
-- Bug fix: In quests where you use an item on an enemy, like "Hot Cross Buns" and "Bhoot Camps", Questionable could stop with a route error when that enemy had walked off. It now goes to the enemy's spot first. -Kage
-- Bug fix: A new Arcanist, Archer, Conjurer, Pugilist or Thaumaturge got the "Close to Home" of another class, and Questionable stopped with "Nothing to do" right after the first quest. It now takes the one for your own class. -Kage
-- Bug fix: When you fly to someone, Questionable could pick a place where the game doesn't let your mount land, like the edge of a ledge or right next to some walls, and then stop. It now checks the exact place you land on first. -Kage
-- Bug fix: In some quests Questionable waited forever, or kept trying forever, when the game didn't count a finished step. It now tries again up to three times and then tells you it's stuck. -Kage
-- Bug fix: In quests where you use an item on a spot on the ground, like "Worm Food" and "Boom and Dust", Questionable could wait next to it and then stop with an error. It now uses the item there. -Kage
-- Bug fix: Questionable no longer keeps waiting for a fight when no enemy shows up. -Kage
+- Bug fix: When you follow someone in a quest and lose them, like in "A Way Forward" and "Take Me to Your Leader", Questionable now talks to them again and has another try. It used to stop or keep waiting. -Kage
+- Bug fix: When you don't have the weapon that "A Dream Fulfilled" and the other anima weapon quests need, Questionable now tells you which one is missing instead of stopping with an error. -Kage
+- Bug fix: When your character ends up a few steps too far away to talk to someone, Questionable now walks back and tries again. It used to stop with "Too far away to interact". -Kage
+- Bug fix: Objects that hang high above the ground, like in "Chigoe Cha-cha", "Flight of the Midges" and three other quests, no longer stop Questionable. It now goes to the ground below them. -Kage
+- Bug fix: When something blocks the view to the target of a quest item, Questionable now moves to a spot with a clear view. -Kage
+- Bug fix: "Ants in the Pants" no longer loses the quest mount. Questionable now stays on the ground there. -Kage
+- Bug fix: When a quest offers a choice of gear chests, Questionable now picks the one for the role you are playing. It used to take the first one. -Kage
+- Bug fix: Questionable no longer stops with "Nothing to do" at "Proof of Might" and three other quests when you haven't unlocked every aethernet shard in Gridania. -Kage
+- Bug fix: The same quest no longer shows up twice under "In your journal". -Kage
+- Change: Questionable's trips now always use MappingTheRealm's default travel settings, whatever you changed there, including the gil limits. Quests could get stuck without a route because something was turned off. The mount you chose still counts, and so does "Never fly" in Questionable. -Kage
+- Change: A quest no longer shows "Reported issues" just because several players pressed stop at the same step. It now only does when something really went wrong. -Kage
+- Change: On the Plugins page, a plugin that is turned off now has an Enable button. It used to only open the plugin installer. -Kage

@@ -62,6 +62,13 @@ public sealed class TaskToastClassifierTests
         Assert.Equal(expected, classifier.IsTooFarAway(text));
     }
 
+    [Theory]
+    [InlineData("Target not in line of sight.", true)]
+    [InlineData("Too far away.", false)]
+    public void OutOfSight_IsItsOwnRow(string text, bool expected) =>
+        Assert.Equal(expected, new TaskToastClassifier(null, new Regex("^Action canceled\\.$"), null,
+            outOfSightText: "Target not in line of sight.").IsOutOfSight(text));
+
     [Fact]
     public void NoTooFarRows_MatchNothing() =>
         Assert.False(TaskRunnerFixture.CreateToasts().IsTooFarAway("Too far away."));
@@ -95,6 +102,17 @@ public sealed class TaskToastClassifierTests
             busyTexts: ["Cannot execute at this time.", "Target is preoccupied. Unable to interact."]);
 
         Assert.Equal(expected, classifier.IsBusy(text));
+    }
+
+    [Theory]
+    [InlineData("Target is preoccupied. Unable to interact.", true)]
+    [InlineData("Cannot execute at this time.", false)]
+    public void WalkingNpc_OnlyItsOwnText(string text, bool expected)
+    {
+        var classifier = new TaskToastClassifier(null, new Regex("^Action canceled\\.$"), null,
+            walkingText: "Target is preoccupied. Unable to interact.");
+
+        Assert.Equal(expected, classifier.IsWalking(text));
     }
 
     [Theory]

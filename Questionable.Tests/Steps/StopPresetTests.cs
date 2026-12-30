@@ -84,7 +84,7 @@ public sealed class StopPresetTests
         state.IsComplete(Arg.Any<ElementId>()).Returns(true);
         TestQuestController.Set(_controller, "_selectionState", state);
         TestQuestController.Set(_controller, "_questFunctions", new QuestFunctions(new FakeQuestCatalog(), new FakeQuestGameState(),
-            new AlliedSocietyData(), _configuration, _chat));
+            new AlliedSocietyData(), _configuration));
         typeof(QuestController).GetProperty(nameof(QuestController.StartedQuest))!
             .SetValue(_controller, new QuestController.QuestProgress(_quests[new QuestId(Stop)], 0));
 

@@ -32,6 +32,17 @@ public sealed class MappingTheRealmIpcTests
     }
 
     [Fact]
+    public void Route_SendsMappingTheRealmsDefaults()
+    {
+        Options route = MappingTheRealmIpc.Queued(null);
+        Assert.Equal((true, true, true), (route.UseMount, route.UseFlight, route.UseAetherytes));
+        Assert.Equal((true, true, true), (route.UseAethernet, route.UseWarps, route.UseChocoboPorter));
+        Assert.Equal((true, 0u, 30u), (route.UseSprint, route.MinMountDistance, route.MinRunDistance));
+        Assert.Equal((true, 1u, 0), (route.UseMountRoulette, route.MountId, route.MinimumGilReserve));
+        Assert.False(MappingTheRealmIpc.Queued(new() { UseMount = false }).UseMount);
+    }
+
+    [Fact]
     public async Task FailedRoute_GivesItsCode()
     {
         InvalidOperationException failure = new("no location") { Data = { ["MappingTheRealm.Code"] = "UnknownLocation" } };
@@ -44,8 +55,13 @@ public sealed class MappingTheRealmIpcTests
     }
 
     [Fact]
-    public void OwnMount_LeavesOptionsAlone() =>
-        Assert.Null(MappingTheRealmIpc.WithMount(null, MappingTheRealmIpc.OwnMount));
+    public void OwnMount_LeavesMountToMappingTheRealm()
+    {
+        Options result = MappingTheRealmIpc.WithMount(null, MappingTheRealmIpc.OwnMount)!;
+        Assert.Null(result.UseMountRoulette);
+        Assert.Null(result.MountId);
+        Assert.True(result.UseMount);
+    }
 
     [Fact]
     public void OnFootRoute_GetsNoMount()

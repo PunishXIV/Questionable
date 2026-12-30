@@ -106,6 +106,19 @@ public sealed class TravelTests
         Assert.Equal(expected, Travel.Executor.LostLeader(loaded, jump, TimeSpan.FromSeconds(still)));
 
     [Theory]
+    [InlineData(1048317u, false, true)]
+    [InlineData(1048317u, null, false)]
+    [InlineData(1048318u, false, false)]
+    public void Leads_TalkBeforeTheFollow(uint walker, bool? mount, bool expected)
+    {
+        QuestStep talk = new() { InteractionType = EInteractionType.Interact, DataId = 1048317 };
+        QuestStep follow = new() { InteractionType = EInteractionType.WalkTo, DataId = walker, Mount = mount, StopDistance = 5 };
+
+        Assert.Equal(expected, Travel.Leads(new() { Steps = [talk, follow] }, talk));
+        Assert.False(Travel.Leads(new() { Steps = [follow, talk] }, talk));
+    }
+
+    [Theory]
     [InlineData(1040635u, false, 65f)]
     [InlineData(1040635u, null, 0f)]
     [InlineData(2013614u, false, 0f)] // 4886
@@ -232,6 +245,27 @@ public sealed class TravelTests
         Assert.Equal(byPosition ? null : dataId, Travel.InteractTarget(step));
         Assert.True(Travel.RedoAfterFight(step));
     }
+
+    [Theory]
+    [InlineData(EInteractionType.Interact, 2013623u, 2.2f)]
+    [InlineData(EInteractionType.Interact, 2013622u, 0f)]
+    [InlineData(EInteractionType.Action, 2006655u, 8.7f)]
+    [InlineData(EInteractionType.Action, 1016221u, 8f)]
+    public void HighObject_WalksToFloorBelow(EInteractionType type, uint dataId, float lower)
+    {
+        QuestStep step = new(type, dataId, Vector3.One, 1188) { Action = type == EInteractionType.Action ? EAction.BuffetSanuwa : null };
+
+        Assert.Equal(lower > 0 ? null : dataId, Travel.InteractTarget(step));
+        Assert.Equal(1 - lower, MoveTo.Goal(step, Vector3.One).Y);
+        Assert.Equal(0, Travel.StopRange(new QuestSequence { Steps = [step] }, step));
+        Assert.True(Travel.RedoAfterFight(step));
+    }
+
+    [Theory]
+    [InlineData(EAction.Trample, true)]
+    [InlineData(EAction.BuffetSanuwa, false)]
+    public void StaysGrounded_OnlyForTrample(EAction action, bool expected) =>
+        Assert.Equal(expected, Travel.StaysGrounded(new QuestStep { InteractionType = EInteractionType.Action, Action = action }));
 
     [Theory]
     [InlineData(EInteractionType.AttuneAetherCurrent, 300u, true)]
@@ -419,7 +453,7 @@ public sealed class TravelTests
 
         Assert.True(Travel.Executor.QuestMountOptions.UseMount);
         Assert.False(Travel.Executor.CarryOptions.UseMount);
-        Assert.Null(Travel.Executor.CarryOptions.UseJumps); // 4420
+        Assert.True(Travel.Executor.CarryOptions.UseJumps); // 4420
     }
 
     [Theory]

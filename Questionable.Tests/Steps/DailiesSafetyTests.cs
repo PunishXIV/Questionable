@@ -24,7 +24,7 @@ public sealed class DailiesSafetyTests
     private readonly QuestFunctions _functions;
 
     public DailiesSafetyTests() => _functions = new(_catalog, _state, new AlliedSocietyData(),
-        new Configuration(), Substitute.For<IChatGui>());
+        new Configuration());
 
     private Quest Load(ushort id, EAlliedSociety society, bool repeatable = false)
     {
@@ -324,7 +324,7 @@ public sealed class DailiesSafetyTests
         });
         catalog.GetLockedClassQuests(default).ReturnsForAnyArgs(new HashSet<ElementId>());
         var functions = new QuestFunctions(catalog, _state, new AlliedSocietyData(),
-            new Configuration(), Substitute.For<IChatGui>());
+            new Configuration());
         _state.Complete.Add(id.Value);
         _state.AvailableAlliedSocietyQuests[EAlliedSociety.Ixal] = [id];
 

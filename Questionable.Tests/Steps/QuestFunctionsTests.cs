@@ -1,7 +1,5 @@
 using System.Collections.Immutable;
-using Dalamud.Plugin.Services;
 using ECommons.ExcelServices;
-using NSubstitute;
 using Questionable.Controller;
 using Questionable.Data;
 using Questionable.Domain;
@@ -23,7 +21,7 @@ public sealed class QuestFunctionsTests
 
     public QuestFunctionsTests()
     {
-        _functions = new QuestFunctions(_catalog, _state, new AlliedSocietyData(), new Configuration(), Substitute.For<IChatGui>());
+        _functions = new QuestFunctions(_catalog, _state, new AlliedSocietyData(), new Configuration());
     }
 
     private static QuestInfo Daily(ushort id, EAlliedSociety society) => TestQuestInfo.Create(id)
@@ -476,6 +474,22 @@ public sealed class QuestFunctionsTests
         Assert.False(_functions.CanRedoQuest(new QuestId(358)));
         _state.Accepted.Add(357);
         Assert.False(_functions.CanRedoQuest(new QuestId(357)));
+    }
+
+    [Theory]
+    [InlineData(33)]
+    [InlineData(439)]
+    [InlineData(1080)]
+    [InlineData(3870)]
+    public void MissingShards_KeepsTrackedQuest(ushort quest)
+    {
+        _state.LockedAetherytes.Add(EAetheryteLocation.GridaniaWhiteWolfGate);
+        _state.LockedAetherytes.Add(EAetheryteLocation.GridaniaBlueBadgerGate);
+        _catalog.Add(TestQuestInfo.Create(quest));
+        _state.Accepted.Add(quest);
+        _state.TrackedQuestIds = [quest];
+
+        Assert.Equal(new QuestId(quest), _functions.GetCurrentQuest().CurrentQuest);
     }
 
     [Fact]

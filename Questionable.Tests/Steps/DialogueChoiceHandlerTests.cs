@@ -76,7 +76,7 @@ public sealed class DialogueChoiceHandlerTests
         var catalog = new FakeQuestCatalog();
         var started = catalog.Add(TestQuestInfo.Create(660), QuestTestData.Seq(0, new QuestStep()));
         var next = catalog.Add(TestQuestInfo.Create(435), QuestTestData.Seq(0, nextStep));
-        var functions = new QuestFunctions(catalog, state, new AlliedSocietyData(), new Configuration(), Substitute.For<IChatGui>());
+        var functions = new QuestFunctions(catalog, state, new AlliedSocietyData(), new Configuration());
         var tracker = new QuestProgressTracker(functions, null!, null!, NullLogger<QuestProgressTracker>.Instance)
         {
             StartedQuest = new(started),
@@ -212,7 +212,7 @@ public sealed class DialogueChoiceHandlerTests
                 step.DialogueChoices.Clear();
         }
 
-        var functions = new QuestFunctions(catalog, state, new AlliedSocietyData(), new Configuration(), Substitute.For<IChatGui>());
+        var functions = new QuestFunctions(catalog, state, new AlliedSocietyData(), new Configuration());
         var tracker = new QuestProgressTracker(functions, null!, null!, NullLogger<QuestProgressTracker>.Instance)
         {
             StartedQuest = new(quest, stage),

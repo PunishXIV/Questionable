@@ -1768,12 +1768,12 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
-    <Key>Open installer</Key>
-    <Value lang="en">Open installer</Value>
-    <Value lang="ja-jp">インストーラーを開く</Value>
-    <Value lang="zh-cn">打开安装器</Value>
-    <Value lang="zh-tw">開啟安裝程式</Value>
-    <Value lang="ko">설치 관리자 열기</Value>
+    <Key>Enable</Key>
+    <Value lang="en">Enable</Value>
+    <Value lang="ja-jp">有効にする</Value>
+    <Value lang="zh-cn">启用</Value>
+    <Value lang="zh-tw">啟用</Value>
+    <Value lang="ko">켜기</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
@@ -3417,15 +3417,6 @@
     <Value lang="zh-cn">此角色尚未解锁昔日重现模式</Value>
     <Value lang="zh-tw">此角色尚未解鎖昔日重現模式</Value>
     <Value lang="ko">이 캐릭터는 아직 NG+를 해금하지 않았습니다</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Functions/QuestFunctions.cs -->
-    <Key>Please unlock the aethernet shards, or complete the current quest sequence manually before continuing.</Key>
-    <Value lang="en">Please unlock the aethernet shards, or complete the current quest sequence manually before continuing.</Value>
-    <Value lang="ja-jp">エーテライトを解放するか、現在のクエストシーケンスを手動で完了してから続けてください。</Value>
-    <Value lang="zh-cn">请先解锁以太之光，或在继续前手动完成当前任务序列。</Value>
-    <Value lang="zh-tw">請先解鎖乙太之光，或在繼續前手動完成目前任務序列。</Value>
-    <Value lang="ko">도시 에테라이트를 해금하거나, 계속하기 전에 현재 퀘스트 시퀀스를 직접 완료하세요.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
@@ -6233,24 +6224,6 @@
     <Value lang="zh-cn">部族声望</Value>
     <Value lang="zh-tw">部族聲望</Value>
     <Value lang="ko">부족 평판</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Functions/QuestFunctions.cs -->
-    <Key>This quest uses the White Wolf Gate, which requires that you unlock all aethernet shards in Gridania.\n</Key>
-    <Value lang="en">This quest uses the White Wolf Gate, which requires that you unlock all aethernet shards in Gridania.\n</Value>
-    <Value lang="ja-jp">このクエストでは白狼門を使用するため、グリダニアの都市内エーテライトをすべて開放する必要があります。\n</Value>
-    <Value lang="zh-cn">此任务需要使用白狼门，须先解锁格里达尼亚的所有城内以太之晶。\n</Value>
-    <Value lang="zh-tw">此任務需要使用白狼門，須先開放格里達尼亞的所有城內乙太之晶。\n</Value>
-    <Value lang="ko">이 퀘스트는 백랑문을 쓰므로 그리다니아의 도시 에테라이트를 모두 해금해야 합니다.\n</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Functions/QuestFunctions.cs -->
-    <Key>This should have happened as part of the quest "Close to Home" if starting in Gridania, or "The Ul'dahn/Lominsan Envoy" for the other cities.\n</Key>
-    <Value lang="en">This should have happened as part of the quest "Close to Home" if starting in Gridania, or "The Ul'dahn/Lominsan Envoy" for the other cities.\n</Value>
-    <Value lang="ja-jp">グリダニア開始なら「冒険者への手引き」、他都市開始なら「砂都／海都の使者」で開放されているはずです。\n</Value>
-    <Value lang="zh-cn">若在格里达尼亚开始冒险，应已通过“冒险者入门”；其他主城则通过“沙都／海都的使者”解锁。\n</Value>
-    <Value lang="zh-tw">若在格里達尼亞開始冒險，應已透過「冒險者入門」；其他主城則透過「沙都／海都的使者」開放。\n</Value>
-    <Value lang="ko">그리다니아에서 시작했다면 퀘스트 "Close to Home"에서, 다른 도시라면 "The Ul'dahn/Lominsan Envoy"에서 이미 했어야 합니다.\n</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/PathData/PathDataUpdater.cs -->
@@ -12421,6 +12394,14 @@
     <Value lang="zh-cn">无法装备物品。</Value>
     <Value lang="zh-tw">無法裝備物品。</Value>
     <Value lang="ko">장비를 장착할 수 없습니다.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Interactions/EquipItem.cs -->
+    <Key>This quest needs {0}, but it isn't in your inventory or Armoury Chest. Put it there, then restart Questionable.</Key>
+    <Value lang="en">This quest needs {0}, but it isn't in your inventory or Armoury Chest. Put it there, then restart Questionable.</Value>
+    <Value lang="ja-jp">このクエストには{0}が必要ですが、所持品にもアーマリーチェストにもありません。どちらかに入れてからQuestionableを再開してください。</Value>
+    <Value lang="zh-cn">此任务需要 {0}，但背包和兵装库中都没有。请将其放入背包或兵装库，然后重新启动 Questionable。</Value>
+    <Value lang="zh-tw">此任務需要 {0}，但背包和兵裝庫中都沒有。請將其放入背包或兵裝庫，然後重新啟動 Questionable。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Interactions/EquipItem.cs -->

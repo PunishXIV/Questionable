@@ -34,16 +34,19 @@
       "TerritoryId": 620,
       "Steps": [
         {
-          "DataId": 1048318,
-          "Position": [-259.88, 264.71, 569.75],
-          "StopDistance": 40,
-          "Mount": false,
-          "InteractionType": "WalkTo"
+          "DataId": 1048317,
+          "Position": [-281.48322, 263.00684, 633.8445],
+          "InteractionType": "Interact"
         },
         {
           "DataId": 1048317,
           "Position": [-256.79233, 264.02664, 550.90546],
+          "StopDistance": 5,
           "Mount": false,
+          "InteractionType": "WalkTo"
+        },
+        {
+          "Position": [-256.79233, 264.02664, 550.90546],
           "InteractionType": "WalkTo"
         }
       ]

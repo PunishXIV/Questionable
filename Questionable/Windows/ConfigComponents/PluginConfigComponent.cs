@@ -171,7 +171,7 @@ internal sealed class PluginConfigComponent
 
         ImGui.Spacing();
         if (allRequiredInstalled)
-            ImGui.TextColored(QstTheme.Success, _L("All required plugins are installed."));
+            ImGui.TextColored(QstTheme.Accent, _L("All required plugins are installed."));
         else
             ImGui.TextColored(QstTheme.Danger, _L("Required plugins are missing, Questionable will not work properly."));
     }
@@ -291,7 +291,7 @@ internal sealed class PluginConfigComponent
         using (_pluginInterface.UiBuilder.IconFontFixedWidthHandle.Push())
         {
             ImGui.AlignTextToFramePadding();
-            ImGui.TextColored(ok ? QstTheme.Success : QstTheme.Danger,
+            ImGui.TextColored(ok ? QstTheme.Accent : QstTheme.Danger,
                 (ok ? FontAwesomeIcon.Check : FontAwesomeIcon.Times).ToIconString());
         }
     }
@@ -319,12 +319,16 @@ internal sealed class PluginConfigComponent
         }
         else if (installedPlugin != null)
         {
-            if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Plug, _L("Open installer")))
-                _pluginInterface.OpenPluginInstallerTo(PluginInstallerOpenKind.InstalledPlugins, plugin.DisplayName);
+            if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Plug, _L("Enable")))
+                Enable(plugin);
         }
         else
             DrawInstallButtons(plugin);
     }
+
+    private void Enable(PluginInfo plugin)
+        => _ = Svc.Framework.RunOnFrameworkThread(() =>
+            _commandManager.ProcessCommand($"/xlenableplugin \"{plugin.InternalName}\""));
 
     public void InstallMissingPlugins()
         => _ = InstallMissingAsync();
@@ -343,7 +347,7 @@ internal sealed class PluginConfigComponent
 
         if (installed != null || IsPluginPresent(plugin.InternalName))
         {
-            _pluginInterface.OpenPluginInstallerTo(PluginInstallerOpenKind.InstalledPlugins, plugin.DisplayName);
+            Enable(plugin);
             return;
         }
 
@@ -439,7 +443,7 @@ internal sealed class PluginConfigComponent
             _chatGui.Print(_LF("{0} is already installed.", plugin.DisplayName), CommandHandler.MessageTag,
                 CommandHandler.TagColor);
             if (FindInstalledPlugin(plugin, requireLoaded: true) == null)
-                _pluginInterface.OpenPluginInstallerTo(PluginInstallerOpenKind.InstalledPlugins, plugin.DisplayName);
+                Enable(plugin);
             return;
         }
 
