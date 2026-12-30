@@ -453,7 +453,7 @@ public sealed class TravelTests
 
         Assert.True(Travel.Executor.QuestMountOptions.UseMount);
         Assert.False(Travel.Executor.CarryOptions.UseMount);
-        Assert.Null(Travel.Executor.CarryOptions.UseJumps); // 4420
+        Assert.True(Travel.Executor.CarryOptions.UseJumps); // 4420
     }
 
     [Theory]

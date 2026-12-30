@@ -7,5 +7,6 @@
 - Bug fix: When a quest offers a choice of gear chests, Questionable now picks the one for the role you are playing. It used to take the first one. -Kage
 - Bug fix: Questionable no longer stops with "Nothing to do" at "Proof of Might" and three other quests when you haven't unlocked every aethernet shard in Gridania. -Kage
 - Bug fix: The same quest no longer shows up twice under "In your journal". -Kage
+- Change: Questionable's trips now always use MappingTheRealm's default travel settings, whatever you changed there, including the gil limits. Quests could get stuck without a route because something was turned off. The mount you chose still counts, and so does "Never fly" in Questionable. -Kage
 - Change: A quest no longer shows "Reported issues" just because several players pressed stop at the same step. It now only does when something really went wrong. -Kage
 - Change: On the Plugins page, a plugin that is turned off now has an Enable button. It used to only open the plugin installer. -Kage
