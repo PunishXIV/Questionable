@@ -253,16 +253,25 @@ public sealed class TravelTests
     }
 
     [Theory]
-    [InlineData(2013623u, 2.2f)]
-    [InlineData(2013622u, 0f)]
-    public void HighObject_WalksToFloorBelow(uint dataId, float lower)
+    [InlineData(EInteractionType.Interact, 2013623u, 2.2f)]
+    [InlineData(EInteractionType.Interact, 2013622u, 0f)]
+    [InlineData(EInteractionType.Action, 2006655u, 8.7f)]
+    [InlineData(EInteractionType.Action, 1016221u, 8f)]
+    public void HighObject_WalksToFloorBelow(EInteractionType type, uint dataId, float lower)
     {
-        QuestStep step = new(EInteractionType.Interact, dataId, Vector3.One, 1188);
+        QuestStep step = new(type, dataId, Vector3.One, 1188) { Action = type == EInteractionType.Action ? EAction.BuffetSanuwa : null };
 
         Assert.Equal(lower > 0 ? null : dataId, Travel.InteractTarget(step));
         Assert.Equal(1 - lower, MoveTo.Goal(step, Vector3.One).Y);
+        Assert.Equal(0, Travel.StopRange(new QuestSequence { Steps = [step] }, step));
         Assert.True(Travel.RedoAfterFight(step));
     }
+
+    [Theory]
+    [InlineData(EAction.Trample, true)]
+    [InlineData(EAction.BuffetSanuwa, false)]
+    public void StaysGrounded_OnlyForTrample(EAction action, bool expected) =>
+        Assert.Equal(expected, Travel.StaysGrounded(new QuestStep { InteractionType = EInteractionType.Action, Action = action }));
 
     [Fact]
     public void GroundSpot_NeedsPosition() =>

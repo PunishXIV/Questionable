@@ -75,7 +75,8 @@ internal static class MoveTo
                     step is { InteractionType: EInteractionType.WalkTo, Mount: false } ? step.DataId : null, OnFoot: Travel.OnFoot(step),
                     StopWithin: Travel.HoldBack(step), Redo: Travel.RedoAfterFight(step),
                     StayInZone: stay, StandWithin: Travel.StandRange(step),
-                    KeepBehind: Travel.KeepBehind(step), NeedsIcon: Travel.NeedsIcon(step), Fight: Travel.LeadsToFight(step), AnyHeight: Travel.AnyHeight(step))
+                    KeepBehind: Travel.KeepBehind(step), NeedsIcon: Travel.NeedsIcon(step), Fight: Travel.LeadsToFight(step), AnyHeight: Travel.AnyHeight(step),
+                    Grounded: Travel.StaysGrounded(step))
                 : new Task(step, destination);
         }
     }

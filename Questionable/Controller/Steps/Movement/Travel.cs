@@ -50,6 +50,8 @@ internal static class Travel
     private static readonly Dictionary<uint, float> HighObjects = new()
     {
         [2003157] = 2.2f, // 1257
+        [2006655] = 8.7f, // 2175
+        [1016221] = 8f, // 2182
         [2013623] = 2.2f, // 4866
         [2014647] = 3.1f, // 5310
     };
@@ -75,6 +77,7 @@ internal static class Travel
     // MappingTheRealm otherwise stops at interaction range (2001481).
     internal static float StopRange(QuestSequence sequence, QuestStep step) => step switch
     {
+        _ when AboveFloor(step) > 0 => 0,
         // These reach 15 y, and some of their targets hang in the air (2173).
         { Action: EAction.BuffetSanuwa or EAction.Roar, DataId: not null } => step.StopDistance ?? 15f,
         { InteractionType: EInteractionType.Action, DataId: not null } => step.StopDistance ?? 3f,
@@ -96,6 +99,9 @@ internal static class Travel
     // A mounted jump misses the landing and never ends (3360).
     internal static bool OnFoot(QuestStep step) =>
         step.Mount == false || step is { InteractionType: EInteractionType.Jump, Mount: null };
+
+    // The game refuses it in the air, and landing just above the ground takes the quest mount away (3061).
+    internal static bool StaysGrounded(QuestStep step) => step.Action == EAction.Trample;
 
     internal static bool NeedsIcon(QuestStep step) =>
         step.InteractionType is EInteractionType.Interact or EInteractionType.CompleteQuest && !Interact.SkipsMarkerCheck(step);
@@ -124,7 +130,7 @@ internal static class Travel
     internal sealed record Task(uint TerritoryId, Vector3? Position, uint? DataId, float Range = 0, bool Walk = false,
         uint? Leader = null, bool OnFoot = false, uint[]? AnyOf = null, float StopWithin = 0, bool Redo = false,
         bool StayInZone = false, float StandWithin = StandingSpot.Farthest, float KeepBehind = 0,
-        bool NeedsIcon = false, bool Fight = false, bool AnyHeight = false) : ITask
+        bool NeedsIcon = false, bool Fight = false, bool AnyHeight = false, bool Grounded = false) : ITask
     {
         public bool ShouldRedoOnInterrupt() => Redo;
 
@@ -376,7 +382,7 @@ internal static class Travel
             MappingTheRealmIpc.MovementOptions? options = null;
             // MappingTheRealm plans flights on the Amalj'aa mount, which can't fly (1226).
             if (questMount)
-                options = MappingTheRealmIpc.WithoutFlight(QuestMountOptions, !gameFunctions.CanFly(GameFunctions.GetMountId()));
+                options = MappingTheRealmIpc.WithoutFlight(QuestMountOptions, Task.Grounded || !gameFunctions.CanFly(GameFunctions.GetMountId()));
             else if (WalksCarrying(here, gameFunctions.IsMountOrSprintBlocked()))
                 options = CarryOptions;
             else if (KeepsGuise(here, gameFunctions.HasStatus(EStatus.Guise), Task.Walk))

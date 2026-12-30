@@ -344,7 +344,7 @@ public sealed class DailiesRunTests
             TestQuestController.Set(Controller, "_clientState", Operations.Client);
             TestQuestController.Set(Controller, "_priorityManager", Priority);
             TestQuestController.Set(Controller, "_questRegistry", RuntimeHelpers.GetUninitializedObject(typeof(QuestRegistry)));
-            Functions = new QuestFunctions(catalog, State, new AlliedSocietyData(), new(), Substitute.For<IChatGui>());
+            Functions = new QuestFunctions(catalog, State, new AlliedSocietyData(), new());
             TestQuestController.Set(Controller, "_questFunctions", Functions);
             var selection = Substitute.For<IQuestSelectionState>();
             selection.GetSequence(Arg.Any<ElementId>()).Returns(x => State.GetQuestSequence((ushort)((ElementId)x[0]).Value));

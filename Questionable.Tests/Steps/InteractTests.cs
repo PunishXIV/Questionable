@@ -90,4 +90,15 @@ public sealed class InteractTests
         Assert.True(Interact.ShouldUnmount(mounted: true, isGatheringPoint: false, Interact.MaxUnmountTries - 1));
         Assert.False(Interact.ShouldUnmount(mounted: true, isGatheringPoint: false, Interact.MaxUnmountTries));
     }
+
+    [Fact]
+    public void TooFar_GoesBackOnce()
+    {
+        Interact.Task talk = new(1006377, null, Questionable.Model.Questing.EInteractionType.Interact);
+        var tasks = Interact.Executor.GoBack(talk, 155, System.Numerics.Vector3.One);
+
+        Assert.Equal(new Questionable.Controller.Steps.Movement.Travel.Task(155, System.Numerics.Vector3.One, 1006377), tasks[0]);
+        Assert.True(Assert.IsType<Interact.Task>(tasks[1]).WentBack);
+        Assert.Equal(2, tasks.Length);
+    }
 }

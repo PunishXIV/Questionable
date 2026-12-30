@@ -191,7 +191,8 @@ internal static class Interact
         uint? TaxiStandId = null,
         SkipStepConditions? SkipConditions = null,
         IList<QuestWorkValue?>? CompletionFlags = null,
-        Vector3? LeadsFrom = null) : ITask
+        Vector3? LeadsFrom = null,
+        bool WentBack = false) : ITask
     {
         public IList<QuestWorkValue?> CompletionFlags { get; } = CompletionFlags ?? [];
 
@@ -216,8 +217,9 @@ internal static class Interact
         ILogger<Executor> logger,
         IQuestGameState gameState,
         TaskToastClassifier toastClassifier,
-        IDataManager dataManager)
-        : TaskExecutor<Task>, IConditionChangeAware, IToastAware
+        IDataManager dataManager,
+        IClientState clientState)
+        : TaskExecutor<Task>, IConditionChangeAware, IToastAware, IExtraTaskCreator
     {
         private static readonly TimeSpan RefusalWindow = TimeSpan.FromSeconds(2);
         private const int MaxBusyTries = 15;
@@ -250,8 +252,11 @@ internal static class Interact
             if (_bagsFull)
                 throw new NeedsPlayerException(_LE("Your inventory is full, so the game cancelled the quest event. Make room, then start Questionable again."));
 
+            // The character can run on after the trip, mostly while it dismounts (801).
             if (_tooFar)
-                throw new TaskException(_LE("Too far away to interact with {0}", Task.DataId));
+                return Task.WentBack
+                    ? throw new TaskException(_LE("Too far away to interact with {0}", Task.DataId))
+                    : ETaskResult.CreateNewTasks;
 
             if (_refused != null)
                 throw new TaskException(_LE("The game kept refusing to interact with {0}: {1}", Task.DataId, _refused));
@@ -338,6 +343,12 @@ internal static class Interact
             TriggerInteraction(gameObject);
             return ETaskResult.StillRunning;
         }
+
+        public IEnumerable<ITask> CreateExtraTasks() => GoBack(Task, clientState.TerritoryType,
+            gameFunctions.FindObjectByDataId(Task.DataId)?.Position);
+
+        internal static ITask[] GoBack(Task task, uint territoryId, Vector3? target) =>
+            [new Travel.Task(territoryId, target, task.DataId), task with { WentBack = true }];
 
         // The fall after a mid-air dismount sets neither jumping condition.
         private static unsafe bool IsFalling()

@@ -16,6 +16,24 @@ internal sealed unsafe class RewardPickHandler : IDisposable
 {
     internal static readonly ERewardRule[] DefaultOrder = Enum.GetValues<ERewardRule>();
 
+    // Each set has 12 chests in the same order; the item sheet has them all down as for every job.
+    private static readonly uint[] RoleChests = [20601, 26879, 35717, 44275];
+    private static readonly uint[] ChestCategories =
+    [
+        59, // armour: fending
+        76, // maiming
+        65, // striking
+        66, // aiming
+        103, // scouting
+        64, // healing
+        63, // casting
+        59, // accessories: fending
+        84, // slaying
+        105, // aiming
+        64, // healing
+        63, // casting
+    ];
+
     private readonly IAddonLifecycle _addonLifecycle;
     private readonly QuestController _questController;
     private readonly Configuration _configuration;
@@ -38,6 +56,10 @@ internal sealed unsafe class RewardPickHandler : IDisposable
 
     internal sealed record Option(uint ItemId, bool UnownedCollectible, int UpgradeGain, bool Coffer, bool AllaganPiece,
         uint VendorValue);
+
+    internal static uint JobCategory(uint itemId, uint category) =>
+        RoleChests.Where(x => itemId >= x && itemId < x + ChestCategories.Length).Select(x => ChestCategories[itemId - x])
+            .FirstOrDefault(category);
 
     internal static int Choose(IReadOnlyList<Option> options, IEnumerable<ERewardRule> order, IReadOnlySet<ERewardRule> disabled)
     {
@@ -129,7 +151,8 @@ internal sealed unsafe class RewardPickHandler : IDisposable
             return new(itemId, false, 0, false, false, 0);
 
         Job job = (Job)PlayerState.Instance()->CurrentClassJobId;
-        bool forJob = item.ClassJobCategory.RowId == 0 || item.ClassJobCategory.Value.IsJobInCategory(job);
+        uint category = JobCategory(itemId, item.ClassJobCategory.RowId);
+        bool forJob = category == 0 || _dataManager.GetExcelSheet<ClassJobCategory>().GetRow(category).IsJobInCategory(job);
         bool collectible = ItemReward.Create(item, new QuestId(0)) is
         {
             Type: EItemRewardType.Mount or EItemRewardType.Minion or EItemRewardType.OrchestrionRoll or

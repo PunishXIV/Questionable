@@ -14,10 +14,8 @@ internal sealed class QuestFunctions
     IQuestGameState state,
     AlliedSocietyData alliedSocietyData,
     Configuration configuration,
-    IChatGui chatGui,
     AutoSnipe? autoSnipe = null)
 {
-    internal static readonly int[] WhiteWolfGateQuests = [439, 1080, 3870, 33];
     internal Dictionary<ushort, HashSet<IQuestInfo>> prereqCache = [];
 
     internal void PopulatePrereqCache(ushort topLevelId, IQuestInfo questInfo, int depth = 0)
@@ -92,21 +90,6 @@ internal sealed class QuestFunctions
             ushort chocoboQuest = ChocoboQuest();
             if (chocoboQuest != 0 && !state.IsQuestComplete(chocoboQuest))
                 return new(new QuestId(chocoboQuest), state.GetQuestSequence(chocoboQuest), questState);
-        }
-        else if (WhiteWolfGateQuests.Contains(currentQuest.Value) &&
-                 !state.IsAetheryteUnlocked(EAetheryteLocation.GridaniaWhiteWolfGate))
-        {
-            if (!state.IsAetheryteUnlocked(EAetheryteLocation.GridaniaBlueBadgerGate))
-            {
-                chatGui.Print(_L("This quest uses the White Wolf Gate, which requires that you unlock all aethernet shards in Gridania.\n") +
-                                   _L("This should have happened as part of the quest \"Close to Home\" if starting in Gridania, or \"The Ul'dahn/Lominsan Envoy\" for the other cities.\n") +
-                                   _L("Please unlock the aethernet shards, or complete the current quest sequence manually before continuing."),
-                               CommandHandler.MessageTag, CommandHandler.TagColor);
-                throw new TeleportLockedException("Required aethernet shard not unlocked");
-            }
-
-            QuestId broadeningHorizons = new(802);
-            return new(broadeningHorizons, state.GetQuestSequence(broadeningHorizons.Value), questState);
         }
 
         return internalQuest;
@@ -1122,19 +1105,4 @@ internal sealed class QuestFunctions
     public EGrandCompanyRank GetGrandCompanyRank() => (EGrandCompanyRank)state.GrandCompanyRank;
 
     public bool IsMainScenarioComplete() => IsQuestComplete(catalog.LastMainScenarioQuestId);
-}
-
-public class TeleportLockedException : Exception
-{
-    public TeleportLockedException()
-    {
-    }
-
-    public TeleportLockedException(string message, Exception innerException) : base(message, innerException)
-    {
-    }
-
-    public TeleportLockedException(string message) : base(message)
-    {
-    }
 }

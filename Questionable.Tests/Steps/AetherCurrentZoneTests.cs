@@ -1,6 +1,4 @@
 using System.Numerics;
-using Dalamud.Plugin.Services;
-using NSubstitute;
 using Questionable.AutoGen;
 using Questionable.Controller.Steps.Shared;
 using Questionable.Data;
@@ -23,7 +21,7 @@ public sealed class AetherCurrentZoneTests
 
     public AetherCurrentZoneTests()
     {
-        _functions = new QuestFunctions(_catalog, _state, new AlliedSocietyData(), new Configuration(), Substitute.For<IChatGui>());
+        _functions = new QuestFunctions(_catalog, _state, new AlliedSocietyData(), new Configuration());
         _catalog.Add(TestQuestInfo.Create(1, "Early"));
         _catalog.Add(TestQuestInfo.Create(2, "Late"));
         _catalog.Add(new AetherCurrentZoneInfo(Zone, "Zone", EExpansionVersion.Stormblood, [10, 11],
