@@ -228,7 +228,7 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
 
     internal static MovementOptions? WithMount(MovementOptions? options, uint mount) => mount switch
     {
-        OwnMount => options,
+        OwnMount => (options ?? new()) with { UseMountRoulette = null, MountId = null },
         _ when options?.UseMount == false => options,
         RouletteMount => (options ?? new()) with { UseMountRoulette = true },
         _ => (options ?? new()) with { MountId = mount, UseMountRoulette = false },
@@ -253,7 +253,7 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     }
 
     public Task<bool> CanReach(uint territoryId, Vector3 position, CancellationToken token) =>
-        _canReach(territoryId, position, token, null);
+        _canReach(territoryId, position, token, new());
 
     public (byte Kind, uint DataId, uint UnlockId, Vector3 Position, bool Unlocked, bool Available)[] GetUnlocks(uint territoryId) =>
         IpcInvoke.SafeFunc(() => _getUnlocks(territoryId), []);
@@ -293,20 +293,24 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
         public float? MaxGroundSnapDistance { get; init; }
         public bool? StayInZone { get; init; }
         public bool? LandAndDismount { get; init; }
-        public bool? UseMount { get; init; }
-        public bool? UseMountRoulette { get; init; }
-        public uint? MountId { get; init; }
-        public bool? UseFlight { get; init; }
-        public bool? UseJumps { get; init; }
-        public bool? UseSprint { get; init; }
-        public uint? MinMountDistance { get; init; }
-        public uint? MinRunDistance { get; init; }
-        public bool? UseAetherytes { get; init; }
-        public bool? UseAethernet { get; init; }
-        public bool? UseWarps { get; init; }
-        public bool? UseChocoboPorter { get; init; }
-        public bool? UseConnectionCheck { get; init; }
-        public int? MinimumGilReserve { get; init; }
-        public uint[]? ExcludedAetheryteIds { get; init; }
+        // MappingTheRealm's own defaults, or a player who changed one there gets no route.
+        public bool? PreferCheapest { get; init; } = false;
+        public bool? PreferFastest { get; init; } = false;
+        public int? MinimumPaidTravelSavingsSeconds { get; init; } = 0;
+        public bool? UseMount { get; init; } = true;
+        public bool? UseMountRoulette { get; init; } = true;
+        public uint? MountId { get; init; } = 1;
+        public bool? UseFlight { get; init; } = true;
+        public bool? UseJumps { get; init; } = true;
+        public bool? UseSprint { get; init; } = true;
+        public uint? MinMountDistance { get; init; } = 0;
+        public uint? MinRunDistance { get; init; } = 30;
+        public bool? UseAetherytes { get; init; } = true;
+        public bool? UseAethernet { get; init; } = true;
+        public bool? UseWarps { get; init; } = true;
+        public bool? UseChocoboPorter { get; init; } = true;
+        public bool? UseConnectionCheck { get; init; } = true;
+        public int? MinimumGilReserve { get; init; } = 0;
+        public uint[]? ExcludedAetheryteIds { get; init; } = [];
     }
 }

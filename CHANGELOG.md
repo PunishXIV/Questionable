@@ -1,4 +1,5 @@
 - Bug fix: When you follow someone in a quest and lose them, like in "A Way Forward" and "Take Me to Your Leader", Questionable now talks to them again and has another try. It used to stop or keep waiting. -Kage
 - Bug fix: Questionable no longer stands still at the end of "A Way Forward". It now talks to Jullus once he arrives. -Kage
 - Bug fix: When you don't have the weapon that "A Dream Fulfilled" and the other anima weapon quests need, Questionable now tells you which one is missing instead of stopping with an error. -Kage
+- Change: Questionable's trips now always use MappingTheRealm's default travel settings, whatever you changed there, including the gil limits. Quests could get stuck without a route because something was turned off. The mount you chose still counts, and so does "Never fly" in Questionable. -Kage
 - Change: A quest no longer shows "Reported issues" just because several players pressed stop at the same step. It now only does when something really went wrong. -Kage
