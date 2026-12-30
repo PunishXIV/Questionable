@@ -142,6 +142,11 @@
           "Status": "Transparent"
         },
         {
+          "Position": [384.4284, -34.5, -432.9074],
+          "InteractionType": "WalkTo",
+          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
+        },
+        {
           "DataId": 2003257,
           "Position": [384.11523, -33.310486, -436.66748],
           "InteractionType": "UseItem",
@@ -149,11 +154,21 @@
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },
         {
+          "Position": [363.49725, -25.73384, -439.295],
+          "InteractionType": "WalkTo",
+          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
+        },
+        {
           "DataId": 2003259,
           "Position": [367.02515, -24.948547, -440.32965],
           "InteractionType": "UseItem",
           "ItemId": 2001182,
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
+        },
+        {
+          "Position": [395.37976, -34.590233, -458.55423],
+          "InteractionType": "WalkTo",
+          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         },
         {
           "DataId": 2003258,

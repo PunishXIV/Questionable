@@ -1,7 +1,5 @@
 using Dalamud.Interface;
-using Dalamud.Plugin.Services;
 using ECommons.ExcelServices;
-using NSubstitute;
 using Questionable.Data;
 using Questionable.Domain;
 using Questionable.Functions;
@@ -27,7 +25,7 @@ public sealed class UiUtilsTests
             .With(nameof(QuestInfo.IsRepeatable), true));
         _state.AvailableAlliedSocietyQuests[EAlliedSociety.Amaljaa] = [_daily];
         var functions = new QuestFunctions(_catalog, _state, new AlliedSocietyData(),
-            new Configuration(), Substitute.For<IChatGui>());
+            new Configuration());
         _ui = new UiUtils(functions, null!, _catalog, null!);
     }
 

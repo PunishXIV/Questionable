@@ -31,6 +31,17 @@ public sealed class RewardPickHandlerTests
     public void NoMatch_HighestVendorValue() =>
         Assert.Equal(0, Pick([Gil, Coffer with { Coffer = false }], null, ERewardRule.VendorValue));
 
+    [Theory]
+    [InlineData(20601u, 59u)] // Hellfire, fending
+    [InlineData(20610u, 105u)] // Primal accessories, aiming
+    [InlineData(20612u, 63u)] // Primal accessories, casting
+    [InlineData(26883u, 103u)] // Dai-ryumyaku, scouting
+    [InlineData(35725u, 84u)] // Crystarium accessories, slaying
+    [InlineData(44286u, 63u)] // Lunar Envoy accessories, casting
+    [InlineData(20613u, 0u)]
+    public void RoleChest_KnowsItsJobs(uint itemId, uint category) =>
+        Assert.Equal(category, RewardPickHandler.JobCategory(itemId, 0));
+
     [Fact]
     public void NothingValuable_FirstOption() =>
         Assert.Equal(0, Pick([Gil with { VendorValue = 0 }, Coffer with { Coffer = false, VendorValue = 0 }]));
