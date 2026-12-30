@@ -44,6 +44,13 @@ public sealed class AnimaWeaponTests(GameDataFixture fixture) : IClassFixture<Ga
         Assert.Equal([new EquipItem.Task(13611), new EquipItem.Task(13624)], Tasks(2213, 1, EInteractionType.Duty));
 
     [GameDataFact]
+    public void Contains_OnlyAnimaWeapons()
+    {
+        Assert.True(AnimaWeapon.Contains(Sheet<AnimaWeaponItem>(), 14881));
+        Assert.False(AnimaWeapon.Contains(Sheet<AnimaWeaponItem>(), 29634));
+    }
+
+    [GameDataFact]
     public void OtherJob_EquipsAcceptedWeapon() =>
         Assert.Equal([new EquipItem.Task(14877)], Tasks(2328, 2, EInteractionType.WaitForManualProgress, Job.MCH));
 

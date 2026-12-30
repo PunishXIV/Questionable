@@ -12528,6 +12528,14 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Interactions/EquipItem.cs -->
+    <Key>This quest needs {0}, but it isn't in your inventory or Armoury Chest. Put it there, then restart Questionable.</Key>
+    <Value lang="en">This quest needs {0}, but it isn't in your inventory or Armoury Chest. Put it there, then restart Questionable.</Value>
+    <Value lang="ja-jp">このクエストには{0}が必要ですが、所持品にもアーマリーチェストにもありません。どちらかに入れてからQuestionableを再開してください。</Value>
+    <Value lang="zh-cn">此任务需要 {0}，但背包和兵装库中都没有。请将其放入背包或兵装库，然后重新启动 Questionable。</Value>
+    <Value lang="zh-tw">此任務需要 {0}，但背包和兵裝庫中都沒有。請將其放入背包或兵裝庫，然後重新啟動 Questionable。</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Interactions/EquipItem.cs -->
     <Key>Could not equip item {0}.</Key>
     <Value lang="en">Could not equip item {0}.</Value>
     <Value lang="ja-jp">アイテム {0} を装備できませんでした。</Value>

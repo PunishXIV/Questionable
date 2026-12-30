@@ -1,3 +1,2 @@
-- Bug fix: 19 quests, like "Hematophagic Harassment" and "Drink Your Beans, Dear", had a wrong spot to go to, most of them high above the ground. Questionable could fail to find a route there if you can't fly yet. -Kage
-- Bug fix: "The Unending War" no longer stops next to the Keeled-over Knight. Questionable now fights the Hooded Assaulters first. -Kage
-- Bug fix: "Violence of the Clams" no longer gets stuck trying to go back to the clams at the end. -Kage
+- Bug fix: "Take Me to Your Leader" could lose the bandit or stop at the end of the walk. Questionable now stays right behind Ceetol Ja all the way. -Kage
+- Bug fix: "Waterbringer" no longer fails at the moonspores. Questionable now lands next to each one first. -Kage

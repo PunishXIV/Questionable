@@ -274,17 +274,25 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         ];
         // The goal area can be smaller than the distance QST talks from (4110).
         if (ends.Length <= 1 && wanted.Any(x => x is { Id: FirstTrigger, Use: EnterArea }) && (ends is [var person] ? person.Position : walk.Goal) is { } goal)
-            ends = [new(EInteractionType.WalkTo, 0, leader.TerritoryId, goal)];
-        if (ends is not [var end])
+        {
+            // Whoever walks along has no marker at the goal (4387).
+            if (ends.Length == 0)
+                ends = [.. walk.Companions.Where(x => wanted.Any(y => y.Id == x)).Take(1).Select(x => new StageTarget(EInteractionType.Interact, x, leader.TerritoryId, goal))];
+            ends = [new(EInteractionType.WalkTo, 0, leader.TerritoryId, goal), .. ends];
+        }
+
+        if (ends.Length == 0 || ends.Count(x => x.DataId != 0) > 1)
             return [];
 
-        StageTarget follow = new(EInteractionType.WalkTo, 0, leader.TerritoryId, default)
-        {
-            Setup = new(EInteractionType.WalkTo, leader.Id, walk.End, leader.TerritoryId) { StopDistance = 5, Mount = false },
-        };
-        return walk.Talk
-            ? [new(EInteractionType.Interact, 0, leader.TerritoryId, default) { Setup = new(EInteractionType.Interact, leader.Id, leader.Position, leader.TerritoryId) }, follow, end]
-            : [follow, end];
+        return
+        [
+            new(EInteractionType.Interact, 0, leader.TerritoryId, default) { Setup = new(EInteractionType.Interact, leader.Id, leader.Position, leader.TerritoryId) },
+            new(EInteractionType.WalkTo, 0, leader.TerritoryId, default)
+            {
+                Setup = new(EInteractionType.WalkTo, leader.Id, walk.End, leader.TerritoryId) { StopDistance = 5, Mount = false },
+            },
+            .. ends,
+        ];
     }
 
     private IReadOnlyList<StageTarget> Targets(ushort questId, ExcelQuest quest, byte stage, IReadOnlyList<StageItem> items)

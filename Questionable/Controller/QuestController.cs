@@ -1651,7 +1651,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         CheckNextTasks("RestartSequence");
     }
 
-    // Without a step before it, nothing gets the NPC to walk again (4838, 4893).
+    // Without a step before it, nothing gets the NPC to walk again.
     internal static bool CanRestart(int step, int tries) => step > 0 && tries <= StuckWatch.MaxTries;
 
     internal void ExecuteNextStep()

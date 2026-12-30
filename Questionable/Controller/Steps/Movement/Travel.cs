@@ -29,6 +29,10 @@ internal static class Travel
             ? distance
             : 0;
 
+    internal static bool Leads(QuestSequence sequence, QuestStep step) =>
+        step is { InteractionType: EInteractionType.Interact, DataId: { } id } &&
+        sequence.Steps.ElementAtOrDefault(sequence.Steps.IndexOf(step) + 1) is { } next && next.DataId == id && KeepBehind(next) > 0;
+
     // A teleport leaves the NPC behind, which fails the quest objective (4257).
     internal static bool StaysWithNpc(QuestSequence sequence, QuestStep step) =>
         step.Mount == false && Escorts(sequence) || Follows(step) && sequence.Steps.Count(Follows) > 1;

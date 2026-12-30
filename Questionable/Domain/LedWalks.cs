@@ -18,16 +18,16 @@ internal sealed class LedWalks(QuestGameData gameData)
 
     private readonly ConcurrentDictionary<ushort, List<Row>> _rows = [];
 
-    private readonly record struct Row(uint First, uint Last, uint Goal, bool Talk);
+    private readonly record struct Row(uint First, uint Last, uint Goal, IReadOnlyList<uint> Companions);
 
-    internal readonly record struct Walk(Vector3 Start, Vector3 End, Vector3? Goal, bool Talk);
+    internal readonly record struct Walk(Vector3 Start, Vector3 End, Vector3? Goal, IReadOnlyList<uint> Companions);
 
     internal IEnumerable<Walk> Of(ushort questId, ExcelQuest quest, uint territoryId)
     {
         foreach (Row row in _rows.GetOrAdd(questId, _ => Read(quest)))
         {
             if (gameData.PathPoint(row.First, territoryId) is { } start && gameData.PathPoint(row.Last, territoryId) is { } end)
-                yield return new(start, end, gameData.PathPoint(row.Goal, territoryId), row.Talk);
+                yield return new(start, end, gameData.PathPoint(row.Goal, territoryId), row.Companions);
         }
     }
 
@@ -38,7 +38,11 @@ internal sealed class LedWalks(QuestGameData gameData)
             return [];
 
         ExcelSheet<RawRow> events = gameData.GameData.Excel.GetSheet<RawRow>(name: "SequentialEvent");
-        string[][] functions = [.. QuestScriptAnalysis.EnumerateNamedFunctions(script).Select(x => LuaSymbolWalk.Deep(x).ToArray())];
+        uint[] companions =
+        [
+            .. QuestScriptAnalysis.EnumerateNamedFunctions(script).Select(x => LuaSymbolWalk.Deep(x).ToArray()).Where(x => x.Contains("PLANDEF_TalkChaseTarget"))
+                .SelectMany(x => x).Where(x => x.StartsWith("ACTOR", StringComparison.Ordinal) && symbols.ContainsKey(x)).Select(x => symbols[x]).Distinct(),
+        ];
         List<Row> rows = [];
         foreach ((string symbol, uint id) in symbols)
         {
@@ -46,9 +50,8 @@ internal sealed class LedWalks(QuestGameData gameData)
                 continue;
 
             uint[] path = Points(row, WalksTo);
-            // Used in one scene, the talk of this stage starts the walk; otherwise they already walk (4387).
             if (path.Length > 1)
-                rows.Add(new(path[0], path[^1], Points(row, AppearsAt).FirstOrDefault(), functions.Count(x => x.Contains(symbol)) == 1));
+                rows.Add(new(path[0], path[^1], Points(row, AppearsAt).FirstOrDefault(), companions));
         }
 
         return rows;

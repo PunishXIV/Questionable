@@ -116,6 +116,19 @@ public sealed class TravelTests
         Assert.Equal(expected, Travel.Executor.LostLeader(loaded, jump, TimeSpan.FromSeconds(still)));
 
     [Theory]
+    [InlineData(1048317u, false, true)]
+    [InlineData(1048317u, null, false)]
+    [InlineData(1048318u, false, false)]
+    public void Leads_TalkBeforeTheFollow(uint walker, bool? mount, bool expected)
+    {
+        QuestStep talk = new() { InteractionType = EInteractionType.Interact, DataId = 1048317 };
+        QuestStep follow = new() { InteractionType = EInteractionType.WalkTo, DataId = walker, Mount = mount, StopDistance = 5 };
+
+        Assert.Equal(expected, Travel.Leads(new() { Steps = [talk, follow] }, talk));
+        Assert.False(Travel.Leads(new() { Steps = [follow, talk] }, talk));
+    }
+
+    [Theory]
     [InlineData(1040635u, false, 65f)]
     [InlineData(1040635u, null, 0f)]
     [InlineData(2013614u, false, 0f)] // 4886

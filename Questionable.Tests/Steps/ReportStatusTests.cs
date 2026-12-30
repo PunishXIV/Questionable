@@ -70,10 +70,10 @@ public sealed class ReportStatusTests
     }
 
     [Fact]
-    public void RepeatStops_WinOverVerification()
+    public void RepeatStops_AreNoProblem()
     {
-        ReportStatus status = Status(Reports with { RepeatStopAt = At(), VerifiedAt = At() });
-        Assert.Equal(EReportState.Problems, status.State);
+        Assert.Equal(EReportState.Working, Status(Reports with { RepeatStopAt = At() }).State);
+        Assert.Equal(EReportReason.NoReports, Status(new(0, 0, 0, 0, null, null, null, null, null, At())).Reason);
     }
 
     [Fact]

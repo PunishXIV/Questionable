@@ -1,4 +1,4 @@
-- Bug fix: A new Arcanist, Archer, Conjurer, Pugilist or Thaumaturge got the "Close to Home" of another class, and Questionable stopped with "Nothing to do" right after the first quest. It now takes the one for your own class. -Kage
-- Bug fix: When you fly to someone, Questionable could pick a place where the game doesn't let your mount land, like the edge of a ledge or right next to some walls, and then stop. It now checks the exact place you land on first. -Kage
-- Bug fix: While you carry something, like in "Hope Upon a Flower" and "Dream a Little Dream", Questionable could stop with "no route" when the way there needs a jump or a drop. It can use those again. -Kage
-- Bug fix: In quests where you use an item on an enemy, like "Hot Cross Buns" and "Bhoot Camps", Questionable could stop with a route error when that enemy had walked off. It now goes to the enemy's spot first. -Kage
+- Bug fix: When you follow someone in a quest and lose them, like in "A Way Forward" and "Take Me to Your Leader", Questionable now talks to them again and has another try. It used to stop or keep waiting. -Kage
+- Bug fix: Questionable no longer stands still at the end of "A Way Forward". It now talks to Jullus once he arrives. -Kage
+- Bug fix: When you don't have the weapon that "A Dream Fulfilled" and the other anima weapon quests need, Questionable now tells you which one is missing instead of stopping with an error. -Kage
+- Change: A quest no longer shows "Reported issues" just because several players pressed stop at the same step. It now only does when something really went wrong. -Kage

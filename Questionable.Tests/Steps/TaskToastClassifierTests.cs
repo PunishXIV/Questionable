@@ -98,6 +98,17 @@ public sealed class TaskToastClassifierTests
     }
 
     [Theory]
+    [InlineData("Target is preoccupied. Unable to interact.", true)]
+    [InlineData("Cannot execute at this time.", false)]
+    public void WalkingNpc_OnlyItsOwnText(string text, bool expected)
+    {
+        var classifier = new TaskToastClassifier(null, new Regex("^Action canceled\\.$"), null,
+            walkingText: "Target is preoccupied. Unable to interact.");
+
+        Assert.Equal(expected, classifier.IsWalking(text));
+    }
+
+    [Theory]
     [InlineData("Unable to use the set of gladiator's plundered arms (Lv. 15). You cannot carry more than one plundered falchion.", true)]
     [InlineData("Unable to use at this time.", false)]
     public void ItemRefusal_OnlyItsOwnTexts(string text, bool expected)

@@ -6,6 +6,7 @@ using FFXIVClientStructs.FFXIV.Client.Game.Character;
 using FFXIVClientStructs.FFXIV.Client.Game.Control;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
+using Questionable.Controller.Steps.Movement;
 using Questionable.Controller.Steps.Shared;
 using static Questionable.Controller.Steps.ITaskExecutor;
 using ObjectKind = Dalamud.Game.ClientState.Objects.Enums.ObjectKind;
@@ -175,7 +176,8 @@ internal static class Interact
                 step.PickUpItemId,
                 step.TaxiStandId,
                 step.SkipConditions?.StepIf,
-                step.CompletionQuestVariablesFlags);
+                step.CompletionQuestVariablesFlags,
+                Travel.Leads(sequence, step) ? step.Position : null);
         }
     }
 
@@ -188,7 +190,8 @@ internal static class Interact
         uint? PickUpItemId = null,
         uint? TaxiStandId = null,
         SkipStepConditions? SkipConditions = null,
-        IList<QuestWorkValue?>? CompletionFlags = null) : ITask
+        IList<QuestWorkValue?>? CompletionFlags = null,
+        Vector3? LeadsFrom = null) : ITask
     {
         public IList<QuestWorkValue?> CompletionFlags { get; } = CompletionFlags ?? [];
 
@@ -223,6 +226,7 @@ internal static class Interact
         private DateTime? _triggeredAt;
         private DateTime? _untargetableSince;
         private bool _tooFar;
+        private bool _walking;
         private bool _bagsFull;
         private int _busyTries;
         private string? _refused;
@@ -262,6 +266,12 @@ internal static class Interact
             IGameObject? gameObject = gameFunctions.FindObjectByDataId(Task.DataId);
             if (gameObject == null)
                 return ETaskResult.StillRunning;
+
+            if (_walking || HasLeft(Task.LeadsFrom, gameObject.Position))
+            {
+                logger.LogInformation("{DataId} is already walking", Task.DataId);
+                return ETaskResult.TaskComplete;
+            }
 
             if (SwitchToAcceptJob() is { } acceptResult)
                 return acceptResult;
@@ -571,6 +581,8 @@ internal static class Interact
                 logger.LogInformation("Too far away to interact with {DataId}", Task.DataId);
                 _tooFar = true;
             }
+            else if (Task.LeadsFrom != null && toastClassifier.IsWalking(message.TextValue))
+                _walking = true;
             // A refused interaction still reports success, so it passed for done (2902).
             else if (toastClassifier.IsBusy(message.TextValue))
             {
@@ -590,6 +602,9 @@ internal static class Interact
             return false;
         }
 
+        // Other NPCs can stand up to 9 off their spot (4358, 5199).
+        internal static bool HasLeft(Vector3? spot, Vector3 npc) => spot is { } at && Vector3.Distance(at, npc) > 10;
+
         internal static bool IsRefusal(bool triggered, DateTime? triggeredAt, DateTime now) =>
             triggered && triggeredAt is { } at && now - at <= RefusalWindow;
 
@@ -608,6 +623,7 @@ internal static class Interact
             _unmountTries = 0;
             _busyTries = 0;
             _refused = null;
+            _walking = false;
             _untargetableSince = null;
             _landingTries = 0;
             _reportedStillMounted = false;

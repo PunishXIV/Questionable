@@ -149,7 +149,9 @@ describe("daily summary", () => {
       "4": { old: status({ lastReportAt: NOW - 2 * DAY, lastProblemAt: NOW - 2 * DAY }), new: status({ lastReportAt: NOW }) },
       // Players stopping by hand at the same step outweigh a verification.
       "5": { a: status({ lastReportAt: NOW, verifiedAt: NOW, repeatStopAt: NOW }) },
-    }, NOW, ["1", "5", "6", "A7"])).toEqual({ issues: 2, review: 4, verified: 1 });
+      // A real problem outweighs the stops.
+      "8": { a: status({ lastReportAt: NOW, lastProblemAt: NOW, repeatStopAt: NOW }) },
+    }, NOW, ["1", "5", "6", "A7"])).toEqual({ issues: 2, stops: 1, review: 4, verified: 1 });
   });
 
   it("counts the last day's reports and zips", async () => {
@@ -178,7 +180,7 @@ describe("daily summary", () => {
     expect(sent).toHaveLength(1);
     const fields = Object.fromEntries(sent[0].body.embeds[0].fields.map(f => [f.name, f.value]));
     expect(fields["Last 24 hours"]).toBe("2 problem reports · 1 worked · 5 error zips");
-    expect(fields["Status page"]).toBe("1 with issues · 2 need verification · 0 verified");
+    expect(fields["Status page"]).toBe("1 with issues · 0 where players stop · 2 need verification · 0 verified");
     expect(fields["Most problems"]).toBe("The Lotus Stand (1189): 2");
     expect(fields["Repeated errors"]).toBe("2× The Lotus Stand (1189), sequence 2, step 1 ```\nToo far away\n```");
     expect(fields["Repeated MTR errors (problem | zone)"]).toBe("2× ```\nno route | 613\n```");
@@ -192,7 +194,7 @@ describe("daily summary", () => {
 
   it("leaves out empty sections", () => {
     const counts: DailyCounts = {
-      problems: 0, worked: 3, zips: 0, problemQuests: [], errorGroups: [], mtrGroups: [], issues: 0, review: 1, verified: 2,
+      problems: 0, worked: 3, zips: 0, problemQuests: [], errorGroups: [], mtrGroups: [], issues: 0, stops: 0, review: 1, verified: 2,
     };
     expect(summaryMessage(counts).embeds[0].fields).toHaveLength(2);
   });

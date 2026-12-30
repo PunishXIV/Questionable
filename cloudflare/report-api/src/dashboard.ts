@@ -50,6 +50,7 @@ export const DASHBOARD = `<!doctype html>
   <div class="muted" id="summary">Loading…</div>
   <div class="bar">
     <button class="chip red" data-show="problems" aria-pressed="true">Has issues <b id="n-problems">0</b></button>
+    <button class="chip" data-show="stops" aria-pressed="true">Players stop here <b id="n-stops">0</b></button>
     <button class="chip amber" data-show="review" aria-pressed="true">Needs verification <b id="n-review">0</b></button>
     <button class="chip green" data-show="working" aria-pressed="true">Verified <b id="n-working">0</b></button>
     <input id="search" type="search" placeholder="Search quest name or ID" aria-label="Search quests">
@@ -95,7 +96,8 @@ export const DASHBOARD = `<!doctype html>
 <script>
 const DAY = 86400000, RECENT_DAYS = 30;
 const GROUPS = [
-  { key: "problems", title: "Has issues", cls: "red", note: "Unresolved problem, or 3+ players stopping at the same step, in the last 30 days" },
+  { key: "problems", title: "Has issues", cls: "red", note: "Unresolved problem in the last 30 days" },
+  { key: "stops", title: "Players stop here", cls: "", note: "3+ players stopped by hand at the same sequence in the last 30 days, without an unresolved problem. Can also be players logging off" },
   { key: "review", title: "Needs verification", cls: "amber", note: "No reports yet, or fewer than 5 recent successful runs and no recent verification" },
   { key: "working", title: "Verified", cls: "green", note: "Verified by an admin or 5 players' runs worked in the last 30 days" },
 ];
@@ -106,7 +108,7 @@ function evaluate(s, cutoff) {
   const recent = at => at != null && at >= cutoff;
   if (s.lastReportAt == null && s.verifiedAt == null && s.repeatStopAt == null) return null;
   if (recent(s.lastProblemAt)) return ["problems", "Problems"];
-  if (recent(s.repeatStopAt)) return ["problems", "Players stop here"];
+  if (recent(s.repeatStopAt)) return ["stops", "3+ players"];
   if (recent(s.verifiedAt)) return ["working", "Verified by admin"];
   if (recent(s.fifthWorkedAt)) return ["working", "5 players"];
   return ["review", recent(s.lastReportAt) ? "Few reports" : "Old reports"];

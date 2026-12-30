@@ -26,6 +26,8 @@ internal static class AnimaWeapon
             ? [.. sheet.GetRow(row).Item.Where(x => x.Value.ClassJobCategory.Value.IsJobInCategory(job)).Select(x => x.RowId)]
             : [];
 
+    internal static bool Contains(ExcelSheet<AnimaWeaponItem> sheet, uint item) => sheet.Any(x => x.Item.Any(y => y.RowId == item));
+
     internal static bool IsWorn(ElementId questId, byte sequence) => sequence == 0 || (questId as QuestId)?.Value switch
     {
         2213 or 2404 => sequence != 255,

@@ -51,6 +51,15 @@ public sealed class InteractTests
     }
 
     [Theory]
+    [InlineData(9f, false)]
+    [InlineData(11f, true)]
+    public void HasLeft_OnlyFarFromItsSpot(float away, bool expected)
+    {
+        Assert.Equal(expected, Interact.Executor.HasLeft(System.Numerics.Vector3.Zero, new(away, 0, 0)));
+        Assert.False(Interact.Executor.HasLeft(null, new(away, 0, 0)));
+    }
+
+    [Theory]
     [InlineData(true, true, true)]
     [InlineData(true, false, false)]
     [InlineData(false, true, false)]

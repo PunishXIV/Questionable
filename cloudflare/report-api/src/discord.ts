@@ -52,6 +52,7 @@ export interface DailyCounts {
   errorGroups: { group: string; count: number; quest: string | null; sequence: number | null; step: number | null }[];
   mtrGroups: { group: string; count: number }[];
   issues: number;
+  stops: number;
   review: number;
   verified: number;
 }
@@ -127,13 +128,16 @@ export function zipMessage(zip: ZipNotice, names: Record<string, string> = {}): 
 }
 
 // The status page's rules (evaluate() in dashboard.ts).
-function pathState(s: PathStatus, now: number): "issues" | "review" | "verified" | null {
+function pathState(s: PathStatus, now: number): "issues" | "stops" | "review" | "verified" | null {
   const recent = (at: number | null) => at !== null && at >= now - RECENT_MS;
   if (s.lastReportAt === null && s.verifiedAt === null && s.repeatStopAt === null) {
     return null;
   }
-  if (recent(s.lastProblemAt) || recent(s.repeatStopAt)) {
+  if (recent(s.lastProblemAt)) {
     return "issues";
+  }
+  if (recent(s.repeatStopAt)) {
+    return "stops";
   }
   return recent(s.verifiedAt) || recent(s.fifthWorkedAt) ? "verified" : "review";
 }
@@ -163,9 +167,9 @@ export function verifiedMessage(quests: string[], names: Record<string, string> 
 
 // Counts each quest's newest path.
 export function statusGroups(quests: Record<string, Record<string, PathStatus>>, now: number, all: string[] = []):
-  { issues: number; review: number; verified: number } {
+  { issues: number; stops: number; review: number; verified: number } {
   // A quest nobody has reported still needs verification.
-  const counts = { issues: 0, review: all.filter(quest => !(quest in quests)).length, verified: 0 };
+  const counts = { issues: 0, stops: 0, review: all.filter(quest => !(quest in quests)).length, verified: 0 };
   for (const paths of Object.values(quests)) {
     const s = Object.values(paths).sort((a, b) =>
       (b.lastReportAt ?? b.verifiedAt ?? 0) - (a.lastReportAt ?? a.verifiedAt ?? 0))[0];
@@ -217,7 +221,7 @@ export async function dailyCounts(env: Env, now: number): Promise<DailyCounts> {
 export function summaryMessage(counts: DailyCounts, names: Record<string, string> = {}): DiscordMessage {
   const fields = [
     { name: "Last 24 hours", value: `${counts.problems} problem reports · ${counts.worked} worked · ${counts.zips} error zips`, inline: false },
-    { name: "Status page", value: `${counts.issues} with issues · ${counts.review} need verification · ${counts.verified} verified`, inline: false },
+    { name: "Status page", value: `${counts.issues} with issues · ${counts.stops} where players stop · ${counts.review} need verification · ${counts.verified} verified`, inline: false },
   ];
   if (counts.problemQuests.length > 0) {
     fields.push({

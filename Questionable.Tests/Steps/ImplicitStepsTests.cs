@@ -392,12 +392,13 @@ public sealed class ImplicitStepsTests
         string[] Steps(ushort id, byte stage) => [.. stages.For(id, stage).Select(x => x.Setup ?? x.ToStep())
             .Select(x => string.Create(CultureInfo.InvariantCulture, $"{x.InteractionType} {x.DataId} {x.Position!.Value.X:F0},{x.Position!.Value.Z:F0} {x.StopDistance}"))];
 
-        Assert.Equal(["Interact 1046646 567,237 ", "WalkTo 1046646 563,192 5", "WalkTo  585,189 "], Steps(4885, 3));
-        Assert.Equal(["Interact 1046647 585,189 ", "WalkTo 1046647 573,172 5", "WalkTo  576,157 "], Steps(4885, 5));
-        Assert.Equal(["Interact 1039985 -190,420 ", "WalkTo 1039985 105,455 5", "WalkTo  44,524 "], Steps(4397, 5));
-        Assert.Equal(["WalkTo 1046885 564,613 5", "WalkTo  566,564 "], Steps(4893, 2));
+        Assert.Equal(["Interact 1046646 567,237 ", "WalkTo 1046646 563,192 5", "WalkTo  585,189 ", "Interact 1046647 585,189 "], Steps(4885, 3));
+        Assert.Equal(["Interact 1046647 585,189 ", "WalkTo 1046647 573,172 5", "WalkTo  576,157 ", "Interact 1046648 576,157 "], Steps(4885, 5));
+        Assert.Equal(["Interact 1039985 -190,420 ", "WalkTo 1039985 105,455 5", "WalkTo  44,524 ", "Interact 1039986 44,524 "], Steps(4397, 5));
+        Assert.Equal(["Interact 1046885 537,658 ", "WalkTo 1046885 564,613 5", "WalkTo  566,564 ", "Interact 1046884 566,564 "], Steps(4893, 2));
         Assert.Equal(["Interact 1039353 -308,414 ", "WalkTo 1039353 -322,98 5", "Interact 1039355 -319,-9 "], Steps(4233, 2));
         Assert.Equal(["Interact 1039880 -308,366 "], Steps(4387, 4));
+        Assert.Equal(["Interact 1039882 -305,367 ", "WalkTo 1039882 -126,233 5", "WalkTo  67,150 ", "Interact 1039880 67,150 "], Steps(4387, 5));
     }
 
     [GameDataFact]
