@@ -9982,6 +9982,22 @@
     <Value lang="ko">퀘스트를 받을 수 있는 가장 낮은 레벨</Value>
   </Entry>
   <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
+    <Key>Lowest level, damage jobs first</Key>
+    <Value lang="en">Lowest level, damage jobs first</Value>
+    <Value lang="ja-jp">最低レベル（DPS優先）</Value>
+    <Value lang="zh-cn">最低等级（优先进攻职业）</Value>
+    <Value lang="zh-tw">最低等級（優先進攻職業）</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
+    <Key>'Damage jobs first' only picks a tank or healer when no damage job can take the quest.</Key>
+    <Value lang="en">'Damage jobs first' only picks a tank or healer when no damage job can take the quest.</Value>
+    <Value lang="ja-jp">「DPS優先」は、クエストを受けられるDPSがいない場合だけタンクやヒーラーを選びます。</Value>
+    <Value lang="zh-cn">“优先进攻职业”只在没有进攻职业可接任务时才选择防护职业或治疗职业。</Value>
+    <Value lang="zh-tw">「優先進攻職業」只在沒有進攻職業可接任務時才選擇防護職業或治療職業。</Value>
+  </Entry>
+  <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
     <Key>Troubleshooting zip saved: {0}. Create a new thread in #questionable-issues on https://discord.gg/punishxiv, describe the problem and attach this zip from the folder that just opened.</Key>
     <Value lang="en">Troubleshooting zip saved: {0}. Create a new thread in #questionable-issues on https://discord.gg/punishxiv, describe the problem and attach this zip from the folder that just opened.</Value>
@@ -12533,15 +12549,6 @@
     <Value lang="ja-jp">このクエストには{0}が必要ですが、所持品にもアーマリーチェストにもありません。どちらかに入れてからQuestionableを再開してください。</Value>
     <Value lang="zh-cn">此任务需要 {0}，但背包和兵装库中都没有。请将其放入背包或兵装库，然后重新启动 Questionable。</Value>
     <Value lang="zh-tw">此任務需要 {0}，但背包和兵裝庫中都沒有。請將其放入背包或兵裝庫，然後重新啟動 Questionable。</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/Steps/Interactions/EquipItem.cs -->
-    <Key>Could not equip item {0}.</Key>
-    <Value lang="en">Could not equip item {0}.</Value>
-    <Value lang="ja-jp">アイテム {0} を装備できませんでした。</Value>
-    <Value lang="zh-cn">无法装备物品 {0}。</Value>
-    <Value lang="zh-tw">無法裝備物品 {0}。</Value>
-    <Value lang="ko">아이템 {0}을(를) 장착하지 못했습니다.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Interactions/EquipRecommended.cs -->

@@ -118,10 +118,10 @@ internal static class EquipItem
                 }
             }
 
+            LocalText missing = _LE("This quest needs {0}, but it isn't in your inventory or Armoury Chest. Put it there, then restart Questionable.",
+                dataManager.ItemName(Task.ItemId));
             throw AnimaWeapon.Contains(dataManager.GetExcelSheet<AnimaWeaponItem>(), Task.ItemId)
-                ? new NeedsPlayerException(_LE("This quest needs {0}, but it isn't in your inventory or Armoury Chest. Put it there, then restart Questionable.",
-                    dataManager.ItemName(Task.ItemId)))
-                : new TaskException(_LE("Could not equip item {0}.", Task.ItemId));
+                ? new NeedsPlayerException(missing) : new TaskException(missing);
         }
     }
 }

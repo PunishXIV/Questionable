@@ -352,6 +352,7 @@ internal sealed class Configuration : IPluginConfiguration
         public Job GatheringJob { get; set; } = Job.ADV;
         public Job SocietyCombatJob { get; set; } = Job.ADV;
         public bool SocietyLowestJob { get; set; }
+        public bool SocietyDamageFirst { get; set; }
         public EGearsetUpdateSource GearsetUpdateSource { get; set; } = EGearsetUpdateSource.Vanilla;
         public string ChocoboName { get; set; } = string.Empty;
         public bool SummonChocobo { get; set; }

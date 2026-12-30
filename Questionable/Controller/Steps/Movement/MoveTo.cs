@@ -10,7 +10,7 @@ internal static class MoveTo
     internal static Vector3 Goal(QuestStep step, Vector3 position) =>
         step is { InteractionType: EInteractionType.Jump, JumpDestination: { } landing }
             ? landing.Position
-            : position;
+            : position - (Vector3.UnitY * Travel.AboveFloor(step));
 
     internal sealed class Factory
     (

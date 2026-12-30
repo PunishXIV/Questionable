@@ -1,2 +1,3 @@
 - Bug fix: "Take Me to Your Leader" could lose the bandit or stop at the end of the walk. Questionable now stays right behind Ceetol Ja all the way. -Kage
+- Bug fix: "Porxine Perfection" no longer gets stuck in the air at the plants. Questionable now stops next to each plant and uses Siphon Snout from there. -Kage
 - Bug fix: "Waterbringer" no longer fails at the moonspores. Questionable now lands next to each one first. -Kage

@@ -81,7 +81,7 @@ internal static class StandingSpot
     }
 
     public static Vector3[] Around(Vector3 npc, Vector3 player, IReadOnlyCollection<Vector3> others, Func<Vector3, Vector3?> floor,
-        Func<Vector3, bool> sees, Func<Vector3, bool> canLand, float farthest = Farthest, Random? random = null)
+        Func<Vector3, bool> sees, Func<Vector3, bool> canLand, float farthest = Farthest, Random? random = null, float below = MaxStep)
     {
         random ??= Random.Shared;
         float side = MathF.Atan2(player.X - npc.X, player.Z - npc.Z);
@@ -91,7 +91,7 @@ internal static class StandingSpot
             float spread = MathF.PI * MathF.Min(1f, 0.4f + ((float)look / Looks));
             (float sin, float cos) = MathF.SinCos(side + (spread * ((random.NextSingle() * 2f) - 1f)));
             float away = Nearest + (random.NextSingle() * (farthest - Nearest));
-            if (floor(npc + new Vector3(sin * away, MaxStep, cos * away)) is { } spot && IsNearLevel(npc, spot)
+            if (floor(npc + new Vector3(sin * away, MaxStep, cos * away)) is { } spot && IsNearLevel(npc, spot, below)
                 && Vector3.Distance(spot, npc) >= Nearest && Vector3.Distance(spot, npc) <= farthest && sees(spot))
             {
                 spots.Add(spot);
@@ -107,7 +107,8 @@ internal static class StandingSpot
     public static bool InReach(Vector3 npc, Vector3 player, float farthest = Farthest) =>
         Vector3.Distance(npc, player) <= farthest + 1f && IsNearLevel(npc, player) && Sees(player, npc);
 
-    internal static bool IsNearLevel(Vector3 npc, Vector3 spot) => spot.Y - npc.Y is >= -MaxStep and <= MaxAbove;
+    internal static bool IsNearLevel(Vector3 npc, Vector3 spot, float below = MaxStep) =>
+        npc.Y - spot.Y <= below && spot.Y - npc.Y <= MaxAbove;
 
     // MappingTheRealm drops a landing that ends more than 0.5 below the floor it knows.
     private static bool IsLevel(Vector3 spot) =>

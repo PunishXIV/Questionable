@@ -158,6 +158,13 @@ public sealed class InteractJobSelectionTests
         Assert.Equal(expected, ClassJobUtils.LowestCombatJob([Job.WAR, Job.PLD, Job.DRG],
             x => x switch { Job.WAR => 100, Job.PLD => 72, _ => 90 }, x => x != missing));
 
+    [Theory]
+    [InlineData(new[] { Job.GLA, Job.WHM, Job.DRG, Job.SMN }, Job.SMN)]
+    [InlineData(new[] { Job.GLA, Job.WHM }, Job.GLA)]
+    public void DamageFirst_ThenLowestLevel(Job[] jobs, Job expected) =>
+        Assert.Equal(expected, ClassJobUtils.LowestCombatJob(jobs,
+            x => x switch { Job.GLA => 20, Job.WHM => 30, Job.SMN => 50, _ => 90 }, _ => true, damageFirst: true));
+
     [Fact]
     public void LowestCombatJob_NoWeapons_IsNone() =>
         Assert.Equal(Job.ADV, ClassJobUtils.LowestCombatJob([Job.WAR, Job.PLD], _ => 50, _ => false));

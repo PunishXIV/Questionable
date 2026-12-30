@@ -62,6 +62,13 @@ public sealed class TaskToastClassifierTests
         Assert.Equal(expected, classifier.IsTooFarAway(text));
     }
 
+    [Theory]
+    [InlineData("Target not in line of sight.", true)]
+    [InlineData("Too far away.", false)]
+    public void OutOfSight_IsItsOwnRow(string text, bool expected) =>
+        Assert.Equal(expected, new TaskToastClassifier(null, new Regex("^Action canceled\\.$"), null,
+            outOfSightText: "Target not in line of sight.").IsOutOfSight(text));
+
     [Fact]
     public void NoTooFarRows_MatchNothing() =>
         Assert.False(TaskRunnerFixture.CreateToasts().IsTooFarAway("Too far away."));

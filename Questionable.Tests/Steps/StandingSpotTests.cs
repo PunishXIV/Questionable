@@ -39,6 +39,13 @@ public sealed class StandingSpotTests
         Assert.Equal(found, StandingSpot.Around(Npc, Player, [], point => point with { Y = Npc.Y + height }, _ => true, _ => true,
             random: new Random(1)).Length > 0);
 
+    [Theory]
+    [InlineData(-2.6f, true)]
+    [InlineData(-3.6f, false)]
+    public void Around_LowerFloorWhenAsked(float height, bool found) =>
+        Assert.Equal(found, StandingSpot.Around(Npc, Player, [], point => point with { Y = Npc.Y + height }, _ => true, _ => true, 3.5f,
+            new Random(1), below: 3.5f).Length > 0);
+
     [Fact]
     public void Around_LandableFirst()
     {

@@ -475,7 +475,8 @@ internal static class Interact
                 Job? societySwitch = SocietyJobSwitch(acceptableJobs, playerJob, Task.Quest.Info.AlliedSociety,
                     HandJob(Task.Quest.Info.ClassJobs, preferCraft, configuration) ??
                     SocietyJob(lowest, configuration.General.SocietyCombatJob,
-                        () => ClassJobUtils.LowestCombatJob(acceptableJobs, gameState.GetClassJobLevel, ClassJobUtils.CanEquip), combatJob),
+                        () => ClassJobUtils.LowestCombatJob(acceptableJobs, gameState.GetClassJobLevel, ClassJobUtils.CanEquip,
+                            configuration.General.SocietyDamageFirst), combatJob),
                     lowest, combatJob);
                 bool needsCombat = jobGearSets.Count > 0 &&
                     NeedsCombatJob(playerJob, acceptableJobs, Task.Quest.Info.AlliedSociety);

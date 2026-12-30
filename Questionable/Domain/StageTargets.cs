@@ -20,6 +20,8 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
     private const byte EnterArea = 10;
     private const byte Kill = 5;
     private const byte KillAny = 9;
+    private const byte ItemOn = 8;
+    internal const int WeakHealth = 50;
     private const float AmbushSize = 15;
     internal const uint NoTarget = 5_010_000;
     private const uint ZoneEntered = 5_020_000;
@@ -190,7 +192,10 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
             if (found is [{ Type: EInteractionType.Interact } person])
                 found = [person with { InArea = true }];
             else if (found.Count == 0 && PlacesOf(quest, stage, todo).Where(x => x.Id == 0).ToArray() is [var area])
-                return [new(EInteractionType.WalkTo, 0, area.TerritoryId, area.Position) { Todo = todo, InArea = true }];
+            {
+                (Vector3 Center, float Radius)[] areas = AreasOf(quest, stage, area.TerritoryId);
+                return [new(EInteractionType.WalkTo, 0, area.TerritoryId, AreaSpot(area.Position, areas)) { Todo = todo, InArea = areas.Length == 0 }];
+            }
         }
 
         if (found.Count == 0)
@@ -199,7 +204,7 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         found = Counted(Receivers(found, items), todo => todo < quest.TodoParams.Count ? quest.TodoParams[todo].ToDoQty : 0,
             target => BitsOf(questId, quest)?.Of(stage, target));
         if (RandomOf(questId, quest) is { } random)
-            found = Rolled([.. found.Select(x => x with { Rolls = random.Of(stage, x.DataId) })], random.PicksIn(stage),
+            found = Rolled([.. found.Select(x => x with { Rolls = random.Of(stage, x.DataId), Spare = x.Spare && random.PicksIn(stage) == 0 })], random.PicksIn(stage),
                 todo => todo < quest.TodoParams.Count ? quest.TodoParams[todo].ToDoQty : 0);
         // Crafters get their materials from the stage's other NPC first (3103, 3105).
         IEnumerable<StageTarget> suppliers = items.Any(x => x.Job == EExtendedClassJob.DoH)
@@ -713,7 +718,9 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
             }
 
             StageTarget[] ticked = [.. all.Where(x => x.Progress is { Mask: > 0 })];
-            counted.AddRange(ticked.Length > 0 && ticked.Length >= neededIn(todo.Key) && Array.TrueForAll(all, x => x.Progress != null) ? ticked : all);
+            StageTarget[] kept = ticked.Length > 0 && ticked.Length >= neededIn(todo.Key) && Array.TrueForAll(all, x => x.Progress != null) ? ticked : all;
+            bool spare = neededIn(todo.Key) is > 0 and var needed && needed < kept.Length;
+            counted.AddRange(kept.Select(x => x with { Spare = spare }));
         }
 
         return counted;
@@ -821,7 +828,7 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         }
 
         if (wanted.Length > 0 && objects.All(x => x.Id >= FirstTrigger))
-            return Area(objects, stageMarkers, enemies) is { } area ? [area] : [];
+            return Area(objects, stageMarkers, enemies) is { } area ? [area with { WeakenItem = WeakenItem(wanted, useOf) }] : [];
 
         List<StageTarget> targets = [];
         ILookup<uint, uint> spotEnemies = EnemiesBySpot(here);
@@ -990,6 +997,10 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
 
     private static bool IsEnemy(uint id) => id is < FirstNpc or (>= FirstLevel and < FirstTrigger);
 
+    // Killing the enemy doesn't count, the item has to be used on it while it is weak (1838).
+    private static uint? WeakenItem(Listener[] wanted, Func<uint, Use> useOf) =>
+        Array.TrueForAll(wanted, x => IsEnemy(x.Id) && x.Use == ItemOn) ? QuestUses.Only(wanted.Select(x => useOf(x.Id).ItemId)) : null;
+
     private static StageTarget? Area(Listener[] triggers, Marker[] markers, IReadOnlyList<uint> enemies)
     {
         if (markers is not [var place] || triggers.DistinctBy(x => x.Id).Count() > 1 || (enemies.Count == 0 && triggers.Any(x => x.Use != EnterArea)))
@@ -1027,11 +1038,13 @@ internal readonly record struct StageTarget(EInteractionType Type, uint DataId, 
     public string? SayKey { get; init; }
     public EEnemySpawnType? Spawn { get; init; }
     public IReadOnlyList<uint>? Enemies { get; init; }
+    public uint? WeakenItem { get; init; }
     public uint? Duty { get; init; }
     public bool Manual { get; init; }
     public bool EntersZone { get; init; }
     public bool InArea { get; init; }
     public bool Ambush { get; init; }
+    public bool Spare { get; init; }
     public float? Range { get; init; }
     public QuestStep? Setup { get; init; }
     public ProgressBits.Tick? Progress { get; init; }
@@ -1080,6 +1093,7 @@ internal readonly record struct StageTarget(EInteractionType Type, uint DataId, 
         Action = Action,
         ChatMessage = SayKey == null ? null : new ChatMessage { Key = SayKey },
         EnemySpawnType = Spawn,
+        CombatItemUse = WeakenItem is { } item ? new() { ItemId = item, Condition = ECombatItemUseCondition.HealthPercent, Value = StageTargets.WeakHealth } : null,
         KillEnemyDataIds = Counts is [_] ? [] : [.. Enemies ?? []],
         ComplexCombatData = Counts is [var own] ? [new() { DataId = Enemies![0], CompletionQuestVariablesFlags = Flag(own) }] : [],
         CompletionQuestVariablesFlags = Counts is [var all] ? Flag(all) : [],

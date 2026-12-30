@@ -243,11 +243,12 @@ internal sealed class GeneralConfigComponent : ConfigComponent
             v => Configuration.General.GatheringJob = v);
 
         DrawComboOption(_L("Allied society combat job"),
-            [(Job.ADV, false), (Job.ADV, true), .. combatJobIds[1..].Select(x => (x, false))],
-            [_L("Same as preferred combat job"), _L("Lowest level that can take the quest"), .. combatJobNames[1..]],
-            () => (Configuration.General.SocietyCombatJob, Configuration.General.SocietyLowestJob),
-            v => (Configuration.General.SocietyCombatJob, Configuration.General.SocietyLowestJob) = v,
-            _L("Battle society quests switch to this job. 'Lowest level' picks your lowest combat job that can take the quest, to level alt jobs. The next other quest switches back to your preferred combat job."));
+            [(Job.ADV, false, false), (Job.ADV, true, false), (Job.ADV, true, true), .. combatJobIds[1..].Select(x => (x, false, false))],
+            [_L("Same as preferred combat job"), _L("Lowest level that can take the quest"), _L("Lowest level, damage jobs first"), .. combatJobNames[1..]],
+            () => (Configuration.General.SocietyCombatJob, Configuration.General.SocietyLowestJob, Configuration.General.SocietyDamageFirst),
+            v => (Configuration.General.SocietyCombatJob, Configuration.General.SocietyLowestJob, Configuration.General.SocietyDamageFirst) = v,
+            _L("Battle society quests switch to this job. 'Lowest level' picks your lowest combat job that can take the quest, to level alt jobs. The next other quest switches back to your preferred combat job.") + "\n" +
+            _L("'Damage jobs first' only picks a tank or healer when no damage job can take the quest."));
 
         DrawCheck(_L("Namazu: do them as a crafter, not a gatherer"),
             () => Configuration.Advanced.NamazuPreferCraft,

@@ -46,9 +46,20 @@ internal static class Travel
         step is { DataId: < 1_000_000, Position: not null } &&
         (step.InteractionType == EInteractionType.UseItem || step.EnemySpawnType == EEnemySpawnType.AfterItemUse);
 
+    // MappingTheRealm finds no floor more than 2 y below an object.
+    private static readonly Dictionary<uint, float> HighObjects = new()
+    {
+        [2003157] = 2.2f, // 1257
+        [2013623] = 2.2f, // 4866
+        [2014647] = 3.1f, // 5310
+    };
+
+    internal static float AboveFloor(QuestStep step) =>
+        step is { DataId: { } id, Position: not null } ? HighObjects.GetValueOrDefault(id) : 0;
+
     internal static uint? InteractTarget(QuestStep step) => step.InteractionType switch
     {
-        _ when IsGroundSpot(step) || IsItemOnEnemy(step) => null,
+        _ when IsGroundSpot(step) || IsItemOnEnemy(step) || AboveFloor(step) > 0 => null,
         EInteractionType.AttuneAetheryte or EInteractionType.RegisterFreeOrFavoredAetheryte => (uint?)step.Aetheryte,
         EInteractionType.AttuneAethernetShard => (uint?)step.AethernetShard,
         // The NPC walks off and turns untargetable (4885).
@@ -79,7 +90,7 @@ internal static class Travel
         step is { EnemySpawnType: EEnemySpawnType.OverworldEnemies, StopDistance: not null };
 
     // A fight can end out of reach, and no step moves closer on its own (4875, 952).
-    internal static bool RedoAfterFight(QuestStep step) => InteractTarget(step) != null || IsGroundSpot(step) || IsItemOnEnemy(step) ||
+    internal static bool RedoAfterFight(QuestStep step) => InteractTarget(step) != null || IsGroundSpot(step) || IsItemOnEnemy(step) || AboveFloor(step) > 0 ||
         step.InteractionType is EInteractionType.UseItem or EInteractionType.Emote or EInteractionType.Say;
 
     // A mounted jump misses the landing and never ends (3360).

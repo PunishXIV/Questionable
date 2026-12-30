@@ -159,8 +159,9 @@ internal sealed class ClassJobUtils
         return bestFirst.FirstOrDefault();
     }
 
-    internal static Job LowestCombatJob(IEnumerable<Job> acceptableJobs, Func<Job, short> level, Func<Job, bool> canEquip) =>
-        acceptableJobs.Where(x => x is not (>= Job.CRP and <= Job.FSH) && canEquip(x)).OrderBy(level).FirstOrDefault();
+    internal static Job LowestCombatJob(IEnumerable<Job> acceptableJobs, Func<Job, short> level, Func<Job, bool> canEquip, bool damageFirst = false) =>
+        acceptableJobs.Where(x => x is not (>= Job.CRP and <= Job.FSH) && canEquip(x))
+            .OrderBy(x => damageFirst && !(x.IsMelee() || x.IsPhysicalRanged() || x.IsCaster())).ThenBy(level).FirstOrDefault();
 
     // These two can't queue for the duties a quest may need.
     private static bool IsLimited(Job job) => job is Job.BLU or Job.BST;

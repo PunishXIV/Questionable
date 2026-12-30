@@ -110,7 +110,15 @@ internal static class ImplicitSteps
             // Waiting for a bit the target never sets would never end (4395).
             var tick = next.Progress ?? new(5, (byte)(128 >> targets.IndexOf(next)));
             if (targets.Count > 1 && tick.Mask > 0 && next.Counts == null)
-                last.CompletionQuestVariablesFlags = [.. Enumerable.Range(0, 6).Select(x => x == tick.Variable ? new QuestWorkValue(tick.Mask) : null)];
+            {
+                QuestWorkValue?[] flags = [.. Enumerable.Range(0, 6).Select(x => x == tick.Variable ? new QuestWorkValue(tick.Mask) : null)];
+                // The wrong one of several people never sets its bit, so waiting for it would never end (2500).
+                if (next.Spare && next.Type is EInteractionType.Interact or EInteractionType.Say or EInteractionType.Emote)
+                    last.SkipConditions = new() { StepIf = new() { CompletionQuestVariablesFlags = flags } };
+                else
+                    last.CompletionQuestVariablesFlags = flags;
+            }
+
             sequence.Steps.Add(last);
         }
 
@@ -140,9 +148,9 @@ internal static class ImplicitSteps
         step.Comment = sequence.Comment ?? step.Comment;
         step.TargetTerritoryId = sequence.TargetTerritoryId ?? step.TargetTerritoryId;
         sequence.Steps[0].DelaySecondsAtStart = sequence.DelaySecondsAtStart;
-        step.CombatItemUse = sequence.CombatItemUse;
+        step.CombatItemUse = sequence.CombatItemUse ?? step.CombatItemUse;
         step.DutyOptions = sequence.DutyOptions ?? step.DutyOptions;
-        step.SkipConditions = sequence.SkipConditions;
+        step.SkipConditions = sequence.SkipConditions ?? step.SkipConditions;
         step.PointMenuChoices = sequence.PointMenuChoices;
         if (sequence.ComplexCombatData.Count > 0)
             (step.ComplexCombatData, step.KillEnemyDataIds) = (sequence.ComplexCombatData, []);

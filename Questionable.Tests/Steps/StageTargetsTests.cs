@@ -167,6 +167,19 @@ public sealed class StageTargetsTests
         Assert.Null(target.ToStep().DataId);
     }
 
+    [Theory]
+    [InlineData(8, 8, 2_001_642u)]
+    [InlineData(8, 5, null)]
+    public void ItemOnEnemies_UsedOnWeakOnes(byte first, byte second, uint? item)
+    {
+        StageTarget target = Assert.Single(Find([new(1, 0, 300, first), new(1, 0, 301, second)], [new(1, 0, 132, Here)],
+            use: new Use(1, 300, EUse.Item) { ItemId = 2_001_642 }, stage: 1, enemies: [300]));
+
+        CombatItemUse? used = target.ToStep().CombatItemUse;
+        Assert.Equal((EInteractionType.Combat, item), (target.Type, used?.ItemId));
+        Assert.Equal(item == null ? "/" : "HealthPercent/50", $"{used?.Condition}/{used?.Value}");
+    }
+
     [Fact]
     public void AreaFight_GoesToNearestCenter()
     {
@@ -311,7 +324,18 @@ public sealed class StageTargetsTests
 
         IReadOnlyList<StageTarget> counted = StageTargets.Counted(all, _ => needed, x => new(5, x == 100 ? first : second));
         Assert.Equal(kept, counted.Select(x => x.DataId));
-        Assert.Equal(all, StageTargets.Counted(all, _ => needed, _ => null));
+        Assert.Equal([100u, 101u], StageTargets.Counted(all, _ => needed, _ => null).Select(x => x.DataId));
+    }
+
+    [Theory]
+    [InlineData(0, false)]
+    [InlineData(1, true)]
+    [InlineData(2, false)]
+    public void MoreThanNeeded_Spare(int needed, bool spare)
+    {
+        StageTarget[] all = [new(EInteractionType.Interact, 100, 140, default), new(EInteractionType.Interact, 101, 140, default)];
+
+        Assert.All(StageTargets.Counted(all, _ => needed, x => new(5, (byte)(x == 100 ? 128 : 64))), x => Assert.Equal(spare, x.Spare));
     }
 
     [Theory]

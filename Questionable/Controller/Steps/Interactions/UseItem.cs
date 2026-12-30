@@ -140,7 +140,7 @@ internal static class UseItem
             if (!IsRefusalOfLastUse(_usedItem, _usedAt, DateTime.Now))
                 return false;
 
-            if (toastClassifier.IsTooFarAway(message.TextValue) && Approach())
+            if (toastClassifier.IsTooFarAway(message.TextValue) && Approach(toastClassifier.IsOutOfSight(message.TextValue)))
             {
                 _usedItem = false;
                 _usedAt = null;
@@ -189,7 +189,7 @@ internal static class UseItem
             return ETaskResult.TaskComplete;
         }
 
-        protected virtual bool Approach() => false;
+        protected virtual bool Approach(bool outOfSight) => false;
 
         public override bool ShouldInterruptOnDamage() => true;
     }
@@ -257,6 +257,8 @@ internal static class UseItem
     (
         GameFunctions gameFunctions,
         MovementController movementController,
+        MappingTheRealmIpc mappingTheRealm,
+        IObjectTable objectTable,
         ICondition condition,
         ILogger<UseOnObjectExecutor> logger,
         IQuestGameState gameState,
@@ -265,6 +267,7 @@ internal static class UseItem
         : ExecutorBase<UseOnObject>(condition, logger, gameState, dataManager, toastClassifier), IWalkFailureAware
     {
         private const int MaxApproaches = 5;
+        private const float SightRange = 3.5f;
         private int _approaches;
         private bool _walkFailed;
 
@@ -272,10 +275,13 @@ internal static class UseItem
 
         protected override bool Use() => gameFunctions.UseItem(Task.DataId, ItemId);
 
-        protected override bool Approach()
+        protected override bool Approach(bool outOfSight)
         {
             if (!CanApproach(_approaches, _walkFailed) || gameFunctions.FindObjectByDataId(Task.DataId) is not { } target)
                 return false;
+
+            if (outOfSight)
+                return ApproachInSight(target.Position);
 
             _approaches++;
             logger.LogInformation("Too far away to use item {ItemId} on {DataId}, moving closer ({Attempt}/{Max})",
@@ -283,6 +289,21 @@ internal static class UseItem
             // MappingTheRealm finds no way to an object well above the ground (1257).
             movementController.NavigateTo(EMovementType.Quest, null, target.Position,
                 new() { StopDistance = ApproachRange(_approaches), VerticalStopDistance = float.MaxValue });
+            return true;
+        }
+
+        // Closer to the object can be under the ledge that blocks the view (153, 1322).
+        private bool ApproachInSight(Vector3 target)
+        {
+            if (objectTable[0]?.Position is not { } here ||
+                StandingSpot.Around(target, here, StandingSpot.Others(objectTable, here), mappingTheRealm.GetFloor,
+                    spot => StandingSpot.Sees(spot, target), spot => StandingSpot.CanLand(spot, here), SightRange, below: SightRange) is not [var inSight, ..])
+                return false;
+
+            _approaches++;
+            logger.LogInformation("No line of sight to use item {ItemId} on {DataId}, going to {Spot} ({Attempt}/{Max})",
+                ItemId, Task.DataId, inSight.ToString("G5", CultureInfo.InvariantCulture), _approaches, MaxApproaches);
+            movementController.NavigateTo(EMovementType.Quest, null, inSight, new() { StopDistance = StandingSpot.Reach });
             return true;
         }
 

@@ -143,8 +143,9 @@ internal sealed unsafe partial class GameFunctions
         return result != 7 && result > 0;
     }
 
+    // The game aims a skill with range 0 at the player and never checks the target (3698).
     public bool IsOutOfSkillRange(IGameObject target, EAction action) =>
-        ((uint)action & 0x10000) == 0 && objectTable[0] is { } player &&
+        ((uint)action & 0x10000) == 0 && ActionManager.GetActionRange((uint)action) != 0 && objectTable[0] is { } player &&
         ActionManager.GetActionInRangeOrLoS(ActionManager.Instance()->GetAdjustedActionId((uint)action),
             (GameObject*)player.Address, (GameObject*)target.Address) is 562 or 566; // not in line of sight, not in range
 

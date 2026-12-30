@@ -443,6 +443,37 @@ public sealed class ImplicitStepsTests
         Assert.Empty(Steps(1004, 255)[0].CompletionQuestVariablesFlags);
     }
 
+    [Theory]
+    [InlineData(EInteractionType.Interact, true, false)]
+    [InlineData(EInteractionType.Say, true, false)]
+    [InlineData(EInteractionType.Emote, true, false)]
+    [InlineData(EInteractionType.UseItem, true, true)]
+    [InlineData(EInteractionType.Interact, false, true)]
+    public void SpareTargets_TriedInTurn(EInteractionType type, bool spare, bool waits)
+    {
+        QuestRoot root = Root("""{"Sequence":1,"Steps":[]}""");
+        StageTarget first = Near with { Type = type, Spare = spare };
+
+        Assert.True(ImplicitSteps.Fill(root, _ => [first, first with { DataId = 301 }]));
+
+        Assert.All(root.QuestSequence[0].Steps, x =>
+        {
+            Assert.Equal(waits, x.CompletionQuestVariablesFlags.Any(y => y != null));
+            Assert.Equal(!waits, x.SkipConditions?.StepIf?.CompletionQuestVariablesFlags.Any(y => y != null) == true);
+        });
+    }
+
+    [GameDataFact]
+    public void OneOfThree_TriedInTurn()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+        StageTargets stages = GameStages.Create(gameData);
+
+        Assert.Equal([true, true, true, false, false, false], new (ushort Quest, byte Stage)[] { (2496, 3), (2500, 3), (3023, 1), (3052, 1), (4360, 2), (852, 2) }
+            .Select(x => stages.For(x.Quest, x.Stage).Where(y => y.Setup == null).All(y => y.Spare)));
+    }
+
     [Fact]
     public void ZoneAfterDuty_NeedsNoSpot()
     {
@@ -490,6 +521,27 @@ public sealed class ImplicitStepsTests
 
         QuestStep step = Assert.Single(root.QuestSequence[0].Steps);
         Assert.Equal((type, type == EInteractionType.WalkTo, ownSpot), (step.InteractionType, step.DataId == null, step.Position == new Vector3(4, 5, 6)));
+    }
+
+    [Fact]
+    public void KnownArea_NeedsNoOwnSpot()
+    {
+        QuestRoot root = Root("""{"Sequence":1,"Steps":[]}""");
+
+        Assert.True(ImplicitSteps.Fill(root, _ => [new(EInteractionType.WalkTo, 0, 140, Vector3.One)]));
+        Assert.Equal(Vector3.One, Assert.Single(root.QuestSequence[0].Steps).Position);
+    }
+
+    [Theory]
+    [InlineData("", 7u)]
+    [InlineData("\"CombatItemUse\":{\"ItemId\":9,\"Condition\":\"Health%\",\"Value\":20},", 9u)]
+    public void WeakenItem_FileComesFirst(string stage, uint item)
+    {
+        QuestRoot root = Root("{\"Sequence\":1," + stage + "\"Steps\":[]}");
+
+        Assert.True(ImplicitSteps.Fill(root, _ =>
+            [new(EInteractionType.Combat, 0, 140, Vector3.One) { Spawn = EEnemySpawnType.OverworldEnemies, Enemies = [300], WeakenItem = 7 }]));
+        Assert.Equal(item, Assert.Single(root.QuestSequence[0].Steps).CombatItemUse?.ItemId);
     }
 
     [Theory]

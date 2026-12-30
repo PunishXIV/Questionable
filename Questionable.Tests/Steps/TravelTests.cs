@@ -252,6 +252,18 @@ public sealed class TravelTests
         Assert.True(Travel.RedoAfterFight(step));
     }
 
+    [Theory]
+    [InlineData(2013623u, 2.2f)]
+    [InlineData(2013622u, 0f)]
+    public void HighObject_WalksToFloorBelow(uint dataId, float lower)
+    {
+        QuestStep step = new(EInteractionType.Interact, dataId, Vector3.One, 1188);
+
+        Assert.Equal(lower > 0 ? null : dataId, Travel.InteractTarget(step));
+        Assert.Equal(1 - lower, MoveTo.Goal(step, Vector3.One).Y);
+        Assert.True(Travel.RedoAfterFight(step));
+    }
+
     [Fact]
     public void GroundSpot_NeedsPosition() =>
         Assert.Equal(2003039u, Travel.InteractTarget(new QuestStep(EInteractionType.UseItem, 2003039, null, 152) { GroundTarget = true }));
@@ -413,6 +425,13 @@ public sealed class TravelTests
     [InlineData(EInteractionType.Interact, 0f)]
     public void HoldBack_OnlyWithinReach(EInteractionType type, float expected) =>
         Assert.Equal(expected, Travel.HoldBack(new QuestStep { InteractionType = type, StopDistance = 60 }));
+
+    [Fact]
+    public void HangingPlants_HoldBack()
+    {
+        string file = typeof(EmbeddedQuest).Assembly.GetManifestResourceNames().Single(x => x.Contains("/3698_", StringComparison.Ordinal));
+        Assert.Equal([3f, 3f, 3f], new EmbeddedQuest(file).ReadFilled().QuestSequence.Single(x => x.Sequence == 2).Steps.Select(Travel.HoldBack));
+    }
 
     [Theory]
     [InlineData(EInteractionType.Jump, null, true)]
