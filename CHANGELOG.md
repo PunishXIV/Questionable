@@ -1,4 +1,4 @@
-- New: "Allied society combat job" has a new choice, "Lowest level, damage jobs first". It levels your lowest damage job and only takes a tank or healer when no damage job can take the quest. -Kage
+- Feature: "Allied society combat job" has a new choice, "Lowest level, damage jobs first". It levels your lowest damage job and only takes a tank or healer when no damage job can take the quest. -Kage
 - Bug fix: When you follow someone in a quest and lose them, like in "A Way Forward" and "Take Me to Your Leader", Questionable now talks to them again and has another try. It used to stop or keep waiting. -Kage
 - Bug fix: Questionable no longer stands still at the end of "A Way Forward". It now talks to Jullus once he arrives. -Kage
 - Bug fix: In some quests only one of several people is the right one to talk to, like in "The Will to Live" and "The Search for Lord Hien". Questionable kept trying the first one. It now goes on to the next person. -Kage
