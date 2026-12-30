@@ -3,3 +3,4 @@
 - Bug fix: When you don't have the weapon that "A Dream Fulfilled" and the other anima weapon quests need, Questionable now tells you which one is missing instead of stopping with an error. -Kage
 - Change: Questionable's trips now always use MappingTheRealm's default travel settings, whatever you changed there, including the gil limits. Quests could get stuck without a route because something was turned off. The mount you chose still counts, and so does "Never fly" in Questionable. -Kage
 - Change: A quest no longer shows "Reported issues" just because several players pressed stop at the same step. It now only does when something really went wrong. -Kage
+- Change: On the Plugins page, a plugin that is turned off now has an Enable button. It used to only open the plugin installer. -Kage

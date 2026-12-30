@@ -1813,12 +1813,12 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
-    <Key>Open installer</Key>
-    <Value lang="en">Open installer</Value>
-    <Value lang="ja-jp">インストーラーを開く</Value>
-    <Value lang="zh-cn">打开安装器</Value>
-    <Value lang="zh-tw">開啟安裝程式</Value>
-    <Value lang="ko">설치 관리자 열기</Value>
+    <Key>Enable</Key>
+    <Value lang="en">Enable</Value>
+    <Value lang="ja-jp">有効にする</Value>
+    <Value lang="zh-cn">启用</Value>
+    <Value lang="zh-tw">啟用</Value>
+    <Value lang="ko">켜기</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
