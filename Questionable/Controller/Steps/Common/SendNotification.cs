@@ -8,6 +8,7 @@ internal static class SendNotification
         AutoSnipe autoSnipe,
         AutoDutyProvider autoDuty,
         BossModIpc bossModIpc,
+        Configuration configuration,
         TerritoryData territoryData) : SimpleTaskFactory
     {
         public override ITask? CreateTask(Quest quest, QuestSequence sequence, QuestStep step)
@@ -22,7 +23,10 @@ internal static class SendNotification
                         : step.Comment),
                 EInteractionType.SinglePlayerDuty when !bossModIpc.CanRunQuestBattle(quest.Id, step.SinglePlayerDutyOptions) =>
                     new Task(step.InteractionType, quest.Info.Name),
-                var _ => null,
+                EInteractionType.Combat when configuration.General.CombatModule == ECombatModule.None &&
+                                             step.EnemySpawnType != EEnemySpawnType.FinishCombatIfAny =>
+                    new Task(step.InteractionType, quest.Info.Name),
+                var _ => null
             };
         }
     }

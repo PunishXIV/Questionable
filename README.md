@@ -50,7 +50,7 @@ It does the main story, class, job and role quests, side quests you pick, allied
 **Required:** [MappingTheRealm](https://github.com/PunishXIV/MappingTheRealm) for travel, [TextAdvance](https://github.com/NightmareXIV/TextAdvance) for dialogue, and [Boss Mod](https://github.com/awgil/ffxiv_bossmod) (recommended) or [Wrath Combo](https://github.com/PunishXIV/WrathCombo) for combat, unless you fight yourself.
 
 > [!WARNING]
-> Forks of Boss Mod are not supported. Questionable won't start while BossMod Reborn is loaded.
+> Forks of Boss Mod are not supported. Questionable switches BossMod Reborn off while it runs, unless you fight yourself.
 
 <details>
 <summary><b>Optional plugins</b></summary>

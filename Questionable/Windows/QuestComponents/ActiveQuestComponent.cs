@@ -297,7 +297,7 @@ internal sealed partial class ActiveQuestComponent
         if (movementController.IsPathRunning && mappingTheRealm.WaitsForOthers())
             return (MappingTheRealmIpc.WaitingText, true);
         if (combatController.IsRunning)
-            return (_L("In combat"), true);
+            return (combatController.PlayerFights ? _L("Waiting for you to win the fight") : _L("In combat"), true);
         if (questController.CurrentTaskState is { Length: > 0 } taskState)
             return (taskState, true);
         if (!questController.IsRunning)
