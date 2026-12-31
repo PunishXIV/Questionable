@@ -5502,6 +5502,7 @@
     <Value lang="ja-jp">停止しました：残りの{0}件のクエストは、あなたが行うか入手するものを待っています。メイン画面の「保留中」にカーソルを合わせると内容を確認できます。</Value>
     <Value lang="zh-cn">已停止：剩余的 {0} 个任务需要您先完成或取得某些东西。将鼠标悬停在主窗口的“已暂置”上即可查看。</Value>
     <Value lang="zh-tw">已停止：剩餘的 {0} 個任務需要您先完成或取得某些東西。將滑鼠停在主視窗的「已暫置」上即可查看。</Value>
+    <Value lang="ko">중단했습니다: 남은 퀘스트 {0}개는 직접 하거나 구해야 하는 것을 기다리고 있습니다. 기본 창의 '미뤄 둠' 위에 마우스를 올리면 내용을 볼 수 있습니다.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/QuestStopPolicy.cs -->
@@ -5600,6 +5601,7 @@
     <Value lang="ja-jp">マテリア（グレードI）を種類を問わず1個</Value>
     <Value lang="zh-cn">任意种类的 1 级魔晶石 1 个</Value>
     <Value lang="zh-tw">任意種類的 1 級魔晶石 1 個</Value>
+    <Value lang="ko">아무 종류의 1등급 마테리아 1개</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/Meld.cs -->
@@ -5608,6 +5610,7 @@
     <Value lang="ja-jp">{0}にマテリアを装着できませんでした。自分で装着してから、Questionableを再開してください。</Value>
     <Value lang="zh-cn">无法为{0}镶嵌魔晶石。请自行镶嵌，然后重新启动 Questionable。</Value>
     <Value lang="zh-tw">無法為{0}鑲嵌魔晶石。請自行鑲嵌，然後重新啟動 Questionable。</Value>
+    <Value lang="ko">{0}에 마테리아를 장착하지 못했습니다. 직접 장착한 뒤 Questionable을 다시 시작하세요.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/Meld.cs -->
@@ -5616,6 +5619,7 @@
     <Value lang="ja-jp">マテリア装着がまだ開放されていません。「{0}」で開放され、レベル{1}のクラフターが必要です</Value>
     <Value lang="zh-cn">尚未解锁魔晶石镶嵌。任务“{0}”可以解锁，需要 {1} 级的能工巧匠</Value>
     <Value lang="zh-tw">尚未解鎖魔晶石鑲嵌。任務「{0}」可以解鎖，需要 {1} 級的能工巧匠</Value>
+    <Value lang="ko">마테리아 장착이 아직 해금되지 않았습니다. '{0}' 퀘스트로 해금되며, 레벨 {1} 제작자가 필요합니다</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/Meld.cs -->
@@ -5624,6 +5628,7 @@
     <Value lang="ja-jp">マテリア装着がまだ開放されていません。開放してから、Questionableを再開してください。</Value>
     <Value lang="zh-cn">尚未解锁魔晶石镶嵌。请先解锁，然后重新启动 Questionable。</Value>
     <Value lang="zh-tw">尚未解鎖魔晶石鑲嵌。請先解鎖，然後重新啟動 Questionable。</Value>
+    <Value lang="ko">마테리아 장착이 아직 해금되지 않았습니다. 해금한 뒤 Questionable을 다시 시작하세요.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/Meld.cs -->
@@ -5632,6 +5637,7 @@
     <Value lang="ja-jp">{0}へのマテリア装着は失敗する可能性があるため、Questionableは行いません。自分で装着してから、Questionableを再開してください。</Value>
     <Value lang="zh-cn">为{0}镶嵌魔晶石可能会失败，因此 Questionable 交由您处理。请镶嵌后重新启动 Questionable。</Value>
     <Value lang="zh-tw">為{0}鑲嵌魔晶石可能會失敗，因此 Questionable 交由您處理。請鑲嵌後重新啟動 Questionable。</Value>
+    <Value lang="ko">{0}의 마테리아 장착은 실패할 수 있어 Questionable이 진행하지 않습니다. 직접 장착한 뒤 Questionable을 다시 시작하세요.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/Meld.cs -->
@@ -5640,6 +5646,7 @@
     <Value lang="ja-jp">{0}へのマテリア装着には、レベル{1}のクラフターが必要です</Value>
     <Value lang="zh-cn">为{0}镶嵌魔晶石需要 {1} 级的能工巧匠</Value>
     <Value lang="zh-tw">為{0}鑲嵌魔晶石需要 {1} 級的能工巧匠</Value>
+    <Value lang="ko">{0}에 마테리아를 장착하려면 레벨 {1} 제작자가 필요합니다</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/Meld.cs -->
@@ -5648,6 +5655,7 @@
     <Value lang="ja-jp">「{0}」を保留します：{1}。Questionableは他のクエストを進め、解決したら戻ります。</Value>
     <Value lang="zh-cn">暂时搁置“{0}”：{1}。Questionable 会继续其他任务，解决后再返回。</Value>
     <Value lang="zh-tw">暫時擱置「{0}」：{1}。Questionable 會繼續其他任務，解決後再返回。</Value>
+    <Value lang="ko">'{0}' 퀘스트를 미뤄 둡니다: {1}. Questionable은 다른 퀘스트를 계속하다가 해결되면 돌아옵니다.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/Meld.cs -->
@@ -5656,6 +5664,7 @@
     <Value lang="ja-jp">{0}のマテリア装着画面が開きませんでした。自分で装着してから、Questionableを再開してください。</Value>
     <Value lang="zh-cn">{0}的魔晶石镶嵌窗口没有打开。请自行镶嵌，然后重新启动 Questionable。</Value>
     <Value lang="zh-tw">{0}的魔晶石鑲嵌視窗沒有開啟。請自行鑲嵌，然後重新啟動 Questionable。</Value>
+    <Value lang="ko">{0}의 마테리아 장착 창이 열리지 않았습니다. 직접 장착한 뒤 Questionable을 다시 시작하세요.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/Meld.cs -->
@@ -5664,6 +5673,7 @@
     <Value lang="ja-jp">先にマテリア装着を開放してから、「{0}」に戻ります。</Value>
     <Value lang="zh-cn">先解锁魔晶石镶嵌，然后返回“{0}”。</Value>
     <Value lang="zh-tw">先解鎖魔晶石鑲嵌，然後返回「{0}」。</Value>
+    <Value lang="ko">먼저 마테리아 장착을 해금한 뒤 '{0}' 퀘스트로 돌아갑니다.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/Meld.cs -->
@@ -5672,6 +5682,7 @@
     <Value lang="ja-jp">まだ{0}が必要です</Value>
     <Value lang="zh-cn">您还需要{0}</Value>
     <Value lang="zh-tw">您還需要{0}</Value>
+    <Value lang="ko">아직 {0}이(가) 필요합니다</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Interactions/Duty.cs -->
@@ -8768,6 +8779,7 @@
     <Value lang="ja-jp">これらはAutoDutyが実行しないコンテンツ、または先に入手が必要なものを待っています。クリックすると元に戻します。</Value>
     <Value lang="zh-cn">这些任务在等待 AutoDuty 不会运行的副本，或您需要先取得的东西。点击可将它们恢复。</Value>
     <Value lang="zh-tw">這些任務在等待 AutoDuty 不會執行的副本，或您需要先取得的東西。點擊可將它們恢復。</Value>
+    <Value lang="ko">이 퀘스트들은 AutoDuty가 진행하지 않는 임무나 먼저 구해야 하는 것을 기다리고 있습니다. 누르면 되돌립니다.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
@@ -10879,6 +10891,7 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/Craft.cs -->
+    <!-- Found in: ../Questionable/Controller/Steps/Shared/Meld.cs -->
     <Key>Getting materials for {0} first.</Key>
     <Value lang="en">Getting materials for {0} first.</Value>
     <Value lang="ja-jp">先に{0}の素材を集めます。</Value>
@@ -13499,6 +13512,7 @@
     <Value lang="ja-jp">Questionableは{0}に入れませんでした。自分で入ってから、Questionableを再開してください。</Value>
     <Value lang="zh-cn">Questionable 无法带你进入 {0}。请自行进入后重新启动 Questionable。</Value>
     <Value lang="zh-tw">Questionable 無法帶你進入 {0}。請自行進入後重新啟動 Questionable。</Value>
+    <Value lang="ko">Questionable이 {0}에 입장하지 못했습니다. 직접 입장한 뒤 Questionable을 다시 시작하세요.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/SwitchClassJob.cs -->
