@@ -91,7 +91,6 @@ internal sealed class AutoDutyProvider : PluginOperationProvider, IDisposable
 
     protected override bool MatchesExecutor(ITaskExecutor? executor) => executor is Duty.StartAutoDutyExecutor;
     protected override void CancelWork() => CancelRun();
-    protected override void ObserveIdle() => PollOperation();
 
     public override bool HandlesPlayerDeath(ITaskExecutor? executor) => HandlesExecutor(executor);
 

@@ -51,9 +51,7 @@ internal static class SendNotification
             {
                 EInteractionType.Duty => "Duty",
                 EInteractionType.SinglePlayerDuty => "Quest battle",
-                EInteractionType.Instruction or EInteractionType.WaitForManualProgress or EInteractionType.Snipe
-                    or EInteractionType.Fish =>
-                    "Manual interaction required",
+                EInteractionType.Snipe => "Manual interaction required",
                 var _ => $"{Task.InteractionType}"
             };
 

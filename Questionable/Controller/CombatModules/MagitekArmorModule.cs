@@ -25,6 +25,4 @@ internal sealed class MagitekArmorModule(GameFunctions gameFunctions) : ICombatM
         if (!gameFunctions.UseAction(nextTarget, EAction.MagitekThunder, checkCanUse: false))
             gameFunctions.UseAction(nextTarget, EAction.MagitekPulse, checkCanUse: false);
     }
-
-    public bool CanAttack(IBattleNpc target) => true;
 }

@@ -229,9 +229,7 @@ internal static class QuestBattle
             // Quest progress cannot update while the player is busy.
             if (gameFunctions.IsOccupied() ||
                 condition[ConditionFlag.WatchingCutscene] ||
-                condition[ConditionFlag.WatchingCutscene78] ||
-                condition[ConditionFlag.BetweenAreas] ||
-                condition[ConditionFlag.BetweenAreas51])
+                condition[ConditionFlag.WatchingCutscene78])
             {
                 _readyAt = DateTime.Now;
                 return ETaskResult.StillRunning;

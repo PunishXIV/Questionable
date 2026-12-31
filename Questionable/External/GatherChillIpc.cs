@@ -39,8 +39,6 @@ internal sealed class GatherChillIpc : Ipc, IDisposable
             return GatherStartResult.Busy;
         if (itemId == 0 || additionalCount <= 0)
             return GatherStartResult.Invalid;
-        if (!IsReady())
-            return GatherStartResult.NotReady;
 
         Guid id = _operation.BeginRequest();
         try
@@ -159,7 +157,6 @@ internal sealed class GatherChillProvider(GatherChillIpc gatherChillIpc, Gatheri
     protected override bool MatchesExecutor(ITaskExecutor? executor) => executor is Gather.Executor;
     protected override void PollOperation() => gatherChillIpc.PollOperation();
     protected override void CancelWork() => gatherChillIpc.CancelWork();
-    protected override void ObserveIdle() => gatherChillIpc.ObserveIdle();
 
     public override bool MayBeMovingCharacter()
     {

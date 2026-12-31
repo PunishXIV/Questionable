@@ -324,48 +324,4 @@ internal static class WaitAtEnd
 
         public override bool ShouldInterruptOnDamage() => false;
     }
-
-    internal sealed record ConditionActive
-    (
-        ConditionFlag Condition, uint TerritoryType, string? FriendlyText = null) : ITask
-    {
-        public override string ToString() =>
-            $"WaitForConditionActive({FriendlyText ?? $"{Condition.ToFormattedText()}"})";
-    }
-
-    internal sealed class ConditionActiveExecutor(ICondition conditions, IClientState clientState) : TaskExecutor<ConditionActive>
-    {
-        protected override bool Start() => true;
-
-        public override ETaskResult Update()
-        {
-            return (conditions[Task.Condition] || clientState.TerritoryType != Task.TerritoryType)
-                ? ETaskResult.TaskComplete
-                : ETaskResult.StillRunning;
-        }
-
-        public override bool ShouldInterruptOnDamage() => false;
-    }
-
-    internal sealed record ConditionCleared
-    (
-        ConditionFlag Condition, uint TerritoryType, string? FriendlyText = null) : ITask
-    {
-        public override string ToString() =>
-            $"WaitForConditionCleared({FriendlyText ?? $"{Condition.ToFormattedText()}"})";
-    }
-
-    internal sealed class ConditionClearedExecutor(ICondition conditions, IClientState clientState) : TaskExecutor<ConditionCleared>
-    {
-        protected override bool Start() => true;
-
-        public override ETaskResult Update()
-        {
-            return (!conditions[Task.Condition] || clientState.TerritoryType != Task.TerritoryType)
-                ? ETaskResult.TaskComplete
-                : ETaskResult.StillRunning;
-        }
-
-        public override bool ShouldInterruptOnDamage() => false;
-    }
 }

@@ -335,8 +335,6 @@ internal static class Craft
             bool single = Task.Try > 0 || questMaterials ||
                           Task.Quest.Info.AlliedSociety != EAlliedSociety.None || listTargets is not { Count: > 1 };
             IReadOnlyList<CraftingItem> targets = single ? _itemTargets : listTargets ?? _itemTargets;
-            if (targets.Count == 0)
-                throw new TaskException(_LE("This craft step names no item and the quest has no known required items"));
 
             if (!questMaterials && Task.Try == 0 && PlanMaterials(targets, single ? Task.ItemId : null) is { } next)
             {

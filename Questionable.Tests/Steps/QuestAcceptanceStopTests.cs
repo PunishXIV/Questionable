@@ -51,11 +51,11 @@ public sealed class QuestAcceptanceStopTests
         _configuration.Stop.QuestsToStopWhenAccepted.Add(nextQuest);
         _acceptance.StopAfterNextAccept = !configured;
 
-        Assert.False(_acceptance.ShouldStop(nextQuest, isAccepted: false, isManual: false, out bool configStop));
+        Assert.False(_acceptance.ShouldStop(nextQuest, isAccepted: false, out bool configStop));
         Assert.False(configStop);
         Assert.Equal(!configured, _acceptance.StopAfterNextAccept);
 
-        Assert.True(_acceptance.ShouldStop(nextQuest, isAccepted: true, isManual: false, out configStop));
+        Assert.True(_acceptance.ShouldStop(nextQuest, isAccepted: true, out configStop));
         Assert.Equal(configured, configStop);
     }
 
@@ -67,7 +67,7 @@ public sealed class QuestAcceptanceStopTests
     {
         _acceptance.StopAfterNextAccept = true;
 
-        Assert.True(_acceptance.ShouldStop(new QuestId(accepted), isAccepted: true, isManual: false, out bool configStop));
+        Assert.True(_acceptance.ShouldStop(new QuestId(accepted), isAccepted: true, out bool configStop));
         Assert.False(configStop);
     }
 
@@ -82,19 +82,8 @@ public sealed class QuestAcceptanceStopTests
         _configuration.Stop.QuestsToStopWhenAccepted.Add(new QuestId(2881));
 
         Assert.Equal(expected, _acceptance.ShouldStop(new QuestId(matching ? (ushort)2881 : (ushort)2877),
-            isAccepted: true, isManual: false, out bool configStop));
+            isAccepted: true, out bool configStop));
         Assert.Equal(expected, configStop);
-    }
-
-    [Fact]
-    public void ManualMode_SkipsAcceptanceStops()
-    {
-        _acceptance.StopAfterNextAccept = true;
-        _configuration.Stop.Enabled = true;
-        _configuration.Stop.QuestsToStopWhenAccepted.Add(new QuestId(2881));
-
-        Assert.False(_acceptance.ShouldStop(new QuestId(2881), isAccepted: true, isManual: true, out bool configStop));
-        Assert.False(configStop);
     }
 }
 

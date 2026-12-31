@@ -170,7 +170,5 @@ internal static class ServiceCollectionExtensions
         serviceCollection.AddTaskExecutor<WaitAtEnd.TerritoryEntered, WaitAtEnd.TerritoryEnteredExecutor>();
         serviceCollection.AddTaskExecutor<WaitAtEnd.NextStep, WaitAtEnd.NextStepExecutor>();
         serviceCollection.AddTaskExecutor<WaitAtEnd.EndAutomation, WaitAtEnd.EndAutomationExecutor>();
-        serviceCollection.AddTaskExecutor<WaitAtEnd.ConditionActive, WaitAtEnd.ConditionActiveExecutor>();
-        serviceCollection.AddTaskExecutor<WaitAtEnd.ConditionCleared, WaitAtEnd.ConditionClearedExecutor>();
     }
 }

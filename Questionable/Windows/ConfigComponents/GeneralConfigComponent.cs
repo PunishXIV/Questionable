@@ -54,11 +54,9 @@ internal sealed class GeneralConfigComponent : ConfigComponent
 
         _sortedClassJobs = new(() => [.. classJobUtils.SortedJobs.Select(x => x.ClassJob)]);
         _combatJobs = new(() => BuildJobList(
-            Enum.GetValues<Job>().Where(x => x != Job.ADV && !x.IsCrafter() && !x.IsGatherer() && !x.IsClass()),
-            prependDefault: true));
+            Enum.GetValues<Job>().Where(x => x != Job.ADV && !x.IsCrafter() && !x.IsGatherer() && !x.IsClass())));
         _craftJobs = new(() => BuildJobList(
-            Enum.GetValues<Job>().Where(x => x != Job.ADV && x.IsCrafter()),
-            prependDefault: true));
+            Enum.GetValues<Job>().Where(x => x != Job.ADV && x.IsCrafter())));
         _bells = new(() =>
         (
             [SummoningBell.Nearest, SummoningBell.Inn, SummoningBell.Apartment, SummoningBell.PrivateHouse,
@@ -68,8 +66,7 @@ internal sealed class GeneralConfigComponent : ConfigComponent
                 .. SummoningBell.Bells.Select(x => dataManager.GetExcelSheet<TerritoryType>().GetRow(x.TerritoryId).PlaceName.Value.Name.ExtractText())]
         ));
         _gatherJobs = new(() => BuildJobList(
-            Enum.GetValues<Job>().Where(x => x == Job.MIN || x == Job.BTN),
-            prependDefault: true));
+            Enum.GetValues<Job>().Where(x => x == Job.MIN || x == Job.BTN)));
         _mounts = new(() => BuildMounts(dataManager));
     }
 
@@ -109,18 +106,11 @@ internal sealed class GeneralConfigComponent : ConfigComponent
         return ([.. keep.Select(i => ids[i])], [.. keep.Select(i => names[i])]);
     }
 
-    private (Job[] Ids, string[] Names) BuildJobList(IEnumerable<Job> source, bool prependDefault)
+    private (Job[] Ids, string[] Names) BuildJobList(IEnumerable<Job> source)
     {
         List<Job> sorted = _sortedClassJobs.Value;
         List<Job> jobs = [.. source.OrderBy(x => sorted.IndexOf(x))];
-        if (prependDefault)
-        {
-            Job[] ids = [DefaultClassJob.ClassJob, .. jobs];
-            string[] names = [DefaultClassJob.Name, .. jobs.Select(x => x.ToString())];
-            return (ids, names);
-        }
-
-        return ([.. jobs], [.. jobs.Select(x => x.ToString())]);
+        return ([DefaultClassJob.ClassJob, .. jobs], [DefaultClassJob.Name, .. jobs.Select(x => x.ToString())]);
     }
 
     public void DrawGeneral()

@@ -62,7 +62,7 @@ internal sealed class ExternalOperationFixture : IDisposable
         [
             new CombatCleanupProvider(Combat, BossMod, NullLogger<CombatCleanupProvider>.Instance),
             new FeeshProvider(Feesh, Fishing),
-            new ArtisanProvider(Artisan, Crafting, Condition, NullLogger<ArtisanProvider>.Instance),
+            new ArtisanProvider(Artisan, Crafting, Condition),
             _dutyProvider,
             new GatherChillProvider(Gather, Gathering),
             new KnightshopperProvider(Knightshopper, Purchase, Shops, new(Substitute.For<IDataManager>())),

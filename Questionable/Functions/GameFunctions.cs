@@ -357,9 +357,9 @@ internal sealed unsafe partial class GameFunctions
         return false;
     }
 
-    public void OpenDutyFinder(uint cfcId = 0, uint contentId = 0)
+    public void OpenDutyFinder(uint cfcId)
     {
-        if (contentId != 0 || CfcToContentId.TryGetValue(cfcId, out contentId))
+        if (CfcToContentId.TryGetValue(cfcId, out uint contentId))
         {
             if (UIState.IsInstanceContentUnlocked(contentId))
                 AgentContentsFinder.Instance()->OpenRegularDuty(cfcId);

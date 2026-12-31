@@ -441,8 +441,6 @@ internal static class Interact
                         return ETaskResult.TaskComplete;
                 }
             }
-            else if (InteractionType == EInteractionType.Gather && condition[ConditionFlag.Gathering])
-                return ETaskResult.TaskComplete;
             else if (Quest != null && Task.HasCompletionFlags)
             {
                 QuestProgressInfo? questWork = gameState.GetQuestProgressInfo(Quest.Id);
@@ -475,8 +473,7 @@ internal static class Interact
 
         private ETaskResult? SwitchToAcceptJob()
         {
-            if (!_reportedWrongJob &&
-                objectTable[0] is IPlayerCharacter player &&
+            if (objectTable[0] is IPlayerCharacter player &&
                 Task.Quest != null &&
                 InteractionType == EInteractionType.AcceptQuest)
             {
@@ -534,7 +531,7 @@ internal static class Interact
                         candidate = job;
                     }
 
-                    if (!TrySwitchJob(candidate) && !_reportedWrongJob)
+                    if (!TrySwitchJob(candidate))
                         throw new NeedsPlayerException(_LE("{1} needs a job like {0}, and this character has no gear set for one. Unlock that job and save a gear set for it in the Character window (or equip a missing soul crystal), then restart Questionable.", candidate.ToFriendlyString(), Task.Quest.Info.Name));
                     logger.LogInformation("Switched from {OldJob} to {NewJob}", playerJob, candidate);
 

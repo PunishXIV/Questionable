@@ -170,8 +170,6 @@ internal sealed class StopConditionComponent : ConfigComponent
                     Configuration.Stop.CommandAfterStop = command;
                     Save();
                 }
-                if (ImGui.IsItemDeactivatedAfterEdit())
-                    Save();
             }
             ImGuiComponentsLocal.HelpMarker(
                 _L("Press Enter for another command, one per line. Plugin commands and game commands both work. Never runs after these stops:"),

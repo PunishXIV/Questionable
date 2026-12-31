@@ -13,11 +13,11 @@ internal sealed class PathDataUpdater : IDisposable, IAsyncDisposable
     ];
     private static readonly HashSet<string> AllowedHosts = new(Domains, StringComparer.OrdinalIgnoreCase);
     private const string RepositoryPath = "/PunishXIV/Questionable";
+    private static readonly TimeSpan NoDataLimit = TimeSpan.FromSeconds(30);
 
     private readonly IDalamudPluginInterface _pluginInterface;
     private readonly Configuration _configuration;
     private readonly Func<int> _questCount;
-    private static readonly TimeSpan NoDataLimit = TimeSpan.FromSeconds(30);
     private readonly Func<Action, Task> _runOnFrameworkThread;
     private readonly Action _reload;
     private readonly Func<HttpClient> _createHttpClient;
@@ -201,7 +201,7 @@ internal sealed class PathDataUpdater : IDisposable, IAsyncDisposable
             int read = await body.ReadAsync(buffer, stalled.Token).ConfigureAwait(false);
             if (read == 0)
                 return data.ToArray();
-            data.Write(buffer, 0, read);
+            await data.WriteAsync(buffer.AsMemory(0, read), stalled.Token).ConfigureAwait(false);
         }
     }
 

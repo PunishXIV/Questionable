@@ -141,8 +141,7 @@ internal enum ArtisanStatus
 internal sealed class ArtisanProvider(
     ArtisanIpc artisanIpc,
     CraftingState operation,
-    ICondition condition,
-    ILogger<ArtisanProvider> logger) : IOperationProvider
+    ICondition condition) : IOperationProvider
 {
     private readonly Stopwatch _statusPoll = new();
 
@@ -229,15 +228,7 @@ internal sealed class ArtisanProvider(
     private void ObserveStatus()
     {
         _statusPoll.Restart();
-        try
-        {
-            operation.ObserveStatus(artisanIpc.GetStatus());
-        }
-        catch (Exception e)
-        {
-            operation.ObserveStatus(ArtisanStatus.Unavailable);
-            logger.LogWarning(e, "Unable to observe retained Artisan operation");
-        }
+        operation.ObserveStatus(artisanIpc.GetStatus());
     }
 }
 

@@ -189,10 +189,9 @@ public sealed class PathDataUpdaterLifetimeTests
 
     private static async Task<byte[]> Download(Pipe pipe, TimeSpan noDataLimit)
     {
-        using var http = new HttpClient(new Handler((_, _) => Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
-        {
-            Content = new StreamContent(pipe.Reader.AsStream()),
-        })));
+        using var response = new HttpResponseMessage(HttpStatusCode.OK) { Content = new StreamContent(pipe.Reader.AsStream()) };
+        using var handler = new Handler((_, _) => Task.FromResult(response));
+        using var http = new HttpClient(handler);
         return await PathDataUpdater.DownloadAsync(http, new Uri("https://github.com/bundle.zip"), noDataLimit, CancellationToken.None);
     }
 
