@@ -72,6 +72,9 @@ internal sealed class QuestRegistry : IDisposable
     public int ValidationIssueCount => _questValidator.IssueCount;
     public int ValidationErrorCount => _questValidator.ErrorCount;
 
+    // By festival, in UTC.
+    public IReadOnlyDictionary<ushort, DateTime> EventEnds { get; private set; } = new Dictionary<ushort, DateTime>();
+
     public event EventHandler? Reloaded;
 
     public void Reload(Action? then = null)
@@ -130,6 +133,7 @@ internal sealed class QuestRegistry : IDisposable
         _questValidator.Reset();
         _tested = loaded.Tested;
         _withUntested = loaded.WithUntested;
+        EventEnds = loaded.EventEnds;
         ShowQuests();
         foreach (ParsedQuest quest in loaded.Written)
             _jsonSchemaValidator.Enqueue(quest.QuestId, quest.Node);
@@ -232,6 +236,11 @@ internal sealed class QuestRegistry : IDisposable
         {
             Loaded loaded = new();
             AddListed(loaded, CheckedQuests.ReadFrom(directory), Quest.ESource.ProjectDirectory, token);
+            AddEventEnds(loaded, () =>
+            {
+                using FileStream stream = File.OpenRead(Path.Combine(directory.FullName, PathDataBundle.EventEndsName));
+                return PathDataBundle.ReadEventEnds(stream);
+            });
             int listed = loaded.Quests.Count;
             ReadProject(directory, x => AddWritten(loaded, x, Quest.ESource.ProjectDirectory), token);
             _logger.LogInformation("Loaded {Count} quests from project directory ({Files} path files, {Listed} from game data)",
@@ -245,6 +254,19 @@ internal sealed class QuestRegistry : IDisposable
                 _LF("Unable to load quests from the project folder - {0}: {1}", e.GetType().Name, e.Message),
                 CommandHandler.MessageTag, CommandHandler.TagColor));
             return null;
+        }
+    }
+
+    // A mistake in the dates must not cost anyone their quest paths.
+    private void AddEventEnds(Loaded loaded, Func<IReadOnlyDictionary<ushort, DateTime>> read)
+    {
+        try
+        {
+            loaded.EventEnds = read();
+        }
+        catch (Exception e)
+        {
+            _logger.LogWarning(e, "Could not read the event end dates; using the built-in ones");
         }
     }
 
@@ -332,6 +354,7 @@ internal sealed class QuestRegistry : IDisposable
             }
 
             Loaded loaded = new();
+            AddEventEnds(loaded, () => PathDataBundle.ReadEventEnds(archive));
             if (archive.GetEntry(PathDataBundle.QuestPathPrefix + CheckedQuests.FileName) is { } list)
             {
                 using Stream stream = list.Open();
@@ -410,6 +433,7 @@ internal sealed class QuestRegistry : IDisposable
         public QuestSet Tested { get; set; } = new([], []);
         public QuestSet WithUntested { get; set; } = new([], []);
         public CheckedQuests? Listed { get; set; }
+        public IReadOnlyDictionary<ushort, DateTime> EventEnds { get; set; } = new Dictionary<ushort, DateTime>();
     }
 
     private static ParsedQuest? ParseQuest(string fileName, Stream stream)

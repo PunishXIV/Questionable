@@ -15,6 +15,7 @@ internal sealed class EventInfoComponent
     QuestTooltipComponent questTooltipComponent,
     Configuration configuration)
 {
+    // An end date in QuestPaths/event-ends.json wins over the one here, and needs no plugin release.
     internal static readonly Dictionary<ushort, EventDetails> Details = new()
     {
         [39] = new(string.Create(CultureInfo.CurrentCulture, $"{_T<Lumina.Excel.Sheets.BannerBg>(233)} {DateTime.UtcNow.Year}")), // Yokai Watch
@@ -31,7 +32,7 @@ internal sealed class EventInfoComponent
 
     private List<Event> Events => _events.Get(() => GetEvents(questData.SeasonalQuests, questFunctions.ActiveFestivals,
         x => questData.TryGetQuestInfo(x, out IQuestInfo? info) ? info : null, questFunctions.IsPreviousQuestMet,
-        x => Details.GetValueOrDefault(x)));
+        x => Details.GetValueOrDefault(x), questRegistry.EventEnds));
 
     public bool ShouldDraw => configuration.General.ShowIncompleteSeasonalEvents && Events.Exists(x => x.QuestIds.Exists(ShouldShowQuest));
 
@@ -123,7 +124,8 @@ internal sealed class EventInfoComponent
         before.Exists(active.Contains) && before.TrueForAll(x => isComplete(x) || active.Contains(x));
 
     internal static List<Event> GetEvents(IEnumerable<QuestInfo> seasonal, IReadOnlyList<(ushort Id, ushort Phase)> festivals,
-        Func<QuestId, IQuestInfo?> info, Func<PreviousQuestInfo, bool> met, Func<ushort, EventDetails?> details) =>
+        Func<QuestId, IQuestInfo?> info, Func<PreviousQuestInfo, bool> met, Func<ushort, EventDetails?> details,
+        IReadOnlyDictionary<ushort, DateTime> ends) =>
     [
         .. seasonal
             .Where(x => x.IsRunning(festivals))
@@ -135,7 +137,7 @@ internal sealed class EventInfoComponent
                         .Distinct()
                         .Cast<ElementId>(),
                 ],
-                details(x.Key)?.EndsAtUtc)),
+                ends.TryGetValue(x.Key, out DateTime endsAt) ? endsAt : details(x.Key)?.EndsAtUtc)),
     ];
 
     private bool ShouldShowQuest(ElementId questId) =>

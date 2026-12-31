@@ -50,6 +50,7 @@
         <EmbeddedResource Include="..\QuestPaths\game-facts.json" LogicalName="game-facts.json" />
         <EmbeddedResource Include="..\QuestPaths\checked-quests.json" LogicalName="checked-quests.json" />
         <EmbeddedResource Include="..\QuestPaths\game-facts-allow.json" LogicalName="game-facts-allow.json" />
+        <EmbeddedResource Include="..\QuestPaths\event-ends.json" LogicalName="event-ends.json" />
     </ItemGroup>
 
 </Project>
