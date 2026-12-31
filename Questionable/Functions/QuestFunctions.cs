@@ -660,7 +660,7 @@ internal sealed class QuestFunctions
         {
             // Half of each city has no aetheryte of its own.
             List<EAetheryteLocation> aetherytes = [.. QuestSelectionController.CityZones(change.To).SelectMany(state.AetherytesIn)];
-            if (aetherytes.Count > 0 && aetherytes.All(x => !state.IsAetheryteUnlocked(x) && !attunedByQuest.Contains(x)))
+            if (aetherytes.Count > 0 && aetherytes.TrueForAll(x => !state.IsAetheryteUnlocked(x) && !attunedByQuest.Contains(x)))
                 return aetherytes[0];
         }
 

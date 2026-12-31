@@ -101,7 +101,7 @@ internal static class Interact
 
         public void Add(string? progress)
         {
-            _count = progress == _progress ? _count + 1 : 1;
+            _count = string.Equals(progress, _progress, StringComparison.Ordinal) ? _count + 1 : 1;
             _progress = progress;
         }
     }

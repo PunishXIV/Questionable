@@ -26,7 +26,7 @@ internal static class SendNotification
                 EInteractionType.Combat when configuration.General.CombatModule == ECombatModule.None &&
                                              step.EnemySpawnType != EEnemySpawnType.FinishCombatIfAny =>
                     new Task(step.InteractionType, quest.Info.Name),
-                var _ => null
+                var _ => null,
             };
         }
     }
@@ -52,7 +52,7 @@ internal static class SendNotification
                 EInteractionType.Duty => "Duty",
                 EInteractionType.SinglePlayerDuty => "Quest battle",
                 EInteractionType.Snipe => "Manual interaction required",
-                var _ => $"{Task.InteractionType}"
+                var _ => $"{Task.InteractionType}",
             };
 
             if (!string.IsNullOrEmpty(Task.Comment))

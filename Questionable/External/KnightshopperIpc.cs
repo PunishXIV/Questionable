@@ -19,7 +19,7 @@ internal sealed class KnightshopperIpc : Ipc, IDisposable
         ItemUnavailable = 7,
         InvalidQuantity = 8,
         ListNotFound = 9,
-        BelowCurrencyThreshold = 10
+        BelowCurrencyThreshold = 10,
     }
 
     private const int AnySubCurrency = -1;

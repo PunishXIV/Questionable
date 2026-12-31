@@ -59,7 +59,7 @@ internal sealed class ReliquaryComponent(ReliquaryIpc reliquary, StageTargets st
     internal static uint[]? MissingItems(IEnumerable<QuestStep> steps, Func<uint, int> owned)
     {
         List<QuestStep> manual = [.. steps.Where(x => x.InteractionType is EInteractionType.Instruction or EInteractionType.WaitForManualProgress)];
-        if (manual.Any(x => x.ItemId == null))
+        if (manual.Exists(x => x.ItemId == null))
             return [];
 
         uint[] missing = [.. manual.Where(x => owned(x.ItemId!.Value) < (x.ItemCount ?? 1)).Select(x => x.ItemId!.Value).Distinct()];
