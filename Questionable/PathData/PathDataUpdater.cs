@@ -17,6 +17,7 @@ internal sealed class PathDataUpdater : IDisposable, IAsyncDisposable
     private readonly IDalamudPluginInterface _pluginInterface;
     private readonly Configuration _configuration;
     private readonly Func<int> _questCount;
+    private static readonly TimeSpan NoDataLimit = TimeSpan.FromSeconds(30);
     private readonly Func<Action, Task> _runOnFrameworkThread;
     private readonly Action _reload;
     private readonly Func<HttpClient> _createHttpClient;
@@ -184,6 +185,26 @@ internal sealed class PathDataUpdater : IDisposable, IAsyncDisposable
         _configuration.PathData.BundlePluginVersion = null;
     }
 
+    // HttpClient's own timeout would cover the whole download, too short for a slow connection.
+    internal static async Task<byte[]> DownloadAsync(HttpClient http, Uri url, TimeSpan noDataLimit, CancellationToken token)
+    {
+        using var stalled = CancellationTokenSource.CreateLinkedTokenSource(token);
+        using HttpResponseMessage response = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, stalled.Token)
+            .ConfigureAwait(false);
+        response.EnsureSuccessStatusCode();
+        using Stream body = await response.Content.ReadAsStreamAsync(stalled.Token).ConfigureAwait(false);
+        using MemoryStream data = new();
+        byte[] buffer = new byte[81920];
+        while (true)
+        {
+            stalled.CancelAfter(noDataLimit);
+            int read = await body.ReadAsync(buffer, stalled.Token).ConfigureAwait(false);
+            if (read == 0)
+                return data.ToArray();
+            data.Write(buffer, 0, read);
+        }
+    }
+
     private async Task RetryAfterDelayAsync(int retryCount = 1)
     {
         _shutdownToken.ThrowIfCancellationRequested();
@@ -289,7 +310,7 @@ internal sealed class PathDataUpdater : IDisposable, IAsyncDisposable
         byte[] zipBytes;
         try
         {
-            zipBytes = await http.GetByteArrayAsync(new Uri(manifest.BundleUrl), _shutdownToken).ConfigureAwait(false);
+            zipBytes = await DownloadAsync(http, new Uri(manifest.BundleUrl), NoDataLimit, _shutdownToken).ConfigureAwait(false);
         }
         catch (Exception e) when (!_shutdownToken.IsCancellationRequested)
         {

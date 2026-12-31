@@ -15,3 +15,6 @@
 - Change: With the combat plugin set to "None (fight yourself)", Questionable now waits at a fight until you have won it and then goes on. It used to stop there. It also leaves Boss Mod Reborn on, unless Boss Mod runs your quest battles. -Kage
 - Bug fix: The Questionable window and its settings can now be pinned from the title bar menu. The option was missing. -Kage
 - Bug fix: When your Grand Company rank is higher than a quest needs, the quest's tooltip now shows that you meet it. -Kage
+- Change: Questionable now waits as long as AutoDuty says it is running. It used to stop when AutoDuty hadn't entered the duty after 2 minutes. -Kage
+- Change: Questionable now waits until Stylist has finished its own work before it updates your gear. It used to skip the update after 30 seconds. -Kage
+- Bug fix: Quest path updates now also finish on a slow connection. A download that took longer than 30 seconds used to start over. -Kage

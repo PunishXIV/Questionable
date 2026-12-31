@@ -393,8 +393,8 @@ internal sealed class AutoDutyState(TimeProvider? timeProvider = null)
 
             if (game.Available && (game.InQueue || game.Loading))
                 _entryWaitSince = _clock.GetTimestamp();
-            else if (RunRequested && (!ObservedRunning || !EnteredDuty) &&
-                     _clock.GetElapsedTime(_entryWaitSince) >= TimeSpan.FromSeconds(ObservedRunning ? 120 : 15))
+            else if (RunRequested && !ObservedRunning &&
+                     _clock.GetElapsedTime(_entryWaitSince) >= TimeSpan.FromSeconds(15))
                 RequireConfirmation(_LE("AutoDuty didn't enter or queue for the duty; it may have refused the run"));
 
             if (_stoppingSince is { } stopping && _clock.GetElapsedTime(stopping) >= TimeSpan.FromSeconds(15))

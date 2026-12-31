@@ -148,21 +148,20 @@ internal static class EquipRecommended
     }
 
     internal sealed unsafe class EquipExecutor(IChatGui chatGui, ICondition condition, Configuration config, StylistIpc stylist,
-        ILogger<EquipExecutor> logger, TimeProvider? timeProvider = null)
-        : TaskExecutor<EquipTask>
+        ILogger<EquipExecutor> logger)
+        : TaskExecutor<EquipTask>, ITaskExecutor.IDebugStateProvider
     {
         private bool _gearChecked;
         private bool _putSetOn;
         private int _weaponChecks;
         private DateTime _continueAt = DateTime.MinValue;
-        private readonly TimeProvider _clock = timeProvider ?? TimeProvider.System;
-        private long? _stylistBusySince;
+        private bool _stylistBusy;
         // A missing Stylist must not overwrite the saved preference.
         private EGearsetUpdateSource _source;
 
         protected override bool Start()
         {
-            _stylistBusySince = null;
+            _stylistBusy = false;
             _gearChecked = false;
             _putSetOn = false;
             _weaponChecks = 0;
@@ -299,23 +298,16 @@ internal static class EquipRecommended
             return ETaskResult.StillRunning;
         }
 
+        public string? GetDebugState() => _stylistBusy ? _L("Waiting for Stylist to finish") : null;
+
         internal ETaskResult UpdateStylist(bool? isBusy, Func<bool> updateGearset)
         {
-            if (isBusy is not { } busy)
+            _stylistBusy = isBusy == true;
+            if (isBusy == null)
                 return FallBackToVanilla("became unavailable");
-            if (busy)
-            {
-                _stylistBusySince ??= _clock.GetTimestamp();
-                if (_clock.GetElapsedTime(_stylistBusySince.Value) < TimeSpan.FromSeconds(30))
-                    return ETaskResult.StillRunning;
+            if (_stylistBusy)
+                return ETaskResult.StillRunning;
 
-                logger.LogWarning("Stylist stayed busy for 30 seconds; skipping the gear update");
-                chatGui.Print(_L("Stylist stayed busy for 30 seconds, so the gear update was skipped this time."),
-                    CommandHandler.MessageTag, CommandHandler.TagColor);
-                return FinishWeapon();
-            }
-
-            _stylistBusySince = null;
             if (!_gearChecked)
             {
                 if (!updateGearset())
