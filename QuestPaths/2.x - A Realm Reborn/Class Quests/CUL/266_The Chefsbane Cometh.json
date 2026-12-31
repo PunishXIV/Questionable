@@ -43,8 +43,7 @@
       "Steps": [
         {
           "DataId": 1000973,
-          "InteractionType": "Interact",
-          "AllowHighQuality": true
+          "InteractionType": "Interact"
         }
       ]
     },
