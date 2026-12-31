@@ -25,3 +25,4 @@
 - Change: At the four variant dungeon quests, Questionable now opens the variant dungeon finder. If you allow the dungeon for AutoDuty in the settings, AutoDuty runs it. -Kage
 - Change: Questionable now buys the 3 Superior Enchanted Ink for "Celestial Radiance" with Poetics. -Kage
 - Change: If you have Reliquary, relic quests that need something it can get now show a "Continue with Reliquary" button. Questionable then stops, and Reliquary gets the items and does the quests. This needs the next Reliquary update. -Kage
+- Bug fix: When someone in a quest walks along with you, Questionable now also finds the way to spots marked below the ground. -Kage
