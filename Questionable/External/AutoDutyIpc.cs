@@ -168,11 +168,6 @@ internal sealed class AutoDutyProvider : PluginOperationProvider, IDisposable
         try
         {
             ApplySettings(dutyMode, loot);
-            if (_ipc.GetStopped() != true)
-            {
-                Operation.RequireConfirmation(_LE("AutoDuty started something else during setup; check it before restarting"));
-                throw new TaskException(_LE("AutoDuty became busy during configuration."));
-            }
             Operation.MarkRunRequested();
             _ipc.RunForPlugin(ProfileName, data.TerritoryId, 1, true);
             PollOperation();

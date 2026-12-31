@@ -41,7 +41,6 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     internal const uint RouletteMount = uint.MaxValue;
     internal const string UnknownLocation = "UnknownLocation";
     internal const string TargetNotLoaded = "TargetNotLoaded";
-    internal const string RouteBroke = "Failed";
     internal const string NoRoute = "NoRoute";
     private const string CodeKey = "MappingTheRealm.Code";
 

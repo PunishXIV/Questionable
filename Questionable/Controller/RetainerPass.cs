@@ -246,6 +246,9 @@ internal sealed class RetainerPass : IDisposable
                 break;
 
             case EState.Switching:
+                if (_lifestream.IsLoggingIn(_clientState))
+                    _deadline = now + Timeout;
+
                 if (CharacterRun.CurrentId != home.ContentId || !IsPlayerReady())
                     return;
 

@@ -18,7 +18,8 @@ internal sealed class KnightshopperIpc : Ipc, IDisposable
         NotAllowed = 6,
         ItemUnavailable = 7,
         InvalidQuantity = 8,
-        ListNotFound = 9
+        ListNotFound = 9,
+        BelowCurrencyThreshold = 10
     }
 
     private const int AnySubCurrency = -1;
@@ -90,11 +91,6 @@ internal sealed class KnightshopperIpc : Ipc, IDisposable
             return EStartResult.Busy;
         if (itemId == 0 || quantity == 0)
             return EStartResult.InvalidQuantity;
-        if (!IsReady())
-            return EStartResult.NotReady;
-        bool? busy = GetBusy();
-        if (busy != false)
-            return busy == true ? EStartResult.Busy : EStartResult.NotReady;
 
         // An exception can occur after the request was accepted.
         Guid id = _operation.BeginRequest();

@@ -196,7 +196,6 @@ internal static class Travel
         private bool _onTicket;
         private bool _standTried;
         private bool _standing;
-        private bool _retried;
         private bool _needsJumps;
         private bool _withoutJumps;
         private bool _mayJump;
@@ -213,7 +212,6 @@ internal static class Travel
             _walkFails = 0;
             _ticketTried = false;
             _standTried = false;
-            _retried = false;
             _needsJumps = false;
             _mayJump = !Task.Fight;
             _jumps = null;
@@ -637,17 +635,6 @@ internal static class Travel
                 return ETaskResult.StillRunning;
             }
 
-            if (_route is { IsFaulted: true } broken && !_retried &&
-                TriesAgain(MappingTheRealmIpc.FailureCode(broken.Exception), _zone == Task.TerritoryId))
-            {
-                _retried = true;
-                if (_standing)
-                    _standTried = false;
-                logger.LogWarning("The route broke on the way, trying once more: {Reason}", broken.Exception!.GetBaseException().Message);
-                Restart(TimeSpan.Zero);
-                return ETaskResult.StillRunning;
-            }
-
             if (_route is { IsFaulted: true } faulted)
                 throw new TaskException(_LE("MappingTheRealm couldn't reach {0} ({1}): {2}", TerritoryData.GetNameAndId(Task.TerritoryId),
                     Call, faulted.Exception!.GetBaseException().Message), faulted.Exception.GetBaseException());
@@ -687,9 +674,6 @@ internal static class Travel
             LogArrival();
             return ETaskResult.TaskComplete;
         }
-
-        internal static bool TriesAgain(string? failure, bool inStepZone) =>
-            inStepZone && failure == MappingTheRealmIpc.RouteBroke;
 
         internal static ETaskResult? AwaitTarget(bool here, TimeSpan waited) =>
             here ? ETaskResult.TaskComplete : waited < TargetWait ? ETaskResult.StillRunning : null;

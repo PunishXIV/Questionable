@@ -1,12 +1,6 @@
-- Bug fix: When you follow someone in a quest and lose them, like in "A Way Forward" and "Take Me to Your Leader", Questionable now talks to them again and has another try. It used to stop or keep waiting. -Kage
-- Bug fix: When you don't have the weapon that "A Dream Fulfilled" and the other anima weapon quests need, Questionable now tells you which one is missing instead of stopping with an error. -Kage
-- Bug fix: When your character ends up a few steps too far away to talk to someone, Questionable now walks back and tries again. It used to stop with "Too far away to interact". -Kage
-- Bug fix: Objects that hang high above the ground, like in "Chigoe Cha-cha", "Flight of the Midges" and three other quests, no longer stop Questionable. It now goes to the ground below them. -Kage
-- Bug fix: When something blocks the view to the target of a quest item, Questionable now moves to a spot with a clear view. -Kage
-- Bug fix: "Ants in the Pants" no longer loses the quest mount. Questionable now stays on the ground there. -Kage
-- Bug fix: When a quest offers a choice of gear chests, Questionable now picks the one for the role you are playing. It used to take the first one. -Kage
-- Bug fix: Questionable no longer stops with "Nothing to do" at "Proof of Might" and three other quests when you haven't unlocked every aethernet shard in Gridania. -Kage
-- Bug fix: The same quest no longer shows up twice under "In your journal". -Kage
-- Change: Questionable's trips now always use MappingTheRealm's default travel settings, whatever you changed there, including the gil limits. Quests could get stuck without a route because something was turned off. The mount you chose still counts, and so does "Never fly" in Questionable. -Kage
-- Change: A quest no longer shows "Reported issues" just because several players pressed stop at the same step. It now only does when something really went wrong. -Kage
-- Change: On the Plugins page, a plugin that is turned off now has an Enable button. It used to only open the plugin installer. -Kage
+- Bug fix: Questionable now lets Gather & Chill gather the Dark Chestnuts for "A Spoonful Less Sugar" and "The Spirit of Hospitality". It used to stop and say it couldn't buy or gather them. -Kage
+- Change: Questionable no longer stops Gather & Chill after 5 minutes without gathering. That could end a run that was only waiting for a timed node or for GP. -Kage
+- Bug fix: Questionable no longer cuts off AutoRetainer at the summoning bell, Mogmail or a Lifestream trip to your house or inn while they are still working. -Kage
+- Bug fix: A login queue of more than 5 minutes no longer ends the character list or the trip back after AutoRetainer. -Kage
+- Bug fix: When you have less than the minimum balance set in Knightshopper, Questionable now says so. It used to ask you to check whether Knightshopper was still buying. -Kage
+- Change: When a MappingTheRealm route breaks on the way, Questionable no longer starts the same trip a second time. -Kage

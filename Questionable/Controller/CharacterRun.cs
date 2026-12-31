@@ -262,6 +262,9 @@ internal sealed class CharacterRun : IDisposable
                 break;
 
             case EState.Switching:
+                if (_lifestream.IsLoggingIn(_clientState))
+                    _deadline = now + Timeout;
+
                 if (!IsCurrent(target) || !IsPlayerReady())
                     return;
 

@@ -160,16 +160,6 @@ public sealed class TravelTests
         Assert.Equal(expected, Travel.StandRange(new QuestStep { InteractionType = type }));
 
     [Theory]
-    [InlineData("Failed", true, true)]
-    [InlineData("Failed", false, false)]
-    [InlineData("NoRoute", true, false)]
-    [InlineData("TargetNotLoaded", true, false)]
-    [InlineData("InCombat", true, false)]
-    [InlineData(null, true, false)]
-    public void TriesAgain_OnlyBrokenInZone(string? failure, bool inStepZone, bool expected) =>
-        Assert.Equal(expected, Travel.Executor.TriesAgain(failure, inStepZone));
-
-    [Theory]
     [InlineData(EInteractionType.Interact, true)]
     [InlineData(EInteractionType.CompleteQuest, true)]
     [InlineData(EInteractionType.UseItem, false)]
