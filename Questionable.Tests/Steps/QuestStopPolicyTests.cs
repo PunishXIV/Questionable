@@ -382,6 +382,18 @@ public sealed class QuestStopPolicyTests
         Assert.Equal(ownPath, Assert.Single(reports.Errors).Contains("your own Quests folder", StringComparison.Ordinal));
     }
 
+    [Theory]
+    [InlineData(0, false)]
+    [InlineData(3, true)]
+    public void StuckLimit_OnlyCountsRealRetries(int retries, bool counted)
+    {
+        var reports = new Reports(notifySetting: false);
+
+        reports.Policy.ReportStuckLimit(TestQuest(), retries);
+
+        Assert.Equal(counted, Assert.Single(reports.Errors).Contains("retries", StringComparison.Ordinal));
+    }
+
     private static Quest TestQuest()
     {
         Quest quest = QuestTestData.CreateQuest(new QuestId(500), QuestTestData.Seq(0, new QuestStep()));

@@ -635,7 +635,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         EInteractionType? stepType = current.FindStep()?.InteractionType;
         // With "Prevent quest completion" the player hands in, so waiting for it isn't stuck.
         bool playerHandsIn = _configuration.Advanced.PreventQuestCompletion && stepType == EInteractionType.CompleteQuest;
-        bool paused = playerHandsIn || IsStuckPaused() || !(redoSequence || StuckWatch.CanRetry(stepType, task));
+        bool paused = playerHandsIn || !(redoSequence || StuckWatch.CanRetry(stepType, task)) || IsStuckPaused();
         StuckWatch.EResult result = _stuckWatch.Update((current.Quest.Id, current.Sequence, current.Step),
             task, player.Position, paused, maxTries);
         if (result != StuckWatch.EResult.None && stepType == EInteractionType.CompleteQuest &&
@@ -978,9 +978,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
             }
 
             if (AutomationType == EAutomationType.Manual)
-                return;
-
-            if (StopIfLevelTooLow(quest))
                 return;
 
             bool finished = false;
@@ -1642,6 +1639,8 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         {
             _stopPolicy.ReportStuckLimit(current.Quest, count - 1);
             _reports.Problem(EProblemKind.Stuck);
+            if (TryDailyFailure("Stuck after retries"))
+                return;
             Stop("Sequence restart limit");
             return;
         }

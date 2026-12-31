@@ -193,8 +193,7 @@ internal static class Interact
                 step.TaxiStandId,
                 step.SkipConditions?.StepIf,
                 step.CompletionQuestVariablesFlags,
-                Travel.Leads(sequence, step) ? step.Position : null,
-                CanStartOver: sequence.Steps.IndexOf(step) > 0);
+                Travel.Leads(sequence, step) ? step.Position : null);
         }
     }
 
@@ -209,8 +208,7 @@ internal static class Interact
         SkipStepConditions? SkipConditions = null,
         IList<QuestWorkValue?>? CompletionFlags = null,
         Vector3? LeadsFrom = null,
-        bool WentBack = false,
-        bool CanStartOver = false) : ITask
+        bool WentBack = false) : ITask
     {
         public IList<QuestWorkValue?> CompletionFlags { get; } = CompletionFlags ?? [];
 
@@ -360,7 +358,7 @@ internal static class Interact
             }
 
             // A status from an earlier step can run out on the way (1262).
-            if (Task is { CanStartOver: true, HasCompletionFlags: true } && _emptyTries.TooMany)
+            if (Task.HasCompletionFlags && _emptyTries.TooMany)
             {
                 logger.LogWarning("Interacting with {DataId} keeps changing nothing, starting the sequence over", Task.DataId);
                 return ETaskResult.RestartSequence;
