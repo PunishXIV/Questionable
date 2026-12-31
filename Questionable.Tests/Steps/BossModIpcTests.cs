@@ -42,6 +42,15 @@ public sealed class BossModIpcTests : IDisposable
     }
 
     [Fact]
+    public void MissingPresetList_IsNotSupported()
+    {
+        Assert.True(_ipc.IsSupported());
+
+        Set("_getActivePresets", new Func<List<string>>(() => throw new IpcNotReadyError("BossMod.Presets.GetActiveList")));
+        Assert.False(_ipc.IsSupported());
+    }
+
+    [Fact]
     public void FirstUse_OverwritesLeftover()
     {
         _presets["Questionable"] = "edited by the user";

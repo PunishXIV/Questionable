@@ -14,9 +14,7 @@ internal sealed class PandorasBoxIpc : Ipc, IDisposable
     {
         "Auto-Meditation",
         "Auto-Motif (Out of Combat)",
-        "Auto-Mount After Combat",
-        "Auto-Mount after Gathering",
-        "Auto-Mount on Zone Change",
+        "Auto-Mount",
         "Auto-Peloton",
         "Auto-Sprint in Sanctuaries",
         "Auto-select Turn-ins",
