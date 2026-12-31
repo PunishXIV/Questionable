@@ -94,6 +94,22 @@ public sealed class PathDataUpdaterLifetimeTests
         Assert.Equal(10, requests);
     }
 
+    [Theory]
+    [InlineData(0, 2, 1)]
+    [InlineData(1, 1, 0)]
+    public async Task OlderFormat_WaitsWithoutBundle(long installed, int manifests, int reloads)
+    {
+        int requests = 0;
+        await using var context = new Context((request, _) => Task.FromResult(IsManifest(request) && ++requests == 1
+            ? new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(Manifest(format: PathDataFormat.CurrentVersion - 1)) }
+            : Response(request)), delay: (_, _) => Task.CompletedTask);
+        context.Config.PathData.InstalledDataVersion = installed;
+        context.Updater.CheckForUpdatesManually();
+        await context.Updater.UpdateTask.WaitAsync(TimeSpan.FromSeconds(5));
+
+        Assert.Equal((manifests, reloads), (requests, context.Reloads));
+    }
+
     [Fact]
     public async Task LoadingPaths_NotFetchedAgain()
     {
@@ -227,10 +243,10 @@ public sealed class PathDataUpdaterLifetimeTests
     private static readonly byte[] Bundle = [1, 2, 3, 4];
     private static TaskCompletionSource Signal() => new(TaskCreationOptions.RunContinuationsAsynchronously);
     private static bool IsManifest(HttpRequestMessage request) => request.RequestUri!.AbsolutePath.EndsWith(".json", StringComparison.Ordinal);
-    private static string Manifest(long version = 2) => JsonSerializer.Serialize(new PathDataManifest
+    private static string Manifest(long version = 2, int format = PathDataFormat.CurrentVersion) => JsonSerializer.Serialize(new PathDataManifest
     {
         DataVersion = version,
-        MinPluginDataFormat = PathDataFormat.CurrentVersion,
+        MinPluginDataFormat = format,
         BundleUrl = "https://github.com/PunishXIV/Questionable/releases/download/paths-testing/bundle.zip",
     });
     private static HttpResponseMessage Response(HttpRequestMessage request) => new(HttpStatusCode.OK)

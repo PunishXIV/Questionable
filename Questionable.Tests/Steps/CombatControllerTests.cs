@@ -38,8 +38,13 @@ public sealed class CombatControllerTests
 
         Assert.True(fixture.Combat.Start(new()
         {
-            ElementId = null, Sequence = 0, CompletionQuestVariablesFlags = [], SpawnType = EEnemySpawnType.OverworldEnemies,
-            KillEnemyDataIds = [], ComplexCombatDatas = [], CombatItemUse = null,
+            ElementId = null,
+            Sequence = 0,
+            CompletionQuestVariablesFlags = [],
+            SpawnType = EEnemySpawnType.OverworldEnemies,
+            KillEnemyDataIds = [],
+            ComplexCombatDatas = [],
+            CombatItemUse = null,
         }));
         Assert.True(fixture.Combat.PlayerFights);
         // The first second still counts as walking there.

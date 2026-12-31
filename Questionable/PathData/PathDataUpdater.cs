@@ -273,7 +273,15 @@ internal sealed class PathDataUpdater : IDisposable, IAsyncDisposable
 
         if (manifest.MinPluginDataFormat < PathDataFormat.CurrentVersion)
         {
-            _logger.LogInformation("Published path data is for an older plugin; using the built-in paths");
+            _logger.LogInformation("Published path data is for an older plugin; waiting for the new paths");
+            // Without a bundle there are no quests at all.
+            if (_configuration.PathData.InstalledDataVersion == 0)
+            {
+                Status = _L("Update check failed") + string.Create(CultureInfo.CurrentCulture, $" ({retryCount})");
+                await RetryAfterDelayAsync(retryCount).ConfigureAwait(false);
+                return;
+            }
+
             Status = _L("Path data is up to date");
             return;
         }
