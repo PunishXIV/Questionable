@@ -199,6 +199,20 @@ describe("zip cap", () => {
     ]);
   });
 
+  it("keeps only the report for other plugins' errors", async () => {
+    const codes = [];
+    for (const kind of ["artisan", "autoduty", "feesh", "gatherchill", "knightshopper"]) {
+      codes.push(await codeOf(await upload(QST_ZIP, `quest=604&character=${CHARACTER}&kind=${kind}&version=16.1.0.9`)));
+    }
+    expect(await files()).toEqual([]);
+
+    const viewer = await token("knightmore", "viewer");
+    const { zips } = await (await admin("/v2/admin/logs", viewer)).json<{ zips: { code: string; stored: number }[] }>();
+    expect(zips.map(x => x.code).sort()).toEqual([...codes].sort());
+    expect(zips.every(x => x.stored === 0)).toBe(true);
+    expect((await admin(`/v2/admin/logs/${codes[0]}`, viewer)).status).toBe(404);
+  });
+
   it("starts keeping zips again once they are deleted", async () => {
     const kept = [];
     for (let quest = 1; quest <= ZIPS_PER_PROBLEM; quest++) {

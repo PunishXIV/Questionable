@@ -6,11 +6,14 @@ using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Client.System.Input;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
+using FFXIVClientStructs.FFXIV.Client.UI.Misc;
+using FFXIVClientStructs.FFXIV.Common.Configuration;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using Lumina.Excel.Sheets;
 using Action = Lumina.Excel.Sheets.Action;
 using BattleChara = FFXIVClientStructs.FFXIV.Client.Game.Character.BattleChara;
 using ContentFinderCondition = Lumina.Excel.Sheets.ContentFinderCondition;
+using Framework = FFXIVClientStructs.FFXIV.Client.System.Framework.Framework;
 using ObjectKind = Dalamud.Game.ClientState.Objects.Enums.ObjectKind;
 
 namespace Questionable.Functions;
@@ -148,6 +151,19 @@ internal sealed unsafe partial class GameFunctions
         ActionManager.GetActionInRangeOrLoS(ActionManager.Instance()->GetAdjustedActionId((uint)action),
             (GameObject*)player.Address, (GameObject*)target.Address) is 562 or 566; // not in line of sight, not in range
 
+    // With its auto-face option off, the game refuses a target behind the player as "not in range" (2270).
+    private static void Face(IGameObject target)
+    {
+        ConfigEntry* autoFace = Framework.Instance()->SystemConfig.GetConfigOption((uint)ConfigOption.AutoFaceTargetOnAction);
+        if (autoFace->Value.UInt != 0)
+            return;
+
+        Vector3 position = target.Position;
+        autoFace->Value.UInt = 1;
+        ActionManager.Instance()->AutoFaceTargetPosition(&position, target.GameObjectId);
+        autoFace->Value.UInt = 0;
+    }
+
     public bool UseItem(uint itemId)
     {
         long result = AgentInventoryContext.Instance()->UseItem(itemId);
@@ -162,6 +178,7 @@ internal sealed unsafe partial class GameFunctions
         if (gameObject != null)
         {
             targetManager.Target = gameObject;
+            Face(gameObject);
             long result = AgentInventoryContext.Instance()->UseItem(itemId);
 
             logger.LogInformation("UseItem result on {DataId}: {Result}", dataId, result);
@@ -267,6 +284,7 @@ internal sealed unsafe partial class GameFunctions
             }
             else
             {
+                Face(gameObject);
                 result = ActionManager.Instance()->UseAction(actionType, actionId, gameObject.GameObjectId,
                     mode: PickMode(actionId, adjustedId));
                 logger.LogInformation(
