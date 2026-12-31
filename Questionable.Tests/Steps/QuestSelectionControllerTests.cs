@@ -148,6 +148,23 @@ public sealed class QuestSelectionControllerTests
         Assert.Equal(allowNewMsq, _state.LastAllowNewMainScenario);
     }
 
+    // The quest that unlocks melding goes to the top of the list while the quest that needs it is running.
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void UnlockQuest_BeatsTrackedQuest(bool accepted)
+    {
+        Quest needsMelding = NewQuest(10), tracked = NewQuest(11), unlock = NewQuest(638);
+        _state.Accepted.Add(needsMelding.Id);
+        _state.Accepted.Add(tracked.Id);
+        (accepted ? _state.Accepted : _state.ReadyIgnoringLevel).Add(unlock.Id);
+        _state.Current = new(tracked.Id, 1, MainScenarioQuestState.Available);
+
+        QuestChoice choice = Choose(Slots(started: Progress(10)), priority: [unlock, tracked]);
+
+        Assert.Equal((EQuestSource.Priority, unlock.Id), (choice.Source, choice.QuestId));
+    }
+
     [Fact]
     public void ReadyPriorityQuest_OverridesJournal()
     {

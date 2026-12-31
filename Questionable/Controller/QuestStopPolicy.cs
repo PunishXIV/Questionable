@@ -355,15 +355,15 @@ internal sealed class QuestStopPolicy
     {
         _logger.LogWarning("Still stuck after {Retries} retries (quest: {QuestId})", retries, quest.Id);
         PrintError((quest.Source == Quest.ESource.UserDirectory, retries) switch
-            {
-                (true, 0) => _LF("Stopped: still stuck on '{0}'. This quest uses the path in your own Quests folder, which may be out of date. Remove that file, press 'Reload data' and try again.",
-                    quest.Info.Name),
-                (false, 0) => _LF("Stopped: still stuck on '{0}'. Report it with Stuck? if it keeps happening.", quest.Info.Name),
-                (true, _) => _LF("Stopped: still stuck on '{0}' after {1} retries. This quest uses the path in your own Quests folder, which may be out of date. Remove that file, press 'Reload data' and try again.",
-                    quest.Info.Name, retries),
-                _ => _LF("Stopped: still stuck on '{0}' after {1} retries. Report it with Stuck? if it keeps happening.",
-                    quest.Info.Name, retries),
-            }, EErrorKind.Step,
+        {
+            (true, 0) => _LF("Stopped: still stuck on '{0}'. This quest uses the path in your own Quests folder, which may be out of date. Remove that file, press 'Reload data' and try again.",
+                quest.Info.Name),
+            (false, 0) => _LF("Stopped: still stuck on '{0}'. Report it with Stuck? if it keeps happening.", quest.Info.Name),
+            (true, _) => _LF("Stopped: still stuck on '{0}' after {1} retries. This quest uses the path in your own Quests folder, which may be out of date. Remove that file, press 'Reload data' and try again.",
+                quest.Info.Name, retries),
+            _ => _LF("Stopped: still stuck on '{0}' after {1} retries. Report it with Stuck? if it keeps happening.",
+                quest.Info.Name, retries),
+        }, EErrorKind.Step,
             string.Create(CultureInfo.InvariantCulture, $"Still stuck after {retries} retries"));
     }
 

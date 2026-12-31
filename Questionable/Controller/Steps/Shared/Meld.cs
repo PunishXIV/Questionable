@@ -90,6 +90,7 @@ internal static class Meld
         QuestController questController,
         QuestFunctions questFunctions,
         QuestRegistry questRegistry,
+        QuestPriorityManager priorityManager,
         ClassJobUtils classJobUtils,
         GameFunctions gameFunctions,
         MogVaultIpc mogVault,
@@ -199,7 +200,7 @@ internal static class Meld
                 return;
             }
 
-            // A next quest above the current job's level is dropped.
+            // The NPC only offers it to a crafter at its level.
             if (!accepted && !questFunctions.IsReadyToAcceptQuest(next))
             {
                 _first = [new SwitchClassJob.Task(crafter.Value)];
@@ -209,7 +210,8 @@ internal static class Meld
             logger.LogInformation("Doing {Next} before {QuestId} to unlock melding", next, Task.Quest.Id);
             chatGui.Print(_LF("Unlocking melding first, then back to '{0}'.", Task.Quest.Info.Name), CommandHandler.MessageTag, CommandHandler.TagColor);
             SetAsideQuests.Add(Task.Quest.Id, Task.Sequence, reason.Shown, () => questFunctions.IsQuestComplete(next));
-            questController.SetNextQuest(quest);
+            // Runs it even when the journal tracks another quest, and the switch ends this task.
+            priorityManager.Insert(0, next);
         }
 
         private void SetAside(LocalText reason, Func<bool> canContinue)
