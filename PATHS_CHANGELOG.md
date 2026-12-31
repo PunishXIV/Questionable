@@ -4,3 +4,4 @@
 - Bug fix: "Waterbringer" no longer fails at the moonspores. Questionable now lands next to each one first. -Kage
 - Bug fix: "Secrets in the Cinderfield" no longer falls behind at the end of the walk. Questionable now moves on 15 seconds sooner. -Kage
 - Bug fix: "Stock and Barrel" no longer skips the last of the three spots. -Kage
+- Bug fix: "A Feast of Indecision" no longer stops without a route. The spot of the person to talk to was too high above the ground. -Kage
