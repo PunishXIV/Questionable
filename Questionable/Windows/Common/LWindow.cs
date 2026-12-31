@@ -45,8 +45,6 @@ public abstract class LWindow(string windowName, ImGuiWindowFlags flags = ImGuiW
     private bool _wasCollapsedLastFrame;
     private QstTheme.WindowStyleScope? _windowStyle;
 
-    protected bool ClickedHeaderLastFrame { get; private set; }
-    protected bool ClickedHeaderCurrentFrame { get; private set; }
     protected bool UncollapseNextFrame { get; set; }
 
     public bool IsOpenAndUncollapsed
@@ -119,9 +117,6 @@ public abstract class LWindow(string windowName, ImGuiWindowFlags flags = ImGuiW
         }
 
         base.PreDraw();
-
-        ClickedHeaderLastFrame = ClickedHeaderCurrentFrame;
-        ClickedHeaderCurrentFrame = false;
     }
 
     public sealed override void Draw()

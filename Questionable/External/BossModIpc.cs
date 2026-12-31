@@ -599,8 +599,6 @@ internal sealed class BossModModule
 
     public void VerifyActive() => bossModIpc.VerifyPreset();
 
-    public bool CanAttack(IBattleNpc target) => true;
-
     public void Dispose() => IpcInvoke.TryOnFrameworkThread(framework, () =>
     {
         Stop();

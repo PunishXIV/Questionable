@@ -12886,15 +12886,6 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/AbandonQuest.cs -->
-    <Key>Quest abandoned</Key>
-    <Value lang="en">Quest abandoned</Value>
-    <Value lang="ja-jp">クエストを破棄しました</Value>
-    <Value lang="zh-cn">已放弃任务</Value>
-    <Value lang="zh-tw">已放棄任務</Value>
-    <Value lang="ko">퀘스트를 포기했습니다</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/Steps/Shared/AbandonQuest.cs -->
     <Key>AbandonQuest failed, disabling config option and stopping automatic questing.</Key>
     <Value lang="en">AbandonQuest failed, disabling config option and stopping automatic questing.</Value>
     <Value lang="ja-jp">クエストの破棄に失敗したため、設定をオフにして自動クエストを停止します。</Value>
@@ -13006,15 +12997,6 @@
     <Value lang="zh-cn">Artisan 未在 15 秒内开始，且制作目标尚未达成；请检查是否有排队的工作后再重新启动</Value>
     <Value lang="zh-tw">Artisan 未在 15 秒內開始，且製作目標尚未達成；請檢查是否有排隊的工作後再重新啟動</Value>
     <Value lang="ko">Artisan이 15초 안에 시작하지 않았고 제작 목표도 채우지 못했습니다. 대기 중인 작업이 있는지 확인한 뒤 다시 시작하세요</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/Steps/Shared/Craft.cs -->
-    <Key>This craft step names no item and the quest has no known required items</Key>
-    <Value lang="en">This craft step names no item and the quest has no known required items</Value>
-    <Value lang="ja-jp">この製作ステップにはアイテムの指定がなく、クエストの必要アイテムも不明です</Value>
-    <Value lang="zh-cn">此制作步骤未指定物品，且任务没有已知的所需物品</Value>
-    <Value lang="zh-tw">此製作步驟未指定物品，且任務沒有已知的所需物品</Value>
-    <Value lang="ko">이 제작 단계에는 아이템이 지정되지 않았고, 퀘스트의 필요 아이템도 알 수 없습니다</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/Craft.cs -->

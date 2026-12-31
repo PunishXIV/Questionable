@@ -166,18 +166,12 @@ internal static class Fish
         step.InteractionType is EInteractionType.PurchaseItem or EInteractionType.WalkTo &&
         !QuestWorkUtils.HasCompletionFlags(step.CompletionQuestVariablesFlags);
 
-    internal static bool ObjectivesSatisfied(Task task, bool matchesQuestWork, int eligibleItemCount) =>
-        task.HasCompletionFlags && matchesQuestWork ||
-        task.GatheredItem is { } item && eligibleItemCount >= item.ItemCount;
-
     private static bool HasCompletedObjectives(Task task, IQuestGameState gameState)
     {
         if (task.HasCompletionFlags && gameState.GetQuestProgressInfo(task.Quest.Id) is { } work &&
             QuestWorkUtils.Matches(task.CompletionFlags, work))
             return true;
-        if (task.GatheredItem is not { } item)
-            return false;
-        return ObjectivesSatisfied(task, false, CountEligibleInInventory(item));
+        return task.GatheredItem is { } item && CountEligibleInInventory(item) >= item.ItemCount;
     }
 
     internal static unsafe int CountEligibleInInventory(GatheredItem item)

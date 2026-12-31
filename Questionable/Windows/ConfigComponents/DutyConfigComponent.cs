@@ -132,10 +132,7 @@ internal sealed class DutyConfigComponent : ConfigComponent
         if (!DrawFold(headerText, expansion.ToString(), Configuration.Duties.ExpansionHeaderStates))
             return;
 
-        if (!_dutiesByExpansion.TryGetValue(expansion, out List<DutyInfo>? duties))
-            return;
-
-        DrawDutyTable(expansion, duties);
+        DrawDutyTable(expansion, _dutiesByExpansion[expansion]);
     }
 
     private void DrawDutyTable(EExpansionVersion expansion, List<DutyInfo> duties)

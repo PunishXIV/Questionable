@@ -168,8 +168,7 @@ internal sealed class KnightshopperIpc : Ipc, IDisposable
         }
     }
 
-    public void ObserveIdle()
-        => _operation.ObserveIdle(IsReady() ? GetBusy() : null);
+    public void ObserveIdle() => _operation.ObserveIdle(GetBusy());
 
     public bool? GetBusy()
     {
@@ -200,13 +199,8 @@ internal sealed class KnightshopperProvider(
     protected override bool MatchesExecutor(ITaskExecutor? executor) => executor is Purchase.BuyExecutor;
     protected override void PollOperation() => knightshopperIpc.PollOperation();
     protected override void CancelWork() => knightshopperIpc.CancelWork();
-    protected override void ObserveIdle() => knightshopperIpc.ObserveIdle();
 
-    public override bool MayBeMovingCharacter()
-    {
-        bool? busy = knightshopperIpc.GetBusy();
-        return busy == true || (busy == null && knightshopperIpc.IsReady());
-    }
+    public override bool MayBeMovingCharacter() => knightshopperIpc.GetBusy() == true;
 
     public override bool HandlesTravel(QuestStep step) =>
         Purchase.IsHandledByKnightshopper(step, shopData, tomestoneShopData);
@@ -223,7 +217,7 @@ internal sealed class KnightshopperProvider(
 
     // Manual Knightshopper work has no id here.
     public override string? GetStartBlockReason() =>
-        knightshopperIpc.IsReady() && knightshopperIpc.GetBusy() != false
+        knightshopperIpc.GetBusy() == true
             ? _L("Knightshopper is busy or its status is unavailable. Finish its current work before starting questing.")
             : null;
 }

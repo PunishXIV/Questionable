@@ -19,7 +19,6 @@ internal abstract class PluginOperationProvider(PluginOperationState operation) 
     protected abstract bool MatchesExecutor(ITaskExecutor? executor);
     protected abstract void PollOperation();
     protected abstract void CancelWork();
-    protected abstract void ObserveIdle();
     public abstract string? GetStartBlockReason();
     public abstract OperationStatusView? GetStatusView();
     public abstract OperationPill? GetTitleBarPill();
@@ -108,9 +107,8 @@ internal abstract class PluginOperationProvider(PluginOperationState operation) 
         if (!operation.NeedsConfirmation || host.IsActive)
             return false;
 
-        // Refresh both, or a running operation is confirmed from a stale status.
-        if (!context.TryCleanup(PollOperation, "external operation confirmation status") ||
-            !context.TryCleanup(ObserveIdle, "external operation idle confirmation"))
+        // Refresh first, or a running operation is confirmed from a stale status.
+        if (!context.TryCleanup(PollOperation, "external operation confirmation status"))
             return false;
 
         if (operation.HasOperation && !operation.TryConfirmIdle())

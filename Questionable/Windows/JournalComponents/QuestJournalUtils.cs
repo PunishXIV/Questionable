@@ -65,7 +65,7 @@ internal sealed class QuestJournalUtils
                         if (ImGui.MenuItem(_L("Add all to Priority Quests")) && quest != null)
                         {
                             foreach (var prereq in prereqs)
-                                if (!questFunctions.IsQuestUnobtainable(prereq.QuestId) && !questFunctions.IsQuestComplete(prereq.QuestId))
+                                if (!questFunctions.IsQuestUnobtainable(prereq.QuestId))
                                     questController.PriorityManager.Add(prereq.QuestId);
                             questController.PriorityManager.Add(quest.Id);
                         }
@@ -73,7 +73,7 @@ internal sealed class QuestJournalUtils
                         if (ImGui.MenuItem(_L("Add all to Priority Quests as accept only")) && quest != null)
                         {
                             foreach (var prereq in prereqs)
-                                if (!questFunctions.IsQuestUnobtainable(prereq.QuestId) && !questFunctions.IsQuestComplete(prereq.QuestId))
+                                if (!questFunctions.IsQuestUnobtainable(prereq.QuestId))
                                     questController.PriorityManager.MarkAcceptOnly(prereq.QuestId);
                             questController.PriorityManager.MarkAcceptOnly(quest.Id);
                         }
@@ -140,12 +140,7 @@ internal sealed class QuestJournalUtils
                 using (ImRaii.Disabled(redoActive || redoIndex.Chapter.RowId == 0 || redoIndex.Chapter.ChapterName.ToString(null, CultureInfo.CurrentCulture).Length == 0))
                 {
                     if (ImGui.MenuItem(_L("Start NG+ here")))
-                    {
-                        if (redoActive)
-                            redoUtil.SendCommand();
-                        else
-                            redoUtil.SendCommand(questRedoChapter: redoIndex.Chapter);
-                    }
+                        redoUtil.SendCommand(questRedoChapter: redoIndex.Chapter);
                 }
                 if (redoActive && ImGui.MenuItem(_L("Stop NG+")))
                     redoUtil.SendCommand();

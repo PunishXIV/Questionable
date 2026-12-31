@@ -138,8 +138,6 @@ internal sealed class QuestRewardComponent
         {
             if (aetheryteLocation is EAetheryteLocation.None) continue;
             if (!_aetheryteUnlocks.TryGetValue(aetheryteLocation, out var results)) continue;
-            if (aetheryteLocation is EAetheryteLocation.None)
-                continue;
             if ((results.Count == 0 && aetheryteLocation.IsAethernetShard()))
                 continue;
             if (_hideCompleted && aetheryteFunctions.IsAetheryteUnlocked(aetheryteLocation))

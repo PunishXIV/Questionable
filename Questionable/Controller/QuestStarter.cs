@@ -272,7 +272,7 @@ internal sealed class QuestStarter(
         bool hadExternalOperation = questController.HasExternalOperation;
         StopSimulate();
 
-        if (!hadExternalOperation && !questController.HasExternalOperation)
+        if (!hadExternalOperation)
             movementController.Stop();
         questController.Stop(_L("Clear sim"));
     }

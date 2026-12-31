@@ -446,9 +446,6 @@ internal sealed class CombatController : IDisposable
 
         if (gameObject is IBattleNpc battleNpc)
         {
-            if (_currentFight.Module?.CanAttack(battleNpc) == false)
-                return (null, "Can't attack");
-
             if (battleNpc.IsDead)
                 return (null, "Dead");
 
@@ -589,9 +586,6 @@ internal sealed class CombatController : IDisposable
 
     private bool IsMovingOrShouldMove(IGameObject gameObject)
     {
-        if (_movementController.IsPathRunning)
-            return true;
-
         if (DateTime.Now > _currentFight!.LastDistanceCheck.AddSeconds(10))
         {
             MoveToTarget(gameObject);

@@ -22,9 +22,6 @@ internal sealed class DraftQuestPathService(
 
     internal void GenerateDraft(IQuestInfo questInfo)
     {
-        if (!CanGenerateDrafts)
-            return;
-
         try
         {
             if (questInfo.QuestId is not QuestId questId)

@@ -189,10 +189,7 @@ internal sealed class QuestFunctions
                     {
                         sameSocietyQuests.Insert(0, (firstTrackedQuest, firstTrackedSequence));
 
-                        AlliedSocietyData.GetCommonNpcs(firstTrackedAlliedSociety,
-                            out uint[]? normalNpcs,
-                            out uint[] _);
-
+                        uint[] normalNpcs = AlliedSocietyData.GetCommonNpcs(firstTrackedAlliedSociety);
                         if (normalNpcs.Length > 0)
                         {
                             (ElementId, byte)? talkToNormalNpcs = sameSocietyQuests
@@ -222,12 +219,7 @@ internal sealed class QuestFunctions
             return new(priorityQuest, state.GetQuestSequence(priorityQuest.Value), msqQuest.State);
         }
 
-        if (msqQuest.CurrentQuest != null)
-        {
-            return msqQuest;
-        }
-
-        return QuestReference.NoQuest(msqQuest.State);
+        return msqQuest;
     }
 
     public (QuestReference, string?) GetMainScenarioQuestId() => ReadMainScenarioQuest(out _);
@@ -293,8 +285,7 @@ internal sealed class QuestFunctions
                 return (QuestReference.NoQuest(MainScenarioQuestState.Complete), _L("Main Scenario is complete"));
 
             List<QuestInfo> potentialQuests = catalog.MainScenarioQuests
-                    .Where(x => IsReadyToAcceptQuest(x.QuestId, ignoreLevel: true) &&
-                                x.Expansion <= (EExpansionVersion)state.MaxExpansion)
+                    .Where(x => IsReadyToAcceptQuest(x.QuestId, ignoreLevel: true))
                     .ToList();
             if (potentialQuests.Count == 0)
                 return (QuestReference.NoQuest(MainScenarioQuestState.Unavailable), _L("No potential quests found"));
@@ -729,16 +720,10 @@ internal sealed class QuestFunctions
                 priorityQuests.AddRange(catalog.GetKnownClassJobQuests(classJob)
                     .Where(x =>
                     {
-                        if (!catalog.TryGetQuest(x.QuestId, out Quest? quest) ||
-                            quest.Info is not QuestInfo questInfo)
-                        {
-                            return false;
-                        }
-
-                        if (shadowbringersChapters.Contains(questInfo.NewGamePlusChapter))
+                        if (shadowbringersChapters.Contains(x.NewGamePlusChapter))
                             return roleQuests && !QuestData.FinalShadowbringersRoleQuests.Any(IsQuestComplete);
 
-                        if (QuestData.AllRoleQuestChapters.Any(y => y.Contains(questInfo.NewGamePlusChapter)))
+                        if (QuestData.AllRoleQuestChapters.Any(y => y.Contains(x.NewGamePlusChapter)))
                             return false;
 
                         return classQuests;
@@ -987,9 +972,6 @@ internal sealed class QuestFunctions
 
     public bool IsSocietyDailyAvailable(QuestId questId)
     {
-        if (!IsDailyAlliedSocietyQuest(questId))
-            return false;
-
         QuestInfo questInfo = (QuestInfo)catalog.GetQuestInfo(questId);
         return state.GetAvailableSocietyQuests(questInfo.AlliedSociety).Contains(questId);
     }

@@ -42,8 +42,6 @@ internal sealed partial class ActiveQuestComponent
     [GeneratedRegex(@"\s\s+", RegexOptions.IgnoreCase, matchTimeoutMilliseconds: 1000, "en-US")]
     private static partial Regex MultipleWhitespaceRegex { get; }
     private List<PriorityQuestInfo> PriorityQuests => questFunctions.NextPriorityQuests;
-    private bool anyAvailable;
-    private bool anyUnavailable;
     private long _lastActive;
 
     private bool IsActive => questController.IsRunning || questController.HasExternalOperation ||
@@ -58,15 +56,6 @@ internal sealed partial class ActiveQuestComponent
         (QuestController.QuestProgress Progress, QuestController.ECurrentQuestType Type)? currentQuestDetails = questController.CurrentQuestDetails;
         QuestController.QuestProgress? currentQuest = currentQuestDetails?.Progress;
         QuestController.ECurrentQuestType? currentQuestType = currentQuestDetails?.Type;
-
-        anyAvailable = false;
-        anyUnavailable = false;
-        foreach (var p in PriorityQuests)
-        {
-            if (p.IsAvailable) anyAvailable = true;
-            else anyUnavailable = true;
-            if (anyAvailable && anyUnavailable) break;
-        }
 
         if (pathDataUpdater.WaitingForPluginUpdate)
         {
@@ -1019,7 +1008,7 @@ internal sealed partial class ActiveQuestComponent
         if (sameLine)
             ImGui.SameLine();
         List<ElementId> started = questFunctions.StartedPriorityQuests;
-        ImGui.TextColored(anyAvailable || anyUnavailable || started.Count > 0 ? QstTheme.Amber : QstTheme.Text, SeIconChar.Hydaelyn.ToIconString());
+        ImGui.TextColored(PriorityQuests.Count > 0 || started.Count > 0 ? QstTheme.Amber : QstTheme.Text, SeIconChar.Hydaelyn.ToIconString());
         if (ImGui.IsItemHovered())
         {
             List<PriorityQuestInfo> quests = [.. PriorityQuests.Where(x => !SetAsideQuests.Contains(x.QuestId, questFunctions.GetQuestSequence(x.QuestId)))];

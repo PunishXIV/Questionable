@@ -83,7 +83,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
     internal bool BeginDailies(IDailiesRun run)
     {
-        if (_dailies != null || !_clientState.IsLoggedIn || IsRunning || HasExternalOperation ||
+        if (_dailies != null || !_clientState.IsLoggedIn || IsRunning ||
             SimulatedQuest != null || !CanPrepareQuestTasks())
             return false;
 
@@ -200,7 +200,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
     {
         if (_dailies == null || AutomationType != EAutomationType.Automatic ||
             !_clientState.IsLoggedIn || CurrentQuest is not { } current ||
-            HasExternalOperation || !CanPrepareQuestTasks() || !ClearTasksInternal())
+            !CanPrepareQuestTasks() || !ClearTasksInternal())
             return false;
 
         EDailiesFailure action = _dailies.Fail(current.Quest.Id, reason);
@@ -800,7 +800,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         if (SimulatedQuest == null && NextQuest != null)
         {
             bool accepted = _questFunctions.IsQuestAccepted(NextQuest.Quest.Id);
-            bool completed = !NextQuest.Quest.Info.IsRepeatable && _questFunctions.IsQuestComplete(NextQuest.Quest.Id);
+            bool completed = _questFunctions.IsQuestComplete(NextQuest.Quest.Id);
             if (ResolveNextQuest(accepted, completed, TryStopOnQuestAccepted) && AutomationType == EAutomationType.Manual)
                 return true;
         }
@@ -1219,8 +1219,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         if (AutomationType == EAutomationType.Manual)
             return;
 
-        if (!_acceptance.ShouldStop(questId, _questFunctions.IsQuestAccepted(questId),
-                AutomationType == EAutomationType.Manual, out bool configStop))
+        if (!_acceptance.ShouldStop(questId, _questFunctions.IsQuestAccepted(questId), out bool configStop))
             return;
 
         if (_questRegistry.TryGetQuest(questId, out Quest? quest))
@@ -1783,8 +1782,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
                 {
                 }
 
-                if (_taskQueue.AllTasksComplete)
-                    SkipToNextStep(elementId, sequence, "Skip");
+                SkipToNextStep(elementId, sequence, "Skip");
             }
             else
                 SkipToNextStep(elementId, sequence, "SkipNx");
@@ -1865,8 +1863,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
     private bool TryQueueAcceptOnly()
     {
-        if (_dailies != null)
-            return false;
         if (!_priorityManager.HasPendingAcceptOnly)
             return false;
 
@@ -1897,8 +1893,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
     private bool TryPickPriorityQuest()
     {
-        if (_dailies != null)
-            return false;
         if (!_priorityManager.CanInterrupt || !QuestSelectionController.IsInterruptible(CurrentQuestDetails, AutomationType, HasExternalOperation,
                 _priorityManager.Contains) ||
             !_questFunctions.CanReturnTo(CurrentQuestDetails?.Progress.FindStep()?.TerritoryId))
@@ -1930,9 +1924,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
     protected override void HandleInterruption(object? sender, EventArgs e)
     {
-        if (!IsRunning)
-            return;
-
         if (AutomationType == EAutomationType.Manual)
             return;
 
