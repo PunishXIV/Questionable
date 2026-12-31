@@ -235,7 +235,15 @@ jobs:
           APPRISE_URL: "${{ secrets.APPRISE_URL }}&overflow=upstream&url=https://github.com/PunishXIV/Questionable/releases/tag/v${{ env.VERSION }}"
           TITLE: "Questionable v${{ env.VERSION }}${{ needs.detect-version-change.outputs.testing == 'true' && ' (testing)' || '' }}"
           MESSAGE: ${{ steps.posts.outputs.grouped }}
-        run: pipx run apprise -i markdown -t "$TITLE" -b "$MESSAGE" "$APPRISE_URL"
+        run: |
+          # Discord refuses an embed over 4096 characters, so a longer changelog is cut at a line end and sent in parts.
+          while [ ${#MESSAGE} -gt 4096 ]; do
+            PART="${MESSAGE:0:4096}"
+            PART="${PART%$'\n'*}"
+            pipx run apprise -i markdown -t "$TITLE" -b "$PART" "$APPRISE_URL"
+            MESSAGE="${MESSAGE:${#PART}+1}"
+          done
+          pipx run apprise -i markdown -t "$TITLE" -b "$MESSAGE" "$APPRISE_URL"
 
   # test-cn:
   #   needs: detect-version-change

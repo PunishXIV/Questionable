@@ -100,9 +100,10 @@ public sealed class PathDataUpdaterLifetimeTests
     public async Task OlderFormat_WaitsWithoutBundle(long installed, int manifests, int reloads)
     {
         int requests = 0;
-        await using var context = new Context((request, _) => Task.FromResult(IsManifest(request) && ++requests == 1
+        var context = new Context((request, _) => Task.FromResult(IsManifest(request) && ++requests == 1
             ? new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(Manifest(format: PathDataFormat.CurrentVersion - 1)) }
             : Response(request)), delay: (_, _) => Task.CompletedTask);
+        await using var _ = context.ConfigureAwait(true);
         context.Config.PathData.InstalledDataVersion = installed;
         context.Updater.CheckForUpdatesManually();
         await context.Updater.UpdateTask.WaitAsync(TimeSpan.FromSeconds(5));
