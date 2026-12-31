@@ -19,3 +19,4 @@
 - Change: Questionable now waits until Stylist has finished its own work before it updates your gear. It used to skip the update after 30 seconds. -Kage
 - Bug fix: Quest path updates now also finish on a slow connection. A download that took longer than 30 seconds used to start over. -Kage
 - Change: End dates of seasonal events in the Questionable window now come with the quest path updates, so new ones no longer need a plugin update. -Kage
+- Bug fix: Questionable pauses Pandora's Box "Auto-Mount" again while it runs. Pandora's Box had put its three mount options together under that new name. -Kage
