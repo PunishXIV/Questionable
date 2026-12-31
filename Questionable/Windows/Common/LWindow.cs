@@ -59,10 +59,6 @@ public abstract class LWindow(string windowName, ImGuiWindowFlags flags = ImGuiW
         }
     }
 
-    protected new bool IsPinned { get => AllowPinning; set => AllowPinning = value; }
-
-    protected new bool IsClickthrough { get => AllowClickthrough; set => AllowClickthrough = value; }
-
     protected int? Alpha
     {
         get
@@ -78,16 +74,9 @@ public abstract class LWindow(string windowName, ImGuiWindowFlags flags = ImGuiW
         if (this is IPersistableWindowConfig persistable)
         {
             WindowConfig? config = persistable.WindowConfig;
+            // Dalamud saves the pin and click-through itself.
             if (config != null)
-            {
-                if (AllowPinning)
-                    IsPinned = config.IsPinned;
-
-                if (AllowClickthrough)
-                    IsClickthrough = config.IsClickthrough;
-
                 Alpha = config.Alpha;
-            }
 
             _initializedConfig = true;
         }
@@ -98,29 +87,10 @@ public abstract class LWindow(string windowName, ImGuiWindowFlags flags = ImGuiW
         if (this is IPersistableWindowConfig persistable && !ImGui.IsAnyMouseDown())
         {
             WindowConfig? config = persistable.WindowConfig;
-            if (config != null)
+            if (config != null && config.Alpha != Alpha)
             {
-                bool changed = false;
-                if (AllowPinning && config.IsPinned != IsPinned)
-                {
-                    config.IsPinned = IsPinned;
-                    changed = true;
-                }
-
-                if (AllowClickthrough && config.IsClickthrough != IsClickthrough)
-                {
-                    config.IsClickthrough = IsClickthrough;
-                    changed = true;
-                }
-
-                if (config.Alpha != Alpha)
-                {
-                    config.Alpha = Alpha;
-                    changed = true;
-                }
-
-                if (changed)
-                    persistable.SaveWindowConfig();
+                config.Alpha = Alpha;
+                persistable.SaveWindowConfig();
             }
         }
     }

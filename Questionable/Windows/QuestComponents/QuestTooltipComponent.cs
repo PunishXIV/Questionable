@@ -269,7 +269,7 @@ internal sealed class QuestTooltipComponent
                 string rankName = actualQuestInfo.GrandCompanyRank.ToFormattedText();
 
                 EGrandCompanyRank currentGrandCompanyRank = questFunctions.GetGrandCompanyRank();
-                uiUtils.ChecklistItem(_LF("GC Rank: {0} (#{1} >= #{2})", rankName, (byte)actualQuestInfo.GrandCompanyRank, (byte)questFunctions.GetGrandCompanyRank()), actualQuestInfo.GrandCompanyRank == currentGrandCompanyRank);
+                uiUtils.ChecklistItem(_LF("GC Rank: {0} (#{1} >= #{2})", rankName, (byte)currentGrandCompanyRank, (byte)actualQuestInfo.GrandCompanyRank), currentGrandCompanyRank >= actualQuestInfo.GrandCompanyRank);
             }
 
             if (showItemRewards && actualQuestInfo.ItemRewards.Count > 0)
