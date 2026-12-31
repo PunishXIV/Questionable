@@ -278,7 +278,6 @@ internal static class Craft
         CraftingState state,
         IChatGui chatGui,
         ShopData shopData,
-        GatheringData gatheringData,
         GatherChillIpc gatherChill,
         MogVaultIpc mogVault,
         AutoRetainerIpc autoRetainer,
@@ -520,7 +519,7 @@ internal static class Craft
                 targets.Select(x => (x.ItemId, x.ItemCount - CountInInventory(x))), job, new(
                     Owned, itemId => Recipes(dataManager, itemId), level, itemId => useRetainers ? mogVault.InRetainers(itemId) : 0,
                     itemId => shopData.IsSoldForGil(itemId, x => questFunctions.IsQuestComplete(QuestId.FromRowId(x))),
-                    itemId => gatherChill.CanGather(itemId) && gatheringData.CanReach(itemId, level)));
+                    gatherChill.CanGather));
             List<CraftPlan.Material> plan = result.Materials;
             if (plan.Count == 0)
                 return CraftParts(targets, result.Crafts, craftedHere);

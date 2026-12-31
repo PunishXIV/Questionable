@@ -13258,15 +13258,6 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/Fish.cs -->
-    <Key>Feesh is not available. Check that WahTools is loaded.</Key>
-    <Value lang="en">Feesh is not available. Check that WahTools is loaded.</Value>
-    <Value lang="ja-jp">Feeshが利用できません。WahToolsが読み込まれているか確認してください。</Value>
-    <Value lang="zh-cn">Feesh 不可用。请确认 WahTools 已加载。</Value>
-    <Value lang="zh-tw">Feesh 無法使用。請確認 WahTools 已載入。</Value>
-    <Value lang="ko">Feesh를 사용할 수 없습니다. WahTools가 로드되었는지 확인하세요.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/Steps/Shared/Fish.cs -->
     <Key>Feesh did not confirm the catch job ({0}): {1}</Key>
     <Value lang="en">Feesh did not confirm the catch job ({0}): {1}</Value>
     <Value lang="ja-jp">Feeshが釣りジョブを確認しませんでした（{0}）：{1}</Value>
@@ -13427,6 +13418,14 @@
     <Value lang="zh-cn">Knightshopper 阻止了购买。请启用其 IPC 权限并将 Questionable 加入允许的插件。</Value>
     <Value lang="zh-tw">Knightshopper 阻止了購買。請啟用其 IPC 權限並將 Questionable 加入允許的外掛。</Value>
     <Value lang="ko">Knightshopper가 구매를 막았습니다. IPC 권한을 켜고 허용된 플러그인에 Questionable을 추가하세요.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Shared/Purchase.cs -->
+    <Key>Knightshopper didn't buy {0}: you have less than the minimum balance it's set to need before other plugins can buy. Lower that minimum in Knightshopper, then restart Questionable.</Key>
+    <Value lang="en">Knightshopper didn't buy {0}: you have less than the minimum balance it's set to need before other plugins can buy. Lower that minimum in Knightshopper, then restart Questionable.</Value>
+    <Value lang="ja-jp">Knightshopperは{0}を購入しませんでした：所持額が、他のプラグインからの購入に必要な最低残高を下回っています。Knightshopperでその最低残高を下げてから、Questionableを再開してください。</Value>
+    <Value lang="zh-cn">Knightshopper 没有购买 {0}：你的余额低于其中为其他插件购买设置的最低余额。请在 Knightshopper 中调低该最低余额，然后重新启动 Questionable。</Value>
+    <Value lang="zh-tw">Knightshopper 沒有購買 {0}：你的餘額低於其中為其他外掛購買設定的最低餘額。請在 Knightshopper 中調低該最低餘額，然後重新啟動 Questionable。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/Purchase.cs -->
@@ -13680,24 +13679,6 @@
     <Value lang="zh-cn">AutoDuty 配置失败；空闲时会切换回它的配置文件</Value>
     <Value lang="zh-tw">AutoDuty 設定失敗；閒置時會切換回它的設定檔</Value>
     <Value lang="ko">AutoDuty 설정에 실패했습니다. 대기 중에 프로필을 되돌립니다</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/External/AutoDutyIpc.cs -->
-    <Key>AutoDuty started something else during setup; check it before restarting</Key>
-    <Value lang="en">AutoDuty started something else during setup; check it before restarting</Value>
-    <Value lang="ja-jp">AutoDutyが設定中に別の作業を始めました。再開する前に確認してください</Value>
-    <Value lang="zh-cn">AutoDuty 在配置期间开始了其他工作；重新启动前请检查</Value>
-    <Value lang="zh-tw">AutoDuty 在設定期間開始了其他工作；重新啟動前請檢查</Value>
-    <Value lang="ko">AutoDuty가 설정 중에 다른 작업을 시작했습니다. 다시 시작하기 전에 확인하세요</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/External/AutoDutyIpc.cs -->
-    <Key>AutoDuty became busy during configuration.</Key>
-    <Value lang="en">AutoDuty became busy during configuration.</Value>
-    <Value lang="ja-jp">AutoDutyが設定中にビジー状態になりました。</Value>
-    <Value lang="zh-cn">AutoDuty 在配置期间变为忙碌。</Value>
-    <Value lang="zh-tw">AutoDuty 在設定期間變為忙碌。</Value>
-    <Value lang="ko">AutoDuty가 설정 중에 바빠졌습니다.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/External/AutoDutyIpc.cs -->
@@ -14020,15 +14001,6 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/External/GatherChillIpc.cs -->
-    <Key>Gather &amp; Chill can't gather item {0}</Key>
-    <Value lang="en">Gather &amp; Chill can't gather item {0}</Value>
-    <Value lang="ja-jp">Gather &amp; Chillはアイテム {0} を採集できません</Value>
-    <Value lang="zh-cn">Gather &amp; Chill 无法采集物品 {0}</Value>
-    <Value lang="zh-tw">Gather &amp; Chill 無法採集物品 {0}</Value>
-    <Value lang="ko">Gather &amp; Chill이 아이템 {0}을(를) 채집할 수 없습니다</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/External/GatherChillIpc.cs -->
     <Key>Gather &amp; Chill didn't start gathering {0} ({1}): {2}</Key>
     <Value lang="en">Gather &amp; Chill didn't start gathering {0} ({1}): {2}</Value>
     <Value lang="ja-jp">Gather &amp; Chillが{0}の採集を開始しませんでした（{1}）：{2}</Value>
@@ -14062,15 +14034,6 @@
     <Value lang="zh-cn">Gather &amp; Chill 已结束（{0}），但未完成收藏价值 {3} 的 {1}x {2}：{4}</Value>
     <Value lang="zh-tw">Gather &amp; Chill 已結束（{0}），但未完成收藏價值 {3} 的 {1}x {2}：{4}</Value>
     <Value lang="ko">Gather &amp; Chill이 끝났지만 ({0}) 소장 가치 {3}의 {2} {1}개를 채우지 못했습니다: {4}</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/External/GatherChillIpc.cs -->
-    <Key>Gather &amp; Chill gathered no {0} for {1} minutes, so Questionable stopped it. Gather them yourself or check Gather &amp; Chill, then restart Questionable.</Key>
-    <Value lang="en">Gather &amp; Chill gathered no {0} for {1} minutes, so Questionable stopped it. Gather them yourself or check Gather &amp; Chill, then restart Questionable.</Value>
-    <Value lang="ja-jp">Gather &amp; Chillが{1}分間{0}を1つも採集しなかったため、Questionableが停止しました。自分で採集するかGather &amp; Chillを確認してから、Questionableを再開してください。</Value>
-    <Value lang="zh-cn">Gather &amp; Chill 在 {1} 分钟内没有采集到任何 {0}，因此 Questionable 将其停止。请自行采集或检查 Gather &amp; Chill，然后重新启动 Questionable。</Value>
-    <Value lang="zh-tw">Gather &amp; Chill 在 {1} 分鐘內沒有採集到任何 {0}，因此 Questionable 將其停止。請自行採集或檢查 Gather &amp; Chill，然後重新啟動 Questionable。</Value>
-    <Value lang="ko">Gather &amp; Chill이 {1}분 동안 {0}을(를) 하나도 채집하지 못해 Questionable이 멈췄습니다. 직접 채집하거나 Gather &amp; Chill을 확인한 뒤 Questionable을 다시 시작하세요.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/External/GatherChillIpc.cs -->
