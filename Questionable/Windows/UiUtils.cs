@@ -29,27 +29,11 @@ internal sealed class UiUtils(
 
     public unsafe (Vector4 Color, FontAwesomeIcon Icon, string Status) GetQuestStyle(ElementId elementId)
     {
-        string lockedReason = string.Empty;
         if (!questFunctions.prereqCache.TryGetValue(elementId.Value, out var prerequisites) &&
             catalog.TryGetQuestInfo(elementId, out IQuestInfo? info))
         {
             questFunctions.PopulatePrereqCache(elementId.Value, info);
             questFunctions.prereqCache.TryGetValue(elementId.Value, out prerequisites);
-        }
-        if (questFunctions.IsQuestLocked(elementId) is (bool isLocked, string[] reasons) && isLocked)
-            lockedReason = string.Join("\n  ", reasons);
-        else if (catalog.TryGetQuestInfo(elementId, out IQuestInfo? questInfo) &&
-                questInfo.PreviousQuestJoin is EQuestJoin.All)
-        {
-            List<string> blockers = [];
-            if (prerequisites != null)
-                foreach (IQuestInfo previous in prerequisites)
-                    if (questFunctions.IsQuestLocked(previous.QuestId) is (bool previousLocked, string[] previousReasons) && previousLocked &&
-                        !questFunctions.IsQuestUnobtainable(previous.QuestId))
-                        foreach (string reason in previousReasons)
-                            blockers.Add($"{previous.QuestId.Value}: {reason}");
-            if (blockers.Count != 0)
-                lockedReason = _L("Previous quest") + $" ({blockers[0]}{(blockers.Count > 1 ? string.Create(CultureInfo.CurrentCulture, $" +{blockers.Count - 1}") : "")})";
         }
 
         if (questFunctions.IsQuestAccepted(elementId))
@@ -60,7 +44,7 @@ internal sealed class UiUtils(
                 return (QstTheme.Success, FontAwesomeIcon.Check, _L("Complete"));
             if (questFunctions.IsQuestUnobtainable(questId))
                 return (QstTheme.TextMuted, FontAwesomeIcon.Minus, _L("Unobtainable"));
-            if (!string.IsNullOrEmpty(lockedReason))
+            if (GetLockedReason(elementId, prerequisites) is { } lockedReason)
                 return (QstTheme.Danger, FontAwesomeIcon.Lock, $"{_L("Locked")}:\n  {lockedReason}");
             if (questFunctions.IsOutOfSocietyAllowances(questId))
                 return (QstTheme.Danger, FontAwesomeIcon.Lock, _L("No daily allowances left"));
@@ -80,14 +64,32 @@ internal sealed class UiUtils(
             return (QstTheme.Success, FontAwesomeIcon.Check, _L("Complete"));
         if (questFunctions.IsQuestUnobtainable(elementId))
             return (QstTheme.TextMuted, FontAwesomeIcon.Minus, _L("Unobtainable"));
-        if (!string.IsNullOrEmpty(lockedReason))
-            return (QstTheme.Danger, FontAwesomeIcon.Lock, $"{_L("Locked")}:\n  {lockedReason}");
+        if (GetLockedReason(elementId, prerequisites) is { } locked)
+            return (QstTheme.Danger, FontAwesomeIcon.Lock, $"{_L("Locked")}:\n  {locked}");
         if (prerequisites == null)
             return (QstTheme.Info, FontAwesomeIcon.QuestionCircle, _L("Probably available"));
         if (!questFunctions.HasClassJobAtQuestLevel(elementId))
             return (QstTheme.Danger, FontAwesomeIcon.Lock, _L("Your job's level is too low"));
 
         return (QstTheme.Amber, FontAwesomeIcon.Running, _L("Available"));
+    }
+
+    private string? GetLockedReason(ElementId elementId, IEnumerable<IQuestInfo>? prerequisites)
+    {
+        if (questFunctions.IsQuestLocked(elementId) is (true, { } reasons))
+            return reasons.Length == 0 ? null : string.Join("\n  ", reasons);
+        if (prerequisites == null || !catalog.TryGetQuestInfo(elementId, out IQuestInfo? info) ||
+            info.PreviousQuestJoin is not EQuestJoin.All)
+            return null;
+
+        List<string> blockers = [];
+        foreach (IQuestInfo previous in prerequisites)
+            if (questFunctions.IsQuestLocked(previous.QuestId) is (true, { } previousReasons) &&
+                !questFunctions.IsQuestUnobtainable(previous.QuestId))
+                blockers.AddRange(previousReasons.Select(x => $"{previous.QuestId.Value}: {x}"));
+        return blockers.Count == 0
+            ? null
+            : _L("Previous quest") + $" ({blockers[0]}{(blockers.Count > 1 ? string.Create(CultureInfo.CurrentCulture, $" +{blockers.Count - 1}") : "")})";
     }
 
     public static (Vector4 color, FontAwesomeIcon icon) GetInstanceStyle(ushort instanceId)

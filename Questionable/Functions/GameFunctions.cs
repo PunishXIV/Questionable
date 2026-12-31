@@ -328,7 +328,8 @@ internal sealed unsafe partial class GameFunctions
 
     internal bool IsMountOrSprintBlocked()
     {
-        return HasStatus(565) || // Transfiguration
+        return condition[ConditionFlag.CarryingObject] || // comes before its status, QST would pick another daily in between (1275)
+               HasStatus(565) || // Transfiguration
                HasStatus(EStatus.Transfiguration) ||
                HasStatus(416) || // Transparent
                HasStatus(404) || // Transporting
@@ -376,9 +377,9 @@ internal sealed unsafe partial class GameFunctions
         return false;
     }
 
-    public void OpenDutyFinder(uint cfcId = 0, uint contentId = 0)
+    public void OpenDutyFinder(uint cfcId)
     {
-        if (contentId != 0 || CfcToContentId.TryGetValue(cfcId, out contentId))
+        if (CfcToContentId.TryGetValue(cfcId, out uint contentId))
         {
             if (UIState.IsInstanceContentUnlocked(contentId))
                 AgentContentsFinder.Instance()->OpenRegularDuty(cfcId);

@@ -149,6 +149,9 @@ internal sealed class QuestFunctions
                 trackedQuests.Add((currentQuest, sequence));
         }
 
+        if (allowNewMsq)
+            trackedQuests.RemoveAll(x => StoryLockedAetheryte(x.Quest) != null);
+
         if (trackedQuests.Count > 0)
         {
             (ElementId firstTrackedQuest, byte firstTrackedSequence) = trackedQuests[0];
@@ -186,10 +189,7 @@ internal sealed class QuestFunctions
                     {
                         sameSocietyQuests.Insert(0, (firstTrackedQuest, firstTrackedSequence));
 
-                        AlliedSocietyData.GetCommonNpcs(firstTrackedAlliedSociety,
-                            out uint[]? normalNpcs,
-                            out uint[] _);
-
+                        uint[] normalNpcs = AlliedSocietyData.GetCommonNpcs(firstTrackedAlliedSociety);
                         if (normalNpcs.Length > 0)
                         {
                             (ElementId, byte)? talkToNormalNpcs = sameSocietyQuests
@@ -219,12 +219,7 @@ internal sealed class QuestFunctions
             return new(priorityQuest, state.GetQuestSequence(priorityQuest.Value), msqQuest.State);
         }
 
-        if (msqQuest.CurrentQuest != null)
-        {
-            return msqQuest;
-        }
-
-        return QuestReference.NoQuest(msqQuest.State);
+        return msqQuest;
     }
 
     public (QuestReference, string?) GetMainScenarioQuestId() => ReadMainScenarioQuest(out _);
@@ -290,8 +285,7 @@ internal sealed class QuestFunctions
                 return (QuestReference.NoQuest(MainScenarioQuestState.Complete), _L("Main Scenario is complete"));
 
             List<QuestInfo> potentialQuests = catalog.MainScenarioQuests
-                    .Where(x => IsReadyToAcceptQuest(x.QuestId, ignoreLevel: true) &&
-                                x.Expansion <= (EExpansionVersion)state.MaxExpansion)
+                    .Where(x => IsReadyToAcceptQuest(x.QuestId, ignoreLevel: true))
                     .ToList();
             if (potentialQuests.Count == 0)
                 return (QuestReference.NoQuest(MainScenarioQuestState.Unavailable), _L("No potential quests found"));
@@ -585,6 +579,35 @@ internal sealed class QuestFunctions
         IsQuestAccepted(questId) && !IsQuestHidden(questId) && !IsSetAside(questId) &&
         !(catalog.TryGetQuest(questId, out Quest? quest) && GetFirstLockedAetheryte(quest, strict: true) != null);
 
+    // An accepted class quest in a zone the story hasn't opened yet would hold up the story.
+    internal EAetheryteLocation? StoryLockedAetheryte(ElementId questId) =>
+        IsQuestAccepted(questId) && IsClassOrRoleQuest(questId) && catalog.TryGetQuest(questId, out Quest? quest) &&
+        GetFirstLockedAetheryte(quest, strict: true) is { } aetheryte && CanDoStory()
+            ? aetheryte
+            : null;
+
+    private bool IsClassOrRoleQuest(ElementId questId) =>
+        catalog.TryGetQuestInfo(questId, out IQuestInfo? info) &&
+        info is QuestInfo { NewGamePlusChapter: not 0, IsMainScenarioQuest: false } questInfo &&
+        (QuestData.JobToClassQuestChapterIds.Values.Any(x => x.Contains(questInfo.NewGamePlusChapter)) ||
+         QuestData.AllRoleQuestChapters.Any(x => x.Contains(questInfo.NewGamePlusChapter)));
+
+    private bool CanDoStory()
+    {
+        (QuestReference guide, string? _) = ReadMainScenarioQuest(out bool _);
+        if (guide.CurrentQuest is QuestId { Value: not 0 } current && IsQuestAcceptedOrComplete(current))
+        {
+            // The guide shows a finished quest for a moment before it moves on.
+            return !IsQuestAccepted(current) ||
+                   (state.TrackedQuestIds.Contains(current.Value) && catalog.IsKnownQuest(current) &&
+                    !IsQuestHidden(current) && !IsSetAside(current));
+        }
+
+        (QuestReference story, string? _) = GetMainScenarioQuest();
+        return story.State == MainScenarioQuestState.LoadingScreen ||
+               (story.CurrentQuest is { } next && catalog.IsKnownQuest(next) && !IsSetAside(next));
+    }
+
     public byte GetQuestSequence(ElementId questId) => state.GetQuestSequence(questId.Value);
 
     // Later zones only open through the story, so leaving one without a teleport back can strand the run.
@@ -598,8 +621,11 @@ internal sealed class QuestFunctions
     private IEnumerable<(uint From, uint To)> ZoneChanges(Quest quest)
     {
         uint current = state.TerritoryType;
-        foreach ((QuestSequence _, int _, QuestStep step) in quest.AllSteps())
+        byte reached = IsQuestAccepted(quest.Id) ? GetQuestSequence(quest.Id) : (byte)0;
+        foreach ((QuestSequence sequence, int _, QuestStep step) in quest.AllSteps())
         {
+            if (sequence.Sequence < reached)
+                continue;
             // Territory 1 marks steps that never travel.
             if (step.TerritoryId is 0 or 1)
                 continue;
@@ -629,10 +655,12 @@ internal sealed class QuestFunctions
                 .Select(x => x.Aetheryte!.Value),
         ];
 
-        foreach ((uint From, uint To) change in ZoneChanges(quest).Where(x => strict ? !IsOpenWalk(x) : !IsWalk(x)))
+        foreach ((uint From, uint To) change in ZoneChanges(quest)
+                     .Where(x => !QuestSelectionController.IsSameCity(x.From, x.To) && (strict ? !IsOpenWalk(x) : !IsWalk(x))))
         {
-            IReadOnlyList<EAetheryteLocation> aetherytes = state.AetherytesIn(change.To);
-            if (aetherytes.Count > 0 && aetherytes.All(x => !state.IsAetheryteUnlocked(x) && !attunedByQuest.Contains(x)))
+            // Half of each city has no aetheryte of its own.
+            List<EAetheryteLocation> aetherytes = [.. QuestSelectionController.CityZones(change.To).SelectMany(state.AetherytesIn)];
+            if (aetherytes.Count > 0 && aetherytes.TrueForAll(x => !state.IsAetheryteUnlocked(x) && !attunedByQuest.Contains(x)))
                 return aetherytes[0];
         }
 
@@ -692,16 +720,10 @@ internal sealed class QuestFunctions
                 priorityQuests.AddRange(catalog.GetKnownClassJobQuests(classJob)
                     .Where(x =>
                     {
-                        if (!catalog.TryGetQuest(x.QuestId, out Quest? quest) ||
-                            quest.Info is not QuestInfo questInfo)
-                        {
-                            return false;
-                        }
-
-                        if (shadowbringersChapters.Contains(questInfo.NewGamePlusChapter))
+                        if (shadowbringersChapters.Contains(x.NewGamePlusChapter))
                             return roleQuests && !QuestData.FinalShadowbringersRoleQuests.Any(IsQuestComplete);
 
-                        if (QuestData.AllRoleQuestChapters.Any(y => y.Contains(questInfo.NewGamePlusChapter)))
+                        if (QuestData.AllRoleQuestChapters.Any(y => y.Contains(x.NewGamePlusChapter)))
                             return false;
 
                         return classQuests;
@@ -950,9 +972,6 @@ internal sealed class QuestFunctions
 
     public bool IsSocietyDailyAvailable(QuestId questId)
     {
-        if (!IsDailyAlliedSocietyQuest(questId))
-            return false;
-
         QuestInfo questInfo = (QuestInfo)catalog.GetQuestInfo(questId);
         return state.GetAvailableSocietyQuests(questInfo.AlliedSociety).Contains(questId);
     }

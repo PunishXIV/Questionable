@@ -21,12 +21,6 @@
   <Project Path="Questionable/Questionable.csproj">
     <Platform Project="x64" />
   </Project>
-  <Project Path="QuestPathGenerator.Tests/QuestPathGenerator.Tests.csproj">
-    <Platform Project="x64" />
-  </Project>
-  <Project Path="QuestPathGenerator/QuestPathGenerator.csproj">
-    <Platform Project="x64" />
-  </Project>
   <Project Path="QuestPaths.JsonValidator/QuestPaths.JsonValidator.csproj">
     <Platform Project="x64" />
   </Project>

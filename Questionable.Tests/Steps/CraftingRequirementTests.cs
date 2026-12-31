@@ -73,10 +73,11 @@ public sealed class CraftingRequirementTests
     }
 
     [Fact]
-    public void ArtisanWait_GivesUpWhenBusy()
+    public void ArtisanWait_OnlyLimitsQueuedWork()
     {
         TimeSpan? idleSince = null;
-        Assert.Throws<TaskException>(() => Craft.IsSettled(ArtisanStatus.Busy, ref idleSince, Craft.WaitTimeout));
+        Assert.False(Craft.IsSettled(ArtisanStatus.Busy, ref idleSince, TimeSpan.FromMinutes(10)));
+        Assert.Throws<TaskException>(() => Craft.IsSettled(ArtisanStatus.Queued, ref idleSince, Craft.WaitTimeout));
         Assert.Throws<NeedsPlayerException>(() => Craft.IsSettled(ArtisanStatus.Paused, ref idleSince, TimeSpan.Zero));
     }
 

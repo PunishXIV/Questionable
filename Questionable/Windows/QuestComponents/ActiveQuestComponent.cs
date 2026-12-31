@@ -35,6 +35,7 @@ internal sealed partial class ActiveQuestComponent
     CreationUtilsComponent creationUtilsComponent,
     ClassJobUtils classJobUtils,
     QuestStepsComponent questStepsComponent,
+    ReliquaryComponent reliquaryComponent,
     QuestReporter questReporter,
     MappingTheRealmIpc mappingTheRealm,
     ILogger<ActiveQuestComponent> logger)
@@ -42,8 +43,6 @@ internal sealed partial class ActiveQuestComponent
     [GeneratedRegex(@"\s\s+", RegexOptions.IgnoreCase, matchTimeoutMilliseconds: 1000, "en-US")]
     private static partial Regex MultipleWhitespaceRegex { get; }
     private List<PriorityQuestInfo> PriorityQuests => questFunctions.NextPriorityQuests;
-    private bool anyAvailable;
-    private bool anyUnavailable;
     private long _lastActive;
 
     private bool IsActive => questController.IsRunning || questController.HasExternalOperation ||
@@ -58,15 +57,6 @@ internal sealed partial class ActiveQuestComponent
         (QuestController.QuestProgress Progress, QuestController.ECurrentQuestType Type)? currentQuestDetails = questController.CurrentQuestDetails;
         QuestController.QuestProgress? currentQuest = currentQuestDetails?.Progress;
         QuestController.ECurrentQuestType? currentQuestType = currentQuestDetails?.Type;
-
-        anyAvailable = false;
-        anyUnavailable = false;
-        foreach (var p in PriorityQuests)
-        {
-            if (p.IsAvailable) anyAvailable = true;
-            else anyUnavailable = true;
-            if (anyAvailable && anyUnavailable) break;
-        }
 
         if (pathDataUpdater.WaitingForPluginUpdate)
         {
@@ -270,6 +260,8 @@ internal sealed partial class ActiveQuestComponent
         }
         else
             ImGui.TextColored(busy ? QstTheme.Accent : QstTheme.TextMuted, busy ? _LF("Now: {0}", state) : state);
+
+        reliquaryComponent.Draw(currentQuest, StopAll);
     }
 
     private static void DrawComment(string comment, Vector4 textColor)
@@ -297,7 +289,7 @@ internal sealed partial class ActiveQuestComponent
         if (movementController.IsPathRunning && mappingTheRealm.WaitsForOthers())
             return (MappingTheRealmIpc.WaitingText, true);
         if (combatController.IsRunning)
-            return (_L("In combat"), true);
+            return (combatController.PlayerFights ? _L("Waiting for you to win the fight") : _L("In combat"), true);
         if (questController.CurrentTaskState is { Length: > 0 } taskState)
             return (taskState, true);
         if (!questController.IsRunning)
@@ -428,12 +420,9 @@ internal sealed partial class ActiveQuestComponent
 
     private unsafe void DrawTrackedQuest(IQuestInfo info)
     {
-        if (!questFunctions.prereqCache.ContainsKey(info.QuestId.Value))
-            questFunctions.PopulatePrereqCache(info.QuestId.Value, info);
-        (_, string[]? reasons) = questFunctions.IsQuestLocked(info.QuestId);
         (_, _, string status) = uiUtils.GetQuestStyle(info.QuestId);
-        string tooltip = $"{info.Name} ({info.QuestId})\n" +
-                         (reasons is { Length: > 0 } ? status + "\n  " + string.Join("\n  ", reasons) : status);
+        string[] reasons = status.Contains('\n', StringComparison.Ordinal) ? [] : questFunctions.IsQuestLocked(info.QuestId).reasons ?? [];
+        string tooltip = $"{info.Name} ({info.QuestId})\n{string.Join("\n  ", [status, .. reasons])}";
         if (QstWidgets.ListRow($"Tracked{info.QuestId}", _LF("Lv {0}", info.Level), info.Name,
                 status.Split('\n')[0].TrimEnd(':'), 50f * ImGuiHelpers.GlobalScale, tooltip: tooltip))
             AgentQuestJournal.Instance()->OpenForQuest(info.QuestId.Value, type: 1);
@@ -1022,7 +1011,7 @@ internal sealed partial class ActiveQuestComponent
         if (sameLine)
             ImGui.SameLine();
         List<ElementId> started = questFunctions.StartedPriorityQuests;
-        ImGui.TextColored(anyAvailable || anyUnavailable || started.Count > 0 ? QstTheme.Amber : QstTheme.Text, SeIconChar.Hydaelyn.ToIconString());
+        ImGui.TextColored(PriorityQuests.Count > 0 || started.Count > 0 ? QstTheme.Amber : QstTheme.Text, SeIconChar.Hydaelyn.ToIconString());
         if (ImGui.IsItemHovered())
         {
             List<PriorityQuestInfo> quests = [.. PriorityQuests.Where(x => !SetAsideQuests.Contains(x.QuestId, questFunctions.GetQuestSequence(x.QuestId)))];

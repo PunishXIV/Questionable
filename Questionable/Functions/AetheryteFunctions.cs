@@ -40,10 +40,8 @@ internal sealed unsafe class AetheryteFunctions
         return (bits & (1u << (int)(row - 1))) != 0;
     }
 
-    public static bool IsAetheryteUnlocked(uint aetheryteId, out byte subIndex)
+    public static bool IsAetheryteUnlocked(uint aetheryteId)
     {
-        subIndex = 0;
-
         UIState* uiState = UIState.Instance();
         return uiState != null && uiState->IsAetheryteUnlocked(aetheryteId);
     }
@@ -52,7 +50,7 @@ internal sealed unsafe class AetheryteFunctions
     {
         if (aetheryteLocation.IsFirmamentAetheryte())
             return _serviceProvider.GetRequiredService<QuestFunctions>().IsQuestComplete(new QuestId(3672));
-        return IsAetheryteUnlocked((uint)aetheryteLocation, out byte _);
+        return IsAetheryteUnlocked((uint)aetheryteLocation);
     }
 
     public bool IsTeleportUnlocked()

@@ -202,7 +202,6 @@ internal static class Travel
         private bool _onTicket;
         private bool _standTried;
         private bool _standing;
-        private bool _retried;
         private bool _needsJumps;
         private bool _withoutJumps;
         private bool _mayJump;
@@ -219,7 +218,6 @@ internal static class Travel
             _walkFails = 0;
             _ticketTried = false;
             _standTried = false;
-            _retried = false;
             _needsJumps = false;
             _mayJump = !Task.Fight;
             _jumps = null;
@@ -395,8 +393,8 @@ internal static class Travel
             _withoutJumps = options?.UseJumps == false;
             if (Task.StayInZone)
                 options = (options ?? new()) with { UseAetherytes = false, UseWarps = false, UseChocoboPorter = false, StayInZone = here };
-            if (Snaps(Task))
-                options = (options ?? new()) with { MaxGroundSnapDistance = 10 };
+            if (FloorRange(Task, _escort) is > 0 and var floorRange)
+                options = (options ?? new()) with { MaxGroundSnapDistance = floorRange };
             if (!_standTried && !_escort && Stands(Task, _withoutJumps, questMount))
             {
                 _standTried = true;
@@ -436,7 +434,9 @@ internal static class Travel
         internal static bool HasCompany(Task task, bool escort) => escort || task.Walk && (task.Leader != null || task.StayInZone);
 
         // The game's own spots can hang above the ground or a cut-off ledge (3461, 98).
-        internal static bool Snaps(Task task) => task is { DataId: null, Position: not null, Range: 0 };
+        // Someone who walks along is led to a trigger area, and its marker can be 15 y below the ground (4838, 4313, 4444).
+        internal static float FloorRange(Task task, bool escort) =>
+            escort ? 16 : task is { DataId: null, Position: not null, Range: 0 } ? 10 : 0;
 
         // MappingTheRealm measures the way to a spot with jumps, also when the trip can't use them.
         // The walk to a spot ends the ride, and items and actions still need a society's quest mount (3061).
@@ -651,17 +651,6 @@ internal static class Travel
                 return ETaskResult.StillRunning;
             }
 
-            if (_route is { IsFaulted: true } broken && !_retried &&
-                TriesAgain(MappingTheRealmIpc.FailureCode(broken.Exception), _zone == Task.TerritoryId))
-            {
-                _retried = true;
-                if (_standing)
-                    _standTried = false;
-                logger.LogWarning("The route broke on the way, trying once more: {Reason}", broken.Exception!.GetBaseException().Message);
-                Restart(TimeSpan.Zero);
-                return ETaskResult.StillRunning;
-            }
-
             if (_route is { IsFaulted: true } faulted)
                 throw new TaskException(_LE("MappingTheRealm couldn't reach {0} ({1}): {2}", TerritoryData.GetNameAndId(Task.TerritoryId),
                     Call, faulted.Exception!.GetBaseException().Message), faulted.Exception.GetBaseException());
@@ -701,9 +690,6 @@ internal static class Travel
             LogArrival();
             return ETaskResult.TaskComplete;
         }
-
-        internal static bool TriesAgain(string? failure, bool inStepZone) =>
-            inStepZone && string.Equals(failure, MappingTheRealmIpc.RouteBroke, StringComparison.Ordinal);
 
         internal static ETaskResult? AwaitTarget(bool here, TimeSpan waited) =>
             here ? ETaskResult.TaskComplete : waited < TargetWait ? ETaskResult.StillRunning : null;

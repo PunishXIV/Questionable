@@ -195,10 +195,7 @@ internal sealed class RedoComponent
                 if (ImGui.MenuItem(_L("Start NG+ here")) && redoCache.Chapter.RowId != 0)
                 {
                     if (!redoUtil.IsLocked)
-                        if (redoActive)
-                            redoUtil.SendCommand();
-                        else
-                            redoUtil.SendCommand(questRedoChapter: redoCache.Chapter);
+                        redoUtil.SendCommand(questRedoChapter: redoCache.Chapter);
                 }
             }
             if (redoActive && ImGui.MenuItem(_L("Stop NG+")))

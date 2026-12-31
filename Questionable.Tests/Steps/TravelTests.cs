@@ -170,16 +170,6 @@ public sealed class TravelTests
         Assert.Equal(expected, Travel.StandRange(new QuestStep { InteractionType = type }));
 
     [Theory]
-    [InlineData("Failed", true, true)]
-    [InlineData("Failed", false, false)]
-    [InlineData("NoRoute", true, false)]
-    [InlineData("TargetNotLoaded", true, false)]
-    [InlineData("InCombat", true, false)]
-    [InlineData(null, true, false)]
-    public void TriesAgain_OnlyBrokenInZone(string? failure, bool inStepZone, bool expected) =>
-        Assert.Equal(expected, Travel.Executor.TriesAgain(failure, inStepZone));
-
-    [Theory]
     [InlineData(EInteractionType.Interact, true)]
     [InlineData(EInteractionType.CompleteQuest, true)]
     [InlineData(EInteractionType.UseItem, false)]
@@ -390,11 +380,15 @@ public sealed class TravelTests
     [Fact]
     public void ExactSpot_SnapsToGround()
     {
-        Assert.True(Travel.Executor.Snaps(new(817, Vector3.One, null)));
-        Assert.False(Travel.Executor.Snaps(new(817, Vector3.One, null, 2)));
-        Assert.False(Travel.Executor.Snaps(new(817, Vector3.One, 1031035)));
-        Assert.False(Travel.Executor.Snaps(new(817, null, null)));
+        Assert.Equal(10, Travel.Executor.FloorRange(new(817, Vector3.One, null), escort: false));
+        Assert.Equal(0, Travel.Executor.FloorRange(new(817, Vector3.One, null, 2), escort: false));
+        Assert.Equal(0, Travel.Executor.FloorRange(new(817, Vector3.One, 1031035), escort: false));
+        Assert.Equal(0, Travel.Executor.FloorRange(new(817, null, null), escort: false));
     }
+
+    [Fact]
+    public void Escort_FindsFloorAboveMarker() =>
+        Assert.True(Travel.Executor.FloorRange(new(620, new(-256.74f, 248.76f, 550.66f), 1048317), escort: true) > 264.03f - 248.76f);
 
     [Theory]
     [InlineData(true, false, true)]

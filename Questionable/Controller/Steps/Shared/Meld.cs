@@ -73,6 +73,12 @@ internal static class Meld
         return gear != null && wish.Left(MeldWindow.MateriaIn(gear, materia)).Count == 0;
     }
 
+    internal static unsafe IReadOnlyList<(uint ItemId, int Amount)> MissingFor(Wish wish, Lumina.Excel.ExcelSheet<Materia> materia)
+    {
+        InventoryItem* gear = MeldWindow.Find(wish, materia);
+        return wish.Missing(gear != null, wish.Left(MeldWindow.MateriaIn(gear, materia)), x => Inventory.Count(x));
+    }
+
     internal sealed record Task(Quest Quest, byte Sequence, Wish Wish, bool Restocked = false) : ITask
     {
         public bool ShouldRedoOnInterrupt() => true;
@@ -84,6 +90,7 @@ internal static class Meld
         QuestController questController,
         QuestFunctions questFunctions,
         QuestRegistry questRegistry,
+        QuestPriorityManager priorityManager,
         ClassJobUtils classJobUtils,
         GameFunctions gameFunctions,
         MogVaultIpc mogVault,
@@ -154,12 +161,7 @@ internal static class Meld
 
         public override bool ShouldInterruptOnDamage() => true;
 
-        private unsafe IReadOnlyList<(uint ItemId, int Amount)> Missing()
-        {
-            var materia = dataManager.GetExcelSheet<Materia>();
-            InventoryItem* gear = MeldWindow.Find(Task.Wish, materia);
-            return Task.Wish.Missing(gear != null, Task.Wish.Left(MeldWindow.MateriaIn(gear, materia)), x => Inventory.Count(x));
-        }
+        private IReadOnlyList<(uint ItemId, int Amount)> Missing() => MissingFor(Task.Wish, dataManager.GetExcelSheet<Materia>());
 
         private List<ITask>? FromRetainers(IReadOnlyList<(uint ItemId, int Amount)> missing)
         {
@@ -198,7 +200,7 @@ internal static class Meld
                 return;
             }
 
-            // A next quest above the current job's level is dropped.
+            // The NPC only offers it to a crafter at its level.
             if (!accepted && !questFunctions.IsReadyToAcceptQuest(next))
             {
                 _first = [new SwitchClassJob.Task(crafter.Value)];
@@ -208,7 +210,8 @@ internal static class Meld
             logger.LogInformation("Doing {Next} before {QuestId} to unlock melding", next, Task.Quest.Id);
             chatGui.Print(_LF("Unlocking melding first, then back to '{0}'.", Task.Quest.Info.Name), CommandHandler.MessageTag, CommandHandler.TagColor);
             SetAsideQuests.Add(Task.Quest.Id, Task.Sequence, reason.Shown, () => questFunctions.IsQuestComplete(next));
-            questController.SetNextQuest(quest);
+            // Runs it even when the journal tracks another quest, and the switch ends this task.
+            priorityManager.Insert(0, next);
         }
 
         private void SetAside(LocalText reason, Func<bool> canContinue)

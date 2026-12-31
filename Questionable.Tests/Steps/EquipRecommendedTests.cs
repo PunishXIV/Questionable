@@ -17,7 +17,6 @@ namespace Questionable.Tests.Steps;
 
 public sealed class EquipRecommendedTests
 {
-    private readonly TestClock _clock = new();
     private readonly ICondition _condition = Substitute.For<ICondition>();
     private readonly Configuration _configuration = new();
     private readonly EquipRecommended.EquipExecutor _executor;
@@ -27,7 +26,7 @@ public sealed class EquipRecommendedTests
     {
         _configuration.General.GearsetUpdateSource = EGearsetUpdateSource.Stylist;
         _executor = new(Substitute.For<IChatGui>(), _condition, _configuration, null!,
-            NullLogger<EquipRecommended.EquipExecutor>.Instance, _clock);
+            NullLogger<EquipRecommended.EquipExecutor>.Instance);
         _condition[ConditionFlag.InCombat].Returns(true);
         Assert.False(_executor.Start(new EquipRecommended.EquipTask()));
     }
@@ -35,18 +34,17 @@ public sealed class EquipRecommendedTests
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public void BusyStylist_SkipsAfter30Seconds(bool submitted)
+    public void BusyStylist_IsWaitedFor(bool submitted)
     {
         if (submitted)
             Assert.Equal(ETaskResult.StillRunning, Update(busy: false));
 
         Assert.Equal(ETaskResult.StillRunning, Update(busy: true));
-        _clock.Advance(TimeSpan.FromMilliseconds(29999));
-        Assert.Equal(ETaskResult.StillRunning, Update(busy: true));
-        _clock.Advance(TimeSpan.FromMilliseconds(1));
-        Assert.Equal(ETaskResult.TaskComplete, Update(busy: true));
+        Assert.NotNull(_executor.GetDebugState());
+        Assert.Equal(ETaskResult.StillRunning, Update(busy: false));
+        Assert.Null(_executor.GetDebugState());
 
-        Assert.Equal(submitted ? 1 : 0, _requests);
+        Assert.Equal(1, _requests);
         Assert.Equal(EGearsetUpdateSource.Stylist, _configuration.General.GearsetUpdateSource);
     }
 

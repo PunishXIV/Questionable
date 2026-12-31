@@ -36,8 +36,6 @@ internal static class AbandonQuest
                 condition[ConditionFlag.InDeepDungeon] ||
                 condition[ConditionFlag.WatchingCutscene] ||
                 condition[ConditionFlag.WatchingCutscene78] ||
-                condition[ConditionFlag.BetweenAreas] ||
-                condition[ConditionFlag.BetweenAreas51] ||
                 gameFunctions.IsOccupied())
             {
                 throw new TaskException(_LE("Player is busy"));
@@ -54,10 +52,10 @@ internal static class AbandonQuest
 
         public override ETaskResult Update()
         {
-            if (Task.Quest == null || !questFunctions.IsQuestAccepted(Task.Quest.Id))
+            if (!questFunctions.IsQuestAccepted(Task.Quest!.Id))
             {
                 logger.LogInformation("Quest abandoned");
-                chatGui.Print(Task.Quest != null ? _LF("Quest abandoned: {0}", Task.Quest.Info.Name) : _L("Quest abandoned"));
+                chatGui.Print(_LF("Quest abandoned: {0}", Task.Quest.Info.Name));
                 return ETaskResult.TaskComplete;
             }
             if (EzThrottler.Throttle("AbandonQuest")) SendAbandon();

@@ -1,0 +1,5 @@
+// When each event ends, in UTC. See "Event end dates" in README.md.
+{
+  "147": "2026-12-09T14:59:00Z", // FFXVI
+  "257": "2027-02-23T14:59:00Z" // FFVII Keybound Brawlers
+}

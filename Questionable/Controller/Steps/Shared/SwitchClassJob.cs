@@ -138,7 +138,7 @@ internal static class SwitchClassJob
                     : ETaskResult.TaskComplete;
 
             _attempt?.ThrowIfRefused();
-            if (ClassJobUtils.CanSwitchJob && EzThrottler.Throttle("SwitchJob"))
+            if (EzThrottler.Throttle("SwitchJob"))
                 StartInternal();
             return ETaskResult.StillRunning;
         }

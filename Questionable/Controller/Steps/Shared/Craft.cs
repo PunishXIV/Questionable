@@ -136,6 +136,12 @@ internal static class Craft
         ThrowIfHeld(status);
         if (status == ArtisanStatus.Unavailable)
             return true;
+        if (status == ArtisanStatus.Busy)
+        {
+            idleSince = null;
+            return false;
+        }
+
         if (status == ArtisanStatus.Idle)
         {
             idleSince ??= elapsed;
@@ -150,7 +156,8 @@ internal static class Craft
         return false;
     }
 
-    internal sealed class WaitExecutor(ArtisanIpc artisanIpc, ILogger<WaitExecutor> logger) : TaskExecutor<WaitTask>
+    internal sealed class WaitExecutor(ArtisanIpc artisanIpc, ILogger<WaitExecutor> logger)
+        : TaskExecutor<WaitTask>, ITaskExecutor.IDebugStateProvider
     {
         private readonly Stopwatch _elapsed = new();
         private TimeSpan? _idleSince;
@@ -172,8 +179,13 @@ internal static class Craft
             if (status != _lastStatus && status != ArtisanStatus.Idle)
                 logger.LogInformation("Waiting for Artisan to finish ({Status}) before crafting", status);
             _lastStatus = status;
+            // The limit is only for work that never starts, not for the player's own list or Endurance.
+            if (status == ArtisanStatus.Busy)
+                _elapsed.Restart();
             return IsSettled(status, ref _idleSince, _elapsed.Elapsed) ? ETaskResult.TaskComplete : ETaskResult.StillRunning;
         }
+
+        public string? GetDebugState() => _lastStatus == ArtisanStatus.Busy ? _L("Waiting for Artisan to finish") : null;
 
         public override bool ShouldInterruptOnDamage() => false;
     }
@@ -278,7 +290,6 @@ internal static class Craft
         CraftingState state,
         IChatGui chatGui,
         ShopData shopData,
-        GatheringData gatheringData,
         GatherChillIpc gatherChill,
         MogVaultIpc mogVault,
         AutoRetainerIpc autoRetainer,
@@ -324,8 +335,6 @@ internal static class Craft
             bool single = Task.Try > 0 || questMaterials ||
                           Task.Quest.Info.AlliedSociety != EAlliedSociety.None || listTargets is not { Count: > 1 };
             IReadOnlyList<CraftingItem> targets = single ? _itemTargets : listTargets ?? _itemTargets;
-            if (targets.Count == 0)
-                throw new TaskException(_LE("This craft step names no item and the quest has no known required items"));
 
             if (!questMaterials && Task.Try == 0 && PlanMaterials(targets, single ? Task.ItemId : null) is { } next)
             {
@@ -520,7 +529,7 @@ internal static class Craft
                 targets.Select(x => (x.ItemId, x.ItemCount - CountInInventory(x))), job, new(
                     Owned, itemId => Recipes(dataManager, itemId), level, itemId => useRetainers ? mogVault.InRetainers(itemId) : 0,
                     itemId => shopData.IsSoldForGil(itemId, x => questFunctions.IsQuestComplete(QuestId.FromRowId(x))),
-                    itemId => gatherChill.CanGather(itemId) && gatheringData.CanReach(itemId, level)));
+                    gatherChill.CanGather));
             List<CraftPlan.Material> plan = result.Materials;
             if (plan.Count == 0)
                 return CraftParts(targets, result.Crafts, craftedHere);

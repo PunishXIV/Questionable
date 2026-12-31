@@ -139,18 +139,13 @@ internal sealed class QuestTooltipComponent
     }
 
     private readonly HashSet<IQuestInfo> _shown = [];
-    private IQuestInfo _rootQuest = null!;
     private void DrawQuestUnlocks(IQuestInfo questInfo, int depth, bool showItemRewards)
     {
         if (depth == 0)
         {
             _shown.Clear();
-            _rootQuest = questInfo;
-            if (!questFunctions.prereqCache.ContainsKey(_rootQuest.QuestId.Value))
-            {
-                questFunctions.prereqCache[_rootQuest.QuestId.Value] = [];
-                questFunctions.PopulatePrereqCache(_rootQuest.QuestId.Value, _rootQuest);
-            }
+            if (!questFunctions.prereqCache.ContainsKey(questInfo.QuestId.Value))
+                questFunctions.PopulatePrereqCache(questInfo.QuestId.Value, questInfo);
         }
         if (depth >= 20)
             return;
@@ -178,7 +173,6 @@ internal sealed class QuestTooltipComponent
             {
                 if (questData.TryGetQuestInfo(previous.QuestId, out IQuestInfo? previousInfo))
                 {
-                    questFunctions.prereqCache[_rootQuest.QuestId.Value].Add(previousInfo);
                     (Vector4 iconColor, FontAwesomeIcon icon, string _) = uiUtils.GetQuestStyle(previous.QuestId);
                     if (!questRegistry.IsKnownQuest(previousInfo.QuestId))
                         iconColor = QstTheme.TextMuted;
@@ -269,7 +263,7 @@ internal sealed class QuestTooltipComponent
                 string rankName = actualQuestInfo.GrandCompanyRank.ToFormattedText();
 
                 EGrandCompanyRank currentGrandCompanyRank = questFunctions.GetGrandCompanyRank();
-                uiUtils.ChecklistItem(_LF("GC Rank: {0} (#{1} >= #{2})", rankName, (byte)actualQuestInfo.GrandCompanyRank, (byte)questFunctions.GetGrandCompanyRank()), actualQuestInfo.GrandCompanyRank == currentGrandCompanyRank);
+                uiUtils.ChecklistItem(_LF("GC Rank: {0} (#{1} >= #{2})", rankName, (byte)currentGrandCompanyRank, (byte)actualQuestInfo.GrandCompanyRank), currentGrandCompanyRank >= actualQuestInfo.GrandCompanyRank);
             }
 
             if (showItemRewards && actualQuestInfo.ItemRewards.Count > 0)

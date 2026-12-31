@@ -24,7 +24,6 @@ internal sealed class QuestStarter(
     ILogger<QuestStarter> logger)
 {
     private ElementId? _single;
-    private bool _warnedJumpsOff;
 
     public event EventHandler? Started;
 
@@ -47,29 +46,13 @@ internal sealed class QuestStarter(
         }
 
         if (questController.CanPrepareQuestTasks())
-        {
-            WarnJumpsOff();
             return pluginSwitch.PrepareBossMod();
-        }
 
         string reason = questController.ExternalBlockReason ?? questController.DebugState ??
             _L("Check the external operation before restarting.");
         logger.LogWarning("Quest start {Label} blocked: {Reason}", label, reason);
         chatGui.Print(reason, CommandHandler.MessageTag, CommandHandler.TagColor);
         return false;
-    }
-
-    private void WarnJumpsOff()
-    {
-        bool off = mappingTheRealm.AreJumpsOff();
-        if (off && !_warnedJumpsOff)
-        {
-            logger.LogWarning("MappingTheRealm's jumps and drops are off");
-            chatGui.PrintError(_L("'Jumps and drops' is off in MappingTheRealm, so some quests can't reach their target. Turn it on in its settings, or type /mtr groundjumps on."),
-                CommandHandler.MessageTag, CommandHandler.TagColor);
-        }
-
-        _warnedJumpsOff = off;
     }
 
     public void Start(string label)
@@ -289,7 +272,7 @@ internal sealed class QuestStarter(
         bool hadExternalOperation = questController.HasExternalOperation;
         StopSimulate();
 
-        if (!hadExternalOperation && !questController.HasExternalOperation)
+        if (!hadExternalOperation)
             movementController.Stop();
         questController.Stop(_L("Clear sim"));
     }

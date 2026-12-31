@@ -230,22 +230,20 @@ internal sealed class CreationUtilsComponent
         ImGui.Text(_LF("  ({0}; {1}{2})",
                             target.ObjectKind, GameFunctions.GetBaseId(target), nameId));
 
-        if (objectTable[0] != null)
-        {
-            ImGui.Text(_LF("Distance: {0:F2} ({1}y)",
-                (target.Position - objectTable[0]!.Position).Length(),
-                Math.Floor(target.Position.DistanceToXZ(objectTable[0]!.Position)) - 1));
-            ImGui.SameLine();
+        Vector3 position = objectTable[0]!.Position;
+        ImGui.Text(_LF("Distance: {0:F2} ({1}y)",
+            (target.Position - position).Length(),
+            Math.Floor(target.Position.DistanceToXZ(position)) - 1));
+        ImGui.SameLine();
 
-            float verticalDistance = target.Position.Y - objectTable[0]!.Position.Y;
-            string verticalDistanceText = _LF("Y: {0:F2}", verticalDistance);
-            if (Math.Abs(verticalDistance) >= MovementController.DefaultVerticalDistance)
-                ImGui.TextColored(QstTheme.Accent, verticalDistanceText);
-            else
-                ImGui.Text(verticalDistanceText);
+        float verticalDistance = target.Position.Y - position.Y;
+        string verticalDistanceText = _LF("Y: {0:F2}", verticalDistance);
+        if (Math.Abs(verticalDistance) >= MovementController.DefaultVerticalDistance)
+            ImGui.TextColored(QstTheme.Accent, verticalDistanceText);
+        else
+            ImGui.Text(verticalDistanceText);
 
-            ImGui.SameLine();
-        }
+        ImGui.SameLine();
 
         GameObject* gameObject = (GameObject*)target.Address;
         ImGui.Text($"QM: {gameObject->NamePlateIconId}");
@@ -253,7 +251,7 @@ internal sealed class CreationUtilsComponent
 
     private unsafe void DrawSavedDetails()
     {
-        if (debugOverlay.SavedPos == null || objectTable[0] == null)
+        if (debugOverlay.SavedPos == null)
             return;
         ImGui.Spacing();
         var pos = objectTable[0]!.Position;
@@ -274,7 +272,7 @@ internal sealed class CreationUtilsComponent
 
     private unsafe void DrawInteractionButtons(IGameObject? target)
     {
-        if (configuration.Advanced.Debug && objectTable[0] != null)
+        if (configuration.Advanced.Debug)
         {
             if (ImGuiComponentsLocal.IconButton(FontAwesomeIcon.MapPin))
             {
@@ -379,9 +377,7 @@ internal sealed class CreationUtilsComponent
 
     private void DrawCopyButton(IGameObject target)
     {
-        var position = target.Position;
-        if (objectTable[0] != null)
-            position = objectTable[0]!.Position;
+        Vector3 position = objectTable[0]!.Position;
         bool copy = ImGuiComponentsLocal.IconButton(FontAwesomeIcon.Copy);
         if (ImGui.IsItemHovered())
         {
@@ -435,9 +431,6 @@ internal sealed class CreationUtilsComponent
 
     private void DrawCopyButton()
     {
-        if (objectTable[0] == null)
-            return;
-
         bool copy = ImGuiComponentsLocal.IconButton(FontAwesomeIcon.Copy);
         if (ImGui.IsItemHovered())
         {

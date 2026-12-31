@@ -46,6 +46,9 @@ internal sealed class LifestreamIpc : Ipc, IDisposable
 
     public bool IsAtTitleScreen => IpcInvoke.SafeFunc(() => _canAutoLogin(), fallback: false);
 
+    // Lifestream is done as soon as the login queue shows.
+    public bool IsLoggingIn(IClientState clientState) => IsBusy || (!clientState.IsLoggedIn && !IsAtTitleScreen);
+
     public void GoHome()
     {
         bool started = IpcInvoke.SafeFunc(() => _changeWorld(Svc.PlayerState.HomeWorld.RowId), false, _logger,

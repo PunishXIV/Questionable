@@ -19,7 +19,6 @@ internal sealed class RetainerPass : IDisposable
 
     private static readonly TimeSpan Gap = TimeSpan.FromMinutes(30);
     private static readonly TimeSpan MinGap = TimeSpan.FromMinutes(10);
-    private static readonly TimeSpan PassTimeout = TimeSpan.FromHours(2);
     // AutoRetainer may refuse multi-mode (e.g. in a duty).
     private static readonly TimeSpan TurnOnTime = TimeSpan.FromMinutes(1);
     private static readonly TimeSpan SettleTime = TimeSpan.FromSeconds(5);
@@ -170,7 +169,6 @@ internal sealed class RetainerPass : IDisposable
             _questController.StopForPass("AutoRetainer");
             _seenOn = false;
             _startedAt = now;
-            _deadline = now + PassTimeout;
             State = EState.Waiting;
             if (_autoRetainer.StartPass(PassType))
             {
@@ -193,14 +191,6 @@ internal sealed class RetainerPass : IDisposable
             }
 
             PluginRun = false;
-
-            if (now >= _deadline)
-            {
-                _autoRetainer.StopPass();
-                Print(_L("AutoRetainer's pass took over 2 hours; stopped it."));
-                Return(now);
-                return;
-            }
 
             if (_autoRetainer.IsMultiModeOn)
                 _seenOn = true;
@@ -246,6 +236,9 @@ internal sealed class RetainerPass : IDisposable
                 break;
 
             case EState.Switching:
+                if (_lifestream.IsLoggingIn(_clientState))
+                    _deadline = now + Timeout;
+
                 if (CharacterRun.CurrentId != home.ContentId || !IsPlayerReady())
                     return;
 
@@ -255,9 +248,14 @@ internal sealed class RetainerPass : IDisposable
                 break;
 
             case EState.Starting:
-                if (CharacterRun.CurrentId != home.ContentId || !IsPlayerReady() ||
-                    !_questController.CanPrepareQuestTasks())
+                if (CharacterRun.CurrentId != home.ContentId || !IsPlayerReady())
                     return;
+
+                if (!_questController.CanPrepareQuestTasks())
+                {
+                    _deadline = now + Timeout;
+                    return;
+                }
 
                 // Another plugin's quest start on an alt replaces the next quest.
                 _questController.SetNextQuest(_nextQuest);

@@ -148,6 +148,23 @@ public sealed class QuestSelectionControllerTests
         Assert.Equal(allowNewMsq, _state.LastAllowNewMainScenario);
     }
 
+    // The quest that unlocks melding goes to the top of the list while the quest that needs it is running.
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void UnlockQuest_BeatsTrackedQuest(bool accepted)
+    {
+        Quest needsMelding = NewQuest(10), tracked = NewQuest(11), unlock = NewQuest(638);
+        _state.Accepted.Add(needsMelding.Id);
+        _state.Accepted.Add(tracked.Id);
+        (accepted ? _state.Accepted : _state.ReadyIgnoringLevel).Add(unlock.Id);
+        _state.Current = new(tracked.Id, 1, MainScenarioQuestState.Available);
+
+        QuestChoice choice = Choose(Slots(started: Progress(10)), priority: [unlock, tracked]);
+
+        Assert.Equal((EQuestSource.Priority, unlock.Id), (choice.Source, choice.QuestId));
+    }
+
     [Fact]
     public void ReadyPriorityQuest_OverridesJournal()
     {
@@ -179,6 +196,21 @@ public sealed class QuestSelectionControllerTests
 
         _state.Hidden.Add(hidden.Id);
         Assert.NotEqual(EQuestSource.Priority, Choose(Slots(), priority: [hidden]).Source);
+    }
+
+    [Fact]
+    public void PriorityQuest_WaitsForStory()
+    {
+        var story = new QuestId(70);
+        _state.Current = new QuestReference(story, 1, MainScenarioQuestState.Available);
+        Quest locked = NewQuest(10);
+        Quest next = NewQuest(11);
+        _state.Accepted.Add(locked.Id);
+        _state.StoryLocked.Add(locked.Id);
+        Assert.Equal(story, Choose(Slots(), priority: [locked]).QuestId);
+
+        _state.Accepted.Add(next.Id);
+        Assert.Equal(next.Id, Choose(Slots(), priority: [locked, next]).QuestId);
     }
 
     [Fact]
@@ -583,6 +615,7 @@ public sealed class QuestSelectionControllerTests
         public HashSet<ElementId> Accepted { get; } = [];
         public HashSet<ElementId> Hidden { get; } = [];
         public HashSet<ElementId> Collecting { get; } = [];
+        public HashSet<ElementId> StoryLocked { get; } = [];
         public HashSet<ElementId> Complete { get; } = [];
         public HashSet<ElementId> Ready { get; } = [];
         public HashSet<ElementId> ReadyIgnoringLevel { get; } = [];
@@ -597,6 +630,7 @@ public sealed class QuestSelectionControllerTests
         public bool IsAccepted(ElementId questId) => Accepted.Contains(questId);
         public bool IsHidden(ElementId questId) => Hidden.Contains(questId);
         public bool StillCollecting(ElementId questId) => Collecting.Contains(questId);
+        public bool WaitsForStory(ElementId questId) => StoryLocked.Contains(questId);
         public bool IsComplete(ElementId questId) => Complete.Contains(questId);
 
         public bool IsReadyToAccept(ElementId questId, bool ignoreLevel = false) =>
