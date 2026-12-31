@@ -69,6 +69,7 @@ It does the main story, class, job and role quests, side quests you pick, allied
 | [Mogmail](https://github.com/Nexaii/Mogmail) | Claiming Mog Station and reward mail |
 | [Stylist](https://github.com/NightmareXIV/Stylist) | Equipping gear upgrades |
 | [NotificationMaster](https://github.com/NightmareXIV/NotificationMaster) | Notifications outside the game |
+| [Reliquary](https://github.com/Kagekazu/Reliquary) | Getting what relic quests need |
 | [QuestMap](https://github.com/GemPlugins/QuestMap) | Looking up a quest and its rewards |
 
 </details>

@@ -73,6 +73,12 @@ internal static class Meld
         return gear != null && wish.Left(MeldWindow.MateriaIn(gear, materia)).Count == 0;
     }
 
+    internal static unsafe IReadOnlyList<(uint ItemId, int Amount)> MissingFor(Wish wish, Lumina.Excel.ExcelSheet<Materia> materia)
+    {
+        InventoryItem* gear = MeldWindow.Find(wish, materia);
+        return wish.Missing(gear != null, wish.Left(MeldWindow.MateriaIn(gear, materia)), x => Inventory.Count(x));
+    }
+
     internal sealed record Task(Quest Quest, byte Sequence, Wish Wish, bool Restocked = false) : ITask
     {
         public bool ShouldRedoOnInterrupt() => true;
@@ -154,12 +160,7 @@ internal static class Meld
 
         public override bool ShouldInterruptOnDamage() => true;
 
-        private unsafe IReadOnlyList<(uint ItemId, int Amount)> Missing()
-        {
-            var materia = dataManager.GetExcelSheet<Materia>();
-            InventoryItem* gear = MeldWindow.Find(Task.Wish, materia);
-            return Task.Wish.Missing(gear != null, Task.Wish.Left(MeldWindow.MateriaIn(gear, materia)), x => Inventory.Count(x));
-        }
+        private IReadOnlyList<(uint ItemId, int Amount)> Missing() => MissingFor(Task.Wish, dataManager.GetExcelSheet<Materia>());
 
         private List<ITask>? FromRetainers(IReadOnlyList<(uint ItemId, int Amount)> missing)
         {

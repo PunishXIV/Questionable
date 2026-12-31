@@ -35,6 +35,7 @@ internal sealed partial class ActiveQuestComponent
     CreationUtilsComponent creationUtilsComponent,
     ClassJobUtils classJobUtils,
     QuestStepsComponent questStepsComponent,
+    ReliquaryComponent reliquaryComponent,
     QuestReporter questReporter,
     MappingTheRealmIpc mappingTheRealm,
     ILogger<ActiveQuestComponent> logger)
@@ -259,6 +260,8 @@ internal sealed partial class ActiveQuestComponent
         }
         else
             ImGui.TextColored(busy ? QstTheme.Accent : QstTheme.TextMuted, busy ? _LF("Now: {0}", state) : state);
+
+        reliquaryComponent.Draw(currentQuest, StopAll);
     }
 
     private static void DrawComment(string comment, Vector4 textColor)
