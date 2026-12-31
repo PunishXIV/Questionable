@@ -142,15 +142,14 @@ jobs:
           echo "DALAMUD_HOME=$PWD/.dalamud/" >> $GITHUB_ENV
 
       - name: Restore NuGet packages
-        run: dotnet restore /p:Configuration=Release --packages .nuget
+        run: dotnet restore /p:Configuration=Release
 
       - name: Build Project
         run: |
           dotnet build Questionable/Questionable.csproj \
-          -c Release \
+          -c Release --no-restore \
           -f net10.0-windows \
-          -p:DalamudLibPath=$DALAMUD_HOME \
-          --source $PWD/.nuget
+          -p:DalamudLibPath=$DALAMUD_HOME
 
       - name: Prepare artifacts
         run: |

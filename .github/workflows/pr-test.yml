@@ -54,7 +54,7 @@ jobs:
           echo "DALAMUD_HOME=$PWD/.dalamud/" >> $GITHUB_ENV
 
       - name: Restore
-        run: dotnet restore /p:Configuration=Release --packages .nuget
+        run: dotnet restore /p:Configuration=Release
 
       - name: Verify formatting
         run: |
@@ -80,8 +80,7 @@ jobs:
         run: |
           dotnet build Questionable.Tests/Questionable.Tests.csproj \
             -c Release --no-restore \
-            -p:DalamudLibPath=$DALAMUD_HOME \
-            --source $PWD/.nuget
+            -p:DalamudLibPath=$DALAMUD_HOME
 
       - name: Compute changed quest files
         id: changed-quests
@@ -143,7 +142,7 @@ jobs:
                   path = match.group(1)
                   # Collapse to a single line and escape per GitHub workflow-command rules.
                   body = msg.text.replace("\r", "").strip()
-                  body = msg.text.replace("\n", "")
+                  body = body.replace("\n", "")
                   body = body.replace("%", "%25")
                   annotations.setdefault(path, body)
 
