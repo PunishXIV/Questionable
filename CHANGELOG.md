@@ -18,3 +18,4 @@
 - Change: Questionable now waits as long as AutoDuty says it is running. It used to stop when AutoDuty hadn't entered the duty after 2 minutes. -Kage
 - Change: Questionable now waits until Stylist has finished its own work before it updates your gear. It used to skip the update after 30 seconds. -Kage
 - Bug fix: Quest path updates now also finish on a slow connection. A download that took longer than 30 seconds used to start over. -Kage
+- Change: End dates of seasonal events in the Questionable window now come with the quest path updates, so new ones no longer need a plugin update. -Kage
