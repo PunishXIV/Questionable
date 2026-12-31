@@ -153,6 +153,9 @@ internal sealed class QuestFunctions
                 trackedQuests.Add((currentQuest, sequence));
         }
 
+        if (allowNewMsq)
+            trackedQuests.RemoveAll(x => StoryLockedAetheryte(x.Quest) != null);
+
         if (configuration.General.SkipLowPriorityDuties && trackedQuests.Count > 0)
         {
             IReadOnlyList<(uint CfcId, ElementId QuestId, int Sequence)> lowPriorityQuests = catalog.LowPriorityCfcQuests;
@@ -595,6 +598,35 @@ internal sealed class QuestFunctions
         IsQuestAccepted(questId) && !IsQuestHidden(questId) && !IsSetAside(questId) &&
         !(catalog.TryGetQuest(questId, out Quest? quest) && GetFirstLockedAetheryte(quest, strict: true) != null);
 
+    // An accepted class quest in a zone the story hasn't opened yet would hold up the story.
+    internal EAetheryteLocation? StoryLockedAetheryte(ElementId questId) =>
+        IsQuestAccepted(questId) && IsClassOrRoleQuest(questId) && catalog.TryGetQuest(questId, out Quest? quest) &&
+        GetFirstLockedAetheryte(quest, strict: true) is { } aetheryte && CanDoStory()
+            ? aetheryte
+            : null;
+
+    private bool IsClassOrRoleQuest(ElementId questId) =>
+        catalog.TryGetQuestInfo(questId, out IQuestInfo? info) &&
+        info is QuestInfo { NewGamePlusChapter: not 0, IsMainScenarioQuest: false } questInfo &&
+        (QuestData.JobToClassQuestChapterIds.Values.Any(x => x.Contains(questInfo.NewGamePlusChapter)) ||
+         QuestData.AllRoleQuestChapters.Any(x => x.Contains(questInfo.NewGamePlusChapter)));
+
+    private bool CanDoStory()
+    {
+        (QuestReference guide, string? _) = ReadMainScenarioQuest(out bool _);
+        if (guide.CurrentQuest is QuestId { Value: not 0 } current && IsQuestAcceptedOrComplete(current))
+        {
+            // The guide shows a finished quest for a moment before it moves on.
+            return !IsQuestAccepted(current) ||
+                   (state.TrackedQuestIds.Contains(current.Value) && catalog.IsKnownQuest(current) &&
+                    !IsQuestHidden(current) && !IsSetAside(current));
+        }
+
+        (QuestReference story, string? _) = GetMainScenarioQuest();
+        return story.State == MainScenarioQuestState.LoadingScreen ||
+               (story.CurrentQuest is { } next && catalog.IsKnownQuest(next) && !IsSetAside(next));
+    }
+
     public byte GetQuestSequence(ElementId questId) => state.GetQuestSequence(questId.Value);
 
     // Later zones only open through the story, so leaving one without a teleport back can strand the run.
@@ -608,8 +640,11 @@ internal sealed class QuestFunctions
     private IEnumerable<(uint From, uint To)> ZoneChanges(Quest quest)
     {
         uint current = state.TerritoryType;
-        foreach ((QuestSequence _, int _, QuestStep step) in quest.AllSteps())
+        byte reached = IsQuestAccepted(quest.Id) ? GetQuestSequence(quest.Id) : (byte)0;
+        foreach ((QuestSequence sequence, int _, QuestStep step) in quest.AllSteps())
         {
+            if (sequence.Sequence < reached)
+                continue;
             // Territory 1 marks steps that never travel.
             if (step.TerritoryId is 0 or 1)
                 continue;
@@ -639,9 +674,11 @@ internal sealed class QuestFunctions
                 .Select(x => x.Aetheryte!.Value)
         ];
 
-        foreach ((uint From, uint To) change in ZoneChanges(quest).Where(x => strict ? !IsOpenWalk(x) : !IsWalk(x)))
+        foreach ((uint From, uint To) change in ZoneChanges(quest)
+                     .Where(x => !QuestSelectionController.IsSameCity(x.From, x.To) && (strict ? !IsOpenWalk(x) : !IsWalk(x))))
         {
-            IReadOnlyList<EAetheryteLocation> aetherytes = state.AetherytesIn(change.To);
+            // Half of each city has no aetheryte of its own.
+            List<EAetheryteLocation> aetherytes = [.. QuestSelectionController.CityZones(change.To).SelectMany(state.AetherytesIn)];
             if (aetherytes.Count > 0 && aetherytes.All(x => !state.IsAetheryteUnlocked(x) && !attunedByQuest.Contains(x)))
                 return aetherytes[0];
         }

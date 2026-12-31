@@ -4,3 +4,4 @@
 - Bug fix: A login queue of more than 5 minutes no longer ends the character list or the trip back after AutoRetainer. -Kage
 - Bug fix: When you have less than the minimum balance set in Knightshopper, Questionable now says so. It used to ask you to check whether Knightshopper was still buying. -Kage
 - Change: When a MappingTheRealm route breaks on the way, Questionable no longer starts the same trip a second time. -Kage
+- Bug fix: When you have accepted a class, job or role quest in a zone the story hasn't opened yet, Questionable now goes on with the main story. It used to keep going back to that quest, also from Priority Quests, where it now shows which aetheryte is locked. -Kage

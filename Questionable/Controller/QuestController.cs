@@ -1847,6 +1847,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         public bool IsHidden(ElementId questId) => controller._questFunctions.IsQuestHidden(questId);
         public bool StillCollecting(ElementId questId) =>
             questId is QuestId id && controller._questFunctions.StillCollecting(id.Value, GetSequence(questId));
+        public bool WaitsForStory(ElementId questId) => controller._questFunctions.StoryLockedAetheryte(questId) != null;
         // The permanent bit stays set from earlier days.
         public bool IsComplete(ElementId questId) => controller._questFunctions.IsPriorityQuestDone(questId);
         public bool IsReadyToAccept(ElementId questId, bool ignoreLevel = false) =>
