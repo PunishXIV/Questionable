@@ -1,3 +1,4 @@
+- Bug fix: If you had Boss Mod Reborn on, Questionable could stop at your first fight with "BossMod.Configuration was not registered yet". It now restarts Boss Mod again after it switches Reborn off, so fights work. -Kage
 - Bug fix: Questionable now lets Gather & Chill gather the Dark Chestnuts for "A Spoonful Less Sugar" and "The Spirit of Hospitality". -Kage
 - Change: Questionable no longer stops Gather & Chill after 5 minutes without gathering. That could end a run that was only waiting for a timed node or for GP. -Kage
 - Bug fix: Questionable no longer cuts off AutoRetainer at the summoning bell, Mogmail or a Lifestream trip to your house or inn while they are still working. -Kage

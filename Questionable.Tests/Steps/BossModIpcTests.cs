@@ -42,11 +42,11 @@ public sealed class BossModIpcTests : IDisposable
     }
 
     [Fact]
-    public void MissingPresetList_IsNotSupported()
+    public void NameTakenByReborn_IsNotSupported()
     {
         Assert.True(_ipc.IsSupported());
 
-        Set("_getActivePresets", new Func<List<string>>(() => throw new IpcNotReadyError("BossMod.Presets.GetActiveList")));
+        Set("_getPreset", new Func<string, string?>(_ => throw new IpcNotReadyError("BossMod.Presets.Get")));
         Assert.False(_ipc.IsSupported());
     }
 
