@@ -1637,7 +1637,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         {
             _stopPolicy.ReportStuckLimit(current.Quest, count - 1);
             _reports.Problem(EProblemKind.Stuck);
-            Stop("Lost the NPC");
+            Stop("Sequence restart limit");
             return;
         }
 

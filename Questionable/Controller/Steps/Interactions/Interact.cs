@@ -90,6 +90,22 @@ internal static class Interact
     internal static bool IsKind(Job job, bool crafter) =>
         crafter ? job is >= Job.CRP and <= Job.CUL : job is Job.MIN or Job.BTN or Job.FSH;
 
+    // Clicks that start the event but change nothing in the quest.
+    internal sealed class EmptyTries
+    {
+        internal const int Max = 10;
+        private string? _progress;
+        private int _count;
+
+        public bool TooMany => _count >= Max;
+
+        public void Add(string? progress)
+        {
+            _count = progress == _progress ? _count + 1 : 1;
+            _progress = progress;
+        }
+    }
+
     internal const int MaxUnmountTries = 3;
 
     internal static bool ShouldUnmount(bool mounted, bool isGatheringPoint, int tries) =>
@@ -174,7 +190,8 @@ internal static class Interact
                 step.TaxiStandId,
                 step.SkipConditions?.StepIf,
                 step.CompletionQuestVariablesFlags,
-                Travel.Leads(sequence, step) ? step.Position : null);
+                Travel.Leads(sequence, step) ? step.Position : null,
+                CanStartOver: sequence.Steps.IndexOf(step) > 0);
         }
     }
 
@@ -189,7 +206,8 @@ internal static class Interact
         SkipStepConditions? SkipConditions = null,
         List<QuestWorkValue?>? CompletionFlags = null,
         Vector3? LeadsFrom = null,
-        bool WentBack = false) : ITask
+        bool WentBack = false,
+        bool CanStartOver = false) : ITask
     {
         public List<QuestWorkValue?> CompletionFlags { get; } = CompletionFlags ?? [];
 
@@ -228,6 +246,7 @@ internal static class Interact
         private bool _walking;
         private bool _bagsFull;
         private int _busyTries;
+        private EmptyTries _emptyTries = new();
         private string? _refused;
         private EInteractionState _interactionState = EInteractionState.None;
         private bool _needsUnmount;
@@ -335,6 +354,13 @@ internal static class Interact
             {
                 _continueAt = DateTime.Now.AddSeconds(0.25);
                 return ETaskResult.StillRunning;
+            }
+
+            // A status from an earlier step can run out on the way (1262).
+            if (Task is { CanStartOver: true, HasCompletionFlags: true } && _emptyTries.TooMany)
+            {
+                logger.LogWarning("Interacting with {DataId} keeps changing nothing, starting the sequence over", Task.DataId);
+                return ETaskResult.RestartSequence;
             }
 
             TriggerInteraction(gameObject);
@@ -573,6 +599,8 @@ internal static class Interact
             {
                 logger.LogInformation("Interaction was most likely triggered");
                 _interactionState = EInteractionState.Confirmed;
+                if (Quest != null)
+                    _emptyTries.Add(gameState.GetQuestProgressInfo(Quest.Id)?.ToString());
             }
         }
 
@@ -630,6 +658,7 @@ internal static class Interact
             _loggedAcceptableJobs = null;
             _unmountTries = 0;
             _busyTries = 0;
+            _emptyTries = new();
             _refused = null;
             _walking = false;
             _untargetableSince = null;
