@@ -224,7 +224,8 @@ export function errorGroup(error: string | null): string | null {
 // One statement: with a separate count, uploads at the same moment could all be left out.
 async function leaveOut(env: Env, code: string): Promise<boolean> {
   const { meta } = await env.DB.prepare(`UPDATE zips SET stored = 0 WHERE code = ?
-    AND (SELECT COUNT(*) FROM zips kept WHERE kept.problem = zips.problem AND kept.stored = 1) > ?`)
+    AND (kind IN ('artisan', 'autoduty', 'feesh', 'gatherchill', 'knightshopper')
+      OR (SELECT COUNT(*) FROM zips kept WHERE kept.problem = zips.problem AND kept.stored = 1) > ?)`)
     .bind(code, ZIPS_PER_PROBLEM).run();
   return meta.changes > 0;
 }
@@ -365,7 +366,7 @@ export async function listZips(env: Env, params: URLSearchParams): Promise<Respo
   }
   const { where, binds } = filters;
   if (!params.has("quest") && !params.has("group")) {
-    where.push("stored = 1");
+    where.push("(stored = 1 OR problem IS NULL)");
   }
   const total = await env.DB.prepare(`SELECT COUNT(*) AS n FROM zips ${where.length > 0 ? `WHERE ${where.join(" AND ")}` : ""}`)
     .bind(...binds).first<number>("n");

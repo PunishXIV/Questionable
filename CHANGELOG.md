@@ -1,18 +1,1 @@
-- Feature: "Allied society combat job" has a new choice, "Lowest level, damage jobs first". It levels your lowest damage job and only takes a tank or healer when no damage job can take the quest. -Kage
-- Bug fix: When you follow someone in a quest and lose them, like in "A Way Forward" and "Take Me to Your Leader", Questionable now talks to them again and has another try. It used to stop or keep waiting. -Kage
-- Bug fix: Questionable no longer stands still at the end of "A Way Forward". It now talks to Jullus once he arrives. -Kage
-- Bug fix: In some quests only one of several people is the right one to talk to, like in "The Will to Live" and "The Search for Lord Hien". Questionable kept trying the first one. It now goes on to the next person. -Kage
-- Bug fix: When you don't have the weapon that "A Dream Fulfilled" and the other anima weapon quests need, Questionable now tells you which one is missing instead of stopping with an error. -Kage
-- Bug fix: In "Unholy Matrimony" and "No-good Zo Ga's Ambition" Questionable could stop on a ledge where it can't see the target, and then the item didn't work. It now goes to a spot where it can see it. -Kage
-- Bug fix: Questionable no longer stops without a route at the objects that hang above the ground in "A Festive People", "The Phantom Village", "Deck the Hut", "Chigoe Cha-cha" and "Flight of the Midges". -Kage
-- Bug fix: In "Cannot Say Neigh" Questionable now rides the horse all the way into the goal. It used to get stuck there. -Kage
-- Bug fix: Some quests want you to weaken an enemy and then use an item on it, like "A Meating Long Overdue" and "Moogles' Marvelous Medicine". Without a path for them, Questionable just killed the enemy. It now uses the item. -Kage
-- Bug fix: Questionable no longer stops with "Nothing to do" at "Proof of Might" and three other quests when you haven't unlocked every aethernet shard in Gridania. -Kage
-- Bug fix: When your character ends up a few steps too far away to talk to someone, Questionable now walks back and tries again. It used to stop with "Too far away to interact". -Kage
-- Bug fix: "Ants in the Pants" no longer loses the quest mount. Questionable now stays on the ground there. -Kage
-- Bug fix: When a quest offers a choice of gear chests, Questionable now picks the one for the role you are playing. It used to take the first one. -Kage
-- Bug fix: The same quest no longer shows up twice under "In your journal". -Kage
-- Change: When you don't have something that a quest wants you to wear, Questionable now says which item it is. It used to show only a number. -Kage
-- Change: Questionable's trips now always use MappingTheRealm's default travel settings, whatever you changed there, including the gil limits. Quests could get stuck without a route because something was turned off. The mount you chose still counts, and so does "Never fly" in Questionable. -Kage
-- Change: A quest no longer shows "Reported issues" just because several players pressed stop at the same step. It now only does when something really went wrong. -Kage
-- Change: On the Plugins page, a plugin that is turned off now has an Enable button. It used to only open the plugin installer. -Kage
+- Bug fix: Questionable now turns your character to the target before it uses a quest item or a skill on it. If the game's "Automatically face target when using action" setting was off, it could stop with "Target is not in range" while standing right at the target, like in "At Full Pelt" and "All about the Eggs". -Kage
