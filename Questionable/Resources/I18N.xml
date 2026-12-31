@@ -2503,6 +2503,15 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Waiting for you to win the fight</Key>
+    <Value lang="en">Waiting for you to win the fight</Value>
+    <Value lang="ja-jp">あなたが戦闘に勝つのを待っています</Value>
+    <Value lang="zh-cn">正在等待你赢得战斗</Value>
+    <Value lang="zh-tw">正在等待你贏得戰鬥</Value>
+    <Value lang="ko">전투에서 이기기를 기다리는 중</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
     <Key>{0} quests loaded</Key>
     <Value lang="en">{0} quests loaded</Value>
     <Value lang="ja-jp">{0} 件のクエストを読み込みました</Value>
@@ -11897,15 +11906,6 @@
     <Value lang="zh-cn">{0} 是当前的战斗插件，但它没有接管这场战斗。请在“插件”页面确认它已安装并加载。</Value>
     <Value lang="zh-tw">{0} 是目前的戰鬥外掛，但它沒有接管這場戰鬥。請在「外掛」頁面確認它已安裝並載入。</Value>
     <Value lang="ko">{0}이(가) 전투 플러그인이지만 이 전투를 맡지 않았습니다. '플러그인' 페이지에서 설치 및 로드되었는지 확인하세요.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/CombatController.cs -->
-    <Key>No combat plugin is set up for this fight. Pick one on the Basics page.</Key>
-    <Value lang="en">No combat plugin is set up for this fight. Pick one on the Basics page.</Value>
-    <Value lang="ja-jp">この戦闘に使う戦闘プラグインが設定されていません。「基本」ページで選択してください。</Value>
-    <Value lang="zh-cn">没有为这场战斗设置战斗插件。请在“基础”页面中选择一个。</Value>
-    <Value lang="zh-tw">沒有為這場戰鬥設定戰鬥外掛。請在「基本」頁面中選擇一個。</Value>
-    <Value lang="ko">이 전투에 사용할 전투 플러그인이 설정되지 않았습니다. '기본' 페이지에서 선택하세요.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/CombatController.cs -->

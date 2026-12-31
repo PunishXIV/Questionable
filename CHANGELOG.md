@@ -12,3 +12,4 @@
 - Change: Questionable no longer stops an AutoRetainer round after 2 hours, and it waits at the summoning bell while AutoRetainer is still busy with something else. -Kage
 - Bug fix: The character list and the trip back after AutoRetainer no longer give up while another plugin is still finishing its work. -Kage
 - Bug fix: Questionable now asks the game only once to leave the party before a quest battle, and no longer tries to change gear that is already on or off. -Kage
+- Change: With the combat plugin set to "None (fight yourself)", Questionable now waits at a fight until you have won it and then goes on. It used to stop there. It also leaves Boss Mod Reborn on, unless Boss Mod runs your quest battles. -Kage
