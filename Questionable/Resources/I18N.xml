@@ -12553,12 +12553,12 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Interactions/EquipRecommended.cs -->
-    <Key>Stylist stayed busy for 30 seconds, so the gear update was skipped this time.</Key>
-    <Value lang="en">Stylist stayed busy for 30 seconds, so the gear update was skipped this time.</Value>
-    <Value lang="ja-jp">Stylistが30秒間ビジー状態だったため、今回は装備の更新をスキップしました。</Value>
-    <Value lang="zh-cn">Stylist 忙碌了 30 秒，本次跳过了装备更新。</Value>
-    <Value lang="zh-tw">Stylist 忙碌了 30 秒，本次略過了裝備更新。</Value>
-    <Value lang="ko">Stylist가 30초 동안 바빠서 이번에는 장비 갱신을 건너뛰었습니다.</Value>
+    <Key>Waiting for Stylist to finish</Key>
+    <Value lang="en">Waiting for Stylist to finish</Value>
+    <Value lang="ja-jp">Stylistの完了を待っています</Value>
+    <Value lang="zh-cn">正在等待 Stylist 完成</Value>
+    <Value lang="zh-tw">正在等待 Stylist 完成</Value>
+    <Value lang="ko">Stylist가 끝나기를 기다리는 중</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Interactions/EquipRecommended.cs -->

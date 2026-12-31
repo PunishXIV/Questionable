@@ -1,3 +1,4 @@
+using System.IO.Pipelines;
 using System.Net;
 using System.Text.Json;
 using Dalamud.Plugin;
@@ -189,6 +190,39 @@ public sealed class PathDataUpdaterLifetimeTests
         Assert.Equal(1, requests);
         Assert.Equal(1, context.Saves);
         Assert.Equal(0, context.Reloads);
+    }
+
+    [Fact]
+    public async Task SlowDownload_Finishes()
+    {
+        var pipe = new Pipe();
+        Task<byte[]> download = Download(pipe, TimeSpan.FromSeconds(2));
+        foreach (byte value in Bundle)
+        {
+            await Task.Delay(700);
+            await pipe.Writer.WriteAsync(new[] { value });
+        }
+        await pipe.Writer.CompleteAsync();
+
+        Assert.Equal(Bundle, await download);
+    }
+
+    [Fact]
+    public async Task StalledDownload_GivesUp()
+    {
+        var pipe = new Pipe();
+        await pipe.Writer.WriteAsync(Bundle);
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => Download(pipe, TimeSpan.FromMilliseconds(100)));
+    }
+
+    private static async Task<byte[]> Download(Pipe pipe, TimeSpan noDataLimit)
+    {
+        using var http = new HttpClient(new Handler((_, _) => Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+        {
+            Content = new StreamContent(pipe.Reader.AsStream()),
+        })));
+        return await PathDataUpdater.DownloadAsync(http, new Uri("https://github.com/bundle.zip"), noDataLimit, CancellationToken.None);
     }
 
     private static readonly byte[] Bundle = [1, 2, 3, 4];

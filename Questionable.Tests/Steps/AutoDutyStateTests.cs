@@ -28,6 +28,24 @@ public sealed class AutoDutyStateTests
         return state.Status;
     }
 
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(true, true)]
+    public void OnlyUnstartedRun_TimesOut(bool stopped, bool needsConfirmation)
+    {
+        var clock = new TestClock();
+        var state = new AutoDutyState(clock);
+        state.BeginRequest(Exercise, false);
+        state.MarkRunRequested();
+        for (int i = 0; i < 10; i++)
+        {
+            clock.Advance(TimeSpan.FromMinutes(1));
+            state.Observe(stopped, Outside with { Idle = false });
+        }
+
+        Assert.Equal(needsConfirmation, state.NeedsConfirmation);
+    }
+
     [Fact]
     public void NoviceExit_CountsAsDone() =>
         Assert.Equal(ExternalOperationStatus.Succeeded, RunAndLeave(exitIsDone: true));
