@@ -34,8 +34,14 @@
       "TerritoryId": 628,
       "Steps": [
         {
-          "Comment": "Clear Mount Rokkon, queue from the Sihisu Falconer here",
-          "InteractionType": "WaitForManualProgress"
+          "InteractionType": "Duty",
+          "DutyOptions": {
+            "ContentFinderConditionId": 945,
+            "Enabled": false,
+            "Notes": [
+              "Boss Mod's fights for this dungeon are unfinished; turn on 'Allow WIP modules' in Boss Mod"
+            ]
+          }
         }
       ]
     },

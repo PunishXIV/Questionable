@@ -2,11 +2,14 @@ namespace Questionable.Controller;
 
 internal static class SetAsideQuests
 {
-    private static readonly Dictionary<ElementId, byte> Quests = [];
+    internal sealed record Entry(byte Sequence, string WaitsFor, Func<bool>? CanContinue);
 
-    public static IReadOnlyDictionary<ElementId, byte> All => Quests;
+    private static readonly Dictionary<ElementId, Entry> Quests = [];
 
-    public static void Add(ElementId questId, byte sequence) => Quests[questId] = sequence;
+    public static IReadOnlyDictionary<ElementId, Entry> All => Quests;
+
+    public static void Add(ElementId questId, byte sequence, string waitsFor, Func<bool>? canContinue = null) =>
+        Quests[questId] = new(sequence, waitsFor, canContinue);
 
     public static bool Remove(ElementId questId) => Quests.Remove(questId);
 
@@ -14,11 +17,12 @@ internal static class SetAsideQuests
 
     public static int Prune(Func<ElementId, byte> sequenceOf)
     {
-        foreach (ElementId questId in Quests.Where(x => sequenceOf(x.Key) != x.Value).Select(x => x.Key).ToList())
+        foreach (ElementId questId in Quests.Where(x => sequenceOf(x.Key) != x.Value.Sequence || x.Value.CanContinue?.Invoke() == true).Select(x => x.Key).ToList())
             Quests.Remove(questId);
         return Quests.Count;
     }
 
     public static bool Contains(ElementId? questId, byte sequence) =>
-        questId != null && Quests.TryGetValue(questId, out byte setAt) && setAt == sequence;
+        questId != null && Quests.TryGetValue(questId, out Entry? entry) && entry.Sequence == sequence &&
+        entry.CanContinue?.Invoke() != true;
 }

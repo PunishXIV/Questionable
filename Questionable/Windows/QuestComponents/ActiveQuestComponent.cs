@@ -321,10 +321,10 @@ internal sealed partial class ActiveQuestComponent
             return;
 
         ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
-        IEnumerable<string> names = SetAsideQuests.All.Keys
-            .Select(x => questRegistry.TryGetQuest(x, out Quest? quest) ? quest.Info.Name : x.ToString());
+        IEnumerable<string> names = SetAsideQuests.All
+            .Select(x => $"{(questRegistry.TryGetQuest(x.Key, out Quest? quest) ? quest.Info.Name : x.Key.ToString())}: {x.Value.WaitsFor}");
         QstWidgets.Tooltip(string.Join("\n", names) + "\n\n" +
-                         _L("These wait on a dungeon, trial or raid AutoDuty won't run. Run it yourself, or click to bring them back."));
+                         _L("These wait on a duty AutoDuty won't run, or on something you have to get first. Click to bring them back."));
         if (ImGui.IsItemClicked())
             SetAsideQuests.Clear();
     }

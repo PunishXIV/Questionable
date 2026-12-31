@@ -504,7 +504,7 @@ public sealed class QuestFunctionsTests
         _catalog.ClassJobQuests.Add((QuestInfo)_catalog.Add(TestQuestInfo.Create(313),
             QuestTestData.Seq(0, new QuestStep { TerritoryId = 128 })).Info);
         if (setAside)
-            SetAsideQuests.Add(new QuestId(313), 0);
+            SetAsideQuests.Add(new QuestId(313), 0, "");
 
         try
         {

@@ -1490,6 +1490,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         if (_gameFunctions.IsOccupied() && provider?.CanUpdateWhileOccupied != true &&
             // Outcome polling resets its grace timer while occupied.
             _taskQueue.CurrentTaskExecutor is not QuestBattle.WaitForOutcomeExecutor &&
+            _taskQueue.CurrentTaskExecutor is not FieldZone.EnterExecutor &&
             _taskQueue.CurrentTaskExecutor is not JobGear.TakeExecutor &&
             _taskQueue.CurrentTaskExecutor is not Mail.TakeExecutor &&
             _taskQueue.CurrentTaskExecutor is not Repair.TakeExecutor)

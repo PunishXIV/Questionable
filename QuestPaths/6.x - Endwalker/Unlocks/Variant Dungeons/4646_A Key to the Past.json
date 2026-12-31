@@ -48,11 +48,13 @@
       "TerritoryId": 141,
       "Steps": [
         {
-          "InteractionType": "WaitForManualProgress",
-          "Comment": "Variant dungeon unsupported:\nLacking boss modules for path 1 bosses",
+          "InteractionType": "Duty",
           "DutyOptions": {
             "ContentFinderConditionId": 868,
-            "Enabled": true
+            "Enabled": false,
+            "Notes": [
+              "Boss Mod's fights for this dungeon are unfinished; turn on 'Allow WIP modules' in Boss Mod"
+            ]
           }
         }
       ]

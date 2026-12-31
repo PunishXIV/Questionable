@@ -21,3 +21,7 @@
 - Change: End dates of seasonal events in the Questionable window now come with the quest path updates, so new ones no longer need a plugin update. -Kage
 - Bug fix: Questionable pauses Pandora's Box "Auto-Mount" again while it runs. Pandora's Box had put its three mount options together under that new name. -Kage
 - Change: In "Always a Bigger Fish", Feesh now catches the 3 dafangshi for you. You used to have to spearfish them yourself. -Kage
+- Change: Questionable now melds the materia that crafting quests and "A Relic Reborn" want, like in "The Lance's Lesson". It only does so when the meld can't fail. You still need the materia and, for "A Relic Reborn", the weapon; Questionable tells you what is missing. -Kage
+- Change: Questionable now enters the Bozjan Southern Front and Zadnor by itself when a quest needs it. It also leaves them, and Eureka, when the next step is somewhere else. The fights inside are still yours. -Kage
+- Change: At the four variant dungeon quests, Questionable now opens the variant dungeon finder. If you allow the dungeon for AutoDuty in the settings, AutoDuty runs it. -Kage
+- Change: Questionable now buys the 3 Superior Enchanted Ink for "Celestial Radiance" with Poetics. -Kage

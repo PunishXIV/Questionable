@@ -34,8 +34,11 @@
       "TerritoryId": 957,
       "Steps": [
         {
-          "Comment": "Clear Aloalo Island, queue from Pasasun",
-          "InteractionType": "WaitForManualProgress"
+          "InteractionType": "Duty",
+          "DutyOptions": {
+            "ContentFinderConditionId": 961,
+            "Enabled": false
+          }
         }
       ]
     },
