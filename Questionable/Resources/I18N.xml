@@ -2655,6 +2655,33 @@
     <Value lang="ko">퀘스트 경로의 현재 단계를 건너뜁니다.</Value>
   </Entry>
   <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ReliquaryComponent.cs -->
+    <Key>Continue with Reliquary</Key>
+    <Value lang="en">Continue with Reliquary</Value>
+    <Value lang="ja-jp">Reliquaryで続ける</Value>
+    <Value lang="zh-cn">用 Reliquary 继续</Value>
+    <Value lang="zh-tw">用 Reliquary 繼續</Value>
+    <Value lang="ko">Reliquary로 계속하기</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ReliquaryComponent.cs -->
+    <Key>Stops Questionable. Reliquary then gets what this relic needs and does its quests.</Key>
+    <Value lang="en">Stops Questionable. Reliquary then gets what this relic needs and does its quests.</Value>
+    <Value lang="ja-jp">Questionableを停止します。その後、Reliquaryがこのレリックに必要なものを集め、クエストを進めます。</Value>
+    <Value lang="zh-cn">停止 Questionable。之后由 Reliquary 获取此遗器所需的物品并完成相关任务。</Value>
+    <Value lang="zh-tw">停止 Questionable。之後由 Reliquary 取得此遺物所需的物品並完成相關任務。</Value>
+    <Value lang="ko">Questionable을 중지합니다. 그런 다음 Reliquary가 이 유물에 필요한 것을 구하고 퀘스트를 진행합니다.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ReliquaryComponent.cs -->
+    <Key>Reliquary didn't start. Open it to see what this relic needs.</Key>
+    <Value lang="en">Reliquary didn't start. Open it to see what this relic needs.</Value>
+    <Value lang="ja-jp">Reliquaryが開始しませんでした。Reliquaryを開いて、このレリックに必要なものを確認してください。</Value>
+    <Value lang="zh-cn">Reliquary 没有启动。请打开它查看此遗器需要什么。</Value>
+    <Value lang="zh-tw">Reliquary 沒有啟動。請打開它查看此遺物需要什麼。</Value>
+    <Value lang="ko">Reliquary가 시작되지 않았습니다. Reliquary를 열어 이 유물에 필요한 것을 확인하세요.</Value>
+  </Entry>
+  <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
     <Key>Show information about '{0}' in Quest Map plugin.</Key>
     <Value lang="en">Show information about '{0}' in Quest Map plugin.</Value>
@@ -7306,6 +7333,15 @@
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
     <Key>Knowing which craft materials your retainers hold (with AutoRetainer)</Key>
     <Value lang="en">Knowing which craft materials your retainers hold (with AutoRetainer)</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
+    <Key>Getting what relic quests need</Key>
+    <Value lang="en">Getting what relic quests need</Value>
+    <Value lang="ja-jp">レリッククエストに必要なものの入手</Value>
+    <Value lang="zh-cn">获取遗器任务所需的物品</Value>
+    <Value lang="zh-tw">取得遺物任務所需的物品</Value>
+    <Value lang="ko">유물 퀘스트에 필요한 것 구하기</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
