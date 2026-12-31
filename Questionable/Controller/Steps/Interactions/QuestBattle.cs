@@ -299,12 +299,19 @@ internal static class QuestBattle
 
     internal sealed class LeavePartyExecutor : TaskExecutor<LeaveParty>
     {
-        protected override bool Start() => TryLeave();
+        private DateTime _waitUntil;
 
-        public override ETaskResult Update()
+        protected override bool Start()
         {
-            return TryLeave() ? ETaskResult.TaskComplete : ETaskResult.StillRunning;
+            _waitUntil = DateTime.Now.AddSeconds(5);
+            return TryLeave();
         }
+
+        // Asked once; the party is only gone a moment later.
+        public override ETaskResult Update() =>
+            InfoProxyCrossRealm.IsLocalPlayerInParty() && DateTime.Now < _waitUntil
+                ? ETaskResult.StillRunning
+                : ETaskResult.TaskComplete;
 
         public unsafe static bool TryLeave()
         {

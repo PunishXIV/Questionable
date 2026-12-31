@@ -136,6 +136,12 @@ internal static class Craft
         ThrowIfHeld(status);
         if (status == ArtisanStatus.Unavailable)
             return true;
+        if (status == ArtisanStatus.Busy)
+        {
+            idleSince = null;
+            return false;
+        }
+
         if (status == ArtisanStatus.Idle)
         {
             idleSince ??= elapsed;
@@ -150,7 +156,8 @@ internal static class Craft
         return false;
     }
 
-    internal sealed class WaitExecutor(ArtisanIpc artisanIpc, ILogger<WaitExecutor> logger) : TaskExecutor<WaitTask>
+    internal sealed class WaitExecutor(ArtisanIpc artisanIpc, ILogger<WaitExecutor> logger)
+        : TaskExecutor<WaitTask>, ITaskExecutor.IDebugStateProvider
     {
         private readonly Stopwatch _elapsed = new();
         private TimeSpan? _idleSince;
@@ -172,8 +179,13 @@ internal static class Craft
             if (status != _lastStatus && status != ArtisanStatus.Idle)
                 logger.LogInformation("Waiting for Artisan to finish ({Status}) before crafting", status);
             _lastStatus = status;
+            // The limit is only for work that never starts, not for the player's own list or Endurance.
+            if (status == ArtisanStatus.Busy)
+                _elapsed.Restart();
             return IsSettled(status, ref _idleSince, _elapsed.Elapsed) ? ETaskResult.TaskComplete : ETaskResult.StillRunning;
         }
+
+        public string? GetDebugState() => _lastStatus == ArtisanStatus.Busy ? _L("Waiting for Artisan to finish") : null;
 
         public override bool ShouldInterruptOnDamage() => false;
     }

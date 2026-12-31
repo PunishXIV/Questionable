@@ -241,7 +241,8 @@ internal sealed class WrathComboModule : ICombatModule, IDisposable
         }
     }
 
-    public void Update(IGameObject nextTarget) => VerifyActive();
+    // CombatController verifies the rotation before every update.
+    public void Update(IGameObject nextTarget) { }
 
     public bool CanAttack(IBattleNpc target) => true;
 

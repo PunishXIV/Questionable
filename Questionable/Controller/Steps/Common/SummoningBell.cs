@@ -214,6 +214,12 @@ internal static class SummoningBell
                 return ETaskResult.TaskComplete;
             }
 
+            if (autoRetainer.IsBusy)
+            {
+                _giveUpAt = DateTime.Now + GiveUpAfter;
+                return ETaskResult.StillRunning;
+            }
+
             if (condition[ConditionFlag.OccupiedSummoningBell])
             {
                 logger.LogInformation("At the summoning bell; switching AutoRetainer on");
@@ -307,6 +313,12 @@ internal static class SummoningBell
 
             if (!_asked)
             {
+                if (autoRetainer.IsBusy)
+                {
+                    _giveUpAt = DateTime.Now + StartTime;
+                    return ETaskResult.StillRunning;
+                }
+
                 if (!Approach(Task.DataIds, gameFunctions, movementController, objectTable, condition, out _) ||
                     !autoRetainer.Withdraw(Task.Items))
                     return ETaskResult.StillRunning;

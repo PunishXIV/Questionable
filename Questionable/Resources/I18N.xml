@@ -4601,15 +4601,6 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/RetainerPass.cs -->
-    <Key>AutoRetainer's pass took over 2 hours; stopped it.</Key>
-    <Value lang="en">AutoRetainer's pass took over 2 hours; stopped it.</Value>
-    <Value lang="ja-jp">AutoRetainerの周回が2時間を超えたため停止しました。</Value>
-    <Value lang="zh-cn">AutoRetainer 的这一轮超过了 2 小时，已将其停止。</Value>
-    <Value lang="zh-tw">AutoRetainer 的這一輪超過了 2 小時，已將其停止。</Value>
-    <Value lang="ko">AutoRetainer 순회가 2시간을 넘어 멈췄습니다.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/RetainerPass.cs -->
     <Key>AutoRetainer is doing one multi-mode pass; questing carries on afterwards.</Key>
     <Value lang="en">AutoRetainer is doing one multi-mode pass; questing carries on afterwards.</Value>
     <Value lang="ja-jp">AutoRetainerがマルチモードを1周しています。終わったらクエストを続けます。</Value>
@@ -5143,14 +5134,6 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/QuestStarter.cs -->
-    <Key>'Jumps and drops' is off in MappingTheRealm, so some quests can't reach their target. Turn it on in its settings, or type /mtr groundjumps on.</Key>
-    <Value lang="en">'Jumps and drops' is off in MappingTheRealm, so some quests can't reach their target. Turn it on in its settings, or type /mtr groundjumps on.</Value>
-    <Value lang="ja-jp">MappingTheRealmの「ジャンプと飛び降り」がオフのため、一部のクエストで目的地に到達できません。MappingTheRealmの設定でオンにするか、/mtr groundjumps on と入力してください。</Value>
-    <Value lang="zh-cn">MappingTheRealm 的“跳跃和下落”已关闭，因此部分任务无法到达目标。请在其设置中开启，或输入 /mtr groundjumps on。</Value>
-    <Value lang="zh-tw">MappingTheRealm 的「跳躍和下落」已關閉，因此部分任務無法到達目標。請在其設定中開啟，或輸入 /mtr groundjumps on。</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/QuestStarter.cs -->
     <Key>Check the external operation before restarting.</Key>
     <Value lang="en">Check the external operation before restarting.</Value>
     <Value lang="ja-jp">再開前に外部操作を確認してください。</Value>
@@ -5422,6 +5405,24 @@
     <Value lang="zh-cn">已停止：“{0}”的序列 {1} 没有路径。请尝试重新加载数据，或通过“卡住了？”报告。</Value>
     <Value lang="zh-tw">已停止：「{0}」的序列 {1} 沒有路徑。請嘗試重新載入資料，或透過「卡住了？」回報。</Value>
     <Value lang="ko">중단: '{0}' 시퀀스 {1}의 경로가 없습니다. '데이터 새로고침'을 하거나 '끼었나요?'로 제보하세요.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/QuestStopPolicy.cs -->
+    <Key>Stopped: still stuck on '{0}'. This quest uses the path in your own Quests folder, which may be out of date. Remove that file, press 'Reload data' and try again.</Key>
+    <Value lang="en">Stopped: still stuck on '{0}'. This quest uses the path in your own Quests folder, which may be out of date. Remove that file, press 'Reload data' and try again.</Value>
+    <Value lang="ja-jp">停止しました: 「{0}」で進行不能です。このクエストは自分のQuestsフォルダーのパスを使用しており、古い可能性があります。そのファイルを削除し、「クエストデータを再読み込み」を押してもう一度お試しください。</Value>
+    <Value lang="zh-cn">已停止：“{0}”仍然卡住。此任务使用的是你自己Quests文件夹中的路径，可能已过时。请删除该文件，按“重新加载任务数据”后再试。</Value>
+    <Value lang="zh-tw">已停止：「{0}」仍然卡住。此任務使用的是你自己Quests資料夾中的路徑，可能已過時。請刪除該檔案，按「重新載入任務資料」後再試。</Value>
+    <Value lang="ko">중단: '{0}'에서 여전히 막혀 있습니다. 이 퀘스트는 내 Quests 폴더의 경로를 사용하며, 오래된 경로일 수 있습니다. 그 파일을 지우고 '데이터 다시 불러오기'를 누른 뒤 다시 시도하세요.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/QuestStopPolicy.cs -->
+    <Key>Stopped: still stuck on '{0}'. Report it with Stuck? if it keeps happening.</Key>
+    <Value lang="en">Stopped: still stuck on '{0}'. Report it with Stuck? if it keeps happening.</Value>
+    <Value lang="ja-jp">停止：「{0}」で進行不能です。続く場合は「スタックしていますか？」で報告してください。</Value>
+    <Value lang="zh-cn">已停止：仍卡在“{0}”。若持续发生，请通过“卡住了？”报告。</Value>
+    <Value lang="zh-tw">已停止：仍卡在「{0}」。若持續發生，請透過「卡住了？」回報。</Value>
+    <Value lang="ko">중단: '{0}'에서 여전히 막혀 있습니다. 계속 그러면 '끼었나요?'로 제보하세요.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/QuestStopPolicy.cs -->
@@ -12807,6 +12808,15 @@
     <Value lang="zh-cn">Artisan 的制作列表已暂停；请继续或取消后重新启动 Questionable</Value>
     <Value lang="zh-tw">Artisan 的製作清單已暫停；請繼續或取消後重新啟動 Questionable</Value>
     <Value lang="ko">Artisan 제작 목록이 일시 중지되어 있습니다. 재개하거나 취소한 뒤 Questionable을 다시 시작하세요</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Shared/Craft.cs -->
+    <Key>Waiting for Artisan to finish</Key>
+    <Value lang="en">Waiting for Artisan to finish</Value>
+    <Value lang="ja-jp">Artisanの完了を待っています</Value>
+    <Value lang="zh-cn">正在等待 Artisan 完成</Value>
+    <Value lang="zh-tw">正在等待 Artisan 完成</Value>
+    <Value lang="ko">Artisan이 끝나기를 기다리는 중</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/Craft.cs -->

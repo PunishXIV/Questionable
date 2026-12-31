@@ -75,12 +75,6 @@ internal static class EquipItem
             if (inventoryManager->GetInventoryContainer(InventoryType.EquippedItems) == null)
                 return null;
 
-            if (IsDone(inventoryManager))
-            {
-                logger.LogInformation("Already equipped {Item}, skipping step", Item.Name.ToString(null, CultureInfo.InvariantCulture));
-                return null;
-            }
-
             foreach (InventoryType sourceInventoryType in SourceInventoryTypes)
             {
                 InventoryContainer* sourceContainer = inventoryManager->GetInventoryContainer(sourceInventoryType);

@@ -5,4 +5,10 @@
 - Bug fix: When you have less than the minimum balance set in Knightshopper, Questionable now says so. It used to ask you to check whether Knightshopper was still buying. -Kage
 - Change: When a MappingTheRealm route breaks on the way, Questionable no longer starts the same trip a second time. -Kage
 - Bug fix: When you have accepted a class, job or role quest in a zone the story hasn't opened yet, Questionable now goes on with the main story. It used to keep going back to that quest, also from Priority Quests, where it now shows which aetheryte is locked. -Kage
-- Bug fix: Questionable no longer clicks the same spot forever when that changes nothing in the quest. It now starts that part of the quest over, up to 3 times. -Kage
+- Bug fix: Questionable no longer clicks the same spot forever when that changes nothing in the quest. It now starts that part of the quest over, up to 3 times, or stops and says it is stuck when there is nothing to start over. -Kage
+- Change: Quests that need a jump now also work when "Jumps and drops" is off in MappingTheRealm. This needs MappingTheRealm 2.0.0.7. -Kage
+- Bug fix: Questionable no longer stops at a quest you have already accepted because your level is too low. It now goes on until the hand-in. -Kage
+- Change: Before crafting, Questionable now waits until Artisan has finished your own list or Endurance. It used to stop after 30 seconds. -Kage
+- Change: Questionable no longer stops an AutoRetainer round after 2 hours, and it waits at the summoning bell while AutoRetainer is still busy with something else. -Kage
+- Bug fix: The character list and the trip back after AutoRetainer no longer give up while another plugin is still finishing its work. -Kage
+- Bug fix: Questionable now asks the game only once to leave the party before a quest battle, and no longer tries to change gear that is already on or off. -Kage

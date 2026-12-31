@@ -425,12 +425,9 @@ internal sealed partial class ActiveQuestComponent
 
     private unsafe void DrawTrackedQuest(IQuestInfo info)
     {
-        if (!questFunctions.prereqCache.ContainsKey(info.QuestId.Value))
-            questFunctions.PopulatePrereqCache(info.QuestId.Value, info);
-        (_, string[]? reasons) = questFunctions.IsQuestLocked(info.QuestId);
         (_, _, string status) = uiUtils.GetQuestStyle(info.QuestId);
-        string tooltip = $"{info.Name} ({info.QuestId})\n" +
-                         (reasons is { Length: > 0 } ? status + "\n  " + string.Join("\n  ", reasons) : status);
+        string[] reasons = status.Contains('\n', StringComparison.Ordinal) ? [] : questFunctions.IsQuestLocked(info.QuestId).reasons ?? [];
+        string tooltip = $"{info.Name} ({info.QuestId})\n{string.Join("\n  ", [status, .. reasons])}";
         if (QstWidgets.ListRow($"Tracked{info.QuestId}", _LF("Lv {0}", info.Level), info.Name,
                 status.Split('\n')[0].TrimEnd(':'), 50f * ImGuiHelpers.GlobalScale, tooltip: tooltip))
             AgentQuestJournal.Instance()->OpenForQuest(info.QuestId.Value, type: 1);
