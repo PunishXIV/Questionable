@@ -13315,6 +13315,7 @@
     <Value lang="ja-jp">Knightshopperは{0}を購入しませんでした：所持額が、他のプラグインからの購入に必要な最低残高を下回っています。Knightshopperでその最低残高を下げてから、Questionableを再開してください。</Value>
     <Value lang="zh-cn">Knightshopper 没有购买 {0}：你的余额低于其中为其他插件购买设置的最低余额。请在 Knightshopper 中调低该最低余额，然后重新启动 Questionable。</Value>
     <Value lang="zh-tw">Knightshopper 沒有購買 {0}：你的餘額低於其中為其他外掛購買設定的最低餘額。請在 Knightshopper 中調低該最低餘額，然後重新啟動 Questionable。</Value>
+    <Value lang="ko">Knightshopper가 {0}을(를) 사지 않았습니다: 보유 금액이 다른 플러그인의 구매에 필요하도록 설정된 최소 잔액보다 적습니다. Knightshopper에서 최소 잔액을 낮춘 뒤 Questionable을 다시 시작하세요.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/Purchase.cs -->
