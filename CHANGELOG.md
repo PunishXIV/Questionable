@@ -13,3 +13,5 @@
 - Bug fix: The character list and the trip back after AutoRetainer no longer give up while another plugin is still finishing its work. -Kage
 - Bug fix: Questionable now asks the game only once to leave the party before a quest battle, and no longer tries to change gear that is already on or off. -Kage
 - Change: With the combat plugin set to "None (fight yourself)", Questionable now waits at a fight until you have won it and then goes on. It used to stop there. It also leaves Boss Mod Reborn on, unless Boss Mod runs your quest battles. -Kage
+- Bug fix: The Questionable window and its settings can now be pinned from the title bar menu. The option was missing. -Kage
+- Bug fix: When your Grand Company rank is higher than a quest needs, the quest's tooltip now shows that you meet it. -Kage
