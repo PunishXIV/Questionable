@@ -25,18 +25,6 @@
       "type": "boolean",
       "description": "If set to false, no priority quest (e.g. class quests) will be done while this is the currently active quest"
     },
-    "IsSeasonalQuest": {
-      "type": "boolean",
-      "description": "Set to true if this is an event quest (e.g. seasonal event)"
-    },
-    "SeasonalQuestExpiry": {
-      "description": "If this is an seasonal (event) quest, the date and time (in UTC) when this quest should no longer be available",
-      "format": "date-time",
-      "type": [
-        "string",
-        "null"
-      ]
-    },
     "Comment": {
       "type": "string"
     },
@@ -468,34 +456,6 @@
         {
           "if": {
             "properties": {
-              "IsSeasonalQuest": {
-                "const": true
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "SeasonalQuestExpiry": {
-                "description": "If this is an seasonal (event) quest, the date and time (in UTC) when this quest should no longer be available",
-                "format": "date-time",
-                "type": [
-                  "string",
-                  "null"
-                ]
-              }
-            }
-          },
-          "else": {
-            "not": {
-              "required": [
-                "SeasonalQuestExpiry"
-              ]
-            }
-          }
-        },
-        {
-          "if": {
-            "properties": {
               "InteractionType": {
                 "const": "Interact"
               }
@@ -505,10 +465,6 @@
             "properties": {
               "PickUpItemId": {
                 "type": "number"
-              },
-              "AllowHighQuality": {
-                "type": "boolean",
-                "description": "If set to true, allows HQ items to be traded/delivered to this NPC. If false or not set, will not auto-confirm the HQ trade prompt."
               }
             },
             "required": [
@@ -1786,10 +1742,6 @@
                   "string"
                 ],
                 "description": "For quest chains (e.g. DT healer role quests) Which quest to do next, given that you meet the required level."
-              },
-              "AllowHighQuality": {
-                "type": "boolean",
-                "description": "If set to true, allows HQ items to be traded/delivered during quest completion. If false or not set, will not auto-confirm the HQ trade prompt."
               }
             }
           }

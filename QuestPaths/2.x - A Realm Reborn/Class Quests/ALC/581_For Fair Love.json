@@ -32,8 +32,7 @@
         {
           "DataId": 1002299,
           "Position": [-103.62651, 41.50014, 120.44341],
-          "InteractionType": "Interact",
-          "AllowHighQuality": true
+          "InteractionType": "Interact"
         }
       ]
     },
@@ -44,8 +43,7 @@
         {
           "DataId": 1003926,
           "Position": [-80.1557, 7.014179, -5.142395],
-          "InteractionType": "Interact",
-          "AllowHighQuality": true
+          "InteractionType": "Interact"
         }
       ]
     },
@@ -56,8 +54,7 @@
         {
           "DataId": 1002299,
           "Position": [-103.62651, 41.50014, 120.44341],
-          "InteractionType": "CompleteQuest",
-          "AllowHighQuality": true
+          "InteractionType": "CompleteQuest"
         }
       ]
     }
