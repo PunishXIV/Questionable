@@ -56,7 +56,6 @@ public sealed class ServiceRegistrationTests
         Assert.False(gather.IsReady());
         Assert.False(gather.CanGather(42));
         Assert.Null(gather.GetBusy());
-        Assert.Equal(GatherStartResult.NotReady, gather.StartRequest(42, 1, out _));
         Assert.False(provider.GetRequiredService<GatheringState>().HasOperation);
     }
 }

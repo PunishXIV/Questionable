@@ -230,8 +230,8 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
         if (_eventInfoComponent.ShouldDraw && QstWidgets.SavedSection(_L("Events"), "Events"))
             _eventInfoComponent.Draw();
 
-        int tasks = _remainingTasksComponent.Tasks.Count;
-        if ((_configuration.Advanced.Debug || _configuration.General.ShowRemainingTasks) && (tasks > 0 || _questController.IsRunning) &&
+        if ((_configuration.Advanced.Debug || _configuration.General.ShowRemainingTasks) &&
+            _remainingTasksComponent.Tasks.Count is var tasks && (tasks > 0 || _questController.IsRunning) &&
             QstWidgets.SavedSection(_L("Remaining tasks"), "RemainingTasks", tasks))
             _remainingTasksComponent.Draw();
 

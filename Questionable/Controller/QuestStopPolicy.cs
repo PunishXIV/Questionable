@@ -314,7 +314,7 @@ internal sealed class QuestStopPolicy
     }
 
     public void ReportOnlySetAsideLeft(int count) =>
-        Print(_LF("Stopped: the {0} quest(s) left wait on a duty AutoDuty won't run. Run it yourself, then press Start.", count));
+        Print(_LF("Stopped: the {0} quest(s) left wait on something you have to do or get. Hover \"set aside\" in the main window to see what.", count));
 
     public void ReportMainScenarioLocked(IQuestInfo quest, int playerLevel)
     {
@@ -354,11 +354,16 @@ internal sealed class QuestStopPolicy
     public void ReportStuckLimit(Quest quest, int retries)
     {
         _logger.LogWarning("Still stuck after {Retries} retries (quest: {QuestId})", retries, quest.Id);
-        PrintError(quest.Source == Quest.ESource.UserDirectory
-                ? _LF("Stopped: still stuck on '{0}' after {1} retries. This quest uses the path in your own Quests folder, which may be out of date. Remove that file, press 'Reload data' and try again.",
-                    quest.Info.Name, retries)
-                : _LF("Stopped: still stuck on '{0}' after {1} retries. Report it with Stuck? if it keeps happening.",
-                    quest.Info.Name, retries), EErrorKind.Step,
+        PrintError((quest.Source == Quest.ESource.UserDirectory, retries) switch
+        {
+            (true, 0) => _LF("Stopped: still stuck on '{0}'. This quest uses the path in your own Quests folder, which may be out of date. Remove that file, press 'Reload data' and try again.",
+                quest.Info.Name),
+            (false, 0) => _LF("Stopped: still stuck on '{0}'. Report it with Stuck? if it keeps happening.", quest.Info.Name),
+            (true, _) => _LF("Stopped: still stuck on '{0}' after {1} retries. This quest uses the path in your own Quests folder, which may be out of date. Remove that file, press 'Reload data' and try again.",
+                quest.Info.Name, retries),
+            _ => _LF("Stopped: still stuck on '{0}' after {1} retries. Report it with Stuck? if it keeps happening.",
+                quest.Info.Name, retries),
+        }, EErrorKind.Step,
             string.Create(CultureInfo.InvariantCulture, $"Still stuck after {retries} retries"));
     }
 

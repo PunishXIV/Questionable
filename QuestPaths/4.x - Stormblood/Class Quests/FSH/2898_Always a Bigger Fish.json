@@ -1,7 +1,6 @@
 ﻿{
   "$schema": "https://qstxiv.github.io/schema/quest-v2.json",
   "Author": "alydev",
-  "$": "Needs spearfishing preset",
   "LastChecked": {"Username": "alydev", "Date": "2026-09-29"},
   "QuestSequence": [
     {
@@ -70,8 +69,13 @@
       "Steps": [
         {
           "Position": [-592.9886, -73.3602, 636.4555],
-          "InteractionType": "Instruction",
-          "Comment": "1. activate Fathom if it is not automatically activated\n2. Catch 8x Ichthyosaur (Large and Extremely Fast) from Lv70 Teeming Waters\n3. 'The shadow of an elusive sea creature lurks somewhere nearby!'\n4. Catch 3x dafangshi (Average and Slow) from Lv70 Swimming Shadows (appears as a glowing node on minimap)"
+          "InteractionType": "Fish",
+          "ItemsToGather": [
+            {
+              "ItemId": 17951,
+              "ItemCount": 3
+            }
+          ]
         },
         {
           "DataId": 1021409,

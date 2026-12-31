@@ -1,12 +1,28 @@
-- Bug fix: When you follow someone in a quest and lose them, like in "A Way Forward" and "Take Me to Your Leader", Questionable now talks to them again and has another try. It used to stop or keep waiting. -Kage
-- Bug fix: When you don't have the weapon that "A Dream Fulfilled" and the other anima weapon quests need, Questionable now tells you which one is missing instead of stopping with an error. -Kage
-- Bug fix: When your character ends up a few steps too far away to talk to someone, Questionable now walks back and tries again. It used to stop with "Too far away to interact". -Kage
-- Bug fix: Objects that hang high above the ground, like in "Chigoe Cha-cha", "Flight of the Midges" and three other quests, no longer stop Questionable. It now goes to the ground below them. -Kage
-- Bug fix: When something blocks the view to the target of a quest item, Questionable now moves to a spot with a clear view. -Kage
-- Bug fix: "Ants in the Pants" no longer loses the quest mount. Questionable now stays on the ground there. -Kage
-- Bug fix: When a quest offers a choice of gear chests, Questionable now picks the one for the role you are playing. It used to take the first one. -Kage
-- Bug fix: Questionable no longer stops with "Nothing to do" at "Proof of Might" and three other quests when you haven't unlocked every aethernet shard in Gridania. -Kage
-- Bug fix: The same quest no longer shows up twice under "In your journal". -Kage
-- Change: Questionable's trips now always use MappingTheRealm's default travel settings, whatever you changed there, including the gil limits. Quests could get stuck without a route because something was turned off. The mount you chose still counts, and so does "Never fly" in Questionable. -Kage
-- Change: A quest no longer shows "Reported issues" just because several players pressed stop at the same step. It now only does when something really went wrong. -Kage
-- Change: On the Plugins page, a plugin that is turned off now has an Enable button. It used to only open the plugin installer. -Kage
+- Bug fix: Questionable now lets Gather & Chill gather the Dark Chestnuts for "A Spoonful Less Sugar" and "The Spirit of Hospitality". -Kage
+- Change: Questionable no longer stops Gather & Chill after 5 minutes without gathering. That could end a run that was only waiting for a timed node or for GP. -Kage
+- Bug fix: Questionable no longer cuts off AutoRetainer at the summoning bell, Mogmail or a Lifestream trip to your house or inn while they are still working. -Kage
+- Bug fix: A login queue of more than 5 minutes no longer ends the character list or the trip back after AutoRetainer. -Kage
+- Bug fix: When you have less than the minimum balance set in Knightshopper, Questionable now says so. -Kage
+- Change: When a MappingTheRealm route breaks on the way, Questionable no longer starts the same trip a second time. -Kage
+- Bug fix: When you have accepted a class, job or role quest in a zone the story hasn't opened yet, Questionable now goes on with the main story instead of going back to that quest. -Kage
+- Bug fix: Questionable no longer clicks the same spot forever when that changes nothing in the quest. It now starts that part of the quest over, or stops and says it is stuck. -Kage
+- Change: Quests that need a jump now also work when "Jumps and drops" is off in MappingTheRealm. This needs MappingTheRealm 2.0.0.7. -Kage
+- Bug fix: Questionable no longer stops at a quest you have already accepted because your level is too low. It now goes on until the hand-in. -Kage
+- Change: Before crafting, Questionable now waits until Artisan has finished your own list or Endurance. It used to stop after 30 seconds. -Kage
+- Change: Questionable no longer stops an AutoRetainer round after 2 hours, and it waits at the summoning bell while AutoRetainer is still busy with something else. -Kage
+- Bug fix: The character list and the trip back after AutoRetainer no longer give up while another plugin is still finishing its work. -Kage
+- Bug fix: Questionable now asks the game only once to leave the party before a quest battle, and no longer tries to change gear that is already on or off. -Kage
+- Change: With the combat plugin set to "None (fight yourself)", Questionable now waits at a fight until you have won it and then goes on. It also leaves Boss Mod Reborn on, unless Boss Mod runs your quest battles. -Kage
+- Bug fix: The Questionable window and its settings can now be pinned from the title bar menu. The option was missing. -Kage
+- Bug fix: When your Grand Company rank is higher than a quest needs, the quest's tooltip now shows that you meet it. -Kage
+- Change: Questionable now waits as long as AutoDuty says it is running. -Kage
+- Change: Questionable now waits until Stylist has finished its own work before it updates your gear. -Kage
+- Bug fix: Quest path updates now also finish on a slow connection. A download that took longer than 30 seconds used to start over. -Kage
+- Change: End dates of seasonal events in the Questionable window now come with the quest path updates, so new ones no longer need a plugin update. -Kage
+- Bug fix: Questionable pauses Pandora's Box "Auto-Mount" again while it runs. -Kage
+- Change: In "Always a Bigger Fish", Feesh now catches the 3 dafangshi for you. You used to have to spearfish them yourself. -Kage
+- Change: Questionable now melds the materia that crafting quests and "A Relic Reborn" want, like in "The Lance's Lesson". It only does so when the meld can't fail. You still need the materia and, for "A Relic Reborn", the weapon; Questionable tells you what is missing. -Kage
+- Change: Questionable now enters the Bozjan Southern Front and Zadnor by itself when a quest needs it. It also leaves them, and Eureka, when the next step is somewhere else. The fights inside are still yours. -Kage
+- Change: At the four variant dungeon quests, Questionable now opens the variant dungeon finder. If you allow the dungeon for AutoDuty in the settings, AutoDuty runs it. -Kage
+- Change: Questionable now buys the 3 Superior Enchanted Ink for "Celestial Radiance" with Poetics. -Kage
+- Change: If you have Reliquary, relic quests that need something it can get now show a "Continue with Reliquary" button. Questionable then stops, and Reliquary gets the items and does the quests. This needs the next Reliquary update. -Kage

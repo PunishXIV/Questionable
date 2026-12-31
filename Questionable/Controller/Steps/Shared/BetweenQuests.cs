@@ -57,8 +57,7 @@ internal static class BetweenQuests
     private static bool IsBusy(ICondition condition, GameFunctions gameFunctions) =>
         condition[ConditionFlag.InCombat] || condition[ConditionFlag.BoundByDuty] ||
         condition[ConditionFlag.BoundByDuty56] || condition[ConditionFlag.BoundByDuty95] ||
-        condition[ConditionFlag.BetweenAreas] || condition[ConditionFlag.BetweenAreas51] ||
-        condition[ConditionFlag.OccupiedInCutSceneEvent] || condition[ConditionFlag.WatchingCutscene] ||
+        condition[ConditionFlag.WatchingCutscene] ||
         condition[ConditionFlag.Crafting] || condition[ConditionFlag.Gathering] ||
         condition[ConditionFlag.Fishing] || gameFunctions.IsOccupied();
 }

@@ -219,6 +219,9 @@ internal sealed class QueueComponent
                     itemToRemove = quest;
                 if (ImGui.IsItemHovered())
                     QstWidgets.Tooltip(_L("Remove from Priority Quests"));
+
+                if (_questFunctions.StoryLockedAetheryte(quest.Id) is { } lockedAetheryte)
+                    ImGui.TextColored(QstTheme.TextMuted, _LF("Aetheryte locked: {0}", AetheryteData.NameOf(lockedAetheryte)));
             }
         }
 

@@ -88,7 +88,7 @@ internal sealed class QuestRecoveryController(
 
     private void FinishRecovery(IQuestRecoveryHost host)
     {
-        if (!host.IsLoggedIn || host.IsZoning || !host.HasPlayer)
+        if (host.IsZoning || !host.HasPlayer)
         {
             _respawnedAt = null;
             return;

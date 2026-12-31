@@ -41,7 +41,6 @@ public sealed class QuestStep
     public uint? PickUpItemId { get; set; }
 
     public bool Disabled { get; set; }
-    public bool? AllowHighQuality { get; set; }
     public EItemQuality ItemQuality { get; set; } = EItemQuality.Any;
     public string? Comment { get; set; }
 

@@ -11,11 +11,7 @@ internal static class CleanUpOtherQuests
             if (step.InteractionType != EInteractionType.CleanUpOtherQuests)
                 return null;
 
-            var priorityQuests = questFunctions.NextPriorityQuests;
-            if (priorityQuests.Count == 0)
-                return null;
-
-            ElementId? priorityQuestId = priorityQuests
+            ElementId? priorityQuestId = questFunctions.NextPriorityQuests
                 .Where(x => x.IsAvailable)
                 .Select(x => x.QuestId)
                 .FirstOrDefault();

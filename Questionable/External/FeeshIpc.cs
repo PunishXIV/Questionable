@@ -87,7 +87,6 @@ internal sealed class FeeshIpc : Ipc, IDisposable
 
     public void PollOperation()
     {
-        RetryRelease();
         if (_operation.Id is not { } id)
             return;
 
@@ -110,7 +109,6 @@ internal sealed class FeeshIpc : Ipc, IDisposable
 
     public void CancelWork()
     {
-        RetryRelease();
         if (!_operation.HasOperation)
             return;
         _operation.Abandon();
@@ -285,7 +283,6 @@ internal sealed class FeeshProvider(FeeshIpc feeshIpc, FishingState operation)
     protected override bool MatchesExecutor(ITaskExecutor? executor) => executor is Fish.Executor;
     protected override void PollOperation() => feeshIpc.PollOperation();
     protected override void CancelWork() => feeshIpc.CancelWork();
-    protected override void ObserveIdle() => feeshIpc.ObserveIdle();
 
     public override bool MayBeMovingCharacter()
     {

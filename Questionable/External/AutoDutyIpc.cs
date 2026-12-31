@@ -91,7 +91,6 @@ internal sealed class AutoDutyProvider : PluginOperationProvider, IDisposable
 
     protected override bool MatchesExecutor(ITaskExecutor? executor) => executor is Duty.StartAutoDutyExecutor;
     protected override void CancelWork() => CancelRun();
-    protected override void ObserveIdle() => PollOperation();
 
     public override bool HandlesPlayerDeath(ITaskExecutor? executor) => HandlesExecutor(executor);
 
@@ -168,11 +167,6 @@ internal sealed class AutoDutyProvider : PluginOperationProvider, IDisposable
         try
         {
             ApplySettings(dutyMode, loot);
-            if (_ipc.GetStopped() != true)
-            {
-                Operation.RequireConfirmation(_LE("AutoDuty started something else during setup; check it before restarting"));
-                throw new TaskException(_LE("AutoDuty became busy during configuration."));
-            }
             Operation.MarkRunRequested();
             _ipc.RunForPlugin(ProfileName, data.TerritoryId, 1, true);
             PollOperation();
@@ -398,8 +392,8 @@ internal sealed class AutoDutyState(TimeProvider? timeProvider = null)
 
             if (game.Available && (game.InQueue || game.Loading))
                 _entryWaitSince = _clock.GetTimestamp();
-            else if (RunRequested && (!ObservedRunning || !EnteredDuty) &&
-                     _clock.GetElapsedTime(_entryWaitSince) >= TimeSpan.FromSeconds(ObservedRunning ? 120 : 15))
+            else if (RunRequested && !ObservedRunning &&
+                     _clock.GetElapsedTime(_entryWaitSince) >= TimeSpan.FromSeconds(15))
                 RequireConfirmation(_LE("AutoDuty didn't enter or queue for the duty; it may have refused the run"));
 
             if (_stoppingSince is { } stopping && _clock.GetElapsedTime(stopping) >= TimeSpan.FromSeconds(15))

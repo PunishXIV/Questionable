@@ -2503,6 +2503,15 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Waiting for you to win the fight</Key>
+    <Value lang="en">Waiting for you to win the fight</Value>
+    <Value lang="ja-jp">あなたが戦闘に勝つのを待っています</Value>
+    <Value lang="zh-cn">正在等待你赢得战斗</Value>
+    <Value lang="zh-tw">正在等待你贏得戰鬥</Value>
+    <Value lang="ko">전투에서 이기기를 기다리는 중</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
     <Key>{0} quests loaded</Key>
     <Value lang="en">{0} quests loaded</Value>
     <Value lang="ja-jp">{0} 件のクエストを読み込みました</Value>
@@ -2599,6 +2608,33 @@
     <Value lang="zh-cn">跳过任务路径的当前步骤。</Value>
     <Value lang="zh-tw">跳過任務路徑的目前步驟。</Value>
     <Value lang="ko">퀘스트 경로의 현재 단계를 건너뜁니다.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ReliquaryComponent.cs -->
+    <Key>Continue with Reliquary</Key>
+    <Value lang="en">Continue with Reliquary</Value>
+    <Value lang="ja-jp">Reliquaryで続ける</Value>
+    <Value lang="zh-cn">用 Reliquary 继续</Value>
+    <Value lang="zh-tw">用 Reliquary 繼續</Value>
+    <Value lang="ko">Reliquary로 계속하기</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ReliquaryComponent.cs -->
+    <Key>Stops Questionable. Reliquary then gets what this relic needs and does its quests.</Key>
+    <Value lang="en">Stops Questionable. Reliquary then gets what this relic needs and does its quests.</Value>
+    <Value lang="ja-jp">Questionableを停止します。その後、Reliquaryがこのレリックに必要なものを集め、クエストを進めます。</Value>
+    <Value lang="zh-cn">停止 Questionable。之后由 Reliquary 获取此遗器所需的物品并完成相关任务。</Value>
+    <Value lang="zh-tw">停止 Questionable。之後由 Reliquary 取得此遺物所需的物品並完成相關任務。</Value>
+    <Value lang="ko">Questionable을 중지합니다. 그런 다음 Reliquary가 이 유물에 필요한 것을 구하고 퀘스트를 진행합니다.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ReliquaryComponent.cs -->
+    <Key>Reliquary didn't start. Open it to see what this relic needs.</Key>
+    <Value lang="en">Reliquary didn't start. Open it to see what this relic needs.</Value>
+    <Value lang="ja-jp">Reliquaryが開始しませんでした。Reliquaryを開いて、このレリックに必要なものを確認してください。</Value>
+    <Value lang="zh-cn">Reliquary 没有启动。请打开它查看此遗器需要什么。</Value>
+    <Value lang="zh-tw">Reliquary 沒有啟動。請打開它查看此遺物需要什麼。</Value>
+    <Value lang="ko">Reliquary가 시작되지 않았습니다. Reliquary를 열어 이 유물에 필요한 것을 확인하세요.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
@@ -4601,15 +4637,6 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/RetainerPass.cs -->
-    <Key>AutoRetainer's pass took over 2 hours; stopped it.</Key>
-    <Value lang="en">AutoRetainer's pass took over 2 hours; stopped it.</Value>
-    <Value lang="ja-jp">AutoRetainerの周回が2時間を超えたため停止しました。</Value>
-    <Value lang="zh-cn">AutoRetainer 的这一轮超过了 2 小时，已将其停止。</Value>
-    <Value lang="zh-tw">AutoRetainer 的這一輪超過了 2 小時，已將其停止。</Value>
-    <Value lang="ko">AutoRetainer 순회가 2시간을 넘어 멈췄습니다.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/RetainerPass.cs -->
     <Key>AutoRetainer is doing one multi-mode pass; questing carries on afterwards.</Key>
     <Value lang="en">AutoRetainer is doing one multi-mode pass; questing carries on afterwards.</Value>
     <Value lang="ja-jp">AutoRetainerがマルチモードを1周しています。終わったらクエストを続けます。</Value>
@@ -5143,14 +5170,6 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/QuestStarter.cs -->
-    <Key>'Jumps and drops' is off in MappingTheRealm, so some quests can't reach their target. Turn it on in its settings, or type /mtr groundjumps on.</Key>
-    <Value lang="en">'Jumps and drops' is off in MappingTheRealm, so some quests can't reach their target. Turn it on in its settings, or type /mtr groundjumps on.</Value>
-    <Value lang="ja-jp">MappingTheRealmの「ジャンプと飛び降り」がオフのため、一部のクエストで目的地に到達できません。MappingTheRealmの設定でオンにするか、/mtr groundjumps on と入力してください。</Value>
-    <Value lang="zh-cn">MappingTheRealm 的“跳跃和下落”已关闭，因此部分任务无法到达目标。请在其设置中开启，或输入 /mtr groundjumps on。</Value>
-    <Value lang="zh-tw">MappingTheRealm 的「跳躍和下落」已關閉，因此部分任務無法到達目標。請在其設定中開啟，或輸入 /mtr groundjumps on。</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/QuestStarter.cs -->
     <Key>Check the external operation before restarting.</Key>
     <Value lang="en">Check the external operation before restarting.</Value>
     <Value lang="ja-jp">再開前に外部操作を確認してください。</Value>
@@ -5425,6 +5444,24 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/QuestStopPolicy.cs -->
+    <Key>Stopped: still stuck on '{0}'. This quest uses the path in your own Quests folder, which may be out of date. Remove that file, press 'Reload data' and try again.</Key>
+    <Value lang="en">Stopped: still stuck on '{0}'. This quest uses the path in your own Quests folder, which may be out of date. Remove that file, press 'Reload data' and try again.</Value>
+    <Value lang="ja-jp">停止しました: 「{0}」で進行不能です。このクエストは自分のQuestsフォルダーのパスを使用しており、古い可能性があります。そのファイルを削除し、「クエストデータを再読み込み」を押してもう一度お試しください。</Value>
+    <Value lang="zh-cn">已停止：“{0}”仍然卡住。此任务使用的是你自己Quests文件夹中的路径，可能已过时。请删除该文件，按“重新加载任务数据”后再试。</Value>
+    <Value lang="zh-tw">已停止：「{0}」仍然卡住。此任務使用的是你自己Quests資料夾中的路徑，可能已過時。請刪除該檔案，按「重新載入任務資料」後再試。</Value>
+    <Value lang="ko">중단: '{0}'에서 여전히 막혀 있습니다. 이 퀘스트는 내 Quests 폴더의 경로를 사용하며, 오래된 경로일 수 있습니다. 그 파일을 지우고 '데이터 다시 불러오기'를 누른 뒤 다시 시도하세요.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/QuestStopPolicy.cs -->
+    <Key>Stopped: still stuck on '{0}'. Report it with Stuck? if it keeps happening.</Key>
+    <Value lang="en">Stopped: still stuck on '{0}'. Report it with Stuck? if it keeps happening.</Value>
+    <Value lang="ja-jp">停止：「{0}」で進行不能です。続く場合は「スタックしていますか？」で報告してください。</Value>
+    <Value lang="zh-cn">已停止：仍卡在“{0}”。若持续发生，请通过“卡住了？”报告。</Value>
+    <Value lang="zh-tw">已停止：仍卡在「{0}」。若持續發生，請透過「卡住了？」回報。</Value>
+    <Value lang="ko">중단: '{0}'에서 여전히 막혀 있습니다. 계속 그러면 '끼었나요?'로 제보하세요.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/QuestStopPolicy.cs -->
     <Key>Stopped: still stuck on '{0}' after {1} retries. This quest uses the path in your own Quests folder, which may be out of date. Remove that file, press 'Reload data' and try again.</Key>
     <Value lang="en">Stopped: still stuck on '{0}' after {1} retries. This quest uses the path in your own Quests folder, which may be out of date. Remove that file, press 'Reload data' and try again.</Value>
     <Value lang="ja-jp">停止しました: 「{0}」は{1}回再試行しても進みません。このクエストは自分のQuestsフォルダーのパスを使用しており、古い可能性があります。そのファイルを削除し、「クエストデータを再読み込み」を押してもう一度お試しください。</Value>
@@ -5442,12 +5479,12 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/QuestStopPolicy.cs -->
-    <Key>Stopped: the {0} quest(s) left wait on a duty AutoDuty won't run. Run it yourself, then press Start.</Key>
-    <Value lang="en">Stopped: the {0} quest(s) left wait on a duty AutoDuty won't run. Run it yourself, then press Start.</Value>
-    <Value lang="ja-jp">停止しました：残りの{0}件のクエストはAutoDutyが実行しないコンテンツ待ちです。自分で攻略してから「開始」を押してください。</Value>
-    <Value lang="zh-cn">已停止：剩余的 {0} 个任务正在等待 AutoDuty 不会运行的副本。请自行完成后点击“开始”。</Value>
-    <Value lang="zh-tw">已停止：剩餘的 {0} 個任務正在等待 AutoDuty 不會執行的副本。請自行完成後點擊「開始」。</Value>
-    <Value lang="ko">중단했습니다: 남은 퀘스트 {0}개가 AutoDuty가 진행하지 않는 임무를 기다리고 있습니다. 직접 진행한 뒤 '시작'을 누르세요.</Value>
+    <Key>Stopped: the {0} quest(s) left wait on something you have to do or get. Hover "set aside" in the main window to see what.</Key>
+    <Value lang="en">Stopped: the {0} quest(s) left wait on something you have to do or get. Hover "set aside" in the main window to see what.</Value>
+    <Value lang="ja-jp">停止しました：残りの{0}件のクエストは、あなたが行うか入手するものを待っています。メイン画面の「保留中」にカーソルを合わせると内容を確認できます。</Value>
+    <Value lang="zh-cn">已停止：剩余的 {0} 个任务需要您先完成或取得某些东西。将鼠标悬停在主窗口的“已暂置”上即可查看。</Value>
+    <Value lang="zh-tw">已停止：剩餘的 {0} 個任務需要您先完成或取得某些東西。將滑鼠停在主視窗的「已暫置」上即可查看。</Value>
+    <Value lang="ko">중단했습니다: 남은 퀘스트 {0}개는 직접 하거나 구해야 하는 것을 기다리고 있습니다. 기본 창의 '미뤄 둠' 위에 마우스를 올리면 내용을 볼 수 있습니다.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/QuestStopPolicy.cs -->
@@ -5538,6 +5575,105 @@
     <Value lang="zh-cn">初学者学堂的课程结束了，但没有获得初学者戒指。将继续进行，本次会话中不会再尝试。</Value>
     <Value lang="zh-tw">初學者學堂的課程結束了，但沒有獲得初學者戒指。將繼續進行，本次工作階段中不會再嘗試。</Value>
     <Value lang="ko">초보자의 집 교육이 새내기 반지 없이 끝났습니다. 계속 진행하며 이번 세션에서는 다시 시도하지 않습니다.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Shared/Meld.cs -->
+    <Key>1 grade I materia of any kind</Key>
+    <Value lang="en">1 grade I materia of any kind</Value>
+    <Value lang="ja-jp">マテリア（グレードI）を種類を問わず1個</Value>
+    <Value lang="zh-cn">任意种类的 1 级魔晶石 1 个</Value>
+    <Value lang="zh-tw">任意種類的 1 級魔晶石 1 個</Value>
+    <Value lang="ko">아무 종류의 1등급 마테리아 1개</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Shared/Meld.cs -->
+    <Key>Couldn't meld {0}. Meld it yourself, then restart Questionable.</Key>
+    <Value lang="en">Couldn't meld {0}. Meld it yourself, then restart Questionable.</Value>
+    <Value lang="ja-jp">{0}にマテリアを装着できませんでした。自分で装着してから、Questionableを再開してください。</Value>
+    <Value lang="zh-cn">无法为{0}镶嵌魔晶石。请自行镶嵌，然后重新启动 Questionable。</Value>
+    <Value lang="zh-tw">無法為{0}鑲嵌魔晶石。請自行鑲嵌，然後重新啟動 Questionable。</Value>
+    <Value lang="ko">{0}에 마테리아를 장착하지 못했습니다. 직접 장착한 뒤 Questionable을 다시 시작하세요.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Shared/Meld.cs -->
+    <Key>Melding isn't unlocked yet. '{0}' unlocks it and needs a crafter at level {1}</Key>
+    <Value lang="en">Melding isn't unlocked yet. '{0}' unlocks it and needs a crafter at level {1}</Value>
+    <Value lang="ja-jp">マテリア装着がまだ開放されていません。「{0}」で開放され、レベル{1}のクラフターが必要です</Value>
+    <Value lang="zh-cn">尚未解锁魔晶石镶嵌。任务“{0}”可以解锁，需要 {1} 级的能工巧匠</Value>
+    <Value lang="zh-tw">尚未解鎖魔晶石鑲嵌。任務「{0}」可以解鎖，需要 {1} 級的能工巧匠</Value>
+    <Value lang="ko">마테리아 장착이 아직 해금되지 않았습니다. '{0}' 퀘스트로 해금되며, 레벨 {1} 제작자가 필요합니다</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Shared/Meld.cs -->
+    <Key>Melding isn't unlocked yet. Unlock it, then restart Questionable.</Key>
+    <Value lang="en">Melding isn't unlocked yet. Unlock it, then restart Questionable.</Value>
+    <Value lang="ja-jp">マテリア装着がまだ開放されていません。開放してから、Questionableを再開してください。</Value>
+    <Value lang="zh-cn">尚未解锁魔晶石镶嵌。请先解锁，然后重新启动 Questionable。</Value>
+    <Value lang="zh-tw">尚未解鎖魔晶石鑲嵌。請先解鎖，然後重新啟動 Questionable。</Value>
+    <Value lang="ko">마테리아 장착이 아직 해금되지 않았습니다. 해금한 뒤 Questionable을 다시 시작하세요.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Shared/Meld.cs -->
+    <Key>Melding {0} could fail, so Questionable leaves it to you. Meld it, then restart Questionable.</Key>
+    <Value lang="en">Melding {0} could fail, so Questionable leaves it to you. Meld it, then restart Questionable.</Value>
+    <Value lang="ja-jp">{0}へのマテリア装着は失敗する可能性があるため、Questionableは行いません。自分で装着してから、Questionableを再開してください。</Value>
+    <Value lang="zh-cn">为{0}镶嵌魔晶石可能会失败，因此 Questionable 交由您处理。请镶嵌后重新启动 Questionable。</Value>
+    <Value lang="zh-tw">為{0}鑲嵌魔晶石可能會失敗，因此 Questionable 交由您處理。請鑲嵌後重新啟動 Questionable。</Value>
+    <Value lang="ko">{0}의 마테리아 장착은 실패할 수 있어 Questionable이 진행하지 않습니다. 직접 장착한 뒤 Questionable을 다시 시작하세요.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Shared/Meld.cs -->
+    <Key>Melding {0} needs a crafter at level {1}</Key>
+    <Value lang="en">Melding {0} needs a crafter at level {1}</Value>
+    <Value lang="ja-jp">{0}へのマテリア装着には、レベル{1}のクラフターが必要です</Value>
+    <Value lang="zh-cn">为{0}镶嵌魔晶石需要 {1} 级的能工巧匠</Value>
+    <Value lang="zh-tw">為{0}鑲嵌魔晶石需要 {1} 級的能工巧匠</Value>
+    <Value lang="ko">{0}에 마테리아를 장착하려면 레벨 {1} 제작자가 필요합니다</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Shared/Meld.cs -->
+    <Key>Setting '{0}' aside: {1}. Questionable carries on with other quests and comes back once that's sorted.</Key>
+    <Value lang="en">Setting '{0}' aside: {1}. Questionable carries on with other quests and comes back once that's sorted.</Value>
+    <Value lang="ja-jp">「{0}」を保留します：{1}。Questionableは他のクエストを進め、解決したら戻ります。</Value>
+    <Value lang="zh-cn">暂时搁置“{0}”：{1}。Questionable 会继续其他任务，解决后再返回。</Value>
+    <Value lang="zh-tw">暫時擱置「{0}」：{1}。Questionable 會繼續其他任務，解決後再返回。</Value>
+    <Value lang="ko">'{0}' 퀘스트를 미뤄 둡니다: {1}. Questionable은 다른 퀘스트를 계속하다가 해결되면 돌아옵니다.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Shared/Meld.cs -->
+    <Key>The melding window for {0} didn't open. Meld it yourself, then restart Questionable.</Key>
+    <Value lang="en">The melding window for {0} didn't open. Meld it yourself, then restart Questionable.</Value>
+    <Value lang="ja-jp">{0}のマテリア装着画面が開きませんでした。自分で装着してから、Questionableを再開してください。</Value>
+    <Value lang="zh-cn">{0}的魔晶石镶嵌窗口没有打开。请自行镶嵌，然后重新启动 Questionable。</Value>
+    <Value lang="zh-tw">{0}的魔晶石鑲嵌視窗沒有開啟。請自行鑲嵌，然後重新啟動 Questionable。</Value>
+    <Value lang="ko">{0}의 마테리아 장착 창이 열리지 않았습니다. 직접 장착한 뒤 Questionable을 다시 시작하세요.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Shared/Meld.cs -->
+    <Key>Unlocking melding first, then back to '{0}'.</Key>
+    <Value lang="en">Unlocking melding first, then back to '{0}'.</Value>
+    <Value lang="ja-jp">先にマテリア装着を開放してから、「{0}」に戻ります。</Value>
+    <Value lang="zh-cn">先解锁魔晶石镶嵌，然后返回“{0}”。</Value>
+    <Value lang="zh-tw">先解鎖魔晶石鑲嵌，然後返回「{0}」。</Value>
+    <Value lang="ko">먼저 마테리아 장착을 해금한 뒤 '{0}' 퀘스트로 돌아갑니다.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Shared/Meld.cs -->
+    <Key>You still need {0}</Key>
+    <Value lang="en">You still need {0}</Value>
+    <Value lang="ja-jp">まだ{0}が必要です</Value>
+    <Value lang="zh-cn">您还需要{0}</Value>
+    <Value lang="zh-tw">您還需要{0}</Value>
+    <Value lang="ko">아직 {0}이(가) 필요합니다</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Interactions/FieldZone.cs -->
+    <Key>Questionable couldn't get you into {0}. Enter it yourself, then start Questionable again.</Key>
+    <Value lang="en">Questionable couldn't get you into {0}. Enter it yourself, then start Questionable again.</Value>
+    <Value lang="ja-jp">Questionableは{0}に入れませんでした。自分で入ってから、Questionableを再開してください。</Value>
+    <Value lang="zh-cn">Questionable 无法带你进入 {0}。请自行进入后重新启动 Questionable。</Value>
+    <Value lang="zh-tw">Questionable 無法帶你進入 {0}。請自行進入後重新啟動 Questionable。</Value>
+    <Value lang="ko">Questionable이 {0}에 입장하지 못했습니다. 직접 입장한 뒤 Questionable을 다시 시작하세요.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Interactions/Duty.cs -->
@@ -7183,6 +7319,15 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
+    <Key>Getting what relic quests need</Key>
+    <Value lang="en">Getting what relic quests need</Value>
+    <Value lang="ja-jp">レリッククエストに必要なものの入手</Value>
+    <Value lang="zh-cn">获取遗器任务所需的物品</Value>
+    <Value lang="zh-tw">取得遺物任務所需的物品</Value>
+    <Value lang="ko">유물 퀘스트에 필요한 것 구하기</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
     <Key>Questionable is built and tested with Boss Mod. Wrath Combo is there for compatibility and testing.</Key>
     <Value lang="en">Questionable is built and tested with Boss Mod. Wrath Combo is there for compatibility and testing.</Value>
     <Value lang="ja-jp">QuestionableはBoss Modで開発・テストしています。Wrath Comboは互換性とテスト用です。</Value>
@@ -8648,12 +8793,12 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
-    <Key>These wait on a dungeon, trial or raid AutoDuty won't run. Run it yourself, or click to bring them back.</Key>
-    <Value lang="en">These wait on a dungeon, trial or raid AutoDuty won't run. Run it yourself, or click to bring them back.</Value>
-    <Value lang="ja-jp">これらはAutoDutyが実行しないダンジョン、討滅戦、レイド待ちです。自分で攻略するか、クリックして戻してください。</Value>
-    <Value lang="zh-cn">这些任务在等待 AutoDuty 不会运行的迷宫、讨伐战或大型任务。请自行完成，或点击将它们恢复。</Value>
-    <Value lang="zh-tw">這些任務在等待 AutoDuty 不會執行的迷宮、討伐戰或大型任務。請自行完成，或點擊將它們恢復。</Value>
-    <Value lang="ko">이 퀘스트들은 AutoDuty가 진행하지 않는 던전, 토벌전, 레이드를 기다리고 있습니다. 직접 진행하거나 눌러서 되돌리세요.</Value>
+    <Key>These wait on a duty AutoDuty won't run, or on something you have to get first. Click to bring them back.</Key>
+    <Value lang="en">These wait on a duty AutoDuty won't run, or on something you have to get first. Click to bring them back.</Value>
+    <Value lang="ja-jp">これらはAutoDutyが実行しないコンテンツ、または先に入手が必要なものを待っています。クリックすると元に戻します。</Value>
+    <Value lang="zh-cn">这些任务在等待 AutoDuty 不会运行的副本，或您需要先取得的东西。点击可将它们恢复。</Value>
+    <Value lang="zh-tw">這些任務在等待 AutoDuty 不會執行的副本，或您需要先取得的東西。點擊可將它們恢復。</Value>
+    <Value lang="ko">이 퀘스트들은 AutoDuty가 진행하지 않는 임무나 먼저 구해야 하는 것을 기다리고 있습니다. 누르면 되돌립니다.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
@@ -10749,6 +10894,7 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/Craft.cs -->
+    <!-- Found in: ../Questionable/Controller/Steps/Shared/Meld.cs -->
     <Key>Getting materials for {0} first.</Key>
     <Value lang="en">Getting materials for {0} first.</Value>
     <Value lang="ja-jp">先に{0}の素材を集めます。</Value>
@@ -11899,15 +12045,6 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/CombatController.cs -->
-    <Key>No combat plugin is set up for this fight. Pick one on the Basics page.</Key>
-    <Value lang="en">No combat plugin is set up for this fight. Pick one on the Basics page.</Value>
-    <Value lang="ja-jp">この戦闘に使う戦闘プラグインが設定されていません。「基本」ページで選択してください。</Value>
-    <Value lang="zh-cn">没有为这场战斗设置战斗插件。请在“基础”页面中选择一个。</Value>
-    <Value lang="zh-tw">沒有為這場戰鬥設定戰鬥外掛。請在「基本」頁面中選擇一個。</Value>
-    <Value lang="ko">이 전투에 사용할 전투 플러그인이 설정되지 않았습니다. '기본' 페이지에서 선택하세요.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/CombatController.cs -->
     <Key>{0} refused to start the fight.</Key>
     <Value lang="en">{0} refused to start the fight.</Value>
     <Value lang="ja-jp">{0}が戦闘の開始を拒否しました。</Value>
@@ -12441,12 +12578,12 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Interactions/EquipRecommended.cs -->
-    <Key>Stylist stayed busy for 30 seconds, so the gear update was skipped this time.</Key>
-    <Value lang="en">Stylist stayed busy for 30 seconds, so the gear update was skipped this time.</Value>
-    <Value lang="ja-jp">Stylistが30秒間ビジー状態だったため、今回は装備の更新をスキップしました。</Value>
-    <Value lang="zh-cn">Stylist 忙碌了 30 秒，本次跳过了装备更新。</Value>
-    <Value lang="zh-tw">Stylist 忙碌了 30 秒，本次略過了裝備更新。</Value>
-    <Value lang="ko">Stylist가 30초 동안 바빠서 이번에는 장비 갱신을 건너뛰었습니다.</Value>
+    <Key>Waiting for Stylist to finish</Key>
+    <Value lang="en">Waiting for Stylist to finish</Value>
+    <Value lang="ja-jp">Stylistの完了を待っています</Value>
+    <Value lang="zh-cn">正在等待 Stylist 完成</Value>
+    <Value lang="zh-tw">正在等待 Stylist 完成</Value>
+    <Value lang="ko">Stylist가 끝나기를 기다리는 중</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Interactions/EquipRecommended.cs -->
@@ -12774,15 +12911,6 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/AbandonQuest.cs -->
-    <Key>Quest abandoned</Key>
-    <Value lang="en">Quest abandoned</Value>
-    <Value lang="ja-jp">クエストを破棄しました</Value>
-    <Value lang="zh-cn">已放弃任务</Value>
-    <Value lang="zh-tw">已放棄任務</Value>
-    <Value lang="ko">퀘스트를 포기했습니다</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/Steps/Shared/AbandonQuest.cs -->
     <Key>AbandonQuest failed, disabling config option and stopping automatic questing.</Key>
     <Value lang="en">AbandonQuest failed, disabling config option and stopping automatic questing.</Value>
     <Value lang="ja-jp">クエストの破棄に失敗したため、設定をオフにして自動クエストを停止します。</Value>
@@ -12807,6 +12935,15 @@
     <Value lang="zh-cn">Artisan 的制作列表已暂停；请继续或取消后重新启动 Questionable</Value>
     <Value lang="zh-tw">Artisan 的製作清單已暫停；請繼續或取消後重新啟動 Questionable</Value>
     <Value lang="ko">Artisan 제작 목록이 일시 중지되어 있습니다. 재개하거나 취소한 뒤 Questionable을 다시 시작하세요</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Shared/Craft.cs -->
+    <Key>Waiting for Artisan to finish</Key>
+    <Value lang="en">Waiting for Artisan to finish</Value>
+    <Value lang="ja-jp">Artisanの完了を待っています</Value>
+    <Value lang="zh-cn">正在等待 Artisan 完成</Value>
+    <Value lang="zh-tw">正在等待 Artisan 完成</Value>
+    <Value lang="ko">Artisan이 끝나기를 기다리는 중</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/Craft.cs -->
@@ -12885,15 +13022,6 @@
     <Value lang="zh-cn">Artisan 未在 15 秒内开始，且制作目标尚未达成；请检查是否有排队的工作后再重新启动</Value>
     <Value lang="zh-tw">Artisan 未在 15 秒內開始，且製作目標尚未達成；請檢查是否有排隊的工作後再重新啟動</Value>
     <Value lang="ko">Artisan이 15초 안에 시작하지 않았고 제작 목표도 채우지 못했습니다. 대기 중인 작업이 있는지 확인한 뒤 다시 시작하세요</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/Steps/Shared/Craft.cs -->
-    <Key>This craft step names no item and the quest has no known required items</Key>
-    <Value lang="en">This craft step names no item and the quest has no known required items</Value>
-    <Value lang="ja-jp">この製作ステップにはアイテムの指定がなく、クエストの必要アイテムも不明です</Value>
-    <Value lang="zh-cn">此制作步骤未指定物品，且任务没有已知的所需物品</Value>
-    <Value lang="zh-tw">此製作步驟未指定物品，且任務沒有已知的所需物品</Value>
-    <Value lang="ko">이 제작 단계에는 아이템이 지정되지 않았고, 퀘스트의 필요 아이템도 알 수 없습니다</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/Craft.cs -->
@@ -13147,15 +13275,6 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/Fish.cs -->
-    <Key>Feesh is not available. Check that WahTools is loaded.</Key>
-    <Value lang="en">Feesh is not available. Check that WahTools is loaded.</Value>
-    <Value lang="ja-jp">Feeshが利用できません。WahToolsが読み込まれているか確認してください。</Value>
-    <Value lang="zh-cn">Feesh 不可用。请确认 WahTools 已加载。</Value>
-    <Value lang="zh-tw">Feesh 無法使用。請確認 WahTools 已載入。</Value>
-    <Value lang="ko">Feesh를 사용할 수 없습니다. WahTools가 로드되었는지 확인하세요.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/Steps/Shared/Fish.cs -->
     <Key>Feesh did not confirm the catch job ({0}): {1}</Key>
     <Value lang="en">Feesh did not confirm the catch job ({0}): {1}</Value>
     <Value lang="ja-jp">Feeshが釣りジョブを確認しませんでした（{0}）：{1}</Value>
@@ -13316,6 +13435,15 @@
     <Value lang="zh-cn">Knightshopper 阻止了购买。请启用其 IPC 权限并将 Questionable 加入允许的插件。</Value>
     <Value lang="zh-tw">Knightshopper 阻止了購買。請啟用其 IPC 權限並將 Questionable 加入允許的外掛。</Value>
     <Value lang="ko">Knightshopper가 구매를 막았습니다. IPC 권한을 켜고 허용된 플러그인에 Questionable을 추가하세요.</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Shared/Purchase.cs -->
+    <Key>Knightshopper didn't buy {0}: you have less than the minimum balance it's set to need before other plugins can buy. Lower that minimum in Knightshopper, then restart Questionable.</Key>
+    <Value lang="en">Knightshopper didn't buy {0}: you have less than the minimum balance it's set to need before other plugins can buy. Lower that minimum in Knightshopper, then restart Questionable.</Value>
+    <Value lang="ja-jp">Knightshopperは{0}を購入しませんでした：所持額が、他のプラグインからの購入に必要な最低残高を下回っています。Knightshopperでその最低残高を下げてから、Questionableを再開してください。</Value>
+    <Value lang="zh-cn">Knightshopper 没有购买 {0}：你的余额低于其中为其他插件购买设置的最低余额。请在 Knightshopper 中调低该最低余额，然后重新启动 Questionable。</Value>
+    <Value lang="zh-tw">Knightshopper 沒有購買 {0}：你的餘額低於其中為其他外掛購買設定的最低餘額。請在 Knightshopper 中調低該最低餘額，然後重新啟動 Questionable。</Value>
+    <Value lang="ko">Knightshopper가 {0}을(를) 사지 않았습니다: 보유 금액이 다른 플러그인의 구매에 필요하도록 설정된 최소 잔액보다 적습니다. Knightshopper에서 최소 잔액을 낮춘 뒤 Questionable을 다시 시작하세요.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/Purchase.cs -->
@@ -13570,24 +13698,6 @@
     <Value lang="zh-cn">AutoDuty 配置失败；空闲时会切换回它的配置文件</Value>
     <Value lang="zh-tw">AutoDuty 設定失敗；閒置時會切換回它的設定檔</Value>
     <Value lang="ko">AutoDuty 설정에 실패했습니다. 대기 중에 프로필을 되돌립니다</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/External/AutoDutyIpc.cs -->
-    <Key>AutoDuty started something else during setup; check it before restarting</Key>
-    <Value lang="en">AutoDuty started something else during setup; check it before restarting</Value>
-    <Value lang="ja-jp">AutoDutyが設定中に別の作業を始めました。再開する前に確認してください</Value>
-    <Value lang="zh-cn">AutoDuty 在配置期间开始了其他工作；重新启动前请检查</Value>
-    <Value lang="zh-tw">AutoDuty 在設定期間開始了其他工作；重新啟動前請檢查</Value>
-    <Value lang="ko">AutoDuty가 설정 중에 다른 작업을 시작했습니다. 다시 시작하기 전에 확인하세요</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/External/AutoDutyIpc.cs -->
-    <Key>AutoDuty became busy during configuration.</Key>
-    <Value lang="en">AutoDuty became busy during configuration.</Value>
-    <Value lang="ja-jp">AutoDutyが設定中にビジー状態になりました。</Value>
-    <Value lang="zh-cn">AutoDuty 在配置期间变为忙碌。</Value>
-    <Value lang="zh-tw">AutoDuty 在設定期間變為忙碌。</Value>
-    <Value lang="ko">AutoDuty가 설정 중에 바빠졌습니다.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/External/AutoDutyIpc.cs -->
@@ -13910,15 +14020,6 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/External/GatherChillIpc.cs -->
-    <Key>Gather &amp; Chill can't gather item {0}</Key>
-    <Value lang="en">Gather &amp; Chill can't gather item {0}</Value>
-    <Value lang="ja-jp">Gather &amp; Chillはアイテム {0} を採集できません</Value>
-    <Value lang="zh-cn">Gather &amp; Chill 无法采集物品 {0}</Value>
-    <Value lang="zh-tw">Gather &amp; Chill 無法採集物品 {0}</Value>
-    <Value lang="ko">Gather &amp; Chill이 아이템 {0}을(를) 채집할 수 없습니다</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/External/GatherChillIpc.cs -->
     <Key>Gather &amp; Chill didn't start gathering {0} ({1}): {2}</Key>
     <Value lang="en">Gather &amp; Chill didn't start gathering {0} ({1}): {2}</Value>
     <Value lang="ja-jp">Gather &amp; Chillが{0}の採集を開始しませんでした（{1}）：{2}</Value>
@@ -13952,15 +14053,6 @@
     <Value lang="zh-cn">Gather &amp; Chill 已结束（{0}），但未完成收藏价值 {3} 的 {1}x {2}：{4}</Value>
     <Value lang="zh-tw">Gather &amp; Chill 已結束（{0}），但未完成收藏價值 {3} 的 {1}x {2}：{4}</Value>
     <Value lang="ko">Gather &amp; Chill이 끝났지만 ({0}) 소장 가치 {3}의 {2} {1}개를 채우지 못했습니다: {4}</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/External/GatherChillIpc.cs -->
-    <Key>Gather &amp; Chill gathered no {0} for {1} minutes, so Questionable stopped it. Gather them yourself or check Gather &amp; Chill, then restart Questionable.</Key>
-    <Value lang="en">Gather &amp; Chill gathered no {0} for {1} minutes, so Questionable stopped it. Gather them yourself or check Gather &amp; Chill, then restart Questionable.</Value>
-    <Value lang="ja-jp">Gather &amp; Chillが{1}分間{0}を1つも採集しなかったため、Questionableが停止しました。自分で採集するかGather &amp; Chillを確認してから、Questionableを再開してください。</Value>
-    <Value lang="zh-cn">Gather &amp; Chill 在 {1} 分钟内没有采集到任何 {0}，因此 Questionable 将其停止。请自行采集或检查 Gather &amp; Chill，然后重新启动 Questionable。</Value>
-    <Value lang="zh-tw">Gather &amp; Chill 在 {1} 分鐘內沒有採集到任何 {0}，因此 Questionable 將其停止。請自行採集或檢查 Gather &amp; Chill，然後重新啟動 Questionable。</Value>
-    <Value lang="ko">Gather &amp; Chill이 {1}분 동안 {0}을(를) 하나도 채집하지 못해 Questionable이 멈췄습니다. 직접 채집하거나 Gather &amp; Chill을 확인한 뒤 Questionable을 다시 시작하세요.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/External/GatherChillIpc.cs -->

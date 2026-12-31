@@ -20,8 +20,7 @@
         {
           "DataId": 1000956,
           "Position": [-52.658936, 42.699993, -160.23505],
-          "InteractionType": "CompleteQuest",
-          "AllowHighQuality": true
+          "InteractionType": "CompleteQuest"
         }
       ]
     }

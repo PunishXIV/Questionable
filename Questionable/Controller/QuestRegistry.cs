@@ -66,6 +66,9 @@ internal sealed class QuestRegistry : IDisposable
     public IReadOnlyList<(uint CfcId, ElementId QuestId, int Sequence)>
         LowPriorityCfcQuests => _lowPriorityCfcQuests;
 
+    // By festival, in UTC.
+    public IReadOnlyDictionary<ushort, DateTime> EventEnds { get; private set; } = new Dictionary<ushort, DateTime>();
+
     public event EventHandler? Reloaded;
 
     public void Reload() => Reload(projectInBackground: false);
@@ -79,6 +82,7 @@ internal sealed class QuestRegistry : IDisposable
         _quests.Clear();
         _cfcSteps.Clear();
         _lowPriorityCfcQuests.Clear();
+        EventEnds = new Dictionary<ushort, DateTime>();
 
         if (!LoadFromBundle())
             _logger.LogWarning("Bundled quests were not loaded, we have no quests!");
@@ -87,6 +91,8 @@ internal sealed class QuestRegistry : IDisposable
         || true
 #endif
         ;
+        if (withProject)
+            LoadProjectEventEnds();
         if (withProject && projectInBackground && GetProjectDirectory() is { } projectDirectory)
             StartProjectLoad(projectDirectory);
         else
@@ -176,6 +182,31 @@ internal sealed class QuestRegistry : IDisposable
 
         DirectoryInfo directory = new(Path.Combine(solutionDirectory.FullName, "QuestPaths"));
         return directory.Exists ? directory : null;
+    }
+
+    private void LoadProjectEventEnds()
+    {
+        if (GetProjectDirectory() is not { } directory)
+            return;
+
+        LoadEventEnds(() =>
+        {
+            using FileStream stream = File.OpenRead(Path.Combine(directory.FullName, PathDataBundle.EventEndsName));
+            return PathDataBundle.ReadEventEnds(stream);
+        });
+    }
+
+    // A mistake in the dates must not cost anyone their quest paths.
+    private void LoadEventEnds(Func<IReadOnlyDictionary<ushort, DateTime>> read)
+    {
+        try
+        {
+            EventEnds = read();
+        }
+        catch (Exception e)
+        {
+            _logger.LogWarning(e, "Could not read the event end dates; using the built-in ones");
+        }
     }
 
     private void StartProjectLoad(DirectoryInfo projectDirectory)
@@ -274,6 +305,8 @@ internal sealed class QuestRegistry : IDisposable
                     manifest.DataVersion, manifest.MinPluginDataFormat, PathDataFormat.CurrentVersion);
                 return false;
             }
+
+            LoadEventEnds(() => PathDataBundle.ReadEventEnds(archive));
 
             int loaded = 0, failed = 0;
             foreach (ZipArchiveEntry entry in archive.Entries)

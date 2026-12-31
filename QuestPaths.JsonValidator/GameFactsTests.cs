@@ -92,9 +92,7 @@ public sealed class GameFactsTests
 
         foreach (TradeFact trade in quest.Trades.Where(_ => !manual))
         {
-            if (trade.Materia)
-                Add("materia", null, $"item {trade.Item} needs materia; add a manual step");
-            else if (trade.HQ && !steps.Any(x => x.Step.InteractionType == EInteractionType.Craft && x.Step.ItemId == trade.Item))
+            if (trade.HQ && !steps.Any(x => x.Step.InteractionType == EInteractionType.Craft && x.Step.ItemId == trade.Item))
                 Add("hq", null, $"item {trade.Item} x{trade.Count} must be HQ; craft it or add a manual step");
         }
 

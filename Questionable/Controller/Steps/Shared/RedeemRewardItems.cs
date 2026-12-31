@@ -91,11 +91,7 @@ internal static class RedeemRewardItems
                 if (seenItemIds.Contains(itemId))
                     continue;
 
-                Item? item = dataManager.GetExcelSheet<Item>()?.GetRow(itemId);
-                if (item == null)
-                    continue;
-
-                ItemReward? redeemable = ItemReward.Create(item.Value, new QuestId(0));
+                ItemReward? redeemable = ItemReward.Create(dataManager.GetExcelSheet<Item>().GetRow(itemId), new QuestId(0));
                 if (redeemable != null)
                     TryAdd(redeemable);
             }

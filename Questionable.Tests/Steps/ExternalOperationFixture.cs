@@ -34,7 +34,7 @@ internal sealed class ExternalOperationFixture : IDisposable
     private readonly AutoDutyProvider _dutyProvider;
 
     public ExternalOperationFixture(IEnumerable<ICombatModule>? combatModules = null,
-        IEnumerable<IOperationProvider>? extraProviders = null)
+        IEnumerable<IOperationProvider>? extraProviders = null, Configuration? configuration = null)
     {
         NoPluginsInstalled.Ensure();
         Framework.IsFrameworkUnloading.Returns(true);
@@ -52,9 +52,9 @@ internal sealed class ExternalOperationFixture : IDisposable
         Movement = new(MappingTheRealm, Client, null!, null!, Objects,
             Framework, new Lazy<OperationCoordinator>(() => Coordinator!), NullLogger<MovementController>.Instance);
         Combat = new(combatModules ?? [], Movement, Substitute.For<ITargetManager>(), Objects,
-            Condition, Client, null!, null!, null!, Framework, new Configuration(), Substitute.For<Dalamud.Plugin.IDalamudPluginInterface>(),
+            Condition, Client, null!, null!, null!, Framework, configuration ?? new(), Substitute.For<Dalamud.Plugin.IDalamudPluginInterface>(),
             NullLogger<CombatController>.Instance);
-        GatheringController = new(Gather, Gathering, Movement, Condition, Substitute.For<IDataManager>());
+        GatheringController = new(Gather, Gathering, Movement, Substitute.For<IDataManager>());
         _dutyProvider = new(AutoDuty, new Configuration(), null!, NullLogger<AutoDutyProvider>.Instance,
             new(), Client, Condition, Substitute.For<IDutyState>(), MappingTheRealm);
         // Out of order on purpose: the coordinator sorts them.
@@ -62,7 +62,7 @@ internal sealed class ExternalOperationFixture : IDisposable
         [
             new CombatCleanupProvider(Combat, BossMod, NullLogger<CombatCleanupProvider>.Instance),
             new FeeshProvider(Feesh, Fishing),
-            new ArtisanProvider(Artisan, Crafting, Condition, NullLogger<ArtisanProvider>.Instance),
+            new ArtisanProvider(Artisan, Crafting, Condition),
             _dutyProvider,
             new GatherChillProvider(Gather, Gathering),
             new KnightshopperProvider(Knightshopper, Purchase, Shops, new(Substitute.For<IDataManager>())),

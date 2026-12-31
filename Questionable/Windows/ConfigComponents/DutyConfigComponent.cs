@@ -33,6 +33,7 @@ internal sealed class DutyConfigComponent : ConfigComponent
             .Select(x => x.Content.ValueNullable)
             .Where(x => x != null)
             .Select(x => x!.Value)
+            .Concat(dataManager.GetExcelSheet<ContentFinderCondition>().Where(x => x.ContentType.RowId == (uint)EContentType.Variant))
             .Select(x => new
             {
                 Expansion = (EExpansionVersion)x.TerritoryType.Value.ExVersion.RowId,
@@ -132,10 +133,7 @@ internal sealed class DutyConfigComponent : ConfigComponent
         if (!DrawFold(headerText, expansion.ToString(), Configuration.Duties.ExpansionHeaderStates))
             return;
 
-        if (!_dutiesByExpansion.TryGetValue(expansion, out List<DutyInfo>? duties))
-            return;
-
-        DrawDutyTable(expansion, duties);
+        DrawDutyTable(expansion, _dutiesByExpansion[expansion]);
     }
 
     private void DrawDutyTable(EExpansionVersion expansion, List<DutyInfo> duties)

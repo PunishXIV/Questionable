@@ -466,17 +466,13 @@ internal sealed class QuestionableIpc : IDisposable
         if (progress == null)
             return null;
 
-        string questId = progress.Quest.Id.ToString();
-        if (string.IsNullOrEmpty(questId))
-            return null;
-
         QuestStep? step = progress.FindStep();
         if (step == null)
             return null;
 
         return new()
         {
-            QuestId = questId,
+            QuestId = progress.Quest.Id.ToString(),
             Sequence = progress.Sequence,
             Step = progress.Step,
             InteractionType = step.InteractionType.ToString(),

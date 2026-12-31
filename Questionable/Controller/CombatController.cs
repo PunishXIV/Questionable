@@ -83,6 +83,7 @@ internal sealed class CombatController : IDisposable
     }
 
     public bool IsRunning => _currentFight != null;
+    public bool PlayerFights => _currentFight is { Module: null };
 
     private static readonly Dictionary<ECombatModule, (string Name, string InternalName)> CombatPlugins = new()
     {
@@ -95,9 +96,9 @@ internal sealed class CombatController : IDisposable
 
     internal static bool CantFight(Job job) => job is >= Job.CRP and <= Job.FSH;
 
-    internal static LocalText NoModuleMessage(ECombatModule picked) => CombatPlugins.TryGetValue(picked, out var plugin)
-        ? _LE("{0} is the combat plugin, but it didn't take this fight. Check that it's installed and loaded on the Plugins page.", plugin.Name)
-        : _LE("No combat plugin is set up for this fight. Pick one on the Basics page.");
+    internal static LocalText NoModuleMessage(ECombatModule picked) =>
+        _LE("{0} is the combat plugin, but it didn't take this fight. Check that it's installed and loaded on the Plugins page.",
+            CombatPlugins[picked].Name);
 
     private void LogNoModule()
     {
@@ -129,24 +130,14 @@ internal sealed class CombatController : IDisposable
         if (_objectTable[0] is IPlayerCharacter player && CantFight((Job)player.ClassJob.RowId))
             throw new NeedsPlayerException(CantFightMessage);
 
-        ICombatModule? combatModule = null;
-        if (combatData.CombatItemUse != null)
-            combatModule = _modules.OfType<ItemUseModule>().FirstOrDefault(x => x.CanHandleFight(combatData));
-        // Combat plugins only use job skills, and those don't work from the armor (2639).
-        combatModule ??= _modules.OfType<MagitekArmorModule>().FirstOrDefault(x => x.CanHandleFight(combatData));
-        combatModule ??= _modules.FirstOrDefault(x => x.CanHandleFight(combatData));
-        if (combatModule == null)
-        {
-            LogNoModule();
-            throw new NeedsPlayerException(NoModuleMessage(_configuration.General.CombatModule));
-        }
-        _logger.LogInformation("Combat module: {CombatModule}", combatModule);
+        ICombatModule? combatModule = _configuration.General.CombatModule == ECombatModule.None ? null : PickModule(combatData);
+        _logger.LogInformation("Combat module: {CombatModule}", combatModule?.ToString() ?? "the player");
 
         // Record cleanup first: a throwing start can still hold resources.
         _pendingCleanup = combatModule;
         try
         {
-            if (!combatModule.Start(combatData))
+            if (combatModule != null && !combatModule.Start(combatData))
                 throw new TaskException(_LE("{0} refused to start the fight.", combatModule.Name));
 
             _currentFight = new()
@@ -171,6 +162,23 @@ internal sealed class CombatController : IDisposable
         }
     }
 
+    private ICombatModule PickModule(CombatData combatData)
+    {
+        ICombatModule? combatModule = null;
+        if (combatData.CombatItemUse != null)
+            combatModule = _modules.OfType<ItemUseModule>().FirstOrDefault(x => x.CanHandleFight(combatData));
+        // Combat plugins only use job skills, and those don't work from the armor (2639).
+        combatModule ??= _modules.OfType<MagitekArmorModule>().FirstOrDefault(x => x.CanHandleFight(combatData));
+        combatModule ??= _modules.FirstOrDefault(x => x.CanHandleFight(combatData));
+        if (combatModule == null)
+        {
+            LogNoModule();
+            throw new NeedsPlayerException(NoModuleMessage(_configuration.General.CombatModule));
+        }
+
+        return combatModule;
+    }
+
     public EStatus Update()
     {
         if (HasPendingCleanup)
@@ -180,7 +188,7 @@ internal sealed class CombatController : IDisposable
 
         try
         {
-            _currentFight.Module.VerifyActive();
+            _currentFight.Module?.VerifyActive();
             return UpdateCurrentFight();
         }
         catch (Exception e)
@@ -250,6 +258,30 @@ internal sealed class CombatController : IDisposable
             }
         }
 
+        if (_currentFight.Module is { } module)
+            UpdateTarget(module);
+
+        if (_condition[ConditionFlag.InCombat])
+        {
+            _wasInCombat = true;
+            return EStatus.InCombat;
+        }
+
+        if (_wasInCombat)
+            return EStatus.Complete;
+
+        bool hasTarget = PlayerFights ? FindNextTarget() != null : _targetManager.Target != null;
+        if (NobodyComes(_currentFight.Data.SpawnType, hasTarget, DateTime.Now - _currentFight.StartedAt, IsCounted(_currentFight.Data), PlayerFights))
+        {
+            _logger.LogInformation("Nothing attacked here, so there is no fight");
+            return EStatus.Complete;
+        }
+
+        return EStatus.InCombat;
+    }
+
+    private void UpdateTarget(ICombatModule module)
+    {
         IGameObject? target = _targetManager.Target;
         if (target != null)
         {
@@ -260,7 +292,7 @@ internal sealed class CombatController : IDisposable
             if (nextTarget != null && nextTarget.Equals(target))
             {
                 if (!IsMovingOrShouldMove(target))
-                    _currentFight!.Module.Update(target);
+                    module.Update(target);
             }
             else if (nextTarget != null)
             {
@@ -281,29 +313,16 @@ internal sealed class CombatController : IDisposable
             else if (_condition[ConditionFlag.InCombat])
                 LogNoTarget();
         }
-
-        if (_condition[ConditionFlag.InCombat])
-        {
-            _wasInCombat = true;
-            return EStatus.InCombat;
-        }
-
-        if (_wasInCombat)
-            return EStatus.Complete;
-
-        if (NobodyComes(_currentFight.Data.SpawnType, _targetManager.Target != null, DateTime.Now - _currentFight.StartedAt, IsCounted(_currentFight.Data)))
-        {
-            _logger.LogInformation("Nothing attacked here, so there is no fight");
-            return EStatus.Complete;
-        }
-
-        return EStatus.InCombat;
     }
 
     // An ambush that starts while still riding in is fought as an interruption and never comes back (939).
     // Only some of the objects a quest lists bring an enemy (1235).
-    internal static bool NobodyComes(EEnemySpawnType spawnType, bool hasTarget, TimeSpan waited, bool counted) =>
-        !hasTarget && (counted ? waited >= SpawnWait : spawnType == EEnemySpawnType.AutoOnEnterArea && waited >= AmbushWait);
+    // A player can win before the step starts counting; enemies out in the field may just be further away.
+    internal static bool NobodyComes(EEnemySpawnType spawnType, bool hasTarget, TimeSpan waited, bool counted, bool playerFights) =>
+        !hasTarget && (counted
+            ? waited >= SpawnWait
+            : waited >= AmbushWait && (spawnType == EEnemySpawnType.AutoOnEnterArea ||
+                                       playerFights && spawnType is not (EEnemySpawnType.OverworldEnemies or EEnemySpawnType.FateEnemies)));
 
     private bool IsCounted(CombatData data) =>
         data.ElementId is { } id && _questFunctions.GetQuestProgressInfo(id) is { } progress &&
@@ -427,9 +446,6 @@ internal sealed class CombatController : IDisposable
 
         if (gameObject is IBattleNpc battleNpc)
         {
-            if (!_currentFight.Module.CanAttack(battleNpc))
-                return (null, "Can't attack");
-
             if (battleNpc.IsDead)
                 return (null, "Dead");
 
@@ -573,9 +589,6 @@ internal sealed class CombatController : IDisposable
 
     private bool IsMovingOrShouldMove(IGameObject gameObject)
     {
-        if (_movementController.IsPathRunning)
-            return true;
-
         if (DateTime.Now > _currentFight!.LastDistanceCheck.AddSeconds(10))
         {
             MoveToTarget(gameObject);
@@ -602,7 +615,7 @@ internal sealed class CombatController : IDisposable
 
         float hitboxOffset = player.HitboxRadius + gameObject.HitboxRadius;
         float actualDistance = Vector3.Distance(player.Position, gameObject.Position);
-        bool movesPlayer = _currentFight?.Module.MovesPlayer == true;
+        bool movesPlayer = _currentFight?.Module?.MovesPlayer == true;
         bool fate = _currentFight?.Data.SpawnType == EEnemySpawnType.FateEnemies;
         if (ModuleWalks(movesPlayer, fate, actualDistance))
             return;
@@ -712,7 +725,8 @@ internal sealed class CombatController : IDisposable
 
     private sealed class CurrentFight
     {
-        public required ICombatModule Module { get; init; }
+        // Without one the player fights.
+        public required ICombatModule? Module { get; init; }
         public required CombatData Data { get; init; }
         public required DateTime StartedAt { get; init; }
         public required DateTime LastDistanceCheck { get; set; }

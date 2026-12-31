@@ -133,12 +133,12 @@
           ],null]
         },
         {
-          "Comment": "#6 1 5",
+          "Comment": "#6 1",
           "DataId": 2003302,
           "Position": [222.79688, -2.7314453, -17.227417],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,null,null,null,[
-            {"High": 1},{"High": 5}
+            {"High": 1}
           ],null]
         },
         {

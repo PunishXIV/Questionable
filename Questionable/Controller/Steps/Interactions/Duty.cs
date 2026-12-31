@@ -329,8 +329,8 @@ internal static class Duty
             if (questController.AutomationType is QuestController.EAutomationType.SingleQuestA or QuestController.EAutomationType.SingleQuestB)
                 throw new NeedsPlayerException(_LE("AutoDuty is disabled or this duty is excluded or unsupported."));
 
-            SetAsideQuests.Add(Task.QuestId, Task.Sequence);
             string duty = territoryData.GetCfc(Task.CfcId)?.Name ?? Task.CfcId.ToString(CultureInfo.InvariantCulture);
+            SetAsideQuests.Add(Task.QuestId, Task.Sequence, duty);
             logger.LogInformation("Setting {QuestId} aside, it waits on {Duty}", Task.QuestId, duty);
             chatGui.Print(_LF("Setting this quest aside: run '{0}' yourself. Questionable carries on with other quests and comes back once it's done.", duty),
                 CommandHandler.MessageTag, CommandHandler.TagColor);

@@ -59,8 +59,7 @@
           "DataId": 1012548,
           "Position": [86.1676, -4.734931, -30.47229],
           "TerritoryId": 419,
-          "InteractionType": "Interact",
-          "AllowHighQuality": true
+          "InteractionType": "Interact"
         }
       ]
     },

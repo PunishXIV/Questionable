@@ -129,7 +129,9 @@ internal static class SummoningBell
             if (!moving && gameFunctions.FindObjectByDataId(Task.Place == Inn ? InnBell : HouseBell) != null)
                 return ETaskResult.TaskComplete;
 
-            if (DateTime.Now > _giveUpAt)
+            if (lifestream.IsBusy)
+                _giveUpAt = DateTime.Now + GiveUpAfter;
+            else if (DateTime.Now > _giveUpAt)
                 throw new TaskException(_LE("Lifestream didn't get you to the bell within {0} minutes", GiveUpAfter.TotalMinutes));
 
             if (!moving && !_asked)
@@ -194,6 +196,7 @@ internal static class SummoningBell
                 if (autoRetainer.IsBusy)
                 {
                     _seenBusy = true;
+                    _giveUpAt = DateTime.Now + GiveUpAfter;
                     return ETaskResult.StillRunning;
                 }
 
@@ -209,6 +212,12 @@ internal static class SummoningBell
                 Finish();
                 pass.BellDone();
                 return ETaskResult.TaskComplete;
+            }
+
+            if (autoRetainer.IsBusy)
+            {
+                _giveUpAt = DateTime.Now + GiveUpAfter;
+                return ETaskResult.StillRunning;
             }
 
             if (condition[ConditionFlag.OccupiedSummoningBell])
@@ -304,6 +313,12 @@ internal static class SummoningBell
 
             if (!_asked)
             {
+                if (autoRetainer.IsBusy)
+                {
+                    _giveUpAt = DateTime.Now + StartTime;
+                    return ETaskResult.StillRunning;
+                }
+
                 if (!Approach(Task.DataIds, gameFunctions, movementController, objectTable, condition, out _) ||
                     !autoRetainer.Withdraw(Task.Items))
                     return ETaskResult.StillRunning;
@@ -316,7 +331,10 @@ internal static class SummoningBell
             }
 
             if (autoRetainer.IsBusy)
+            {
+                _giveUpAt = DateTime.Now + GiveUpAfter;
                 return ETaskResult.StillRunning;
+            }
 
             if (condition[ConditionFlag.OccupiedSummoningBell])
             {

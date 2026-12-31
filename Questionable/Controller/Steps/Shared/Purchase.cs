@@ -71,7 +71,6 @@ internal static class Purchase
         private long? _completedAt;
         private long? _loadingSince;
         private long _lastTry;
-        private bool _fightFirst;
 
         public BuyExecutor(KnightshopperIpc knightshopperIpc, PurchaseState state,
             MovementController movementController, IChatGui? chatGui = null, IDataManager? dataManager = null,
@@ -94,7 +93,6 @@ internal static class Purchase
             _loadingSince = null;
             _vendor = null;
             _stopped = null;
-            _fightFirst = false;
             try
             {
                 return StartBuying();
@@ -154,12 +152,8 @@ internal static class Purchase
             if (!_knightshopperIpc.IsReady())
                 throw NeedsPlayerException.PluginMissing("Knightshopper", _LE("buying quest items"));
 
-            if (_knightshopperIpc.GetBusy() != false)
-                throw new NeedsPlayerException(_LE("Knightshopper is busy or unavailable; finish its current work before buying quest items"));
-
             // Knightshopper's teleport fails in combat (1162).
-            _fightFirst = FightsFirst(_operationId.HasValue, InCombat);
-            if (_fightFirst)
+            if (InCombat)
                 return true;
 
             _movementController.Stop();
@@ -199,6 +193,10 @@ internal static class Purchase
                 KnightshopperIpc.EStartResult.Started => true,
                 _ when WaitsForLoad(result, TimeProvider.System.GetElapsedTime(_loadingSince ??= now)) => true,
                 KnightshopperIpc.EStartResult.EmptyList when CountInInventory(Task) >= Task.ItemCount => false,
+                KnightshopperIpc.EStartResult.Busy => throw new NeedsPlayerException(
+                    _LE("Knightshopper is busy or unavailable; finish its current work before buying quest items")),
+                KnightshopperIpc.EStartResult.BelowCurrencyThreshold => throw new NeedsPlayerException(
+                    _LE("Knightshopper didn't buy {0}: you have less than the minimum balance it's set to need before other plugins can buy. Lower that minimum in Knightshopper, then restart Questionable.", ItemName())),
                 KnightshopperIpc.EStartResult.NotAllowed => throw new TaskException(
                     _LE("Knightshopper blocked the purchase. Enable its IPC permissions and add Questionable to its allowed plugins.")),
                 KnightshopperIpc.EStartResult.InvalidCurrency when Task.Currency == CompanySeals => throw new TaskException(
@@ -220,7 +218,7 @@ internal static class Purchase
 
         private ETaskResult UpdateBuying()
         {
-            if (_operationId == null && (_fightFirst || _loadingSince != null || _vendor != null || _stopped != null))
+            if (_operationId == null)
             {
                 if (_vendor != null && WaitsForVendor(_vendor.IsCompleted, TimeProvider.System.GetElapsedTime(_vendorAsked)))
                     return ETaskResult.StillRunning;
@@ -229,7 +227,7 @@ internal static class Purchase
                 return StartBuying() ? ETaskResult.StillRunning : ETaskResult.TaskComplete;
             }
 
-            if (!_operationId.HasValue || _state.Id != _operationId || _state.NeedsConfirmation)
+            if (_state.Id != _operationId || _state.NeedsConfirmation)
                 throw new TaskException(_state.Block ?? _LE("Knightshopper is no longer buying for Questionable"));
 
             ExternalOperationStatus status = _state.Status;

@@ -14,7 +14,6 @@ internal unsafe sealed class RedoUtil
     private readonly QuestRegistry _questRegistry;
     private readonly ILogger<RedoUtil> _logger;
     private Domain.Quest? _unlockQuest;
-    private bool _warned;
     internal Domain.Quest? UnlockQuest
     {
         get
@@ -25,12 +24,7 @@ internal unsafe sealed class RedoUtil
                 {
                     _logger.LogWarning("UnlockQuest could not be set, retrying on next frame");
                 }
-                _warned = true;
                 return null;
-            }
-            if (_warned)
-            {
-                _warned = false;
             }
             return _unlockQuest;
         }

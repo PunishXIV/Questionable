@@ -14,9 +14,7 @@ internal sealed class PandorasBoxIpc : Ipc, IDisposable
     {
         "Auto-Meditation",
         "Auto-Motif (Out of Combat)",
-        "Auto-Mount After Combat",
-        "Auto-Mount after Gathering",
-        "Auto-Mount on Zone Change",
+        "Auto-Mount",
         "Auto-Peloton",
         "Auto-Sprint in Sanctuaries",
         "Auto-select Turn-ins",
@@ -60,7 +58,7 @@ internal sealed class PandorasBoxIpc : Ipc, IDisposable
         _framework.Update -= OnUpdate;
         IpcInvoke.TryOnFrameworkThread(_framework, () =>
         {
-            _suppression.Update(false, IsInstalled, _getFeatureEnabled, _setFeatureEnabled, force: true);
+            _suppression.Update(false, () => IsInstalled, _getFeatureEnabled, _setFeatureEnabled, force: true);
             if (_suppression.TurnedOff.Count > 0)
                 _logger.LogWarning("Could not restore Pandora's Box features on unload: {Features}",
                     string.Join(", ", _suppression.TurnedOff));
@@ -78,7 +76,7 @@ internal sealed class PandorasBoxIpc : Ipc, IDisposable
         if (!_suppression.HasWork(hasActiveQuest))
             return;
 
-        _suppression.Update(hasActiveQuest, IsInstalled, _getFeatureEnabled, _setFeatureEnabled);
+        _suppression.Update(hasActiveQuest, () => IsInstalled, _getFeatureEnabled, _setFeatureEnabled);
     }
 
     internal sealed class FeatureSuppression(IEnumerable<string> features, ILogger logger, TimeProvider? timeProvider = null)
@@ -98,7 +96,7 @@ internal sealed class PandorasBoxIpc : Ipc, IDisposable
         public bool HasWork(bool hasActiveQuest) =>
             hasActiveQuest != _runActive || (hasActiveQuest ? _unchecked.Count > 0 : _turnedOff.Count > 0);
 
-        public void Update(bool hasActiveQuest, bool providerInstalled, Func<string, bool?> isEnabled,
+        public void Update(bool hasActiveQuest, Func<bool> isInstalled, Func<string, bool?> isEnabled,
             Action<string, bool> setEnabled, bool force = false)
         {
             if (hasActiveQuest != _runActive)
@@ -114,8 +112,14 @@ internal sealed class PandorasBoxIpc : Ipc, IDisposable
             HashSet<string> pending = hasActiveQuest ? _unchecked : _turnedOff;
             bool waitingToRetry = !force && _lastFailureAt is { } failedAt &&
                                   _clock.GetElapsedTime(failedAt) < RetryInterval;
-            if (pending.Count == 0 || !providerInstalled || waitingToRetry)
+            if (pending.Count == 0 || waitingToRetry)
                 return;
+
+            if (!isInstalled())
+            {
+                _lastFailureAt = _clock.GetTimestamp();
+                return;
+            }
 
             foreach (string feature in pending.ToList())
             {

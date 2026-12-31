@@ -46,8 +46,15 @@ internal sealed class PluginSwitch : IDisposable
 
     private bool TurnedOn => _configuration.BossModOnIn == Environment.ProcessId;
 
+    // Quest battles can use Boss Mod while the player does the other fights.
+    private bool NeedsBossMod => _configuration.General.CombatModule != ECombatModule.None ||
+                                 _configuration.SinglePlayerDuties.RunSoloInstancesWithBossMod;
+
     public bool PrepareBossMod()
     {
+        if (!NeedsBossMod)
+            return true;
+
         bool rebornLoaded = IsLoaded(Reborn);
         bool bossModOff = !IsLoaded(BossMod) || _bossModOffAt != DateTime.MinValue;
         if (DateTime.Now - _rebornOffAt < SwitchWait || (!rebornLoaded && !(bossModOff && SwitchedOff(Reborn))))
@@ -110,7 +117,7 @@ internal sealed class PluginSwitch : IDisposable
             if (IsLoaded(WigglyQuest))
                 SwitchOff(WigglyQuest, _L("WigglyQuest is switched off while Questionable runs; it comes back on when Questionable stops."));
 
-            if (RepairsBossMod(IsLoaded(BossMod), !_bossMod.IsSupported(), _reloading, DateTime.Now - _repairedAt))
+            if (NeedsBossMod && RepairsBossMod(IsLoaded(BossMod), !_bossMod.IsSupported(), _reloading, DateTime.Now - _repairedAt))
             {
                 _logger.LogWarning("Boss Mod is loaded but its IPC is gone, reloading it");
                 _commandManager.ProcessCommand("/xldisableplugintemp \"BossMod\"");

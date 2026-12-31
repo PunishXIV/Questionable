@@ -34,7 +34,6 @@ internal sealed class YesNoChoiceHandler : IDisposable
     private readonly Regex _ticketRegex;
     private bool _ticketHintShown;
     private readonly Regex _hqTradeRegex;
-    private readonly Regex _fcInviteRegex;
     private readonly Regex[] _overCapRegexes;
     private QuestBattleConfirmation? _questBattleConfirmation;
 
@@ -79,7 +78,6 @@ internal sealed class YesNoChoiceHandler : IDisposable
 
         _ticketRegex = dataManager.GetRegex<Addon>(102686, addon => addon.Text, pluginLog)!;
         _hqTradeRegex = dataManager.GetRegex<Addon>(102434, addon => addon.Text, pluginLog)!;
-        _fcInviteRegex = dataManager.GetRegex<Addon>(2873, addon => addon.Text, pluginLog)!;
         _overCapRegexes = new uint[] { 4474, 4605, 4606, 4607, 4609, 5451, 5452, 5648, 5841, 12579, 13481 }
             .Select(row => dataManager.GetRegex<Addon>(row, addon => addon.Text, pluginLog))
             .OfType<Regex>()

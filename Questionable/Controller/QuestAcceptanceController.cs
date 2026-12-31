@@ -61,10 +61,10 @@ internal sealed class QuestAcceptanceController(Configuration configuration)
         return true;
     }
 
-    public bool ShouldStop(ElementId questId, bool isAccepted, bool isManual, out bool configStop)
+    public bool ShouldStop(ElementId questId, bool isAccepted, out bool configStop)
     {
         configStop = false;
-        if (isManual || !isAccepted)
+        if (!isAccepted)
             return false;
 
         configStop = configuration.Stop.Enabled &&

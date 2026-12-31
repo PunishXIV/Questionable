@@ -39,10 +39,6 @@ internal sealed class GatherChillIpc : Ipc, IDisposable
             return GatherStartResult.Busy;
         if (itemId == 0 || additionalCount <= 0)
             return GatherStartResult.Invalid;
-        if (!IsReady())
-            return GatherStartResult.NotReady;
-        if (GetBusy() != false)
-            return GatherStartResult.Busy;
 
         Guid id = _operation.BeginRequest();
         try
@@ -161,7 +157,6 @@ internal sealed class GatherChillProvider(GatherChillIpc gatherChillIpc, Gatheri
     protected override bool MatchesExecutor(ITaskExecutor? executor) => executor is Gather.Executor;
     protected override void PollOperation() => gatherChillIpc.PollOperation();
     protected override void CancelWork() => gatherChillIpc.CancelWork();
-    protected override void ObserveIdle() => gatherChillIpc.ObserveIdle();
 
     public override bool MayBeMovingCharacter()
     {
@@ -200,12 +195,8 @@ internal sealed class GatheringController(
     GatherChillIpc gatherChillIpc,
     GatheringState operation,
     MovementController movementController,
-    ICondition condition,
     IDataManager dataManager)
 {
-    // Gather & Chill can circle nodes it never finds valid.
-    internal static readonly TimeSpan NoProgressLimit = TimeSpan.FromMinutes(5);
-
     public enum EStatus
     {
         Gathering,
@@ -214,8 +205,6 @@ internal sealed class GatheringController(
 
     private Request? _request;
     private long? _shortSince;
-    private long _progressSince;
-    private int _lastCount;
 
     public bool Start(Request request, out Guid? id)
     {
@@ -230,19 +219,15 @@ internal sealed class GatheringController(
 
         if (!gatherChillIpc.IsReady())
             throw NeedsPlayerException.PluginMissing("Gather & Chill", _LE("gathering"));
-        if (gatherChillIpc.GetBusy() != false)
-            throw new NeedsPlayerException(_LE("Gather & Chill is busy or unavailable; finish its current work before gathering quest items"));
-        if (!gatherChillIpc.CanGather(request.ItemId))
-            throw new TaskException(_LE("Gather & Chill can't gather item {0}", request.ItemId));
 
         movementController.Stop();
         _request = request;
         _shortSince = null;
-        _progressSince = TimeProvider.System.GetTimestamp();
-        _lastCount = GetItemCount(request);
         GatherStartResult result = gatherChillIpc.StartRequest(request.ItemId, remaining, out string message);
         if (result is GatherStartResult.Started or GatherStartResult.Uncertain)
             id = operation.Id;
+        if (result == GatherStartResult.Busy)
+            throw new NeedsPlayerException(_LE("Gather & Chill is busy or unavailable; finish its current work before gathering quest items"));
         if (result != GatherStartResult.Started)
             throw new TaskException(_LE("Gather & Chill didn't start gathering {0} ({1}): {2}", request.ItemId, result, message));
         return true;
@@ -255,10 +240,7 @@ internal sealed class GatheringController(
         if (operation.NeedsConfirmation || operation.IsAbandoned)
             throw new TaskException(operation.Block!.Value);
         if (!operation.IsFinished)
-        {
-            CheckProgress(_request);
             return EStatus.Gathering;
-        }
 
         Request request = _request;
         ExternalOperationStatus status = operation.Status;
@@ -285,28 +267,6 @@ internal sealed class GatheringController(
 
         throw new TaskException(_LE("Gather & Chill ended ({0}) without completing {1}x {2} at collectability {3}: {4}", status, request.Quantity, request.ItemId, request.Collectability, message));
     }
-
-    private void CheckProgress(Request request)
-    {
-        int count = GetItemCount(request);
-        bool gathering = condition[ConditionFlag.Gathering];
-        if (count > _lastCount || gathering)
-        {
-            _lastCount = count;
-            _progressSince = TimeProvider.System.GetTimestamp();
-            return;
-        }
-
-        if (!IsStalled(TimeProvider.System.GetElapsedTime(_progressSince), gathering))
-            return;
-
-        gatherChillIpc.CancelWork();
-        _request = null;
-        throw new NeedsPlayerException(_LE("Gather & Chill gathered no {0} for {1} minutes, so Questionable stopped it. Gather them yourself or check Gather & Chill, then restart Questionable.", ItemName(request.ItemId), NoProgressLimit.TotalMinutes));
-    }
-
-    internal static bool IsStalled(TimeSpan sinceProgress, bool gathering) =>
-        !gathering && sinceProgress >= NoProgressLimit;
 
     // Gather & Chill reports a full bag as having nothing left to gather (2009).
     internal static bool NeedsBagSpace(ExternalOperationStatus status, int freeSlots) =>

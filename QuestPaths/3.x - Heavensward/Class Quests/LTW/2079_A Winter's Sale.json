@@ -42,8 +42,7 @@
         {
           "DataId": 1012538,
           "Position": [-259.083, -20.034918, -84.397705],
-          "InteractionType": "Interact",
-          "AllowHighQuality": true
+          "InteractionType": "Interact"
         }
       ]
     },

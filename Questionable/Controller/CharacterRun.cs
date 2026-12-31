@@ -262,6 +262,9 @@ internal sealed class CharacterRun : IDisposable
                 break;
 
             case EState.Switching:
+                if (_lifestream.IsLoggingIn(_clientState))
+                    _deadline = now + Timeout;
+
                 if (!IsCurrent(target) || !IsPlayerReady())
                     return;
 
@@ -273,10 +276,10 @@ internal sealed class CharacterRun : IDisposable
                 break;
 
             case EState.Starting:
-                if (!IsCurrent(target) || !IsPlayerReady() || !_questController.CanPrepareQuestTasks())
+                if (!IsCurrent(target) || !IsPlayerReady())
                     break;
 
-                if (_configShare.IsBusy || _lifestream.IsBusy)
+                if (!_questController.CanPrepareQuestTasks() || _configShare.IsBusy || _lifestream.IsBusy)
                 {
                     _deadline = now + Timeout;
                     break;

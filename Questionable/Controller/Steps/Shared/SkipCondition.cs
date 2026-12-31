@@ -403,16 +403,6 @@ internal static class SkipCondition
                 return true;
             }
 
-            if (step is
-                {
-                    Aetheryte: { } favoredAetheryte, InteractionType: EInteractionType.RegisterFreeOrFavoredAetheryte
-                } &&
-                aetheryteFunctions.CanRegisterFreeOrFavored(favoredAetheryte) is AetheryteRegistrationResult.NotPossible)
-            {
-                logger.LogInformation("Skipping step, already registered all possible free or favored aetherytes");
-                return true;
-            }
-
             if (skipConditions.AetheryteLocked != null &&
                 !aetheryteFunctions.IsAetheryteUnlocked(skipConditions.AetheryteLocked.Value))
             {
@@ -473,8 +463,7 @@ internal static class SkipCondition
             QuestProgressInfo? questWork = questFunctions.GetQuestProgressInfo(elementId);
             if (questWork != null)
             {
-                if (QuestWorkUtils.HasCompletionFlags(step.CompletionQuestVariablesFlags) &&
-                    QuestWorkUtils.Matches(step.CompletionQuestVariablesFlags, questWork))
+                if (QuestWorkUtils.Matches(step.CompletionQuestVariablesFlags, questWork))
                 {
                     logger.LogInformation("Skipping step, as quest variables match (step is complete)");
                     return true;
@@ -489,13 +478,10 @@ internal static class SkipCondition
                     }
                 }
 
-                if (step is { RequiredQuestVariables: { } requiredQuestVariables })
+                if (!QuestWorkUtils.MatchesRequired(step.RequiredQuestVariables, questWork, logger))
                 {
-                    if (!QuestWorkUtils.MatchesRequired(requiredQuestVariables, questWork, logger))
-                    {
-                        logger.LogInformation("Skipping step, as required variables do not match");
-                        return true;
-                    }
+                    logger.LogInformation("Skipping step, as required variables do not match");
+                    return true;
                 }
 
                 if (step is { RequiredQuestAcceptedJob.Count: > 0 })

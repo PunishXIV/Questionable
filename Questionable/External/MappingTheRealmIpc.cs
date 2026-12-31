@@ -9,7 +9,6 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     [EzIPC("ApiVersion")] private readonly Func<int> _apiVersion = null!;
     [EzIPC("IsReady")] private readonly Func<bool> _isReady = null!;
     [EzIPC("GetMeshStatus")] private readonly Func<(uint TerritoryId, bool GroundReady, bool FlightReady, bool JumpsReady, bool IsBuilding, float Progress)> _getMeshStatus = null!;
-    [EzIPC("GetJumpsEnabled")] private readonly Func<bool> _getJumpsEnabled = null!;
     [EzIPC("IsMoving")] private readonly Func<bool> _isMoving = null!;
     [EzIPC("IsPathfinding")] private readonly Func<bool> _isPathfinding = null!;
     [EzIPC("IsPathing")] private readonly Func<bool> _isPathing = null!;
@@ -41,7 +40,6 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     internal const uint RouletteMount = uint.MaxValue;
     internal const string UnknownLocation = "UnknownLocation";
     internal const string TargetNotLoaded = "TargetNotLoaded";
-    internal const string RouteBroke = "Failed";
     internal const string NoRoute = "NoRoute";
     private const string CodeKey = "MappingTheRealm.Code";
 
@@ -99,8 +97,7 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     public (bool GroundReady, float Progress)? GetMeshBuild() => IpcInvoke.SafeFunc<(bool, float)?>(
         () => _getMeshStatus() is { IsBuilding: true } status ? (status.GroundReady, status.Progress) : null, null);
 
-    public bool AreJumpsOff() => IpcInvoke.SafeFunc(() => !_getJumpsEnabled(), false);
-    public bool LacksJumps() => IpcInvoke.SafeFunc(() => _getJumpsEnabled() && !_getMeshStatus().JumpsReady, false);
+    public bool LacksJumps() => IpcInvoke.SafeFunc(() => !_getMeshStatus().JumpsReady, false);
 
     public Task BuildJumps()
     {

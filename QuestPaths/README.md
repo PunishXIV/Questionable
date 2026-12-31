@@ -35,3 +35,11 @@ Generally, the folder name is derived from SE's classification of quests.
 ### Dawntrail
 
 - `MSQ`: `KinGm@` with `@` being the letter used as part of the folder name
+
+## Event end dates
+
+`event-ends.json` holds the end date behind "ends in ..." for seasonal events. It is part of the path download, so a new
+date reaches players without a plugin release.
+
+- The number is the game's event number. While the event runs, `/qst festivals` shows it before the brackets.
+- The date is in UTC and must end with `Z`. Events end at `14:59:00Z`, just before the daily reset.

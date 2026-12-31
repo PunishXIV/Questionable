@@ -23,9 +23,23 @@ public sealed class EventInfoComponentTests
     {
         DateTime ends = new(2026, 12, 9, 14, 59, 0, DateTimeKind.Utc);
         var gameEvent = Assert.Single(EventInfoComponent.GetEvents([Seasonal(4796, 147)], [(147, 0)], _ => null, _ => true,
-            x => x == 147 ? new EventInfoComponent.EventDetails("FFXVI", ends) : null));
+            x => x == 147 ? new EventInfoComponent.EventDetails("FFXVI", ends) : null, NoEnds));
 
         Assert.Equal("FFXVI", gameEvent.Name);
+        Assert.Equal(ends, gameEvent.EndsAtUtc);
+    }
+
+    [Theory]
+    [InlineData(147, "FFXVI")]
+    [InlineData(148, "Quest 4796")]
+    public void DownloadedEnd_WinsOverBuiltIn(ushort festival, string name)
+    {
+        DateTime ends = new(2027, 12, 9, 14, 59, 0, DateTimeKind.Utc);
+        var gameEvent = Assert.Single(EventInfoComponent.GetEvents([Seasonal(4796, festival)], [(festival, 0)], _ => null, _ => true,
+            x => x == 147 ? new EventInfoComponent.EventDetails("FFXVI", ends.AddYears(-1)) : null,
+            new Dictionary<ushort, DateTime> { [festival] = ends }));
+
+        Assert.Equal(name, gameEvent.Name);
         Assert.Equal(ends, gameEvent.EndsAtUtc);
     }
 
@@ -93,6 +107,8 @@ public sealed class EventInfoComponentTests
         Assert.Equal([1, 2], active);
     }
 
+    private static readonly Dictionary<ushort, DateTime> NoEnds = [];
+
     private static QuestInfo Seasonal(ushort id, ushort festival, ushort begin = 0, ushort end = 1, ushort? previous = null) =>
         TestQuestInfo.Create(id, previous: previous is { } p ? [new PreviousQuestInfo(new QuestId(p))] : [])
             .With(nameof(QuestInfo.IsSeasonalEvent), true)
@@ -106,7 +122,7 @@ public sealed class EventInfoComponentTests
     private static List<EventInfoComponent.Event> Events((ushort, ushort)[] festivals, ushort[] done, params QuestInfo[] quests) =>
         EventInfoComponent.GetEvents(quests.Where(x => x.IsSeasonalEvent), festivals,
             x => quests.FirstOrDefault(y => y.QuestId.Equals(x)),
-            x => done.Contains(x.QuestId.Value), _ => null);
+            x => done.Contains(x.QuestId.Value), _ => null, NoEnds);
 
     private static int[] Ids(EventInfoComponent.Event gameEvent) => [.. gameEvent.QuestIds.Select(x => (int)x.Value)];
 }

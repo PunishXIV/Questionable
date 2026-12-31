@@ -126,18 +126,11 @@ internal sealed class ItemUseModule(IServiceProvider serviceProvider, ICondition
 
     public void Update(IGameObject nextTarget)
     {
-        if (_delegate == null)
-            return;
-
         if (_continueAt > DateTime.Now)
             return;
 
-        if (_combatData?.CombatItemUse == null)
-        {
-            _delegate.Update(nextTarget);
-            return;
-        }
-
+        // CanHandleFight only takes fights with an item.
+        CombatItemUse itemUse = _combatData!.CombatItemUse!;
         if (IsQuestEnemy(_combatData, nextTarget))
         {
             if (nextTarget.Position.DistanceToXZ(Svc.Objects[0]!.Position) > 3f)
@@ -153,22 +146,22 @@ internal sealed class ItemUseModule(IServiceProvider serviceProvider, ICondition
                 unsafe
                 {
                     InventoryManager* inventoryManager = InventoryManager.Instance();
-                    if (inventoryManager->GetInventoryItemCount(_combatData.CombatItemUse.ItemId) == 0)
+                    if (inventoryManager->GetInventoryItemCount(itemUse.ItemId) == 0)
                     {
                         StopRotation();
                         return;
                     }
                 }
 
-                if (ShouldUseItem(nextTarget))
+                if (ShouldUseItem(nextTarget, itemUse))
                 {
                     StopRotation();
                     // The item goes to the current target, which a paused rotation can change (1228).
                     Svc.Targets.Target = nextTarget;
                     unsafe
                     {
-                        logger.LogInformation("Using item {ItemId}", _combatData.CombatItemUse.ItemId);
-                        AgentInventoryContext.Instance()->UseItem(_combatData.CombatItemUse.ItemId);
+                        logger.LogInformation("Using item {ItemId}", itemUse.ItemId);
+                        AgentInventoryContext.Instance()->UseItem(itemUse.ItemId);
                     }
 
                     _weakeningId = null;
@@ -176,41 +169,32 @@ internal sealed class ItemUseModule(IServiceProvider serviceProvider, ICondition
                     _continueAt = DateTime.Now.AddSeconds(2);
                 }
                 else
-                    _delegate.Update(nextTarget);
+                    _delegate!.Update(nextTarget);
             }
             else if (condition[ConditionFlag.Casting])
-            {
-                DateTime alternativeContinueAt = DateTime.Now.AddSeconds(0.5);
-                if (alternativeContinueAt > _continueAt)
-                    _continueAt = alternativeContinueAt;
-            }
+                _continueAt = DateTime.Now.AddSeconds(0.5);
             else
             {
                 StartRotation();
             }
         }
         else if (_rotationRunning)
-            _delegate.Update(nextTarget);
+            _delegate!.Update(nextTarget);
     }
 
-    public bool CanAttack(IBattleNpc target) => _delegate!.CanAttack(target);
-
-    private unsafe bool ShouldUseItem(IGameObject gameObject)
+    private static unsafe bool ShouldUseItem(IGameObject gameObject, CombatItemUse itemUse)
     {
-        if (_combatData?.CombatItemUse == null)
-            return false;
-
         if (gameObject is IBattleChara)
         {
             BattleChara* battleChara = (BattleChara*)gameObject.Address;
-            if (_combatData.CombatItemUse.Condition == ECombatItemUseCondition.Incapacitated)
+            if (itemUse.Condition == ECombatItemUseCondition.Incapacitated)
                 return (battleChara->ActorControlFlags & 0x40) != 0;
 
-            if (_combatData.CombatItemUse.Condition == ECombatItemUseCondition.HealthPercent)
-                return (100f * battleChara->Health / battleChara->MaxHealth) < _combatData.CombatItemUse.Value;
+            if (itemUse.Condition == ECombatItemUseCondition.HealthPercent)
+                return (100f * battleChara->Health / battleChara->MaxHealth) < itemUse.Value;
 
-            if (_combatData.CombatItemUse.Condition == ECombatItemUseCondition.MissingStatus)
-                return !battleChara->StatusManager.HasStatus((uint)_combatData.CombatItemUse.Value);
+            if (itemUse.Condition == ECombatItemUseCondition.MissingStatus)
+                return !battleChara->StatusManager.HasStatus((uint)itemUse.Value);
         }
 
         return false;

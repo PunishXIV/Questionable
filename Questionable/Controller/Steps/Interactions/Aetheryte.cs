@@ -3,7 +3,7 @@ namespace Questionable.Controller.Steps.Interactions;
 
 internal static class Aetheryte
 {
-    internal sealed class Factory(AetheryteFunctions aetheryteFunctions) : SimpleTaskFactory
+    internal sealed class Factory : SimpleTaskFactory
     {
         public override ITask? CreateTask(Quest quest, QuestSequence sequence, QuestStep step)
         {
@@ -11,8 +11,6 @@ internal static class Aetheryte
                 return null;
             if (!step.Aetheryte.HasValue)
                 throw new ArgumentException($"{nameof(step.Aetheryte)} is missing", nameof(step));
-            if (aetheryteFunctions.IsAetheryteUnlocked(step.Aetheryte.Value) && step.SkipConditions?.StepIf?.Never != true)
-                return null;
 
             return new Attune(step.Aetheryte.Value, step.SkipConditions?.StepIf);
         }
