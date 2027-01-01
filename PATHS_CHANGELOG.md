@@ -1,3 +1,4 @@
+- Feature: The Heavensturn event quest "Bringer of Dreams, Maker of Luck" now works. -Kage
 - Bug fix: At the end of the walk in "Secrets in the Cinderfield", Questionable could sprint ahead and get seen. It now stays behind for longer and no longer sprints. -Kage
 - Bug fix: "Now You See Me" no longer takes a detour before the last ward. You could lose your invisibility on the way, and the ward then did nothing. -Kage
 - Bug fix: "Waterbringer" no longer stands still at the first moonspore. -Kage
