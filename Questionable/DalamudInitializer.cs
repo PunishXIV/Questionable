@@ -138,7 +138,8 @@ internal sealed class DalamudInitializer : IDisposable
             _questController.Stop(_L("Pathfinding failed"));
         }
 
-        _lookAhead.Update();
+        if (_lookAhead.IsActive)
+            _lookAhead.Update();
     }
 
     internal static bool IsPlayerCaused(MovementController.PathfindingFailureReason reason) =>

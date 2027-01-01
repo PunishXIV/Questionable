@@ -38,6 +38,7 @@ internal sealed class QuestLookAhead(
     private long _nextCheck;
 
     public IReadOnlyList<Gap> Gaps { get; private set; } = [];
+    public bool IsActive => questController.AutomationType != QuestController.EAutomationType.Manual;
 
     public void Update()
     {
@@ -45,7 +46,7 @@ internal sealed class QuestLookAhead(
             return;
         _nextCheck = Environment.TickCount64 + CheckEveryMs;
 
-        if (questController.AutomationType == QuestController.EAutomationType.Manual || questController.IsDailiesRun)
+        if (questController.IsDailiesRun)
         {
             Gaps = [];
             return;
@@ -54,9 +55,10 @@ internal sealed class QuestLookAhead(
         if (!gameState.HasPlayer || storyCatchUp.StoryGear() is not { } gear)
             return;
 
-        List<Gap> gaps = FindGaps(ComingQuests(), gear);
+        List<Quest> coming = ComingQuests(gear);
+        List<Gap> gaps = FindGaps(coming, TooLowQuest(coming, gear), gear);
         // A plugin that is reloading doesn't answer either, so only a gap seen twice is told.
-        foreach (Gap gap in gaps.Where(x => x.Kind is EGap.Job or EGap.Plugin or EGap.Duty &&
+        foreach (Gap gap in gaps.Where(x => IsActive && x.Kind is EGap.Job or EGap.Plugin or EGap.Duty &&
                                             Gaps.Any(y => y.Kind == x.Kind && string.Equals(y.Key, x.Key, StringComparison.Ordinal))))
         {
             if (_told.Add((CharacterRun.CurrentId, gap.Kind, gap.Key)))
@@ -66,7 +68,28 @@ internal sealed class QuestLookAhead(
         Gaps = gaps;
     }
 
-    private List<Quest> ComingQuests()
+    private IEnumerable<Quest> ListedQuests() => questController.PriorityManager.Quests.Where(x =>
+        !questController.PriorityManager.IsAcceptOnly(x.Id) && !SetAsideQuests.All.ContainsKey(x.Id));
+
+    internal static int LevelFor(IQuestInfo info, int storyLevel, IQuestGameState state) =>
+        info.IsMainScenarioQuest ? storyLevel : info.ClassJobs.Select(state.GetClassJobLevel).DefaultIfEmpty(state.CurrentLevel).Max();
+
+    private bool CanStart(Quest quest, ElementId? after, int level) =>
+        questFunctions.IsQuestAccepted(quest.Id) ||
+        (after == null
+            ? questFunctions.IsReadyToAcceptQuest(quest.Id)
+            : level >= quest.Info.Level && !questFunctions.IsQuestLocked(quest.Id, after).isLocked);
+
+    // The story levels its own job on the way, other jobs stay too low until the player levels them.
+    private Quest? TooLowQuest(List<Quest> coming, StoryCatchUp.Gear gear) =>
+        questController.PriorityManager.IsSingleRun
+            ? null
+            : ListedQuests().FirstOrDefault(x => x.Info.ClassJobs.Count > 0 &&
+                                                 !x.Info.ClassJobs.Contains(gear.SwitchTo ?? (Job)gameState.CurrentClassJobId) &&
+                                                 !coming.Contains(x) && !questFunctions.IsPriorityQuestDone(x.Id) &&
+                                                 LevelFor(x.Info, gear.Level, gameState) < x.Info.Level);
+
+    private List<Quest> ComingQuests(StoryCatchUp.Gear gear)
     {
         Quest? started = questController.StartedQuest?.Quest;
         if (questController.PriorityManager.IsSingleRun)
@@ -74,9 +97,7 @@ internal sealed class QuestLookAhead(
 
         _storyAfter ??= StoryAfter(catalog.MainScenarioQuests);
         Configuration.StopConfiguration stop = configuration.Stop;
-        return Coming(started,
-            questController.PriorityManager.Quests.Where(x =>
-                !questController.PriorityManager.IsAcceptOnly(x.Id) && !SetAsideQuests.All.ContainsKey(x.Id)),
+        return Coming(started, ListedQuests(), (quest, after) => CanStart(quest, after, LevelFor(quest.Info, gear.Level, gameState)),
             StoryQuest(), _storyAfter,
             id => !SetAsideQuests.All.ContainsKey(id) && !questFunctions.IsQuestUnobtainable(id) &&
                   catalog.TryGetQuest(id, out Quest? quest) ? quest : null,
@@ -94,7 +115,7 @@ internal sealed class QuestLookAhead(
         story.SelectMany(x => x.PreviousQuests.Select(y => (Previous: (ElementId)y.QuestId, Next: x)))
             .ToLookup(x => x.Previous, x => x.Next);
 
-    internal static List<Quest> Coming(Quest? started, IEnumerable<Quest> priority, ElementId? story,
+    internal static List<Quest> Coming(Quest? started, IEnumerable<Quest> priority, Func<Quest, ElementId?, bool> canStart, ElementId? story,
         ILookup<ElementId, QuestInfo> storyAfter, Func<ElementId, Quest?> find, Func<ElementId, bool> isDone,
         Func<ElementId, bool> isStop, Func<Quest, bool> hasDuty)
     {
@@ -115,7 +136,8 @@ internal sealed class QuestLookAhead(
 
         foreach (Quest quest in priority.Where(x => !isDone(x.Id)))
         {
-            if (!Take(quest))
+            ElementId? after = coming.Find(x => quest.Info.PreviousQuests.Exists(y => x.Id.Equals(y.QuestId)))?.Id;
+            if (canStart(quest, after) && !Take(quest))
                 return coming;
         }
 
@@ -145,7 +167,7 @@ internal sealed class QuestLookAhead(
         return quest.AllSequences().Where(x => x.Sequence >= sequence).SelectMany(x => x.Steps).Where(x => !x.Disabled);
     }
 
-    private List<Gap> FindGaps(List<Quest> coming, StoryCatchUp.Gear gear)
+    private List<Gap> FindGaps(List<Quest> coming, Quest? tooLow, StoryCatchUp.Gear gear)
     {
         List<Gap> gaps = [];
 
@@ -170,34 +192,33 @@ internal sealed class QuestLookAhead(
         var gearSets = classJobUtils.GetJobGearSets(combatOnly: false);
         // Levels come in on the way, so only the first quest to accept is checked for its level.
         bool levelCounts = true;
-        for (int i = 0; i < coming.Count; i++)
+        List<Quest> quests = tooLow == null ? coming : [.. coming, tooLow];
+        for (int i = 0; i < quests.Count; i++)
         {
-            Quest quest = coming[i];
+            Quest quest = quests[i];
+            int away = i == coming.Count ? 0 : i;
+            levelCounts |= i == coming.Count;
             IQuestInfo info = quest.Info;
             string id = quest.Id.ToString();
             if (!questFunctions.IsQuestAccepted(quest.Id))
             {
                 if (info.ClassJobs.Count > 0 && gearSets.Count > 0 && !info.ClassJobs.Contains((Job)gameState.CurrentClassJobId) &&
                     !gearSets.Any(x => info.ClassJobs.Contains(x.ClassJob)))
-                    Add(EGap.Job, id, i, _LF("'{0}' needs a job like {1}, and you have no gear set for one", info.Name, info.ClassJobs[0].ToFriendlyString()));
-
-                int level = info.IsMainScenarioQuest
-                    ? gear.Level
-                    : QuestSelectionController.BestLevel(gameState.CurrentLevel, info.ClassJobs, gearSets);
-                if (levelCounts && info.Level > level)
-                    Add(EGap.Level, id, i, _LF("'{0}' needs level {1} (you're level {2})", info.Name, info.Level, level),
+                    Add(EGap.Job, id, away, _LF("'{0}' needs a job like {1}, and you have no gear set for one", info.Name, info.ClassJobs[0].ToFriendlyString()));
+                else if (levelCounts && LevelFor(info, gear.Level, gameState) is var level && info.Level > level)
+                    Add(EGap.Level, id, away, _LF("'{0}' needs level {1} (you're level {2})", info.Name, info.Level, level),
                         storyCatchUp.Enabled && info.IsMainScenarioQuest);
             }
 
             foreach (QuestStep step in StepsLeft(quest))
             {
                 if (MissingPlugin(step) is { } plugin)
-                    Add(EGap.Plugin, plugin, i, _LF("{0} is needed for '{1}', and it isn't answering", plugin, info.Name));
+                    Add(EGap.Plugin, plugin, away, _LF("{0} is needed for '{1}', and it isn't answering", plugin, info.Name));
                 else if (step is { InteractionType: EInteractionType.Duty, DutyOptions: { LowPriority: false } options } &&
                          territoryData.TryGetCfc(options.ContentFinderConditionId, out TerritoryData.CfcData? duty) &&
                          CheckDuty(duty, IsByHand(options) || CanRunAlone(quest, duty, options, gear), levelCounts, gear) is { } kind)
                 {
-                    Add(kind, duty.Id.ToString(CultureInfo.InvariantCulture), i, kind switch
+                    Add(kind, duty.Id.ToString(CultureInfo.InvariantCulture), away, kind switch
                     {
                         EGap.Duty => _LF("AutoDuty can't run '{0}', so you'll have to queue for it yourself", duty.Name),
                         EGap.Level => _LF("'{0}' needs level {1} (you're level {2})", duty.Name, duty.RequiredLevel, gear.Level),
@@ -207,7 +228,7 @@ internal sealed class QuestLookAhead(
             }
 
             if (gameFunctions.MissingItems(quest.Id) is { Length: > 0 } items)
-                Add(EGap.Items, id, i, _LF("'{0}' still needs: {1}", info.Name, items));
+                Add(EGap.Items, id, away, _LF("'{0}' still needs: {1}", info.Name, items));
 
             levelCounts &= questFunctions.IsQuestAccepted(quest.Id);
         }

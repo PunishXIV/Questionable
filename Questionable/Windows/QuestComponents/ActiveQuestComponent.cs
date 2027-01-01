@@ -80,6 +80,7 @@ internal sealed partial class ActiveQuestComponent
 
     private void DrawComingUp()
     {
+        lookAhead.Update();
         if (lookAhead.Gaps.Count == 0)
             return;
 

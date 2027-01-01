@@ -1,3 +1,4 @@
+using ECommons.ExcelServices;
 using Questionable.Controller;
 using Questionable.Controller.Steps.Interactions;
 using Questionable.Data;
@@ -16,13 +17,17 @@ public sealed class QuestLookAheadTests
     private readonly HashSet<ushort> _done = [];
     private readonly HashSet<ushort> _stops = [];
     private readonly HashSet<ushort> _duties = [];
+    private readonly HashSet<ushort> _locked = [];
 
     private Quest Story(ushort id, params ushort[] previous) => _catalog.Add(TestQuestInfo.Create(id, mainScenario: true,
         previous: [.. previous.Select(x => new PreviousQuestInfo(new QuestId(x)))]));
 
     private int[] Coming(ushort? story, Quest? started = null, params Quest[] priority) =>
     [
-        .. QuestLookAhead.Coming(started, priority, story is { } id ? new QuestId(id) : null,
+        .. QuestLookAhead.Coming(started, priority,
+                (x, after) => !_locked.Contains(x.Id.Value) &&
+                              x.Info.PreviousQuests.TrueForAll(y => _done.Contains(y.QuestId.Value) || y.QuestId.Equals(after)),
+                story is { } id ? new QuestId(id) : null,
                 QuestLookAhead.StoryAfter(_catalog.MainScenarioQuests),
                 x => _catalog.TryGetQuest(x, out Quest? quest) ? quest : null,
                 x => _done.Contains(x.Value), x => _stops.Contains(x.Value), x => _duties.Contains(x.Id.Value))
@@ -89,6 +94,35 @@ public sealed class QuestLookAheadTests
         Quest finished = _catalog.Add(TestQuestInfo.Create(61));
         _done.Add(61);
         Assert.Equal([50, 60, 1, 2], Coming(1, started, started, finished, listed));
+    }
+
+    [Fact]
+    public void LockedListQuests_LeaveRoomForStory()
+    {
+        Chain(2);
+        Quest[] listed = [.. Enumerable.Range(60, 20).Select(x => _catalog.Add(TestQuestInfo.Create((ushort)x)))];
+        _locked.UnionWith(listed.Select(x => x.Id.Value));
+        Assert.Equal([1, 2], Coming(1, null, listed));
+    }
+
+    [Fact]
+    public void ListChain_FollowsItsFirstQuest()
+    {
+        Quest first = _catalog.Add(TestQuestInfo.Create(60));
+        Quest second = _catalog.Add(TestQuestInfo.Create(61, previous: new PreviousQuestInfo(new QuestId(60))));
+        Quest tooHigh = _catalog.Add(TestQuestInfo.Create(62, previous: new PreviousQuestInfo(new QuestId(61))));
+        _locked.Add(62);
+        Assert.Equal([60, 61], Coming(null, null, first, second, tooHigh));
+    }
+
+    [Fact]
+    public void JobQuest_UsesItsOwnJobLevel()
+    {
+        FakeQuestGameState state = new() { CurrentLevel = 100 };
+        state.JobLevels[Job.CRP] = 3;
+        QuestInfo carpenter = TestQuestInfo.Create(60, level: 5).With(nameof(QuestInfo.ClassJobs), (IReadOnlyList<Job>)[Job.CRP]);
+        Assert.Equal(3, QuestLookAhead.LevelFor(carpenter, 100, state));
+        Assert.Equal(50, QuestLookAhead.LevelFor(Story(1).Info, 50, state));
     }
 
     [Theory]
