@@ -42,6 +42,15 @@ public sealed class BossModIpcTests : IDisposable
     }
 
     [Fact]
+    public void NameTakenByReborn_IsNotSupported()
+    {
+        Assert.True(_ipc.IsSupported());
+
+        Set("_getPreset", new Func<string, string?>(_ => throw new IpcNotReadyError("BossMod.Presets.Get")));
+        Assert.False(_ipc.IsSupported());
+    }
+
+    [Fact]
     public void FirstUse_OverwritesLeftover()
     {
         _presets["Questionable"] = "edited by the user";

@@ -101,14 +101,20 @@ public sealed class QuestReporterTests
         Assert.NotNull(body.Versions);
     }
 
-    [Fact]
-    public void PlayerStop_SendsPlayerStopped()
+    [Theory]
+    [InlineData(false, 0)]
+    [InlineData(true, 1)]
+    public void PlayerStop_SendsNothing(bool waitingOnPlayer, int worked)
     {
         _configuration.Reports.Share = true;
+        QuestReporter reporter = Reporter();
+        Quest quest = MakeQuest();
 
-        Reporter().Stopped(new QuestProgress(MakeQuest()), QuestStopPolicy.UiStopReason, []);
+        Assert.Equal(EProblemKind.PlayerStopped, reporter.Stopped(new QuestProgress(quest), QuestStopPolicy.UiStopReason, [], waitingOnPlayer));
+        Assert.Empty(_sent);
 
-        Assert.Equal("playerStopped", Assert.Single(_sent).Kind);
+        reporter.Completed(quest);
+        Assert.Equal(worked, _sent.Count);
     }
 
     [Fact]
@@ -387,7 +393,6 @@ public sealed class QuestReporterTests
 
     [Theory]
     [InlineData(null, false)]
-    [InlineData((int)EProblemKind.PlayerStopped, false)]
     [InlineData((int)EProblemKind.Stuck, true)]
     public async Task OwnReport_FreshOnlyForProblem(int? kind, bool expected)
     {

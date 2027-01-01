@@ -1,1 +1,3 @@
+- Bug fix: If you had Boss Mod Reborn on, Questionable could stop at your first fight with "BossMod.Configuration was not registered yet". It now restarts Boss Mod again after it switches Reborn off, so fights work. -Kage
 - Bug fix: Questionable now turns your character to the target before it uses a quest item or a skill on it. If the game's "Automatically face target when using action" setting was off, it could stop with "Target is not in range" while standing right at the target, like in "At Full Pelt" and "All about the Eggs". -Kage
+- Change: Pressing Stop yourself no longer sends a problem report. -Kage

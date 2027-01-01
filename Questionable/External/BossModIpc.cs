@@ -98,7 +98,7 @@ internal sealed class BossModIpc : Ipc, IDisposable
     {
         try
         {
-            _getActivePreset();
+            _getPreset(""); // Reborn's unload removes this name, not GetActiveList, and then every fight fails.
             return true;
         }
         catch (Exception e)
