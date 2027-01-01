@@ -107,12 +107,17 @@ internal static class EquipmentSlots
 
         public override bool ShouldInterruptOnDamage() => true;
 
-        protected override bool Start()
+        protected override unsafe bool Start()
         {
             Item = dataManager.GetExcelSheet<Item>().GetRowOrDefault(ItemId) ??
                    throw new InvalidOperationException($"Item {ItemId} isn't in the Item sheet");
             TargetSlots = For(Item) ?? throw new InvalidOperationException("Not a piece of equipment");
             CheckItem(Item);
+
+            InventoryManager* inventoryManager = InventoryManager.Instance();
+            if (inventoryManager != null && inventoryManager->GetInventoryContainer(InventoryType.EquippedItems) != null &&
+                IsDone(inventoryManager))
+                return false;
 
             _waitUntil = DateTime.Now.AddSeconds(30);
             TryMove();

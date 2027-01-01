@@ -1,3 +1,4 @@
+using System.IO.Pipelines;
 using System.Net;
 using System.Text.Json;
 using Dalamud.Plugin;
@@ -89,6 +90,22 @@ public sealed class PathDataUpdaterLifetimeTests
         Assert.Equal(10, requests);
     }
 
+    [Theory]
+    [InlineData(0, 2, 1)]
+    [InlineData(1, 1, 0)]
+    public async Task OlderFormat_WaitsWithoutBundle(long installed, int manifests, int reloads)
+    {
+        int requests = 0;
+        await using var context = new Context((request, _) => Task.FromResult(IsManifest(request) && ++requests == 1
+            ? new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(Manifest(format: PathDataFormat.CurrentVersion - 1)) }
+            : Response(request)), delay: (_, _) => Task.CompletedTask);
+        context.Config.PathData.InstalledDataVersion = installed;
+        context.Updater.CheckForUpdatesManually();
+        await context.Updater.UpdateTask.WaitAsync(TimeSpan.FromSeconds(5));
+
+        Assert.Equal((manifests, reloads), (requests, context.Reloads));
+    }
+
     [Fact]
     public async Task QueuedReload_SkippedAfterDispose()
     {
@@ -162,13 +179,45 @@ public sealed class PathDataUpdaterLifetimeTests
         Assert.Equal(0, context.Reloads);
     }
 
+    [Fact]
+    public async Task SlowDownload_Finishes()
+    {
+        var pipe = new Pipe();
+        Task<byte[]> download = Download(pipe, TimeSpan.FromSeconds(2));
+        foreach (byte value in Bundle)
+        {
+            await Task.Delay(700);
+            await pipe.Writer.WriteAsync(new[] { value });
+        }
+        await pipe.Writer.CompleteAsync();
+
+        Assert.Equal(Bundle, await download);
+    }
+
+    [Fact]
+    public async Task StalledDownload_GivesUp()
+    {
+        var pipe = new Pipe();
+        await pipe.Writer.WriteAsync(Bundle);
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => Download(pipe, TimeSpan.FromMilliseconds(100)));
+    }
+
+    private static async Task<byte[]> Download(Pipe pipe, TimeSpan noDataLimit)
+    {
+        using var response = new HttpResponseMessage(HttpStatusCode.OK) { Content = new StreamContent(pipe.Reader.AsStream()) };
+        using var handler = new Handler((_, _) => Task.FromResult(response));
+        using var http = new HttpClient(handler);
+        return await PathDataUpdater.DownloadAsync(http, new Uri("https://github.com/bundle.zip"), noDataLimit, CancellationToken.None);
+    }
+
     private static readonly byte[] Bundle = [1, 2, 3, 4];
     private static TaskCompletionSource Signal() => new(TaskCreationOptions.RunContinuationsAsynchronously);
     private static bool IsManifest(HttpRequestMessage request) => request.RequestUri!.AbsolutePath.EndsWith(".json", StringComparison.Ordinal);
-    private static string Manifest(long version = 2) => JsonSerializer.Serialize(new PathDataManifest
+    private static string Manifest(long version = 2, int format = PathDataFormat.CurrentVersion) => JsonSerializer.Serialize(new PathDataManifest
     {
         DataVersion = version,
-        MinPluginDataFormat = PathDataFormat.CurrentVersion,
+        MinPluginDataFormat = format,
         BundleUrl = "https://github.com/PunishXIV/Questionable/releases/download/paths-testing/bundle.zip",
     });
     private static HttpResponseMessage Response(HttpRequestMessage request) => new(HttpStatusCode.OK)

@@ -23,7 +23,7 @@ public sealed class PandorasBoxSuppressionTests
     }
 
     private void Update(PandorasBoxIpc.FeatureSuppression suppression, bool active) =>
-        suppression.Update(active, providerInstalled: true, IsEnabled, SetEnabled);
+        suppression.Update(active, isInstalled: () => true, IsEnabled, SetEnabled);
 
     [Fact]
     public void EnabledFeatures_PausedThenRestored()
@@ -60,6 +60,22 @@ public sealed class PandorasBoxSuppressionTests
         Assert.False(_enabled["A"]);
         Assert.Equal(["A"], suppression.TurnedOff);
         Assert.False(suppression.HasWork(true));
+    }
+
+    [Fact]
+    public void NotInstalled_CheckedEveryFiveSeconds()
+    {
+        var suppression = Create();
+        int checks = 0;
+        bool NotInstalled() => ++checks == 0;
+
+        suppression.Update(true, NotInstalled, IsEnabled, SetEnabled);
+        suppression.Update(true, NotInstalled, IsEnabled, SetEnabled);
+        Assert.Equal(1, checks);
+
+        _clock.Advance(TimeSpan.FromSeconds(5));
+        Update(suppression, active: true);
+        Assert.Equal(["A"], suppression.TurnedOff);
     }
 
     [Fact]

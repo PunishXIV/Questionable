@@ -13,6 +13,7 @@ internal sealed class PathDataUpdater : IDisposable, IAsyncDisposable
     ];
     private static readonly HashSet<string> AllowedHosts = new(Domains, StringComparer.OrdinalIgnoreCase);
     private const string RepositoryPath = "/PunishXIV/Questionable";
+    private static readonly TimeSpan NoDataLimit = TimeSpan.FromSeconds(30);
 
     private readonly IDalamudPluginInterface _pluginInterface;
     private readonly Configuration _configuration;
@@ -184,6 +185,26 @@ internal sealed class PathDataUpdater : IDisposable, IAsyncDisposable
         _configuration.PathData.BundlePluginVersion = null;
     }
 
+    // HttpClient's own timeout would cover the whole download, too short for a slow connection.
+    internal static async Task<byte[]> DownloadAsync(HttpClient http, Uri url, TimeSpan noDataLimit, CancellationToken token)
+    {
+        using var stalled = CancellationTokenSource.CreateLinkedTokenSource(token);
+        using HttpResponseMessage response = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, stalled.Token)
+            .ConfigureAwait(false);
+        response.EnsureSuccessStatusCode();
+        using Stream body = await response.Content.ReadAsStreamAsync(stalled.Token).ConfigureAwait(false);
+        using MemoryStream data = new();
+        byte[] buffer = new byte[81920];
+        while (true)
+        {
+            stalled.CancelAfter(noDataLimit);
+            int read = await body.ReadAsync(buffer, stalled.Token).ConfigureAwait(false);
+            if (read == 0)
+                return data.ToArray();
+            await data.WriteAsync(buffer.AsMemory(0, read), stalled.Token).ConfigureAwait(false);
+        }
+    }
+
     private async Task RetryAfterDelayAsync(int retryCount = 1)
     {
         _shutdownToken.ThrowIfCancellationRequested();
@@ -243,7 +264,15 @@ internal sealed class PathDataUpdater : IDisposable, IAsyncDisposable
 
         if (manifest.MinPluginDataFormat < PathDataFormat.CurrentVersion)
         {
-            _logger.LogInformation("Published path data is for an older plugin; using the built-in paths");
+            _logger.LogInformation("Published path data is for an older plugin; waiting for the new paths");
+            // Without a bundle there are no quests at all.
+            if (_configuration.PathData.InstalledDataVersion == 0)
+            {
+                Status = _L("Update check failed") + string.Create(CultureInfo.CurrentCulture, $" ({retryCount})");
+                await RetryAfterDelayAsync(retryCount).ConfigureAwait(false);
+                return;
+            }
+
             Status = _L("Path data is up to date");
             return;
         }
@@ -289,7 +318,7 @@ internal sealed class PathDataUpdater : IDisposable, IAsyncDisposable
         byte[] zipBytes;
         try
         {
-            zipBytes = await http.GetByteArrayAsync(new Uri(manifest.BundleUrl), _shutdownToken).ConfigureAwait(false);
+            zipBytes = await DownloadAsync(http, new Uri(manifest.BundleUrl), NoDataLimit, _shutdownToken).ConfigureAwait(false);
         }
         catch (Exception e) when (!_shutdownToken.IsCancellationRequested)
         {

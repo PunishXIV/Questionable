@@ -117,14 +117,11 @@ internal static class Combat
 
         private static Task CreateTask(Quest quest, QuestSequence sequence, QuestStep step)
         {
-            if (!step.EnemySpawnType.HasValue)
-                throw new ArgumentException($"{nameof(step.EnemySpawnType)} is missing", nameof(step));
-
             bool isLastStep = sequence.Steps[^1] == step;
             return CreateTask(quest.Id,
                 sequence.Sequence,
                 isLastStep,
-                step.EnemySpawnType.Value,
+                step.EnemySpawnType!.Value,
                 step.KillEnemyDataIds,
                 step.CompletionQuestVariablesFlags,
                 step.ComplexCombatData,

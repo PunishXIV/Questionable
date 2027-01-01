@@ -67,11 +67,11 @@ internal static class Fish
                 return false;
             if (Task.GatheredItem is not { } item)
                 throw new NeedsPlayerException(_LE("This fishing step has no fish for Feesh to catch. Fish manually, then restart Questionable."));
-            if (!_feeshIpc.IsAvailable())
-                throw NeedsPlayerException.PluginMissing("Feesh (WahTools)", _LE("fishing"));
 
             int missing = item.ItemCount - CountEligibleInInventory(item);
             FeeshStartResult result = _feeshIpc.StartCatch(item.ItemId, Math.Max(1, missing), item.Collectability, out string message);
+            if (result == FeeshStartResult.NotReady)
+                throw NeedsPlayerException.PluginMissing("Feesh (WahTools)", _LE("fishing"));
             if (result is FeeshStartResult.Started or FeeshStartResult.Uncertain)
                 _operationId = _state.Id;
             if (result != FeeshStartResult.Started || !_operationId.HasValue)
@@ -79,7 +79,6 @@ internal static class Fish
                 {
                     FeeshStartResult.Busy => _LE("Feesh is busy. Finish or stop its current work in WahTools, then restart Questionable."),
                     FeeshStartResult.Refused => _LE("Feesh refused to catch {0}; the Dalamud log says why. Fix that in Feesh or fish manually, then restart Questionable.", _dataManager.ItemName(item.ItemId)),
-                    FeeshStartResult.NotReady => _LE("Feesh is not available. Check that WahTools is loaded."),
                     _ => _LE("Feesh did not confirm the catch job ({0}): {1}", result, message),
                 });
             _logger.LogInformation("Started Feesh catch job {Id} for quest {QuestId}", _operationId, Task.Quest.Id);
@@ -167,18 +166,12 @@ internal static class Fish
         step.InteractionType is EInteractionType.PurchaseItem or EInteractionType.WalkTo &&
         !QuestWorkUtils.HasCompletionFlags(step.CompletionQuestVariablesFlags);
 
-    internal static bool ObjectivesSatisfied(Task task, bool matchesQuestWork, int eligibleItemCount) =>
-        task.HasCompletionFlags && matchesQuestWork ||
-        task.GatheredItem is { } item && eligibleItemCount >= item.ItemCount;
-
     private static bool HasCompletedObjectives(Task task, IQuestGameState gameState)
     {
         if (task.HasCompletionFlags && gameState.GetQuestProgressInfo(task.Quest.Id) is { } work &&
             QuestWorkUtils.Matches(task.CompletionFlags, work))
             return true;
-        if (task.GatheredItem is not { } item)
-            return false;
-        return ObjectivesSatisfied(task, false, CountEligibleInInventory(item));
+        return task.GatheredItem is { } item && CountEligibleInInventory(item) >= item.ItemCount;
     }
 
     internal static unsafe int CountEligibleInInventory(GatheredItem item)

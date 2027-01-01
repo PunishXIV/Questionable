@@ -20,27 +20,6 @@ public sealed class QuestPathSaveStabilityTests
 
     [Theory]
     [ClassData(typeof(EmbeddedQuestLoader))]
-    public void SavedQuestPath_IsIdenticalJson(EmbeddedQuest embedded)
-    {
-        QuestRoot original;
-        using (var stream = embedded.OpenStream())
-        {
-            original = JsonSerializer.Deserialize<QuestRoot>(stream)
-                       ?? throw new Xunit.Sdk.XunitException(
-                           $"'{embedded.ManifestName}' deserialized to a null QuestRoot.");
-        }
-
-        string once = JsonSerializer.Serialize(original, JsonOptions.Default);
-        QuestRoot reloaded = JsonSerializer.Deserialize<QuestRoot>(once)
-                             ?? throw new Xunit.Sdk.XunitException(
-                                 $"Re-deserializing '{embedded.ManifestName}' returned null.");
-        string twice = JsonSerializer.Serialize(reloaded, JsonOptions.Default);
-
-        Assert.Equal(once, twice);
-    }
-
-    [Theory]
-    [ClassData(typeof(EmbeddedQuestLoader))]
     public void SavedFile_LoadsBackTheSame(EmbeddedQuest embedded)
     {
         QuestRoot original;

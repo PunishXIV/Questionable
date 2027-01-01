@@ -44,8 +44,6 @@ internal static class ActionStep
         Quest? Quest,
         EAction Action,
         List<QuestWorkValue?>? CompletionFlags,
-        bool IgnoreResult = false,
-        float Timeout = 0.5f,
         bool MovedCloser = false) : ITask
     {
         public bool ShouldRedoOnInterrupt() => true;
@@ -69,6 +67,7 @@ internal static class ActionStep
         private const uint UmbralSoul = 16506;
 
         private static readonly TimeSpan AcceptedRetryDelay = TimeSpan.FromSeconds(3);
+        private static readonly TimeSpan RefusedRetryDelay = TimeSpan.FromSeconds(0.5);
         private const float RetryDistance = 1f;
 
         private static DateTime _mountRetry = DateTime.MinValue;
@@ -125,14 +124,14 @@ internal static class ActionStep
                     }
 
                     TryUseAction(gameObject);
-                    _continueAt = DateTime.Now.AddSeconds(Task.Timeout);
+                    _continueAt = DateTime.Now + RefusedRetryDelay;
                     return true;
                 }
             }
             else
             {
                 TryUseAction(null);
-                _continueAt = DateTime.Now.AddSeconds(Task.Timeout);
+                _continueAt = DateTime.Now + RefusedRetryDelay;
                 return true;
             }
 
@@ -145,8 +144,6 @@ internal static class ActionStep
         {
             if (DateTime.Now <= _continueAt)
                 return ETaskResult.StillRunning;
-            if (Task.IgnoreResult)
-                return ETaskResult.TaskComplete;
 
             _confirmed |= _requests.Any(request => interruptHandler.Confirmations.Contains(request.Request, request.AfterVersion));
             if (_confirmed)
@@ -322,7 +319,7 @@ internal static class ActionStep
                 _requests.Add((accepted ? request : request with { SourceSequence = null }, afterVersion));
             _attempts++;
             _accepted |= accepted;
-            _retryAt = DateTime.Now + (accepted ? AcceptedRetryDelay : TimeSpan.FromSeconds(Task.Timeout));
+            _retryAt = DateTime.Now + (accepted ? AcceptedRetryDelay : RefusedRetryDelay);
             logger.LogDebug("Action {Action} attempt {Attempt}, accepted: {Accepted}", Task.Action, _attempts,
                 accepted);
         }
@@ -400,11 +397,7 @@ internal static class ActionStep
             if (Combos.TryGetValue(Task.Action, out Dictionary<EAction, EAction>? combo))
             {
                 if (combo.TryGetValue(adjustedNinjutsuId, out EAction mudra))
-                {
-                    _continueAt = DateTime.Now.AddSeconds(0.25);
                     gameFunctions.UseAction(mudra);
-                    return ETaskResult.StillRunning;
-                }
 
                 _continueAt = DateTime.Now.AddSeconds(0.25);
                 return ETaskResult.StillRunning;

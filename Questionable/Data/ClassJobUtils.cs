@@ -103,15 +103,12 @@ internal sealed class ClassJobUtils
 
     internal Job LookupConfiguredJob(EExtendedClassJob jobType, int? questLevel = null)
     {
-        Job configuredJob;
-        if (jobType is EExtendedClassJob.ConfiguredCombatJob)
-            configuredJob = _configuration.General.CombatJob;
-        else if (jobType is EExtendedClassJob.DoH)
-            configuredJob = _configuration.General.CraftingJob;
-        else if (jobType is EExtendedClassJob.DoL)
-            configuredJob = _configuration.General.GatheringJob;
-        else
-            return (ushort)jobType < Enum.GetNames(typeof(Job)).Length ? (Job)jobType : Job.ADV;
+        Job configuredJob = jobType switch
+        {
+            EExtendedClassJob.DoH => _configuration.General.CraftingJob,
+            EExtendedClassJob.DoL => _configuration.General.GatheringJob,
+            _ => _configuration.General.CombatJob,
+        };
         List<(Job ClassJob, short Level, short ItemLevel)> jobGearSets = [.. GetJobGearSets(jobType is EExtendedClassJob.ConfiguredCombatJob)
             .Where(x => jobType switch
             {

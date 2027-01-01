@@ -84,7 +84,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
     internal bool BeginDailies(IDailiesRun run)
     {
-        if (_dailies != null || !_clientState.IsLoggedIn || IsRunning || HasExternalOperation ||
+        if (_dailies != null || !_clientState.IsLoggedIn || IsRunning ||
             SimulatedQuest != null || !CanPrepareQuestTasks())
             return false;
 
@@ -201,7 +201,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
     {
         if (_dailies == null || AutomationType != EAutomationType.Automatic ||
             !_clientState.IsLoggedIn || CurrentQuest is not { } current ||
-            HasExternalOperation || !CanPrepareQuestTasks() || !ClearTasksInternal())
+            !CanPrepareQuestTasks() || !ClearTasksInternal())
             return false;
 
         EDailiesFailure action = _dailies.Fail(current.Quest.Id, reason);
@@ -638,7 +638,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         EInteractionType? stepType = current.FindStep()?.InteractionType;
         // With "Prevent quest completion" the player hands in, so waiting for it isn't stuck.
         bool playerHandsIn = _configuration.Advanced.PreventQuestCompletion && stepType == EInteractionType.CompleteQuest;
-        bool paused = playerHandsIn || IsStuckPaused() || !(redoSequence || StuckWatch.CanRetry(stepType, task));
+        bool paused = playerHandsIn || !(redoSequence || StuckWatch.CanRetry(stepType, task)) || IsStuckPaused();
         StuckWatch.EResult result = _stuckWatch.Update((current.Quest.Id, current.Sequence, current.Step),
             task, player.Position, paused, maxTries);
         if (result != StuckWatch.EResult.None && stepType == EInteractionType.CompleteQuest &&
@@ -803,7 +803,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         if (SimulatedQuest == null && NextQuest != null)
         {
             bool accepted = _questFunctions.IsQuestAccepted(NextQuest.Quest.Id);
-            bool completed = !NextQuest.Quest.Info.IsRepeatable && _questFunctions.IsQuestComplete(NextQuest.Quest.Id);
+            bool completed = _questFunctions.IsQuestComplete(NextQuest.Quest.Id);
             if (ResolveNextQuest(accepted, completed, TryStopOnQuestAccepted) && AutomationType == EAutomationType.Manual)
                 return true;
         }
@@ -981,9 +981,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
             }
 
             if (AutomationType == EAutomationType.Manual)
-                return;
-
-            if (StopIfLevelTooLow(quest))
                 return;
 
             bool finished = false;
@@ -1225,8 +1222,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         if (AutomationType == EAutomationType.Manual)
             return;
 
-        if (!_acceptance.ShouldStop(questId, _questFunctions.IsQuestAccepted(questId),
-                AutomationType == EAutomationType.Manual, out bool configStop))
+        if (!_acceptance.ShouldStop(questId, _questFunctions.IsQuestAccepted(questId), out bool configStop))
             return;
 
         if (_questRegistry.TryGetQuest(questId, out Quest? quest))
@@ -1494,6 +1490,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         if (_gameFunctions.IsOccupied() && provider?.CanUpdateWhileOccupied != true &&
             // Outcome polling resets its grace timer while occupied.
             _taskQueue.CurrentTaskExecutor is not QuestBattle.WaitForOutcomeExecutor &&
+            _taskQueue.CurrentTaskExecutor is not FieldZone.EnterExecutor &&
             _taskQueue.CurrentTaskExecutor is not JobGear.TakeExecutor &&
             _taskQueue.CurrentTaskExecutor is not Mail.TakeExecutor &&
             _taskQueue.CurrentTaskExecutor is not Repair.TakeExecutor)
@@ -1637,7 +1634,9 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         {
             _stopPolicy.ReportStuckLimit(current.Quest, count - 1);
             _reports.Problem(EProblemKind.Stuck);
-            Stop("Lost the NPC");
+            if (TryDailyFailure("Stuck after retries"))
+                return;
+            Stop("Sequence restart limit");
             return;
         }
 
@@ -1779,8 +1778,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
                 {
                 }
 
-                if (_taskQueue.AllTasksComplete)
-                    SkipToNextStep(elementId, sequence, "Skip");
+                SkipToNextStep(elementId, sequence, "Skip");
             }
             else
                 SkipToNextStep(elementId, sequence, "SkipNx");
@@ -1847,6 +1845,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         public bool IsHidden(ElementId questId) => controller._questFunctions.IsQuestHidden(questId);
         public bool StillCollecting(ElementId questId) =>
             questId is QuestId id && controller._questFunctions.StillCollecting(id.Value, GetSequence(questId));
+        public bool WaitsForStory(ElementId questId) => controller._questFunctions.StoryLockedAetheryte(questId) != null;
         // The permanent bit stays set from earlier days.
         public bool IsComplete(ElementId questId) => controller._questFunctions.IsPriorityQuestDone(questId);
         public bool IsReadyToAccept(ElementId questId, bool ignoreLevel = false) =>
@@ -1860,8 +1859,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
     private bool TryQueueAcceptOnly()
     {
-        if (_dailies != null)
-            return false;
         if (!_priorityManager.HasPendingAcceptOnly)
             return false;
 
@@ -1892,8 +1889,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
     private bool TryPickPriorityQuest()
     {
-        if (_dailies != null)
-            return false;
         if (!_priorityManager.CanInterrupt || !QuestSelectionController.IsInterruptible(CurrentQuestDetails, AutomationType, HasExternalOperation,
                 _priorityManager.Contains) ||
             !_questFunctions.CanReturnTo(CurrentQuestDetails?.Progress.FindStep()?.TerritoryId))
@@ -1925,9 +1920,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
     protected override void HandleInterruption(object? sender, EventArgs e)
     {
-        if (!IsRunning)
-            return;
-
         if (AutomationType == EAutomationType.Manual)
             return;
 

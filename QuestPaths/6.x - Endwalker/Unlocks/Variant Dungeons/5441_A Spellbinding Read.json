@@ -54,8 +54,11 @@
       "TerritoryId": 1337,
       "Steps": [
         {
-          "Comment": "Must clear The Merchant's Tale, click Passage to Next Chapter to queue",
-          "InteractionType": "WaitForManualProgress"
+          "InteractionType": "Duty",
+          "DutyOptions": {
+            "ContentFinderConditionId": 1066,
+            "Enabled": false
+          }
         }
       ]
     },

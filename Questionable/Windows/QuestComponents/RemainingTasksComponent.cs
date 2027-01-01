@@ -20,9 +20,10 @@ internal sealed class RemainingTasksComponent(
     {
         using (ImRaii.PushFont(UiBuilder.MonoFont))
         {
-            for (int i = 0; i < Tasks.Count; i++)
+            IList<string> tasks = Tasks;
+            for (int i = 0; i < tasks.Count; i++)
             {
-                string task = isGathering ? $"G: {Tasks[i]}" : Tasks[i];
+                string task = isGathering ? $"G: {tasks[i]}" : tasks[i];
                 if (i == 0 && questController.IsRunning)
                     ImGui.TextColored(QstTheme.Accent, Truncate(task));
                 else

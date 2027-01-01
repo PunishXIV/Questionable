@@ -21,6 +21,7 @@ public sealed class QuestFunctionsTests
 
     public QuestFunctionsTests()
     {
+        NoPluginsInstalled.Ensure();
         _functions = new QuestFunctions(_catalog, _state, new AlliedSocietyData(), new Configuration());
     }
 
@@ -409,6 +410,75 @@ public sealed class QuestFunctionsTests
         Assert.Equal(new QuestId(expected), _functions.GetCurrentQuestInternal(allowNewMsq: true).CurrentQuest);
     }
 
+    [Theory]
+    [InlineData(64u, true, true, 462)]
+    [InlineData(64u, false, true, 313)]
+    [InlineData(64u, true, false, 313)]
+    [InlineData(0u, true, true, 313)]
+    public void LockedClassQuest_YieldsToStory(uint chapter, bool locked, bool storyTracked, ushort expected)
+    {
+        GuideShows(462);
+        _state.TerritoryType = 128;
+        _state.Aetherytes[155] = [EAetheryteLocation.CoerthasCentralHighlandsCampDragonhead];
+        if (locked)
+            _state.LockedAetherytes.Add(EAetheryteLocation.CoerthasCentralHighlandsCampDragonhead);
+        _catalog.Add(TestQuestInfo.Create(313).With(nameof(QuestInfo.NewGamePlusChapter), chapter),
+            QuestTestData.Seq(1, new QuestStep { TerritoryId = 155 }));
+        _state.Accepted.UnionWith([313, 462]);
+        _state.Sequences[313] = _state.Sequences[462] = 1;
+        _state.TrackedQuestIds = storyTracked ? [313, 462] : [313];
+
+        Assert.Equal(new QuestId(expected), _functions.GetCurrentQuestInternal(allowNewMsq: true).CurrentQuest);
+        Assert.Equal(expected == 462, _functions.StoryLockedAetheryte(new QuestId(313)) != null);
+    }
+
+    [Fact]
+    public void LockedClassQuest_StaysWithoutStory()
+    {
+        _state.Guide = new(EScenarioGuideState.Missing);
+        _state.Aetherytes[155] = [EAetheryteLocation.CoerthasCentralHighlandsCampDragonhead];
+        _state.LockedAetherytes.Add(EAetheryteLocation.CoerthasCentralHighlandsCampDragonhead);
+        _catalog.Add(TestQuestInfo.Create(313).With(nameof(QuestInfo.NewGamePlusChapter), 64u),
+            QuestTestData.Seq(0, new QuestStep { TerritoryId = 155 }));
+        _state.Accepted.Add(313);
+        _state.TrackedQuestIds = [313];
+
+        Assert.Equal(new QuestId(313), _functions.GetCurrentQuestInternal(allowNewMsq: true).CurrentQuest);
+    }
+
+    [Theory]
+    [InlineData(129u, 133u, EAetheryteLocation.Gridania)]
+    [InlineData(132u, 133u, null)]
+    [InlineData(148u, 133u, null)]
+    public void LockedCity_CountsForBothHalves(uint current, uint target, EAetheryteLocation? expected)
+    {
+        _state.TerritoryType = current;
+        _state.Regions[129] = 22;
+        _state.Regions[132] = _state.Regions[133] = _state.Regions[148] = 23;
+        _state.Aetherytes[132] = [EAetheryteLocation.Gridania];
+        _state.LockedAetherytes.Add(EAetheryteLocation.Gridania);
+        Quest quest = Travels(new QuestStep { TerritoryId = target });
+
+        Assert.Equal(expected, _functions.GetFirstLockedAetheryte(quest, strict: true));
+        Assert.Equal(expected, _functions.GetFirstLockedAetheryte(quest));
+    }
+
+    [Theory]
+    [InlineData(0, EAetheryteLocation.Eulmore)]
+    [InlineData(1, null)]
+    public void LockedAetheryte_IgnoresFinishedSequences(byte sequence, EAetheryteLocation? expected)
+    {
+        Quest quest = _catalog.Add(TestQuestInfo.Create(1), QuestTestData.Seq(0, new QuestStep { TerritoryId = 820 }),
+            QuestTestData.Seq(1, new QuestStep { TerritoryId = 819 }));
+        _state.TerritoryType = 819;
+        _state.Aetherytes[820] = [EAetheryteLocation.Eulmore];
+        _state.LockedAetherytes.Add(EAetheryteLocation.Eulmore);
+        _state.Accepted.Add(1);
+        _state.Sequences[1] = sequence;
+
+        Assert.Equal(expected, _functions.GetFirstLockedAetheryte(quest, strict: true));
+    }
+
     [Fact]
     public void StartedPriority_OnlyAccepted()
     {
@@ -434,7 +504,7 @@ public sealed class QuestFunctionsTests
         _catalog.ClassJobQuests.Add((QuestInfo)_catalog.Add(TestQuestInfo.Create(313),
             QuestTestData.Seq(0, new QuestStep { TerritoryId = 128 })).Info);
         if (setAside)
-            SetAsideQuests.Add(new QuestId(313), 0);
+            SetAsideQuests.Add(new QuestId(313), 0, "");
 
         try
         {

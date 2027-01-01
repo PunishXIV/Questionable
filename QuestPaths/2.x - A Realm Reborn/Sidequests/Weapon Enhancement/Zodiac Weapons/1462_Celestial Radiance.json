@@ -44,19 +44,16 @@
       "TerritoryId": 141,
       "Steps": [
         {
-          "DataId": 1009151,
-          "Position": [105.363, 30.9041, -385.135],
-          "InteractionType": "Instruction",
-          "Comment": "Get three bottles of superior enchanted ink, then start Questionable again",
+          "TerritoryId": 156,
+          "DataId": 1008119,
+          "Position": [63.164406, 31.28805, -737.32965],
+          "InteractionType": "PurchaseItem",
+          "PurchaseMenu": {
+            "ExcelSheet": "SpecialShop",
+            "Key": 1769781
+          },
           "ItemId": 7885,
-          "ItemCount": 3,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 3
         },
         {
           "DataId": 1009151,

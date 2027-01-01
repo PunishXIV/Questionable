@@ -20,7 +20,7 @@
       "Steps": [
         {
           "DataId": 1055812,
-          "Position": [429.80078, -107.349785, -188.28113],
+          "Position": [429.80078, -116.82, -188.28113],
           "InteractionType": "Interact",
           "DialogueChoices": [
             {

@@ -37,32 +37,10 @@ internal sealed class AlliedSocietyData
             ? quest.AlliedSociety
             : EAlliedSociety.None;
 
-    public void GetCommonNpcs(EAlliedSociety alliedSociety, out uint[] normalNpcs, out uint[] mountNpcs)
+    public static uint[] GetCommonNpcs(EAlliedSociety alliedSociety) => alliedSociety switch
     {
-        if (alliedSociety == EAlliedSociety.Ixal)
-        {
-            normalNpcs = [1008945, 1009218, 1009217, 1009219, 1009220, 1009221];
-            mountNpcs = [];
-        }
-        else if (alliedSociety == EAlliedSociety.VanuVanu)
-        {
-            normalNpcs = [1016088, 1016091, 1016092];
-            mountNpcs = [1016093];
-        }
-        else if (alliedSociety == EAlliedSociety.Vath)
-        {
-            normalNpcs = [];
-            mountNpcs = [1017031];
-        }
-        else if (alliedSociety == EAlliedSociety.Moogles)
-        {
-            normalNpcs = [];
-            mountNpcs = [1017322, 1017470, 1017471];
-        }
-        else
-        {
-            normalNpcs = [];
-            mountNpcs = [];
-        }
-    }
+        EAlliedSociety.Ixal => [1008945, 1009218, 1009217, 1009219, 1009220, 1009221],
+        EAlliedSociety.VanuVanu => [1016088, 1016091, 1016092],
+        _ => [],
+    };
 }

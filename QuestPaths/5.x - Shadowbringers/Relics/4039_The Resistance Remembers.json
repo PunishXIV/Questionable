@@ -15,14 +15,14 @@
           "InteractionType": "WaitForManualProgress",
           "ItemId": 32957,
           "ItemCount": 18,
-          "Comment": "Bring 18 haunting memories of the dying from the Bozjan Southern Front, then hand them in."
+          "Comment": "Bring 18 haunting memories of the dying from FATEs in Gyr Abania or the Shadow of Mhach alliance raids, then hand them in."
         },
         {
           "Position": [-8.81342, 3.64937, -65.7971],
           "InteractionType": "WaitForManualProgress",
           "ItemId": 32958,
           "ItemCount": 18,
-          "Comment": "Bring 18 vexatious memories of the dying from the Bozjan Southern Front, then hand them in."
+          "Comment": "Bring 18 vexatious memories of the dying from FATEs in the Far East or the Return to Ivalice alliance raids, then hand them in."
         },
         {
           "DataId": 1035623,

@@ -7,8 +7,11 @@
       "TerritoryId": 920,
       "Steps": [
         {
-          "InteractionType": "Instruction",
-          "Comment": "Enter the Bozjan Southern Front, then start Questionable again",
+          "DataId": 1032080,
+          "Position": [-29.8377, -0.413813, -34.3507],
+          "TerritoryId": 915,
+          "InteractionType": "Interact",
+          "TargetTerritoryId": 920,
           "SkipConditions": {
             "StepIf": {
               "InTerritory": [920]
@@ -27,8 +30,11 @@
       "TerritoryId": 920,
       "Steps": [
         {
-          "InteractionType": "Instruction",
-          "Comment": "Enter the Bozjan Southern Front, then start Questionable again",
+          "DataId": 1032080,
+          "Position": [-29.8377, -0.413813, -34.3507],
+          "TerritoryId": 915,
+          "InteractionType": "Interact",
+          "TargetTerritoryId": 920,
           "SkipConditions": {
             "StepIf": {
               "InTerritory": [920]
@@ -48,8 +54,11 @@
       "TerritoryId": 920,
       "Steps": [
         {
-          "InteractionType": "Instruction",
-          "Comment": "Enter the Bozjan Southern Front, then start Questionable again",
+          "DataId": 1032080,
+          "Position": [-29.8377, -0.413813, -34.3507],
+          "TerritoryId": 915,
+          "InteractionType": "Interact",
+          "TargetTerritoryId": 920,
           "SkipConditions": {
             "StepIf": {
               "InTerritory": [920]
@@ -68,8 +77,11 @@
       "TerritoryId": 920,
       "Steps": [
         {
-          "InteractionType": "Instruction",
-          "Comment": "Enter the Bozjan Southern Front, then start Questionable again",
+          "DataId": 1032080,
+          "Position": [-29.8377, -0.413813, -34.3507],
+          "TerritoryId": 915,
+          "InteractionType": "Interact",
+          "TargetTerritoryId": 920,
           "SkipConditions": {
             "StepIf": {
               "InTerritory": [920]
@@ -88,8 +100,11 @@
       "TerritoryId": 920,
       "Steps": [
         {
-          "InteractionType": "Instruction",
-          "Comment": "Enter the Bozjan Southern Front, then start Questionable again",
+          "DataId": 1032080,
+          "Position": [-29.8377, -0.413813, -34.3507],
+          "TerritoryId": 915,
+          "InteractionType": "Interact",
+          "TargetTerritoryId": 920,
           "SkipConditions": {
             "StepIf": {
               "InTerritory": [920]

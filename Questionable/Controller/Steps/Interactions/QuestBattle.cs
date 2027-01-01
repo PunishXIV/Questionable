@@ -229,9 +229,7 @@ internal static class QuestBattle
             // Quest progress cannot update while the player is busy.
             if (gameFunctions.IsOccupied() ||
                 condition[ConditionFlag.WatchingCutscene] ||
-                condition[ConditionFlag.WatchingCutscene78] ||
-                condition[ConditionFlag.BetweenAreas] ||
-                condition[ConditionFlag.BetweenAreas51])
+                condition[ConditionFlag.WatchingCutscene78])
             {
                 _readyAt = DateTime.Now;
                 return ETaskResult.StillRunning;
@@ -299,12 +297,19 @@ internal static class QuestBattle
 
     internal sealed class LeavePartyExecutor : TaskExecutor<LeaveParty>
     {
-        protected override bool Start() => TryLeave();
+        private DateTime _waitUntil;
 
-        public override ETaskResult Update()
+        protected override bool Start()
         {
-            return TryLeave() ? ETaskResult.TaskComplete : ETaskResult.StillRunning;
+            _waitUntil = DateTime.Now.AddSeconds(5);
+            return TryLeave();
         }
+
+        // Asked once; the party is only gone a moment later.
+        public override ETaskResult Update() =>
+            InfoProxyCrossRealm.IsLocalPlayerInParty() && DateTime.Now < _waitUntil
+                ? ETaskResult.StillRunning
+                : ETaskResult.TaskComplete;
 
         public unsafe static bool TryLeave()
         {

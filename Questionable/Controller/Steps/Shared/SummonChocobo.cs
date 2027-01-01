@@ -92,7 +92,7 @@ internal static class SummonChocobo
         {
             uint price = dataManager.GetExcelSheet<Item>().GetRowOrDefault(GysahlGreens)?.PriceMid ?? 0;
             return price > 0 && inventoryManager->GetGil() >= price * RestockTo &&
-                   knightshopperIpc.IsReady() && knightshopperIpc.GetBusy() == false;
+                   knightshopperIpc.GetBusy() == false;
         }
     }
 

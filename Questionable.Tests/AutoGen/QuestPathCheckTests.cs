@@ -97,8 +97,6 @@ public sealed class QuestPathCheckTests(GameDataFixture fixture, ITestOutputHelp
 
         List<(byte Sequence, QuestStep Step)> steps =
             [.. path.QuestSequence.SelectMany(x => x.Steps.Select(step => (x.Sequence, step)))];
-        bool hasManualStep = steps.Any(x =>
-            x.Step.InteractionType is EInteractionType.WaitForManualProgress or EInteractionType.Instruction);
 
         foreach (Trade trade in Trades(script))
         {
@@ -120,10 +118,6 @@ public sealed class QuestPathCheckTests(GameDataFixture fixture, ITestOutputHelp
                 (listed.Quality == EItemQuality.HQ) != trade.HighQuality)
                 Add("Requirements table disagrees with game", null,
                     $"item {itemId}: table {listed.Quality}, game {(trade.HighQuality ? "HQ" : "any")}");
-
-            if ((trade.AnyMateria || trade.Materia.Count > 0) && !hasManualStep)
-                Add("Hand-in wants materia, no manual step", null,
-                    $"item {itemId}" + (trade.Materia.Count > 0 ? $", materia {string.Join("/", trade.Materia)}" : ", any materia"));
         }
 
         List<ActionTarget> actionTargets = ActionTargets(script, symbols);

@@ -207,7 +207,7 @@ internal sealed class QuestPathAutoGenerator(QuestGameData gameData, string auth
                 Level? anchorLevel = null;
                 uint anchorDataId = 0;
                 if (hint.TargetSymbols.Count > 0 && hint.TargetSymbols[0] is { } anchorSymbol &&
-                    symbols.DataId(anchorSymbol) is { } candidate && candidate != 0)
+                    symbols.DataId(anchorSymbol) is { } candidate)
                 {
                     anchorLevel = ResolveLevel(symbols, anchorSymbol, candidate, preferredTerritory: null);
                     if (anchorLevel != null)
@@ -219,7 +219,7 @@ internal sealed class QuestPathAutoGenerator(QuestGameData gameData, string auth
                 continue;
             }
 
-            if (symbols.DataId(actorSymbol) is not { } dataId || dataId == 0)
+            if (symbols.DataId(actorSymbol) is not { } dataId)
                 continue;
 
             QuestStep? step = sequence.Steps.FirstOrDefault(x => x.DataId == dataId);
@@ -261,7 +261,7 @@ internal sealed class QuestPathAutoGenerator(QuestGameData gameData, string auth
         List<(string Symbol, uint DataId, Level? Level)> actors = [];
         foreach (string symbol in hint.CandidateSymbols)
         {
-            if (symbols.DataId(symbol) is not { } dataId || dataId == 0)
+            if (symbols.DataId(symbol) is not { } dataId)
                 continue;
 
             actors.Add((symbol, dataId, ResolveLevel(symbols, symbol, dataId, preferredTerritory: null)));
@@ -357,7 +357,7 @@ internal sealed class QuestPathAutoGenerator(QuestGameData gameData, string auth
 
         foreach (string symbol in analysis.Hints.Values.SelectMany(x => x.HeldItemSymbols).Distinct(StringComparer.Ordinal))
         {
-            if (symbols.Value(symbol) is not { } itemId || itemId == 0)
+            if (symbols.Value(symbol) is not { } itemId)
                 continue;
 
             List<SequenceHint> usableAt =
@@ -585,9 +585,6 @@ internal sealed class QuestPathAutoGenerator(QuestGameData gameData, string auth
             return;
 
         IReadOnlyList<string> todoTexts = _todoTexts ??= gameData.TodoTexts(quest);
-        if (todoTexts.Count == 0)
-            return;
-
         for (int i = 0; i < quest.TodoParams.Count && i < todoTexts.Count; i++)
         {
             if (quest.TodoParams[i].ToDoCompleteSeq != number)
@@ -644,7 +641,7 @@ internal sealed class QuestPathAutoGenerator(QuestGameData gameData, string auth
         bool ambiguous,
         Vector3? near = null)
     {
-        if (symbols.DataId(symbol) is not { } dataId || dataId == 0)
+        if (symbols.DataId(symbol) is not { } dataId)
             return null;
 
         Level? level = ResolveLevel(symbols, symbol, dataId, preferredTerritory);

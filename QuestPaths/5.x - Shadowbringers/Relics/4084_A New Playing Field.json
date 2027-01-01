@@ -22,8 +22,11 @@
       "TerritoryId": 975,
       "Steps": [
         {
-          "InteractionType": "Instruction",
-          "Comment": "Enter Zadnor, then start Questionable again",
+          "DataId": 1032080,
+          "Position": [-29.8377, -0.413813, -34.3507],
+          "TerritoryId": 915,
+          "InteractionType": "Interact",
+          "TargetTerritoryId": 975,
           "SkipConditions": {
             "StepIf": {
               "InTerritory": [975]
@@ -42,8 +45,11 @@
       "TerritoryId": 975,
       "Steps": [
         {
-          "InteractionType": "Instruction",
-          "Comment": "Enter Zadnor, then start Questionable again",
+          "DataId": 1032080,
+          "Position": [-29.8377, -0.413813, -34.3507],
+          "TerritoryId": 915,
+          "InteractionType": "Interact",
+          "TargetTerritoryId": 975,
           "SkipConditions": {
             "StepIf": {
               "InTerritory": [975]
@@ -69,8 +75,11 @@
       "TerritoryId": 975,
       "Steps": [
         {
-          "InteractionType": "Instruction",
-          "Comment": "Enter Zadnor, then start Questionable again",
+          "DataId": 1032080,
+          "Position": [-29.8377, -0.413813, -34.3507],
+          "TerritoryId": 915,
+          "InteractionType": "Interact",
+          "TargetTerritoryId": 975,
           "SkipConditions": {
             "StepIf": {
               "InTerritory": [975]

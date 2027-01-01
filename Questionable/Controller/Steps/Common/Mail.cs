@@ -178,6 +178,7 @@ internal static class Mail
             if (mogmail.IsBusy)
             {
                 _idleChecks = 0;
+                _giveUpAt = DateTime.Now + GiveUpAfter;
                 return ETaskResult.StillRunning;
             }
 

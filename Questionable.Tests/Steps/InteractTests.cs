@@ -19,6 +19,27 @@ public sealed class InteractTests
         Assert.Throws<Questionable.Controller.Steps.TaskException>(() => retry.Due(start.AddMinutes(5), occupied: false));
     }
 
+    [Fact]
+    public void EmptyTries_StartOverAfterTen()
+    {
+        Interact.EmptyTries tries = new();
+        for (int i = 1; i < Interact.EmptyTries.Max; i++)
+            tries.Add("QW: (1H)");
+        Assert.False(tries.TooMany);
+        tries.Add("QW: (1H)");
+        Assert.True(tries.TooMany);
+    }
+
+    [Fact]
+    public void QuestProgress_ResetsEmptyTries()
+    {
+        Interact.EmptyTries tries = new();
+        for (int i = 1; i < Interact.EmptyTries.Max; i++)
+            tries.Add("QW: (1H)");
+        tries.Add("QW: (2H)");
+        Assert.False(tries.TooMany);
+    }
+
     [Theory]
     [InlineData(0, 30)]
     [InlineData(1, 60)]

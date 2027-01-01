@@ -35,21 +35,6 @@
         {
           "DataId": 1003075,
           "Position": [440.60822, -0.9374456, -63.35452],
-          "InteractionType": "Instruction",
-          "Comment": "Get a pair of Vamper's Knives melded with two Grade III Heavens' Eye Materia, then start Questionable again",
-          "ItemId": 9224,
-          "ItemCount": 1,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
-        },
-        {
-          "DataId": 1003075,
-          "Position": [440.60822, -0.9374456, -63.35452],
           "InteractionType": "Interact"
         }
       ]

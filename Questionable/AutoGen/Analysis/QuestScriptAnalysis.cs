@@ -84,7 +84,7 @@ internal sealed class QuestScriptAnalysis
             if (current is not { } activeSequence)
                 continue;
 
-            if (QuestSymbols.IsEnemySymbol(symbol) && symbols.EnemyLevelRow(symbol) is > 0)
+            if (symbols.EnemyLevelRow(symbol) is > 0)
             {
                 HintFor(activeSequence).AddEnemy(lastActor, symbol);
                 continue;
@@ -136,9 +136,6 @@ internal sealed class QuestScriptAnalysis
     {
         foreach ((byte sequence, Dictionary<string, int> votes) in _targetVotes)
         {
-            if (votes.Count == 0)
-                continue;
-
             int best = votes.Values.Max();
             SequenceHint hint = HintFor(sequence);
             foreach (string symbol in votes.Where(x => x.Value == best).Select(x => x.Key).Order(StringComparer.Ordinal))

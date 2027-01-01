@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using Json.Schema;
@@ -11,6 +12,7 @@ namespace QuestPaths.JsonValidator;
 public sealed partial class ValidJsonFilesTest
 {
     private static readonly JsonSchema QuestSchema = JsonSchema.FromStream(AssemblyQuestLoader.QuestSchemaStream).AsTask().Result;
+    private static readonly JsonSerializerOptions WithComments = new() { ReadCommentHandling = JsonCommentHandling.Skip };
 
     static ValidJsonFilesTest()
     {
@@ -55,6 +57,16 @@ public sealed partial class ValidJsonFilesTest
             Assert.Fail($"Quest '{quest.ManifestName}' validation failed:{Environment.NewLine}"
                         + string.Join(Environment.NewLine, failures));
         }
+    }
+
+    [Fact]
+    public void EventEnds_AreUtcDates()
+    {
+        using Stream stream = typeof(ValidJsonFilesTest).Assembly.GetManifestResourceStream("event-ends.json")!;
+        var ends = JsonSerializer.Deserialize<Dictionary<ushort, DateTime>>(stream, WithComments)!;
+
+        Assert.NotEmpty(ends);
+        Assert.All(ends, x => Assert.Equal(DateTimeKind.Utc, x.Value.Kind));
     }
 
     private static string Unescape(string value) =>

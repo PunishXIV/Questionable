@@ -43,12 +43,6 @@ internal static class UnequipItem
 
         protected override unsafe int? Move(InventoryManager* inventoryManager)
         {
-            if (IsDone(inventoryManager))
-            {
-                logger.LogInformation("Already unequipped {Item}, skipping step", Item.Name.ToString(null, CultureInfo.InvariantCulture));
-                return null;
-            }
-
             InventoryType armoryType = EquipmentSlots.ArmoryFor(Item.EquipSlotCategory.RowId)!.Value;
             InventoryContainer* armoryContainer = inventoryManager->GetInventoryContainer(armoryType);
             if (armoryContainer == null)

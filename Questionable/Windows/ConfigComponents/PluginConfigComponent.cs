@@ -156,6 +156,12 @@ internal sealed class PluginConfigComponent
             new(NightmareXivRepositoryUrl),
             "/stylist c",
             MirrorUrls: NightmareXivMirrors),
+        new("Reliquary",
+            "RelicTracker",
+            _L("Getting what relic quests need"),
+            new("https://github.com/Kagekazu/Reliquary"),
+            new("https://puni.sh/api/repository/kage"),
+            "/reliquary"),
         new("QuestMap",
             "QuestMap",
             _L("'View in Quest Map' buttons (quest info and quest graph)"),
@@ -185,7 +191,7 @@ internal sealed class PluginConfigComponent
             ImGui.Separator();
         }
 
-        DrawTable(Genesis.Widgets.Available);
+        DrawTable(Genesis.Widgets.Available, installAll: !allRequiredInstalled);
     }
 
     internal void DrawCombatPicker()
@@ -214,7 +220,7 @@ internal sealed class PluginConfigComponent
                 CombatPlugins[_configuration.General.CombatModule].DisplayName));
     }
 
-    private void DrawTable(float width)
+    private void DrawTable(float width, bool installAll)
     {
         using ImRaii.TableDisposable table = ImRaii.Table("Plugins", 3,
             ImGuiTableFlags.RowBg | ImGuiTableFlags.BordersInnerH | ImGuiTableFlags.SizingStretchProp,
@@ -227,7 +233,7 @@ internal sealed class PluginConfigComponent
         ImGui.TableSetupColumn("##Actions", ImGuiTableColumnFlags.WidthFixed);
 
         List<PluginInfo> required = RequiredWithCombat();
-        DrawGroup(_L("Required"), required, installAll: true);
+        DrawGroup(_L("Required"), required, installAll);
         DrawGroup(_L("Optional"), [.. CombatPlugins.Values.Except(required), .. _recommendedPlugins], installAll: false);
     }
 
@@ -239,7 +245,7 @@ internal sealed class PluginConfigComponent
         ImGui.AlignTextToFramePadding();
         ImGui.TextColored(QstTheme.Accent, label);
         ImGui.TableNextColumn();
-        if (installAll && HasMissingRequiredPlugins())
+        if (installAll)
         {
             if (ImGuiComponentsLocal.IconButtonWithText(FontAwesomeIcon.Download, _L("Install all required plugins")))
                 InstallMissingPlugins();
@@ -551,8 +557,7 @@ internal sealed class PluginConfigComponent
         DalamudReflector.SaveDalamudConfig();
         DalamudReflector.ReloadPluginMasters();
 
-        if (!IsPluginPresent(internalName))
-            TryRemoveLeftoverFiles(internalName, out _);
+        TryRemoveLeftoverFiles(internalName, out _);
 
         object pluginManager = DalamudReflector.GetPluginManager();
         MethodInfo? installMethod = pluginManager.GetType()

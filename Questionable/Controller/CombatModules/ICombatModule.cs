@@ -19,6 +19,4 @@ internal interface ICombatModule
     bool MovesPlayer => false;
 
     void Update(IGameObject nextTarget);
-
-    bool CanAttack(IBattleNpc target);
 }
