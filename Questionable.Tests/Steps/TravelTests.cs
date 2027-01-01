@@ -107,6 +107,15 @@ public sealed class TravelTests
         Assert.Equal((min, max), Travel.Executor.FollowRange(resting, behind));
 
     [Theory]
+    [InlineData(7f, false, 5f, false)]
+    [InlineData(7f, true, 5f, true)]
+    [InlineData(9f, true, 5f, false)]
+    [InlineData(7f, false, 65f, true)]
+    [InlineData(7f, false, 0f, true)]
+    public void LeaderDone_RestsAtTheEnd(float gap, bool resting, float behind, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.LeaderDone(gap, resting, behind));
+
+    [Theory]
     [InlineData(true, 1f, 30, false)]
     [InlineData(true, 1f, 61, true)]
     [InlineData(true, 89f, 0, true)] // 4232
@@ -246,6 +255,9 @@ public sealed class TravelTests
     [InlineData(EInteractionType.Interact, 2013623u, 2.2f)]
     [InlineData(EInteractionType.Interact, 2013622u, 0f)]
     [InlineData(EInteractionType.Action, 2006655u, 8.7f)]
+    [InlineData(EInteractionType.Action, 2006656u, 6f)]
+    [InlineData(EInteractionType.Action, 2006657u, 8.4f)]
+    [InlineData(EInteractionType.Action, 1016220u, 0.5f)]
     [InlineData(EInteractionType.Action, 1016221u, 8f)]
     public void HighObject_WalksToFloorBelow(EInteractionType type, uint dataId, float lower)
     {

@@ -719,8 +719,10 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
 
             StageTarget[] ticked = [.. all.Where(x => x.Progress is { Mask: > 0 })];
             StageTarget[] kept = ticked.Length > 0 && ticked.Length >= neededIn(todo.Key) && Array.TrueForAll(all, x => x.Progress != null) ? ticked : all;
-            bool spare = neededIn(todo.Key) is > 0 and var needed && needed < kept.Length;
-            counted.AddRange(kept.Select(x => x with { Spare = spare }));
+            int needed = neededIn(todo.Key);
+            bool spare = needed > 0 && needed < kept.Length;
+            EnoughDone? enough = spare ? new(needed, [.. kept.Select(x => x.Progress).OfType<ProgressBits.Tick>().Where(x => x.Mask > 0).Select(x => (x.Variable, x.Mask)).Distinct()]) : null;
+            counted.AddRange(kept.Select(x => x with { Spare = spare, Enough = enough }));
         }
 
         return counted;
@@ -851,6 +853,10 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
             IReadOnlyList<uint> own = sameForAll ? enemies : enemiesOf(spotEnemies[target.Key]);
             targets.Add(own.Count > 0 ? found.Fight(own) : found);
         }
+
+        // The game never shows an unmarked object that shares its spot with a marked one (3588).
+        StageTarget[] marked = [.. targets.Where(x => stageMarkers.Any(y => y.Id == x.DataId))];
+        targets = [.. targets.Where(x => x.DataId < FirstObject || marked.Contains(x) || !marked.Any(y => y.Todo == x.Todo && Vector3.Distance(y.Position, x.Position) < 1))];
 
         if (targets.Count > MaxFlags || (stage == 255 && targets.TrueForAll(x => x.Type != EInteractionType.CompleteQuest)))
             return [];
@@ -1045,6 +1051,7 @@ internal readonly record struct StageTarget(EInteractionType Type, uint DataId, 
     public bool InArea { get; init; }
     public bool Ambush { get; init; }
     public bool Spare { get; init; }
+    public EnoughDone? Enough { get; init; }
     public float? Range { get; init; }
     public QuestStep? Setup { get; init; }
     public ProgressBits.Tick? Progress { get; init; }

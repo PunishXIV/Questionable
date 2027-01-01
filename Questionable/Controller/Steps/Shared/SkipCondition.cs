@@ -34,6 +34,7 @@ internal static class SkipCondition
             if ((skipConditions == null || !skipConditions.HasSkipConditions()) && !skipWhenOwned &&
                 !QuestWorkUtils.HasCompletionFlags(step.CompletionQuestVariablesFlags) &&
                 step.RequiredQuestVariables.Count == 0 &&
+                step.Enough == null &&
                 step.TaxiStandId == null &&
                 step.PickUpQuestId == null &&
                 step.NextQuestId == null &&
@@ -64,6 +65,9 @@ internal static class SkipCondition
     }
 
     private const uint FishingTackle = 33;
+
+    // For a moment after the pickup, the object can still be targeted (4554).
+    internal static bool AlreadyCarries(QuestStep step, bool carrying) => carrying && step.DataId >= 2_000_000;
 
     internal sealed class Executor
     (
@@ -273,6 +277,12 @@ internal static class SkipCondition
             if (skipConditions.NotTargetable &&
                 step is { DataId: not null })
             {
+                if (AlreadyCarries(step, condition[ConditionFlag.CarryingObject]))
+                {
+                    logger.LogInformation("Skipping step, already carrying the object");
+                    return true;
+                }
+
                 IGameObject? gameObject = gameFunctions.FindObjectByDataId(step.DataId.Value);
                 if (gameObject == null)
                 {
@@ -476,6 +486,12 @@ internal static class SkipCondition
                         logger.LogInformation("Skipping step, as quest variables match (step can be skipped)");
                         return true;
                     }
+                }
+
+                if (step.Enough is { } enough && QuestWorkUtils.HasEnough(enough, questWork))
+                {
+                    logger.LogInformation("Skipping step, the quest needs no more of these");
+                    return true;
                 }
 
                 if (!QuestWorkUtils.MatchesRequired(step.RequiredQuestVariables, questWork, logger))

@@ -1,5 +1,7 @@
+using FFXIVClientStructs.FFXIV.Application.Network.WorkDefinitions;
 using NSubstitute;
 using Questionable.Controller.Steps.Shared;
+using Questionable.Controller.Utils;
 using Questionable.Model.Common;
 using Questionable.Model.Questing;
 using Questionable.Tests.TestData;
@@ -51,6 +53,24 @@ public sealed class SkipConditionTests
 
         Assert.NotNull(new SkipCondition.Factory(null!).CreateTask(quest, sequence, step));
     }
+
+    [Theory]
+    [InlineData(0x90, false)]
+    [InlineData(0x98, true)]
+    public void EnoughDone_Counted(byte ticks, bool expected)
+    {
+        var work = new QuestWork();
+        work.Variables[5] = ticks;
+
+        Assert.Equal(expected, QuestWorkUtils.HasEnough(new(3, [(5, 128), (5, 64), (5, 32), (5, 16), (5, 8)]), new(work)));
+    }
+
+    [Theory]
+    [InlineData(2012851u, true, true)]
+    [InlineData(2012851u, false, false)]
+    [InlineData(1008276u, true, false)]
+    public void Pickup_SkippedWhileCarrying(uint dataId, bool carrying, bool expected) =>
+        Assert.Equal(expected, SkipCondition.AlreadyCarries(new QuestStep { DataId = dataId }, carrying));
 
     [Fact]
     public void Gather_NoOwnedSkip() =>

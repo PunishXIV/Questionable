@@ -107,6 +107,8 @@ internal static class ImplicitSteps
                 last.TerritoryId = zone;
             if (next.EntersZone && zone > 1 && zone != next.TerritoryId)
                 (last.TerritoryId, last.TargetTerritoryId, last.Position) = (zone, (ushort)next.TerritoryId, null);
+            // The rest of them disappear once enough are done (2181).
+            last.Enough = next.Spare ? next.Enough : null;
             // Waiting for a bit the target never sets would never end (4395).
             var tick = next.Progress ?? new(5, (byte)(128 >> targets.IndexOf(next)));
             if (targets.Count > 1 && tick.Mask > 0 && next.Counts == null)

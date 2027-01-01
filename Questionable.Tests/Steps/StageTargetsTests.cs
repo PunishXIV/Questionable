@@ -30,6 +30,14 @@ public sealed class StageTargetsTests
         Assert.Equal([Npc, Other], Find([new(2, 0, Npc, 1), new(2, 0, Other, 1)],
             [new(2, Other, 132, There), new(2, Npc, 132, Here)]).Select(x => x.DataId));
 
+    [Theory]
+    [InlineData(2_000_002u, 0.2f, 1)]
+    [InlineData(2_000_002u, 5f, 2)]
+    [InlineData(Other, 0.2f, 2)]
+    public void UnmarkedTwin_LeftOut(uint id, float away, int found) =>
+        Assert.Equal(found, Find([new(2, 0, 2_000_001, 1), new(2, 0, id, 1)], [new(2, 2_000_001, 132, Here)],
+            [new(2, id, 132, Here + new Vector3(away, 0, 0))]).Count);
+
     // An NPC that moved is listed at its old spot, with a marker without object at the new one (5410).
     [Fact]
     public void MovedNpc_LeftOut() =>
@@ -335,7 +343,12 @@ public sealed class StageTargetsTests
     {
         StageTarget[] all = [new(EInteractionType.Interact, 100, 140, default), new(EInteractionType.Interact, 101, 140, default)];
 
-        Assert.All(StageTargets.Counted(all, _ => needed, x => new(5, (byte)(x == 100 ? 128 : 64))), x => Assert.Equal(spare, x.Spare));
+        Assert.All(StageTargets.Counted(all, _ => needed, x => new(5, (byte)(x == 100 ? 128 : 64))), x =>
+        {
+            Assert.Equal(spare, x.Spare);
+            Assert.Equal(spare ? needed : null, x.Enough?.Needed);
+            Assert.Equal(spare ? [(5, 128), (5, 64)] : null, x.Enough?.Bits);
+        });
     }
 
     [Theory]

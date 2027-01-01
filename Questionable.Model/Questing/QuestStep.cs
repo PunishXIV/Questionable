@@ -37,6 +37,9 @@ public sealed class QuestStep
     [JsonIgnore]
     public bool Ambush { get; set; }
 
+    [JsonIgnore]
+    public EnoughDone? Enough { get; set; }
+
     public float? NpcWaitDistance { get; set; }
     public bool? Mount { get; set; }
     public ushort? TargetTerritoryId { get; set; }

@@ -1,1 +1,6 @@
 - Change: When your skills kill an enemy before Questionable can use the quest item on it, like in "A Meating Long Overdue" and "Knocking the Knockers", Questionable now only auto-attacks the next one until it is weak enough for the item. -Kage
+- Bug fix: "The Binding Soil" no longer gets stuck looking for a fourth soil after you have the three it needs. Other quests where you only need some of the marked spots also move on as soon as you have enough. -Kage
+- Bug fix: "Koal of the Cups" no longer waits for two things that never show up. -Kage
+- Bug fix: "You and the Ailouros" no longer gets stuck after following the ailouros. Questionable now stays with whoever leads the way until they have arrived. -Kage
+- Bug fix: "Chigoe Cha-cha" and "Flight of the Midges" now also reach the targets that hang high above the ground. -Kage
+- Bug fix: "Missing Rider" no longer walks back for the cargo you are already carrying. -Kage

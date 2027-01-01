@@ -452,7 +452,7 @@ public sealed class ImplicitStepsTests
     public void SpareTargets_TriedInTurn(EInteractionType type, bool spare, bool waits)
     {
         QuestRoot root = Root("""{"Sequence":1,"Steps":[]}""");
-        StageTarget first = Near with { Type = type, Spare = spare };
+        StageTarget first = Near with { Type = type, Spare = spare, Enough = new(1, [(5, 128)]) };
 
         Assert.True(ImplicitSteps.Fill(root, _ => [first, first with { DataId = 301 }]));
 
@@ -460,6 +460,7 @@ public sealed class ImplicitStepsTests
         {
             Assert.Equal(waits, x.CompletionQuestVariablesFlags.Any(y => y != null));
             Assert.Equal(!waits, x.SkipConditions?.StepIf?.CompletionQuestVariablesFlags.Any(y => y != null) == true);
+            Assert.Equal(spare, x.Enough != null);
         });
     }
 

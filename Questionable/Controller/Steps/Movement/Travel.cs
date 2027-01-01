@@ -51,6 +51,10 @@ internal static class Travel
     {
         [2003157] = 2.2f, // 1257
         [2006655] = 8.7f, // 2175
+        [2006656] = 6f, // 2175
+        [2006657] = 8.4f, // 2175
+        // No mount can land below it, and the trip only ends in the air with no floor within 10 y of its end.
+        [1016220] = 0.5f, // 2182
         [1016221] = 8f, // 2182
         [2013623] = 2.2f, // 4866
         [2014647] = 3.1f, // 5310
@@ -462,6 +466,9 @@ internal static class Travel
         internal static (float Min, float Max) FollowRange(bool resting, float behind) =>
             behind > 5 ? (behind - 10, behind) : resting ? (1.8f, 2) : (3, 5);
 
+        // The goal only counts once the guide has finished its walk (4288).
+        internal static bool LeaderDone(float gap, bool resting, float behind) => gap <= 8 && (resting || behind is 0 or > 5);
+
         // An NPC that lost the player jumps back to its start, turns invisible or stays put.
         internal static bool LostLeader(bool loaded, float jump, TimeSpan still) =>
             jump > 20 || still > TimeSpan.FromSeconds(loaded ? 60 : 10);
@@ -469,12 +476,6 @@ internal static class Travel
         private ETaskResult Pace(Vector3 goal, IGameObject leader)
         {
             Vector3 npc = leader.Position;
-            if (Vector3.Distance(npc, goal) <= 8)
-            {
-                mappingTheRealm.Stop();
-                return ETaskResult.TaskComplete;
-            }
-
             if (_leaderAt is not { } last || Vector3.Distance(last, npc) > 0.5f)
             {
                 _leaderAt = npc;
@@ -482,6 +483,12 @@ internal static class Travel
             }
 
             bool resting = DateTime.Now - _leaderMoved > TimeSpan.FromSeconds(2);
+            if (LeaderDone(Vector3.Distance(npc, goal), resting, Task.KeepBehind))
+            {
+                mappingTheRealm.Stop();
+                return ETaskResult.TaskComplete;
+            }
+
             if (_walk is { IsFaulted: true } failed)
             {
                 if (!EzThrottler.Throttle("Travel.WalkBehind", 1000))
@@ -511,6 +518,13 @@ internal static class Travel
             Vector3 goal = Task.Position!.Value;
             IGameObject? npc = gameFunctions.FindObjectByDataId(Task.Leader!.Value);
             float jump = npc != null && _leaderAt is { } last ? Vector3.Distance(last, npc.Position) : 0;
+            // Some guides vanish or reappear elsewhere as soon as they are done (4885).
+            if (_leaderAt is { } seen && Vector3.Distance(seen, goal) <= 8 && (npc == null || jump > 20))
+            {
+                mappingTheRealm.Stop();
+                return ETaskResult.TaskComplete;
+            }
+
             if (Task.KeepBehind > 0 && (npc == null || Vector3.Distance(npc.Position, goal) > 8) &&
                 LostLeader(npc != null, jump, DateTime.Now - _leaderMoved))
             {

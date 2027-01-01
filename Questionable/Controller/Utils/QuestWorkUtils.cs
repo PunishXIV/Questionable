@@ -48,6 +48,10 @@ internal static class QuestWorkUtils
         return true;
     }
 
+    public static bool HasEnough(EnoughDone enough, QuestProgressInfo questProgressInfo) =>
+        questProgressInfo.Variables.Count == 6 &&
+        enough.Bits.Count(x => (questProgressInfo.Variables[x.Variable] & x.Mask) == x.Mask) >= enough.Needed;
+
     public static bool MatchesRequired(IList<IList<QuestWorkValue>?> requiredQuestVariables,
         QuestProgressInfo questWork, ILogger logger)
     {
