@@ -38,6 +38,13 @@ internal static class Duty
     // Too hard to solo at level 100.
     internal static bool CanSoloUnsynced(EContentType? type, int syncLevel) => type != EContentType.Trials || syncLevel < 90;
 
+    internal static bool IsAlwaysUnsynced(ElementId questId) => questId is QuestId { Value: >= 357 and <= 360 };
+
+    internal static bool RunsUnsynced(ElementId questId, TerritoryData.CfcData duty, int levelGap, int level, int itemLevel) =>
+        CanSoloUnsynced(duty.ContentType, duty.ClassJobLevelSync) &&
+        (IsAlwaysUnsynced(questId) || MeetsLevelGap(level, duty.ClassJobLevelSync, levelGap) ||
+         MeetsItemLevelGap(itemLevel, duty.RequiredItemLevel));
+
     internal sealed class Factory(AutoDutyProvider autoDuty, TerritoryData territoryData, Configuration configuration,
         StoryCatchUp storyCatchUp, QuestStopPolicy stopPolicy) : ITaskFactory
     {
@@ -72,7 +79,8 @@ internal static class Duty
             }
 
             if (storyCatchUp.Enabled && territoryData.TryGetCfc(step.DutyOptions.ContentFinderConditionId, out TerritoryData.CfcData? duty) &&
-                StartAutoDutyExecutor.GetPlayerLevel() is { } level and > 0 && CatchUp(duty, level) is { } catchUp)
+                StartAutoDutyExecutor.GetPlayerLevel() is { } level and > 0 &&
+                storyCatchUp.CatchUp(duty, level, new StoryCatchUp.Replan()) is { } catchUp)
             {
                 foreach (ITask task in catchUp)
                     yield return task;
@@ -81,7 +89,7 @@ internal static class Duty
 
             bool allowUnsync = step.DutyOptions.CanUnsync is not false;
             Mode dutyMode = Mode.Support;
-            if (allowUnsync && configuration.Duties.RunUnsynced && quest.Id is QuestId { Value: >= 357 and <= 360 })
+            if (allowUnsync && configuration.Duties.RunUnsynced && IsAlwaysUnsynced(quest.Id))
                 dutyMode = Mode.Regular;
             else if (variant)
                 dutyMode = Mode.Variant;
@@ -103,19 +111,6 @@ internal static class Duty
 
             if (!QuestWorkUtils.HasCompletionFlags(step.CompletionQuestVariablesFlags))
                 yield return new WaitAtEnd.StepOrSequence();
-        }
-
-        private List<ITask>? CatchUp(TerritoryData.CfcData duty, int level)
-        {
-            if (duty.RequiredLevel > level)
-                return storyCatchUp.LevelRun(_LF("'{0}' needs level {1} (you're level {2})", duty.Name, duty.RequiredLevel, level),
-                    level) is { } run
-                    ? [.. run, new StoryCatchUp.Replan()]
-                    : null;
-
-            return storyCatchUp.ItemLevel() is { } itemLevel && duty.RequiredItemLevel > itemLevel
-                ? storyCatchUp.GearUp(duty, level, itemLevel)
-                : null;
         }
     }
 

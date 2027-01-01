@@ -3,6 +3,7 @@ using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using Lumina.Excel.Sheets;
 using Questionable.Controller.Steps.Shared;
+using Quest = Questionable.Domain.Quest;
 
 namespace Questionable.Controller.Steps.Interactions;
 
@@ -13,6 +14,7 @@ internal sealed class StoryCatchUp(
     GameFunctions gameFunctions,
     TomestoneShopData tomestoneShopData,
     GearStatsCalculator gearStats,
+    ClassJobUtils classJobUtils,
     Configuration configuration,
     IDataManager dataManager,
     IChatGui chatGui,
@@ -22,6 +24,9 @@ internal sealed class StoryCatchUp(
     private const int EarSlot = 8, NeckSlot = 9, WristSlot = 10, RingSlot = 11, OtherRingSlot = 12;
     private readonly Dictionary<uint, int> _boughtAt = [];
     private readonly Dictionary<uint, (int Runs, int ItemLevel, int Tomestones)> _gearRuns = [];
+    private static readonly HashSet<(ulong? Character, ElementId QuestId)> Failed = [];
+    private ElementId? _switchedFor;
+    private ElementId? _dressedFor;
 
     public bool Enabled => configuration.Duties.CatchUpForStory && configuration.Duties.RunInstancedContentWithAutoDuty;
 
@@ -46,6 +51,32 @@ internal sealed class StoryCatchUp(
     internal static bool Gained(int itemLevel, int lastItemLevel, bool upgradesLeft, int tomestones, int lastTomestones) =>
         itemLevel > lastItemLevel || upgradesLeft && tomestones > lastTomestones;
 
+    internal sealed record Gear(Job? SwitchTo, int Level, int ItemLevel);
+
+    internal Gear? StoryGear(bool canSwitch = true)
+    {
+        if (canSwitch && classJobUtils.StoryJobToSwitchTo() is { } job)
+            return new(job, job.Level(), classJobUtils.GetJobGearSets()
+                .Where(x => x.ClassJob == job).Select(x => (int)x.ItemLevel).DefaultIfEmpty().Max());
+
+        return Duty.StartAutoDutyExecutor.GetPlayerLevel() is { } level and > 0 && ItemLevel() is { } itemLevel
+            ? new(null, level, itemLevel)
+            : null;
+    }
+
+    public List<ITask>? CatchUp(TerritoryData.CfcData duty, int level, ITask end)
+    {
+        if (duty.RequiredLevel > level)
+            return LevelRun(_LF("'{0}' needs level {1} (you're level {2})", duty.Name, duty.RequiredLevel, level),
+                level) is { } run
+                ? [.. run, end]
+                : null;
+
+        return ItemLevel() is { } itemLevel && duty.RequiredItemLevel > itemLevel
+            ? GearUp(duty, level, itemLevel, end)
+            : null;
+    }
+
     public List<ITask>? LevelRun(string reason, int playerLevel)
     {
         if (PickDungeon(territoryData.AllCfcs, playerLevel,
@@ -64,7 +95,7 @@ internal sealed class StoryCatchUp(
     private bool IsUnlocked(uint cfcId) =>
         gameFunctions.CfcToContentId.TryGetValue(cfcId, out uint contentId) && UIState.IsInstanceContentUnlocked(contentId);
 
-    public List<ITask>? GearUp(TerritoryData.CfcData duty, int playerLevel, short itemLevel)
+    private List<ITask>? GearUp(TerritoryData.CfcData duty, int playerLevel, short itemLevel, ITask end)
     {
         string reason = _LF("'{0}' needs item level {1} (you have {2})", duty.Name, duty.RequiredItemLevel, itemLevel);
         int tomestones = Tomestones();
@@ -74,7 +105,7 @@ internal sealed class StoryCatchUp(
             _boughtAt[duty.Id] = tomestones;
             chatGui.Print(_LF("{0}: buying {1} accessories with tomestones.", reason, buys.Count),
                 CommandHandler.MessageTag, CommandHandler.TagColor);
-            return [.. buys, new EquipRecommended.EquipTask(), new Replan()];
+            return [.. buys, new EquipRecommended.EquipTask(), end];
         }
 
         (int runs, int lastItemLevel, int lastTomestones) = _gearRuns.GetValueOrDefault(duty.Id, (0, itemLevel, tomestones));
@@ -87,7 +118,7 @@ internal sealed class StoryCatchUp(
             return null;
 
         _gearRuns[duty.Id] = (runs + 1, itemLevel, tomestones);
-        return [.. run, new Replan()];
+        return [.. run, end];
     }
 
     public short? ItemLevel() => Duty.StartAutoDutyExecutor.GetItemLevel(gearStats);
@@ -140,6 +171,75 @@ internal sealed class StoryCatchUp(
         { FingerL: > 0 } or { FingerR: > 0 } => RingSlot,
         _ => null,
     };
+
+    internal sealed class BeforeAccept(
+        StoryCatchUp storyCatchUp,
+        AutoDutyProvider autoDuty,
+        TerritoryData territoryData,
+        QuestFunctions questFunctions,
+        GameFunctions gameFunctions,
+        ICondition condition,
+        QuestPriorityManager priorityManager) : ITaskFactory
+    {
+        public IEnumerable<ITask> CreateAllTasks(Quest quest, QuestSequence sequence, QuestStep step)
+        {
+            if (!storyCatchUp.Enabled || !quest.Info.IsMainScenarioQuest ||
+                Failed.Contains((CharacterRun.CurrentId, quest.Id)) ||
+                !BetweenQuests.CanDetour(quest, step, questFunctions, condition, gameFunctions, priorityManager) ||
+                storyCatchUp.StoryGear(canSwitch: !quest.Id.Equals(storyCatchUp._switchedFor)) is not { } gear)
+                return [];
+
+            TerritoryData.CfcData? duty = quest.AllSteps().Select(x => x.Step)
+                .Where(x => x is { InteractionType: EInteractionType.Duty, DutyOptions.LowPriority: false } && autoDuty.CanRunDuty(x.DutyOptions))
+                .Select(x => territoryData.TryGetCfc(x.DutyOptions!.ContentFinderConditionId, out TerritoryData.CfcData? cfc) ? cfc : null)
+                .FirstOrDefault(x => x != null && (x.RequiredLevel > gear.Level || x.RequiredItemLevel > gear.ItemLevel));
+            if (duty == null)
+                return [];
+
+            // CatchUp counts its runs here, and a job gear or repair trip in the same plan would throw that run away.
+            if (gear.SwitchTo != null || !quest.Id.Equals(storyCatchUp._dressedFor))
+            {
+                return
+                [
+                    .. gear.SwitchTo is { } job ? new ITask[] { new SwitchClassJob.Task(job), new WaitAtEnd.WaitDelay() } : [],
+                    new EquipRecommended.EquipTask(),
+                    new Early(quest.Id, quest.Info.Name, Dressed: true),
+                ];
+            }
+
+            storyCatchUp._dressedFor = null;
+            return storyCatchUp.CatchUp(duty, gear.Level, new Early(quest.Id, quest.Info.Name, Dressed: false)) ?? [];
+        }
+    }
+
+    internal sealed record Early(ElementId QuestId, string Name, bool Dressed) : IOptionalGroupEnd
+    {
+        public bool RetryStep => true;
+
+        public void OnFailed(Exception exception)
+        {
+            Failed.Add((CharacterRun.CurrentId, QuestId));
+            Svc.Chat.Print(_LF("Couldn't catch up before '{0}': {1}. Carrying on with the quest.", Name,
+                exception.Message.TrimEnd('.')), CommandHandler.MessageTag, CommandHandler.TagColor);
+        }
+
+        public override string ToString() => $"CatchUpEarly({QuestId})";
+    }
+
+    internal sealed class EarlyExecutor(StoryCatchUp storyCatchUp) : TaskExecutor<Early>
+    {
+        protected override bool Start() => true;
+
+        public override ETaskResult Update()
+        {
+            // A run can make another job the lowest one, and switching every time resets the count of runs without gain.
+            storyCatchUp._switchedFor = Task.QuestId;
+            storyCatchUp._dressedFor = Task.Dressed ? Task.QuestId : null;
+            return ETaskResult.RetryStep;
+        }
+
+        public override bool ShouldInterruptOnDamage() => false;
+    }
 
     internal sealed record Replan : ITask
     {

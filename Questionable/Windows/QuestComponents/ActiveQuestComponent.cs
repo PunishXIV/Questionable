@@ -18,6 +18,7 @@ internal sealed partial class ActiveQuestComponent
     RetainerPass retainerPass,
     QuestStopPolicy stopPolicy,
     StoryCatchUp storyCatchUp,
+    QuestLookAhead lookAhead,
     OperationCoordinator operations,
     MovementController movementController,
     CombatController combatController,
@@ -73,6 +74,23 @@ internal sealed partial class ActiveQuestComponent
         else
             DrawNoQuest(isMinimized);
         DrawSetAside();
+        if (!isMinimized)
+            DrawComingUp();
+    }
+
+    private void DrawComingUp()
+    {
+        if (lookAhead.Gaps.Count == 0)
+            return;
+
+        using Genesis.Widgets.CardScope card = QstWidgets.Card();
+        ImGui.TextUnformatted(_L("Coming up"));
+        foreach (QuestLookAhead.Gap gap in lookAhead.Gaps)
+        {
+            Genesis.Widgets.TextWrapped(gap.Text, gap.Fixable ? QstTheme.TextMuted : QstTheme.Amber);
+            if (gap.Fixable && ImGui.IsItemHovered())
+                QstWidgets.Tooltip(_L("Questionable tries to fix this right before that quest."));
+        }
     }
 
     private unsafe void DrawDebugButtons(QuestController.QuestProgress? currentQuest)

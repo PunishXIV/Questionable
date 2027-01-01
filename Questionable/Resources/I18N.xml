@@ -15139,4 +15139,92 @@
     <Value lang="zh-tw">處理中</Value>
     <Value lang="ko">작업 중</Value>
   </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/QuestLookAhead.cs -->
+    <Key>Next quest: {0}</Key>
+    <Value lang="en">Next quest: {0}</Value>
+    <Value lang="ja-jp">次のクエスト：{0}</Value>
+    <Value lang="zh-cn">下一个任务：{0}</Value>
+    <Value lang="zh-tw">下一個任務：{0}</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/QuestLookAhead.cs -->
+    <Key>In {0} quests: {1}</Key>
+    <Value lang="en">In {0} quests: {1}</Value>
+    <Value lang="ja-jp">{0}個先のクエスト：{1}</Value>
+    <Value lang="zh-cn">{0}个任务之后：{1}</Value>
+    <Value lang="zh-tw">{0}個任務之後：{1}</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/QuestLookAhead.cs -->
+    <Key>Your quest journal is full, so you can't take on the next quest</Key>
+    <Value lang="en">Your quest journal is full, so you can't take on the next quest</Value>
+    <Value lang="ja-jp">ジャーナルがいっぱいのため、次のクエストを受注できません</Value>
+    <Value lang="zh-cn">任务日志已满，无法接取下一个任务</Value>
+    <Value lang="zh-tw">任務日誌已滿，無法接取下一個任務</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/QuestLookAhead.cs -->
+    <Key>Free bag slots: {0}. The next quests hand out more items than that</Key>
+    <Value lang="en">Free bag slots: {0}. The next quests hand out more items than that</Value>
+    <Value lang="ja-jp">所持品の空き：{0}。この先のクエストではそれ以上のアイテムを受け取ります</Value>
+    <Value lang="zh-cn">背包空位：{0}。接下来的任务给的物品比这更多</Value>
+    <Value lang="zh-tw">背包空位：{0}。接下來的任務給的物品比這更多</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/QuestLookAhead.cs -->
+    <Key>'{0}' needs a job like {1}, and you have no gear set for one</Key>
+    <Value lang="en">'{0}' needs a job like {1}, and you have no gear set for one</Value>
+    <Value lang="ja-jp">「{0}」には{1}などのジョブが必要ですが、対応するギアセットがありません</Value>
+    <Value lang="zh-cn">“{0}”需要{1}之类的职业，但你没有对应的套装</Value>
+    <Value lang="zh-tw">「{0}」需要{1}之類的職業，但你沒有對應的套裝</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/QuestLookAhead.cs -->
+    <Key>{0} is needed for '{1}', and it isn't answering</Key>
+    <Value lang="en">{0} is needed for '{1}', and it isn't answering</Value>
+    <Value lang="ja-jp">{0}は「{1}」に必要ですが、応答がありません</Value>
+    <Value lang="zh-cn">{0} 是“{1}”所需的插件，但没有响应</Value>
+    <Value lang="zh-tw">{0} 是「{1}」所需的外掛，但沒有回應</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/QuestLookAhead.cs -->
+    <Key>AutoDuty can't run '{0}', so you'll have to queue for it yourself</Key>
+    <Value lang="en">AutoDuty can't run '{0}', so you'll have to queue for it yourself</Value>
+    <Value lang="ja-jp">AutoDutyは「{0}」を実行できないため、自分で申請する必要があります</Value>
+    <Value lang="zh-cn">AutoDuty 无法执行“{0}”，需要你自己排本</Value>
+    <Value lang="zh-tw">AutoDuty 無法執行「{0}」，需要你自己排本</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/QuestLookAhead.cs -->
+    <Key>'{0}' still needs: {1}</Key>
+    <Value lang="en">'{0}' still needs: {1}</Value>
+    <Value lang="ja-jp">「{0}」にまだ必要なもの：{1}</Value>
+    <Value lang="zh-cn">“{0}”还需要：{1}</Value>
+    <Value lang="zh-tw">「{0}」還需要：{1}</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Interactions/StoryCatchUp.cs -->
+    <Key>Couldn't catch up before '{0}': {1}. Carrying on with the quest.</Key>
+    <Value lang="en">Couldn't catch up before '{0}': {1}. Carrying on with the quest.</Value>
+    <Value lang="ja-jp">「{0}」の前に準備を整えられませんでした：{1}。このままクエストを続けます。</Value>
+    <Value lang="zh-cn">在“{0}”之前未能完成提升：{1}。将继续执行任务。</Value>
+    <Value lang="zh-tw">在「{0}」之前未能完成提升：{1}。將繼續執行任務。</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Coming up</Key>
+    <Value lang="en">Coming up</Value>
+    <Value lang="ja-jp">この先</Value>
+    <Value lang="zh-cn">接下来</Value>
+    <Value lang="zh-tw">接下來</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <Key>Questionable tries to fix this right before that quest.</Key>
+    <Value lang="en">Questionable tries to fix this right before that quest.</Value>
+    <Value lang="ja-jp">Questionableがそのクエストの直前に対処を試みます。</Value>
+    <Value lang="zh-cn">Questionable 会在该任务之前尝试解决。</Value>
+    <Value lang="zh-tw">Questionable 會在該任務之前嘗試解決。</Value>
+  </Entry>
 </I18N>

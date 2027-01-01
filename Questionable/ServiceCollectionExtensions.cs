@@ -64,6 +64,7 @@ internal static class ServiceCollectionExtensions
         serviceCollection.AddTaskExecutor<Mail.Done, Mail.DoneExecutor>();
         serviceCollection.AddTaskFactory<NoviceHall.Factory>();
         serviceCollection.AddTaskExecutor<NoviceHall.Done, NoviceHall.DoneExecutor>();
+        serviceCollection.AddTaskFactoryAndExecutor<StoryCatchUp.Early, StoryCatchUp.BeforeAccept, StoryCatchUp.EarlyExecutor>();
         serviceCollection.AddTaskFactoryAndExecutor<Ventures.Task, Ventures.Factory, Ventures.Executor>();
         serviceCollection.AddTaskExecutor<SummoningBell.Reach, SummoningBell.ReachExecutor>();
         serviceCollection.AddTaskExecutor<SummoningBell.Send, SummoningBell.SendExecutor>();

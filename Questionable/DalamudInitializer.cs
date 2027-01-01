@@ -13,6 +13,7 @@ internal sealed class DalamudInitializer : IDisposable
     private readonly MovementController _movementController;
     private readonly OneTimeSetupWindow _oneTimeSetupWindow;
     private readonly PartyWatchDog _partyWatchDog;
+    private readonly QuestLookAhead _lookAhead;
     private readonly IDalamudPluginInterface _pluginInterface;
     private readonly QuestController _questController;
     private readonly QuestRegistry _questRegistry;
@@ -46,6 +47,7 @@ internal sealed class DalamudInitializer : IDisposable
         IToastGui toastGui,
         Configuration configuration,
         PartyWatchDog partyWatchDog,
+        QuestLookAhead lookAhead,
         ILogger<DalamudInitializer> logger)
     {
         _pluginInterface = pluginInterface;
@@ -61,6 +63,7 @@ internal sealed class DalamudInitializer : IDisposable
         _toastGui = toastGui;
         _configuration = configuration;
         _partyWatchDog = partyWatchDog;
+        _lookAhead = lookAhead;
         _logger = logger;
         _configurationLocalization = new(configuration, SetupI18N);
 
@@ -134,6 +137,8 @@ internal sealed class DalamudInitializer : IDisposable
                 _chatGui.PrintError(text, CommandHandler.MessageTag, CommandHandler.TagColor);
             _questController.Stop(_L("Pathfinding failed"));
         }
+
+        _lookAhead.Update();
     }
 
     internal static bool IsPlayerCaused(MovementController.PathfindingFailureReason reason) =>

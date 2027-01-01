@@ -525,20 +525,31 @@ internal sealed unsafe partial class GameFunctions
         return unlockedLinks;
     }
 
-    public string? MissingCostItems(ElementId questId)
-    {
-        if (questId is not QuestId id ||
-            dataManager.GetExcelSheet<Lumina.Excel.Sheets.Quest>().GetRowOrDefault(id.Value + 65536u) is not { } quest)
-            return null;
+    private Lumina.Excel.Sheets.Quest? QuestRow(ElementId questId) => questId is QuestId id
+        ? dataManager.GetExcelSheet<Lumina.Excel.Sheets.Quest>().GetRowOrDefault(id.Value + 65536u)
+        : null;
 
-        string missing = string.Join(", ", QuestCraftingRequirements.GetCostItems(Symbols(quest))
+    public string? MissingCostItems(ElementId questId) =>
+        MissingItems(questId) is { Length: > 0 } missing
+            ? _LF("'{0}' can't be turned in yet, you still need: {1}. Get them, then press Start.",
+                QuestRow(questId)!.Value.Name.ExtractText(), missing)
+            : null;
+
+    public bool GivesItems(ElementId questId) => QuestRow(questId) is { } quest && GivesItems(quest);
+
+    private static bool GivesItems(Lumina.Excel.Sheets.Quest quest) =>
+        quest.Reward.Any(x => x.RowId > 0 && x.Is<Item>()) || quest.OptionalItemReward.Any(x => x.RowId > 0);
+
+    public string MissingItems(ElementId questId)
+    {
+        if (QuestRow(questId) is not { } quest)
+            return "";
+
+        return string.Join(", ", QuestCraftingRequirements.GetCostItems(Symbols(quest))
             .Select(x => (x.ItemId, x.Count, Owned: Inventory.Count(x.ItemId)))
             .Where(x => x.Owned < x.Count)
             .Select(x => string.Create(CultureInfo.InvariantCulture,
                 $"{dataManager.GetExcelSheet<Item>().GetRowOrDefault(x.ItemId)?.Name.ExtractText()} ({x.Owned}/{x.Count})")));
-        return missing.Length > 0
-            ? _LF("'{0}' can't be turned in yet, you still need: {1}. Get them, then press Start.", quest.Name.ExtractText(), missing)
-            : null;
     }
 
     private static IEnumerable<(string Instruction, uint Value)> Symbols(Lumina.Excel.Sheets.Quest quest) =>
@@ -587,9 +598,8 @@ internal sealed unsafe partial class GameFunctions
             return _LF("'{0}' can't be turned in: it needs gear of item level {1} or higher here: {2}. Equip it, then press Start.",
                 name, QuestCraftingRequirements.GearItemLevel, low);
 
-        bool givesItems = quest.Reward.Any(x => x.RowId > 0 && x.Is<Item>()) || quest.OptionalItemReward.Any(x => x.RowId > 0);
         InventoryManager* inventory = InventoryManager.Instance();
-        return givesItems && inventory != null && inventory->GetEmptySlotsInBag() == 0
+        return GivesItems(quest) && inventory != null && inventory->GetEmptySlotsInBag() == 0
             ? _LF("'{0}' can't be turned in: your inventory is full, so there's no room for the reward. Make room, then press Start.", name)
             : null;
     }

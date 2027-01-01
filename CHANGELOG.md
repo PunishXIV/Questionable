@@ -1,3 +1,4 @@
+- Feature: Questionable now looks at the quests that come next. When something is missing, like a plugin, a job, gear or bag space, a "Coming up" card in the main window tells you before you get there. With "Level up in dungeons when the story needs a higher level" on, it also gets your gear ready before it accepts a story quest with a dungeon, instead of at the door. -Kage
 - Change: When your skills kill an enemy before Questionable can use the quest item on it, like in "A Meating Long Overdue" and "Knocking the Knockers", Questionable now only auto-attacks the next one until it is weak enough for the item. -Kage
 - Bug fix: "The Binding Soil" no longer gets stuck looking for a fourth soil after you have the three it needs. Other quests where you only need some of the marked spots also move on as soon as you have enough. -Kage
 - Bug fix: "Koal of the Cups" no longer waits for two things that never show up. -Kage
