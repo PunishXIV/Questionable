@@ -175,6 +175,8 @@ internal sealed class WrathComboModule : ICombatModule, IDisposable
 
     public bool Resume() => SetRotationEnabled(true);
 
+    public bool AutosOnly() => _bossModIpc.FreeAutos() && Pause();
+
     private bool SetRotationEnabled(bool enabled)
     {
         try

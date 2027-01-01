@@ -10,7 +10,8 @@ export const ZIPS_PER_PROBLEM = 3;
 const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const VERSION = /^\d{1,5}(\.\d{1,5}){1,3}$/;
 // Older builds report problems that are already fixed, and copies with an old version (15.756.3.1673) don't match our code.
-const MIN_VERSION = "16.1.0.0";
+const MIN_LIVE = "16.1.0.11";
+const MIN_TESTING = "16.2.0.7";
 const ZIP_KINDS = ["path", "mtr", "death", "step", "other", "artisan", "autoduty", "feesh", "gatherchill", "knightshopper", "vnavmesh"] as const;
 
 const ZIP_COLUMNS = "code, quest_id, kind, version, size, created_at, sequence, step, path, interaction, territory, task, error, error_group, mtr_version, failure_code, target_territory, stored";
@@ -242,7 +243,7 @@ export async function postZip(request: Request, env: Env, url: URL,
     (version !== null && !VERSION.test(version))) {
     return json({ error: "invalid parameters" }, 400);
   }
-  if (version !== null && !atLeast(version, MIN_VERSION)) {
+  if (version !== null && !isSupported(version)) {
     return json({ error: "unsupported Questionable version" }, 400);
   }
 
@@ -288,6 +289,10 @@ export async function postZip(request: Request, env: Env, url: URL,
     }
   }
   return json({ error: "internal error" }, 500);
+}
+
+export function isSupported(version: string): boolean {
+  return atLeast(version, atLeast(version, "16.2") ? MIN_TESTING : MIN_LIVE);
 }
 
 // Dotted versions compare part by part, so 16.0.0.10 is newer than 16.0.0.9.

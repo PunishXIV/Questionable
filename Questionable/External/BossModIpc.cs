@@ -284,6 +284,23 @@ internal sealed class BossModIpc : Ipc, IDisposable
 
     public bool ResumePreset() => SetPaused(paused: false);
 
+    // While Boss Mod manages auto-attacks, it blocks them until a fight has started.
+    public bool FreeAutos()
+    {
+        if (_session is not { } session)
+            return false;
+        try
+        {
+            OverrideSetting(session, "ActionTweaksConfig", "AutoAutos2", false);
+            return true;
+        }
+        catch (Exception e)
+        {
+            _logger.LogWarning(e, "Could not free auto-attacks");
+            return false;
+        }
+    }
+
     private bool SetPaused(bool paused)
     {
         if (_session is not { } session)
@@ -562,6 +579,8 @@ internal sealed class BossModModule
     public bool Pause() => bossModIpc.PausePreset();
 
     public bool Resume() => bossModIpc.ResumePreset();
+
+    public bool AutosOnly() => bossModIpc.FreeAutos() && Pause();
 
     public bool Stop()
     {

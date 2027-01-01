@@ -75,14 +75,49 @@ public sealed class ItemUseModuleTests
     }
 
     [Fact]
-    public void ThirdEarlyKill_AsksPlayer()
+    public void FirstEarlyKill_LeavesOnlyAutos()
     {
+        _rotation.AutosOnly().Returns(true);
+        Assert.True(_module.Start(_data));
+        _rotation.DidNotReceive().AutosOnly();
+        _module.CountEarlyKill();
+        _rotation.Received(1).AutosOnly();
+
+        Restart(_data);
+        _rotation.Received(2).AutosOnly();
+    }
+
+    [Fact]
+    public void NextStage_UsesSkillsAgain()
+    {
+        CombatController.CombatData next = CombatTestData.Create(itemUse: _data.CombatItemUse, sequence: 1);
+        _rotation.CanHandleFight(next).Returns(true);
+        _rotation.Start(next).Returns(true);
+        _rotation.AutosOnly().Returns(true);
         Assert.True(_module.Start(_data));
         _module.CountEarlyKill();
-        _module.CountEarlyKill();
+
+        Restart(next);
+        _rotation.Received(1).AutosOnly();
+    }
+
+    private void Restart(CombatController.CombatData data)
+    {
         Assert.True(_module.Stop());
-        Assert.True(_module.CanHandleFight(_data));
+        Assert.True(_module.CanHandleFight(data));
+        Assert.True(_module.Start(data));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ThirdEarlyKill_AsksPlayer(bool autos)
+    {
+        _rotation.AutosOnly().Returns(autos);
         Assert.True(_module.Start(_data));
+        _module.CountEarlyKill();
+        _module.CountEarlyKill();
+        Restart(_data);
         Assert.Throws<NeedsPlayerException>(_module.CountEarlyKill);
         _module.CountEarlyKill();
     }

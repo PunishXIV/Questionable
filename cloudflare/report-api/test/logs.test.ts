@@ -24,7 +24,7 @@ function summaryZip(summary: Record<string, unknown>): Uint8Array {
   return zip({ "report.txt": "QST v16.0.0.18", "report.json": JSON.stringify(summary) });
 }
 
-function upload(body: BodyInit, query = `quest=1130&character=${CHARACTER}&kind=mtr&version=16.1.0.0`): Promise<Response> {
+function upload(body: BodyInit, query = `quest=1130&character=${CHARACTER}&kind=mtr&version=16.1.0.11`): Promise<Response> {
   return exports.default.fetch(`https://reports.test/v2/logs?${query}`, {
     method: "POST",
     headers: { "Content-Type": "application/zip", "CF-Connecting-IP": `zip-${++requestNumber}` },
@@ -68,7 +68,7 @@ describe("zip uploads", () => {
 
     const row = await env.DB.prepare("SELECT quest_id, kind, version, size, character FROM zips WHERE code = ?")
       .bind(code).first<{ quest_id: string; kind: string; version: string; size: number; character: string }>();
-    expect(row).toMatchObject({ quest_id: "1130", kind: "mtr", version: "16.1.0.0", size: QST_ZIP.byteLength });
+    expect(row).toMatchObject({ quest_id: "1130", kind: "mtr", version: "16.1.0.11", size: QST_ZIP.byteLength });
     expect(row!.character).toBe(await sha256Hex(`test-salt:${CHARACTER}`));
     expect(new Uint8Array(await (await env.ZIPS.get(code))!.arrayBuffer())).toEqual(QST_ZIP);
   });
@@ -82,12 +82,14 @@ describe("zip uploads", () => {
     expect((await env.DB.prepare("SELECT COUNT(*) AS n FROM zips").first<{ n: number }>())!.n).toBe(0);
   });
 
-  it("refuses zips from builds before 16.1.0.0", async () => {
-    const old = await upload(QST_ZIP, `quest=1130&character=${CHARACTER}&kind=mtr&version=15.756.3.1673`);
+  it.each(["15.756.3.1673", "16.0.1.2", "16.1.0.10", "16.2.0.0", "16.2.0.6"])("refuses zips from %s", async version => {
+    const old = await upload(QST_ZIP, `quest=1130&character=${CHARACTER}&kind=mtr&version=${version}`);
     expect(old.status).toBe(400);
     expect(await old.json()).toEqual({ error: "unsupported Questionable version" });
-    expect((await upload(QST_ZIP, `quest=1130&character=${CHARACTER}&kind=mtr&version=16.0.1.2`)).status).toBe(400);
-    expect((await upload(QST_ZIP, `quest=1130&character=${CHARACTER}&kind=mtr&version=16.1.0.0`)).status).toBe(200);
+  });
+
+  it.each(["16.1.0.11", "16.1.1.0", "16.2.0.7", "16.2.0.10", "16.3.0.0"])("takes zips from %s", async version => {
+    expect((await upload(QST_ZIP, `quest=1130&character=${CHARACTER}&kind=mtr&version=${version}`)).status).toBe(200);
   });
 
   it("rejects zips over the size limit", async () => {
@@ -104,7 +106,7 @@ describe("zip uploads", () => {
   });
 
   it("keeps the fields of a deflated report.json", async () => {
-    const { code } = await (await upload(SUMMARY_ZIP, `quest=1189&character=${CHARACTER}&kind=mtr&version=16.1.0.1`)).json<{ code: string }>();
+    const { code } = await (await upload(SUMMARY_ZIP, `quest=1189&character=${CHARACTER}&kind=mtr&version=16.1.0.12`)).json<{ code: string }>();
     const row = await env.DB.prepare("SELECT sequence, step, path, interaction, territory, task, error, error_group FROM zips WHERE code = ?")
       .bind(code).first();
     expect(row).toEqual({
@@ -158,7 +160,7 @@ describe("zip uploads", () => {
 describe("zip cap", () => {
   const hovering = (quest: number, zone = 153, name = "South Shroud") => upload(summaryZip({
     error: `MappingTheRealm couldn't reach ${name} (${zone}) (PathToInteractableById): Step 1/1: local navigation stopped following the path at <${quest}, 2, 3>. No landable position within interaction range was reached.`,
-  }), `quest=${quest}&character=${CHARACTER}&kind=mtr&version=16.1.0.1`);
+  }), `quest=${quest}&character=${CHARACTER}&kind=mtr&version=16.1.0.12`);
   const codeOf = async (response: Response) => (await response.json<{ code: string }>()).code;
   const files = async () => (await env.ZIPS.list()).objects.map(x => x.key);
 
@@ -202,7 +204,7 @@ describe("zip cap", () => {
   it("keeps only the report for other plugins' errors", async () => {
     const codes = [];
     for (const kind of ["artisan", "autoduty", "feesh", "gatherchill", "knightshopper"]) {
-      codes.push(await codeOf(await upload(QST_ZIP, `quest=604&character=${CHARACTER}&kind=${kind}&version=16.1.0.9`)));
+      codes.push(await codeOf(await upload(QST_ZIP, `quest=604&character=${CHARACTER}&kind=${kind}&version=16.1.0.12`)));
     }
     expect(await files()).toEqual([]);
 
@@ -271,8 +273,8 @@ describe("zip admin", () => {
   it("groups zips by error and lists one group", async () => {
     const lotus = (at: string) => summaryZip({ error: LOTUS_ERROR.replace("<4.899, -1.929, -0.17>", at) });
     const { code } = await (await upload(lotus("<1, 2, 3>"))).json<{ code: string }>();
-    await upload(lotus("<4, 5, 6>"), `quest=1191&character=${"d".repeat(64)}&kind=mtr&version=16.1.0.1`);
-    await upload(summaryZip({ error: "Unable to use action Trample" }), `quest=3038&character=${CHARACTER}&kind=step&version=16.1.0.1`);
+    await upload(lotus("<4, 5, 6>"), `quest=1191&character=${"d".repeat(64)}&kind=mtr&version=16.1.0.12`);
+    await upload(summaryZip({ error: "Unable to use action Trample" }), `quest=3038&character=${CHARACTER}&kind=step&version=16.1.0.12`);
     await upload(QST_ZIP);
     const viewer = await token("knightmore", "viewer");
 
@@ -286,7 +288,7 @@ describe("zip admin", () => {
 
     const step = await (await admin("/v2/admin/logs/groups?kind=step", viewer)).json<{ groups: unknown[] }>();
     expect(step.groups).toHaveLength(1);
-    const newer = await (await admin("/v2/admin/logs/groups?from=16.1.0.1", viewer)).json<{ groups: { zips: number }[] }>();
+    const newer = await (await admin("/v2/admin/logs/groups?from=16.1.0.12", viewer)).json<{ groups: { zips: number }[] }>();
     expect(newer.groups.map(x => x.zips)).toEqual([1, 1]);
     const none = await (await admin("/v2/admin/logs/groups?from=17", viewer)).json<{ groups: unknown[] }>();
     expect(none.groups).toEqual([]);
@@ -317,7 +319,7 @@ describe("zip admin", () => {
   it("groups our errors by quest step", async () => {
     const far = (npc: number, quest: number | null, sequence: number | null, step: number | null) => upload(
       summaryZip({ error: `Too far away to interact with ${npc}`, ...(sequence !== null && { sequence, step }) }),
-      `${quest === null ? "" : `quest=${quest}&`}character=${CHARACTER}&kind=step&version=16.1.0.1`);
+      `${quest === null ? "" : `quest=${quest}&`}character=${CHARACTER}&kind=step&version=16.1.0.12`);
     await far(1, 2473, 3, 1);
     await far(2, 2473, 3, 1);
     await far(1, 2473, 3, 0);

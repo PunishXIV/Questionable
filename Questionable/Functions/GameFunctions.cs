@@ -156,13 +156,19 @@ internal sealed unsafe partial class GameFunctions
     private static void Face(IGameObject target)
     {
         ConfigEntry* autoFace = Framework.Instance()->SystemConfig.GetConfigOption((uint)ConfigOption.AutoFaceTargetOnAction);
-        if (autoFace->Value.UInt != 0)
-            return;
-
+        uint before = autoFace->Value.UInt;
         Vector3 position = target.Position;
         autoFace->Value.UInt = 1;
         ActionManager.Instance()->AutoFaceTargetPosition(&position, target.GameObjectId);
-        autoFace->Value.UInt = 0;
+        autoFace->Value.UInt = before;
+    }
+
+    public static void SetAutoAttack(IGameObject target, bool on)
+    {
+        if (on)
+            Face(target);
+        if (UIState.Instance()->WeaponState.AutoAttackState.IsAutoAttacking != on)
+            ActionManager.Instance()->UseAction(ActionType.GeneralAction, 1);
     }
 
     public bool UseItem(uint itemId)

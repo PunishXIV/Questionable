@@ -14,6 +14,8 @@ internal interface ICombatModule
 
     bool Resume();
 
+    bool AutosOnly() => false;
+
     void VerifyActive() { }
 
     bool MovesPlayer => false;

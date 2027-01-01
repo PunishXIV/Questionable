@@ -7,6 +7,7 @@ namespace Questionable.Controller.CombatModules;
 internal sealed class ItemUseModule(IServiceProvider serviceProvider, ICondition condition, MovementController movementController, ILogger<ItemUseModule> logger) : ICombatModule
 {
     private const int MaxEarlyKills = 3;
+    private static readonly TimeSpan AutosLimit = TimeSpan.FromSeconds(20);
 
     private CombatController.CombatData? _combatData;
     private DateTime _continueAt;
@@ -16,10 +17,15 @@ internal sealed class ItemUseModule(IServiceProvider serviceProvider, ICondition
     private ulong? _weakeningId;
     private int _earlyKills;
     private (ElementId?, int) _earlyKillsStep;
+    private bool _autosOnly;
+    private ulong _autosTarget;
+    private DateTime _autosSince;
 
     public string Name => _delegate?.Name ?? "Item use";
 
     public bool MovesPlayer => _delegate?.MovesPlayer ?? false;
+
+    private bool AutosReady => _autosOnly && _continueAt <= DateTime.Now && !condition[ConditionFlag.Casting];
 
     public bool CanHandleFight(CombatController.CombatData combatData)
     {
@@ -44,7 +50,10 @@ internal sealed class ItemUseModule(IServiceProvider serviceProvider, ICondition
         {
             _earlyKillsStep = (combatData.ElementId, combatData.Sequence);
             _earlyKills = 0;
+            _autosOnly = false;
         }
+        if (_autosOnly)
+            UseAutos();
         return true;
     }
 
@@ -83,7 +92,7 @@ internal sealed class ItemUseModule(IServiceProvider serviceProvider, ICondition
         }
 
         // Not while the item is being used: a captured enemy would count as killed.
-        if (_rotationRunning && Svc.Targets.Target is { IsDead: false } target && IsQuestEnemy(data, target))
+        if ((_rotationRunning || AutosReady) && Svc.Targets.Target is { IsDead: false } target && IsQuestEnemy(data, target))
             _weakeningId = target.GameObjectId;
     }
 
@@ -91,11 +100,41 @@ internal sealed class ItemUseModule(IServiceProvider serviceProvider, ICondition
     {
         ++_earlyKills;
         logger.LogInformation("Enemy died before the item was used ({Kills}/{Max})", _earlyKills, MaxEarlyKills);
+        if (_earlyKills == 1)
+            UseAutos();
         if (_earlyKills < MaxEarlyKills)
             return;
 
         _earlyKills = 0;
         throw new NeedsPlayerException(_LE("Your attacks kill the enemy before Questionable can use the quest item on it. Weaken it and use the item yourself (a low-level job helps), then restart Questionable."));
+    }
+
+    private void UseAutos()
+    {
+        _autosOnly = _delegate!.AutosOnly();
+        if (!_autosOnly)
+            return;
+
+        logger.LogInformation("Only auto-attacks until the item can be used");
+        _rotationRunning = false;
+        _autosTarget = 0;
+    }
+
+    private void AutoAttack(IGameObject target)
+    {
+        if (_autosTarget != target.GameObjectId)
+        {
+            _autosTarget = target.GameObjectId;
+            _autosSince = DateTime.Now;
+        }
+
+        if (DateTime.Now - _autosSince > AutosLimit)
+        {
+            logger.LogInformation("Auto-attacks are too weak, using skills again");
+            _autosOnly = false;
+        }
+        else if (EzThrottler.Throttle("Combat.AutoAttack", 1000))
+            GameFunctions.SetAutoAttack(target, on: true);
     }
 
     internal void StartRotation()
@@ -133,6 +172,11 @@ internal sealed class ItemUseModule(IServiceProvider serviceProvider, ICondition
         CombatItemUse itemUse = _combatData!.CombatItemUse!;
         if (IsQuestEnemy(_combatData, nextTarget))
         {
+            if (_autosOnly && _rotationRunning)
+            {
+                StopRotation();
+                _autosTarget = 0;
+            }
             if (nextTarget.Position.DistanceToXZ(Svc.Objects[0]!.Position) > 3f)
             {
                 logger.LogInformation("Too far from target, moving closer");
@@ -141,13 +185,14 @@ internal sealed class ItemUseModule(IServiceProvider serviceProvider, ICondition
                 _continueAt = DateTime.Now.AddSeconds(1);
                 return;
             }
-            if (_rotationRunning)
+            if (_rotationRunning || AutosReady)
             {
                 unsafe
                 {
                     InventoryManager* inventoryManager = InventoryManager.Instance();
                     if (inventoryManager->GetInventoryItemCount(itemUse.ItemId) == 0)
                     {
+                        _autosOnly = false;
                         StopRotation();
                         return;
                     }
@@ -156,6 +201,8 @@ internal sealed class ItemUseModule(IServiceProvider serviceProvider, ICondition
                 if (ShouldUseItem(nextTarget, itemUse))
                 {
                     StopRotation();
+                    if (_autosOnly)
+                        GameFunctions.SetAutoAttack(nextTarget, on: false);
                     // The item goes to the current target, which a paused rotation can change (1228).
                     Svc.Targets.Target = nextTarget;
                     unsafe
@@ -168,6 +215,8 @@ internal sealed class ItemUseModule(IServiceProvider serviceProvider, ICondition
                     _earlyKills = 0;
                     _continueAt = DateTime.Now.AddSeconds(2);
                 }
+                else if (_autosOnly)
+                    AutoAttack(nextTarget);
                 else
                     _delegate!.Update(nextTarget);
             }
@@ -180,6 +229,8 @@ internal sealed class ItemUseModule(IServiceProvider serviceProvider, ICondition
         }
         else if (_rotationRunning)
             _delegate!.Update(nextTarget);
+        else if (_autosOnly)
+            StartRotation();
     }
 
     private static unsafe bool ShouldUseItem(IGameObject gameObject, CombatItemUse itemUse)

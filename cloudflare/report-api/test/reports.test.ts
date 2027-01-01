@@ -94,6 +94,17 @@ describe("reports", () => {
     expect((await post(body)).status).toBe(400);
   });
 
+  it.each(["worked", "problem"] as const)("refuses %s reports from old versions", async outcome => {
+    const send = (version: string) =>
+      post(report(CHARACTER_A, PATH_1, outcome, { versions: { Questionable: version }, ...(outcome === "problem" ? { kind: "stuck" } : {}) }));
+    for (const version of ["16.1.0.10", "16.2.0.6", "?"]) {
+      expect((await send(version)).status).toBe(400);
+    }
+    expect(await counts()).toEqual({});
+    expect((await send("16.1.0.11")).status).toBe(200);
+    expect((await send("16.2.0.7")).status).toBe(200);
+  });
+
   it("rejects bodies over 8 KB", async () => {
     const body = report(CHARACTER_A, PATH_1, "problem", { kind: "other", actions: ["x".repeat(9000)] });
     expect((await post(body)).status).toBe(413);
@@ -128,7 +139,7 @@ describe("admin reports", () => {
     await addAdmin("aly", "aly-token");
     await post(report(CHARACTER_A, PATH_1, "worked"));
     await post(report(CHARACTER_B, PATH_1, "problem", {
-      kind: "questBattle", sequence: 2, step: 0, versions: { Questionable: "15.756.4.0", "Boss Mod": "7.5.8.2" },
+      kind: "questBattle", sequence: 2, step: 0, versions: { Questionable: "16.1.0.11", "Boss Mod": "7.5.8.2" },
       actions: ["MoveTo(1, 2, 3)", "QuestBattle(1045)"],
     }));
 
@@ -138,7 +149,7 @@ describe("admin reports", () => {
     expect(reports).toHaveLength(1);
     expect(reports[0]).toMatchObject({
       path: PATH_1, kind: "questBattle", sequence: 2, step: 0,
-      versions: { Questionable: "15.756.4.0", "Boss Mod": "7.5.8.2" },
+      versions: { Questionable: "16.1.0.11", "Boss Mod": "7.5.8.2" },
       actions: ["MoveTo(1, 2, 3)", "QuestBattle(1045)"],
     });
     expect(reports[0]).not.toHaveProperty("character");
@@ -412,20 +423,20 @@ describe("report status", () => {
   });
 
   it("shows the version of the newest open problem", async () => {
-    await post(report(CHARACTER_A, PATH_1, "problem", { kind: "stuck", versions: { Questionable: "16.0.0.1" } }));
-    await post(report(CHARACTER_B, PATH_1, "problem", { kind: "stuck", versions: { Questionable: "16.0.0.2" } }));
-    await post(report(CHARACTER_A, PATH_2, "worked", { versions: { Questionable: "16.0.0.2" } }));
+    await post(report(CHARACTER_A, PATH_1, "problem", { kind: "stuck", versions: { Questionable: "16.2.0.7" } }));
+    await post(report(CHARACTER_B, PATH_1, "problem", { kind: "stuck", versions: { Questionable: "16.2.0.8" } }));
+    await post(report(CHARACTER_A, PATH_2, "worked", { versions: { Questionable: "16.2.0.8" } }));
     const byVersion = "json_extract(versions, '$.Questionable') = ?";
     await env.DB.prepare(`UPDATE report_events SET created_at = created_at - 1000 WHERE ${byVersion}`)
-      .bind("16.0.0.1").run();
+      .bind("16.2.0.7").run();
 
     const health = (await status()).quests["1190"];
-    expect(health[PATH_1].lastProblemVersion).toBe("16.0.0.2");
+    expect(health[PATH_1].lastProblemVersion).toBe("16.2.0.8");
     expect(health[PATH_2].lastProblemVersion).toBeNull();
 
     await env.DB.prepare(`UPDATE report_events SET resolved_at = 1, resolved_by = 'test' WHERE worked = 0 AND ${byVersion}`)
-      .bind("16.0.0.2").run();
-    expect((await status()).quests["1190"][PATH_1].lastProblemVersion).toBe("16.0.0.1");
+      .bind("16.2.0.8").run();
+    expect((await status()).quests["1190"][PATH_1].lastProblemVersion).toBe("16.2.0.7");
   });
 
   it("keeps older evidence but counts recent problems only inside the thirty-day boundary", async () => {
