@@ -1,3 +1,8 @@
 - Bug fix: If you had Boss Mod Reborn on, Questionable could stop at your first fight with "BossMod.Configuration was not registered yet". It now restarts Boss Mod again after it switches Reborn off, so fights work. -Kage
 - Bug fix: Questionable now turns your character to the target before it uses a quest item or a skill on it. If the game's "Automatically face target when using action" setting was off, it could stop with "Target is not in range" while standing right at the target, like in "At Full Pelt" and "All about the Eggs". -Kage
 - Change: Pressing Stop yourself no longer sends a problem report. -Kage
+- Bug fix: Questionable no longer stops with "you entered an unsupported area" when a quest takes you into the Bozjan Southern Front or Zadnor. It also no longer stops when you enter places like Eureka or a deep dungeon. -Kage
+- Bug fix: Questionable no longer switches to another daily while you are carrying something, which made the game refuse every quest item, like in "Perilous Pumpkins", "A Business Proposal" and "A Dangerous Delivery". It also no longer stops at a porter on the way while you carry something. -Kage
+- Bug fix: "Chigoe Cha-cha" and "Flight of the Midges" no longer stop without a route to some of the targets. -Kage
+- Bug fix: "Missing Rider" no longer goes back for the cargo you are already carrying. -Kage
+- Change: When you follow someone, Questionable now stays with them until they stop, instead of walking ahead for the last few steps. -Kage

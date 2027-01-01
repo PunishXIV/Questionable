@@ -1,9 +1,1 @@
-- Bug fix: "Take Me to Your Leader" could lose the bandit or stop at the end of the walk. Questionable now stays right behind Ceetol Ja all the way. -Kage
-- Bug fix: If you lose Alphinaud and Alisaie in "A Way Forward", Questionable now goes back and talks to them for another try. -Kage
-- Bug fix: "Porxine Perfection" no longer gets stuck in the air at the plants. Questionable now stops next to each plant and uses Siphon Snout from there. -Kage
-- Bug fix: "Waterbringer" no longer fails at the moonspores. Questionable now lands next to each one first. -Kage
-- Bug fix: "Secrets in the Cinderfield" no longer falls behind at the end of the walk. Questionable now moves on 15 seconds sooner. -Kage
-- Bug fix: "Stock and Barrel" no longer skips the last of the three spots. -Kage
-- Bug fix: "A Feast of Indecision" no longer stops without a route. The spot of the person to talk to was too high above the ground. -Kage
-- Bug fix: At the end of the walk in "Secrets in the Cinderfield", Questionable could sprint ahead and get seen. It now stays behind for longer and no longer sprints. -Kage
-- Bug fix: "Now You See Me" no longer takes a detour before the last ward. You could lose your invisibility on the way, and the ward then did nothing. -Kage
+- Bug fix: "Waterbringer" no longer stands still at the first moonspore. -Kage

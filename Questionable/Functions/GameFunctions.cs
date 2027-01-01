@@ -327,7 +327,8 @@ internal sealed unsafe partial class GameFunctions
 
     internal bool IsMountOrSprintBlocked()
     {
-        return HasStatus(565) || // Transfiguration
+        return condition[ConditionFlag.CarryingObject] || // comes before its status, QST would pick another daily in between (1275)
+               HasStatus(565) || // Transfiguration
                HasStatus(EStatus.Transfiguration) ||
                HasStatus(416) || // Transparent
                HasStatus(404) || // Transporting

@@ -13601,15 +13601,6 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Utils/PartyWatchDog.cs -->
-    <Key>you entered an unsupported area ({0})</Key>
-    <Value lang="en">you entered an unsupported area ({0})</Value>
-    <Value lang="ja-jp">非対応のエリアに入りました（{0}）</Value>
-    <Value lang="zh-cn">你进入了不支持的区域（{0}）</Value>
-    <Value lang="zh-tw">你進入了不支援的區域（{0}）</Value>
-    <Value lang="ko">지원하지 않는 지역에 들어갔습니다 ({0})</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/Utils/PartyWatchDog.cs -->
     <Key>other party members are present</Key>
     <Value lang="en">other party members are present</Value>
     <Value lang="ja-jp">他のパーティメンバーがいます</Value>
