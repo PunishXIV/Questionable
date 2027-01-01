@@ -97,7 +97,7 @@ describe("reports", () => {
   it.each(["worked", "problem"] as const)("refuses %s reports from old versions", async outcome => {
     const send = (version: string) =>
       post(report(CHARACTER_A, PATH_1, outcome, { versions: { Questionable: version }, ...(outcome === "problem" ? { kind: "stuck" } : {}) }));
-    for (const version of ["16.1.0.10", "16.2.0.6", "?"]) {
+    for (const version of ["16.1.0.10", "16.2.0.6", "16.1.0.1001", "?"]) {
       expect((await send(version)).status).toBe(400);
     }
     expect(await counts()).toEqual({});
