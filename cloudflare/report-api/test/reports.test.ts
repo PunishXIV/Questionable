@@ -320,6 +320,8 @@ describe("report status", () => {
     const cachedAgain = await exports.default.fetch("https://reports.test/v2/status");
     expect((await cachedAgain.json() as StatusReply).quests).toEqual({});
 
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(globalThis, "fetch").mockImplementation(async () => Response.json([]));
     await worker.scheduled(createScheduledController({ scheduledTime: Date.now(), cron: "5,15,25,35,45,55 * * * *" }), env);
     const refreshed = await exports.default.fetch("https://reports.test/v2/status");
     expect((await refreshed.json() as StatusReply).quests["1190"][PATH_1].worked).toBe(1);

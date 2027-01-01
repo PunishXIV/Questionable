@@ -1,7 +1,7 @@
 import { env, exports } from "cloudflare:workers";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { prune } from "../src/index";
-import { atLeast, errorGroup, hasReportTxt, MAX_ZIP_BYTES, parseSummary, readZipText, ZIPS_PER_PROBLEM } from "../src/logs";
+import { atLeast, errorGroup, hasReportTxt, isSupported, MAX_ZIP_BYTES, parseSummary, readZipText, storeVersions, ZIPS_PER_PROBLEM } from "../src/logs";
 import { zip } from "./zip";
 
 const CHARACTER = "c".repeat(64);
@@ -92,6 +92,47 @@ describe("zip uploads", () => {
     expect((await upload(QST_ZIP, `quest=1130&character=${CHARACTER}&kind=mtr&version=${version}`)).status).toBe(200);
   });
 
+  it("follows the plugin list's versions", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const list = (plugin: object) => vi.spyOn(globalThis, "fetch").mockImplementation(async () =>
+      Response.json([{ InternalName: "Other", AssemblyVersion: "1.0.0.0" }, { InternalName: "Questionable", ...plugin }]));
+    const supported = async (...versions: string[]) => {
+      const results = await Promise.all(versions.map(x => isSupported(env, x)));
+      return versions.filter((_, i) => results[i]);
+    };
+    const before = await (await env.ZIPS.get("versions.json"))!.text();
+    try {
+      list({ AssemblyVersion: "16.1.0.12", TestingAssemblyVersion: "16.2.0.9" });
+      await storeVersions(env);
+      expect(await supported("16.1.0.11", "16.1.0.12", "16.1.0.13", "16.2.0.8", "16.2.0.9", "16.2.0.10")).toEqual(
+        ["16.1.0.12", "16.1.0.13", "16.2.0.9", "16.2.0.10"]);
+
+      list({});
+      await storeVersions(env);
+      vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("down"));
+      await storeVersions(env);
+      expect(await supported("16.1.0.11", "16.1.0.12")).toEqual(["16.1.0.12"]);
+
+      // Testing went live; its old number can stay on the list.
+      list({ AssemblyVersion: "16.2.0.12", TestingAssemblyVersion: "16.2.0.9" });
+      await storeVersions(env);
+      expect(await supported("16.1.0.12", "16.2.0.9", "16.2.0.12", "16.3.0.0")).toEqual(["16.2.0.12", "16.3.0.0"]);
+
+      list({ AssemblyVersion: "16.2.0.12" });
+      await storeVersions(env);
+      expect(await supported("16.1.0.12", "16.2.0.11", "16.2.0.12")).toEqual(["16.2.0.12"]);
+
+      await env.ZIPS.delete("versions.json");
+      expect(await supported("16.2.0.11")).toEqual([]);
+      await env.ZIPS.delete("versions.json");
+      vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("down"));
+      expect(await supported("16.2.0.11")).toEqual(["16.2.0.11"]);
+    } finally {
+      vi.restoreAllMocks();
+      await env.ZIPS.put("versions.json", before);
+    }
+  });
+
   it("rejects zips over the size limit", async () => {
     const big = new Uint8Array(MAX_ZIP_BYTES + 1);
     big.set(QST_ZIP);
@@ -162,7 +203,7 @@ describe("zip cap", () => {
     error: `MappingTheRealm couldn't reach ${name} (${zone}) (PathToInteractableById): Step 1/1: local navigation stopped following the path at <${quest}, 2, 3>. No landable position within interaction range was reached.`,
   }), `quest=${quest}&character=${CHARACTER}&kind=mtr&version=16.1.0.12`);
   const codeOf = async (response: Response) => (await response.json<{ code: string }>()).code;
-  const files = async () => (await env.ZIPS.list()).objects.map(x => x.key);
+  const files = async () => (await env.ZIPS.list()).objects.map(x => x.key).filter(x => x !== "versions.json");
 
   it("keeps a few zips per problem and zone, and every report", async () => {
     const kept = [];

@@ -143,6 +143,7 @@ public sealed class QuestReporterTests
         Assert.False(reporter.SendFor(MakeQuest(Quest.ESource.UserDirectory), null));
 
         Assert.Equal(["worked", "problem"], _sent.Select(x => x.Outcome));
+        Assert.All(_sent, x => Assert.Contains("Questionable", x.Versions!));
         Assert.Equal(("stuck", (byte?)null, (int?)null), (_sent[1].Kind, _sent[1].Sequence, _sent[1].Step));
     }
 

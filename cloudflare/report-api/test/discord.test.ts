@@ -33,6 +33,9 @@ function mockFetch(quests: string[] = []): Sent[] {
     if (url.endsWith("/paths-latest/quests.json")) {
       return Response.json(quests);
     }
+    if (url === "https://puni.sh/api/plugins") {
+      return Response.json([]);
+    }
     sent.push({ url, body: JSON.parse(String(init?.body)) });
     return new Response(null, { status: 204 });
   });
