@@ -8,7 +8,7 @@ The latest result per character per quest path, plus report history:
 
 - a salted hash of a hash of the character id (no names, no ids, no IP addresses),
 - the quest id and a 16-character fingerprint of its path,
-- worked or problem; for a problem: the kind, sequence and step, plugin and path data versions, and Questionable's last few actions.
+- worked or problem, and the plugin and path data versions; for a problem also the kind, sequence and step, and Questionable's last few actions.
 
 Reports are deleted after 180 days, and once a path has been replaced: a newer path for the same quest has been around for 30 days and the old one got no reports in that time. The client's IP address is only used by the rate limiter.
 
@@ -70,14 +70,14 @@ PowerShell for a random salt: `$b = [byte[]]::new(32); [Security.Cryptography.Ra
 
 | Route | Who | |
 | --- | --- | --- |
-| `POST /v1/reports` | players | `{ character, quest, path, outcome: "worked" \| "problem", kind?, sequence?, step?, versions?, actions? }`. 30 per minute per IP. |
+| `POST /v1/reports` | players | `{ character, quest, path, outcome: "worked" \| "problem", kind?, sequence?, step?, versions?, actions? }`. A Questionable version older than the current one is refused with 400 (see Old versions); builds up to 16.2.0.9 send no version with a worked report, so those still pass. 30 per minute per IP. |
 | `GET /` | anyone | Status page: quests with issues, needing verification and verified, by the plugin's rules. Quest names come from XIVAPI in the viewer's browser. At the bottom, admins and viewers sign in with their token (kept for that browser tab only) to list uploaded zips (newest, by quest ID or report code) and download them. |
 | `GET /v2/status` | anyone | `{ at, quests: { "<quest>": { "<path>": status } } }`; timestamps are Unix milliseconds. No character or admin identities. Worked out every 10 minutes and stored. `?fresh=1` with an admin `Authorization: Bearer` token works it out again (used after an admin action); without a valid token it gets the stored reply. 30 per minute per IP. |
 | `GET /v2/quests` | anyone | `{ quests: ["<quest>"] }`: every quest in the live path bundle, from the `quests.json` that `publish-paths.yml` publishes with it. Empty when that can't be read; the status page then shows only quests with reports. |
 | `GET /v2/admin/reports?quest=<quest>` | admins | `{ snapshot, reports }`, including historical problem reports, report IDs, resolution time/admin and whether each is the current meaningful report for that character/path. |
 | `POST /v2/admin/resolve` | admins | `{ quest, id }`; resolves that report ID only, preserving history. |
 | `POST /v2/admin/verify` | admins | `{ quest, path, snapshot }`; records verification and atomically resolves that path's problems through the viewed snapshot. Newer reports stay open. |
-| `POST /v2/logs?character=&quest=&kind=&version=` | players | Body: the zip (must contain `report.txt`, at most 10 MB); `quest`, `kind` and `version` are optional; a `version` below 16.1.0.0 is refused with 400. Returns `{ code }`. 1 per minute per IP. |
+| `POST /v2/logs?character=&quest=&kind=&version=` | players | Body: the zip (must contain `report.txt`, at most 10 MB); `quest`, `kind` and `version` are optional; a `version` older than the current one is refused with 400 (see Old versions). Returns `{ code }`. 1 per minute per IP. |
 | `GET /v2/admin/logs` | admins, viewers | `{ zips, next, total }` (total = every zip the filters match): newest 100; `?quest=<quest>`, `?kind=path\|mtr\|death\|step\|other\|none` (none = no problem sent, `notmtr` = everything but MappingTheRealm), `?from=<version>` for this QST version or newer (e.g. `16.0.0.4`), `?mtr=<version>` for this MappingTheRealm version or newer, `?group=<group>` for one error group, `?before=<next>` for the next page; `?code=<code>` for one zip. MappingTheRealm reports whose zip wasn't kept (`stored: 0`) are only listed with `quest`, `group` or `code`. Each zip also has `sequence`, `step`, `path`, `interaction`, `territory`, `task`, `error`, `error_group`, `mtr_version`, `failure_code` and `target_territory`, null for zips without a `report.json` or from older clients. |
 | `GET /v2/admin/logs/groups` | admins, viewers | `{ groups }`: up to 500 error groups, most zips first, each `{ group, zips, quests, players, kinds, first, latest, example, quest, sequence, step }`; `players` counts distinct characters. MappingTheRealm's are grouped by problem and zone (e.g. `no route \| 153`), the rest by error text, quest and step (`quest`, `sequence` and `step` are null for MappingTheRealm's). Takes the same `quest`, `kind`, `from` and `mtr` filters. The status page shows them with "Group by error". |
 | `GET /v2/admin/logs/<code>` | admins, viewers | The zip as a download. |
@@ -92,6 +92,10 @@ The v2 status has `worked`, `total`, `recentWorked`, `recentProblems`, `lastRepo
 The client gives recent unresolved problems priority over verification, then uses five recent successful character reports or a verification within 30 days for green. Older or insufficient reports are orange; no evidence is grey. `fifthWorkedAt` and `lastProblemAt` let the client age those decisions accurately between refreshes.
 
 Status aggregation reads each character/path's latest meaningful pointer, not the full 180-day event history. It still reads every report, so a cron runs it every 10 minutes and stores the result as `status.json` in the zip bucket; ordinary reads only return that file. When it is missing, the first read creates it. Fresh reads are not stored, so everyone else sees an admin's action after the next run.
+
+## Old versions
+
+Every 10 minutes the Worker reads Questionable's current live and testing versions from Puni.sh's plugin list (`https://puni.sh/api/plugins`) and stores them as `versions.json` in the zip bucket. Zips and reports from anything older are refused: a build on the live version's line (16.1.x) needs the live version, any other build the testing version. When the list can't be read, the last stored versions stay.
 
 ## Upgrade an existing deployment
 

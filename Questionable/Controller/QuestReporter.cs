@@ -199,7 +199,7 @@ internal sealed class QuestReporter
 
         string hash = CharacterHash(character);
         if (kind is not { } problem)
-            return new ReportApi.Body(hash, quest.Id.ToString(), path, "worked");
+            return new ReportApi.Body(hash, quest.Id.ToString(), path, "worked", Versions: Versions());
 
         return new ReportApi.Body(hash, quest.Id.ToString(), path, "problem", ApiName(problem),
             sequence, step is >= 0 and <= 255 ? step : null, Versions(),
