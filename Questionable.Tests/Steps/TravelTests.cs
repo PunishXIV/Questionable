@@ -97,6 +97,15 @@ public sealed class TravelTests
         Assert.Equal((min, max), Travel.Executor.FollowRange(resting, behind));
 
     [Theory]
+    [InlineData(7f, false, 5f, false)]
+    [InlineData(7f, true, 5f, true)]
+    [InlineData(9f, true, 5f, false)]
+    [InlineData(7f, false, 65f, true)]
+    [InlineData(7f, false, 0f, true)]
+    public void LeaderDone_RestsAtTheEnd(float gap, bool resting, float behind, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.LeaderDone(gap, resting, behind));
+
+    [Theory]
     [InlineData(true, 1f, 30, false)]
     [InlineData(true, 1f, 61, true)]
     [InlineData(true, 89f, 0, true)] // 4232
@@ -240,6 +249,9 @@ public sealed class TravelTests
     [InlineData(EInteractionType.Interact, 2013623u, 2.2f)]
     [InlineData(EInteractionType.Interact, 2013622u, 0f)]
     [InlineData(EInteractionType.Action, 2006655u, 8.7f)]
+    [InlineData(EInteractionType.Action, 2006656u, 6f)]
+    [InlineData(EInteractionType.Action, 2006657u, 8.4f)]
+    [InlineData(EInteractionType.Action, 1016220u, 0.5f)]
     [InlineData(EInteractionType.Action, 1016221u, 8f)]
     public void HighObject_WalksToFloorBelow(EInteractionType type, uint dataId, float lower)
     {
@@ -358,11 +370,15 @@ public sealed class TravelTests
     [Fact]
     public void ExactSpot_SnapsToGround()
     {
-        Assert.True(Travel.Executor.Snaps(new(817, Vector3.One, null)));
-        Assert.False(Travel.Executor.Snaps(new(817, Vector3.One, null, 2)));
-        Assert.False(Travel.Executor.Snaps(new(817, Vector3.One, 1031035)));
-        Assert.False(Travel.Executor.Snaps(new(817, null, null)));
+        Assert.Equal(10, Travel.Executor.FloorRange(new(817, Vector3.One, null), escort: false));
+        Assert.Equal(0, Travel.Executor.FloorRange(new(817, Vector3.One, null, 2), escort: false));
+        Assert.Equal(0, Travel.Executor.FloorRange(new(817, Vector3.One, 1031035), escort: false));
+        Assert.Equal(0, Travel.Executor.FloorRange(new(817, null, null), escort: false));
     }
+
+    [Fact]
+    public void Escort_FindsFloorAboveMarker() =>
+        Assert.True(Travel.Executor.FloorRange(new(620, new(-256.74f, 248.76f, 550.66f), 1048317), escort: true) > 264.03f - 248.76f);
 
     [Theory]
     [InlineData(true, false, true)]

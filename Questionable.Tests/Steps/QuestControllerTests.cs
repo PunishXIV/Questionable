@@ -58,11 +58,4 @@ public sealed class QuestControllerTests
     [InlineData(0, 1, false)]
     public void LostNpc_StopsAfterThreeTries(int step, int tries, bool expected) =>
         Assert.Equal(expected, QuestController.CanRestart(step, tries));
-
-    [Theory]
-    [InlineData(true, true, true)]
-    [InlineData(true, false, false)]
-    [InlineData(false, true, false)]
-    public void WaitingStop_IsNotReported(bool byHand, bool waiting, bool skips) =>
-        Assert.Equal(skips, QuestReporter.SkipsReport(byHand ? EProblemKind.PlayerStopped : EProblemKind.Stuck, waiting));
 }

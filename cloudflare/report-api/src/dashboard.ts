@@ -262,8 +262,10 @@ function renderZips() {
     if (z.error) error.title = (z.task ? z.task + " failed: " : "") + z.error;
     cell(tr, z.version || "–", "num");
     cell(tr, [z.mtr_version, z.failure_code].filter(Boolean).join(" · ") || "–", "num");
-    const size = cell(tr, z.stored ? Math.max(1, Math.round(z.size / 1024)) + " KB" : "Shared", "num");
-    if (!z.stored) size.title = "Not kept: there are enough zips of this problem. Download gives one of those.";
+    const shared = !z.stored && z.kind === "mtr";
+    const size = cell(tr, z.stored ? Math.max(1, Math.round(z.size / 1024)) + " KB" : shared ? "Shared" : "No file", "num");
+    if (!z.stored) size.title = shared ? "Not kept: there are enough zips of this problem. Download gives one of those."
+      : "Not kept: the error is another plugin's.";
     cell(tr, new Date(z.created_at).toLocaleString(undefined, { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }));
     const button = document.createElement("button");
     button.className = "chip";
@@ -276,7 +278,8 @@ function renderZips() {
     remove.textContent = "Delete";
     remove.addEventListener("click", () => removeZip(z.code, remove));
     const actions = tr.insertCell();
-    actions.append(button, " ", remove);
+    if (z.stored || shared) actions.append(button, " ");
+    actions.append(remove);
   }
   list.className = "";
   list.replaceChildren(table);

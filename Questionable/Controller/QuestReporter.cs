@@ -33,7 +33,7 @@ internal sealed class QuestReporter
     private readonly IChatGui? _chatGui;
     private readonly DalamudLinkPayload? _reportLink;
     private readonly ConditionalWeakTable<QuestRoot, string> _fingerprints = new();
-    private readonly HashSet<ElementId> _problemSent = [];
+    private readonly HashSet<ElementId> _skipWorked = [];
     private EProblemKind? _pending;
     private ReportApi.Body? _offered;
     private readonly object _statusLock = new();
@@ -86,21 +86,29 @@ internal sealed class QuestReporter
     {
         EProblemKind? kind = StopKind(_pending, reason);
         _pending = null;
-        if (kind == null || at == null || SkipsReport(kind, waitingOnPlayer) ||
+        if (kind == EProblemKind.PlayerStopped)
+        {
+            // The player can do a broken part by hand, and then the quest didn't work.
+            if (at != null && !waitingOnPlayer)
+                _skipWorked.Add(at.Quest.Id);
+            return kind;
+        }
+
+        if (kind == null || at == null ||
             Build(at.Quest, at.Sequence, at.Step, kind, recentTasks) is not { } body)
             return kind;
 
-        _problemSent.Add(at.Quest.Id);
+        _skipWorked.Add(at.Quest.Id);
         if (Sharing)
             Send(body);
-        else if (kind != EProblemKind.PlayerStopped)
+        else
             Offer(body);
         return kind;
     }
 
     public void Completed(Quest quest)
     {
-        if (_problemSent.Remove(quest.Id) || !Sharing ||
+        if (_skipWorked.Remove(quest.Id) || !Sharing ||
             Build(quest, null, null, null, []) is not { } body)
             return;
 
@@ -113,7 +121,7 @@ internal sealed class QuestReporter
             return false;
 
         if (kind != null)
-            _problemSent.Add(at.Quest.Id);
+            _skipWorked.Add(at.Quest.Id);
         Send(body);
         return true;
     }
@@ -124,7 +132,7 @@ internal sealed class QuestReporter
             return false;
 
         if (kind != null)
-            _problemSent.Add(quest.Id);
+            _skipWorked.Add(quest.Id);
         Send(body);
         return true;
     }
@@ -159,10 +167,6 @@ internal sealed class QuestReporter
         }
     }
 
-    // Stopping while a step hands control to the player isn't a path problem.
-    internal static bool SkipsReport(EProblemKind? kind, bool waitingOnPlayer) =>
-        kind == EProblemKind.PlayerStopped && waitingOnPlayer;
-
     private static EProblemKind? StopKind(EProblemKind? pending, string reason) =>
         pending ?? (QuestStopPolicy.ExcludedStopReasons.Any(x => x.Equals(reason, StringComparison.OrdinalIgnoreCase))
             ? EProblemKind.PlayerStopped
@@ -184,7 +188,6 @@ internal sealed class QuestReporter
         EProblemKind.Deaths => "deaths",
         EProblemKind.QuestBattle => "questBattle",
         EProblemKind.MissingPath => "missingPath",
-        EProblemKind.PlayerStopped => "playerStopped",
         EProblemKind.WrongTarget => "wrongTarget",
         _ => "other",
     };
@@ -199,7 +202,7 @@ internal sealed class QuestReporter
 
         string hash = CharacterHash(character);
         if (kind is not { } problem)
-            return new ReportApi.Body(hash, quest.Id.ToString(), path, "worked");
+            return new ReportApi.Body(hash, quest.Id.ToString(), path, "worked", Versions: Versions());
 
         return new ReportApi.Body(hash, quest.Id.ToString(), path, "problem", ApiName(problem),
             sequence, step is >= 0 and <= 255 ? step : null, Versions(),
@@ -254,7 +257,7 @@ internal sealed class QuestReporter
         {
             if (await _send(body).ConfigureAwait(false))
             {
-                if (body.Outcome == "problem" && body.Kind != "playerStopped")
+                if (body.Outcome == "problem")
                     Invalidate();
                 _logger.LogInformation("Sent quest report for {Quest}: {Outcome} {Kind}", body.Quest, body.Outcome, body.Kind);
             }

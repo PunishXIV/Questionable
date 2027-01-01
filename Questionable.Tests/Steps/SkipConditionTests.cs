@@ -52,6 +52,13 @@ public sealed class SkipConditionTests
         Assert.NotNull(new SkipCondition.Factory(null!).CreateTask(quest, sequence, step));
     }
 
+    [Theory]
+    [InlineData(2012851u, true, true)]
+    [InlineData(2012851u, false, false)]
+    [InlineData(1008276u, true, false)]
+    public void Pickup_SkippedWhileCarrying(uint dataId, bool carrying, bool expected) =>
+        Assert.Equal(expected, SkipCondition.AlreadyCarries(new QuestStep { DataId = dataId }, carrying));
+
     [Fact]
     public void Gather_NoOwnedSkip() =>
         Assert.Null(Create(EInteractionType.Gather));

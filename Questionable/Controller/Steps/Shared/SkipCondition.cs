@@ -65,6 +65,9 @@ internal static class SkipCondition
 
     private const uint FishingTackle = 33;
 
+    // For a moment after the pickup, the object can still be targeted (4554).
+    internal static bool AlreadyCarries(QuestStep step, bool carrying) => carrying && step.DataId >= 2_000_000;
+
     internal sealed class Executor
     (
         ILogger<Executor> logger,
@@ -273,6 +276,12 @@ internal static class SkipCondition
             if (skipConditions.NotTargetable &&
                 step is { DataId: not null })
             {
+                if (AlreadyCarries(step, condition[ConditionFlag.CarryingObject]))
+                {
+                    logger.LogInformation("Skipping step, already carrying the object");
+                    return true;
+                }
+
                 IGameObject? gameObject = gameFunctions.FindObjectByDataId(step.DataId.Value);
                 if (gameObject == null)
                 {

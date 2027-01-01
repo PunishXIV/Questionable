@@ -9,8 +9,9 @@ export const ZIPS_PER_PROBLEM = 3;
 // No 0/O, 1/I/L: players read the code off the chat and type it into Discord.
 const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const VERSION = /^\d{1,5}(\.\d{1,5}){1,3}$/;
-// Older builds report problems that are already fixed, and copies with an old version (15.756.3.1673) don't match our code.
-const MIN_VERSION = "16.1.0.0";
+const PLUGIN_LIST_URL = "https://puni.sh/api/plugins";
+const PLUGIN_LIST_TIMEOUT_MS = 5000;
+const VERSIONS_KEY = "versions.json";
 const ZIP_KINDS = ["path", "mtr", "death", "step", "other", "artisan", "autoduty", "feesh", "gatherchill", "knightshopper", "vnavmesh"] as const;
 
 const ZIP_COLUMNS = "code, quest_id, kind, version, size, created_at, sequence, step, path, interaction, territory, task, error, error_group, mtr_version, failure_code, target_territory, stored";
@@ -224,7 +225,8 @@ export function errorGroup(error: string | null): string | null {
 // One statement: with a separate count, uploads at the same moment could all be left out.
 async function leaveOut(env: Env, code: string): Promise<boolean> {
   const { meta } = await env.DB.prepare(`UPDATE zips SET stored = 0 WHERE code = ?
-    AND (SELECT COUNT(*) FROM zips kept WHERE kept.problem = zips.problem AND kept.stored = 1) > ?`)
+    AND (kind IN ('artisan', 'autoduty', 'feesh', 'gatherchill', 'knightshopper')
+      OR (SELECT COUNT(*) FROM zips kept WHERE kept.problem = zips.problem AND kept.stored = 1) > ?)`)
     .bind(code, ZIPS_PER_PROBLEM).run();
   return meta.changes > 0;
 }
@@ -241,7 +243,7 @@ export async function postZip(request: Request, env: Env, url: URL,
     (version !== null && !VERSION.test(version))) {
     return json({ error: "invalid parameters" }, 400);
   }
-  if (version !== null && !atLeast(version, MIN_VERSION)) {
+  if (version !== null && !await isSupported(env, version)) {
     return json({ error: "unsupported Questionable version" }, 400);
   }
 
@@ -287,6 +289,45 @@ export async function postZip(request: Request, env: Env, url: URL,
     }
   }
   return json({ error: "internal error" }, 500);
+}
+
+interface Versions {
+  live: string;
+  testing: string;
+}
+
+// When the plugin list can't be read, the last stored versions stay.
+export async function storeVersions(env: Env): Promise<Versions | null> {
+  try {
+    const response = await fetch(PLUGIN_LIST_URL, { signal: AbortSignal.timeout(PLUGIN_LIST_TIMEOUT_MS) });
+    const plugins = await response.json<{ InternalName: string; AssemblyVersion: string; TestingAssemblyVersion?: string }[]>();
+    const plugin = plugins.find(x => x.InternalName === "Questionable");
+    const live = plugin?.AssemblyVersion ?? "";
+    const testing = plugin?.TestingAssemblyVersion ?? live;
+    if (!VERSION.test(live) || !VERSION.test(testing)) {
+      throw new Error("no Questionable versions in the plugin list");
+    }
+    await env.ZIPS.put(VERSIONS_KEY, JSON.stringify({ live, testing }));
+    return { live, testing };
+  } catch (error) {
+    console.error(error);
+    return null;
+  }
+}
+
+// Older builds report problems that are already fixed, and copies with an old version (15.756.3.1673) don't match our code.
+export async function isSupported(env: Env, version: string): Promise<boolean> {
+  // Changed builds add digits (16.1.0.301 is 16.1.0.3) and would count as newer. shortcut: also refuses ours once a line reaches .100.
+  if (/\.\d{3,}$/.test(version)) {
+    return false;
+  }
+  const stored = await env.ZIPS.get(VERSIONS_KEY);
+  const current = stored ? await stored.json<Versions>() : await storeVersions(env);
+  if (!current) {
+    return true;
+  }
+  const line = (x: string) => x.split(".", 2).join(".");
+  return atLeast(version, current.live) && (line(version) === line(current.live) || atLeast(version, current.testing));
 }
 
 // Dotted versions compare part by part, so 16.0.0.10 is newer than 16.0.0.9.
@@ -365,7 +406,7 @@ export async function listZips(env: Env, params: URLSearchParams): Promise<Respo
   }
   const { where, binds } = filters;
   if (!params.has("quest") && !params.has("group")) {
-    where.push("stored = 1");
+    where.push("(stored = 1 OR problem IS NULL)");
   }
   const total = await env.DB.prepare(`SELECT COUNT(*) AS n FROM zips ${where.length > 0 ? `WHERE ${where.join(" AND ")}` : ""}`)
     .bind(...binds).first<number>("n");

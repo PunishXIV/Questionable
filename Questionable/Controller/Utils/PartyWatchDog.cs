@@ -31,29 +31,6 @@ internal sealed class PartyWatchDog : IDisposable
         TerritoryIntendedUseEnum intendedUse = (TerritoryIntendedUseEnum)GameMain.Instance()->CurrentTerritoryIntendedUseId;
         switch (intendedUse)
         {
-            case TerritoryIntendedUseEnum.Gaol:
-            case TerritoryIntendedUseEnum.Frontline:
-            case TerritoryIntendedUseEnum.Lord_of_Verminion:
-            case TerritoryIntendedUseEnum.Diadem:
-            case TerritoryIntendedUseEnum.Crystalline_Conflict:
-            case TerritoryIntendedUseEnum.Battlehall:
-            case TerritoryIntendedUseEnum.Crystalline_Conflict_2:
-            case TerritoryIntendedUseEnum.Deep_Dungeon:
-            case TerritoryIntendedUseEnum.Treasure_Map_Duty:
-            case TerritoryIntendedUseEnum.Diadem_2:
-            case TerritoryIntendedUseEnum.Rival_Wings:
-            case TerritoryIntendedUseEnum.Eureka:
-            case TerritoryIntendedUseEnum.Leap_of_Faith:
-            case TerritoryIntendedUseEnum.Ocean_Fishing:
-            case TerritoryIntendedUseEnum.Diadem_3:
-            case TerritoryIntendedUseEnum.Bozja:
-            case TerritoryIntendedUseEnum.Battlehall_2:
-            case TerritoryIntendedUseEnum.Battlehall_3:
-            case TerritoryIntendedUseEnum.Large_Scale_Raid:
-            case TerritoryIntendedUseEnum.Large_Scale_Savage_Raid:
-            case TerritoryIntendedUseEnum.Blunderville:
-                StopIfRunning($"Unsupported Area entered ({newTerritoryId})", _LF("you entered an unsupported area ({0})", newTerritoryId));
-                break;
             case TerritoryIntendedUseEnum.Dungeon:
             case TerritoryIntendedUseEnum.Variant_Dungeon:
             case TerritoryIntendedUseEnum.Alliance_Raid:

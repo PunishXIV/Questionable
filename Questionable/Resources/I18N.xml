@@ -461,6 +461,7 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Functions/QuestFunctions.cs -->
+    <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
     <Key>Aetheryte locked: {0}</Key>
     <Value lang="en">Aetheryte locked: {0}</Value>
     <Value lang="ja-jp">エーテライトがロック中: {0}</Value>
@@ -629,8 +630,8 @@
     <Value lang="ko">Questionable 디버그 오버레이</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/JournalProgressWindow.cs -->
     <!-- Found in: ../Questionable/Windows/QuestWindow.cs -->
+    <!-- Found in: ../Questionable/Windows/JournalProgressWindow.cs -->
     <Key>Journal Progress</Key>
     <Value lang="en">Journal Progress</Value>
     <Value lang="ja-jp">ジャーナル進捗</Value>
@@ -712,9 +713,9 @@
     <Value lang="ko">끌어서 순서 변경</Value>
   </Entry>
   <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
     <!-- Found in: ../Questionable/Windows/ConfigComponents/StopConditionComponent.cs -->
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
-    <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
     <Key>Clear all</Key>
     <Value lang="en">Clear all</Value>
     <Value lang="ja-jp">すべてクリア</Value>
@@ -723,10 +724,10 @@
     <Value lang="ko">모두 지우기</Value>
   </Entry>
   <Entry>
+    <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
     <!-- Found in: ../Questionable/Windows/ConfigComponents/ConfigComponent.cs -->
     <!-- Found in: ../Questionable/Windows/ConfigComponents/StopConditionComponent.cs -->
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
-    <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
     <Key>Hold CTRL to enable this button.</Key>
     <Value lang="en">Hold CTRL to enable this button.</Value>
     <Value lang="ja-jp">このボタンを有効にするにはCTRLを押したままにしてください。</Value>
@@ -744,8 +745,8 @@
     <Value lang="ko">퀘스트를 클립보드에 복사했습니다.</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/StopConditionComponent.cs -->
     <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/StopConditionComponent.cs -->
     <Key>Built-in</Key>
     <Value lang="en">Built-in</Value>
     <Value lang="ja-jp">組み込み</Value>
@@ -827,10 +828,10 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestSelectionWindow.cs -->
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/DutyConfigComponent.cs -->
-    <!-- Found in: ../Questionable/Windows/JournalComponents/CustomDeliveryComponent.cs -->
     <!-- Found in: ../Questionable/Windows/JournalComponents/JournalTable.cs -->
+    <!-- Found in: ../Questionable/Windows/JournalComponents/CustomDeliveryComponent.cs -->
     <!-- Found in: ../Questionable/Windows/JournalComponents/ContentProgressComponent.cs -->
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/DutyConfigComponent.cs -->
     <Key>Name</Key>
     <Value lang="en">Name</Value>
     <Value lang="ja-jp">名前</Value>
@@ -898,8 +899,8 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestValidationWindow.cs -->
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/QuestBattleConfigComponent.cs -->
     <!-- Found in: ../Questionable/Windows/JournalComponents/QuestJournalUtils.cs -->
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/QuestBattleConfigComponent.cs -->
     <Key>Quest</Key>
     <Value lang="en">Quest</Value>
     <Value lang="ja-jp">クエスト</Value>
@@ -917,10 +918,10 @@
     <Value lang="ko">시퀀스</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/PathEditorWindow.cs -->
     <!-- Found in: ../Questionable/Windows/QuestReportsWindow.cs -->
-    <!-- Found in: ../Questionable/Windows/QuestValidationWindow.cs -->
     <!-- Found in: ../Questionable/Windows/QuestSimWindow.cs -->
+    <!-- Found in: ../Questionable/Windows/QuestValidationWindow.cs -->
+    <!-- Found in: ../Questionable/Windows/PathEditorWindow.cs -->
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
     <Key>Step</Key>
     <Value lang="en">Step</Value>
@@ -1048,9 +1049,9 @@
     <Value lang="ko">활성화</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/ConfigComponent.cs -->
     <!-- Found in: ../Questionable/Windows/QuestComponents/QuestTooltipComponent.cs -->
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/ConfigComponent.cs -->
     <Key>Disabled</Key>
     <Value lang="en">Disabled</Value>
     <Value lang="ja-jp">無効</Value>
@@ -1374,9 +1375,9 @@
     <Value lang="ko">다운로드된 경로 데이터 버전: {0}</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/DutyConfigComponent.cs -->
     <!-- Found in: ../Questionable/Windows/QuestComponents/QuestTooltipComponent.cs -->
     <!-- Found in: ../Questionable/Windows/QuestComponents/ARealmRebornComponent.cs -->
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/DutyConfigComponent.cs -->
     <Key>?</Key>
     <Value lang="en">?</Value>
     <Value lang="ja-jp">?</Value>
@@ -1421,8 +1422,8 @@
     <Value lang="ko">안전할 때 제한 해제로 임무 진행</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/DutyConfigComponent.cs -->
     <!-- Found in: ../Questionable/Windows/ConfigComponents/QuestBattleConfigComponent.cs -->
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/DutyConfigComponent.cs -->
     <Key>Options</Key>
     <Value lang="en">Options</Value>
     <Value lang="ja-jp">オプション</Value>
@@ -1431,8 +1432,8 @@
     <Value lang="ko">옵션</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/DutyConfigComponent.cs -->
     <!-- Found in: ../Questionable/Windows/ConfigComponents/QuestBattleConfigComponent.cs -->
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/DutyConfigComponent.cs -->
     <Key>TerritoryId: {0}</Key>
     <Value lang="en">TerritoryId: {0}</Value>
     <Value lang="ja-jp">TerritoryId: {0}</Value>
@@ -1441,8 +1442,8 @@
     <Value lang="ko">TerritoryId: {0}</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/DutyConfigComponent.cs -->
     <!-- Found in: ../Questionable/Windows/ConfigComponents/QuestBattleConfigComponent.cs -->
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/DutyConfigComponent.cs -->
     <Key>ContentFinderConditionId: {0}</Key>
     <Value lang="en">ContentFinderConditionId: {0}</Value>
     <Value lang="ja-jp">ContentFinderConditionId: {0}</Value>
@@ -1974,9 +1975,9 @@
     <Value lang="ko">모든 퀘스트 전투를 활성화합니다. 사용은 본인 책임입니다.</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/StopConditionComponent.cs -->
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
     <!-- Found in: ../Questionable/Windows/JournalComponents/QuestJournalUtils.cs -->
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/StopConditionComponent.cs -->
     <Key>Stop</Key>
     <Value lang="en">Stop</Value>
     <Value lang="ja-jp">停止</Value>
@@ -2183,9 +2184,9 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestSelectionWindow.cs -->
+    <!-- Found in: ../Questionable/Windows/JournalComponents/QuestJournalUtils.cs -->
     <!-- Found in: ../Questionable/Windows/QuestComponents/EventInfoComponent.cs -->
     <!-- Found in: ../Questionable/Windows/QuestComponents/ARealmRebornComponent.cs -->
-    <!-- Found in: ../Questionable/Windows/JournalComponents/QuestJournalUtils.cs -->
     <Key>Add to Priority Quests</Key>
     <Value lang="en">Add to Priority Quests</Value>
     <Value lang="ja-jp">優先クエストに追加</Value>
@@ -2240,8 +2241,8 @@
     <Value lang="ko">모두 우선 순위 퀘스트에서 제거</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/JournalComponents/QuestJournalUtils.cs -->
     <!-- Found in: ../Questionable/Windows/JournalComponents/RedoComponent.cs -->
+    <!-- Found in: ../Questionable/Windows/JournalComponents/QuestJournalUtils.cs -->
     <Key>Sim first quest</Key>
     <Value lang="en">Sim first quest</Value>
     <Value lang="ja-jp">最初のクエストをシミュレート</Value>
@@ -2673,9 +2674,9 @@
     <Value lang="ko">단계: {0} / {1}</Value>
   </Entry>
   <Entry>
+    <!-- Found in: ../Questionable/Controller/QuestStarter.cs -->
     <!-- Found in: ../Questionable/Windows/QuestSimWindow.cs -->
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
-    <!-- Found in: ../Questionable/Controller/QuestStarter.cs -->
     <Key>Clear sim</Key>
     <Value lang="en">Clear sim</Value>
     <Value lang="ja-jp">シムをクリア</Value>
@@ -3000,9 +3001,9 @@
     <Value lang="ko">하나 필요:</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/NotificationConfigComponent.cs -->
-    <!-- Found in: ../Questionable/Windows/JournalComponents/QuestLinesComponent.cs -->
     <!-- Found in: ../Questionable/Windows/JournalComponents/RedoComponent.cs -->
+    <!-- Found in: ../Questionable/Windows/JournalComponents/QuestLinesComponent.cs -->
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/NotificationConfigComponent.cs -->
     <Key>None</Key>
     <Value lang="en">None</Value>
     <Value lang="ja-jp">なし</Value>
@@ -3168,8 +3169,8 @@
     <Value lang="ko">퀘스트 시작 시 Questionable이 기본 텍스트 편집기에서 해당 경로를 엽니다.</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
     <!-- Found in: ../Questionable/Windows/JournalComponents/QuestJournalUtils.cs -->
+    <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
     <Key>Edit quest path</Key>
     <Value lang="en">Edit quest path</Value>
     <Value lang="ja-jp">クエストパスを編集</Value>
@@ -3187,8 +3188,8 @@
     <Value lang="ko">퀘스트 시뮬레이션</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/JournalComponents/QuestJournalUtils.cs -->
     <!-- Found in: ../Questionable/Windows/JournalComponents/RedoComponent.cs -->
+    <!-- Found in: ../Questionable/Windows/JournalComponents/QuestJournalUtils.cs -->
     <Key>Start NG+ here</Key>
     <Value lang="en">Start NG+ here</Value>
     <Value lang="ja-jp">ここからNG+を開始</Value>
@@ -3197,8 +3198,8 @@
     <Value lang="ko">여기서 NG+ 시작</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/JournalComponents/QuestJournalUtils.cs -->
     <!-- Found in: ../Questionable/Windows/JournalComponents/RedoComponent.cs -->
+    <!-- Found in: ../Questionable/Windows/JournalComponents/QuestJournalUtils.cs -->
     <Key>Stop NG+</Key>
     <Value lang="en">Stop NG+</Value>
     <Value lang="ja-jp">NG+を停止</Value>
@@ -3207,8 +3208,8 @@
     <Value lang="ko">NG+ 중지</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/PathData/PathDataUpdater.cs -->
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <!-- Found in: ../Questionable/PathData/PathDataUpdater.cs -->
     <Key>Idle</Key>
     <Value lang="en">Idle</Value>
     <Value lang="ja-jp">待機中</Value>
@@ -3298,8 +3299,8 @@
     <Value lang="ko">이 설정은 플러그인을 다시 로드한 후에 적용됩니다.</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/StopConditionComponent.cs -->
     <!-- Found in: ../Questionable/Windows/JournalComponents/JournalTable.cs -->
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/StopConditionComponent.cs -->
     <Key>Level</Key>
     <Value lang="en">Level</Value>
     <Value lang="ja-jp">レベル</Value>
@@ -3326,9 +3327,9 @@
     <Value lang="ko">배달원 레벨</Value>
   </Entry>
   <Entry>
+    <!-- Found in: ../Questionable/Functions/QuestFunctions.cs -->
     <!-- Found in: ../Questionable/Windows/ConfigWindow.cs -->
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
-    <!-- Found in: ../Questionable/Functions/QuestFunctions.cs -->
     <Key>Retainers</Key>
     <Value lang="en">Retainers</Value>
     <Value lang="ja-jp">リテイナー</Value>
@@ -3659,8 +3660,8 @@
     <Value lang="ko">위에서 퀘스트를 선택하거나 저널의 오른쪽 클릭 메뉴에서 편집기를 여세요.</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/PathEditorWindow.cs -->
     <!-- Found in: ../Questionable/Windows/QuestSimWindow.cs -->
+    <!-- Found in: ../Questionable/Windows/PathEditorWindow.cs -->
     <Key>Sequence {0}</Key>
     <Value lang="en">Sequence {0}</Value>
     <Value lang="ja-jp">シーケンス {0}</Value>
@@ -3787,8 +3788,8 @@
     <Value lang="ko">캡처</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepCaptureComponent.cs -->
     <!-- Found in: ../Questionable/Windows/QuestComponents/CreationUtilsComponent.cs -->
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepCaptureComponent.cs -->
     <Key>Interaction type detected from the target's nameplate icon.</Key>
     <Value lang="en">Interaction type detected from the target's nameplate icon.</Value>
     <Value lang="ja-jp">ターゲットのネームプレートアイコンからインタラクションタイプを検出しました。</Value>
@@ -3969,8 +3970,8 @@
     <Value lang="ko">시퀀스 {0} · 단계 {1}/{2}</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
     <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
     <Key>Combat</Key>
     <Value lang="en">Combat</Value>
     <Value lang="ja-jp">戦闘</Value>
@@ -4070,8 +4071,8 @@
     <Value lang="ko">게임에 이 퀘스트를 포기하도록 요청</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
     <!-- Found in: ../Questionable/Windows/JournalComponents/JournalTable.cs -->
+    <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
     <Key>Accept only: Questionable picks this quest up but doesn't do it. It's accepted before any other quest here is completed.</Key>
     <Value lang="en">Accept only: Questionable picks this quest up but doesn't do it. It's accepted before any other quest here is completed.</Value>
     <Value lang="ja-jp">受注のみ：Questionableはこのクエストを受注しますが、進めません。ここにある他のクエストを完了する前に受注します。</Value>
@@ -4080,8 +4081,8 @@
     <Value lang="ko">수락만: Questionable이 이 퀘스트를 수락하지만 진행하지는 않습니다. 여기 있는 다른 퀘스트를 완료하기 전에 수락합니다.</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
     <!-- Found in: ../Questionable/Windows/JournalComponents/JournalTable.cs -->
+    <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
     <Key>Accepted; completion follows the normal quest order.</Key>
     <Value lang="en">Accepted; completion follows the normal quest order.</Value>
     <Value lang="ja-jp">受注済み; 通常のクエスト順序で完了します。</Value>
@@ -4279,9 +4280,9 @@
     <Value lang="ko">정리할 진행 중인 퀘스트가 없습니다.</Value>
   </Entry>
   <Entry>
+    <!-- Found in: ../Questionable/Windows/Common/OpenQuestCleanUp.cs -->
     <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
-    <!-- Found in: ../Questionable/Windows/Common/OpenQuestCleanUp.cs -->
     <Key>Clean up</Key>
     <Value lang="en">Clean up</Value>
     <Value lang="ja-jp">クリーンアップ</Value>
@@ -4572,8 +4573,8 @@
     <Value lang="ko">캐릭터 목록: {0}@{1} ({2}/{3}), {4}</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
     <!-- Found in: ../Questionable/Controller/CharacterRun.cs -->
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
     <Key>Lifestream is needed to switch characters.</Key>
     <Value lang="en">Lifestream is needed to switch characters.</Value>
     <Value lang="ja-jp">キャラクターの切り替えにはLifestreamが必要です。</Value>
@@ -4834,8 +4835,8 @@
     <Value lang="ko">현재 퀘스트가 없습니다.</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
     <!-- Found in: ../Questionable/Controller/DailiesController.cs -->
+    <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
     <Key>Do dailies</Key>
     <Value lang="en">Do dailies</Value>
     <Value lang="ja-jp">デイリーを実行</Value>
@@ -4934,8 +4935,8 @@
     <Value lang="ko">{1}에 맞는 레벨 {0} 직업이 없습니다.</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
     <!-- Found in: ../Questionable/Controller/DailiesController.cs -->
+    <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
     <Key>Not accepted - {0}: {1}</Key>
     <Value lang="en">Not accepted - {0}: {1}</Value>
     <Value lang="ja-jp">未受注 - {0}：{1}</Value>
@@ -5034,8 +5035,8 @@
     <Value lang="ko">{0}에는 자동으로 진행할 수 없는 퀘스트 전투가 있습니다. 직접 진행하세요.</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
     <!-- Found in: ../Questionable/Controller/DailiesController.cs -->
+    <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
     <Key>{0}: {1}</Key>
     <Value lang="en">{0}: {1}</Value>
     <Value lang="ja-jp">{0}: {1}</Value>
@@ -5149,9 +5150,9 @@
     <Value lang="ko">이 퀘스트 경로 수정 돕기: </Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
-    <!-- Found in: ../Questionable/Windows/JournalComponents/QuestJournalUtils.cs -->
     <!-- Found in: ../Questionable/Controller/QuestReporter.cs -->
+    <!-- Found in: ../Questionable/Windows/JournalComponents/QuestJournalUtils.cs -->
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
     <Key>Thanks, your report was sent.</Key>
     <Value lang="en">Thanks, your report was sent.</Value>
     <Value lang="ja-jp">ご報告ありがとうございます。送信しました。</Value>
@@ -5223,8 +5224,8 @@
     <Value lang="ko">저널 진행도의 '단골 납품' 페이지에서 납품할 NPC를 체크하세요.</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <!-- Found in: ../Questionable/Controller/QuestStopPolicy.cs -->
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Apartment</Key>
     <Value lang="en">Apartment</Value>
     <Value lang="ja-jp">アパルトメント</Value>
@@ -5287,8 +5288,8 @@
     <Value lang="ko">자유부대 하우스</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Controller/QuestStopPolicy.cs -->
     <!-- Found in: ../Questionable/Functions/QuestFunctions.cs -->
+    <!-- Found in: ../Questionable/Controller/QuestStopPolicy.cs -->
     <Key>Grand Company</Key>
     <Value lang="en">Grand Company</Value>
     <Value lang="ja-jp">グランドカンパニー</Value>
@@ -5315,8 +5316,8 @@
     <Value lang="ko">고향 서버</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <!-- Found in: ../Questionable/Controller/QuestStopPolicy.cs -->
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Inn room</Key>
     <Value lang="en">Inn room</Value>
     <Value lang="ja-jp">宿屋</Value>
@@ -7390,8 +7391,8 @@
     <Value lang="ko">캐릭터</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Characters</Key>
     <Value lang="en">Characters</Value>
     <Value lang="ja-jp">キャラクター一覧</Value>
@@ -7418,8 +7419,8 @@
     <Value lang="ko">현재 캐릭터</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
     <!-- Found in: ../Questionable/Controller/ProfileController.cs -->
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
     <Key>Default</Key>
     <Value lang="en">Default</Value>
     <Value lang="ja-jp">標準</Value>
@@ -7634,9 +7635,9 @@
     <Value lang="ko">Boss Mod로 퀘스트 전투 진행</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/QuestBattleConfigComponent.cs -->
-    <!-- Found in: ../Questionable/Windows/JournalComponents/RedoComponent.cs -->
     <!-- Found in: ../Questionable/Windows/JournalComponents/JournalTable.cs -->
+    <!-- Found in: ../Questionable/Windows/JournalComponents/RedoComponent.cs -->
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/QuestBattleConfigComponent.cs -->
     <Key>This quest isn't supported yet.</Key>
     <Value lang="en">This quest isn't supported yet.</Value>
     <Value lang="ja-jp">このクエストは未対応です。</Value>
@@ -7843,8 +7844,8 @@
     <Value lang="ko">기본</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/JournalProgressWindow.cs -->
     <!-- Found in: ../Questionable/Windows/ConfigWindow.cs -->
+    <!-- Found in: ../Questionable/Windows/JournalProgressWindow.cs -->
     <Key>Content</Key>
     <Value lang="en">Content</Value>
     <Value lang="ja-jp">コンテンツ</Value>
@@ -8199,8 +8200,8 @@
     <Value lang="ko">이번 주 보너스</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
     <!-- Found in: ../Questionable/Windows/JournalComponents/CustomDeliveryComponent.cs -->
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
     <Key>Craft</Key>
     <Value lang="en">Craft</Value>
     <Value lang="ja-jp">製作</Value>
@@ -8254,8 +8255,8 @@
     <Value lang="ko">납품 진행</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
     <!-- Found in: ../Questionable/Windows/JournalComponents/CustomDeliveryComponent.cs -->
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
     <Key>Fish</Key>
     <Value lang="en">Fish</Value>
     <Value lang="ja-jp">釣り</Value>
@@ -8264,8 +8265,8 @@
     <Value lang="ko">낚시</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
     <!-- Found in: ../Questionable/Windows/JournalComponents/CustomDeliveryComponent.cs -->
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
     <Key>Gather</Key>
     <Value lang="en">Gather</Value>
     <Value lang="ja-jp">採集</Value>
@@ -8364,8 +8365,8 @@
     <Value lang="ko">이번 주 {1}회 중 {0}회 사용</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/JournalComponents/JournalTable.cs -->
     <!-- Found in: ../Questionable/Controller/PriorityPresets.cs -->
+    <!-- Found in: ../Questionable/Windows/JournalComponents/JournalTable.cs -->
     <Key>Gil</Key>
     <Value lang="en">Gil</Value>
     <Value lang="ja-jp">ギル</Value>
@@ -8374,8 +8375,8 @@
     <Value lang="ko">길</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
     <!-- Found in: ../Questionable/Windows/JournalComponents/JournalTable.cs -->
+    <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
     <Key>Not unlocked yet</Key>
     <Value lang="en">Not unlocked yet</Value>
     <Value lang="ja-jp">未開放</Value>
@@ -8801,8 +8802,8 @@
     <Value lang="ko">이 퀘스트들은 AutoDuty가 진행하지 않는 임무나 먼저 구해야 하는 것을 기다리고 있습니다. 누르면 되돌립니다.</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
     <!-- Found in: ../Questionable/Windows/JournalComponents/QuestJournalUtils.cs -->
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
     <Key>This quest can't be reported: its path isn't from Questionable's published path data.</Key>
     <Value lang="en">This quest can't be reported: its path isn't from Questionable's published path data.</Value>
     <Value lang="ja-jp">このクエストのルートはQuestionableの公開ルートデータではないため、報告できません。</Value>
@@ -9697,8 +9698,8 @@
     <Value lang="ko">데이터 버전 {0}</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
     <Key>Duty</Key>
     <Value lang="en">Duty</Value>
     <Value lang="ja-jp">コンテンツ</Value>
@@ -9707,8 +9708,8 @@
     <Value lang="ko">임무</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Emote</Key>
     <Value lang="en">Emote</Value>
     <Value lang="ja-jp">エモート</Value>
@@ -10253,8 +10254,8 @@
     <Value lang="ko">[{0}] {1}: {2}</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Controller/QuestStopPolicy.cs -->
     <!-- Found in: ../Questionable/Controller/MiniTaskController.cs -->
+    <!-- Found in: ../Questionable/Controller/QuestStopPolicy.cs -->
     <Key>[{0}] {1}</Key>
     <Value lang="en">[{0}] {1}</Value>
     <Value lang="ja-jp">[{0}] {1}</Value>
@@ -10893,8 +10894,8 @@
     <Value lang="ko">{0}이(가) HQ가 아니어서 다시 제작합니다 ({2}번 중 {1}번째).</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Controller/Steps/Shared/Craft.cs -->
     <!-- Found in: ../Questionable/Controller/Steps/Shared/Meld.cs -->
+    <!-- Found in: ../Questionable/Controller/Steps/Shared/Craft.cs -->
     <Key>Getting materials for {0} first.</Key>
     <Value lang="en">Getting materials for {0} first.</Value>
     <Value lang="ja-jp">先に{0}の素材を集めます。</Value>
@@ -10957,8 +10958,8 @@
     <Value lang="ko">MappingTheRealm이 결정</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <!-- Found in: ../Questionable/Controller/CommandHandler.cs -->
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Yes</Key>
     <Value lang="en">Yes</Value>
     <Value lang="ja-jp">はい</Value>
@@ -10967,9 +10968,9 @@
     <Value lang="ko">예</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
-    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
     <!-- Found in: ../Questionable/Controller/CommandHandler.cs -->
+    <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
+    <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>No</Key>
     <Value lang="en">No</Value>
     <Value lang="ja-jp">いいえ</Value>
@@ -13598,15 +13599,6 @@
     <Value lang="zh-cn">无法将 {0} 转换为 {1}</Value>
     <Value lang="zh-tw">無法將 {0} 轉換為 {1}</Value>
     <Value lang="ko">{0}을(를) {1}(으)로 변환할 수 없습니다</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/Utils/PartyWatchDog.cs -->
-    <Key>you entered an unsupported area ({0})</Key>
-    <Value lang="en">you entered an unsupported area ({0})</Value>
-    <Value lang="ja-jp">非対応のエリアに入りました（{0}）</Value>
-    <Value lang="zh-cn">你进入了不支持的区域（{0}）</Value>
-    <Value lang="zh-tw">你進入了不支援的區域（{0}）</Value>
-    <Value lang="ko">지원하지 않는 지역에 들어갔습니다 ({0})</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Utils/PartyWatchDog.cs -->
