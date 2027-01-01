@@ -95,7 +95,7 @@ Status aggregation reads each character/path's latest meaningful pointer, not th
 
 ## Old versions
 
-Every 10 minutes the Worker reads Questionable's current live and testing versions from Puni.sh's plugin list (`https://puni.sh/api/plugins`) and stores them as `versions.json` in the zip bucket. Zips and reports from anything older are refused: a build on the live version's line (16.1.x) needs the live version, any other build the testing version. When the list can't be read, the last stored versions stay.
+Every 10 minutes the Worker reads Questionable's current live and testing versions from Puni.sh's plugin list (`https://puni.sh/api/plugins`) and stores them as `versions.json` in the zip bucket. Zips and reports from anything older are refused: a build on the live version's line (16.1.x) needs the live version, any other build the testing version. Changed builds that add digits to the last number (16.1.0.301 is 16.1.0.3) are refused too: anything from .100 up. When the list can't be read, the last stored versions stay.
 
 ## Upgrade an existing deployment
 

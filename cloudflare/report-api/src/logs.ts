@@ -317,6 +317,10 @@ export async function storeVersions(env: Env): Promise<Versions | null> {
 
 // Older builds report problems that are already fixed, and copies with an old version (15.756.3.1673) don't match our code.
 export async function isSupported(env: Env, version: string): Promise<boolean> {
+  // Changed builds add digits (16.1.0.301 is 16.1.0.3) and would count as newer. shortcut: also refuses ours once a line reaches .100.
+  if (/\.\d{3,}$/.test(version)) {
+    return false;
+  }
   const stored = await env.ZIPS.get(VERSIONS_KEY);
   const current = stored ? await stored.json<Versions>() : await storeVersions(env);
   if (!current) {

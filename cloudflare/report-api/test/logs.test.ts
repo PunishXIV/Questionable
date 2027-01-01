@@ -82,13 +82,13 @@ describe("zip uploads", () => {
     expect((await env.DB.prepare("SELECT COUNT(*) AS n FROM zips").first<{ n: number }>())!.n).toBe(0);
   });
 
-  it.each(["15.756.3.1673", "16.0.1.2", "16.1.0.10", "16.2.0.0", "16.2.0.6"])("refuses zips from %s", async version => {
+  it.each(["15.756.3.1673", "16.0.1.2", "16.1.0.10", "16.2.0.0", "16.2.0.6", "16.1.0.301", "16.1.0.1001", "16.2.0.1724"])("refuses zips from %s", async version => {
     const old = await upload(QST_ZIP, `quest=1130&character=${CHARACTER}&kind=mtr&version=${version}`);
     expect(old.status).toBe(400);
     expect(await old.json()).toEqual({ error: "unsupported Questionable version" });
   });
 
-  it.each(["16.1.0.11", "16.1.1.0", "16.2.0.7", "16.2.0.10", "16.3.0.0"])("takes zips from %s", async version => {
+  it.each(["16.1.0.11", "16.1.1.0", "16.2.0.7", "16.2.0.10", "16.2.0.99", "16.3.0.0"])("takes zips from %s", async version => {
     expect((await upload(QST_ZIP, `quest=1130&character=${CHARACTER}&kind=mtr&version=${version}`)).status).toBe(200);
   });
 
